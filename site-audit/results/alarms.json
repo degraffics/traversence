@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T10:50:31.156Z",
+ "at": "2026-12-15T10:06:00.299Z",
  "open": [
   {
    "key": "job:staging_night_tick",
@@ -7,20 +7,9 @@
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass (job) failed",
    "reading": "Stopped: its process ended with code -1",
-   "means": "Its last run ended with a problem (10 in a row); what it does waits until it runs well again.",
+   "means": "Its last run ended with a problem (11 in a row); what it does waits until it runs well again.",
    "since": "2026-12-02T09:15:02+00:00",
    "tripped": "2026-12-04T09:15:02+00:00",
-   "stopped": ""
-  },
-  {
-   "key": "pf:t:vectors",
-   "level": "trip",
-   "process": "t:vectors",
-   "title": "The vector index: Supabase: Not ready. Google AI Studio (Gemini): Ready.",
-   "reading": "Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow).",
-   "means": "Its check didn't pass; what depends on it waits.",
-   "since": "2026-12-03T17:30:33+00:00",
-   "tripped": "2026-12-03T18:15:02+00:00",
    "stopped": ""
   },
   {
@@ -32,6 +21,17 @@
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:21+00:00",
    "tripped": "2026-12-13T09:15:21+00:00",
+   "stopped": ""
+  },
+  {
+   "key": "pf:t:vectors",
+   "level": "trip",
+   "process": "t:vectors",
+   "title": "The vector index: Supabase: Not ready. Google AI Studio (Gemini): Ready.",
+   "reading": "Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow).",
+   "means": "Its check didn't pass; what depends on it waits.",
+   "since": "2026-12-03T17:30:33+00:00",
+   "tripped": "2026-12-03T18:15:02+00:00",
    "stopped": ""
   },
   {
@@ -57,156 +57,35 @@
    "stopped": "W1 (its tasks wait with it)"
   },
   {
-   "key": "ops:pf:stopped",
-   "level": "warning",
-   "process": "stage:preflight",
-   "title": "Pre-flight: a run stopped at 194 of 194",
-   "reading": "",
-   "means": "Stopped at 194 of 194 (started by Pre-flight (the nightly run) at Dec 14, 9:30 AM UTC): the system continues it within 15 minutes, or Run all continues it now. Or cancel it. 17 line(s) not ready so far.",
-   "since": "2026-12-14T09:43:29+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "ops:cap:anthropic",
    "level": "warning",
    "process": "svc:anthropic",
-   "title": "Anthropic (Claude) at 94%: $37.87 of $40.00",
-   "reading": "94%",
-   "means": "Claude (AI): $37.87 of $40.00 (94%).",
+   "title": "Anthropic (Claude) at 95%: $38.24 of $40.00",
+   "reading": "95%",
+   "means": "Claude (AI): $38.24 of $40.00 (95%).",
    "since": "2026-12-11T03:00:04+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:files_tick",
-   "level": "warning",
-   "process": "job:files_tick",
-   "title": "Files to the file store is late",
-   "reading": "due Dec 14, 9:55 AM UTC · last started Dec 14, 9:45 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:15:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:guide_finds_tick",
-   "level": "warning",
-   "process": "job:guide_finds_tick",
-   "title": "Find it and guide drafts is late",
-   "reading": "due Dec 14, 10:00 AM UTC · last started Dec 14, 9:45 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:15:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:pulse_followup",
-   "level": "warning",
-   "process": "job:pulse_followup",
-   "title": "Pulse: follow-ups is late",
-   "reading": "due Dec 14, 9:55 AM UTC · last started Dec 14, 9:45 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:15:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:ses_setup_tick",
-   "level": "warning",
-   "process": "job:ses_setup_tick",
-   "title": "Email sending setup is late",
-   "reading": "due Dec 14, 10:00 AM UTC · last started Dec 14, 9:45 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:15:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:takedowns_tick",
-   "level": "warning",
-   "process": "job:takedowns_tick",
-   "title": "Takedowns and the guide audit is late",
-   "reading": "due Dec 14, 9:55 AM UTC · last started Dec 14, 9:45 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:15:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:booking_remind",
-   "level": "warning",
-   "process": "job:booking_remind",
-   "title": "Booking reminders is late",
-   "reading": "due Dec 14, 10:15 AM UTC · last started Dec 14, 10:00 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:30:25+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:domains_tick",
-   "level": "warning",
-   "process": "job:domains_tick",
-   "title": "Businesses' domains is late",
-   "reading": "due Dec 14, 10:15 AM UTC · last started Dec 14, 10:00 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:30:25+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:pay_wait_tick",
-   "level": "warning",
-   "process": "job:pay_wait_tick",
-   "title": "Payment reminders is late",
-   "reading": "due Dec 14, 10:15 AM UTC · last started Dec 14, 10:00 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:30:25+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:preflight_tick",
+   "key": "dispatch:preflight_tick",
    "level": "warning",
    "process": "job:preflight_tick",
-   "title": "Pre-flight is late",
-   "reading": "due Dec 14, 10:15 AM UTC · last started Dec 14, 10:00 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:30:25+00:00",
+   "title": "Pre-flight set aside by the scheduler (2 overruns in a row)",
+   "reading": "overrun",
+   "means": "The dispatcher tries it again in 10 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 10 s limit, stopped by the dispatcher.",
+   "since": "2026-12-15T10:01:06+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:founder_mail_tick",
+   "key": "svc:claude:calls",
    "level": "warning",
-   "process": "job:founder_mail_tick",
-   "title": "Email to the Founder is late",
-   "reading": "due Dec 14, 10:40 AM UTC · last started Dec 14, 10:30 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:45:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:guide_live_tick",
-   "level": "warning",
-   "process": "job:guide_live_tick",
-   "title": "Guide weather and roads is late",
-   "reading": "due Dec 14, 10:30 AM UTC · last started Dec 14, 10:15 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:45:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:notify_release",
-   "level": "warning",
-   "process": "job:notify_release",
-   "title": "Quiet hours: held email is late",
-   "reading": "due Dec 14, 10:40 AM UTC · last started Dec 14, 10:30 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:45:48+00:00",
+   "process": "svc:anthropic",
+   "title": "Claude calls are failing: 162 failed calls in a row (refused)",
+   "reading": "162 failed of 163 calls in 24 hours; last answer 2026-12-14 11:00:50 UTC",
+   "means": "Every Claude call (AI Assist, guides, research and the batch) is logged; the failures are over the line (5 in a row, or 25% of 10+ calls in 24 hours). Calls back off by themselves and the batch keeps its results at Anthropic for 29 days.",
+   "since": "2026-12-14T11:30:53+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -215,20 +94,9 @@
    "level": "warning",
    "process": "job:queue_drain_tick",
    "title": "The Work queue's drain is late",
-   "reading": "due Dec 14, 10:35 AM UTC · last started Dec 14, 10:30 AM UTC",
+   "reading": "due Dec 15, 9:50 AM UTC · last started Dec 15, 9:45 AM UTC",
    "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:45:48+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:team_tick",
-   "level": "warning",
-   "process": "job:team_tick",
-   "title": "The Team's runner is late",
-   "reading": "due Dec 14, 10:35 AM UTC · last started Dec 14, 10:30 AM UTC",
-   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-14T10:45:48+00:00",
+   "since": "2026-12-15T04:15:02+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -255,13 +123,79 @@
    "stopped": ""
   },
   {
-   "key": "joblate:guide_ondemand_tick",
+   "key": "joblate:guide_finds_tick",
    "level": "warning",
-   "process": "job:guide_ondemand_tick",
-   "title": "Guides on demand is late",
-   "reading": "due Dec 14, 10:05 AM UTC · last started Dec 14, 10:00 AM UTC",
+   "process": "job:guide_finds_tick",
+   "title": "Find it and guide drafts is late",
+   "reading": "due Dec 15, 9:15 AM UTC · last started Dec 15, 9:00 AM UTC",
    "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
-   "since": "2026-12-13T10:45:02+00:00",
+   "since": "2026-12-15T09:30:05+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:pay_wait_tick",
+   "level": "warning",
+   "process": "job:pay_wait_tick",
+   "title": "Payment reminders is late",
+   "reading": "due Dec 15, 9:15 AM UTC · last started Dec 15, 9:00 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T09:30:05+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:ses_setup_tick",
+   "level": "warning",
+   "process": "job:ses_setup_tick",
+   "title": "Email sending setup is late",
+   "reading": "due Dec 15, 9:15 AM UTC · last started Dec 15, 9:00 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T09:30:05+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:got_it_tick",
+   "level": "warning",
+   "process": "job:got_it_tick",
+   "title": "Did it arrive? is late",
+   "reading": "due Dec 15, 9:30 AM UTC · last started Dec 15, 8:30 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T09:45:48+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:notify_release",
+   "level": "warning",
+   "process": "job:notify_release",
+   "title": "Quiet hours: held email is late",
+   "reading": "due Dec 15, 9:40 AM UTC · last started Dec 15, 9:30 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T09:45:48+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:sales_tick",
+   "level": "warning",
+   "process": "job:sales_tick",
+   "title": "Lead scores is late",
+   "reading": "due Dec 15, 9:30 AM UTC · last started Dec 15, 8:30 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T09:45:48+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:work_orders_tick",
+   "level": "warning",
+   "process": "job:work_orders_tick",
+   "title": "Work order reminders is late",
+   "reading": "due Dec 15, 9:30 AM UTC · last started Dec 15, 8:30 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T09:45:48+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -271,8 +205,19 @@
    "process": "job:preflight_tick",
    "title": "Pre-flight (job) failed",
    "reading": "Stopped: ran past its 10 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (2 in a row); what it does waits until it runs well again.",
-   "since": "2026-12-14T09:45:47+00:00",
+   "means": "Its last run ended with a problem (1 in a row); what it does waits until it runs well again.",
+   "since": "2026-12-15T10:00:21+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:guide_live_tick",
+   "level": "warning",
+   "process": "job:guide_live_tick",
+   "title": "Guide weather and roads is late",
+   "reading": "due Dec 15, 9:45 AM UTC · last started Dec 15, 9:30 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-15T10:00:21+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -281,9 +226,42 @@
    "level": "warning",
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass is slow",
-   "reading": "1293 s (usual 3)",
-   "means": "Its last run took 1293 s against its usual 3 s (2 slow in a row): what follows it waits.",
+   "reading": "1279 s (usual 4)",
+   "means": "Its last run took 1279 s against its usual 4 s (3 slow in a row): what follows it waits.",
    "since": "2026-12-13T09:40:08+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:guide_ondemand_tick",
+   "level": "warning",
+   "process": "job:guide_ondemand_tick",
+   "title": "Guides on demand is late",
+   "reading": "due Dec 15, 9:05 AM UTC · last started Dec 15, 9:00 AM UTC",
+   "means": "Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.",
+   "since": "2026-12-13T10:45:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "pf:svc:supabase",
+   "level": "warning",
+   "process": "svc:supabase",
+   "title": "Supabase: Awake, 1083 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 504.8 h (about 3 an hour, done in",
+   "reading": "Awake, 1083 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 504.8 h (about 3 an hour, done in about 166 days). Without our key it refuses (locked down).",
+   "means": "What needs this company waits; everything else runs.",
+   "since": "2026-12-03T17:30:16+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "pf:site:jobs",
+   "level": "warning",
+   "process": "site:jobs",
+   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: Guides on demand (8), Staging: the nightly full pass (1), Pre-flight (1).",
+   "reading": "Stopped in the last day: Guides on demand (8), Staging: the nightly full pass (1), Pre-flight (1).",
+   "means": "Part of the site itself isn't ready; what depends on it waits.",
+   "since": "2026-12-13T09:15:22+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -291,10 +269,21 @@
    "key": "dispatch:staging_push_tick",
    "level": "warning",
    "process": "job:staging_push_tick",
-   "title": "Staging: live's changes pushed set aside by the scheduler (4 overruns in a row)",
+   "title": "Staging: live's changes pushed set aside by the scheduler (10 overruns in a row)",
    "reading": "overrun",
-   "means": "The dispatcher tries it again in 40 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
+   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T10:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "dispatch:staging_night_tick",
+   "level": "warning",
+   "process": "job:staging_night_tick",
+   "title": "Staging: the nightly full pass set aside by the scheduler (3 failures in a row)",
+   "reading": "crash",
+   "means": "The dispatcher tries it again in 20 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code -1.",
+   "since": "2026-12-14T09:38:01+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -317,50 +306,6 @@
    "reading": "received 1, counted 0",
    "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
    "since": "2026-11-23T00:40:17+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "dispatch:preflight_tick",
-   "level": "warning",
-   "process": "job:preflight_tick",
-   "title": "Pre-flight set aside by the scheduler (2 overruns in a row)",
-   "reading": "overrun",
-   "means": "The dispatcher tries it again in 10 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 10 s limit, stopped by the dispatcher.",
-   "since": "2026-12-14T10:01:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "dispatch:staging_night_tick",
-   "level": "warning",
-   "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass set aside by the scheduler (2 failures in a row)",
-   "reading": "crash",
-   "means": "The dispatcher tries it again in 10 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code -1.",
-   "since": "2026-12-14T09:38:01+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:supabase",
-   "level": "warning",
-   "process": "svc:supabase",
-   "title": "Supabase: Awake, 1136 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 480.5 h (about 4 an hour, done in",
-   "reading": "Awake, 1136 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 480.5 h (about 4 an hour, done in about 158 days). Without our key it refuses (locked down).",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-03T17:30:16+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:site:jobs",
-   "level": "warning",
-   "process": "site:jobs",
-   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: Heritage catalog (1), Guides on demand (8).",
-   "reading": "Stopped in the last day: Heritage catalog (1), Guides on demand (8).",
-   "means": "Part of the site itself isn't ready; what depends on it waits.",
-   "since": "2026-12-13T09:15:22+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -410,20 +355,20 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 96.2%.",
-  "1 trip raised; 20 alarms open now.",
+  "The whole system, the last 24 hours: uptime 96.1%.",
+  "2 trips raised; 11 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
-  "Nearest a cap: Claude (AI) at 94%."
+  "Nearest a cap: Claude (AI) at 95%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-14T10:30:24+00:00",
+   "at": "2026-12-15T10:00:03+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-13T21:07:03+00:00",
+   "at": "2026-12-15T01:02:34+00:00",
    "found": 0
   },
   {
