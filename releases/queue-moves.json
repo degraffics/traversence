@@ -5,18 +5,6 @@
    "id": 1675,
    "design": {
     "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Voice is plain, calm and action-led; each state says what happened and what to do; no blame, no jargon beyond the alarm key. Nothing crowds the screen."
-   },
-   "n": 13250,
-   "at": "2026-12-14T10:54:16Z"
-  },
-  {
-   "session": "PM task call (1675-261214105256)",
-   "id": 1675,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "changes",
     "note": "Words: 'Change: ...' labels are mockup-only, fine. Change: (1) 194 of 194 wording as above is untrue/confusing. (2) 'Every line passed or is on a backup' needs a plain meaning ('backup' of what?). (3) Mono 11.5px and 12px pills are below comfortable size; raise the mono line to 13px. (4) State 3 text is a long sentence; split it into two short ones. (5) Name the time zone consistently (MST shown, fine)."
@@ -4349,7 +4337,18 @@
    },
    "n": 13649,
    "at": "2026-12-16T15:36:07Z"
+  },
+  {
+   "session": "PM task call (1673-261216153433)",
+   "id": 1673,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: the limit is the Routine class's 300 s kill timer (handoffs/2026-12-09-sched-dispatch-608.md: Fast 45 s, Routine 300 s, Heavy 1800 s; Dispatcher.php CLASS_OF puts preflight_tick in 'routine'; Dispatcher.php:456 writes 'ran past its N s limit'). No decision sets 10 s, and Scheduler JOBS' 60 is the legacy per-job figure, not the dispatcher's limit; the dispatcher's class governs. Tier 4 need not confirm it. The fix is in the code, within this ticket's Done when (finishes within its class's limit): Preflight::tick (Preflight.php ~1576) calls runAll, a full run of ~190 lines in one go, which cannot fit 300 s. It should start the run and continue it in chunks the way recover() already does (startRun then work($pdo, N) with N under the kill timer, e.g. 240; the next 15-minute tick carries on via live()/recover(), the design stated in tick's own comment and decisions/0171 \u00a7nightly preflight_tick). That is extending in place (R3), not a new rule. R5 link: already set, Jason 2026-12-10 #628 move 1990 (3). Move the ticket's stage: the Project Manager's, not this call's.",
+    "role": "PM task call"
+   },
+   "n": 13650,
+   "at": "2026-12-16T15:36:15Z"
   }
  ],
- "last_n": 13649
+ "last_n": 13650
 }
