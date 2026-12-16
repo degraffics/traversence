@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1510-261214020206)",
-   "id": 1510,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1510-261214020206: done \u00b7 mockup for #1510 pushed to main and recorded. It has five states (late, tripped, recovering, done, no alarm) and rendered at 1280 and 390 with no sideways scroll. I read only the 390 image; I didn't open the 1280 one. (cost $0.16) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49195650844",
-    "role": "PM task call"
-   },
-   "n": 13090,
-   "at": "2026-12-14T02:04:54Z"
-  },
-  {
    "session": "PM task call (1511-261214020045)",
    "id": 1511,
    "record": {
@@ -4436,7 +4425,18 @@
    "build_brief": "ADR check: already set: 0183 \u00a75 (a trip records on its ticket, pauses only the offender, opens a ticket for the cause), 0182 Settled 6 (system findings become one ticket per finding), 0066/0180 \u00a74 (privacy and Tier 4 reviews), 0171. Build (one release, one-ticket-per-cause-2031.zip): TicketGuard in GaugeTasks::add for system-made tickets (no nesting; one open per path and subject; growth check pauses a path past ticket_spawn_hour, seed 20, one ticket, Undo lift); FlowGuard slow trips are a condition and record only, ticket trips share one cause ticket per kind; TeamRunner privacy and tier4-data accepts go on the ticket; BeforeAfter one ba-late ticket; Releases::onItsTicket for check findings about a release; staging-tables ticket_guard own. Tests: tools/ticket-guard-tests (DB test + spawn_paths static check). Waits for #2030's queue-cleanup-2030.zip (GaugeTasks.php, QueueReview.php) to go live, then rebuilt on its copies.",
    "n": 13489,
    "at": "2026-12-16T15:09:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
+   "id": 2031,
+   "record": {
+    "kind": "decision",
+    "body": "Built and tested (tools/ticket-guard-tests ALL PASS; guard-tests, meta-loop, team-tests pass; e2e chain flow r4 updated to the new late behaviour). Zip check blocked only by #2030's pending zip on GaugeTasks.php and QueueReview.php: release follows it, rebuilt on its live copies.",
+    "role": "Builder"
+   },
+   "n": 13490,
+   "at": "2026-12-16T15:09:44Z"
   }
  ],
- "last_n": 13489
+ "last_n": 13490
 }
