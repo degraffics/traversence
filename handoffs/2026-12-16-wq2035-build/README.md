@@ -42,7 +42,33 @@ Undo: the release's own Undo on the site; a deliver run's plan records stay as H
 Decision recorded (R38): the reviews due on staging and the verifier after Live start on the delivered ticket's own events (agentGate's
 hold, the Live and byte check), as task calls, not as jobs waiting inside the run: a job waiting for Live would be a timer.
 
-## Release 3 (next session)
+## Release 3a (built): route by "should use, because", the plan step, no dropped joins — sent as `deciding-pm-2035-r3.zip`, built on Sync: 2026-12-16 17:03 UTC
+
+Builder session_01CXLi5h92xuQr6ZNh1oyPSn, on the CEO's order of release 3. Site: `DecidingPm.php` (`STEPS`, `step()`, `choose()` (pure),
+`line()`, `route()`, `capacity()`'s `routes`, `joins()`/`joinDue()`/`lastCall()`, `plans()`, `resume()` runs joins + plans + the waiting
+run; `PLAN`, `JOIN`), `TaskCall.php::start` (its lane is the PM's route while the PM is on; "route: X, because Y" in the Called record and
+the Delayed wait), `health.php` (`?part=claude_capacity`), `faq.md`. Docs: `pm-run.yml` (the small health part with the token as Bearer and
+the HTTP status kept; `triage.py routes` gates the read and records the routes on #2035; the deliver job's build route; the new `plan` job:
+one PM call per group on the session route, a "PM plan (#2035): route: batch" record per ticket for the site's scope call, or the wait),
+`triage.py` (`route`, `routes`, `planned`, `planning`, `plan_groups`, `plan-brief`, `do-groups --plans`). Tests: `deciding_pm_r3_db.php`
+39/39 (MariaDB), r2 22/22, r1 21/21, `test_triage.py` 15. PR #2368, 606163e0e in main.
+First deliver run (49854467975, 17:05 UTC): delivered nothing; health.php's full report gave no answer three times (curl -sf hides the
+status), so the run recorded a capacity wait (move 13870). Fixed by the part above; start the next deliver run once #r3 is Live.
+Not done here: a direct API performer for any step (the chooser knows the route; none is wired, so it is never chosen and the because says
+so); the Batch route for triage and the executives' review (their because says "no Batch performer"; the GitHub runner has no API key and
+the site has no triage job kind).
+
+## Release 3b (next session): #2031's guard-as-state
+
+1. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/` on that branch): a
+   guard's trip is a state on its ticket, never a new ticket. Its 8 lib files (BeforeAfter, FlowGuard, GaugeTasks, QueueReview, Releases,
+   TeamRunner, TicketGuard (new), staging-tables) and the migration were built on Sync 15:05 UTC: rebuild each changed file's hunks on the
+   newest live copies (#605 and #608 changed GaugeTasks.php and QueueReview.php since), run tools/ticket-guard-tests (DB test +
+   spawn_paths.py, on that branch) and the e2e chain test (it fails 7 checks on live without any zip: compare), release.json names 2035.
+2. TeamRunner's $0 stage steps stay on (the CEO's call); revisit once 3b is live.
+3. Read the deliver and plan runs after 3a is live (#2035's records "PM run … routes", "PM plan run …"); fix what they show.
+
+## Release 3 (the original list, kept)
 
 1. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/`): a guard's trip is a
    state on its ticket, never a new ticket. Rebuild its GaugeTasks/QueueReview changes on the live copies (after #608).
