@@ -4914,6 +4914,17 @@
    "stage": "planning",
    "n": 13935,
    "at": "2026-12-16T18:10:39Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iDSQdNq46Pw21zMB7)",
+   "id": 747,
+   "record": {
+    "kind": "decision",
+    "body": "Plan, ADR check first (R3, R3a). Already set: 0181 \u00a74 (lock covers every tv_page_start page; held after the lift: trial and unverified listings, first-look guides, drafts, story-only places; 0034, 0070, 0071, 0147); R33/0066 (nation's land: public-source content is story only, so held too); commercial.md 72-73 (LocalBusiness JSON-LD: already on listing/view.php:331, kept); faq.md 'Can search engines find Traversence?' already says exactly this (R16: no FAQ change; the lock wording is #748's). Draft-747 corrected on live code: tv_robots_meta() is left as it is (#748 owns search-lock.php); listings index when unclaimed or verified, not on trial (Claims::onTrial), not suppressed, not confidential (ListingSafety); place guides (hub/index.php) when the guide is live, written, not first look, not wholly taken down, not a preview, computed before tv_page_start; landmarks when visible and off a nation's land (story branch stays held); journeys when published and not mature; how-to and resource guides when published/live; recreation places when shown; the sitemap's own static pages and live SitePages opt in. One release: page-shell's tv_page_start prints noindex while the lock holds (tv_robots_meta) or when the page doesn't say index=true, a real default description, canonical and og tags from 'canonical'; tv_app_start passes them; sitemap.php lists only what pages index (listings filtered, live guides, landmarks, journeys, how-to and resource guides), unchanged while locked. Visible output unchanged (head tags only), so no Design review.",
+    "role": "Builder"
+   },
+   "n": 13936,
+   "at": "2026-12-16T18:10:41Z"
   }
  ],
  "last_n": 13873
