@@ -283,6 +283,21 @@ def _withdrawn(docs, zipname):
     return bool(seen) and max(seen)[1] == 'withdrawn'
 
 
+def faq_in_one_file(z, mirror):
+    """[(question, the file it goes in)] for each question this zip adds to app/ui/faq.md once the live site has app/ui/faq/ (#2035 r3d):
+    an entry added to faq.md makes every release that adds one wait for every other in flight (0161 §7); its own file never does."""
+    names = z.namelist()
+    if 'app/ui/faq.md' not in names or not os.path.isdir(os.path.join(mirror, BACK['app'], 'ui', 'faq')):
+        return []
+    import faq_split
+    live_p = os.path.join(mirror, BACK['app'], 'ui', 'faq.md')
+    was = named('faq.md', open(live_p, encoding='utf-8').read()) if os.path.exists(live_p) else set()
+    secs = faq_split.split_md(z.read('app/ui/faq.md').decode('utf-8', 'replace'))
+    ui = os.path.join(mirror, BACK['app'], 'ui')
+    return [(h, faq_split.new_path(ui, t or '?', h).replace(os.path.join(mirror, BACK['app']), 'app'))
+            for t, _, items in secs for h, _ in items if h not in was]
+
+
 def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
     """Other releases, not live yet, that carry a file this zip carries: [(name, files, where)].
 
@@ -395,6 +410,7 @@ def main():
             dropped = [(n, nm) for n, nm in dropped if not any(o != n for o in have.get(nm, []))]
         with zipfile.ZipFile(a.zip) as z:
             defs_bad = service_defs_check(docs, os.path.join(over, BACK['app']), z.namelist())
+            faq_bad = faq_in_one_file(z, a.mirror)
         session = checkout.my_session(a.session)
         try:
             claimed, unclaimed = checkout.zip_review(a.zip, a.mirror, session, docs)
@@ -457,6 +473,10 @@ def main():
                 print(f'  {n}: {nm}')
         if defs_bad:
             print('\nBLOCK the outside services\' lists (decisions/0173 §4): ' + defs_bad)
+        if faq_bad:
+            print('\nBLOCK the FAQ is one file per entry (#2035 r3d; decisions/0161 §5, §7 as suggested): move each into its own file')
+            for q, path in faq_bad:
+                print(f'  "{q}" -> {path}')
         if mig_probs:
             print('\nBLOCK migrations (decisions/0162):')
             for n, why in mig_probs:
@@ -471,7 +491,7 @@ def main():
             print(f'It fixes {fixed} failure(s) that are on the live site now.')
         if any(s.startswith('unchanged') for s, _ in rows):
             print('Some files are identical to live: leave them out (a zip holds only files that differ).')
-        sys.exit(1 if blocking or dropped or stale or lost or pending or claimed or broken or unclaimed_block or mig_probs or defs_bad else 0)
+        sys.exit(1 if blocking or dropped or stale or lost or pending or claimed or broken or unclaimed_block or mig_probs or defs_bad or faq_bad else 0)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

@@ -265,6 +265,10 @@ def faq_ids(md):
 
 def check_faq(files, findings):
     md = files.get('app/ui/faq.md')
+    parts = sorted(p for p in files if p.startswith('app/ui/faq/') and p.endswith('.md'))
+    if parts:   # one file per entry (#2035 r3d): topic.md first in each folder, then its entries, then faq.md's own additions
+        parts.sort(key=lambda p: (os.path.dirname(p), os.path.basename(p) != 'topic.md', p))
+        md = '\n'.join(files[p] for p in parts) + '\n' + (md or '')
     if md is None:
         return
     ids = faq_ids(md)
