@@ -2,6 +2,15 @@
 
 **Note (2026-11-14, decisions/0164):** Amended by `decisions/0164` R2, R7, R16 (templates and the takedown path). 0133, named below, is closed and its rules are in 0164. The rest of this record stands; where it and 0164 disagree, 0164 rules.
 
+**Note (2026-12-16, Jason's ruling "A" on Brief 1a, recorded on #1164, queue move 13858):** Amended: the legal texts
+(Platform Terms, Privacy Policy, Seller Agreement, the store-policy master and the checkout disclosures) publish before
+the code freeze (2026-12-22) without waiting for an attorney; an attorney's review is **advised, not required** (as
+0164's note does for regions). The "reviewed by Traversence's attorney before it publishes" in the Status below no longer
+holds publishing; a later attorney's change is a new version, published the usual way (§1). The texts' substance is
+unchanged by this note; facts only Jason can give (0077's list: the analytics service and its cookies, the hosting and
+email providers, how long server logs are kept) are filled before they publish. Options and their risks:
+`handoffs/founder-briefs/131-legal-texts-review.md`, `handoffs/2035-tier5-briefs.md` (Brief 1a).
+
 **Status:** Accepted (Jason, 2026-11-03). Phase B of 0141. The wording below is a first draft, to be shaped as
 templates and reviewed by Traversence's attorney before it publishes; the structure is decided.
 
