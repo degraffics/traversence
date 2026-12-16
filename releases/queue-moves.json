@@ -3,22 +3,6 @@
   {
    "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
    "new": {
-    "gauge": "area:scheduler",
-    "what": "The 'Runs:' line on admin pages (sync-app/admin/job-line.php, tv_job_when/tv_admin_job_line) says 'not set up in cPanel' and shows a red notice for every job #1200 moved onto the one scheduler call, even when the job ran minutes ago (seen on /admin/config/releases, 2026-12-16 6:45 AM MST). It reads each job's own cPanel line from storage/job-schedules.json; #1200 removed those lines. Show 'runs fr",
-    "why": "A false alarm on a healthy job trains people to ignore real ones; it appeared on every page whose job #1200 consolidated. Follow-up to #1200 / #1126.",
-    "source": "",
-    "goal": "Live harm: false red alarm on every admin page whose job moved to the one scheduler call (#1200)",
-    "goal_words": "Live harm: false red alarm on every admin page whose job moved to the one scheduler call (#1200)",
-    "level": "routine",
-    "asked_by": "Jason",
-    "done_when": "On live, a job run by scheduler_call shows a normal 'Runs: from the one scheduler call (every minute) \u00b7 last ran \u2026' line; 'not set up in cPanel' and the red notice appear only for a job with neither its own line nor the one call; tested at 1280 and 390."
-   },
-   "n": 13467,
-   "at": "2026-12-16T14:00:31Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
-   "new": {
     "gauge": "area:queue",
     "what": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066 ",
     "why": "About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.",
@@ -5776,7 +5760,18 @@
    },
    "n": 14022,
    "at": "2026-12-16T19:45:41Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49893288187)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 49893288187 routes (#2035), mode deliver: build: route: session, because a release built, tested and sent from the repo needs the repo and tools, which only a session has, and a session may start now; plan: route: session, because a session may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 14023,
+   "at": "2026-12-16T20:09:59Z"
   }
  ],
- "last_n": 13873
+ "last_n": 14023
 }
