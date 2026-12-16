@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1510-261214021513)",
    "id": 1510,
-   "scope": "app/lib/Scheduler.php",
-   "build_brief": "Cause (from handoffs/2026-12-09-plan-step.md, 2026-12-10-sched-dispatch-744.md): mail_sync still runs on its old cron spread (*/18) because Scheduler::sync() only adds a missing line and never re-times it; only PACED jobs (team_tick, queue_drain_tick) get their preset line set by keepPace(). A */18 line against a 5min preset reads as late, so joblate:mail_sync raises and clears. Change, in app/lib/Scheduler.php only: add 'mail_sync' to the PACED constant (beside team_tick, queue_drain_tick) so keepPace() sets its line to the 5min preset through CPanel; JOBS/AUTO keep the 5min entry untouched. Confirm on the live mirror that PACED/keepPace exist as described (the mirror was not readable from this call; the repo copies of Scheduler.php predate PACED). Test: the apply session adds a mail_sync case to tools/batch-tests/schedpace_test.php (PACED holds mail_sync, keepPace sets 5min, a person's Change still stands). Follow-up, not in scope: other */16-*/18 jobs (batch_tick, founder_mail) wait for the dispatcher switch-over (#608).",
-   "n": 13147,
-   "at": "2026-12-14T02:16:39Z"
-  },
-  {
-   "session": "PM task call (1510-261214021513)",
-   "id": 1510,
    "record": {
     "kind": "files",
     "body": "app/lib/Scheduler.php",
@@ -4367,7 +4359,14 @@
    "goal": "Keep staging a true copy of live so releases are checked safely before they go live: the nightly full pass is the safety net that finds missed pushes and outside changes (decisions/0165 nightly full pass, 'stays as the safety net'); its repeated failure is a live harm to the release path and has held #367/#667/#843 verifies (releases/help-plan.json G7). R5: live harm.",
    "n": 13546,
    "at": "2026-12-16T15:32:07Z"
+  },
+  {
+   "session": "PM task call (1579-261216153017)",
+   "id": 1579,
+   "done_when": "The Scheduled tasks page shows staging_night_tick no longer set aside, and its latest job_runs row for the nightly run ends ok=1 (not exit code -1) with no open alarm for it.",
+   "n": 13547,
+   "at": "2026-12-16T15:32:09Z"
   }
  ],
- "last_n": 13546
+ "last_n": 13547
 }
