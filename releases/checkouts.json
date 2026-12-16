@@ -141,15 +141,21 @@
   {
    "path": "app/lib/TeamRunner.php",
    "functions": [
-    "accept"
+    "accept",
+    "applies",
+    "stallFor"
    ],
    "kind": "change",
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
-   "why": "#2031 \u00b7 #2031: a system state about a ticket is a condition on it, never a new ticket; one open system ticket per cause",
+   "why": "#2031 \u00b7 #2031: a late check and a check about a ticket are said on one ticket per cause",
    "since": "2026-12-16T14:55:14Z",
-   "expires": "2026-12-16T18:55:14Z",
+   "expires": "2026-12-16T19:00:31Z",
    "release": "one-ticket-per-cause-2031.zip",
-   "callers": {}
+   "callers": {
+    "applies": [
+     "app/lib/TeamVet.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TicketGuard.php",
@@ -174,6 +180,23 @@
    "expires": "2026-12-16T18:59:33Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/BeforeAfter.php",
+   "functions": [
+    "step"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "#2031 \u00b7 #2031: a late check and a check about a ticket are said on one ticket per cause",
+   "since": "2026-12-16T15:00:31Z",
+   "expires": "2026-12-16T19:00:31Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {
+    "step": [
+     "app/lib/Thresholds.php"
+    ]
+   }
   }
  ],
  "lapsed": [
