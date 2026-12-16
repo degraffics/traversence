@@ -1,38 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
-   "new": {
-    "gauge": "area:queue",
-    "what": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066 ",
-    "why": "About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.",
-    "source": "",
-    "goal": "Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets",
-    "goal_words": "Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets",
-    "level": "urgent",
-    "asked_by": "Jason",
-    "done_when": "On live: no open 'Guard rail: \u2026 past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick."
-   },
-   "n": 13468,
-   "at": "2026-12-16T14:17:17Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
-   "new": {
-    "gauge": "area:queue",
-    "what": "Prevention rule for the Work queue (Jason, 2026-12-16: 'a ticket should not spawn multiple tickets that clog the queue'). Pairs with the queue-cleanup ticket (move 13468). Build in the ticket-making paths (FlowGuard, the time/plan/build guards, Unstick, the privacy/0066 check, the split/ADR-check and before-and-after paths, TicketIntake): (1) system states about a ticket (late, stalled, over cost,",
-    "why": "Today's cleanup closes the symptom; without this rule the guards and loops refill the queue. Every hold or check needs its effect on the subject ticket, not a new ticket (the lesson from 2026-12-12's deadlocks).",
-    "source": "",
-    "goal": "Live harm: the Work queue clogs itself; one ticket spawned up to 3+ tickets about itself (1052 open on 2026-12-16, ~735 machine-made)",
-    "goal_words": "Live harm: the Work queue clogs itself; one ticket spawned up to 3+ tickets about itself (1052 open on 2026-12-16, ~735 machine-made)",
-    "level": "urgent",
-    "asked_by": "Jason",
-    "done_when": "Tests: a late, stalled, over-cost or check-stopped ticket gains a condition and no new ticket; a second trip on the same subject and kind updates the open ticket; an Unstick or check never targets a system-made ticket; the growth check alarms and pauses a spawning path in a simulated flood. On live, 24 h after Live: system-made tickets opened are <= one per subject and kind, and none nested."
-   },
-   "n": 13469,
-   "at": "2026-12-16T14:18:23Z"
-  },
-  {
    "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
    "new": {
     "gauge": "area:scheduler",
@@ -5886,7 +5854,18 @@
    },
    "n": 14034,
    "at": "2026-12-16T20:17:05Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5m7YXoRR89rsJ1iL5J)",
+   "id": 199,
+   "record": {
+    "kind": "answer",
+    "body": "PM delivery (#2035) answer to pm-run 49893288187's question: the FounderMail.php claim was this ticket's own earlier delivery (pm-run 49863476884), whose zip lived only on its runner and never reached the inbox, so it covers nothing on live. Its claim is released (checkout.py, 20:2x UTC); the next deliver run builds #199 again on the live copy. pm-run now frees an earlier run's claims itself when it re-takes a ticket (PR #2396).",
+    "role": "project-manager"
+   },
+   "n": 14035,
+   "at": "2026-12-16T20:19:49Z"
   }
  ],
- "last_n": 14023
+ "last_n": 14035
 }
