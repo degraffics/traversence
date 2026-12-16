@@ -1,37 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
-   "id": 2033,
-   "record": {
-    "kind": "end",
-    "body": "batch-limit-2033.zip Live: synced 2026-12-16 15:05 UTC, the four files byte-identical in the mirror. Hand-off: handoffs/2033-batch-limit.md.",
-    "role": "Builder",
-    "context_k": 150,
-    "cost_usd": 9.0
-   },
-   "n": 13488,
-   "at": "2026-12-16T15:06:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
-   "id": 2031,
-   "build_brief": "ADR check: already set: 0183 \u00a75 (a trip records on its ticket, pauses only the offender, opens a ticket for the cause), 0182 Settled 6 (system findings become one ticket per finding), 0066/0180 \u00a74 (privacy and Tier 4 reviews), 0171. Build (one release, one-ticket-per-cause-2031.zip): TicketGuard in GaugeTasks::add for system-made tickets (no nesting; one open per path and subject; growth check pauses a path past ticket_spawn_hour, seed 20, one ticket, Undo lift); FlowGuard slow trips are a condition and record only, ticket trips share one cause ticket per kind; TeamRunner privacy and tier4-data accepts go on the ticket; BeforeAfter one ba-late ticket; Releases::onItsTicket for check findings about a release; staging-tables ticket_guard own. Tests: tools/ticket-guard-tests (DB test + spawn_paths static check). Waits for #2030's queue-cleanup-2030.zip (GaugeTasks.php, QueueReview.php) to go live, then rebuilt on its copies.",
-   "n": 13489,
-   "at": "2026-12-16T15:09:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
-   "id": 2031,
-   "record": {
-    "kind": "decision",
-    "body": "Built and tested (tools/ticket-guard-tests ALL PASS; guard-tests, meta-loop, team-tests pass; e2e chain flow r4 updated to the new late behaviour). Zip check blocked only by #2030's pending zip on GaugeTasks.php and QueueReview.php: release follows it, rebuilt on its live copies.",
-    "role": "Builder"
-   },
-   "n": 13490,
-   "at": "2026-12-16T15:09:44Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mBYPWpEVnX5vDUWv8)",
    "id": 2030,
    "release": "queue-cleanup-2030.zip",
@@ -5856,7 +5825,18 @@
    "release": "work-queue-marks-186-r2b.zip",
    "n": 14052,
    "at": "2026-12-16T21:03:33Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
+   "id": 186,
+   "record": {
+    "kind": "result",
+    "body": "Release #627 (work-queue-marks-186-r2b.zip) Live and byte-checked (Delivery 72d17a9): the Design reviewer's changes to #621 applied: In order is not re-sorted (no Sort select or sortable headers there; the stage folds keep them); Escalated a red diamond, Waiting on\u2026 a ringed mark, Delayed the amber dot (never colour alone); the Sort select aligned to the rows in the theme's select style; an Expedited tag with the Founder's cited direction, so #1136 above a Critical explains itself. faq.md updated. Pack: handoffs/186-work-queue-order/wq-truth-r2b-*.png. PR #2403.",
+    "role": ""
+   },
+   "n": 14053,
+   "at": "2026-12-16T21:13:41Z"
   }
  ],
- "last_n": 14045
+ "last_n": 14053
 }
