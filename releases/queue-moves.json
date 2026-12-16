@@ -4718,6 +4718,13 @@
    "goal": "Every Marketplace card charge matches exactly one order record, never twice and never unrecorded (buyers, businesses, bookkeeping)",
    "n": 13915,
    "at": "2026-12-16T17:56:12Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49863476884, plan 000)",
+   "id": 725,
+   "done_when": "a reconciliation check on sandbox charges (tools/money-review-tests/market-charge-match.php, staging, mock/sandbox gateways only, R29) passes: cancelling a pending card order expires its Stripe session so no later charge lands without a record; a Square retry after a timeout charges once; a late-paid expired order is reconciled by a later tick; re-checks of MarketCheckout.php:518,788 and :804-805,810, website/api/market-pay.php:63-70,79 and MarketPay.php:290 find the defects gone",
+   "n": 13916,
+   "at": "2026-12-16T17:56:15Z"
   }
  ],
  "last_n": 13873
