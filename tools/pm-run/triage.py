@@ -415,7 +415,10 @@ def do_groups(q, done_dir, most=1, only=None):
         why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
                'delivered already' if delivered(t) else 'a session has it' if (t.get('session') or '').strip() else
                'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
-               'its scope or Done when is missing' if v.get('scope') != 'ok' or v.get('done_when') != 'ok' else '')
+               'its scope or Done when is missing' if v.get('scope') != 'ok' or v.get('done_when') != 'ok' else
+               # the CEO, 2026-12-16 16:36 UTC (Jason's ruling, move 13497: the reviews within the PM's own run): until the run calls the
+               # Design reviewer and the Tier 4 executive itself (release 3), it delivers only tickets that need neither
+               'it needs a Design or Tier 4 review (in-run reviews: release 3)' if {'design', 'tier4'} & set(v.get('team') or []) else '')
         if why:
             skipped[why] = skipped.get(why, 0) + 1
             continue

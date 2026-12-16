@@ -146,20 +146,19 @@ def test_do_groups_ready_urgent_first_and_grouped():
     with tempfile.TemporaryDirectory() as tmp:
         done, q = _deliver_setup(tmp)
         gs, skipped = T.do_groups(q, done, most=0)
-        assert [[t['id'] for t in g['tickets']] for g in gs] == [[3], [1, 2]], 'P1 first; like tickets one release'
-        assert gs[1]['team'] == ['builder', 'design', 'tier4', 'verifier'] and gs[1]['tier4_exec'] == 'CMO'
-        assert skipped == {'its scope or Done when is missing': 1, 'a session has it': 1, 'delivered already': 1}
-        gs, _ = T.do_groups(q, done, most=1)
-        assert len(gs) == 1
-        gs, sk = T.do_groups(q, done, most=0, only={2})
-        assert [[t['id'] for t in g['tickets']] for g in gs] == [[2]] and sk.get('only these tickets were asked')
+        assert [[t['id'] for t in g['tickets']] for g in gs] == [[3]], 'P1 first; a ticket needing a Design or Tier 4 review waits for release 3'
+        assert skipped == {'its scope or Done when is missing': 1, 'a session has it': 1, 'delivered already': 1, 'it needs a Design or Tier 4 review (in-run reviews: release 3)': 2}
+        gs, sk = T.do_groups(q, done, most=0, only={3})
+        assert [[t['id'] for t in g['tickets']] for g in gs] == [[3]] and sk.get('only these tickets were asked')
 
 
 def test_deliver_brief_names_the_release_path():
     with tempfile.TemporaryDirectory() as tmp:
         done, q = _deliver_setup(tmp)
         gs, _ = T.do_groups(q, done, most=0)
-        b = T.deliver_brief(gs[1], '42')
+        g1 = {'group': 'search', 'priority': 'P2', 'team': ['builder', 'design', 'tier4', 'verifier'], 'tier4_exec': 'CMO',
+              'tickets': [{'id': 1, 'title': 'T1', 'what': 'w', 'verdict': {'why': 'x'}}, {'id': 2, 'title': 'T2', 'what': 'w', 'verdict': {}}]}
+        b = T.deliver_brief(g1, '42')
         for w in ('#2035', '"ticket": 1, "team_ticket": 1', '--team-ticket 1', 'checkout.py claim', 'queue.py release 1', 'RESULT: done',
                   'Design reviewer reviews it', 'The CMO (Tier 4)', 'OUTSIDE the mirror'):
             assert w in b, w
@@ -184,7 +183,7 @@ def test_main_do_groups_and_capacity(capsys):
         qp = os.path.join(tmp, 'q.json'); json.dump(q, open(qp, 'w'))
         T.main(['do-groups', qp, '--done', done, '--out', os.path.join(tmp, 'g'), '--max', '2'])
         out = capsys.readouterr().out
-        assert 'matrix=["000", "001"]' in out and 'n=2' in out and os.path.exists(os.path.join(tmp, 'g', 'g001.json'))
+        assert 'matrix=["000"]' in out and 'n=1' in out and os.path.exists(os.path.join(tmp, 'g', 'g000.json'))
         hp = os.path.join(tmp, 'h.json'); json.dump({'claude_capacity': {'ok': False, 'session': 'paused: x'}}, open(hp, 'w'))
         T.main(['capacity', hp]); out = capsys.readouterr().out
         assert 'ok=0' in out and 'why=paused: x' in out

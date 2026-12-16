@@ -39,10 +39,24 @@ First delivery run: not started by this session (its dispatch waits for an OK in
 workflow → PM run, mode `deliver`, groups `1` (https://github.com/degraffics/traversence/actions/workflows/pm-run.yml).
 Undo: the release's own Undo on the site; a deliver run's plan records stay as History.
 
-Decision recorded (R38): the reviews due on staging and the verifier after Live start on the delivered ticket's own events (agentGate's
-hold, the Live and byte check), as task calls, not as jobs waiting inside the run: a job waiting for Live would be a timer.
+Release 2 shipped the reviews due on staging and the verifier after Live as task calls started on the delivered ticket's own events
+(`TaskCall::pmDelivers`). The CEO ruled this conflicts with move 13497, so it is interim and replaced in release 3 (0a below).
 
 ## Release 3 (next session)
+
+The CEO's two notes came in after #608 was sent (16:36 and 16:46 UTC, read at 17:05). Until release 3 lands, the deliver run takes only Do tickets
+whose team needs no Design or Tier 4 review (`do-groups` skips the others and says why). No deliver run had started, so the event path below hasn't run.
+
+0. **The PM chooses each step's route** (Jason, move 13860 on #2035: "Batch, LLM, sessions, no ai needs to better way to be utilized so we dont
+   have rigid arbitrary rules, but instead have a should use, because route"). For each step the PM picks no AI (code), a direct API call, the
+   Batch API (#2032's lane) or a session, from what the step needs (urgency, size, tools or a repo, cost, capacity now). It records the route
+   and its "because" on the ticket. Waiting is one route, with its reason. This replaces release 2's fixed rule (capacity short means wait,
+   `triage.py capacity` and the deliver job's `cap` step). `health.php`'s `claude_capacity` stays as one of the inputs.
+0a. **In-run reviews and verify** (the CEO, 16:36 UTC, Jason's ruling move 13497: "within its own run, not through queue hand-offs"). The
+   deliver run itself calls the Design reviewer (only if a visitor sees it) and the Tier 4 executive (only if high-risk) against the staged
+   release, before publish. For Live plus the byte check it records a wait state on the ticket, and the same PM run resumes on that event
+   (`DecidingPm::resume`, extended past capacity waits) and calls the verifier itself. The judging calls stay separate calls, each with its
+   own role and cost recorded. Then remove release 2's `TaskCall::pmDelivers` hooks in `onLive`/`onReviewHold` and lift `do-groups`' Design/Tier 4 skip.
 
 1. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/`): a guard's trip is a
    state on its ticket, never a new ticket. Rebuild its GaugeTasks/QueueReview changes on the live copies (after #608).
