@@ -112,6 +112,30 @@ events; the PM closes it on its verifier's pass.
    (e.g. `app/ui/faq.d/<ticket>.md` merged at read), so entries never block each other. #284's entry is still owed.
 2. See #628 (#199) to Live and its verify; then the next deliver run (groups 1), one at a time while any carries faq.md.
 
+## Release 3d (built): Confirmation by records; the FAQ one file per entry; #284's entry
+
+Builder session_01CXLi5h7zhtBojY2UynbWkz, on the CEO's brief of 2026-12-16 ~21:20 UTC.
+- **r3d1** (deciding-pm-2035-r3d1.zip, release #629 Live 21:33 UTC, Sync ccb4c0d byte-match; PR #2406): #113 sat at Planning with #617
+  live and its verifier's pass (move 14045) because that record says "release #617" in lower case and `DecidingPm::liveRelease` read only
+  "Release #N". It now reads the ticket's records in order: its named zip when Live, the release its verifier names (any case), the newest
+  Live release whose release.json named it (wqticket). `condition()` holds at any open stage (#747/#748's "waits on"). The PM's done_how
+  still matches #186's `QueueTruth::DONE_VERIFIED`. Test `deciding_pm_r3d_db.php` 22/22 (9 fail on the old copy); r1/r2/r3/r3c pass.
+- **r3d2** (the FAQ): each of faq.md's 629 entries is its own file, `app/ui/faq/<NNN>-<topic>/<NNNN>-<question>.md` (topic line in
+  `topic.md`), put together by `app/ui/faq-source.php` (`tv_faq_markdown`) for faq.php, the admin's find and `AdrCheck::faq`; faq.md keeps
+  only its format note, and an entry still added there is read after the files (a question already in a file is skipped). Anchors and
+  answers identical (`tools/faq-tests/faq_split_test.php`). New entries: #284's (an admin link that can't open) and "Where do FAQ entries
+  go?"; "Who closes a ticket" reworded for r3d1. Docs: `faq_split.py` (split / assemble / new), the zip check blocks a new entry in
+  faq.md and counts a question in a live entry file as kept, audit.py and reach.py read the files, send.py refuses a zip over 400 files,
+  R16 and the playbook updated, triage.py's brief. "Suggest a change to 0161 §7" recorded on #2035 (move 14064).
+  Sent as faq-entries-2035-r3d2.zip (653 files): **not taken** (the site takes at most 400), withdrawn; sent again in two parts:
+  r3d2a (#630, the reader + 3 topics, Live 21:55 UTC, Sync db78e4f, 355/355 byte-match) and r3d2b (#631, the other 10 topics + the
+  readers, Live 22:11 UTC, Sync ee04794, 298/298 byte-match). https://traversence.com/faq.php shows 631 questions; anchors kept.
+
+## Next (3e)
+
+1. Check #113 closed on live (the drain or its next record; its Done names legal-texts-113b.zip) and #747/#748 show their condition.
+2. Start the next deliver run (groups 1): faq.md no longer serialises deliveries once r3d2b is live.
+
 ## (kept) The CEO's brief for 3c
 ### Next release (3c): the deciding PM owns Confirmation for every ticket (the CEO, 2026-12-16 18:59 and 19:17 UTC)
 
@@ -161,6 +185,10 @@ events; the PM closes it on its verifier's pass.
 4. TeamRunner's $0 stage steps (gate, stall, sequence) are still on: decide with the CEO whether they go off with the delivery run.
 
 ## What the system learned
+
+- A release carries at most 400 files (Releases::MAX_FILES): a bigger zip passes send.py and the merge, then the site says "not taken". send.py now refuses it; split into parts, each naming the next in "more".
+- A verifier's record is free text: read the words it uses in any case ("release #617"), and find a ticket's release by its records (its rel, its release.json's ticket), not one phrase.
+- PHP's \\R without /u splits a UTF-8 character at its 0x85 byte: split text by \\r\\n|\\n|\\r when lines are put back together.
 
 - A ticket's stage isn't proof of where its work is: a session can ship a release that names a ticket and never move it (#2029 sat at
   Planning with #604 live and verified). Confirmation reads the evidence (the release's own ticket, its byte check, the verifier's
