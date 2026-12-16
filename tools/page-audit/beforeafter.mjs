@@ -126,12 +126,24 @@ export async function extra(p, size) {
     const totals = [...text.matchAll(/\b\d+\s*[–-]\s*\d+\s+of\s+([\d,]+)/g)].map(m => +m[1].replace(/,/g, ''));
     const cardsN = document.querySelectorAll('.card, .ak-card, .tv-card, article').length, rowsN = document.querySelectorAll('tbody tr').length, pins = document.querySelectorAll('.leaflet-marker-icon, [data-pin]').length;
     // overlap between controls and cards that aren't one inside the other
-    const boxes = ctl.slice(0, 200).map(el => [el, el.getBoundingClientRect()]);
+    // #748 (2026-12-16, the overlap geometry in run 49886004450's log): a control is measured where it's drawn. A closed
+    // flyout's items (the side menu's sections, at x 349 or 259 on every admin page) keep their boxes while an ancestor hides
+    // them (opacity 0) or clips them (overflow), so they were counted as drawn over whatever control sat under them: on every
+    // admin page alike, and as "new" on a page whose first controls land there (/admin/config/branding). Each box is cut to
+    // its ancestors' clip, and one hidden by an ancestor (opacity 0, visibility) isn't measured.
+    const drawn = el => { let q = el.getBoundingClientRect(); let L = q.left, T = q.top, R = q.right, B = q.bottom;
+      for (let x = el.parentElement; x && x !== document.documentElement; x = x.parentElement) { const cs = getComputedStyle(x);
+        if (+cs.opacity === 0 || cs.visibility === 'hidden' || cs.display === 'none') return null;
+        if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || (cs.clipPath && cs.clipPath !== 'none')) { const c = x.getBoundingClientRect();
+          if (cs.overflowX !== 'visible') { L = Math.max(L, c.left); R = Math.min(R, c.right); } if (cs.overflowY !== 'visible') { T = Math.max(T, c.top); B = Math.min(B, c.bottom); }
+          if (R - L <= 0 || B - T <= 0) return null; } }
+      return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T }; };
+    const boxes = ctl.slice(0, 200).map(el => [el, drawn(el)]).filter(x => x[1]);
     const over = [], overDiag = [];
     for (let i = 0; i < boxes.length && over.length < 5; i++) for (let j = i + 1; j < boxes.length && over.length < 5; j++) {
       const [a, ra] = boxes[i], [b, rb] = boxes[j]; if (a.contains(b) || b.contains(a) || (a.closest(REC) && b.closest(REC))) continue;   // two controls in records: their data
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (w > 4 && h > 4) { over.push(name(a) + ' × ' + name(b)); overDiag.push({ a: name(a), b: name(b), ra: [ra.left, ra.top, ra.width, ra.height].map(Math.round), rb: [rb.left, rb.top, rb.width, rb.height].map(Math.round), pa: getComputedStyle(a).position, pb: getComputedStyle(b).position, ina: !!a.closest('#ta-rail, nav'), inb: !!b.closest('#ta-rail, nav') }); }
+      if (w > 4 && h > 4) { over.push(name(a) + ' × ' + name(b)); overDiag.push({ a: name(a), b: name(b), ra: [ra.left, ra.top, ra.width, ra.height].map(Math.round), rb: [rb.left, rb.top, rb.width, rb.height].map(Math.round), pa: getComputedStyle(a).position, pb: getComputedStyle(b).position, ina: !!a.closest('#ta-rail, nav'), inb: !!b.closest('#ta-rail, nav'), up: (el => { const o = []; for (let x = el.parentElement; x && x !== document.body && o.length < 8; x = x.parentElement) { const cs = getComputedStyle(x); o.push([x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + (x.classList[0] ? '.' + x.classList[0] : ''), cs.position, cs.opacity, cs.overflowY, cs.transform === 'none' ? '' : cs.transform.slice(0, 30), cs.zIndex].join(' ')); } return o; })(a), top: (() => { const t = document.elementFromPoint((Math.max(ra.left, rb.left) + Math.min(ra.right, rb.right)) / 2, (Math.max(ra.top, rb.top) + Math.min(ra.bottom, rb.bottom)) / 2); return t ? t.tagName.toLowerCase() + (t.id ? '#' + t.id : '') + (t.classList[0] ? '.' + t.classList[0] : '') : ''; })() }); }
     }
     // #748 (the CEO, 2026-12-16): each overlap's geometry, printed to the job log (no artifact needed): both boxes, the
     // scroll, the window, the side rail's box and position, the work area's box
