@@ -1,0 +1,54 @@
+{
+    "id": 607,
+    "title": "Work keeps moving while Claude's subscription is held: the planning and review steps go by the Batch API, the rest wait Delayed with their start time",
+    "why": "Jason, 2026-12-16 (CEO session, move 13470): \"If sessions are required, but not available how do we keep working on non-session required work?\" When Claude's subscription refused a call (UsageMeter::hold), every task-call kind waited (UsageMeter::capacityWhy ignores the kind): 0 calls 11:32-14:30 UTC with 166 Building tickets ready, while the prepaid API credit sat unused. decisions/0183 note 8: the plan's usage and the API balance are separate pools. Now (TaskCall::start): while the plan's pool is short, a step that needs no session (UsageMeter::BATCH_KINDS: scope, the PM's step with the ADR manager's check; approve, the tier's review or answer) goes as one batch on the API credit (BatchRun::submitTask, the same cap, #2033 hold, balance floor and ledger), its brief plus decisions/index.md and the decisions it cites; the call is a call as any other (the ticket's session names it; its record 'Called a task session (<kind>, call <call>) by the Batch lane'); when the batch ends (BatchRun::finish) its answer is applied as the call's own records (goal, Done when, decisions, its question, its verdict or answer) and its outcome, read by outcome() as any call's; the lost-call sweep leaves it to its batch and a batch that ends with no answer ends the call failed (batchLost). Apply, verify and the other session steps stay Delayed, their ticket line naming the reset they wait for. When the Batch API is short too (its usage hold), the step is Delayed with that one line and one incident, not one a try. When the hold passes, everything goes by session as before. No data changed, no migration. Rebuilt on the live copy after #2034 (batch-cache-2034.zip): finish() also carries #2034's agreed lines (1-hour cache writes priced, the answers' cache fields, cost.json's cache share and the result note's cache line).",
+    "proposals": "",
+    "zip": "batch-lane-2032.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "bda67a83a7f4c5799055e3f1c3c889a8e225b09adef3d1c3960eaaff4e38b6da",
+            "size": 540491,
+            "live_was": "6c7d5f50665df034043915d630220d95950af14d531a0d4a58b04d860742fd22"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "d52635a2e2e01564c8728702fc8f4defa0184207de86cc8800546a4053b907a3",
+            "size": 57197,
+            "live_was": "974a353bd1ccbd6330d6b401a0f8d018782fbbfda1f6f21d90c3f3e485bae6b7"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "9eb87971db7e4faa8f9eac4a1ed1e1bf50273624f0920ff56bfd0d0628780115",
+            "size": 265683,
+            "live_was": "fad151348cbfaed151b2794dbf5c6fca2fe539a851765c5d3d5a4d8732a5d787"
+        },
+        "app/lib/UsageMeter.php": {
+            "sha": "875c9687982bd2661db19dcd6ab7b30f06513cb291b95df7bbee635614f84b36",
+            "size": 19075,
+            "live_was": "1fe326d0ea4326316235b3833a857e3d00f41476a5a190c77f7992d20898bf5d"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "36cf4d1bebf74611cd12a2772cc9fbdd05211f9ad860753e26cb59dbb5d37da3",
+            "size": 57829,
+            "live_was": "7021c4d7b03d3b4735a646ce93071938cd9527a431c46325c373f479d5008688"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T16:17:24+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-lane-2032.zip: 5 files."
+        }
+    ]
+}
