@@ -49,8 +49,9 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // job_runs only: never a table of people's details; the Control Board session, 2026-11-24, for the audit clock's runs)
   // the search may instead be up to 8 row ids ("35237,35160"), or text keys as kind:number ("cluster:12,town:66"; a guide's
   // place_key, gate 3's measure, 2026-11-27): each row whole (action=row)
-  rows: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) && !/user|member|staff|contact|client|order|payment|vault|message|mail/.test(TABLE) && /^[A-Za-z0-9_ :.,-]{0,60}$/.test(Q)
-    ? (/^(\d+|[a-z]{1,12}:\d{1,9}|_[a-z]{1,12})(,(\d+|[a-z]{1,12}:\d{1,9}|_[a-z]{1,12})){0,7}$/.test(Q) ? Q.split(',').map((id) => `/admin/api/data.php?action=row&table=${TABLE}&id=${encodeURIComponent(id)}`) : [1, 2, 3, 4].map((pg) => `/admin/api/data.php?action=rows&table=${TABLE}&q=${encodeURIComponent(Q)}&sort=id&dir=desc&page=${pg}`)) : null),   // up to 100 rows, four pages of 25 (Jason, 2026-12-02: #42's read-only audit)
+  // or one column's exact value as column=value ("task_id=113", #2035 r3e: a ticket's steps, which no text search finds): the rows' ids
+  rows: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) && !/user|member|staff|contact|client|order|payment|vault|message|mail/.test(TABLE) && /^[A-Za-z0-9_ :.,=-]{0,60}$/.test(Q)
+    ? (/^[a-z_]{1,40}=[A-Za-z0-9_:.-]{1,40}$/.test(Q) ? [1, 2, 3, 4].map((pg) => `/admin/api/data.php?action=rows&table=${TABLE}&f[${Q.split('=')[0]}]=${encodeURIComponent(Q.split('=')[1])}&sort=id&dir=desc&page=${pg}`) : /^(\d+|[a-z]{1,12}:\d{1,9}|_[a-z]{1,12})(,(\d+|[a-z]{1,12}:\d{1,9}|_[a-z]{1,12})){0,7}$/.test(Q) ? Q.split(',').map((id) => `/admin/api/data.php?action=row&table=${TABLE}&id=${encodeURIComponent(id)}`) : [1, 2, 3, 4].map((pg) => `/admin/api/data.php?action=rows&table=${TABLE}&q=${encodeURIComponent(Q)}&sort=id&dir=desc&page=${pg}`)) : null),   // up to 100 rows, four pages of 25 (Jason, 2026-12-02: #42's read-only audit)
   // queue (the Builder, 2026-12-02, ticket "The Work queue back under control"): the board's Work queue, each open ticket's
   // whole row through the admin's data API (GET only), and the release records' names and states, as queue.json
   queue: () => ['/admin/config/control'],
