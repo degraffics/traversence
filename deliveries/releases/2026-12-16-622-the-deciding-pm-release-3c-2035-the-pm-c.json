@@ -1,0 +1,49 @@
+{
+    "id": 622,
+    "title": "The deciding PM, release 3c (#2035): the PM closes any ticket to Done on a live, byte-checked release and a passing verifier; a verify waiting on an event is a ",
+    "why": "#2035 release 3c, the CEO's item 0 (2026-12-16 18:59 and 19:17 UTC): the PM owns Confirmation for every ticket, not only those it delivered. With pm_task_calls off, only a PM-delivered ticket's verify call could close it, so a ticket shipped by a session (#2029: release #604 Live, its verifier's pass, move 13977) sat at Confirmation for good. (1) DecidingPm::confirmOne: a ticket at Confirmation whose release is Live and byte-checked by the site (its byte-check record, or ReleaseWatch's state) and whose latest verifier record since Confirmation passes ('Verify: pass', role verifier), with no failed verify call after it and every step confirmed, is closed to Done, said on the ticket with its Undo (queue.py pm <id> unconfirm: open at Confirmation again; the same record never closes it again). It runs on the record's own event (TaskCall::onRecord: a verifier's record or a byte check) and on the queue drain as its backstop (DecidingPm::resume), never a timer (R38). (2) 'Verify: waits on: <event>' (#2032, #2034) is a condition on the ticket, said once; TeamRunner::stallFor never calls it a stall. A failing verify, a release not yet Live or not byte-checked, or an open step: not closed, said once each. Quiet records only (DecidingPm::note): no Team step, PM event or task call starts from them. No data change, no migration. Undo: the release rolls back on the Releases page; each Done: queue.py pm <id> unconfirm.",
+    "proposals": "",
+    "zip": "deciding-pm-2035-r3c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "8693816e6dec4af00f79c44390a3e3356b126898eb641dc34a022f1d21e03e55",
+            "size": 549581,
+            "live_was": "35b12c7e238a77b428a67359e446b48e1f7f4d258b49ff3f14ef63f3e43fb6e2"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "570eb7e4ed967e2d48dfdfbdb6de836dbbd0c584063f6325269781d451be17e9",
+            "size": 275884,
+            "live_was": "d842ccf4f3cd411632420ed1acc33ae44aee7e441f7fa1c63c68298abcef44ca"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "d77dc299c1c8d5878598161a27d5823ed6d05842edfe941ecb3fa2561210218b",
+            "size": 267537,
+            "live_was": "39207ef04734110c4c17a50bd29ffe9a51e1c5d2563c15ff76e43a1d9178d924"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "bcca819f9ef9442586938ce0c24db08f2f0a1ebf7443705c0b957609fe376e37",
+            "size": 47792,
+            "live_was": "912c6651e9b750a8e29d92e413d97308442da1fe3b1478f991ae47840b7b9a90"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T19:59:42+00:00",
+            "by": 0,
+            "msg": "Uploaded deciding-pm-2035-r3c.zip: 4 files."
+        }
+    ]
+}
