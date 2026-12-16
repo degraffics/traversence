@@ -11,10 +11,29 @@ name: PM run (the deciding PM)
 #             recorded on its ticket), the run's files on main under research/ai-results/2035-triage/, its line and cost on #2035.
 #             Undo: queue.py undo-review 2035 triage-2035-<run id>
 # A ticket a run decided is skipped by the next (its verdicts on main). Started by hand or by the CEO (Run workflow, or the API's
-# workflow dispatch); the site may send repository_dispatch pm-run later (Part 2).
+# workflow dispatch), or by the site's repository_dispatch pm-run (DecidingPm::resume, when a run that waited for capacity may go).
+# Release 2 (Part 2), mode deliver: the Do tickets, one group at a time (one release at a time, R10), the most urgent first:
+#   read      capacity first (health.php's claude_capacity: UsageMeter::capacityWhy, #2032; never bypassed): when short, the run's wait
+#             is recorded on #2035 as a state (DecidingPm::WAIT) and the site starts the run again on the event that frees it; then
+#             the open queue, and the Do groups ready to deliver (triage.py do-groups: scope and Done when checked, not delivered yet)
+#   deliver   per group: the PM's plan on each ticket (DecidingPm::DELIVER, stage Building), the builder call within this run
+#             (triage.py deliver-brief: the release path as any build, send.py --team-ticket), land.py lands it on main, the result
+#             and its cost on each ticket and on #2035. What follows starts on its own event, never a timer (R38): the staging
+#             reviews agentGate finds due (the Design reviewer only if a visitor sees it, the Tier 4 executive only if high-risk) and the
+#             verifier after Live and the byte check (TaskCall::onLive), both allowed for a delivered ticket while the stage dispatch is off.
+#   Undo: a release's own Undo on the site; the plan record stays as History.
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'triage (Part 1) or deliver (Part 2: the Do tickets to live)'
+        default: 'triage'
+      tickets:
+        description: 'deliver: only these Do tickets (12,34); empty takes the most urgent ready group'
+        default: ''
+      groups:
+        description: 'deliver: how many groups this run delivers, one after another'
+        default: '1'
       size:
         description: 'Tickets per PM call'
         default: '30'
@@ -34,19 +53,46 @@ env:
   SIZE: ${{ github.event.inputs.size || github.event.client_payload.size || '30' }}
   BATCHES: ${{ github.event.inputs.batches || github.event.client_payload.batches || '2' }}
   PER_LANE: ${{ github.event.inputs.per_lane || github.event.client_payload.per_lane || '4' }}
+  MODE: ${{ github.event.inputs.mode || github.event.client_payload.mode || 'triage' }}
+  TICKETS: ${{ github.event.inputs.tickets || github.event.client_payload.tickets || '' }}
+  GROUPS: ${{ github.event.inputs.groups || github.event.client_payload.groups || '1' }}
 jobs:
   read:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
-      contents: read
+      contents: write          # a capacity wait is a record on #2035 (queue.py)
+      actions: write           # and queue-ping is asked at once (R38)
     outputs:
       matrix: ${{ steps.b.outputs.matrix }}
       n: ${{ steps.b.outputs.n }}
       tickets: ${{ steps.b.outputs.tickets }}
+      gmatrix: ${{ steps.g.outputs.matrix }}
+      gn: ${{ steps.g.outputs.n }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # #2032 (the CEO, 2026-12-16 15:37 UTC, Jason's own request): the run's calls go through the same capacity check as task calls.
+      # Short: the wait is a state on #2035 (never a new ticket), and the site asks this workflow again once capacity is back.
+      - id: cap
+        name: Capacity first (health.php's claude_capacity)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+        run: |
+          for wait in 0 30 90; do sleep $wait; curl -sf --max-time 30 https://traversence.com/api/health.php -o health.json && break; done
+          python3 tools/pm-run/triage.py capacity health.json | tee cap.txt
+          ok=$(sed -n 's/^ok=//p' cap.txt); why=$(sed -n 's/^why=//p' cap.txt)
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ "$ok" != "1" ]; then
+            git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode $MODE, run ${{ github.run_id }}: $why. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+            echo "::notice::capacity is short, so this run waits: $why"
+          fi
       - name: The open queue, read once as the test Executive (read-only)
+        if: steps.cap.outputs.ok == '1'
         env:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
@@ -62,15 +108,27 @@ jobs:
           exit 1
       - id: b
         name: Batches of like tickets, those not yet triaged
+        if: steps.cap.outputs.ok == '1' && env.MODE == 'triage'
         run: python3 tools/pm-run/triage.py batches live-read/queue.json --out batches --size "$SIZE" --max "$BATCHES" --done research/ai-results/2035-triage >> "$GITHUB_OUTPUT"
+      - id: g
+        name: The Do groups ready to deliver
+        if: steps.cap.outputs.ok == '1' && env.MODE == 'deliver'
+        run: python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --max "$GROUPS" --tickets "$TICKETS" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: steps.b.outputs.n != '' && steps.b.outputs.n != '0'
         with:
           name: batches
           path: batches/
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: steps.g.outputs.n != '' && steps.g.outputs.n != '0'
+        with:
+          name: groups
+          path: groups/
+          retention-days: 3
   triage:
     needs: read
-    if: needs.read.outputs.n != '0'
+    if: needs.read.outputs.n != '0' && needs.read.outputs.n != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -118,7 +176,7 @@ jobs:
           retention-days: 3
   review:
     needs: [read, triage]
-    if: always() && needs.read.outputs.n != '0'
+    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -167,7 +225,7 @@ jobs:
           retention-days: 3
   apply:
     needs: [read, triage, review]
-    if: always() && needs.read.outputs.n != '0' && needs.review.result == 'success'
+    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -227,3 +285,115 @@ jobs:
           python3 tools/page-audit/queue.py apply-review 2035 "research/ai-results/2035-triage/apply-${{ github.run_id }}.json"
           python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }} sent to the site as $KEY: $line; cost \$$cost (the PM's and the executives' calls). Tier 5 for the CEO: $(python3 -c "import json; print(', '.join('#%d' % t['id'] for t in json.load(open('$RUN/summary.json'))['tier5']) or 'none')"). Undo: queue.py undo-review 2035 $KEY"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || echo "::warning::queue-ping not asked; its 10-minute run applies the moves"
+  deliver:
+    # Part 2: one group a job, one after another (one release at a time, R10; max-parallel 1)
+    needs: read
+    if: needs.read.outputs.gn != '' && needs.read.outputs.gn != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        g: ${{ fromJSON(needs.read.outputs.gmatrix) }}
+    permissions:
+      contents: write
+      id-token: write
+      actions: write          # land.py asks release-ping.yml directly; queue-ping at once (R38)
+      pull-requests: write    # land.py merges the call's PR
+    env:
+      QUEUE_AS: Builder (pm-run ${{ github.run_id }}, group ${{ matrix.g }})
+      AS: Builder (pm-run ${{ github.run_id }}, group ${{ matrix.g }})
+      PM_AS: Project Manager (pm-run ${{ github.run_id }})
+      KIND: apply
+      CALL: pm-${{ github.run_id }}-${{ matrix.g }}
+      GH_TOKEN: ${{ github.token }}
+      BENCH_DB_HOST: 127.0.0.1
+      BENCH_DB_NAME: lv_main
+      BENCH_DB_USER: tv
+      BENCH_DB_PASS: tv
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: tv
+      DB_PASSWORD: tv
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: lv_main
+          MARIADB_USER: tv
+          MARIADB_PASSWORD: tv
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v6
+        with:
+          repository: degraffics/traverse-3way-sync
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: traverse-3way-sync
+      - uses: actions/download-artifact@v4
+        with:
+          name: groups
+          path: groups
+      - run: |
+          git config --global user.name "PM run"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
+          python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || true
+      # capacity again just before the call (a group after the first may meet a hold the read didn't)
+      - id: cap
+        run: |
+          curl -sf --max-time 30 https://traversence.com/api/health.php -o health.json || true
+          python3 tools/pm-run/triage.py capacity health.json | tee -a "$GITHUB_OUTPUT"
+      - id: plan
+        name: The PM's plan on each ticket (DecidingPm::DELIVER), stage Building
+        if: steps.cap.outputs.ok == '1'
+        run: |
+          G=groups/g${{ matrix.g }}.json
+          ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))")
+          line=$(python3 -c "import json; g=json.load(open('$G')); print('group \"%s\", %s, team: %s%s' % (g['group'], g['priority'], ', '.join(g['team']), (' (Tier 4: ' + g['tier4_exec'] + ')') if g.get('tier4_exec') else ''))")
+          for i in $ids; do
+            python3 tools/page-audit/queue.py stage "$i" building --as "$PM_AS" || true
+            python3 tools/page-audit/queue.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events."
+          done
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "lead=${ids%% *}" >> "$GITHUB_OUTPUT"
+          { echo 'text<<EOF_DELIVER_2035'; python3 tools/pm-run/triage.py deliver-brief "$G" --key "${{ github.run_id }}"; echo 'EOF_DELIVER_2035'; } >> "$GITHUB_OUTPUT"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+      - id: claude
+        if: steps.cap.outputs.ok == '1'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ steps.plan.outputs.text }}
+          claude_args: --max-turns 120 --model sonnet --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
+      - id: land
+        name: Land the release on main
+        if: always() && steps.claude.outcome != 'skipped'
+        run: python3 tools/pm-task/land.py --from-call || true
+      - name: The result on each ticket and on #2035, with its cost
+        if: always()
+        run: |
+          ids="${{ steps.plan.outputs.ids }}"
+          if [ "${{ steps.cap.outputs.ok }}" != "1" ]; then
+            python3 tools/page-audit/queue.py record 2035 decision --as "$PM_AS" --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} group ${{ matrix.g }}: ${{ steps.cap.outputs.why }}. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            exit 0
+          fi
+          python3 tools/pm-run/triage.py result "${{ steps.claude.outputs.execution_file }}" > res.txt || echo "status=failed" > res.txt
+          st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
+          cost=$(python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//')
+          for i in $ids; do
+            python3 tools/page-audit/queue.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $st · $line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done
+          python3 tools/page-audit/queue.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${{ matrix.g }} (#${ids// /, #}): $st · $line; cost \$$cost"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+      - name: Keep the call's steps with the run for one day
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm-deliver-${{ matrix.g }}
+          path: ${{ steps.claude.outputs.execution_file }}
+          retention-days: 1
+          if-no-files-found: ignore
