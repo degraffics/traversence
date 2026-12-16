@@ -1,0 +1,39 @@
+{
+    "id": 603,
+    "title": "The Work queue's cleanup: guard-rail tickets into the ticket they name, the Unstick and privacy-check loop into its real ticket, the empty proving set's hold li",
+    "why": "Jason, 2026-12-16 ~14:15 UTC: \"Yes, queue the cleanup release\" (#2030, urgent). The open queue (1,052 at 14:04 UTC) was about 70% machine-made: 663 \"Guard rail: #N past its Plan/Escalated/Build time\" tickets (one per slow ticket), ~72 Unstick and Privacy-and-0066 tickets about each other, and 791 tickets still \"Paused for Proving set\" though releases/proving-set.json lists none since #1126's switch (2026-12-13). New: QueueReview::cleanQueue, run by one queue move (queue.py clean 2030; GaugeTasks::fromGit's clean_queue, never a task call's). The tables are copied first (DbCopies, decisions/0162), then: (1) each open past-its-time guard-rail ticket Consolidated into the ticket it names (followed through that ticket's consolidations, and a guard's own guard to its ticket), where the lateness stays as History (\"Task #N replaces #G (Guard rail: …)\"); its ticket closed or gone: retired as History, never deleted (Jason, 2026-12-09); (2) each open Unstick or privacy-check ticket as #1126 r2's backlog clean does it (backlogPlan), its root resolved the same way; (3) while releases/proving-set.json lists no ticket, every ticket under the proving set's review, or with it waiting, back from review. A ticket with a release in flight or in the draft loop is kept (exempt()). Each step is a control_queue_apply row (clean-2030) with the row before; its open proposals and asks answered with the reason (clearClosed). Resumable: a run past 200 s stops and says how many are left; the next move goes on. The counts before and after go on #2030. Undo: queue.py undo-review 2030 clean-2030 (undoApply: every ticket back as it stood). The code that makes these tickets (FlowGuard and the guards, Unstick, the 0066 check) is #2031's, not touched here. No migration.",
+    "proposals": "",
+    "zip": "queue-cleanup-2030.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "a51bfe899b1ea194f8f66c831a12b96cca5caf42887af9b98cdf93936d5bcdc1",
+            "size": 123365,
+            "live_was": "2ca2e58cda301b0997b733c66bdc7c7a943a6ec6335ffbc1a41cf052197f9613"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "e49deec76393c8db1cd86311e4b719dc03a5a9c528d1102ea1de5df051a4a41e",
+            "size": 105521,
+            "live_was": "f9ea8b975a9e89d42029ade665dad5c05c316aa696d5964510c93b1f6c600fd0"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T15:14:46+00:00",
+            "by": 0,
+            "msg": "Uploaded queue-cleanup-2030.zip: 2 files."
+        }
+    ]
+}
