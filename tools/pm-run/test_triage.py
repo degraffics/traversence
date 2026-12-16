@@ -301,3 +301,4 @@ def test_do_groups_take_a_delivery_without_a_release_again():
         gs, skipped = T.do_groups(q, done, most=0)
         g7 = [t for g in gs for t in g['tickets'] if t['id'] == 7]
         assert g7 and 'held files' in g7[0]['retake'] and 'delivered already' not in skipped
+        assert T.retake_by({'history': [['t', 'Builder (pm-run 49863476884, group 000)', 'Task #199 · Builder (pm-run 49863476884, group 000) result: PM delivery run 49863476884: question · x']]}) == ['Builder (pm-run 49863476884, group 000)']
