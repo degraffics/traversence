@@ -1,17 +1,17 @@
 {
     "id": 633,
-    "title": "The deciding PM, release 3e (#2035): a pre-build sketch step confirmed by its recorded mockup; a delivered ticket left at Planning goes to Confirmation for its ",
+    "title": "The deciding PM, release 3e (#2035): a pre-build sketch step confirmed by its recorded mockup; a delivered ticket left at Planning goes to Confirmation for its",
     "why": "Item 0 of the CEO's 3e brief: #113 stayed open after #629 (confirm by records) went live. Live record 26613 (21:45 UTC): 'its verifier passed it (record 26589) and release #617 is Live and byte-checked; it closes once its 1 open step is confirmed': step 151, the Public UI/UX Designers' pre-build 'Draw the flow screen by screen ... before it's built', which nobody confirms after the build though its mockups were recorded. #199 (#628) and #284 (#620), built and sent by deliver runs, sat at Planning: the system's stage moves start at Building and a verify call is refused before Implementation (#369), so no verify started and nothing could confirm them. (1) DecidingPm::sketchSteps: an open pre-build sketch step is confirmed by the ticket's latest recorded mockup once its release is Live (not a step whose confirm asks a Tier 4 review; not without a mockup), said on the ticket with its evidence. (2) DecidingPm::deliveredLive / advanceDelivered: a PM-delivered ticket at Planning whose own release went Live after its delivery and is byte-checked moves to Confirmation (its History and a note, with Undo via queue.py pm <id> unconfirm, never moved again on that release) and its verify starts (TaskCall::onLive), on the byte check's event (onRecord) with the drain's joins() as backstop. (3) The FAQ's 'Who closes a ticket' entry says both.",
     "proposals": "",
     "zip": "deciding-pm-2035-r3e.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "approved",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
+    "plan_at": "2026-12-16 22:55:07",
     "staged_at": null,
     "vetted_at": null,
     "live_at": null,
@@ -34,6 +34,26 @@
             "at": "2026-12-16T22:50:33+00:00",
             "by": 0,
             "msg": "Uploaded deciding-pm-2035-r3e.zip: 2 files."
+        },
+        {
+            "at": "2026-12-16T22:50:34+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/deciding-pm-2035-r3e.zip (git b743aae7af)."
+        },
+        {
+            "at": "2026-12-16T22:50:35+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-16T22:51:48+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 22:50 UTC: https://github.com/degraffics/traversence/actions/runs/49925122012."
+        },
+        {
+            "at": "2026-12-16T22:55:07+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
         }
     ]
 }
