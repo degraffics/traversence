@@ -43,16 +43,39 @@ $ok($fl === ['late' => '', 'stalled' => ''], 'closed: no flags');
 // Waiting on…
 $w = fn (array $r, array $c = []) => QueueTruth::waitingOn($t($r), $c);
 $ok(($w(['ticket' => 'resolution', 'stage' => 'waiting'])[0] ?? '') === 'jason', 'a Resolution waiting: waiting on Jason');
-$ok(($w([], ['hold' => 'Still missing: a goal · Tier 5: a Founder ruling first (decisions/0180 §3)'])[0] ?? '') === 'jason', 'a Tier 5 hold: waiting on Jason');
+$ok(($w([], ['hold' => 'Still missing: a goal · Tier 5: a Founder ruling first (decisions/0180 §3)'])[0] ?? '') === 'escalated', 'a Tier 5 hold with no brief: escalated to the ADR manager and the CEO, never "Waiting on Jason" (#186, R20)');
 $ok(($w([], ['hold' => 'Tier 4 review: it touches Privacy, so an executive reviews it first'])[0] ?? '') === 'approval', 'a Tier 4 hold: waiting on approval');
 $ok(($w([], ['approval' => 'the COO'])[1] ?? '') === 'Waiting on approval: the COO', 'an approval asked: named');
-$ok(($w([], ['design' => [['name' => 'UI/UX Manager']]])[1] ?? '') === 'Waiting on design: UI/UX Manager', 'design due: named');
+$ok(($w([], ['design' => [['name' => 'UI/UX Manager'], 'pm' => false]])[1] ?? '') === 'Waiting on design: UI/UX Manager' || ($w([], ['design' => [['name' => 'UI/UX Manager']], 'pm' => false])[1] ?? '') === 'Waiting on design: UI/UX Manager', 'design due: named (the stage dispatch on)');
+$ok($w([], ['design' => [['name' => 'UI/UX Manager']], 'pm' => true]) === null && $w([], ['gate' => ['a goal'], 'pm' => true]) === null, 'the deciding PM on (#2035): the retired design and scope waits aren\'t shown (#186)');
 $ok(($w(['stage' => 'building'], ['batch' => 'msgbatch_1'])[0] ?? '') === 'batch', 'a batch with no answer: waiting on a batch answer');
 $ok(($w(['stage' => 'building'], ['help' => ['Help request: which table?']])[1] ?? '') === 'Waiting on a help request: which table?', 'an open help request: named');
-$ok(($w([], ['gate' => ['a goal', 'Done when']])[1] ?? '') === 'Waiting on its scope: a goal, Done when', 'its scope gap, read now');
+$ok(($w([], ['gate' => ['a goal', 'Done when'], 'pm' => false])[1] ?? '') === 'Waiting on its scope: a goal, Done when', 'its scope gap, read now (the stage dispatch on)');
 $ok($w([], ['hold' => 'Still missing: a goal', 'gate' => []]) === null, 'a stored "Still missing…" whose gap is filled no longer shows (move 1123)');
 $ok($w(['stage' => 'hold'], ['gate' => ['a goal']]) === null && $w(['cleared_at' => $ago(5)], ['gate' => ['a goal']]) === null, 'on hold or closed: waits on nothing');
 $ok(($w([], ['hold' => 'Guard STOP: paused'])[0] ?? '') === 'pipeline', 'the guard STOP: waiting on the release pipeline');
+
+// #186: each condition in plain words (decisions/0183's note of 2026-12-12 §3)
+$pmOff = ['on' => false, 'wait' => null, 'delivered' => []];
+$pmOn = ['on' => true, 'wait' => null, 'delivered' => [21 => ['at' => '2026-12-16 18:00:00', 'st' => '', 'line' => ''], 22 => ['at' => '2026-12-16 17:00:00', 'st' => 'failed', 'line' => 'the call ended with no RESULT line'], 23 => ['at' => '2026-12-16 17:00:00', 'st' => 'question', 'line' => 'which table?']]];
+$cd = fn (array $r, array $pm) => QueueTruth::condition($t($r), $pm);
+$x = $cd(['ticket' => 'resolution', 'stage' => 'waiting', 'state' => 'waiting'], $pmOn); $ok($x['k'] === 'waiting' && $x['word'] === 'Waiting on Jason', 'a Resolution waiting: Waiting on Jason (as Needs Founder)');
+$x = $cd(['state' => 'open', 'waiting_on' => ['escalated', 'Escalated: a Tier 5 question']], $pmOn); $ok($x['k'] === 'escalated' && $x['word'] === 'Escalated' && $x['until'] !== '', 'a Tier 5 hold with no brief: Escalated, until the ADR manager\'s verdict');
+$x = $cd(['state' => 'fixing', 'rel_now' => 'wq-186.zip', 'stage' => 'implementation'], $pmOn); $ok($x['k'] === 'progress' && str_contains($x['why'], 'wq-186.zip') && str_contains($x['until'], 'byte check'), 'a release in flight: In progress, until Live and the byte check');
+$x = $cd(['id' => 21, 'state' => 'open', 'stage' => 'building'], $pmOn); $ok($x['k'] === 'progress' && str_contains($x['why'], 'deciding PM'), 'the PM\'s delivery run on it: In progress');
+$x = $cd(['id' => 21, 'state' => 'open', 'stage' => 'building'], ['wait' => ['at' => '2026-12-16 18:10:00', 'mode' => 'deliver', 'why' => 'short']] + $pmOn); $ok($x['k'] === 'delayed' && str_contains($x['why'], 'capacity') && str_contains($x['until'], 'capacity frees'), 'its run waiting for capacity: Delayed: capacity, until capacity frees');
+$x = $cd(['id' => 22, 'state' => 'open', 'stage' => 'building'], $pmOn); $ok($x['k'] === 'delayed' && str_contains($x['why'], 'without a release (failed)'), 'its delivery run failed: Delayed, why named');
+$x = $cd(['id' => 23, 'state' => 'open', 'stage' => 'building'], $pmOn); $ok($x['k'] === 'waiting' && $x['word'] === 'Waiting on the PM' && str_contains($x['why'], 'which table?'), 'its build asked a question: Waiting on the PM, the question named');
+$x = $cd(['id' => 21, 'state' => 'open', 'stage' => 'building'], $pmOff); $ok($x['k'] === 'queued', 'the PM off: a delivery record doesn\'t count');
+$x = $cd(['state' => 'working', 'session' => 'Builder (session_01ABCDEFGHIJ)'], $pmOn); $ok($x['k'] === 'progress' && $x['why'] === 'Builder has it', 'a session has it: In progress, who');
+$x = $cd(['state' => 'review', 'review_why' => 'the queue review'], $pmOn); $ok($x['k'] === 'delayed' && str_contains($x['until'], 'back from review'), 'Under review: Delayed until it\'s back');
+$x = $cd(['state' => 'waiting', 'waiting_on' => ['approval', 'Waiting on approval: the COO']], $pmOn); $ok($x['k'] === 'waiting' && $x['word'] === 'Waiting on approval' && $x['why'] === 'the COO', 'an approval: Waiting on approval, who');
+$x = $cd(['state' => 'waiting', 'waiting_on' => ['help', 'Waiting on a help request: which table?']], $pmOn); $ok($x['k'] === 'escalated' && str_contains($x['why'], 'which table?') && str_contains($x['until'], 'Escalation done'), 'a help request: Escalated until "Escalation done" (0183 §7)');
+$x = $cd(['state' => 'waiting', 'waiting_on' => ['batch', 'Waiting on a batch answer: msgbatch_1']], $pmOn); $ok($x['k'] === 'delayed' && str_contains($x['why'], 'msgbatch_1'), 'a batch: Delayed on a named event');
+$x = $cd(['state' => 'waiting', 'waiting_on' => ['pipeline', 'Waiting on the release pipeline: Guard STOP: paused']], $pmOn); $ok($x['k'] === 'delayed' && str_contains($x['until'], 'guard lifts'), 'the guard STOP: Delayed until it lifts');
+$x = $cd(['state' => 'open', '_gate' => ['a goal', 'Done when', 'someone to have it (Take it)']], $pmOn); $ok($x['k'] === 'queued' && $x['why'] === 'next: the deciding PM\'s plan step sets a goal, Done when', 'the PM on, scope missing: Queued, its next step the PM\'s plan step (never "Waiting on its scope")');
+$x = $cd(['state' => 'hold', 'stage' => 'hold'], $pmOn); $ok($x['k'] === 'held', 'on hold: held, out of the order');
+$x = $cd(['state' => 'done', 'cleared_at' => $ago(5)], $pmOn); $ok($x['k'] === 'closed', 'closed: no condition');
 
 // the pick order
 $rows = [
@@ -98,4 +121,6 @@ $ok(str_contains($g, "'level', 'asked_by']))") , 'a PM task call can\'t set a le
 $ok(str_contains($qd, 'QueueTruth::stallCheck($pdo)') && str_contains($fm, "'founder.critical'"), 'a stalled Critical tells Jason (the drain), once per Critical');
 $ok(str_contains($cg, "\$c['open'] + \$c['working'] + \$c['waiting'] + \$c['hold'] + \$c['fixing']"), 'the gauge counts every open ticket; late is a flag on some');
 $ok(!str_contains($cc, "\$c['taken']") && str_contains($cc, "'Waiting on ' . (QueueTruth::WAIT_KINDS"), 'the page: no "taken" count; "Waiting on…" named');
+// #186: one ordering function for the table and the deciding PM
+$ok(str_contains($cc, "QueueTruth::sortKey(\$t, \$now,") && str_contains($cc, "function tv_cb_wq_ordered(") && str_contains($cc, "'order' => ['In order'"), 'the page numbers its In order fold by QueueTruth::sortKey (decisions/0183 §3)');
 exit($f ? 1 : 0);

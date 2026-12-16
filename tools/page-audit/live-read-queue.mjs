@@ -12,7 +12,8 @@ export async function readQueue(secs, get, deep) {
   const tickets = []; const seen = new Set(); const errors = [];
   // the sections as the live table has them now: its counts' keys (sec=counts), every one but done; else the names given
   const c = await get('/admin/api/config/wq?action=list&per=25&sec=counts');
-  const live = c && c.counts && typeof c.counts === 'object' ? Object.keys(c.counts).filter((k) => !k.startsWith('_') && !k.includes(':') && k !== 'done') : [];
+  // #186: 'order' (In order) repeats the four stage folds' tickets in the one order; each row's n is its place in it, kept as "order"
+  const live = c && c.counts && typeof c.counts === 'object' ? Object.keys(c.counts).filter((k) => !k.startsWith('_') && !k.includes(':') && k !== 'done' && k !== 'order') : [];
   if (live.length) secs = live;
   for (const sec of secs) {
     for (let page = 0; page < 80; page++) {
@@ -21,7 +22,8 @@ export async function readQueue(secs, get, deep) {
       for (const r of j.rows) {
         if (seen.has(r.id)) continue; seen.add(r.id);
         tickets.push({ id: +r.id, section: sec, title: r.title || '', stage: r.stage || '', role: (r.role && r.role.name) || '', area: r.area || '',
-          launch: r.launch || '', status: (r.status && r.status.word) || '', sub: r.sub || '', next: (r.next && (r.next.label || r.next.word)) || '' });
+          launch: r.launch || '', status: (r.status && r.status.word) || '', sub: r.sub || '', next: (r.next && (r.next.label || r.next.word)) || '',
+          order: r.n ?? null, condition: (r.cond && r.cond.k) || '' });   // #186: its place in the one order (QueueTruth::sortKey), its condition
       }
       if (j.rows.length < 25 || (j.total && tickets.filter((t) => t.section === sec).length >= j.total)) break;
     }

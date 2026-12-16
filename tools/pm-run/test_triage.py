@@ -155,6 +155,19 @@ def test_do_groups_ready_urgent_first_and_grouped():
         assert [[t['id'] for t in g['tickets']] for g in gs] == [[2]] and sk.get('only these tickets were asked')
 
 
+def test_do_groups_take_the_queues_one_order():
+    # #186: the queue's In order numbers (QueueTruth::sortKey on the site) decide the delivery order, never a second order here
+    with tempfile.TemporaryDirectory() as tmp:
+        done, q = _deliver_setup(tmp)
+        for t in q['tickets']:
+            t['order'] = {1: 2, 2: 7, 3: 9}.get(t['id'])
+        gs, _ = T.do_groups(q, done, most=0)
+        assert [[t['id'] for t in g['tickets']] for g in gs] == [[1, 2], [3]], 'the site\'s order first: #1 (2nd) before #3 (9th), P1 or not'
+        q['tickets'][0].pop('order'); q['tickets'][1].pop('order'); q['tickets'][2].pop('order')
+        gs, _ = T.do_groups(q, done, most=0)
+        assert [[t['id'] for t in g['tickets']] for g in gs] == [[3], [1, 2]], 'an older read with no order: the triage\'s priority, as before'
+
+
 def test_deliver_brief_names_the_release_path():
     with tempfile.TemporaryDirectory() as tmp:
         done, q = _deliver_setup(tmp)

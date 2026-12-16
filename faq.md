@@ -541,6 +541,21 @@ Since Dec 3, 2026, a ticket that changes a page is designed before it's built, a
 ### I'm on the Traversence team. What is a ticket's Thread, and who sees it?
 Since Dec 10, 2026, every ticket's page on the Work queue ends with its **Thread**: the staff's posts about the ticket and its **History** (added, edited, taken, moved, its release, done) in one list, oldest first, each with who and when, in the time zone it happened in. History lines are marked **History**. To add to it, write in **Post to the thread** (spell check is on) and press **Post**; your post shows in the Thread straight away and in the ticket's History too. An empty post isn't sent. A ticket that's done or withdrawn keeps its Thread to read, without the box. Only staff see the Thread. **Coming:** asking Claude from the Thread, starting the build from it, and a summary of a long thread.
 
+### I'm on the Traversence team. In what order is the Work queue worked, and what do In progress, Next up, Delayed and Escalated mean?
+
+Since Dec 16, 2026, the first fold under **Needs Founder** is **In order**: every open ticket in Planning, Building, Implementation and Confirmation, numbered 1, 2, 3… in the order the work is done. What's being worked on now comes first. Then come the rest in the queue's one order (decisions/0183 §3): a ticket the Founder expedited, then **Critical** (live harm), then **Urgent**, then **Due** by its date (overdue first), then **Routine**, oldest first. The deciding Project Manager takes its next delivery by the same numbers, so the list is the order the work is actually done in. Each row shows its number, its stage and its condition in plain words:
+
+- **In progress**: someone is on it now (the Project Manager's delivery run, a session or a release going live), with what and the event that ends it (for example "until Live and the byte check").
+- **Next up**: the next three tickets the Project Manager takes.
+- **Delayed**: it can't move yet, with why and until what event: capacity (the run starts again by itself when capacity frees), a Batch API answer, the release pipeline's guard, a paused review, or a delivery run that ended without a release.
+- **Waiting on…**: the person or role it needs: its approver, the Project Manager's answer to a build question, or **Jason** (only a ruling whose Decision Brief is complete and in **Needs Founder**).
+- **Escalated**: a help request, or a Tier 5 question the ADR manager is checking against the decisions first. Only a question no decision settles becomes a Decision Brief for Jason.
+- **Queued**: its turn hasn't come. When its scope or Done when is still missing, it says that the Project Manager's plan step writes them.
+
+The stage folds (Planning, Building, Implementation, Confirmation) are still there below, closed to begin with, each in the same order with the same numbers. **On hold** and stale tickets stay under **Stuck**, out of the order.
+
+Also on Dec 16, 2026, the queue cleared the stale conditions left when the deciding Project Manager replaced the stage-by-stage task calls: their open questions and help requests (nothing would answer them), their claims, and Tier 5 holds that the ADR manager found already settled by a decision or that the Founder has since ruled on. The tables were copied first, and the cleanup can be undone in one step.
+
 ### I'm on the Traversence team. What do the priority and the chips on a Work queue ticket mean?
 
 Every open ticket has one of four priority levels (since Dec 10, 2026). **Critical** is live harm, money or the site down: it starts at once, counts as stalled after an hour with no activity, and Jason is told. **Urgent** is for today and counts as stalled after four hours. **Due** is worked by its due date, overdue first. **Routine** is worked oldest first and rises as it waits. The Project Manager sets a level on every new ticket; you can change it with ✎ under **Priority** on the ticket's page, where each level says what it means.
