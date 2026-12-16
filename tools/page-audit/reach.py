@@ -255,7 +255,7 @@ def for_release(mirror, zpath):
     # views in 33 minutes): only its page files decide where the look goes, never a library or endpoint it also changes, and
     # only the pages within NEAR steps of them; a file nearly every page loads (tv-ask.js, the shell) adds none of its pages
     # (its own pages, what the release names and the access pages are looked at). The access pages stay on every release.
-    own = ['/'] + (['/faq.php'] if 'app/ui/faq.md' in files else []) + [u for u in (page_url(f) for f in files) if u]
+    own = ['/'] + (['/faq.php'] if any(f == 'app/ui/faq.md' or f.startswith('app/ui/faq/') for f in files) else []) + [u for u in (page_url(f) for f in files) if u]
     named = []
     for c in rel.get('changes') or []:
         w = str(c.get('where') or '')

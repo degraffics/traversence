@@ -422,9 +422,14 @@ in the admin command bar's look that stays at the top as you scroll (Jason, 2026
 
 ### R16. Keep the FAQ current (decisions/0057): every build
 
-`faq.md` ships as `app/ui/faq.md` and renders at `/faq.php`. Every build adds or updates entries for what changed, from a
-visitor's view, saying "coming" for what isn't built; include it in the zip. Anchors come from the question wording, so
-check `grep -rn "faq.php#"` before rewording one.
+The FAQ renders at `/faq.php`. Since #2035 r3d each entry is its own file, `app/ui/faq/<NNN>-<topic>/<NNNN>-<question>.md`
+(`### Question` and its answer; the topic's `## Topic` in its folder's `topic.md`), put together by `app/ui/faq-source.php`
+(decisions/0161 §5's split, so two releases adding entries never carry the same file nor wait for each other; 0161 §7's wait
+is only for a changed entry now). Every build adds or updates entries for what changed, from a visitor's view, saying
+"coming" for what isn't built; include the entry's file in the zip. A new entry's path: `python3 tools/page-audit/faq_split.py
+new <mirror>/sync-app/ui "<topic>" "<question>"`. The zip check blocks a new entry put in `app/ui/faq.md`. Anchors come from the
+question wording, so check `grep -rn "faq.php#"` before rewording one. The docs repo's root `faq.md` is an old copy:
+`faq_split.py assemble <mirror>/sync-app/ui` prints the live FAQ.
 
 ### R17. Phone layout and visual standard (decisions/0058 §11): every page
 
