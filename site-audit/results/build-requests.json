@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T04:47:11.139Z",
+ "at": "2026-12-16T04:50:47.090Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -30097,20 +30097,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1918-261216044503)",
-   "returned": "",
+   "session": "PM task call (1918-261216045024)",
+   "returned": "Returned to the queue Dec 16, 04:50 UTC: PM task call (1918-261216044734) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1918 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1918 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1918 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for the simplicity veto and the brand's voice; record it: queue.py design 1918 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1918 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for the admin page as staff see it; record it: queue.py design 1918 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -30436,8 +30456,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 55,
+   "count": 57,
    "last_day": [
+    {
+     "record": 24997,
+     "ticket": 1918,
+     "kind": "incident",
+     "words": "R6: PM task call (1918-261216044734) · task #1918 · 2026-12-16 04:50 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 24987,
+     "ticket": 1918,
+     "kind": "incident",
+     "words": "R6: PM task call (1918-261216044503) · task #1918 · 2026-12-16 04:47 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 24981,
      "ticket": 1061,
@@ -30545,18 +30577,6 @@
      "ticket": 1061,
      "kind": "incident",
      "words": "0182: Batch (site) · task #1061 · 2026-12-16 02:30 UTC · the submit stopped: nothing was sent · You have reached your s…"
-    },
-    {
-     "record": 24955,
-     "ticket": 1609,
-     "kind": "incident",
-     "words": "0182: ticket #1609 · task #1609 · 2026-12-16 02:30 UTC · No activity for 17.2 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 24954,
-     "ticket": 1608,
-     "kind": "incident",
-     "words": "0182: ticket #1608 · task #1608 · 2026-12-16 02:30 UTC · No activity for 17.2 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -30586,7 +30606,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 12549,
+   "agent": 12559,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -30700,7 +30720,7 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 316,
+    "agent": 326,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -30798,7 +30818,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11214,
+    "agent": 11224,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -31532,7 +31552,7 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 158,
+    "agent": 168,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
