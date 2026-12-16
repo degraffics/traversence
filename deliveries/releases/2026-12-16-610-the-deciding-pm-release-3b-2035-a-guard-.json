@@ -6,7 +6,7 @@
     "zip": "guard-as-state-2035-r3b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -71,9 +71,9 @@
         "app/migrations/2026-12-16_ticket_guard.sql"
     ],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-16T17:56:00+00:00",
+        "at": "2026-12-16T17:59:28+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -99,9 +99,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Admin lists through the one table component (table-standard.md): 1 more: <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-sort=\"none\"><button type=\"button\" class=\"wq-sb\" data-wqt-sort=\"id\" aria-l; <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-so · https://github.com/degraffics/traversence/actions/runs/49865342080"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Admin lists through the one table component (table-standard.md): 1 more: <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-sort=\"none\"><button type=\"button\" class=\"wq-sb\" data-wqt-sort=\"id\" aria-l; <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-so · https://github.com/degraffics/traversence/actions/runs/49865342080"
     },
     "log": [
         {
@@ -133,6 +138,21 @@
             "at": "2026-12-16T17:56:00+00:00",
             "by": 0,
             "msg": "Put on staging (10 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T17:56:02+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-16T17:59:28+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Design rules (brand, table standard, folds, contrast, type, reading level): Admin lists through the one table component (table-standard.md): 1 more: <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-sort=\"none\"><button type=\"button\" class=\"wq-sb\" data-wqt-sort=\"id\" aria-l; <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-so"
+        },
+        {
+            "at": "2026-12-16T17:59:28+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Admin lists through the one table component (table-standard.md): 1 more: <table class=\"wq-t compact\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\" aria-sort=\"none\"><button type=\"button\" class=\"wq-sb\" data-wqt-sort=\"id\" aria-l; <table class=\"wq-t compact\"><thead><tr><th s). Nothing on the live site changed; the session that built it sends a fixed build (8 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
