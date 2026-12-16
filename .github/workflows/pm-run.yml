@@ -22,6 +22,12 @@ name: PM run (the deciding PM)
 #             reviews agentGate finds due (the Design reviewer only if a visitor sees it, the Tier 4 executive only if high-risk) and the
 #             verifier after Live and the byte check (TaskCall::onLive), both allowed for a delivered ticket while the stage dispatch is off.
 #   Undo: a release's own Undo on the site; the plan record stays as History.
+# Release 3 (the CEO's order, 2026-12-16): every step goes by "should use, because" (Jason, move 13860), not a fixed rule: the site
+# names each step's route now (health.php?part=claude_capacity: DecidingPm::route, from what the step needs, its urgency and what is
+# free: no AI (code), a direct API call, the Batch API, a session, or waiting), and the run records "route: X, because Y" on #2035 and
+# on each ticket it acts on. A deliver run also takes the plan step (order 2): the Do tickets whose scope or Done when the triage found
+# missing, one PM call per group on the session route; on the batch route the site's scope call plans each (its Batch lane,
+# DecidingPm::plans); waiting is recorded with its reason and the site starts the run again (DecidingPm::resume).
 on:
   workflow_dispatch:
     inputs:
@@ -69,6 +75,9 @@ jobs:
       tickets: ${{ steps.b.outputs.tickets }}
       gmatrix: ${{ steps.g.outputs.matrix }}
       gn: ${{ steps.g.outputs.n }}
+      pmatrix: ${{ steps.g.outputs.pmatrix }}
+      pn: ${{ steps.g.outputs.pn }}
+      route_build: ${{ steps.cap.outputs.route_build }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -76,21 +85,29 @@ jobs:
       # #2032 (the CEO, 2026-12-16 15:37 UTC, Jason's own request): the run's calls go through the same capacity check as task calls.
       # Short: the wait is a state on #2035 (never a new ticket), and the site asks this workflow again once capacity is back.
       - id: cap
-        name: Capacity first (health.php's claude_capacity)
+        name: Capacity first, and each step's route (health.php?part=claude_capacity)
         env:
           GH_TOKEN: ${{ github.token }}
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}   # health.php is locked (decisions/0145 §1): the site audit's token
           QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
         run: |
-          for wait in 0 30 90; do sleep $wait; curl -sf --max-time 60 -H "X-Health-Token: $HEALTH_TOKEN" https://traversence.com/api/health.php -o health.json && break; done
-          python3 tools/pm-run/triage.py capacity health.json | tee cap.txt
-          ok=$(sed -n 's/^ok=//p' cap.txt); why=$(sed -n 's/^why=//p' cap.txt)
-          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          # the first deliver run (49854467975) read the whole report with curl -sf three times and got nothing, silently: the small part,
+          # the token as the other workflows send it, and the status kept for the reason
+          code=000
+          for wait in 0 30 90; do sleep $wait
+            code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
+            [ "$code" = "200" ] && break; echo "::warning::health.php answered HTTP $code"
+          done
+          python3 tools/pm-run/triage.py routes health.json "$code" --mode "$MODE" | tee cap.txt
+          ok=$(sed -n 's/^ok=//p' cap.txt); why=$(sed -n 's/^why=//p' cap.txt); line=$(sed -n 's/^line=//p' cap.txt)
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"; grep '^route_' cap.txt >> "$GITHUB_OUTPUT" || true
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$ok" != "1" ]; then
-            git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
             python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode $MODE, run ${{ github.run_id }}: $why. The site starts it again on the event that frees capacity (DecidingPm::resume)."
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
-            echo "::notice::capacity is short, so this run waits: $why"
+            echo "::notice::this run waits: $why"
+          else
+            python3 tools/page-audit/queue.py record 2035 decision --note "PM run ${{ github.run_id }} routes (#2035), mode $MODE: $line" || true
           fi
       - name: The open queue, read once as the test Executive (read-only)
         if: steps.cap.outputs.ok == '1'
@@ -114,7 +131,7 @@ jobs:
       - id: g
         name: The Do groups ready to deliver
         if: steps.cap.outputs.ok == '1' && env.MODE == 'deliver'
-        run: python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --max "$GROUPS" --tickets "$TICKETS" | tee -a "$GITHUB_OUTPUT"
+        run: python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --plans plans --max "$GROUPS" --tickets "$TICKETS" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.b.outputs.n != '' && steps.b.outputs.n != '0'
         with:
@@ -126,6 +143,12 @@ jobs:
         with:
           name: groups
           path: groups/
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: steps.g.outputs.pn != '' && steps.g.outputs.pn != '0'
+        with:
+          name: plans
+          path: plans/
           retention-days: 3
   triage:
     needs: read
@@ -346,11 +369,15 @@ jobs:
           python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || true
       # capacity again just before the call (a group after the first may meet a hold the read didn't)
       - id: cap
+        name: The build step's route now (should use, because)
         env:
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
         run: |
-          curl -sf --max-time 60 -H "X-Health-Token: $HEALTH_TOKEN" https://traversence.com/api/health.php -o health.json || true
-          python3 tools/pm-run/triage.py capacity health.json | tee -a "$GITHUB_OUTPUT"
+          code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
+          urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${{ matrix.g }}.json')).get('priority') == 'P1' else '')")
+          python3 tools/pm-run/triage.py route health.json build "$code" $urgent | tee r.txt
+          r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
+          { echo "ok=$([ "$r" = session ] && echo 1 || echo 0)"; echo "why=route: $r, because $because"; echo "route=route: $r, because $because"; } >> "$GITHUB_OUTPUT"
       - id: plan
         name: The PM's plan on each ticket (DecidingPm::DELIVER), stage Building
         if: steps.cap.outputs.ok == '1'
@@ -360,7 +387,7 @@ jobs:
           line=$(python3 -c "import json; g=json.load(open('$G')); print('group \"%s\", %s, team: %s%s' % (g['group'], g['priority'], ', '.join(g['team']), (' (Tier 4: ' + g['tier4_exec'] + ')') if g.get('tier4_exec') else ''))")
           for i in $ids; do
             python3 tools/page-audit/queue.py stage "$i" building --as "$PM_AS" || true
-            python3 tools/page-audit/queue.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events."
+            python3 tools/page-audit/queue.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. Build: ${{ steps.cap.outputs.route }}. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins)."
           done
           echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "lead=${ids%% *}" >> "$GITHUB_OUTPUT"
           { echo 'text<<EOF_DELIVER_2035'; python3 tools/pm-run/triage.py deliver-brief "$G" --key "${{ github.run_id }}"; echo 'EOF_DELIVER_2035'; } >> "$GITHUB_OUTPUT"
@@ -400,3 +427,75 @@ jobs:
           path: ${{ steps.claude.outputs.execution_file }}
           retention-days: 1
           if-no-files-found: ignore
+  plan:
+    # #2035 r3 (the CEO's order 2): the Do tickets whose scope or Done when is missing, one PM call per group, by the plan step's route now
+    needs: read
+    if: needs.read.outputs.pn != '' && needs.read.outputs.pn != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        p: ${{ fromJSON(needs.read.outputs.pmatrix) }}
+    permissions:
+      contents: write
+      id-token: write
+      actions: write          # queue-ping at once (R38)
+    env:
+      QUEUE_AS: Project Manager (pm-run ${{ github.run_id }}, plan ${{ matrix.p }})
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v6
+        with:
+          repository: degraffics/traverse-3way-sync
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: traverse-3way-sync
+          sparse-checkout: |
+            sync-app
+            sync-storage
+      - uses: actions/download-artifact@v4
+        with:
+          name: plans
+          path: plans
+      - id: r
+        name: The plan step's route now (should use, because), recorded on each ticket
+        env:
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          P=plans/p${{ matrix.p }}.json
+          code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
+          urgent=$(python3 -c "import json; print('--urgent' if json.load(open('$P')).get('urgent') else '')")
+          python3 tools/pm-run/triage.py route health.json plan "$code" $urgent | tee r.txt
+          r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
+          ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$P'))['tickets']))")
+          echo "route=$r" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          if [ "$r" = wait ]; then
+            python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): route: wait, because $because. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+          else
+            for i in $ids; do
+              python3 tools/page-audit/queue.py record "$i" decision --role project-manager --note "PM plan (#2035): route: $r, because $because. pm-run ${{ github.run_id }} plans its scope and Done when (with #${ids// /, #})$([ "$r" = batch ] && echo '; the site'"'"'s scope call does it by the Batch API (DecidingPm::plans)')."
+            done
+          fi
+          { echo 'text<<EOF_PLAN_2035'; python3 tools/pm-run/triage.py plan-brief "$P" --key "${{ github.run_id }}"; echo 'EOF_PLAN_2035'; } >> "$GITHUB_OUTPUT"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+      - id: claude
+        if: steps.r.outputs.route == 'session'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ steps.r.outputs.text }}
+          claude_args: --max-turns 60 --allowedTools "Read,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/page-audit/queue.py:*)"
+      - name: The plan call's result and cost on #2035
+        if: always() && steps.claude.outcome != 'skipped' && steps.r.outputs.route == 'session'
+        run: |
+          python3 tools/pm-run/triage.py result "${{ steps.claude.outputs.execution_file }}" > res.txt || echo "status=failed" > res.txt
+          st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
+          cost=$(python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//')
+          ids="${{ steps.r.outputs.ids }}"
+          python3 tools/page-audit/queue.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): $st · $line · cost \$$cost"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true

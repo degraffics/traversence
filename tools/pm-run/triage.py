@@ -388,6 +388,46 @@ def capacity(health):
     return False, str(c.get('session') or 'capacity unknown')
 
 
+PLAN = 'PM plan (#2035): '       # DecidingPm::PLAN: a plan step's record on its ticket (route first; "planned" when the session call ended)
+PLAN_MAX = 8   # Do tickets one plan call takes: one group's words and decisions read once
+STEPS = {'triage': ('triage',), 'deliver': ('build', 'plan')}   # the run steps a mode starts with (the reviews and verify are the site's)
+
+
+def route(health, step, urgent=False):
+    """Pure (#2035 r3; Jason, move 13860: "a should use, because route"): (route, because) for a run step from health.php's
+    claude_capacity.routes, which the site computes (DecidingPm::route: what the step needs, its urgency, what is free now).
+    An older site, or no answer, is a wait with that reason: the run never spends past a check it couldn't read (#2032)."""
+    c = (health or {}).get('claude_capacity')
+    if not isinstance(c, dict):
+        return 'wait', 'the site gave no claude_capacity (health.php: %s), so the run cannot check what is free' % ((health or {}).get('_http') or 'no answer')
+    r = ((c.get('routes') or {}).get(step) or {}).get('urgent' if urgent else 'routine')
+    if not isinstance(r, dict) or r.get('route') not in ('code', 'api', 'batch', 'session', 'wait'):
+        ok, why = capacity(health)   # a site before release 3: a session when one may start, else wait
+        return ('session', 'a session may start now (the site names no routes yet)') if ok else ('wait', why)
+    return r['route'], str(r.get('because') or '')
+
+
+def routes(health, mode):
+    """The routes of the mode's first steps: ({step: (route, because)}, ok) where ok means at least one step can go now."""
+    rs = {st: route(health, st) for st in STEPS.get(mode, ('triage',))}
+    return rs, any(r != 'wait' for r, _ in rs.values())
+
+
+def planned(t):
+    """Whether a Do ticket's plan step ended (the session's "PM plan (#2035): planned", or the site's scope call done after a batch route)."""
+    hs = [str(h[-1] if isinstance(h, list) else h) for h in (t.get('history') or [])]
+    if any(PLAN + 'planned' in h for h in hs):
+        return True
+    b = max((i for i, h in enumerate(hs) if PLAN + 'route: batch' in h), default=-1)
+    return b >= 0 and bool((t.get('done_when') or '').strip()) and any(re.match(r'Task call \S+: done\b', h) for h in hs[b + 1:])
+
+
+def planning(t):
+    """Whether its plan step is under way: routed to the site's scope call (the site starts it, restarts it or says why: DecidingPm::plans)
+    and not planned yet. A session-route plan that ended without "planned" is taken again by the next run: never left between steps."""
+    return not planned(t) and any(PLAN + 'route: batch' in str(h[-1] if isinstance(h, list) else h) for h in (t.get('history') or []))
+
+
 def do_verdicts(done_dir):
     """The latest Do verdict per ticket from the committed runs (research/ai-results/2035-triage/run-*/verdicts.json, oldest run first)."""
     out = {}
@@ -404,7 +444,7 @@ def delivered(t):
     return any(DELIVER in str(h[-1] if isinstance(h, list) else h) for h in (t.get('history') or []))
 
 
-def do_groups(q, done_dir, most=1, only=None):
+def do_groups(q, done_dir, most=1, only=None, plans=None):
     """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
     Ready: still open in the queue, its scope and Done when checked ("ok"), no session holding it, not delivered already, not at
     Confirmation. A Do ticket whose scope or Done when is missing waits for its plan step (the next release's), named in skipped."""
@@ -415,7 +455,10 @@ def do_groups(q, done_dir, most=1, only=None):
         why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
                'delivered already' if delivered(t) else 'a session has it' if (t.get('session') or '').strip() else
                'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
-               'its scope or Done when is missing' if v.get('scope') != 'ok' or v.get('done_when') != 'ok' else '')
+               '' if v.get('scope') == 'ok' and v.get('done_when') == 'ok' or planned(t) else
+               'its plan step is under way' if planning(t) else 'its scope or Done when is missing: its plan step')
+        if why == 'its scope or Done when is missing: its plan step' and plans is not None:
+            plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
         if why:
             skipped[why] = skipped.get(why, 0) + 1
             continue
@@ -432,6 +475,44 @@ def do_groups(q, done_dir, most=1, only=None):
                        'tier4_exec': next((w.get('tier4_exec') for _, w, _ in g if w.get('tier4_exec')), ''),
                        'tickets': [dict(trimmed(u), verdict=w) for _, w, u in g]})
     return (groups[:most] if most else groups), skipped
+
+
+def plan_groups(plans, most=1):
+    """The Do tickets for their plan step, grouped by the triage's group (PLAN_MAX a call), the most urgent first."""
+    plans.sort(key=lambda r: r[:3]); groups, seen = [], set()
+    for p, qp, i, v, t in plans:
+        if i in seen:
+            continue
+        g = [(i, v, t)] + [(j, w, u) for _, _, j, w, u in plans if j != i and j not in seen and v.get('group') and (w.get('group') or '') == v.get('group')][:PLAN_MAX - 1]
+        seen.update(x[0] for x in g)
+        groups.append({'group': v.get('group') or 'ticket %d' % i, 'priority': v.get('priority') or 'P3',
+                       'urgent': any(PRIO.get(w.get('priority'), 3) == 1 or int(u.get('priority') or 4) <= 2 for _, w, u in g),
+                       'tickets': [dict(trimmed(u), verdict=w) for _, w, u in g]})
+    return groups[:most] if most else groups
+
+
+def plan_brief(g, key):
+    ids = [int(t['id']) for t in g['tickets']]
+    L = ['TASK BRIEF · the deciding PM\'s plan step (#%d, the CEO\'s order 2 of release 3) · pm-run %s · group "%s" · tickets %s' % (
+        TICKET, key, g['group'], ', '.join('#%d' % i for i in ids)),
+        'You are the Project Manager. The triage decided these tickets are Do, but found each one\'s scope or Done when missing (said below).',
+        'Write what is missing, so the next delivery run can build them. Read each ticket, the decisions it cites (git grep decisions/) and',
+        'the live code it names (traverse-3way-sync/), then write ONLY from what is there: never invent a setting (CLAUDE.md R3).', '', '1. The tickets']
+    for t in g['tickets']:
+        v = t.get('verdict') or {}
+        L += ['- #%d %s' % (int(t['id']), t.get('title') or ''), '  What: ' + short(t.get('what'), 1200),
+              '  Goal now: ' + short(t.get('goal') or 'none written', 300), '  Done when now: ' + short(t.get('done_when') or 'none written', 500),
+              '  In scope now: ' + short(t.get('in_scope') or 'not written', 500),
+              '  The triage found: scope %s; Done when %s' % (short(v.get('scope'), 200), short(v.get('done_when'), 200))]
+    L += ['', '2. For each ticket, the moves (each is one command; --as is set by $QUEUE_AS)',
+          '- Its goal, one line: python3 tools/page-audit/queue.py goal <id> "<the outcome, for whom>"',
+          '- Its Done when, checkable on the live site (a page that shows it, a count, a run that passes): python3 tools/page-audit/queue.py done-when <id> "<check>; <check>"',
+          '- Its scope (the site files it touches, app/… or website/…; tools/… for this repository\'s own tooling): python3 tools/page-audit/queue.py plan <id> --scope "<paths>"',
+          '- Then: python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): planned — <one line: what you wrote, the decision cited>"',
+          '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<exactly what is missing and who decides it>"',
+          '- Already done on live, or no longer wanted: record PM plan (#2035): planned — <the evidence>, and say so; the next triage closes it.',
+          '', 'End with exactly one last line: RESULT: done — <n> planned, <m> asked | RESULT: refused — <why>.']
+    return '\n'.join(L)
 
 
 def deliver_brief(g, key):
@@ -490,12 +571,13 @@ def result(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result'])
+    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
     ap.add_argument('--key'); ap.add_argument('--move', type=int, default=0); ap.add_argument('--summary'); ap.add_argument('--index')
-    ap.add_argument('--tickets', default='')
+    ap.add_argument('--tickets', default=''); ap.add_argument('--urgent', action='store_true'); ap.add_argument('--mode', default='triage')
+    ap.add_argument('--plans')
     a = ap.parse_args(argv)
     if a.cmd == 'batches':
         q = json.load(open(a.args[0]))
@@ -565,7 +647,14 @@ def main(argv=None):
         print('ok=%d' % ok); print('why=' + why.replace('\n', ' ')[:400]); return 0
     if a.cmd == 'do-groups':
         only = {int(x) for x in re.findall(r'\d+', a.tickets)} or None
-        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only)
+        ps = [] if a.plans else None
+        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps)
+        if a.plans:   # the plan step's groups (#2035 r3): the Do tickets whose scope or Done when is missing, planned in this run
+            pg = plan_groups(ps, a.max); os.makedirs(a.plans, exist_ok=True)
+            for n, g in enumerate(pg):
+                json.dump(g, open(os.path.join(a.plans, 'p%03d.json' % n), 'w'), ensure_ascii=False, indent=1)
+            print('pmatrix=' + json.dumps(['%03d' % n for n in range(len(pg))]))
+            print('pn=%d' % len(pg))
         os.makedirs(a.out, exist_ok=True)
         for n, g in enumerate(gs):
             json.dump(g, open(os.path.join(a.out, 'g%03d.json' % n), 'w'), ensure_ascii=False, indent=1)
@@ -573,6 +662,26 @@ def main(argv=None):
         print('n=%d' % len(gs))
         print('skipped=' + ', '.join('%d %s' % (c, w) for w, c in sorted(skipped.items())))
         return 0
+    if a.cmd in ('route', 'routes'):
+        try:
+            h = json.load(open(a.args[0]))
+        except Exception as e:
+            h = {'_http': 'unreadable answer (%s)' % str(e)[:80]}
+        code = a.args[2] if a.cmd == 'route' and len(a.args) > 2 else a.args[1] if a.cmd == 'routes' and len(a.args) > 1 else ''
+        if code:   # the HTTP status curl wrote, said in the reason when there is no answer
+            h['_http'] = 'no answer within the time limit (curl 000)' if code in ('000', '0') else 'HTTP ' + code
+        if a.cmd == 'route':
+            r, why = route(h, a.args[1], a.urgent)
+            print('route=' + r); print('because=' + why.replace('\n', ' ')[:500]); return 0
+        rs, ok = routes(h, a.mode)
+        print('ok=%d' % ok)
+        print('why=' + '; '.join('%s: %s' % (st, why) for st, (r, why) in rs.items() if r == 'wait').replace('\n', ' ')[:600])
+        print('line=' + '; '.join('%s: route: %s, because %s' % (st, r, why) for st, (r, why) in rs.items()).replace('\n', ' ')[:1500])
+        for st, (r, why) in rs.items():
+            print('route_%s=%s' % (st, r))
+        return 0
+    if a.cmd == 'plan-brief':
+        print(plan_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'deliver-brief':
         print(deliver_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'result':

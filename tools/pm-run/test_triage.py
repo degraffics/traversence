@@ -148,7 +148,7 @@ def test_do_groups_ready_urgent_first_and_grouped():
         gs, skipped = T.do_groups(q, done, most=0)
         assert [[t['id'] for t in g['tickets']] for g in gs] == [[3], [1, 2]], 'P1 first; like tickets one release'
         assert gs[1]['team'] == ['builder', 'design', 'tier4', 'verifier'] and gs[1]['tier4_exec'] == 'CMO'
-        assert skipped == {'its scope or Done when is missing': 1, 'a session has it': 1, 'delivered already': 1}
+        assert skipped == {'its scope or Done when is missing: its plan step': 1, 'a session has it': 1, 'delivered already': 1}
         gs, _ = T.do_groups(q, done, most=1)
         assert len(gs) == 1
         gs, sk = T.do_groups(q, done, most=0, only={2})
@@ -189,3 +189,72 @@ def test_main_do_groups_and_capacity(capsys):
         T.main(['capacity', hp]); out = capsys.readouterr().out
         assert 'ok=0' in out and 'why=paused: x' in out
         T.main(['capacity', os.path.join(tmp, 'missing.json')]); assert 'ok=0' in capsys.readouterr().out
+
+
+# ---- #2035 release 3: route by "should use, because" (move 13860), the plan step (order 2)
+
+def _health(routes=None, ok=True):
+    c = {'ok': ok, 'session': '' if ok else 'paused: Claude usage limit stopped call 9 at 2026-12-16 17:00 UTC'}
+    if routes is not None:
+        c['routes'] = routes
+    return {'claude_capacity': c}
+
+
+def test_route_reads_the_sites_choice_and_its_because():
+    h = _health({'plan': {'routine': {'route': 'batch', 'because': 'sessions are held (x) and it is routine: the Batch API …'},
+                          'urgent': {'route': 'wait', 'because': 'sessions are held (x); the Batch API: held; …'}},
+                 'build': {'routine': {'route': 'wait', 'because': 'a release … needs the repo and tools'}, 'urgent': {'route': 'wait', 'because': 'same'}}}, ok=False)
+    assert T.route(h, 'plan') == ('batch', 'sessions are held (x) and it is routine: the Batch API …')
+    assert T.route(h, 'plan', urgent=True)[0] == 'wait'
+    rs, ok = T.routes(h, 'deliver')
+    assert ok and rs['build'][0] == 'wait' and rs['plan'][0] == 'batch', 'a deliver run goes on when its plan step can, though the build waits'
+    rs, ok = T.routes(_health({'triage': {'routine': {'route': 'wait', 'because': 'held'}}}, ok=False), 'triage')
+    assert not ok
+
+
+def test_route_failure_and_an_older_site():
+    r, why = T.route({'_http': 'HTTP 503'}, 'triage')
+    assert r == 'wait' and 'HTTP 503' in why, 'no answer is a wait that names the status (the first deliver run: no claude_capacity, no status)'
+    assert T.route(_health(None, ok=True), 'build') == ('session', 'a session may start now (the site names no routes yet)')
+    assert T.route(_health(None, ok=False), 'build')[0] == 'wait'
+    assert T.route(_health({'build': {'routine': {'route': 'teleport'}}}, ok=True), 'build')[0] == 'session', 'an unknown route is never taken'
+
+
+def test_route_cli_names_the_http_status():
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(tmp, 'h.json'); open(p, 'w').write('')
+        import io, contextlib
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            T.main(['routes', p, '401', '--mode', 'deliver'])
+        o = out.getvalue()
+        assert 'ok=0' in o and 'HTTP 401' in o and 'route_build=wait' in o and 'route_plan=wait' in o
+
+
+def test_plan_step_groups_planned_and_under_way():
+    with tempfile.TemporaryDirectory() as tmp:
+        done, q = _deliver_setup(tmp)
+        ps = []
+        gs, sk = T.do_groups(q, done, most=0, plans=ps)
+        pg = T.plan_groups(ps, 0)
+        assert [[t['id'] for t in g['tickets']] for g in pg] == [[4]] and pg[0]['urgent'], 'the missing-scope ticket goes to its plan step, P1 is urgent'
+        q['tickets'][3]['history'] = [['2026-12-16', 'pm', T.PLAN + 'route: batch, because sessions are held']]
+        ps = []; gs, sk = T.do_groups(q, done, most=0, plans=ps)
+        assert ps == [] and sk.get('its plan step is under way') == 1, 'a plan under way is not planned twice'
+        q['tickets'][3]['history'].append(['2026-12-16', 'call', 'Task call 4-261216: done · scope written'])
+        q['tickets'][3]['done_when'] = 'the page shows it'
+        gs, sk = T.do_groups(q, done, most=0)
+        assert [4] in [[t['id'] for t in g['tickets']] for g in gs], 'the site\'s scope call planned it: ready to deliver'
+        q['tickets'][3]['history'] = [['2026-12-16', 'pm', T.PLAN + 'planned — goal and Done when written']]
+        assert T.planned(q['tickets'][3])
+        q['tickets'][3]['history'] = [['2026-12-16', 'pm', T.PLAN + 'route: session, because a session may start now']]
+        q['tickets'][3].pop('done_when')
+        ps = []; T.do_groups(q, done, most=0, plans=ps)
+        assert [r[2] for r in ps] == [4], 'a session plan call that ended without planning is taken again by the next run (no dropped step)'
+
+
+def test_plan_brief_names_the_moves():
+    g = {'group': 'x', 'priority': 'P1', 'tickets': [{'id': 4, 'title': 'T4', 'what': 'w', 'verdict': {'scope': 'missing: y', 'done_when': 'ok'}}]}
+    b = T.plan_brief(g, '42')
+    for w in ('#2035', 'queue.py goal', 'queue.py done-when', 'queue.py plan', 'PM plan (#2035): planned', 'record <id> question', 'RESULT: done', 'missing: y'):
+        assert w in b, w
