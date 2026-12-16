@@ -1,194 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "PM rebuilt as one deciding agent: per ticket it reads, plans, calls only the specialists it needs (builder; Design reviewer if visible; Tier 4 if high-risk; verifier) within its own run, clears its own obstacles, sends through the release path; plus a one-week trial on the existing queue measured against sessions",
-    "why": "Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo",
-    "source": "",
-    "goal": "A live harm: the Founder's requests are not progressing; the rule-driven PM relay breaks at its hand-offs (Jason, 2026-12-16)",
-    "goal_words": "A live harm: the Founder's requests are not progressing; the rule-driven PM relay breaks at its hand-offs (Jason, 2026-12-16)",
-    "level": "urgent",
-    "done_when": "The deciding PM is live and has run the one-week trial on the queue; its measures are recorded on Operations beside sessions'; the verdict (PM runs the queue, or agents stop) is recorded on this ticket"
-   },
-   "n": 13492,
-   "at": "2026-12-16T15:17:50Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5mBYPWpEVnX5vDUWv8)",
-   "id": 2030,
-   "record": {
-    "kind": "end",
-    "body": "Paused at the CEO's word: new PM trial (move of 15:17 UTC) takes the queue cleanup. State at the pause: queue-cleanup-2030.zip was already sent and merged to main at ~15:15 UTC (PR #2353, before the pause), so it is in releases/inbox; the cleanup move (queue.py clean 2030) was NOT sent, so no ticket is changed. Code: QueueReview::cleanQueue + GaugeTasks fromGit clean_queue (adds only); Undo: queue.py undo-review 2030 clean-2030.",
-    "role": ""
-   },
-   "n": 13493,
-   "at": "2026-12-16T15:18:28Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
-   "id": 2031,
-   "record": {
-    "kind": "end",
-    "body": "paused at the CEO's word: new PM rebuild/trial direction (move of 15:17 UTC). Built and tested, not sent; branch claude/wq2031-one-ticket-per-cause, handoffs/2026-12-16-wq2031-build/.",
-    "role": "Builder"
-   },
-   "n": 13494,
-   "at": "2026-12-16T15:18:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
-   "id": 2031,
-   "record": {
-    "kind": "decision",
-    "body": "Parked by the CEO, Jason's ruling of 2026-12-16 (no pipeline or machine work unless one of his requests is blocked by it; the relay is replaced by one deciding PM, move 13492). Work kept on branch claude/wq2031-one-ticket-per-cause (33f3ca4cb) with tests passing (tools/ticket-guard-tests); to be reused by the deciding-PM build. Its core rule, a guard's trip is a state on its ticket, never a new ticket, goes into that rebuild's scope.",
-    "role": "Builder"
-   },
-   "n": 13495,
-   "at": "2026-12-16T15:19:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gi5nb5FjcXETqHuxb)",
-   "id": 2029,
-   "take": true,
-   "n": 13496,
-   "at": "2026-12-16T15:21:27Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Founder's rulings, 2026-12-16 (Jason, via the CEO session): (1) Rebuild the PM as one deciding agent: per ticket or group of like tickets it reads the ticket and its decisions, plans, and calls within its own run only the specialists it judges necessary (builder; Design reviewer only if a visitor sees it; the right Tier 4 executive only if high-risk: money, privacy, access; the verifier); clears its own obstacles; escalates only Tier 5; sends through the release path. The rigid stage-dispatch rules are retired, kept on record, not deleted. Doing roles merge; judging roles stay independent; executives own their areas, escalations and high-risk reviews. (2) One-week trial on the existing queue: Part 1 triage (Do grouped/prioritised with scope and Done-when checked, Merge, Close with reason and Undo spot-checked by each lane's executive, or Tier 5 Decision Brief); Part 2 delivery of the Do tickets to Done via the team. Measured against sessions on triage accuracy, Done on live with a passing verify, cost per Done, zero session rescues, time to Done. Pass = the PM runs the queue; fail = stop agents and stay with sessions. (3) Sessions deliver Jason's own requests in parallel, one lean builder per request, through the release path. (4) No other pipeline or machine work unless one of his requests is blocked by it, and then only that fix; progress is judged only by his requests going live. (5) ~15:25 UTC: start the deciding-PM build now, and remove the proving set so it no longer gates work.",
-    "role": "CEO"
-   },
-   "n": 13497,
-   "at": "2026-12-16T15:24:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iLst3anfJEs8iHMJS)",
-   "id": 2032,
-   "take": true,
-   "n": 13498,
-   "at": "2026-12-16T15:24:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iLst3anfJEs8iHMJS)",
-   "id": 2032,
-   "adrs": [
-    "0183",
-    "0182",
-    "0180"
-   ],
-   "n": 13499,
-   "at": "2026-12-16T15:24:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iLst3anfJEs8iHMJS)",
-   "id": 2032,
-   "record": {
-    "kind": "start",
-    "body": "Builder session (lean, ticket #2032): the Batch lane for task calls that need no session while Claude's subscription is held (decisions/0183 note 8: separate pools; 0182 \u00a72). Scope: app/lib/UsageMeter.php, app/lib/TaskCall.php, app/lib/BatchRun.php (submitTask, finish), app/lib/QueueDispatch.php (lostCalls). Builds on #2033's batch hold.",
-    "role": ""
-   },
-   "n": 13500,
-   "at": "2026-12-16T15:24:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iz9Eg3j6ppHUUXqXc)",
-   "id": 2034,
-   "take": true,
-   "n": 13501,
-   "at": "2026-12-16T15:24:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iz9Eg3j6ppHUUXqXc)",
-   "id": 2034,
-   "adrs": [
-    "0180",
-    "0182",
-    "0183"
-   ],
-   "n": 13502,
-   "at": "2026-12-16T15:24:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iz9Eg3j6ppHUUXqXc)",
-   "id": 2034,
-   "record": {
-    "kind": "decision",
-    "body": "Builder, as the ADR manager's check (R0, R3): already set: decisions/0183 \u00a74.6 (prompt caching on every repeated prefix, fixed parts first then a breakpoint; cache_read_input_tokens recorded per call; a fan-out waits for the first response so the rest read the cache), 0183 \u00a71's Build row (the cheapest model that does the work), 0182 (the batch ledger) and 0180's note (the batch lane). Nothing new is decided: the release carries out 0183 \u00a74.6 on the Batch lane (BatchRun), on Jason's direction of 2026-12-16.",
-    "role": ""
-   },
-   "n": 13503,
-   "at": "2026-12-16T15:24:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iz9Eg3j6ppHUUXqXc)",
-   "id": 2034,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5iz9Eg3j6ppHUUXqXc started: BatchRun::build puts each job's files before its question as cached blocks (1-hour TTL when 3+ jobs share them, no write premium on a prefix no other job shares), job kinds route model and effort, a shared group's first job goes first and the rest follow once it ends (0183 \u00a74.6), and the cost record shows the cached share and cost per answer.",
-    "role": "Builder"
-   },
-   "n": 13504,
-   "at": "2026-12-16T15:24:59Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gi5nb5FjcXETqHuxb)",
-   "id": 2029,
-   "record": {
-    "kind": "start",
-    "body": "Started 15:15 UTC on live mirror 16ebf05 \u2192 8e407f7. Cause: tv_job_when() (app/admin/job-line.php) read only each job's own cron line from storage/job-schedules.json; #1200's switch removed those lines, so every moved job read 'not set up in cPanel' (red).",
-    "role": "builder \u00b7 apply"
-   },
-   "n": 13505,
-   "at": "2026-12-16T15:26:22Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gi5nb5FjcXETqHuxb)",
-   "id": 2029,
-   "adrs": [
-    "0183"
-   ],
-   "n": 13506,
-   "at": "2026-12-16T15:26:25Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gi5nb5FjcXETqHuxb)",
-   "id": 2029,
-   "record": {
-    "kind": "decision",
-    "body": "Already set: decisions/0183 \u00a79 and #1200 (the one scheduler call runs classed jobs with no line of their own); the Scheduled tasks page already reads it this way (sections.php: Scheduler::oneCall + byOneCall \u2192 'Run by the one scheduler call'). The page line now uses the same rule; nothing new is decided. Words from the ticket's Done when.",
-    "role": "builder \u00b7 scope"
-   },
-   "n": 13507,
-   "at": "2026-12-16T15:26:27Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gi5nb5FjcXETqHuxb)",
-   "id": 2029,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2029/2029-261216-runs-line-1280.png design/mockups/2029/2029-261216-runs-line-390.png design/mockups/2029/2029-261216-runs-line.html",
-    "note": "Before (red), after (one call), and the red case kept; no sideways scroll at 390 (scrollWidth 390) or 1280."
-   },
-   "n": 13508,
-   "at": "2026-12-16T15:26:30Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gi5nb5FjcXETqHuxb)",
-   "id": 2029,
-   "record": {
-    "kind": "release",
-    "body": "releases/inbox/runs-line-2029.zip: app/admin/job-line.php (-6 +16), app/ui/faq.md (-1 +1). Tests: tools/scheduler-tests/one-call-line.php 18 pass (live copy fails 4); control-board-tests/quiet-job.php 4 pass. done_when check: /admin/config/releases absent 'not set up in cPanel' at both sizes.",
-    "role": "builder \u00b7 apply"
-   },
-   "n": 13509,
-   "at": "2026-12-16T15:26:33Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mBYPWpEVnX5vDUWv8)",
    "id": 2030,
    "record": {
@@ -5901,7 +5713,14 @@
    },
    "n": 14060,
    "at": "2026-12-16T21:16:58Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5h7zhtBojY2UynbWkz)",
+   "id": 2035,
+   "release": "deciding-pm-2035-r3d1.zip",
+   "n": 14061,
+   "at": "2026-12-16T21:26:36Z"
   }
  ],
- "last_n": 14056
+ "last_n": 14061
 }
