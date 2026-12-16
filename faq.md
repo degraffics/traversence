@@ -541,21 +541,6 @@ Since Dec 3, 2026, a ticket that changes a page is designed before it's built, a
 ### I'm on the Traversence team. What is a ticket's Thread, and who sees it?
 Since Dec 10, 2026, every ticket's page on the Work queue ends with its **Thread**: the staff's posts about the ticket and its **History** (added, edited, taken, moved, its release, done) in one list, oldest first, each with who and when, in the time zone it happened in. History lines are marked **History**. To add to it, write in **Post to the thread** (spell check is on) and press **Post**; your post shows in the Thread straight away and in the ticket's History too. An empty post isn't sent. A ticket that's done or withdrawn keeps its Thread to read, without the box. Only staff see the Thread. **Coming:** asking Claude from the Thread, starting the build from it, and a summary of a long thread.
 
-### I'm on the Traversence team. In what order is the Work queue worked, and what do In progress, Next up, Delayed and Escalated mean?
-
-Since Dec 16, 2026, the first fold under **Needs Founder** is **In order**: every open ticket in Planning, Building, Implementation and Confirmation, numbered 1, 2, 3… in the order the work is done. What's being worked on now comes first. Then come the rest in the queue's one order (decisions/0183 §3): a ticket the Founder expedited, then **Critical** (live harm), then **Urgent**, then **Due** by its date (overdue first), then **Routine**, oldest first. The deciding Project Manager takes its next delivery by the same numbers, so the list is the order the work is actually done in. Each row shows its number, its stage and its condition in plain words:
-
-- **In progress**: someone is on it now (the Project Manager's delivery run, a session or a release going live), with what and the event that ends it (for example "until Live and the byte check").
-- **Next up**: the next three tickets the Project Manager takes.
-- **Delayed**: it can't move yet, with why and until what event: capacity (the run starts again by itself when capacity frees), a Batch API answer, the release pipeline's guard, a paused review, or a delivery run that ended without a release.
-- **Waiting on…**: the person or role it needs: its approver, the Project Manager's answer to a build question, or **Jason** (only a ruling whose Decision Brief is complete and in **Needs Founder**).
-- **Escalated**: a help request, or a Tier 5 question the ADR manager is checking against the decisions first. Only a question no decision settles becomes a Decision Brief for Jason.
-- **Queued**: its turn hasn't come. When its scope or Done when is still missing, it says that the Project Manager's plan step writes them.
-
-The stage folds (Planning, Building, Implementation, Confirmation) are still there below, closed to begin with, each in the same order with the same numbers. **On hold** and stale tickets stay under **Stuck**, out of the order.
-
-Also on Dec 16, 2026, the queue cleared the stale conditions left when the deciding Project Manager replaced the stage-by-stage task calls: their open questions and help requests (nothing would answer them), their claims, and Tier 5 holds that the ADR manager found already settled by a decision or that the Founder has since ruled on. The tables were copied first, and the cleanup can be undone in one step.
-
 ### I'm on the Traversence team. What do the priority and the chips on a Work queue ticket mean?
 
 Every open ticket has one of four priority levels (since Dec 10, 2026). **Critical** is live harm, money or the site down: it starts at once, counts as stalled after an hour with no activity, and Jason is told. **Urgent** is for today and counts as stalled after four hours. **Due** is worked by its due date, overdue first. **Routine** is worked oldest first and rises as it waits. The Project Manager sets a level on every new ticket; you can change it with ✎ under **Priority** on the ticket's page, where each level says what it means.
@@ -1906,7 +1891,7 @@ Most things, under the same written rules for every business, checked when you p
 You don't have to wait until you publish to find out: in **Catalog**, the **Marketplace** column says, for every item, whether it can be published, may need your license, or can't go on the Marketplace (it can still stay in your catalog for quotes and invoices), and the item's card says why. To check any item quickly, or see the full list, open [What can be sold](/market/rules.php). Some words mean our team looks first, usually within a day. Stripe's and Square's own rules apply too, and can be stricter. Anyone can report an item; a shop that keeps breaking the rules can be paused (never its listing or map pin).
 
 ### What is the Seller Agreement?
-The agreement between your business and Traversence for selling on the Marketplace and your storefront: you're the seller, payments go straight to you (Traversence takes 0%), refunds and disputes are yours through your processor, what can be sold, your store policies, and your customers' information. Read and accept it in **E-commerce setup**, step 6, before you go live; it's kept as a record. If it changes in a way that needs your acceptance, we ask again before your next publish. Your shop stays open meanwhile.
+The agreement between your business and Traversence for selling on the Marketplace and your storefront: you're the seller, payments go straight to you (Traversence takes 0%), refunds and disputes are yours through your processor, what can be sold, your store policies, and your customers' information. Read and accept it in **E-commerce setup**, step 6, before you go live; it's kept as a record. If it changes in a way that needs your acceptance, we ask again before your next publish. The first published version (v2026.1, December 2026) asks again of a business that accepted the draft before it. Your shop stays open meanwhile.
 
 ### A buyer disputed a card payment. What do I send?
 In **E-commerce setup**, under **Marketplace orders**, tap **Dispute packet** on the order. It's one file with the order, its receipt, the store policies it was placed under, and the record of the buyer placing it (when, from what browser, and a fingerprint of the exact terms they saw). Save it as a PDF (Print, then Save as PDF) and attach it to your answer in Stripe or Square.
@@ -2045,6 +2030,13 @@ A few that the site needs: one keeps you signed in, one remembers your privacy c
 
 ### What is "Usage analytics", and do I have to allow it?
 It lets us count how Traversence is used (which pages are visited, searches that found nothing, what's hard to use) with an analytics service, so we can fix and improve it. It's off until you say yes, and everything works the same without it. We never sell what it shows us or use it for ads. You're asked once, at the foot of the page or when you create an account; change it any time on the [Privacy page](/privacy.php#choices) or in Privacy Settings → Your tools.
+No analytics service is set up yet, so nothing is measured and the Privacy Policy doesn't mention one (coming). When one is, the Privacy Policy names it and its cookies, and nothing is measured until you say yes.
+
+### Which version of the Terms of Use and Privacy Policy is in effect?
+Each page shows its version and the date it took effect at the top: the first published versions are **v2026.1**, from December 2026. The Seller Agreement, the clauses in every store's policies and the line above **Place order** are published the same way. When a text changes, the new version takes effect on its date; if a change matters, you're asked to agree again. Which version you agreed to, and when, is kept in your records (see What does Traversence keep when I agree to its Terms or place an order?).
+
+### Which companies run parts of Traversence for us?
+Under contract, and only for what they do for us: **Bluehost** hosts the site and sends its own emails; **Railway** runs its background work; **Cloudflare R2** keeps the photos, documents and files you add; **Amazon Web Services (SES)** delivers personal and bulk email; **Twilio** sends text-message codes. Our server's records of requests, and our backups, are kept for 30 days. The [Privacy Policy](/privacy.php#share) has the full list.
 
 ### Why does a video show a Play button instead of playing?
 Videos come from YouTube or Vimeo, and once one plays, they can see your visit and set their cookies. So until you allow Videos, each one waits for you: tap Play to watch that one, or **Always play videos** to stop asking. Or open it on YouTube instead. Change it any time on the [Privacy page](/privacy.php#choices).
