@@ -54,7 +54,7 @@ $pdo->exec("CREATE TABLE team_roster (id INT AUTO_INCREMENT PRIMARY KEY, slug VA
 $pdo->exec("CREATE TABLE feature_switches (switch_key VARCHAR(60) PRIMARY KEY, state VARCHAR(10), share_pct INT DEFAULT 0, killed TINYINT DEFAULT 0, note VARCHAR(255), updated_by INT NULL, updated_at DATETIME)");
 $pdo->exec("CREATE TABLE ai_batches (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, ticket INT UNSIGNED NOT NULL, name VARCHAR(120) NOT NULL DEFAULT '', jobs_path VARCHAR(255) NOT NULL DEFAULT '',
     jobs TEXT NULL, batch_id VARCHAR(80) NULL, status VARCHAR(20) NOT NULL DEFAULT 'sending', est_micros BIGINT NOT NULL DEFAULT 0, max_micros BIGINT NOT NULL DEFAULT 0, cost_micros BIGINT NULL,
-    by_who VARCHAR(80) NOT NULL DEFAULT '', tries INT NOT NULL DEFAULT 0, next_at DATETIME NULL, error VARCHAR(500) NOT NULL DEFAULT '', created_at DATETIME NOT NULL, done_at DATETIME NULL)");
+    by_who VARCHAR(80) NOT NULL DEFAULT '', tries INT NOT NULL DEFAULT 0, next_at DATETIME NULL, error VARCHAR(500) NULL DEFAULT '', created_at DATETIME NOT NULL, done_at DATETIME NULL)");   // error NULL: finish() settles with error = NULL (#2032's batch lane runs it)
 $pdo->exec("CREATE TABLE site_releases (id INT AUTO_INCREMENT PRIMARY KEY, zip_name VARCHAR(160) NOT NULL, state VARCHAR(20) NOT NULL, at DATETIME NULL)");
 foreach (['ControlLog', 'GaugeTasks', 'QueueDispatch', 'QueueReview', 'QueueTruth', 'TaskCall', 'TeamRunner', 'DraftCheck', 'BatchRun', 'Switches', 'PmCommand'] as $c) require_once $app . '/lib/' . $c . '.php';
 GaugeTasks::ensure($pdo); QueueDispatch::ensure($pdo); QueueDispatch::ensureRecords($pdo); TeamRunner::ensure($pdo); QueueReview::ensure($pdo); QueueTruth::ensure($pdo); ControlLog::ensure($pdo);
@@ -1145,6 +1145,90 @@ if (method_exists('TaskCall', 'jobsMeant')) {
     TaskCall::waitSweep($pdo);
     $t('flow 372', '… and that run\'s record starts its verify call', count($callOf($jb, 'verify')) === 1, $kinds());
     $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+}
+
+// ---------------------------------------------------------------- flow 2032: the Batch lane while Claude's subscription is held (#2032)
+// Jason, 2026-12-16 (CEO session, move 13470): "If sessions are required, but not available how do we keep working on non-session required work?"
+// On live a usage hold (UsageMeter::hold) Delayed every call of every kind: 0 calls 11:32-14:30 UTC with 166 Building tickets ready, while the
+// prepaid API credit sat unused. decisions/0183 note 8: the plan's usage and the API balance are separate pools. Here, with the hold set: (a) a
+// scope step (the PM's, with the ADR manager's check) goes by the Batch API, not GitHub; its record says so; the lost-call sweep leaves it to its
+// batch; (b) its answer comes back and is applied as the call's records (goal, Done when, decisions), its outcome done, the ticket freed, and no
+// "Batch … ended" result that would read as a draft to apply; (c) apply and verify calls stay Delayed, their line naming the reset; (d) the Batch
+// API's own usage-limit refusal Delays the next steps with one hold line and one incident, not one a try; (e) a batch that ends with no answer
+// ends its call failed and frees the ticket; (f) when the hold passes, the Delayed calls go by session again.
+if (method_exists('TaskCall', 'onBatchAnswer')) {
+    $clearHold(); $pdo->exec("DELETE FROM search_index_state WHERE k = 'batch_usage_hold'"); $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE session LIKE 'PM task call (%'");
+    $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'delayed:%'");
+    TaskCall::$docs = fn (string $p) => null;   // main's files: none in a test (batchFiles is checked on its own below)
+    $plan = function (string $what) use ($mk, $pdo) { $x = $mk($what, 'planning'); $pdo->prepare("UPDATE control_gauge_tasks SET goal = '', done_when = '', in_scope = '', build_brief = '' WHERE id = ?")->execute([$x]); return $x; };
+    $L1 = $plan('E2E flow 2032: a scope step while the subscription is held'); $L2 = $mk('E2E flow 2032: an apply while held'); $L3 = $mk('E2E flow 2032: a verify while held', 'implementation');
+    $L4 = $plan('E2E flow 2032: a scope step when the Batch API refuses too'); $L5 = $plan('E2E flow 2032: a second scope step under the Batch API\'s hold'); $L6 = $plan('E2E flow 2032: a batch that ends with no answer');
+    $setFile([$L1, $L2, $L3, $L4, $L5, $L6]);
+    $batchApi = []; $answer = "GOAL: Live harm: all agent work stops while Claude's subscription is held (#2032)\nDONE WHEN: With the usage hold set, a scope step is sent by Batch and its answer applied\nDECISIONS: 0182\nRESULT: done — the gate is filled from the ticket's words and decisions/0182";
+    BatchRun::$fake = function (string $m, string $url, $json) use (&$batchApi, &$answer) {
+        $batchApi[] = $m . ' ' . $url;
+        if ($m === 'POST') return [200, json_encode(['id' => 'msgbatch_lane' . count($batchApi), 'processing_status' => 'in_progress'])];
+        if (str_contains($url, '/results')) { $cid = $GLOBALS['laneCid'] ?? 'x'; return [200, json_encode(['custom_id' => $cid, 'result' => ['type' => 'succeeded', 'message' => ['content' => [['type' => 'text', 'text' => $answer]], 'stop_reason' => 'end_turn', 'usage' => ['input_tokens' => 4000, 'output_tokens' => 300]]]]) . "\n"]; }
+        return [200, json_encode(['id' => 'msgbatch_lane', 'processing_status' => 'ended', 'results_url' => 'https://api.anthropic.com/v1/messages/batches/msgbatch_lane/results'])];
+    };
+    $saved = []; BatchRun::$save = function (string $path, string $text, string $msg) use (&$saved) { $saved[$path] = $text; return ['ok' => true]; };
+    $reset = time() + 5400; UsageMeter::hold($pdo, $reset, 'call e2e-2032 (five_hour rejected)'); UsageMeter::forget();
+    $rec = function (int $x, string $like) use ($pdo) { $st = $pdo->prepare('SELECT body FROM control_ticket_sessions WHERE task_id = ? AND body LIKE ? ORDER BY id DESC LIMIT 1'); $st->execute([$x, $like]); return (string) $st->fetchColumn(); };
+    $incOf = function (array $ids) use ($pdo) { return (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE kind = 'incident' AND task_id IN (" . implode(',', array_map('intval', $ids)) . ')')->fetchColumn(); };
+    // (a) the scope step goes by Batch
+    $sent = []; $batchApi = []; $w1 = TaskCall::start($pdo, $L1, 'scope'); $s1 = (string) $row($L1)['session']; $call1 = preg_match('/^PM task call \((\S+)\)$/', $s1, $cm) ? $cm[1] : '';
+    $b1 = $pdo->query("SELECT * FROM ai_batches WHERE name = " . $pdo->quote('site:task-' . $call1))->fetch(PDO::FETCH_ASSOC);
+    $t('flow 2032', '(a) with the usage hold set, a scope step is sent by the Batch API (no GitHub run): the ticket names the call, the batch carries it', $w1 === '' && $sent === [] && $call1 !== '' && $b1 && $b1['status'] === 'sent' && count($batchApi) === 1, [$w1, $kinds(), $s1, $b1, $batchApi]);
+    $t('flow 2032', '… its record is a call\'s ("Called a task session (scope, call …)") marked by the Batch lane, with why', str_starts_with($rec($L1, 'Called a task session (scope%'), 'Called a task session (scope, call ' . $call1 . ')' . TaskCall::BATCH_LANE . ' (') && TaskCall::callKind($pdo, $L1, $call1) === 'scope', $rec($L1, 'Called a task session%'));
+    $pdo->prepare("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 3 HOUR WHERE task_id = ? AND body LIKE 'Called a task session (scope%'")->execute([$L1]);
+    $lc = QueueDispatch::lostCalls($pdo);
+    $t('flow 2032', '… the lost-call sweep leaves a Batch-lane call to its batch, however long it takes', !preg_grep('/#' . $L1 . '\b/', $lc) && TaskCall::lostMarked($pdo, $L1, $call1) === false && (string) $row($L1)['session'] === $s1, $lc);
+    // (c) apply and verify wait, Delayed, with the reset named
+    [$wa, $ca] = $runApply($L2);
+    $pdo->prepare("UPDATE control_gauge_tasks SET rel = ? WHERE id = ?")->execute(['lane-' . $L3 . '.zip', $L3]);
+    $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute(['lane-' . $L3 . '.zip']);
+    $sent = []; GaugeTasks::advanceOne($pdo, $L3); $byte($L3, 2032); $wv = TaskCall::start($pdo, $L3, 'verify');
+    $until = gmdate('Y-m-d H:i', $reset) . ' UTC';
+    $t('flow 2032', '(c) apply and verify calls are not sent: Delayed, the ticket\'s line naming the reset they wait for', $ca === [] && $callOf($L3, 'verify') === [] && ($dl($L2)['kind'] ?? '') === 'apply' && ($dl($L3)['kind'] ?? '') === 'verify'
+        && str_contains($rec($L2, TaskCall::DELAY_SAID . '%'), 'its apply call waits for capacity until ' . $until) && str_contains($rec($L3, TaskCall::DELAY_SAID . '%'), 'its verify call waits for capacity until ' . $until), [$wa, $wv, $rec($L2, 'Delayed:%'), $rec($L3, 'Delayed:%'), $kinds()]);
+    // (b) the answer comes back and is applied as the call's records
+    $GLOBALS['laneCid'] = 'task-' . $call1; $pdo->exec("UPDATE ai_batches SET next_at = UTC_TIMESTAMP() - INTERVAL 1 MINUTE WHERE status = 'sent'");
+    $tk = BatchRun::tick($pdo); $r1 = $row($L1); $b1 = $pdo->query("SELECT status FROM ai_batches WHERE name = " . $pdo->quote('site:task-' . $call1))->fetchColumn();
+    $t('flow 2032', '(b) its answer comes back and is applied as the call\'s own records: goal, Done when and its decision; the outcome done; the ticket freed', $b1 === 'done' && str_contains((string) $r1['goal'], '#2032') && str_contains((string) $r1['done_when'], 'sent by Batch')
+        && in_array('0182', array_map(fn ($a) => (string) $a['adr'], GaugeTasks::adrs($pdo, $L1)), true) && str_starts_with($rec($L1, 'Task call ' . $call1 . ':%'), 'Task call ' . $call1 . ': done · the Batch lane') && (string) $r1['session'] === '', [$tk, $r1['goal'], $r1['done_when'], GaugeTasks::adrs($pdo, $L1), $rec($L1, 'Task call%'), $r1['session']]);
+    $t('flow 2032', '… its answer is saved beside the batch answers, and no "Batch … ended" result is left that would read as a draft to apply', isset($saved['research/ai-results/site-task-' . $call1 . '/task-' . $call1 . '.md']) && TaskCall::state($pdo, $L1)['answer'] === null && $rec($L1, 'The Batch lane: task call %') !== '', array_keys($saved));
+    $t('flow 2032', '… the answer\'s lines are read even dressed up (bold keys, bullets); a scope answer with a question ends "asked"', ($p = TaskCall::parseBatchAnswer("- **GOAL:** g1\n* DECISIONS: 0183, 0182 and 0183\nQUESTION: who sets X?\n`RESULT: question — who sets X?`")) && $p['goal'] === 'g1' && $p['adrs'] === ['0183', '0182'] && $p['question'] === 'who sets X?' && $p['result'][0] === 'question'
+        && TaskCall::parseBatchAnswer("DECISION: CTO Tier 4 review: pass — 0182 §2\nRESULT: done — reviewed")['decision'] === 'CTO Tier 4 review: pass — 0182 §2', TaskCall::parseBatchAnswer("- **GOAL:** g1"));
+    $idx = "| 0182 | [0182: x](0182-the-system-runs.md) | accepted |\n| 0183 | [0183: y](0183-the-operating-model.md) | accepted |\n";
+    $bf = TaskCall::batchFiles($pdo, ['id' => $L1, 'what' => 'per 0183 note 8 and 0999', 'why' => ''], fn (string $p) => $p === 'decisions/index.md' ? $idx : (str_starts_with($p, 'decisions/01') ? 'text' : null));
+    $t('flow 2032', '… the ADR manager\'s material travels with it: decisions/index.md, the attached decisions, then those its words name (only ones on main)', $bf === ['decisions/index.md', 'decisions/0182-the-system-runs.md', 'decisions/0183-the-operating-model.md'], $bf);
+    // (d) the Batch API refuses with its usage limit: one hold line, one incident, not one a try
+    $limit = json_encode(['type' => 'error', 'error' => ['type' => 'invalid_request_error', 'message' => 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.']]);
+    $okFake = BatchRun::$fake; BatchRun::$fake = function (string $m, string $url, $json) use (&$batchApi, $limit) { $batchApi[] = $m; return [400, $limit]; };
+    $batchApi = []; $sent = []; $i0 = $incOf([$L4, $L5]);
+    $w4 = TaskCall::start($pdo, $L4, 'scope'); $w5 = TaskCall::start($pdo, $L5, 'scope'); $w5b = TaskCall::start($pdo, $L5, 'scope');
+    $t('flow 2032', '(d) the Batch API\'s usage-limit refusal: those steps wait Delayed with its one hold line (the reset it named), one incident in all, the API asked once', $sent === [] && count($batchApi) === 1 && $incOf([$L4, $L5]) - $i0 === 1 && $dl($L4) !== null && $dl($L5) !== null
+        && str_contains($rec($L5, TaskCall::DELAY_SAID . '%'), 'and the Batch API too: Not sent: the Batch API refused') && str_contains($rec($L5, TaskCall::DELAY_SAID . '%'), '2027-01-01 00:00') && (string) $row($L4)['session'] === '' && TaskCall::isCapacity($w5b), [$w4, $w5, $batchApi, $incOf([$L4, $L5]) - $i0, $rec($L5, 'Delayed:%')]);
+    $n5 = (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $L5 AND body LIKE 'Delayed:%'")->fetchColumn();
+    $rd = TaskCall::resumeDelayed($pdo); $rd2 = TaskCall::resumeDelayed($pdo);
+    $t('flow 2032', '… asked again (the drain, every call\'s end), nothing is sent and nothing more is said: the line stands once', $sent === [] && count($batchApi) === 1 && $incOf([$L4, $L5]) - $i0 === 1 && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $L5 AND body LIKE 'Delayed:%'")->fetchColumn() === $n5, [$rd, $rd2, $batchApi]);
+    // (e) a batch-lane call whose batch ends with no answer: the call ends failed and its ticket is free
+    $pdo->exec("DELETE FROM search_index_state WHERE k = 'batch_usage_hold'"); BatchRun::$fake = $okFake; $pdo->exec("DELETE FROM site_release_settings WHERE k IN ('delayed:$L4', 'delayed:$L5')");
+    $w6 = TaskCall::start($pdo, $L6, 'scope'); $s6 = (string) $row($L6)['session']; $call6 = preg_match('/^PM task call \((\S+)\)$/', $s6, $cm) ? $cm[1] : '';
+    $pdo->prepare("UPDATE ai_batches SET status = 'failed', error = 'left sending: no record of the answer' WHERE name = ?")->execute(['site:task-' . $call6]);
+    $bl = TaskCall::resumeDelayed($pdo);
+    $t('flow 2032', '(e) a Batch-lane call whose batch ended with no answer ends failed with the batch\'s own line, and its ticket is free', $w6 === '' && $call6 !== '' && (string) $row($L6)['session'] === '' && str_starts_with($rec($L6, 'Task call ' . $call6 . ':%'), 'Task call ' . $call6 . ': failed · the Batch lane (#2032): its batch ended with no answer: left sending'), [$w6, $bl, $rec($L6, 'Task call%')]);
+    // (e2) an approve step's answer: its one verdict recorded as the call's, acted on as any approve call's (verdict()), its outcome done
+    $L7 = $plan('E2E flow 2032: an approve step by the Batch lane'); $call7 = $L7 . '-' . gmdate('ymdHis'); $as7 = TaskCall::AS_PREFIX . $call7 . ')';
+    $pdo->prepare('UPDATE control_gauge_tasks SET session = ?, session_at = UTC_TIMESTAMP() WHERE id = ?')->execute([$as7, $L7]);
+    QueueDispatch::record($pdo, $L7, $pm, 'decision', 'Called a task session (approve, call ' . $call7 . ')' . TaskCall::BATCH_LANE . ' (test): batch site:task-' . $call7 . '.', 'project-manager');
+    $st7 = TaskCall::onBatchAnswer($pdo, $L7, $call7, "DECISION: Chief Technology Officer Tier 4 review: changes — decisions/0182 §2.2: its Done when names no check\nRESULT: done — reviewed");
+    $t('flow 2032', '(e2) an approve step\'s answer is its verdict, recorded under the call\'s name and read as any approve call\'s; the call ends done', $st7 === 'done' && TaskCall::parseVerdict($rec($L7, 'Chief Technology Officer Tier 4 review:%')) !== null
+        && (string) $pdo->query("SELECT session FROM control_ticket_sessions WHERE task_id = $L7 AND body LIKE 'Chief Technology Officer Tier 4 review:%'")->fetchColumn() === $as7 && str_starts_with($rec($L7, 'Task call ' . $call7 . ':%'), 'Task call ' . $call7 . ': done') && (string) $row($L7)['session'] === '', [$st7, $rec($L7, 'Task call%'), $rec($L7, 'Help request%')]);
+    // (f) the hold passes: the Delayed apply and verify start by session again
+    UsageMeter::$now = $reset + 60; UsageMeter::forget(); $sent = []; $drL = QueueDispatch::drain($pdo);
+    $t('flow 2032', '(f) when the reset passes, the Delayed apply and verify calls start by session (GitHub), as before', count($callOf($L2, 'apply')) === 1 && count($callOf($L3, 'verify')) === 1 && $dl($L2) === null && $dl($L3) === null, [$drL, $kinds()]);
+    $clearHold(); TaskCall::$docs = null; $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE session LIKE 'PM task call (%'");
 }
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
