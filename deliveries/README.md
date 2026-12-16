@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `batch-cache-2034.zip` | 1e74f05 Sync: 2026-12-16 15:50 UTC | pending |  | `app/lib/BatchRun.php`, `app/ui/faq.md` | #2034: BatchRun cached shared files, lead-then-rest fan-out, kinds route model and effort; FAQ. built on Sync: 2026-12-16 15:50 UTC Sent through git (releases/inbox). |
 | `deciding-pm-2035.zip` | 8349244 Sync: 2026-12-16 15:37 UTC | pending |  | `app/lib/DecidingPm.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php`, `app/ui/faq.md` | #2035 release 1: the deciding PM (stage dispatch off with Undo; triage notes on tickets); built on Sync: 2026-12-16 15:37 UTC Sent through git (releases/inbox). |
 | `runs-line-2029.zip` | 8e407f7 Sync: 2026-12-16 15:22 UTC | pending |  | `app/admin/job-line.php`, `app/ui/faq.md` | built on Sync: 2026-12-16 15:22 UTC (8e407f7) Sent through git (releases/inbox). |
 | `queue-cleanup-2030.zip` | 16ebf05 Sync: 2026-12-16 15:05 UTC | live | Release #603 (byte-checked by the site, sync 8e407f7) |  | #2030 built on Sync 2026-12-16 15:05 UTC (16ebf05) Sent through git (releases/inbox). |
