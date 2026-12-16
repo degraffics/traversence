@@ -72,6 +72,7 @@
   {
    "path": "app/lib/FlowGuard.php",
    "functions": [
+    "(top)",
     "lift",
     "staleCauses",
     "trip"
@@ -80,7 +81,7 @@
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
    "why": "#2031 \u00b7 #2031: one guard-rail ticket per cause, shared by its offenders",
    "since": "2026-12-16T14:55:14Z",
-   "expires": "2026-12-16T18:59:33Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {
     "trip": [
@@ -91,15 +92,17 @@
   {
    "path": "app/lib/TeamRunner.php",
    "functions": [
+    "(top)",
     "accept",
     "applies",
+    "askHelp",
     "stallFor"
    ],
    "kind": "change",
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
    "why": "#2031 \u00b7 #2031: a late check and a check about a ticket are said on one ticket per cause",
    "since": "2026-12-16T14:55:14Z",
-   "expires": "2026-12-16T19:00:31Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {
     "applies": [
@@ -114,7 +117,7 @@
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
    "why": "#2031 \u00b7 #2031: TicketGuard, the one gate for system-made tickets",
    "since": "2026-12-16T14:55:18Z",
-   "expires": "2026-12-16T18:55:18Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {}
   },
@@ -127,20 +130,21 @@
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
    "why": "#2031 \u00b7 #2031: one guard-rail ticket per cause, shared by its offenders",
    "since": "2026-12-16T14:59:33Z",
-   "expires": "2026-12-16T18:59:33Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {}
   },
   {
    "path": "app/lib/BeforeAfter.php",
    "functions": [
+    "(top)",
     "step"
    ],
    "kind": "change",
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
    "why": "#2031 \u00b7 #2031: a late check and a check about a ticket are said on one ticket per cause",
    "since": "2026-12-16T15:00:31Z",
-   "expires": "2026-12-16T19:00:31Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {
     "step": [
@@ -171,7 +175,7 @@
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
    "why": "#2031 \u00b7 #2031: a check's finding about a release is said on its own ticket",
    "since": "2026-12-16T15:03:44Z",
-   "expires": "2026-12-16T19:03:44Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {
     "checkedByAdvocates": [
@@ -189,6 +193,28 @@
    "why": "#2031 \u00b7 #2031",
    "since": "2026-12-16T15:03:47Z",
    "expires": "2026-12-16T19:03:47Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/migrations/2026-12-16_ticket_guard.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "release one-ticket-per-cause-2031.zip",
+   "since": "2026-12-16T15:07:52Z",
+   "expires": "2026-12-16T19:07:52Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "release one-ticket-per-cause-2031.zip",
+   "since": "2026-12-16T15:07:52Z",
+   "expires": "2026-12-16T19:07:52Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {}
   }
