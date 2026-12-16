@@ -1,0 +1,81 @@
+{
+    "id": 610,
+    "title": "The deciding PM, release 3b (#2035): a guard's trip is a state on its ticket, never a new ticket; one cause ticket per kind; no nesting; a growth alarm (#2031's",
+    "why": "#2035 release 3b, the CEO's order: #2031's build rebuilt on the newest live copies (Sync 2026-12-16 17:38 UTC, after #605, #608, #609). Jason, 2026-12-16: \"a ticket should not spawn multiple tickets that clog the queue\" (#2031, the CEO's move 13469: 1052 open, ~735 machine-made). (1) TicketGuard, read by GaugeTasks::add for every system-made ticket (no person's account, not a session's queue move): a ticket about a ticket that is itself about a ticket, or about a guard's cause ticket, is not opened (said on it instead: no nesting); the same path about the same ticket again updates the open one (\"Seen again\"); a path opening more than ticket_spawn_hour (seed 20) tickets in an hour is paused with ONE ticket in the project-manager lane, what it would open said there, and closing that ticket lifts it (Undo). (2) FlowGuard (decisions/0183 §5, \"opens a ticket for the cause\"): a slow ticket's trip (guard:s:) opens nothing, the breach is its condition and a record on it; a ticket's over-cost or loop trip shares one open cause ticket per kind of trip, each offender said on it; the shared ticket closes only when the last pause it holds lifts. (3) TeamRunner: an accepted privacy and 0066 check becomes steps on the ticket itself; an accepted Tier 4 data review is logbook lines and a record on it (as tier4-eng's); no privacy proposal and no stall step on a system-made ticket about a ticket. (4) BeforeAfter: one open ticket for a before-and-after check that isn't answering (ba-late), each late release said on it. (5) Releases: a release stopped by its check, not judged in its looks, or refused at publish is said on its own Work ticket (wqticket); only a release naming none gets its audit ticket. Nothing existing is closed or changed (that is #2030's cleanup); no data change. Undo: TicketGuard::lift for a paused path; the release rolls back on the Releases page. Rebuilt by 3-way merge from the build's base (Sync 15:05 UTC): GaugeTasks::add and QueueReview::escalationRuns re-applied on #605/#608's copies, the rest unchanged on live since. One change on #2031's build: TicketGuard's own lines (Seen again, Held, Not opened) are quiet records (DecidingPm::note), so a held or repeated path never starts a Team step, PM event or task call through the ticket it is said on. TeamRunner's $0 stage steps stay on (the CEO's call).",
+    "proposals": "",
+    "zip": "guard-as-state-2035-r3b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "2e0aff48f03b607799b69a91a9886ffd2562e590ee6e6055a5760c52e323c6b6",
+            "size": 543749,
+            "live_was": "d601db7c8c82d03ba3b8a8da8b1e7628578df639a03926d52edad1d2ed741585"
+        },
+        "app/migrations/2026-12-16_ticket_guard.sql": {
+            "sha": "e8ff7b4d09bb95707d759d5a80f474270e63b55c987735711086e00ef1d4507a",
+            "size": 526,
+            "live_was": null
+        },
+        "app/lib/TicketGuard.php": {
+            "sha": "1d37c9b17dbe74ebcf2d4d9be656768f2c838fd79c6aa30805159330cb42aab2",
+            "size": 15012,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "24b5704327abedce8fe49f44aa0c1660df586826f702439921e28ca4713cd81f",
+            "size": 124837,
+            "live_was": "52d7165b018be3bb9d7fed28a3049c091cf560a1a14098693a9cdf0a4d47b009"
+        },
+        "app/lib/FlowGuard.php": {
+            "sha": "bf0e6f259cb8e96c534b00eff74461a78c40648685547569ce8db24156898d67",
+            "size": 45116,
+            "live_was": "785416085acccd4c87e34dd6067b8d87220f035e97d51f4a3d626a9979fc2254"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "d842ccf4f3cd411632420ed1acc33ae44aee7e441f7fa1c63c68298abcef44ca",
+            "size": 275564,
+            "live_was": "e99d92802dc95cd83f1eb54747e2ecaa80419ed42816e3c15ac00d430f3d73b7"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "a6d4a91cdb63fb897ba433c3886bb4afc1166e901db2e5b158f972a290b6dd82",
+            "size": 57170,
+            "live_was": "f8151a00dd6b34bccd56b32ca5d8783a41730ce082059b0dfa797aa745f8411b"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "5d110dd1872f4b76a771b583538a7a9c782ed586afb632fc325916b0ac20e653",
+            "size": 34732,
+            "live_was": "4e8b12283d9910d3b85b067cfd5e8d94fe742d2bba6141bd477d946f31f8eb55"
+        },
+        "app/lib/Releases.php": {
+            "sha": "4faab1032cef057b19449edc3b966433423aae21ca4e6479258354b7c518d996",
+            "size": 205141,
+            "live_was": "a2bf659b29ffaff049aa0b8541280847ec2c3d47a109ef71e326ede749dafb01"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "64009d25c6862c90dfcb146430bb5e1a45dc9f4e9229b2aeaa31280a1dd6bb3a",
+            "size": 106821,
+            "live_was": "a625028de07065dd82f2ae0e6b5d5f773dc1e1e19f38cc1806483045f11e182d"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-16_ticket_guard.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T17:50:31+00:00",
+            "by": 0,
+            "msg": "Uploaded guard-as-state-2035-r3b.zip: 10 files."
+        }
+    ]
+}
