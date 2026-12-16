@@ -1,9 +1,146 @@
 {
  "release": "615",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-16T19:04:08.765Z",
+ "verdict": "block",
+ "first": "Layout or phone: Controls drawn over each other: 10. System Configuration × Show or hide 10. System Configuration tools; 6. Sales & Growth × Set it on Search Console's card (executive, /admin/config/branding, desktop)",
+ "blocks": [
+  {
+   "rule": "layout",
+   "rule_name": "Layout or phone",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/branding",
+   "size": "desktop",
+   "what": "Controls drawn over each other: 10. System Configuration × Show or hide 10. System Configuration tools; 6. Sales & Growth × Set it on Search Console's card",
+   "before": "1",
+   "after": "3",
+   "cause": "on a page its changed files draw; absent before"
+  },
+  {
+   "rule": "layout",
+   "rule_name": "Layout or phone",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/branding",
+   "size": "phone",
+   "what": "Controls drawn over each other: Staging × Set it on Search Console's card; Settings × Release the public lock",
+   "before": "0",
+   "after": "3",
+   "cause": "on a page its changed files draw; absent before"
+  },
+  {
+   "rule": "design",
+   "rule_name": "Design rules (brand, table standard, folds, contrast, type, reading level)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/settings.php",
+   "size": "desktop",
+   "what": "Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 3 more: 3.93:1 #8a7355 on #f7efdc: These are written into .env for you, and the file ; 3.93:1 #8a7355 on #f7efdc: Not set",
+   "before": "203",
+   "after": "206",
+   "cause": "on a page its changed files draw; absent before"
+  },
+  {
+   "rule": "design",
+   "rule_name": "Design rules (brand, table standard, folds, contrast, type, reading level)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/settings.php",
+   "size": "phone",
+   "what": "Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 3 more: 3.93:1 #8a7355 on #f7efdc: These are written into .env for you, and the file ; 3.93:1 #8a7355 on #f7efdc: Not set",
+   "before": "203",
+   "after": "206",
+   "cause": "on a page its changed files draw; absent before"
+  }
+ ],
+ "blocks_total": 4,
+ "done_when": [],
+ "notes": [
+  "executive|/admin/config/register|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/config/branding|desktop: Colours from the brand palette (css-theme-brand.md): new colour #b45309 (older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes: passed to the audit, a Work-queue ticket, not a block)",
+  "executive|/admin/config/branding|phone: Colours from the brand palette (css-theme-brand.md): new colour #b45309 (older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes: passed to the audit, a Work-queue ticket, not a block)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "design",
+   "who": "executive",
+   "page": "/admin/config/branding",
+   "size": "desktop",
+   "what": "Colours from the brand palette (css-theme-brand.md): new colour #b45309",
+   "before": "1",
+   "after": "2",
+   "release": "615",
+   "cause": "older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes",
+   "why": "found by the release check (before and after), older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes: the audit, a Work-queue fix, never a block"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "design",
+   "who": "executive",
+   "page": "/admin/config/branding",
+   "size": "phone",
+   "what": "Colours from the brand palette (css-theme-brand.md): new colour #b45309",
+   "before": "1",
+   "after": "2",
+   "release": "615",
+   "cause": "older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes",
+   "why": "found by the release check (before and after), older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes: the audit, a Work-queue fix, never a block"
+  }
+ ],
+ "visitor_changed": [],
  "views": 95,
- "seconds": 156,
- "run": "https://github.com/degraffics/traversence/actions/runs/49877238078",
- "signins_failed": {}
+ "seconds": 489,
+ "run": "https://github.com/degraffics/traversence/actions/runs/49878768971",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/615/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/615/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/615/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/615/faq-php-390-after.jpg"
+  },
+  {
+   "page": "/register.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/615/register-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/615/register-php-1280-after.jpg"
+  },
+  {
+   "page": "/register.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/615/register-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/615/register-php-390-after.jpg"
+  },
+  {
+   "page": "/forgot-password.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/615/forgot-password-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/615/forgot-password-php-1280-after.jpg"
+  },
+  {
+   "page": "/forgot-password.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/615/forgot-password-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/615/forgot-password-php-390-after.jpg"
+  }
+ ]
 }
