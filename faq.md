@@ -748,6 +748,10 @@ Tap the camera button at the bottom right of the photo at the top of a place or 
 
 - **Is it live at once?** (2026-11-20) Yes, once its journey is published. When you add a photo, the answer beside the button says so: "it's live now" on a published journey, or "it goes live when you publish" on a draft. Our team sees each new photo of a place and can hide it if something's wrong; its author still sees it, with the reason. A report on it goes to the same people.
 
+### Can two people buy the last seat or the last rental date?
+
+No. Since Dec 16, 2026, when you check out, the seat or the dates are checked and taken in one step, so two people pressing Pay at the same moment can't both get the last one. The second is told "No seats left" or "Those dates are taken. Try others." before anything is charged. A rental held on your card says so on its order ("authorized, not captured yet") until the business marks it returned, and a rental's return is only ever processed once, even if the button is pressed twice. For a client's order our team records, a payment entered once is posted once, a second real payment of the same amount entered later is kept, and a card payment is always in the order's record once charged.
+
 ### Why do some names look different from other sites?
 Some listings come from public data that shortens words, like "Visitor Ctr" or "Natl Pk". We show them in full ("Visitor Center", "National Park"). Once a business claims its listing, we show the name exactly as the owner writes it.
 
