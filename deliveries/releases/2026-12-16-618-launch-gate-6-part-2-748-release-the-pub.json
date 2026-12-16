@@ -6,7 +6,7 @@
     "zip": "public-lock-748-r2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -104,9 +104,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-16T19:27:33+00:00",
+        "at": "2026-12-16T19:31:31+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -122,9 +122,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "4 problems: Layout or phone: Controls drawn over each other: 10. System Configuration × Show or hide 10. System Configuration tools; Staging × Change the property in Settings (executive, /admin/config/branding, desktop) · https://github.com/degraffics/traversence/actions/runs/49884616356"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 4 problems: Layout or phone: Controls drawn over each other: 10. System Configuration × Show or hide 10. System Configuration tools; Staging × Change the property in Settings (executive, /admin/config/branding, desktop) · https://github.com/degraffics/traversence/actions/runs/49884616356"
     },
     "log": [
         {
@@ -156,6 +161,21 @@
             "at": "2026-12-16T19:27:33+00:00",
             "by": 0,
             "msg": "Put on staging (17 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T19:27:35+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-16T19:31:31+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Layout or phone: Controls drawn over each other: 10. System Configuration × Show or hide 10. System Configuration tools; Staging × Change the property in Settings (executive, /admin/config/branding, desktop)"
+        },
+        {
+            "at": "2026-12-16T19:31:31+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 4 problems: Layout or phone: Controls drawn over each other: 10. System Configuration × Show or hide 10. System Configuration tools; Staging × Change the property in Settings (executive, /admin/config/branding, desktop) · https://github.com/degraffics/traversence/actions/runs/49884616356). Nothing on the live site changed; the session that built it sends a fixed build (15 files back to live's copy on staging; 2 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
