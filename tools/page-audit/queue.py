@@ -14,6 +14,7 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
     python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
+    python3 tools/page-audit/queue.py pm 2035 on|undo                   # the deciding PM on, or back (#2035); pm <id> unconfirm: the Undo of its Done on <id>
     python3 tools/page-audit/queue.py priority <id> <critical|urgent|due|routine> [--asked-by NAME]   # its level (#609; #262)
     python3 tools/page-audit/queue.py expedite <id> "<Jason, 2026-12-11, queue move 7899>"|none   # taken next, ahead of the queue's order (#1136): only on the
                                                                         # Founder's recorded direction, cited (who and where: a queue move, a decision or
@@ -316,9 +317,13 @@ def move_of(a):
             raise SystemExit('queue.py clean 2030')
         m['clean_queue'] = 2030
     elif a.cmd == 'pm':   # #2035: the deciding PM, one move with one Undo (Jason, 2026-12-16, move 13497)
-        if (a.id or '').lstrip('#') != '2035' or a.arg not in ('on', 'undo'):
-            raise SystemExit('queue.py pm 2035 on|undo')
-        m['deciding_pm'] = a.arg
+        tid = (a.id or '').lstrip('#')
+        if a.arg == 'unconfirm' and tid.isdigit():   # #2035 r3c: the Undo of the PM's Done on a ticket (DecidingPm::unconfirm)
+            m['deciding_pm'] = 'unconfirm:' + tid
+        elif tid != '2035' or a.arg not in ('on', 'undo'):
+            raise SystemExit('queue.py pm 2035 on|undo, or queue.py pm <id> unconfirm')
+        else:
+            m['deciding_pm'] = a.arg
     elif a.cmd == 'undo-review':
         if not re.fullmatch(r'[a-z0-9-]{3,40}', a.arg or ''):
             raise SystemExit('Name the apply to undo by its key (e.g. 618-r2).')

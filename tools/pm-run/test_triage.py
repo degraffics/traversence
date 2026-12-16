@@ -271,3 +271,33 @@ def test_plan_brief_names_the_moves():
     b = T.plan_brief(g, '42')
     for w in ('#2035', 'queue.py goal', 'queue.py done-when', 'queue.py plan', 'PM plan (#2035): planned', 'record <id> question', 'RESULT: done', 'missing: y'):
         assert w in b, w
+
+
+def test_delivery_without_a_release_is_taken_again():
+    # #2035 r3c: #199's first delivery ended on send.py's block (a question, no release); run 49882474355 skipped it as "delivered already"
+    D = T.DELIVER + 'pm-run 49863476884 delivers it now'
+    held = 'Task #199 · Builder (pm-run 49863476884, group 000) result: PM delivery run 49863476884: question · send.py blocks #199\'s zip (founder-notices-action-only.zip) on another session\'s unlanded zip that holds app/ui/faq.md; cost $0.79'
+    h = lambda *ls: {'id': 199, 'stage': 'Building', 'history': [['2026-12-16', 'pm', l] for l in ls]}
+    assert T.delivery({'id': 1, 'history': []}) == ('', '')
+    assert T.delivery(h(D)) == ('delivered', 'its delivery is under way')
+    st, why = T.delivery(h(D, held))
+    assert st == 'again' and 'question' in why and 'held files' in why, why
+    assert not T.delivered(h(D, held))
+    q = 'Task #9 · Builder result: PM delivery run 5: question · which table holds the seats?'
+    assert T.delivery(h(D, q)) == ('delivered', 'its question waits for its answer')
+    assert T.delivery(h(D, q, 'Task #9 · CEO answer: the seats table'))[0] == 'again'
+    assert T.delivery(h(D, 'Task #9 · B result: PM delivery run 5: failed · the call ended with no RESULT line'))[0] == 'again'
+    assert T.delivery(h(D, 'Task #9 · B result: PM delivery run 5: done · x.zip'))[0] == 'delivered'
+    assert T.delivery(dict(h(D, held), release='founder-notices-action-only.zip'))[0] == 'delivered'
+    assert T.delivery(dict(h(D, held), stage='Confirmation'))[0] == 'delivered'
+    assert T.delivery(h(D, held, D, held, D, held))[0] == 'delivered', 'three deliveries with no release: the PM asks'
+    assert T.delivery(h(D, held, D))[0] == 'delivered', 'taken again: under way'
+
+
+def test_do_groups_take_a_delivery_without_a_release_again():
+    with tempfile.TemporaryDirectory() as tmp:
+        done, q = _deliver_setup(tmp)
+        q['tickets'][6]['history'].append(['2026-12-16', 'b', 'Task #7 · B result: PM delivery run 9: question · send.py blocks #7\'s zip on another session\'s unlanded zip that holds app/ui/faq.md'])
+        gs, skipped = T.do_groups(q, done, most=0)
+        g7 = [t for g in gs for t in g['tickets'] if t['id'] == 7]
+        assert g7 and 'held files' in g7[0]['retake'] and 'delivered already' not in skipped

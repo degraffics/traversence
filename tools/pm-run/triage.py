@@ -38,7 +38,7 @@ EXEC = {'project-manager': 'COO', 'customer-service-manager': 'COO', 'accounting
         'release-qa-lead': 'CTO', 'editorial-director': 'CMO', 'marketing-director': 'CMO', 'sales-director': 'CMO'}
 KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
                'session', 'release', 'priority', 'level', 'tier', 'due', 'checklist', 'goal', 'done_when', 'in_scope', 'out_scope',
-               'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total')
+               'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake')
 
 
 def lane_of(t):
@@ -440,8 +440,41 @@ def do_verdicts(done_dir):
     return {i: v for i, v in out.items() if v.get('verdict') == 'do'}
 
 
+DELIVERY_END = re.compile(r'PM delivery run \d+: (done|question|refused|failed)\b')   # pm-run.yml's result record on each ticket
+# a question that is the machinery's, not a person's: send.py stopped on files another release holds (#199, run 49863476884)
+SEND_HELD = re.compile(r'send\.py (?:blocks|blocked|refus)|unlanded zip|\b(?:held|claimed) by (?:another|a pending)|its files (?:are )?held', re.I)
+RETAKE_MAX = 3   # deliveries of one ticket that ended without a release before it stays with the PM's question
+
+
+def _line(h):
+    return str(h[-1] if isinstance(h, list) else h)
+
+
+def delivery(t):
+    """#2035 r3c: (state, why). state '' — never delivered; 'delivered' — under way, shipped, or waiting for its question's answer;
+    'again' — its last delivery ended with no release (a question send.py raised on held files, refused, or failed), so the next deliver
+    run takes it again (#199: run 49882474355 skipped it as "delivered already" after its delivery ended on send.py's block)."""
+    hs = [_line(h) for h in (t.get('history') or [])]
+    plans = [i for i, h in enumerate(hs) if DELIVER in h]
+    if not plans:
+        return '', ''
+    if (str(t.get('release') or '')).strip() or re.search(r'implement|confirm', str(t.get('stage_key') or t.get('stage') or ''), re.I):
+        return 'delivered', 'its release is named'
+    ends = [(i, m.group(1)) for i, h in enumerate(hs) if i > plans[-1] for m in [DELIVERY_END.search(h)] if m]
+    if not ends:
+        return 'delivered', 'its delivery is under way'
+    i, st = ends[-1]
+    if st == 'done':
+        return 'delivered', 'its delivery ended done'
+    if len(plans) >= RETAKE_MAX:
+        return 'delivered', 'delivered %d times without a release: the PM asks' % len(plans)
+    if st == 'question' and not SEND_HELD.search(hs[i]) and not any(re.search(r'\banswer: ', h) for h in hs[i + 1:]):
+        return 'delivered', 'its question waits for its answer'
+    return 'again', 'its delivery ended %s with no release%s' % (st, ' (send.py stopped on held files)' if SEND_HELD.search(hs[i]) else '')
+
+
 def delivered(t):
-    return any(DELIVER in str(h[-1] if isinstance(h, list) else h) for h in (t.get('history') or []))
+    return delivery(t)[0] == 'delivered'
 
 
 def order_key(r):
@@ -471,6 +504,9 @@ def do_groups(q, done_dir, most=1, only=None, plans=None):
         if why:
             skipped[why] = skipped.get(why, 0) + 1
             continue
+        st, again = delivery(t)
+        if st == 'again':
+            t = dict(t, retake=again)   # pm-run answers its earlier question on the ticket when it takes it again
         ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
     ready.sort(key=order_key)
     groups, seen = [], set()
