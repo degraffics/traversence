@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T18:06:57.724Z",
+ "at": "2026-12-16T18:08:47.744Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -406,14 +406,6 @@
    "what": "Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-16T17:30:02Z",
-   "at_utc": "2026-12-10T08:26:54Z"
-  },
-  {
-   "id": 747,
-   "what": "Launch gate 6, part 1: only pages that should be indexed carry no noindex, with true sitemap and tags on live",
-   "owner": "system · System Architect",
-   "tier": 4,
    "offered_utc": "2026-12-16T17:30:02Z",
    "at_utc": "2026-12-10T08:26:54Z"
   },
@@ -7080,11 +7072,11 @@
    "stage": "building",
    "tier": 4,
    "build_brief": "Answers to draft question: tables are how_guides(id,gkey,title,status,updated_at; published = status='published'), journeys(id,title,status='published',published_at,mature,updated_at), landmarks(gnis_id,name,status,updated_at); Landmarks::visibleSql() = status IN ('shown','approved'); story-only is status 'story_only' so it is excluded by visibleSql and Landmarks::story() stays noindex. page-shell.php::tv_page_start: robots meta from opt 'index' (default noindex), nothing printed when index=true and TV_SEARCH_LOCK is off; description derived from title (no 'placeholder page'); one canonical + og:title/description/url/type from opt. search-lock.php::tv_robots_meta: add index flag param. listing/view.php: index=true only for verified non-trial public listings, canonical /listing/view.php?id=. place/landmark.php: index only on the Landmarks::get() branch, never story(); no held-name logic added (get() hides held words). journeys/view.php: index only status=published and not mature. guide/how.php: index only how_guides status=published; drafts and first-look stay noindex. sitemap.php: add guide, journey and landmark parts using these tables, each in try/catch, landmarks via visibleSql. Test: apply session adds tools/page-audit test checking a published guide is indexable, a trial listing and story-only place print noindex, sitemap lists guides/journeys/landmarks. Follow-up: post/result pages noindex and the live check of gate 6 measure after release.",
-   "session": "",
+   "session": "Builder (cse_01CXLi5iDSQdNq46Pw21zMB7)",
    "returned": "",
    "help": [],
    "lane": "marketing-director",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7111,7 +7103,7 @@
    "stage": "planning",
    "tier": 5,
    "build_brief": "",
-   "session": "",
+   "session": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
    "returned": "",
    "help": [],
    "lane": "marketing-director",
@@ -12242,7 +12234,7 @@
    "why": "Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "guard-as-state-2035-r3b.zip",
+   "release": "guard-as-state-2035-r3b2.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
@@ -13162,7 +13154,7 @@
   "totals": {
    "agent": 13198,
    "escalation": 109,
-   "substitution": 686,
+   "substitution": 689,
    "person": 756,
    "governance": 152
   },
@@ -13276,7 +13268,7 @@
     "day": "2026-12-16",
     "agent": 965,
     "escalation": 1,
-    "substitution": 58,
+    "substitution": 61,
     "person": 427,
     "governance": 6
    }
@@ -13342,7 +13334,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 2,
-    "substitution": 24,
+    "substitution": 25,
     "person": 30,
     "governance": 7
    },
@@ -13366,7 +13358,7 @@
     "role": "Marketing Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 3,
+    "substitution": 4,
     "person": 5,
     "governance": 2
    },
@@ -13382,7 +13374,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 19,
-    "substitution": 75,
+    "substitution": 76,
     "person": 93,
     "governance": 22
    },
@@ -14142,7 +14134,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 10,
+    "substitution": 11,
     "person": 28,
     "governance": 2
    },
@@ -14160,7 +14152,7 @@
     "role": "Marketing Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 3,
+    "substitution": 4,
     "person": 2,
     "governance": 0
    },
@@ -14178,7 +14170,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 10,
+    "substitution": 11,
     "person": 69,
     "governance": 1
    },
@@ -14247,6 +14239,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 113,
+    "at_utc": "2026-12-16T18:07:39Z",
+    "who": "Session (session_01CXLi5heQYqmUv2dZ2sfStd)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2035,
+    "at_utc": "2026-12-16T18:07:39Z",
+    "who": "Builder (session_01CXLi5jtiahr1N65ifMy22u)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 747,
+    "at_utc": "2026-12-16T18:07:38Z",
+    "who": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
+    "step": "decision",
+    "role": "Marketing Director"
+   },
    {
     "ticket": 113,
     "at_utc": "2026-12-16T18:06:27Z",
@@ -14399,27 +14412,6 @@
     "at_utc": "2026-12-16T16:33:11Z",
     "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
     "step": "decision",
-    "role": "Unrouted"
-   },
-   {
-    "ticket": 1321,
-    "at_utc": "2026-12-16T16:33:11Z",
-    "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 135,
-    "at_utc": "2026-12-16T16:33:11Z",
-    "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
-    "step": "decision",
-    "role": "Unrouted"
-   },
-   {
-    "ticket": 127,
-    "at_utc": "2026-12-16T16:33:10Z",
-    "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
-    "step": "move:hold",
     "role": "Unrouted"
    }
   ]
