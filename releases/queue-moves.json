@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1510-261214021056)",
-   "id": 1510,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 13130,
-   "at": "2026-12-14T02:12:19Z"
-  },
-  {
    "session": "PM task call (1511-261214021021)",
    "id": 1511,
    "design": {
@@ -4385,7 +4373,18 @@
    },
    "n": 13529,
    "at": "2026-12-16T15:31:33Z"
+  },
+  {
+   "session": "PM task call (2030-261216152706)",
+   "id": 2030,
+   "record": {
+    "kind": "result",
+    "body": "FAIL. Release #603 live 15:21Z, byte-checked (live-read/ticket.json). But live-read/queue.json at 15:31Z shows 391 open (not ~314): 42 open 'Unstick task #N' tickets (incl. nested ones like #922, #1099) and 18 'Privacy and 0066 check' tickets still open; 5 'Guard rail: \u2026 past its Confirm time' (#2036/#2037 etc, a kind the Done when didn't name; the plan/build/escalated-time ones are gone from the open list); 3 tickets still mention the proving set (#1136 Waiting on Jason, #2030). Proving-set.json is empty (mirror/repo releases/proving-set.json). Not shown: a late ticket's lateness as a condition on itself, per-closure Undo records, and the new test (no sandbox check written for #2030, ticket.json). Scheduled tasks page shows 'The Work queue's drain' last ran 15 min ago, so the closure pass may still be running; re-check after its next runs.",
+    "role": "PM task call"
+   },
+   "n": 13530,
+   "at": "2026-12-16T15:31:36Z"
   }
  ],
- "last_n": 13529
+ "last_n": 13530
 }
