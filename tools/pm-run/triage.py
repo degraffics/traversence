@@ -444,6 +444,15 @@ def delivered(t):
     return any(DELIVER in str(h[-1] if isinstance(h, list) else h) for h in (t.get('history') or []))
 
 
+def order_key(r):
+    """#186: one order for the Work queue and the PM's delivery. A ticket's place on the queue's In order fold ("order": the site's
+    QueueTruth::sortKey, decisions/0183 §3: expedited, live harm, priority, due date, oldest) comes first; a read without it (an older
+    site) falls back to the triage's priority, then the ticket's level, then its number, as before."""
+    t = r[4] if len(r) > 4 else {}
+    o = t.get('order') if isinstance(t, dict) else None
+    return (0, int(o), 0, r[2]) if isinstance(o, int) or (isinstance(o, str) and o.isdigit()) else (1, r[0], r[1], r[2])
+
+
 def do_groups(q, done_dir, most=1, only=None, plans=None):
     """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
     Ready: still open in the queue, its scope and Done when checked ("ok"), no session holding it, not delivered already, not at
@@ -463,7 +472,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None):
             skipped[why] = skipped.get(why, 0) + 1
             continue
         ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
-    ready.sort(key=lambda r: r[:3])
+    ready.sort(key=order_key)
     groups, seen = [], set()
     for p, qp, i, v, t in ready:
         if i in seen:
@@ -479,7 +488,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None):
 
 def plan_groups(plans, most=1):
     """The Do tickets for their plan step, grouped by the triage's group (PLAN_MAX a call), the most urgent first."""
-    plans.sort(key=lambda r: r[:3]); groups, seen = [], set()
+    plans.sort(key=order_key); groups, seen = [], set()
     for p, qp, i, v, t in plans:
         if i in seen:
             continue
