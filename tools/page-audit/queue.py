@@ -57,7 +57,10 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py clean 2030                       # #2030: the Work queue's cleanup (guard-rail tickets into the ticket they
                                                                         # name, the Unstick/privacy loop into its real ticket, the empty proving
                                                                         # set's hold lifted); run again, it goes on; Undo: undo-review 2030 clean-2030
-    python3 tools/page-audit/queue.py switch 1126 open|undo|front-off|front-on
+    python3 tools/page-audit/queue.py pm 2035 on|undo                    # #2035: the deciding PM: the stage-dispatched task calls switched off
+                                                                        # (pm_task_calls, its state kept), the PM's runs (pm-run.yml) work the
+                                                                        # queue; undo puts the switch back as it stood
+    python3 tools/page-audit/queue.py switch 1126 front-off|front-on     # open|undo retired with the proving set (#2035, Jason 2026-12-16)
                                                                         # #1126 r2 (g): the switch, one move with one Undo, flipped by the CEO: open
                                                                         # empties releases/proving-set.json (its list kept under "was") and, in the
                                                                         # same commit, the move lifts the set's review pause on the site; front-end
@@ -312,6 +315,10 @@ def move_of(a):
         if (a.id or '').lstrip('#') != '2030':
             raise SystemExit('queue.py clean 2030')
         m['clean_queue'] = 2030
+    elif a.cmd == 'pm':   # #2035: the deciding PM, one move with one Undo (Jason, 2026-12-16, move 13497)
+        if (a.id or '').lstrip('#') != '2035' or a.arg not in ('on', 'undo'):
+            raise SystemExit('queue.py pm 2035 on|undo')
+        m['deciding_pm'] = a.arg
     elif a.cmd == 'undo-review':
         if not re.fullmatch(r'[a-z0-9-]{3,40}', a.arg or ''):
             raise SystemExit('Name the apply to undo by its key (e.g. 618-r2).')
@@ -442,7 +449,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch', 'pm'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
@@ -482,6 +489,9 @@ def main(argv=None):
     if a.cmd == 'switch':   # #1126 r2 (g)
         if (a.id or '').lstrip('#') != '1126' or a.arg not in ('open', 'undo', 'front-off', 'front-on'):
             raise SystemExit('queue.py switch 1126 open|undo|front-off|front-on')
+        if a.arg in ('open', 'undo'):   # #2035: the proving set is retired (Jason, 2026-12-16 ~15:25 UTC: "remove the proving set so it doesn't gate our work any more")
+            raise SystemExit('The proving set is retired (#2035, Jason 2026-12-16): its file no longer gates any call, so switch 1126 %s has nothing to move. '
+                             'front-off and front-on still work.' % a.arg)
         res = commit_switch(a.arg, who(a))
         print('Move %s on main: the switch (%s) is applied by the site within a minute (its History says how it went).' % (res['n'], a.arg))
         return 0
