@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1488-261214001510)",
    "id": 1488,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: batch_tick flapping",
-    "role": "PM task call"
-   },
-   "n": 13024,
-   "at": "2026-12-14T00:16:10Z"
-  },
-  {
-   "session": "PM task call (1488-261214001510)",
-   "id": 1488,
    "scope": "app/lib/BatchRun.php, app/lib/Dispatcher.php",
    "build_brief": "Cause (live mirror): batch_tick is class 'fast' in Dispatcher::CLASS_OF (budget 50s, job kill timer 45s, STRIKES=2 then set aside with backoff), but BatchRun::raw uses CURLOPT_TIMEOUT 120 and tick() loops up to 10 batches with one or two calls each, so one slow Anthropic call overruns the 45s kill, strikes accrue, the job is set aside and shows late (Scheduler::JOBS 15 min). BatchRun::raw: take a per-call timeout (look/answers \u2264 30s, submit keeps its own), so one call can never outlast the kill timer. BatchRun::tick: stop taking new rows once ~35s of the run are used (a monotonic start time); rows left stay due and are taken next minute (claim already guards overlaps); LIMIT 10 stays. Timeout on a look is a reach failure handled by trouble() (backoff, no new path). Dispatcher: CLASS_OF batch_tick moves from fast to routine (kill 300s) ONLY if the 35s cut-off does not clear it; the first fix is expected to suffice, so Dispatcher stays untouched unless the apply session finds fetching answers (finish) legitimately exceeds 45s, then moves it. Test the apply session adds: tools/batch-tests/test_batch_tick_budget.py (fake HTTP via BatchRun::$fake: slow calls stop the tick under the budget, due rows are left for the next run, a timeout backs off and counts a try). Follow-up, out of scope: alarm clearing is by the control check itself; no data fix.",
    "n": 13025,
@@ -4416,7 +4405,18 @@
    },
    "n": 13423,
    "at": "2026-12-16T11:05:34Z"
+  },
+  {
+   "session": "PM task call (2028-261216110235)",
+   "id": 2028,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 2028-261216110235: done \u00b7 answered #25229 as \"already set\" (0171 \u00a75 note of 2026-12-09; Jason's 2026-12-10 ruling, #628 move 1990), recorded as moves 13420\u201313422 (cost $0.10) (limit five_hour allowed, resets 2026-12-16T16:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49781363760",
+    "role": "PM task call"
+   },
+   "n": 13424,
+   "at": "2026-12-16T11:05:37Z"
   }
  ],
- "last_n": 13423
+ "last_n": 13424
 }
