@@ -15,13 +15,16 @@ own consolidate-and-retire rules (#618; "Retire them, don't delete", Jason 2026-
 - `app/lib/GaugeTasks.php` (+4): fromGit's `{"clean_queue": 2030}` move; a PM task call is refused.
 - docs: `queue.py clean 2030`; test `tools/queue-review-tests/queue_clean_2030_db.php` (31/31 on MariaDB).
 
-## Not run: `queue.py clean 2030` (the new CEO, 2026-12-16 ~15:20 UTC)
+## The clean ran in full (move 13513, ~15:28 UTC)
 
-The CEO wants the guard-rail (~663) and loop (~72) consolidation but the ~791 "Proving set" holds kept (lifting them would hand
-those tickets to the stage-dispatch relay being retired; the new deciding PM triages them). `cleanQueue` lifts them whenever the
-proving-set file lists none, and listing a ticket there would re-gate pm-task.yml, so the move was not sent. The follow-up, if
-the CEO tickets it: a `"lift": false` option on the clean_queue move (queue.py `clean 2030 --keep-holds`) that skips step (3).
-No ticket on live was changed by #2030.
+Jason's ruling, relayed by the CEO: ~15:22 UTC "if the queue cleanup on staging will help the rebuilt PM with having less noise
+you can release it live"; ~15:25 UTC "remove the proving set so it doesn't gate our work any more" (move 13512). Earlier the
+CEO had held the move (the ~791 proving holds); that hold was replaced by this ruling, so no skip-lift option was built.
+
+Result (build-requests.json): open 1058 (15:27:34 UTC) → 391 (15:33:51 UTC). None 'Paused for Proving set'; no old guard
+rails; 42 Unstick and 7 privacy-check tickets kept by exempt() (Building, in the draft loop or a release in flight), as #618 and
+#1126 keep them. Two new guard rails (#2036, #2037, "past its Confirm time") were born at 15:30: the cause is #2031's. Recorded
+on #2030 (move 13635). Undo: `queue.py undo-review 2030 clean-2030`; the tables' copy is 'queue-review-clean-2030'.
 
 ## What the system learned
 
