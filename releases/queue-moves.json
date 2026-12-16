@@ -4686,6 +4686,13 @@
    "goal": "A rental's card hold never lapses before capture, its deposit refund or capture runs once, and the order isn't booked as paid before capture (renters and businesses)",
    "n": 13911,
    "at": "2026-12-16T17:56:03Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49863476884, plan 000)",
+   "id": 723,
+   "done_when": "sandbox hold-lifecycle test on staging (tools/money-review-tests/rental-hold.php, Stripe test mode/mock only, R29): a rental starting after its hold would lapse is not left on a lapsing hold (KindCheckout::prepare turns it into a charged deposit); two submissions of a deposit refund or capture run once; an order on hold is not marked paid or booked until capture; re-checks of KindCheckout.php:100,171, MarketCheckout.php:726,732-734 and :574,648, MarketPay.php:312 find the defects gone",
+   "n": 13912,
+   "at": "2026-12-16T17:56:06Z"
   }
  ],
  "last_n": 13873
