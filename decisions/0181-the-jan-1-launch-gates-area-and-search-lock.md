@@ -93,6 +93,16 @@ under 60 by Dec 6, 0 late P1 by Dec 9; the daily digest shows open, late, done t
   (a guide indexable, a trial listing not).
 - **Pages held after the lift:** trial and unverified listings, first-look guides, drafts and story-only places stay
   noindex (0034, 0070, 0071, 0147).
+- **Note (Jason, 2026-12-16, Tier 5, Brief 1b; Work-queue #749, move 13878):** "this is actually a public view lock
+  where our site pages are withheld from outside indexing. Once we have the site functional and officially launched I
+  want to be able to say release the public lock and allow indexing, along with a site submission and SEO plan." So the
+  lock has no set date and isn't tied to the Dec 31 go/no-go: it's released on Jason's word after the official launch. "Jason's
+  date" above and gate 6 in §1 read as that word. To make the one sentence enough, #749 builds one Founder-only action,
+  **Release the public lock** (System Configuration → Branding & SEO), with an Undo that puts it back; it's built and
+  live but not pressed. It turns indexing on, updates robots.txt, the sitemap and the FAQ, keeps the held pages above
+  noindex (and places on nations' land, 0066), then submits the sitemap to Google Search Console and Bing Webmaster Tools
+  (their APIs if keys are set, else a guided step with links). The Search Console account is a setting, to be confirmed
+  with Jason by the CEO. The SEO plan: `research/seo-plan-2026-12-16.md`.
 
 ## Consequences
 
