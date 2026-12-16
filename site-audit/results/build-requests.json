@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T15:44:30.450Z",
+ "at": "2026-12-16T15:46:02.640Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -162,14 +162,6 @@
    "at_utc": "2026-12-12T11:21:57Z"
   },
   {
-   "id": 2031,
-   "what": "Prevention rule for the Work queue (Jason, 2026-12-16: 'a ticket should not spawn multiple tickets that clog the queue'). Pairs with the queue-cleanup ticket (move 13468). Build in the ticket-making paths (FlowGuard, the time/plan/build guards, Unstick, the privacy/0066 check, the split/ADR-check and before-and-after paths, TicketIntake): (1) system states about a ticket (late, stalled, over cost,",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-16T15:30:07Z",
-   "at_utc": "2026-12-16T14:18:33Z"
-  },
-  {
    "id": 3,
    "what": "No Undo on any alarm's acknowledgement: \"Seen by …, <time>\" as its state line",
    "owner": "system · System Architect",
@@ -314,14 +306,6 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
-   "id": 628,
-   "what": "The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and build brief (build_brief), through queue.py, so a session or the PM can write them; (2) the PM answers",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-16T15:30:23Z",
-   "at_utc": "2026-12-09T20:35:09Z"
-  },
-  {
    "id": 678,
    "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
    "owner": "system · Project Manager",
@@ -450,19 +434,11 @@
    "at_utc": "2026-12-03T17:16:44Z"
   },
   {
-   "id": 259,
-   "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:35:26Z",
-   "at_utc": "2026-12-03T20:05:26Z"
-  },
-  {
    "id": 260,
    "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:46Z",
    "at_utc": "2026-12-03T20:05:26Z"
   },
   {
@@ -470,7 +446,7 @@
    "what": "Suggest a change to 0145/0179: the learning loop",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:46Z",
    "at_utc": "2026-12-03T20:17:01Z"
   },
   {
@@ -478,7 +454,7 @@
    "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T01:40:10Z",
+   "offered_utc": "2026-12-16T15:45:46Z",
    "at_utc": "2026-12-03T20:17:37Z"
   },
   {
@@ -486,7 +462,7 @@
    "what": "Stray pages: the audit report of orphan, duplicate and stray pages (part 1 of #198)",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T01:40:10Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "at_utc": "2026-12-03T20:25:20Z"
   },
   {
@@ -494,7 +470,7 @@
    "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "at_utc": "2026-12-03T20:50:17Z"
   },
   {
@@ -502,7 +478,7 @@
    "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T01:40:11Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "at_utc": "2026-12-09T13:51:33Z"
   },
   {
@@ -510,7 +486,7 @@
    "what": "The system learns from corrections (item 9): typed corrections, a daily tally by the Team's audit (team_audit_tick has never run: find why and fix it), the second of a type opens a 'make this a check or rule' ticket by tier, the fix measured; the PM's status report is the gauge of what PM and agent logic needs changing",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "at_utc": "2026-12-09T15:23:14Z"
   },
   {
@@ -518,7 +494,7 @@
    "what": "Unstick task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T01:40:12Z",
+   "offered_utc": "2026-12-16T15:45:48Z",
    "at_utc": "2026-12-10T01:55:05Z"
   },
   {
@@ -526,7 +502,7 @@
    "what": "Fix #367's release #469: StagingSync passTable's COLLATE on the MD5 hash and literals fails on live MySQL (error 1253, COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary; alarm 2061, 2026-12-10 04:45 UTC). CONVERT(... USING utf8mb4) before each COLLATE in the key join, the hash compare and the removed-rows query (app/lib/StagingSync.php).",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-16T15:45:49Z",
    "at_utc": "2026-12-10T05:16:19Z"
   },
   {
@@ -534,7 +510,7 @@
    "what": "Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for task #658: Unstick task #648: Privacy and 0066 check for task #638: Unstick task #636: Privacy and 0066 check for",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T01:40:12Z",
+   "offered_utc": "2026-12-16T15:45:49Z",
    "at_utc": "2026-12-10T08:25:04Z"
   },
   {
@@ -542,7 +518,7 @@
    "what": "Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:49Z",
    "at_utc": "2026-12-10T08:25:05Z"
   },
   {
@@ -550,7 +526,7 @@
    "what": "R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-13T01:40:13Z",
+   "offered_utc": "2026-12-16T15:45:50Z",
    "at_utc": "2026-12-10T08:26:37Z"
   },
   {
@@ -558,7 +534,7 @@
    "what": "Every existing page in its place: one stray-page audit, then each page folded in or retired",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-13T01:40:13Z",
+   "offered_utc": "2026-12-16T15:45:50Z",
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
@@ -566,7 +542,7 @@
    "what": "One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-13T01:40:13Z",
+   "offered_utc": "2026-12-16T15:45:51Z",
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
@@ -574,7 +550,7 @@
    "what": "decisions/0182 releases 4, 5 and 7: rules.json in each Task Brief, recurring jobs out of sessions, session manager retired",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:51Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -582,7 +558,7 @@
    "what": "Pages steady and readable: stylesheet built with the tailwindcss CLI, contrast and focus, layout shift fixed",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:51Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -590,7 +566,7 @@
    "what": "The session manager checks its own usage on each event and hands off past R6's 200k guide",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "at_utc": "2026-12-10T08:26:41Z"
   },
   {
@@ -598,7 +574,7 @@
    "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "at_utc": "2026-12-10T08:26:42Z"
   },
   {
@@ -606,7 +582,7 @@
    "what": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "at_utc": "2026-12-10T08:26:47Z"
   },
   {
@@ -614,7 +590,7 @@
    "what": "AI credits and spend caps hold on a database error and under parallel asks",
    "owner": "system · Project Manager",
    "tier": 4,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "at_utc": "2026-12-10T08:26:48Z"
   },
   {
@@ -622,7 +598,7 @@
    "what": "Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
    "owner": "system · System Architect",
    "tier": 5,
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "at_utc": "2026-12-10T08:26:50Z"
   },
   {
@@ -630,7 +606,7 @@
    "what": "The Work queue says what is true: Working only with a live worker, holds recomputed, one stall flag per period",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T20:30:02Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "at_utc": "2026-12-10T08:26:51Z"
   },
   {
@@ -638,7 +614,7 @@
    "what": "V12 is the roster everywhere: 0180 marked superseded, code's roles and lanes match, no IT Manager",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "at_utc": "2026-12-10T08:26:51Z"
   },
   {
@@ -646,7 +622,7 @@
    "what": "Release checks before live cover only the release's scope; the audit after live opens tickets",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "at_utc": "2026-12-10T08:26:52Z"
   },
   {
@@ -654,7 +630,7 @@
    "what": "Ask the PM: a conversation on the Work queue page and on each ticket, answered from the records",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "at_utc": "2026-12-10T08:26:52Z"
   },
   {
@@ -662,7 +638,7 @@
    "what": "One test ticket runs the whole chain on staging, each step recorded, the Team's switch state shown",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T20:30:02Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "at_utc": "2026-12-10T08:26:52Z"
   },
   {
@@ -670,7 +646,7 @@
    "what": "Every live page has its place: one audit report, then each orphan, duplicate or stray page folded in or retired",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "at_utc": "2026-12-10T08:26:53Z"
   },
   {
@@ -678,7 +654,7 @@
    "what": "Every open ticket sits under a goal that has an owner, a measure, a due date and a decision",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T20:30:02Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "at_utc": "2026-12-10T08:26:55Z"
   },
   {
@@ -686,7 +662,7 @@
    "what": "Releases publish in parallel: #372's fixed build live, and FAQ entries merged into faq.md at publish",
    "owner": "system · Project Manager",
    "tier": 3,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "at_utc": "2026-12-10T08:26:55Z"
   },
   {
@@ -694,7 +670,7 @@
    "what": "decisions/0182 finished: rules in the system, recurring jobs out of sessions, the session manager retired",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "at_utc": "2026-12-10T08:26:55Z"
   },
   {
@@ -702,7 +678,7 @@
    "what": "One daily digest of what went live and what needs Jason replaces the per-release Live emails",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T19:35:02Z",
+   "offered_utc": "2026-12-16T15:45:55Z",
    "at_utc": "2026-12-10T08:26:55Z"
   },
   {
@@ -710,7 +686,7 @@
    "what": "Unstick task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · Project Manager",
    "tier": 5,
-   "offered_utc": "2026-12-11T19:45:01Z",
+   "offered_utc": "2026-12-16T15:45:56Z",
    "at_utc": "2026-12-10T08:30:03Z"
   },
   {
@@ -718,7 +694,7 @@
    "what": "Unstick task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T19:50:02Z",
+   "offered_utc": "2026-12-16T15:45:56Z",
    "at_utc": "2026-12-10T08:30:04Z"
   },
   {
@@ -1322,6 +1298,14 @@
    "at_utc": "2026-12-13T09:15:21Z"
   },
   {
+   "id": 1293,
+   "what": "Pre-flight: Scheduled jobs: none stopped in the last day is not ready",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-13T09:15:22Z"
+  },
+  {
    "id": 1323,
    "what": "Alarm: Email to the Founder keeps flapping",
    "owner": "system · Project Manager",
@@ -1376,22 +1360,6 @@
    "tier": null,
    "offered_utc": "2026-12-16T15:00:15Z",
    "at_utc": "2026-12-16T11:00:06Z"
-  },
-  {
-   "id": 2036,
-   "what": "Guard rail: #2033 past its Confirm time",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-16T15:30:19Z"
-  },
-  {
-   "id": 2037,
-   "what": "Guard rail: #2030 past its Confirm time",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-16T15:30:20Z"
   }
  ],
  "requests": [
@@ -4876,11 +4844,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tools-only (no site file). Rules are SUGGESTED until the CTO tier accepts each (record on ticket, citing the 0180 line changed or none); the 0180 batch-section wording is a decision note by the CTO, not part of this draft. If accepted: batch.py::build refuses a job whose max_tokens exceeds a per-job-kind budget, warns when model is not claude-haiku-5-5 without a stated reason (Haiku first), and refuses a code-writing job kind (analysis not code). batch.py::submit_moves records a 48h apply-or-discard deadline on the ticket. batch.py::fetch_moves flags results older than 48h as discard. One pass: refuse a second submit for the same ticket+job id. Just-in-time is not enforceable in code; noted in the docstring. New tools/batch/test_batch_rules.py covers each refusal, the Haiku default, and the 48h flag, beside test_batch_ticket.py/test_batch_spend.py.",
-   "session": "",
+   "session": "PM task call (259-261216154518)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4919,7 +4887,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:46Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4952,7 +4920,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:46Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4983,7 +4951,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:10Z",
+   "offered_utc": "2026-12-16T15:45:46Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5016,7 +4984,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:10Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5049,7 +5017,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5435,7 +5403,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:11Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5466,7 +5434,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:47Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5571,11 +5539,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #628: The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and build brief (build_brief), through queue.py, so a session or the PM can write them; (2) the PM answers\nWhy: End-to-end test of the agents, Jason 2026-12-09; 0182 §2.1: collect is a session task that gathers files for the batch draft\nGoal: Keep the system's drafting pipeline moving: a ticket DraftCheck sends back for a missing plan gets the move that answers it (R26 never a dead end; decisions/0182 §2.1-2.2, the system runs the work; end-to-end agent test, Jason 2026-12-09)\nDone when: queue.py plan sets a ticket's in_scope and build_brief (moves scope, build_brief) and a collect call answers the 'Draft needs the Project Manager: its plan names no file' ask, so #370, #372, #373, #374 are drafted; recorded 'Plan set: …' on each ticket (handoffs/2026-12-09-plan-step.md).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (628-261216154510)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5645,7 +5613,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:12Z",
+   "offered_utc": "2026-12-16T15:45:48Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5676,7 +5644,7 @@
    "expedited_why": "",
    "hold": "Still missing: a goal",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-16T15:45:49Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5806,7 +5774,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:12Z",
+   "offered_utc": "2026-12-16T15:45:49Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5839,7 +5807,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:49Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6007,7 +5975,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:13Z",
+   "offered_utc": "2026-12-16T15:45:50Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6121,7 +6089,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:13Z",
+   "offered_utc": "2026-12-16T15:45:50Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6152,7 +6120,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:13Z",
+   "offered_utc": "2026-12-16T15:45:51Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6214,7 +6182,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:51Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6279,7 +6247,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:51Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6499,7 +6467,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6532,7 +6500,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7067,7 +7035,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7129,7 +7097,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:52Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7303,7 +7271,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T01:40:14Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7373,7 +7341,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:30:02Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7437,7 +7405,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7528,7 +7496,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7559,7 +7527,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:53Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7592,7 +7560,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:30:02Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7698,7 +7666,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7853,7 +7821,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:30:02Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7915,7 +7883,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7948,7 +7916,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-16T14:30:06Z",
+   "offered_utc": "2026-12-16T15:45:54Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7981,7 +7949,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:35:02Z",
+   "offered_utc": "2026-12-16T15:45:55Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8171,7 +8139,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:45:01Z",
+   "offered_utc": "2026-12-16T15:45:56Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8235,7 +8203,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:50:02Z",
+   "offered_utc": "2026-12-16T15:45:56Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8640,7 +8608,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5394. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5394. Opened by the system; it closes b",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8863,7 +8831,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5395. Opened by the system; i",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5395. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8905,7 +8873,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5397. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5397. Opened by the system; it closes b",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -9054,7 +9022,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (866-261216154214)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9062,7 +9030,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "project-manager",
@@ -9614,7 +9582,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9779,7 +9747,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10782,7 +10750,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5396. Opened by the system; it close",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5396. Opened by the system; it closes by ",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10855,7 +10823,7 @@
    "item": "Alarm: Anthropic (Claude) stays down",
    "what": "Alarm: Anthropic (Claude) stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 14, 11:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Claude calls are failing: 317 of 330 calls failed in 24 hours (317 failed of 330 calls in 24 hours; last answer 2026-12-16 15:15:02 UTC). What to do: Nothing, unless it keeps going: it clears when a call answers and the rate is under the line. The call log is on t",
+   "why": "It stays down: open since Dec 14, 11:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Claude calls are failing: 317 of 332 calls failed in 24 hours (317 failed of 332 calls in 24 hours; last answer 2026-12-16 15:45:07 UTC). What to do: Nothing, unless it keeps going: it clears when a call answers and the rate is under the line. The call log is on t",
    "source": "The system: an alarm (ops:cap:anthropic)",
    "owner": "system · System Architect",
    "release": "",
@@ -11423,7 +11391,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -12731,7 +12699,7 @@
    "item": "Alarm: Booking reminders keeps flapping",
    "what": "Alarm: Booking reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Booking reminders is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5393. Opened by the system; it close",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Booking reminders is late (due Dec 16, 3:00 PM UTC · last started Dec 16, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5393. Opened by the system; it closes by ",
    "source": "The system: an alarm (joblate:booking_remind)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13204,7 +13172,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Daily report is late (due Dec 16, 3:15 PM UTC · last started Dec 16, 2:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5398. Opened by the system; it closes by ",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 16, 3:15 PM UTC · last started Dec 16, 2:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5398. Opened by the system; it closes by itself",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13269,45 +13237,19 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1293-261216154248)",
-   "returned": "Returned to the queue Dec 16, 15:42 UTC: PM task call (1293-261216153931) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 16, 15:45 UTC: PM task call (1293-261216154248) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1293/1293-261216153931-1280.png design/mockups/1293/1293-261216153931-390.png design/mockups/1293/1293-261216153931.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1293 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1293/1293-261216153931-1280.png design/mockups/1293/1293-261216153931-390.png design/mockups/1293/1293-261216153931.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1293 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1293/1293-261216153931-1280.png design/mockups/1293/1293-261216153931-390.png design/mockups/1293/1293-261216153931.html) for the simplicity veto and the brand's voice; record it: queue.py design 1293 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1293/1293-261216153931-1280.png design/mockups/1293/1293-261216153931-390.png design/mockups/1293/1293-261216153931.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1293 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1293/1293-261216153931-1280.png design/mockups/1293/1293-261216153931-390.png design/mockups/1293/1293-261216153931.html) for the admin page as staff see it; record it: queue.py design 1293 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -13377,7 +13319,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 16, 12:40 PM UTC · last started Dec 16, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5360. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 16, 15:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 16, 3:40 PM UTC · last started Dec 16, 3:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5403. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13408,7 +13350,7 @@
    "item": "Alarm: Quiet hours: held email keeps flapping",
    "what": "Alarm: Quiet hours: held email keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Quiet hours: held email is late (due Dec 16, 1:40 PM UTC · last started Dec 16, 1:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5381. Opened by the system; it clos",
+   "why": "It stays down: open since Dec 16, 15:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Quiet hours: held email is late (due Dec 16, 3:40 PM UTC · last started Dec 16, 3:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5405. Opened by the system; it",
    "source": "The system: an alarm (joblate:notify_release)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13445,7 +13387,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 16, 12:30 PM UTC · last started Dec 16, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5361. Opened by the system; it closes by it",
+   "why": "It stays down: open since Dec 16, 15:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 16, 3:30 PM UTC · last started Dec 16, 2:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5404. Opened by the system; it closes b",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13482,7 +13424,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 16, 12:30 PM UTC · last started Dec 16, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5367. Opened by the system; it closes by itsel",
+   "why": "It stays down: open since Dec 16, 15:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 16, 3:30 PM UTC · last started Dec 16, 2:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5406. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13513,7 +13455,7 @@
    "item": "Alarm: Work order reminders keeps flapping",
    "what": "Alarm: Work order reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Work order reminders is late (due Dec 16, 12:30 PM UTC · last started Dec 16, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5370. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 16, 15:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 16, 3:30 PM UTC · last started Dec 16, 2:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5407. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:work_orders_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13791,7 +13733,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 11:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 16, 3:20 PM UTC · last started Dec 16, 3:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5335. Opened by the system; it ",
+   "why": "It stays down: open since Dec 16, 11:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 16, 3:35 PM UTC · last started Dec 16, 3:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5335. Opened by the system; it ",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13826,7 +13768,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 16, 11:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 16, 3:20 PM UTC · last started Dec 16, 3:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5336. Opened by the system; it close",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner is late (due Dec 16, 3:20 PM UTC · last started Dec 16, 3:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5336. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13949,11 +13891,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "ADR check: already set: 0183 §5 (a trip records on its ticket, pauses only the offender, opens a ticket for the cause), 0182 Settled 6 (system findings become one ticket per finding), 0066/0180 §4 (privacy and Tier 4 reviews), 0171. Build (one release, one-ticket-per-cause-2031.zip): TicketGuard in GaugeTasks::add for system-made tickets (no nesting; one open per path and subject; growth check pauses a path past ticket_spawn_hour, seed 20, one ticket, Undo lift); FlowGuard slow trips are a condition and record only, ticket trips share one cause ticket per kind; TeamRunner privacy and tier4-data accepts go on the ticket; BeforeAfter one ba-late ticket; Releases::onItsTicket for check findings about a release; staging-tables ticket_guard own. Tests: tools/ticket-guard-tests (DB test + spawn_paths static check). Waits for #2030's queue-cleanup-2030.zip (GaugeTasks.php, QueueReview.php) to go live, then rebuilt on its copies.",
-   "session": "",
+   "session": "PM task call (2031-261216154509)",
    "returned": "Returned to the queue Dec 16, 15:19 UTC: Session (session_01CXLi5h9evkSn4aMW7SwLmX) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -14098,11 +14040,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (2036-261216154504)",
    "returned": "Returned to the queue Dec 16, 15:36 UTC: PM task call (2036-261216153436) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -14127,11 +14069,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (2037-261216154505)",
    "returned": "Returned to the queue Dec 16, 15:33 UTC: PM task call (2037-261216153021) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -14460,8 +14402,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 123,
+   "count": 124,
    "last_day": [
+    {
+     "record": 25764,
+     "ticket": 1293,
+     "kind": "incident",
+     "words": "R6: PM task call (1293-261216154248) · task #1293 · 2026-12-16 15:45 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 25748,
      "ticket": 1287,
@@ -14575,12 +14523,6 @@
      "ticket": 1285,
      "kind": "incident",
      "words": "0182: PM task call (1285-261216153011) · task #1285 · 2026-12-16 15:35 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 25591,
-     "ticket": 1258,
-     "kind": "incident",
-     "words": "R6: PM task call (1258-261216153311) · task #1258 · 2026-12-16 15:35 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -14610,7 +14552,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13054,
+   "agent": 13095,
    "escalation": 108,
    "substitution": 647,
    "person": 332,
@@ -14724,7 +14666,7 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 821,
+    "agent": 862,
     "escalation": 0,
     "substitution": 19,
     "person": 3,
@@ -14822,7 +14764,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11609,
+    "agent": 11650,
     "escalation": 51,
     "substitution": 457,
     "person": 165,
@@ -15565,7 +15507,7 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 553,
+    "agent": 594,
     "escalation": 0,
     "substitution": 14,
     "person": 2,
