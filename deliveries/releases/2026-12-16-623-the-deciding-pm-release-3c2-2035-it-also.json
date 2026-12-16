@@ -1,0 +1,39 @@
+{
+    "id": 623,
+    "title": "The deciding PM, release 3c2 (#2035): it also closes a ticket a session shipped without moving its stages (#2029, at Planning with release #604 live and verifie",
+    "why": "#2035 release 3c2, on what release 3c (#622) showed on live: #2029 never reached Confirmation. Its session sent release #604 (its release.json naming #2029) and its verifier passed it (move 13977), but the ticket was never moved past Planning, so 3c's Confirmation-only close couldn't reach it. DecidingPm::confirmOne now also closes a ticket at Planning, Building or Implementation when the verifier's passing record names a release that is the ticket's own (ReleaseWatch::ticketsOf: its release.json's ticket, or the ticket naming its zip), Live and byte-checked, the ticket not moved since that verify, and the release not one part of several ('more'). Its stage goes to Confirmation with the Done, the move in its History by the deciding PM; the Undo (queue.py pm <id> unconfirm) puts it back open at the stage it stood. Everything else as 3c. No data change, no migration.",
+    "proposals": "",
+    "zip": "deciding-pm-2035-r3c2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DecidingPm.php": {
+            "sha": "5ed6bbe290e4661b490ebb4762a29ef184a36760d77d4e842d1cc53c5384596a",
+            "size": 50491,
+            "live_was": "bcca819f9ef9442586938ce0c24db08f2f0a1ebf7443705c0b957609fe376e37"
+        },
+        "app/ui/faq.md": {
+            "sha": "448d08d2d922502c98e5db0567879e9dadf91146548378541f54aeb8ba59dcaa",
+            "size": 549810,
+            "live_was": "8693816e6dec4af00f79c44390a3e3356b126898eb641dc34a022f1d21e03e55"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T20:18:48+00:00",
+            "by": 0,
+            "msg": "Uploaded deciding-pm-2035-r3c2.zip: 2 files."
+        }
+    ]
+}
