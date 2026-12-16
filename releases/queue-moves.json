@@ -4,17 +4,6 @@
    "session": "PM task call (1293-261216153611)",
    "id": 1293,
    "record": {
-    "kind": "result",
-    "body": "Reviewed 1280/390: ui-ux, cognitive-load, editorial-director, content-editor asked for changes; advocate-staff-views passed",
-    "role": "PM task call"
-   },
-   "n": 13694,
-   "at": "2026-12-16T15:38:06Z"
-  },
-  {
-   "session": "PM task call (1293-261216153611)",
-   "id": 1293,
-   "record": {
     "kind": "end",
     "body": "Five verdicts recorded",
     "role": "PM task call",
@@ -4062,7 +4051,18 @@
    },
    "n": 14093,
    "at": "2026-12-16T23:34:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h1PLjLeaqQvZbXBFd)",
+   "id": 2033,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 money review (after release): changes. Passed: the hold can't loop or spend (send() returns holdLine() before any reserve or call; the hold is set only on a 4xx naming the usage limit, booked $0, one incident when new; each submit is asked for, never retried); cost is recorded per call (reserve at submit under the tv-batch-cap lock, $0 on refusal, reserve kept on a timeout or 5xx, settled once with a ClaudeCalls row; monthMicros counts every row); the $40 ledger is untouched (BatchRun's cap never reads ai_month_usd; fastDraft stays on AiClient's cap). The Console's limit can't be passed: Anthropic enforces it and the hold catches its refusal. Changes, next steps on #2033: (1) the site's AI and the Batch API share one ANTHROPIC_API_KEY (AiClient.php:351, BatchRun.php:280), so the Console's $109 covers both; batch_month_usd = 109 lets batches take the whole limit and starve the site's $40 AI, whose refusal isn't held. Set batch_month_usd to the Console limit less ai_month_usd (109 - 40 = 69), or have send() check batch month + AiClient::monthUsd against the Console limit. (2) The range 0-500 is wider than what can be spent: cap its max at the Console limit (109) until a new Console reading is recorded. (3) The Thresholds note says 109 is 'for December' but nothing returns it on 2027-01-01: state the January figure or record the 109 as standing. (4) Words kept true: BatchRun.php:374 and :420-421 still say 'the batch's $50' in a comment and in the ticket note; say 'the month's batch limit'. (5) Suggest a change to decisions/0180's note and 0183 \u00a74.4 (both still say $50 a month): record Jason's 2026-12-16 Console limit there.",
+    "role": "CFO"
+   },
+   "n": 14094,
+   "at": "2026-12-16T23:37:04Z"
   }
  ],
- "last_n": 14093
+ "last_n": 14094
 }
