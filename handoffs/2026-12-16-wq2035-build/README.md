@@ -279,3 +279,22 @@ always moves the queue along"). Agents aren't sessions: the runs are pm-run.yml,
   cases: a run ending starts the next, a capacity wait resumes, a run that changes nothing trips the guard, Live starts its verify),
   r1/r2/r3/r3c/r3d/r3e pass (r3's route words and r3e's "not the PM's" case updated for 3f), dispatch r1 48/48 (the drain first),
   test_triage 18.
+
+## Next (3g): the CEO's additions of 2026-12-16 ~23:41–23:50 UTC (Jason's direction, recorded on #2035), in this order
+1. **Kick on every ticket change** (Jason): every change to a ticket's stage, status, condition or obstacle (set, cleared or changed) calls
+   `DecidingPm::kick`: condition records, holds/unholds, answers, a verifier's or reviewer's verdict, a claim freed, a release state change
+   (staged, withdrawn, Live), a capacity hold lifting, a guard trip or clear. Hook the shared writers (QueueDispatch::record,
+   GaugeTasks' stage setter, the condition setter, Releases' state), not each caller. 3f already kicks on a run's outcome, a new ticket,
+   Critical, expedite and "Escalation done"; QueueDispatch.php and GaugeTasks.php were held by #735 (#632) during 3f.
+2. **The stopped check (R0)**: an open ticket with no move since its last event, no Tier 5 brief and no watched condition naming the event
+   it waits on is a "stopped" fault: the check kicks the PM for it and records it on Operations. The PM never stops on an obstacle: it
+   picks a route that clears it (agent, Batch, code, a Tier 3–4 lane, a session help request); the only stop is a Tier 5 Decision Brief.
+3. **A Tier 4 "changes" verdict after Done reopens** the ticket into the PM's order, its steps as the Done-when delta (Undo kept); reopen
+   #2033 with it (the CFO's review, move 14094: Batch and the site's AI counted together against the Console's $109, the max lowered to
+   109, January's figure stated, the stale $50 wording fixed, suggested changes to 0180 and 0183 §4.4).
+4. **Every step record carries who** (role plus run or session id), **what** (step and outcome), **where** (link), **when** (the actual
+   time) and **why** (rule or ruling), added once in the shared writer (queue.py record / QueueDispatch::record), not per caller.
+5. **The audit's path to the PM** (the CEO's check): confirm on live that a Work ticket opened from a confirmed Audit finding
+   (GaugeTasks::auditOpen) fires QueueTruth::onNew's kick (it goes through GaugeTasks::add, so it should); that pm-run's triage and
+   deliver read Audit-born tickets (work() and triage.py take ticket type 'work' only: Audit tickets needing a Work decision are not
+   read); and which of the audit's stage moves were task calls (dead while pm_task_calls is off).
