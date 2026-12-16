@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `runs-line-2029.zip` | 8e407f7 Sync: 2026-12-16 15:22 UTC | pending |  | `app/admin/job-line.php`, `app/ui/faq.md` | built on Sync: 2026-12-16 15:22 UTC (8e407f7) Sent through git (releases/inbox). |
 | `queue-cleanup-2030.zip` | 16ebf05 Sync: 2026-12-16 15:05 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php` | #2030 built on Sync 2026-12-16 15:05 UTC (16ebf05) Sent through git (releases/inbox). |
 | `batch-limit-2033.zip` | 1265351 Sync: 2026-12-16 02:04 UTC | live | Release #602 (byte-checked by the site, sync 16ebf05) |  | #2033 built on Sync: 2026-12-16T02:04:00+00:00 Sent through git (releases/inbox). |
 | `2026-12-13-90-qr-plan-maps-addon.zip` | 09e01bb Sync: 2026-12-12 20:56 UTC | live | Release #601 (byte-checked by the site, sync 049037c) |  | QR plan + Maps add-on (#90), built on the mirror of Sat Dec 12 20:56:51 2026 +0000 Sent through git (releases/inbox). |
