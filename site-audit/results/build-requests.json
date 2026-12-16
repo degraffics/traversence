@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T04:50:47.090Z",
+ "at": "2026-12-16T04:53:09.282Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -30097,40 +30097,30 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1918-261216045024)",
-   "returned": "Returned to the queue Dec 16, 04:50 UTC: PM task call (1918-261216044734) was silent on it.",
+   "session": "PM task call (1918-261216045244)",
+   "returned": "Returned to the queue Dec 16, 04:52 UTC: PM task call (1918-261216045024) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs + HTML: brand colours, cards edge to edge at 390, no sideways scroll, SVG icon, all 5 states …, a new mockup with the changes the Editor (26) asked for: Change: State 3 button 'Set them up now' - 'them' has no referent; use 'Set up its cron line now'. 'what it does waits'…, ",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1918 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs + HTML: brand colours, cards edge to edge at 390, no sideways scroll, SVG icon, all 5 states drawn. Changes: (1) times are fixed 'UTC'; R27 wants the device's zone, labelled (data-tv-time) - draw e.g. '9:05 AM EDT'. (2) At 390 the cron code wraps mid-word ('t eam_tick'); let it wrap at spaces or scroll inside the code box. (3) State 2 (late, line present) has no next-step button; R23 wants one suggested action per state line (e.g. 'Start it now' or the ✎/⋯ pair as in State 1)."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1918 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Change: State 3 button 'Set them up now' - 'them' has no referent; use 'Set up its cron line now'. 'what it does waits' reads oddly; use 'its work waits until it starts'. State 4 '3 fix tries used' is unexplained; use 'Not raised again for 24 hours (3 automatic fixes tried)'. State 4 title 'is late' + 'cleared' pill contradicts; title 'The Team's runner' with 'back on time' pill. Pills at .75rem (12px) are small; raise to .8rem+."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for the simplicity veto and the brand's voice; record it: queue.py design 1918 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1918 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1918/1918-261216044734-1280.png design/mockups/1918/1918-261216044734-390.png design/mockups/1918/1918-261216044734.html) for the admin page as staff see it; record it: queue.py design 1918 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to know what to do in State 2: the line is present yet runs were missed, and the card offers nothing (no 'check again', no link to run history). Add one action (e.g. 'Start it now') and a plain cause hint. State 1 'Open its job' link is good; State 5 empty is clear."
     }
    ],
    "offered_utc": "",
@@ -30456,8 +30446,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 57,
+   "count": 58,
    "last_day": [
+    {
+     "record": 25004,
+     "ticket": 1918,
+     "kind": "incident",
+     "words": "R6: PM task call (1918-261216045024) · task #1918 · 2026-12-16 04:52 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 24997,
      "ticket": 1918,
@@ -30571,12 +30567,6 @@
      "ticket": 1630,
      "kind": "incident",
      "words": "0182: ticket #1630 · task #1630 · 2026-12-16 02:45 UTC · No activity for 17.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 24958,
-     "ticket": 1061,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #1061 · 2026-12-16 02:30 UTC · the submit stopped: nothing was sent · You have reached your s…"
     }
    ]
   },
@@ -30606,7 +30596,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 12559,
+   "agent": 12567,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -30720,7 +30710,7 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 326,
+    "agent": 334,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -30818,7 +30808,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11224,
+    "agent": 11232,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -31552,7 +31542,7 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 168,
+    "agent": 176,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
