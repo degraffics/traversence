@@ -117,6 +117,30 @@ $i = $mk('A verify call held by the PM', $conf + ['rel' => 'runs-line-2029.zip',
 $byte($i, 604); $verifier($i, 'Verify: pass.');
 $ok($task($i)['cleared_at'] === null, 'a PM task call holding it: its outcome decides, the PM doesn\'t close it under it');
 
+// ---- #2029's own shape: a session shipped release #607 (its release.json naming the ticket) but never moved the ticket: it sits at Planning
+$pdo->exec("INSERT INTO site_releases (id, state, zip_name) VALUES (607, 'live', 'runs-line-2029b.zip'), (608, 'live', 'part-one-2035.zip')");
+$k = $mk('Shipped by a session, left at Planning', ['stage' => 'planning', 'stage_at' => gmdate('Y-m-d H:i:s', time() - 3600 * 6), 'session' => 'Session (session_01CXLi5gi5nb5FjcXETqHuxb)', 'session_at' => gmdate('Y-m-d H:i:s', time() - 3600 * 6)]);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:607', (string) $k]);
+$byte($k, 607);
+$verifier($k, 'Verify: pass. Release #607 (runs-line-2029b.zip) Live 15:36:37 UTC; the line reads right.');
+$t = $task($k);
+$ok($t['cleared_at'] !== null && $t['stage'] === 'confirmation' && str_contains((string) $t['done_how'], 'runs-line-2029b.zip'), '#2029\'s shape: its own release Live and byte-checked, its verifier\'s pass names it: Done, its stage brought to Confirmation');
+$ok((int) $pdo->query("SELECT COUNT(*) FROM control_gauge_task_moves WHERE task_id = $k AND from_stage = 'planning' AND to_stage = 'confirmation'")->fetchColumn() === 1, 'the stage move is in its History, by the deciding PM');
+DecidingPm::unconfirm($pdo, $k, 'CEO (session_test)');
+$t = $task($k);
+$ok($t['cleared_at'] === null && $t['stage'] === 'planning', 'its Undo puts it back open at Planning, where it stood');
+$l = $mk('At Planning, a release not its own', ['stage' => 'planning', 'stage_at' => gmdate('Y-m-d H:i:s', time() - 3600 * 6)]);
+$byte($l, 607); $verifier($l, 'Verify: pass. Release #607 (runs-line-2029b.zip) Live.');
+$ok($task($l)['cleared_at'] === null, 'off Confirmation, a release that isn\'t the ticket\'s own closes nothing');
+$m = $mk('At Building, moved since its verify', ['stage' => 'building', 'stage_at' => gmdate('Y-m-d H:i:s', time() + 60)]);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:604', (string) $m]);
+$byte($m, 604); $verifier($m, 'Verify: pass. Release #604 (runs-line-2029.zip) Live.');
+$ok($task($m)['cleared_at'] === null, 'moved since its verify (sent back to Building): not closed');
+$o = $mk('One part of a multi-release ticket', ['stage' => 'building', 'stage_at' => gmdate('Y-m-d H:i:s', time() - 3600)]);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?), (?, ?)')->execute(['wqticket:608', (string) $o, 'more:608', 'part two: the page']);
+$byte($o, 608); $verifier($o, 'Verify: pass. Release #608 (part-one-2035.zip) Live.');
+$ok($task($o)['cleared_at'] === null, 'a part with more to come ("more" in its release.json): not closed');
+
 // ---- the drain's backstop (resume): a pass recorded while the PM was off closes on the next drain
 GaugeTasks::fromGit($pdo, json_encode(['moves' => [['n' => 3, 'session' => 'Builder (session_test)', 'id' => 2035, 'deciding_pm' => 'undo']]]));
 $j = $mk('Verified while the PM was off', $conf + ['rel' => 'runs-line-2029.zip']);
