@@ -5696,6 +5696,17 @@
    "scope": "app/lib/Scheduler.php, app/scripts/billing_tick.php, app/scripts/earned_storage_tick.php, app/lib/Dispatcher.php",
    "n": 14014,
    "at": "2026-12-16T19:41:23Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49884048086, plan 000)",
+   "id": 57,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 #744's Dispatcher does not cover it: it is in measure mode only (decisions/0183 \u00a76, handoffs/2026-12-10-sched-dispatch-744.md; cron still starts the jobs), billing_tick is not in Dispatcher::CLASS_OF and earned_storage_tick is only heavy-class in measure; so the cause is in the cron-line start/Scheduler::run path (decisions/0113 lists both at 6:13). Scope and Done when written from that.",
+    "role": "project-manager"
+   },
+   "n": 14015,
+   "at": "2026-12-16T19:41:26Z"
   }
  ],
  "last_n": 13873
