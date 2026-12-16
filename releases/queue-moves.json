@@ -5455,6 +5455,17 @@
    },
    "n": 13990,
    "at": "2026-12-16T18:57:46Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5kYMWLhGCVVeBgeo8t)",
+   "id": 2032,
+   "record": {
+    "kind": "result",
+    "body": "Verify: waits on: a real usage hold (verified so far). Release #607 (batch-lane-2032.zip) Live 16:26:29 UTC (live read verify 2032, run 49876441522); on the live mirror 2557821 app/lib/BatchRun.php and UsageMeter.php byte-identical to the release, TaskCall.php and QueueDispatch.php changed by later releases with the lane kept (UsageMeter::BATCH_KINDS scope/approve and batchLane; TaskCall viaBatch, BATCH_LANE, batchLost; QueueDispatch::lostCalls skips Batch-lane calls). tools/batch-tests/e2e_chain_test.php on the live code: 'flow 2032' passes (scope sent by the Batch API under the hold, its record marked 'by the Batch lane', the lost-call sweep leaves it, apply/verify Delayed naming the reset); the chain's other failures (critical now, flow r3, flow r4) are pre-existing or #2031's, not this release. Not yet shown live: no 'Called a task session (\u2026) by the Batch lane' record on any ticket since Live (no usage hold has come). Next step: at the next UsageMeter::hold, a verify reads one scope or approve step sent by Batch and its answer applied by onBatchAnswer, then it closes.",
+    "role": "verifier"
+   },
+   "n": 13991,
+   "at": "2026-12-16T18:59:01Z"
   }
  ],
  "last_n": 13873
