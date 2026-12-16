@@ -24,7 +24,36 @@ through live-read rows of control_gauge_task_git):
   #1164, #1169, #1321, #1322 (questions in each run's summary.json).
 Undo: `queue.py pm 2035 undo`; each run `queue.py undo-review 2035 triage-2035-<run id>`.
 
-## Release 2 (next session): Part 2, delivery, and the trial's measures
+## Release 2 (built): Part 2, delivery — sent as `deciding-pm-2035-r2.zip`, built on Sync: 2026-12-16 16:27 UTC
+
+Builder session_01CXLi5jJQ62XvMtjGv4YzKG. Site: `DecidingPm.php` (`DELIVER`, `delivers()`, `capacity()`, `WAIT`/`AGAIN`, `waiting()`, `resume()`,
+`measures()`, `verdictOf()`), `TaskCall.php` (`pmDelivers()`; `onLive` and `onReviewHold` go on for a delivered ticket while `pm_task_calls`
+is off), `QueueDispatch.php::drain` (`DecidingPm::resume` beside `resumeDelayed`), `health.php` (`claude_capacity`), `operations-console.php`
+(`tv_ops_flow`: "The deciding PM's trial" fold beside Cost per Done), `faq.md`. Docs: `pm-run.yml` (inputs `mode`, `tickets`, `groups`; the
+read job's capacity step with `HEALTH_TOKEN` (health.php is locked, 0145 §1); the `deliver` job, max-parallel 1), `triage.py` (`capacity`,
+`do-groups`, `deliver-brief`, `result`), tests: `tools/pm-run/test_triage.py` (10), `tools/deciding-pm-tests/deciding_pm_r2_db.php` (22 on
+MariaDB), release 1's DB test still 21/21, send.py's e2e chain test passed.
+
+**Live**: release #608, Live 17:01 UTC; Sync 2026-12-16 17:03 UTC, all 6 files byte-match. Docs in main: PRs #2364 (cdebb6049), #2365.
+First delivery run: not started by this session (its dispatch waits for an OK in the session's permission prompt); start it with Run
+workflow → PM run, mode `deliver`, groups `1` (https://github.com/degraffics/traversence/actions/workflows/pm-run.yml).
+Undo: the release's own Undo on the site; a deliver run's plan records stay as History.
+
+Decision recorded (R38): the reviews due on staging and the verifier after Live start on the delivered ticket's own events (agentGate's
+hold, the Live and byte check), as task calls, not as jobs waiting inside the run: a job waiting for Live would be a timer.
+
+## Release 3 (next session)
+
+1. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/`): a guard's trip is a
+   state on its ticket, never a new ticket. Rebuild its GaugeTasks/QueueReview changes on the live copies (after #608).
+2. **The plan step for Do tickets whose scope or Done when is missing** (`do-groups` skips them, said in its `skipped=` line): one PM call
+   per group fills them (queue.py goal/done-when/plan) before the builder, or one question.
+3. **The Batch lane for pm-run's judging calls** (triage, the executives' review): while `claude_capacity.ok` is false, route them through
+   `tools/batch/batch.py` (#2032's lane) instead of waiting; the builder still waits (a session step).
+4. TeamRunner's $0 stage steps (gate, stall, sequence) are still on: the CEO decides whether they go off with the delivery run.
+5. Read the first deliver runs' results on #2035 and Operations' trial fold; fix what they show.
+
+## Release 2's original brief (kept)
 
 0. **Capacity first (the CEO, 2026-12-16 15:37 UTC, on #2032, Jason's own request):** pm-run.yml's PM and executive calls go through
    the same capacity check as task calls, `UsageMeter::capacityWhy` (the week stop and Claude's own hold), and use #2032's Batch lane
@@ -50,3 +79,6 @@ Undo: `queue.py pm 2035 undo`; each run `queue.py undo-review 2035 triage-2035-<
   would start the very loops being retired, so bulk notes go in quietly (`DecidingPm::note`).
 - `TaskCall::start` itself doesn't read the switch; its callers do (`on()`), so the switch is the one off point for every stage call.
 - `send.py` puts the mirror back from its own commit after zipping: keep the build's files outside the mirror (the zip folder).
+- `health.php` is locked (HEALTH_TOKEN, decisions/0145 §1): a workflow reading it sends `X-Health-Token` from the secret of that name.
+- send.py's e2e chain test needs `DB_DATABASE=lv_main` and a running MariaDB beside DB_HOST/DB_USERNAME/DB_PASSWORD; in a cloud session
+  `apt-get install mariadb-server` and `mysqld_safe &` give one.
