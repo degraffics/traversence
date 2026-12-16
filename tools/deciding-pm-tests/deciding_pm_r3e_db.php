@@ -123,8 +123,11 @@ $q = $mk('A session has it', $plan + ['rel' => 'founder-notices-199.zip', 'done_
 $r = $mk('Not Live yet', $plan + ['rel' => 'held-one.zip', 'done_when' => 'x']); $deliver($r, $h(2 * 3600));
 $u = $mk('Not the PM\'s', $plan + ['rel' => 'founder-notices-199.zip', 'done_when' => 'x']); $byte($u, 628);
 DecidingPm::joins($pdo);
-foreach (['an older release' => $o, 'a part with more to come' => $p, 'a session\'s ticket' => $q, 'a release not Live' => $r, 'a ticket the PM didn\'t deliver' => $u] as $w => $x)
+foreach (['an older release' => $o, 'a part with more to come' => $p, 'a session\'s ticket' => $q, 'a release not Live' => $r] as $w => $x)
     $ok($task($x)['stage'] === 'planning', 'never moved: ' . $w);
+// #2035 r3f: a ticket the PM didn't deliver whose own release is Live and byte-checked now moves to Confirmation on that byte check and
+// its verify starts (DecidingPm::liveVerify: the PM owns Confirmation for every ticket; #2033's miss), with its Undo
+$ok($task($u)['stage'] === 'confirmation' && $task($u)['cleared_at'] === null, 'r3f: a ticket the PM didn\'t deliver: to Confirmation on its byte check, open for its verify');
 $pdo->exec("DELETE FROM site_release_settings WHERE k = 'more:620'");
 
 // ---- (H) the deciding PM off: nothing moves

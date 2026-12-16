@@ -401,9 +401,10 @@ def route(health, step, urgent=False):
     if not isinstance(c, dict):
         return 'wait', 'the site gave no claude_capacity (health.php: %s), so the run cannot check what is free' % ((health or {}).get('_http') or 'no answer')
     r = ((c.get('routes') or {}).get(step) or {}).get('urgent' if urgent else 'routine')
-    if not isinstance(r, dict) or r.get('route') not in ('code', 'api', 'batch', 'session', 'wait'):
-        ok, why = capacity(health)   # a site before release 3: a session when one may start, else wait
-        return ('session', 'a session may start now (the site names no routes yet)') if ok else ('wait', why)
+    # #2035 r3f: 'agent' is a run's own call (a GitHub run on the plan); 'session' is an escalation the site turns into one help request
+    if not isinstance(r, dict) or r.get('route') not in ('code', 'api', 'batch', 'agent', 'session', 'wait'):
+        ok, why = capacity(health)   # a site before release 3: an agent run when one may start, else wait
+        return ('agent', 'an agent run may start now (the site names no routes yet)') if ok else ('wait', why)
     return r['route'], str(r.get('because') or '')
 
 
@@ -599,6 +600,7 @@ def deliver_brief(g, key):
           '- Never: a live-site action, a real payment, a file outside its claims, a drop (the zip check blocks drops).',
           '', '4. When you cannot',
           '- A real gap (a decision not set, a key, money): record one question on the ticket (python3 tools/page-audit/queue.py record %d question --as "$QUEUE_AS" --note "<exactly what is missing and who decides it>") and end with RESULT: question — <it>.' % lead,
+          '- A step no agent run can do (it needs a person-attended session: a login, a device, a judgment no decision covers): record it once (python3 tools/page-audit/queue.py record %d decision --role project-manager --as "$QUEUE_AS" --note "PM delivery (#2035) step: route: session, because <why>.") and end with RESULT: question — <it>. The site opens one help request on the ticket (Waiting on a session, the CEO\'s lane), never a new ticket (#2035 r3f).' % lead,
           '- Already true on live: say where (the release or file) and end with RESULT: refused — already done: <evidence>.',
           '', 'End with exactly one last line: RESULT: done — <zip name> | RESULT: question — <the question> | RESULT: refused — <why>.']
     return '\n'.join(L)

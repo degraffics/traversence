@@ -228,9 +228,9 @@ def test_route_reads_the_sites_choice_and_its_because():
 def test_route_failure_and_an_older_site():
     r, why = T.route({'_http': 'HTTP 503'}, 'triage')
     assert r == 'wait' and 'HTTP 503' in why, 'no answer is a wait that names the status (the first deliver run: no claude_capacity, no status)'
-    assert T.route(_health(None, ok=True), 'build') == ('session', 'a session may start now (the site names no routes yet)')
+    assert T.route(_health(None, ok=True), 'build') == ('agent', 'an agent run may start now (the site names no routes yet)')
     assert T.route(_health(None, ok=False), 'build')[0] == 'wait'
-    assert T.route(_health({'build': {'routine': {'route': 'teleport'}}}, ok=True), 'build')[0] == 'session', 'an unknown route is never taken'
+    assert T.route(_health({'build': {'routine': {'route': 'teleport'}}}, ok=True), 'build')[0] == 'agent', 'an unknown route is never taken'
 
 
 def test_route_cli_names_the_http_status():
