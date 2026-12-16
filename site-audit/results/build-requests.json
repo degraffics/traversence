@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T18:04:32.459Z",
+ "at": "2026-12-16T18:06:57.724Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3149,9 +3149,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 5: a Founder ruling first (decisions/0180 §3)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 113 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (handoffs/2026-12-16-wq113-legal/terms-1280.png handoffs/2026-12-16-wq113-legal/terms-390.png handoffs/2026-12-16-wq113-legal/privacy-1280.png handoffs/2026-12-16-wq113-legal/privacy-390.png handoffs/2026-12-16-wq113-legal/seller-1280.png handoffs/2026-12-16-wq113-legal/seller-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 113 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (handoffs/2026-12-16-wq113-legal/terms-1280.png handoffs/2026-12-16-wq113-legal/terms-390.png handoffs/2026-12-16-wq113-legal/privacy-1280.png handoffs/2026-12-16-wq113-legal/privacy-390.png handoffs/2026-12-16-wq113-legal/seller-1280.png handoffs/2026-12-16-wq113-legal/seller-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 113 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (handoffs/2026-12-16-wq113-legal/terms-1280.png handoffs/2026-12-16-wq113-legal/terms-390.png handoffs/2026-12-16-wq113-legal/privacy-1280.png handoffs/2026-12-16-wq113-legal/privacy-390.png handoffs/2026-12-16-wq113-legal/seller-1280.png handoffs/2026-12-16-wq113-legal/seller-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 113 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (handoffs/2026-12-16-wq113-legal/terms-1280.png handoffs/2026-12-16-wq113-legal/terms-390.png handoffs/2026-12-16-wq113-legal/privacy-1280.png handoffs/2026-12-16-wq113-legal/privacy-390.png handoffs/2026-12-16-wq113-legal/seller-1280.png handoffs/2026-12-16-wq113-legal/seller-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 113 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (handoffs/2026-12-16-wq113-legal/terms-1280.png handoffs/2026-12-16-wq113-legal/terms-390.png handoffs/2026-12-16-wq113-legal/privacy-1280.png handoffs/2026-12-16-wq113-legal/privacy-390.png handoffs/2026-12-16-wq113-legal/seller-1280.png handoffs/2026-12-16-wq113-legal/seller-390.png) for the page as a visitor signed out sees it; record it: queue.py design 113 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13142,7 +13162,7 @@
   "totals": {
    "agent": 13198,
    "escalation": 109,
-   "substitution": 684,
+   "substitution": 686,
    "person": 756,
    "governance": 152
   },
@@ -13256,7 +13276,7 @@
     "day": "2026-12-16",
     "agent": 965,
     "escalation": 1,
-    "substitution": 56,
+    "substitution": 58,
     "person": 427,
     "governance": 6
    }
@@ -13362,7 +13382,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 19,
-    "substitution": 73,
+    "substitution": 75,
     "person": 93,
     "governance": 22
    },
@@ -14158,7 +14178,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 8,
+    "substitution": 10,
     "person": 69,
     "governance": 1
    },
@@ -14227,6 +14247,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 113,
+    "at_utc": "2026-12-16T18:06:27Z",
+    "who": "Builder (session_01CXLi5i7AdHcaWkcjawFdV3)",
+    "step": "design:mockup",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 113,
+    "at_utc": "2026-12-16T18:06:26Z",
+    "who": "Builder (session_01CXLi5i7AdHcaWkcjawFdV3)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 113,
     "at_utc": "2026-12-16T17:54:12Z",
@@ -14386,20 +14420,6 @@
     "at_utc": "2026-12-16T16:33:10Z",
     "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
     "step": "move:hold",
-    "role": "Unrouted"
-   },
-   {
-    "ticket": 124,
-    "at_utc": "2026-12-16T16:33:10Z",
-    "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
-    "step": "move:hold",
-    "role": "Unrouted"
-   },
-   {
-    "ticket": 127,
-    "at_utc": "2026-12-16T16:33:10Z",
-    "who": "ADR manager (session_01CXLi5jtm4YZYhKpyqSyGpE)",
-    "step": "decision",
     "role": "Unrouted"
    }
   ]
