@@ -969,6 +969,81 @@
    "expires": "2026-12-16T22:30:48Z",
    "release": "",
    "callers": {}
+  },
+  {
+   "path": "app/lib/QueueTruth.php",
+   "functions": [
+    "(top)",
+    "WAIT_KINDS",
+    "waitingOn"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
+   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
+   "since": "2026-12-16T18:43:08Z",
+   "expires": "2026-12-16T22:43:08Z",
+   "release": "",
+   "callers": {
+    "WAIT_KINDS": [
+     "app/admin/control-console.php"
+    ],
+    "waitingOn": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueReview.php",
+   "functions": [
+    "undoApply"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
+   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
+   "since": "2026-12-16T18:43:08Z",
+   "expires": "2026-12-16T22:43:08Z",
+   "release": "",
+   "callers": {
+    "undoApply": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [
+    "TV_WQ_SECTIONS",
+    "tv_cb_workqueue",
+    "tv_cb_wq_list",
+    "tv_cb_wq_sections",
+    "tv_cb_wq_trow"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
+   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
+   "since": "2026-12-16T18:43:08Z",
+   "expires": "2026-12-16T22:43:08Z",
+   "release": "",
+   "callers": {
+    "tv_cb_wq_list": [
+     "app/admin/tools.php"
+    ]
+   }
+  },
+  {
+   "path": "website/js/admin-control.js",
+   "functions": [
+    "WQ_EMPTY",
+    "wqtLoad",
+    "wqtRow"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
+   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
+   "since": "2026-12-16T18:43:08Z",
+   "expires": "2026-12-16T22:43:08Z",
+   "release": "",
+   "callers": {}
   }
  ],
  "lapsed": [
