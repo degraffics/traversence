@@ -110,6 +110,8 @@ $ok('6. one past it: the path is paused and ONE alarm ticket opened', $held !== 
 $err = '';
 try { GaugeTasks::add($pdo, 'area:releases', 'Release flood more', 'e2e', 'the release watch (#200)', 'the release watch', 0); } catch (Throwable $x) { $err = $x->getMessage(); }
 $ok('6. while paused nothing more opens; it is said on the alarm ticket', str_starts_with($err, 'Paused') && $count() === $n6 + 2 && $recs((int) $held['ticket'], 'Held while this path is paused%') === 1, $err);
+try { GaugeTasks::add($pdo, 'area:releases', 'Release flood more', 'e2e', 'the release watch (#200)', 'the release watch', 0); } catch (Throwable $x) {}
+$ok('6. … the same held ticket retried next tick is said once', $recs((int) $held['ticket'], 'Held while this path is paused%') === 1);
 $ok('6. … another path still opens', GaugeTasks::add($pdo, 'area:records', 'Fix the scheduled job x', 'e2e', 'the scheduler (#608)', 'the scheduler (the site)', 0) > 0);
 $close((int) $held['ticket']);
 $ok('6. closing the alarm ticket lifts the pause', GaugeTasks::add($pdo, 'area:releases', 'Release after the lift', 'e2e', 'the release watch (#200)', 'the release watch', 0) > 0 && TicketGuard::paused($pdo, $path) === null);
