@@ -1,94 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "id": 2033,
-   "expedite": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
-   "n": 13472,
-   "at": "2026-12-16T14:46:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "id": 2033,
-   "adrs": [
-    "0180",
-    "0182"
-   ],
-   "n": 13473,
-   "at": "2026-12-16T14:46:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "CEO, acting as the ADR manager's check (R0: sessions mirror the agents): already set: decisions/0180's note (the Batch API's 50 USD a month, Jason 2026-12-03) and 0182 Settled 2 (every batch call counted, the ledger refuses past the month's limit). Changed by Jason's direction of 2026-12-16 (raise to the Console's 109 USD for December; use the whole promotional credit; expedited ahead of #2030). The ruling is his; the release carries it out. Builder session started by the CEO for r1.",
-    "role": ""
-   },
-   "n": 13474,
-   "at": "2026-12-16T14:46:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "id": 2033,
-   "done_when": "On live, Thresholds shows batch_month_usd 109; a site batch submits past 50 USD of month spend and is refused only at 109; a Batch spend-limit refusal shows one hold line, not repeated incidents; from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38).",
-   "n": 13475,
-   "at": "2026-12-16T14:47:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-16 ~14:55 UTC: 'we don't create arbitrary dates and due. we must work immediately and constantly!' The CEO's earlier 'jobs in by Dec 25' was an invented date: removed from Done when. Lesson (R38): a finish line is a real check (the balance at 0), never a calendar date the system didn't state.",
-    "role": ""
-   },
-   "n": 13476,
-   "at": "2026-12-16T14:47:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "new": {
-    "gauge": "area:scheduler",
-    "what": "Stack the cost levers on the site's Batch lane (Jason, 2026-12-16: 'Stack prompt caching, model routing, effort tuning, and context/tool hygiene on top of the Message Batches API's 50% discount'). Found (CEO, BatchRun.php on the live mirror): (1) only the jobs' system prompt is cached (BatchRun::build line ~82, 5-minute TTL); the repo files attached to each job, the largest shared part, go in the ",
-    "why": "Jason's direction of 2026-12-16; with #2033 the batch lane is the only Claude work that runs while the subscription is held (#2032), so its cost per answer decides how much work the credit buys.",
-    "source": "",
-    "goal": "Money protected: every Batch API dollar buys the most work (the promotional and paid API credit)",
-    "goal_words": "Money protected: every Batch API dollar buys the most work (the promotional and paid API credit)",
-    "level": "urgent",
-    "asked_by": "Jason",
-    "done_when": "On live, a batch of 10+ jobs sharing files reports cache_read_input_tokens on every job after the first and a hit rate of at least 80% of its input on its ticket; its cost record shows the cached share; tested on staging with a real batch."
-   },
-   "n": 13477,
-   "at": "2026-12-16T14:47:13Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
-   "id": 2033,
-   "take": true,
-   "n": 13478,
-   "at": "2026-12-16T14:47:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
-   "id": 2033,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5iyqNyyJHSSjbKBzR9 started: BatchRun CAP_USD \u2192 Thresholds batch_month_usd (109), and one batch hold on the API's usage-limit refusal; claims taken.",
-    "role": "Builder"
-   },
-   "n": 13479,
-   "at": "2026-12-16T14:47:58Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
-   "id": 2033,
-   "scope": "app/lib/BatchRun.php, app/lib/Thresholds.php, app/lib/ApiBalance.php",
-   "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0\u2013500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
-   "n": 13480,
-   "at": "2026-12-16T14:48:00Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
    "id": 2033,
    "release": "batch-limit-2033.zip",
@@ -5879,7 +5791,20 @@
    },
    "n": 14039,
    "at": "2026-12-16T20:44:42Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
+   "id": 748,
+   "record": {
+    "kind": "end",
+    "body": "Release #625 (public-lock-748-r5.zip) is live, byte-checked in Sync 2026-12-16 20:48 UTC (902971e); in main 3b2302d7e. On https://traversence.com/admin/config/branding: Release the public lock (Founder only, greyed with the reason for everyone else), with Put the lock back as its Undo; NOT pressed, the lock stays on (TV_SEARCH_LOCK reads app/storage/public-lock.json, missing = locked). After a release: robots.txt and the FAQ follow it, and the sitemap goes to Search Console and Bing Webmaster Tools (their own free service entries) by API if keys are set, else guided steps. Withdrawn sends on the way: #615, #618, #619 (the overlap rule counted closed menu items; fixed by the CTO, 8f958b281) and #624 (a new Settings row drew Settings' existing low contrast; the property is no longer a Settings row). Tests: tools/public-lock-tests/lock.php 44/44. What the system learned: the release check's overlap rule now measures only what's drawn; a new admin page's first controls must not be read as new layout faults. Cost: one builder session, about 330k tokens of context on the plan's usage; no API spend.",
+    "role": "builder",
+    "context_k": 330,
+    "cost_usd": 0.0
+   },
+   "n": 14040,
+   "at": "2026-12-16T20:49:48Z"
   }
  ],
- "last_n": 14039
+ "last_n": 14040
 }
