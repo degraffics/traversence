@@ -391,8 +391,7 @@ the needs that have none; OpenStreetMap coverage from our Geofabrik copy.
    https://traversence.com/admin/config/communications#cs-mailboxes; each new button pressed once on the live site.
 
 **Jason's own:** decide SystemStart's "Mark issue resolved" on the Start the system card (the one Mark resolved left, named in 0171's note, 2026-11-19); enroll in Name.com's API Reseller Program (https://www.name.com/nameapi/pricing, the Traversence account; free, new registrations only; see Domains below, 2026-11-19); records requests (Arizona Corporation Commission, New Mexico's Secretary of State); Wikimedia Commons
-for heritage (store with credit, or link); approve 0164 §7.1's licence-source strategy; renew `GITHUB_SYNC_TOKEN`
-before Dec 16 (https://github.com/settings/tokens); the OpenStreetMap statement: posted 2026-11-19, about 16:10 UTC, waiting for a forum moderator (research/osm-overpass-2026-11-13.md §3); on their answer, Check and start again on the Overpass alarm (no Reactivate or Mark resolved since control-board-card-2).
+for heritage (store with credit, or link); approve 0164 §7.1's licence-source strategy; `GITHUB_SYNC_TOKEN` renewed 2026-12-16, next due Dec 16, 2027 (https://github.com/settings/tokens); the OpenStreetMap statement: posted 2026-11-19, about 16:10 UTC, waiting for a forum moderator (research/osm-overpass-2026-11-13.md §3); on their answer, Check and start again on the Overpass alarm (no Reactivate or Mark resolved since control-board-card-2).
 
 **Visual fixes:** all done (Discovery's hero, the Edit switch and stock bylines: #153, #158, #159; the footer edit zone:
 `width:100%` live at Blocks.php:841, checked 2026-11-20).
@@ -587,7 +586,7 @@ steps 2–7 (#130–#147).
        is built from it (then queued: W14's five step states, the letter template, the registry-number field and a
        one-look task, a SAM.gov reader, the aggregator's PaidOverride need). Fold queue 3a's monthly manual exports in
        as a step if he agrees.
-     - `GITHUB_SYNC_TOKEN` expires Dec 16, 2026: renew at https://github.com/settings/tokens. (`HF_TOKEN` and
+     - `GITHUB_SYNC_TOKEN` renewed by Jason 2026-12-16 (read-only: Actions, Contents, Metadata on both repos); expires Dec 16, 2027: renew at https://github.com/settings/tokens. (`HF_TOKEN` and
        `BRAVE_API_KEY` are set on Railway.)
      **Visual fixes** (Jason, 2026-11-17: "add to visual fixes queue"):
      - **Discovery's hero doesn't follow the process already decided** (Jason, 2026-11-17: "when I click regions it
