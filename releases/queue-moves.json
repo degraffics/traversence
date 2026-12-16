@@ -1,74 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2028-261216110555)",
-   "id": 2028,
-   "record": {
-    "kind": "start",
-    "body": "Mockup call started",
-    "role": "PM task call"
-   },
-   "n": 13429,
-   "at": "2026-12-16T11:06:58Z"
-  },
-  {
-   "session": "PM task call (2028-261216110555)",
-   "id": 2028,
-   "record": {
-    "kind": "question",
-    "body": "Design: no page changes. The Done when is a runtime outcome (job team_tick starts on time, alarm joblate:team_tick closes and stays closed); the Control board's job list at /admin/config/control already shows next start and alarm state, and the ticket adds no state, control or layout, so there is nothing to draw. The Project Manager decides (queue.py design 2028 notpage --note ...)",
-    "role": "PM task call"
-   },
-   "n": 13430,
-   "at": "2026-12-16T11:07:03Z"
-  },
-  {
-   "session": "PM task call (2028-261216110555)",
-   "id": 2028,
-   "record": {
-    "kind": "end",
-    "body": "Recorded a question: ticket changes no page",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 13431,
-   "at": "2026-12-16T11:07:04Z"
-  },
-  {
-   "session": "PM task call (2027-261216110636)",
-   "id": 2027,
-   "record": {
-    "kind": "start",
-    "body": "Mockup call: ticket's Done when is operational (alarm cleared, drain job cron line and on-time start); PM already answered #25242: no mockup needed.",
-    "role": "PM task call"
-   },
-   "n": 13432,
-   "at": "2026-12-16T11:07:40Z"
-  },
-  {
-   "session": "PM task call (2027-261216110636)",
-   "id": 2027,
-   "record": {
-    "kind": "question",
-    "body": "Design: no page changes; the Done when is operational (alarm joblate:queue_drain_tick cleared and not raised for a day; Scheduled tasks shows the drain job's cron line and on-time last start), and the Alarms panel and Scheduled tasks list already render those states (PM answer on #25242: approved, no mockup needed); the Project Manager decides (queue.py design 2027 notpage --note \u2026)",
-    "role": "PM task call"
-   },
-   "n": 13433,
-   "at": "2026-12-16T11:07:42Z"
-  },
-  {
-   "session": "PM task call (2027-261216110636)",
-   "id": 2027,
-   "record": {
-    "kind": "end",
-    "body": "No mockup drawn; question recorded: no page changes.",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 13434,
-   "at": "2026-12-16T11:07:44Z"
-  },
-  {
    "session": "PM task call (2027-261216110636)",
    "id": 2027,
    "record": {
@@ -4725,7 +4657,18 @@
    },
    "n": 13869,
    "at": "2026-12-16T17:06:51Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49854467975)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run waits for capacity (#2035): mode deliver, run 49854467975: the site gave no claude_capacity (health.php), so the run cannot check capacity. The site starts it again on the event that frees capacity (DecidingPm::resume).",
+    "role": ""
+   },
+   "n": 13870,
+   "at": "2026-12-16T17:07:54Z"
   }
  ],
- "last_n": 13868
+ "last_n": 13870
 }
