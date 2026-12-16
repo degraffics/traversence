@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T15:39:25.547Z",
+ "at": "2026-12-16T15:41:11.347Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1344,6 +1344,14 @@
    "tier": null,
    "offered_utc": "2026-12-16T14:45:05Z",
    "at_utc": "2026-12-14T02:00:44Z"
+  },
+  {
+   "id": 1673,
+   "what": "Fix the scheduled job preflight_tick: Pre-flight keeps running past its time limit",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-16T15:40:16Z",
+   "at_utc": "2026-12-14T10:01:02Z"
   },
   {
    "id": 2028,
@@ -12897,15 +12905,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1253-261216153852)",
-   "returned": "Returned to the queue Dec 16, 15:37 UTC: PM task call (1253-261216153456) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 16, 15:40 UTC: PM task call (1253-261216153852) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12932,22 +12940,16 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1257-261216153858)",
-   "returned": "Returned to the queue Dec 16, 15:38 UTC: PM task call (1257-261216153605) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 16, 15:40 UTC: PM task call (1257-261216153858) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1257 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -13134,7 +13136,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1287-261216153934)",
    "returned": "Returned to the queue Dec 16, 15:37 UTC: PM task call (1287-261216153444) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -13229,8 +13231,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1292-261216153747)",
-   "returned": "Returned to the queue Dec 16, 15:37 UTC: PM task call (1292-261216153458) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 16, 15:40 UTC: PM task call (1292-261216153747) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13240,19 +13242,29 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked components, brand CSS, 1280 and 390, all five states. At 390 the line name is cut off with an ellipsis ('The sc…, a new mockup with the changes the Editorial Director (12) asked for: Voice is plain and calm, but 'Scheduler::AUTO' is code in staff-facing words: say 'against the list of automat",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked components, brand CSS, 1280 and 390, all five states. At 390 the line name is cut off with an ellipsis ('The scheduler: every automa…'), and the Test button is small. Let the name wrap to two lines at 390 (drop nowrap) and keep Test at a 30px tap target. Recovery state shows three unlabeled round marks (check, X, X) under a passing line: label them ('Last 3 runs, newest first') or drop them. Otherwise states, SVG icons, no dialogs, one primary button are right."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1292/1292-261216153747-1280.png design/mockups/1292/1292-261216153747-390.png design/mockups/1292/1292-261216153747.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1292 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice is plain and calm, but 'Scheduler::AUTO' is code in staff-facing words: say 'against the list of automatic jobs'. 'run by the nightly run' reads clumsily: say 'checked in the nightly run'."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1292/1292-261216153747-1280.png design/mockups/1292/1292-261216153747-390.png design/mockups/1292/1292-261216153747.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1292 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words: replace 'Scheduler::AUTO' with plain words; 'Gauge tasks (4)' leaves '(4)' unexplained: say 'Gauge tasks stopped 4 times'; the 'Its last runs' marks need a text label for readability and accessibility (not colour/icon alone). The truncated name at 390 hides the heading. Contrast and type size otherwise fine."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1292/1292-261216153747-1280.png design/mockups/1292/1292-261216153747-390.png design/mockups/1292/1292-261216153747.html) for the simplicity veto and the brand's voice; record it: queue.py design 1292 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1292/1292-261216153747-1280.png design/mockups/1292/1292-261216153747-390.png design/mockups/1292/1292-261216153747.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1292 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1292/1292-261216153747-1280.png design/mockups/1292/1292-261216153747-390.png design/mockups/1292/1292-261216153747.html) for the admin page as staff see it; record it: queue.py design 1292 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13274,7 +13286,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1293-261216153931)",
    "returned": "Returned to the queue Dec 16, 15:38 UTC: PM task call (1293-261216153611) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -13282,7 +13294,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: no sideways scroll, cards edge to edge, SVG status icons, one Run it now per job. Changes: (1) st…, a new mockup with the changes the Simplicity Guardian (15) asked for: The Not ready bar (state 1) repeats the names and counts already on the rows below it; keep one of them, idea",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13700,20 +13712,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1673-261216153733)",
-   "returned": "Returned to the queue Dec 16, 15:36 UTC: PM task call (1673-261216153433) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 16, 15:39 UTC: PM task call (1673-261216153733) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-16T15:40:16Z",
    "late": false
   },
   {
@@ -13974,7 +13986,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "Session (session_01CXLi5iLst3anfJEs8iHMJS)",
@@ -14457,8 +14469,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 114,
+   "count": 118,
    "last_day": [
+    {
+     "record": 25708,
+     "ticket": 1257,
+     "kind": "incident",
+     "words": "R6: PM task call (1257-261216153858) · task #1257 · 2026-12-16 15:40 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 25702,
+     "ticket": 1253,
+     "kind": "incident",
+     "words": "R6: PM task call (1253-261216153852) · task #1253 · 2026-12-16 15:40 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 25695,
+     "ticket": 1292,
+     "kind": "incident",
+     "words": "R6: PM task call (1292-261216153747) · task #1292 · 2026-12-16 15:40 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 25689,
+     "ticket": 1673,
+     "kind": "incident",
+     "words": "R6: PM task call (1673-261216153733) · task #1673 · 2026-12-16 15:39 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 25671,
      "ticket": 1293,
@@ -14554,30 +14590,6 @@
      "ticket": 1285,
      "kind": "incident",
      "words": "R6: PM task call (1285-261216153011) · task #1285 · 2026-12-16 15:34 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 25537,
-     "ticket": 1253,
-     "kind": "incident",
-     "words": "R6: PM task call (1253-261216153008) · task #1253 · 2026-12-16 15:34 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 25530,
-     "ticket": 2036,
-     "kind": "incident",
-     "words": "R6: PM task call (2036-261216153020) · task #2036 · 2026-12-16 15:33 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 25522,
-     "ticket": 2037,
-     "kind": "incident",
-     "words": "R6: PM task call (2037-261216153021) · task #2037 · 2026-12-16 15:33 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 25516,
-     "ticket": 1673,
-     "kind": "incident",
-     "words": "R6: PM task call (1673-261216153018) · task #1673 · 2026-12-16 15:33 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -14607,9 +14619,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13002,
+   "agent": 13016,
    "escalation": 108,
-   "substitution": 645,
+   "substitution": 646,
    "person": 332,
    "governance": 147
   },
@@ -14721,9 +14733,9 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 769,
+    "agent": 783,
     "escalation": 0,
-    "substitution": 17,
+    "substitution": 18,
     "person": 3,
     "governance": 1
    }
@@ -14819,9 +14831,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11557,
+    "agent": 11571,
     "escalation": 51,
-    "substitution": 456,
+    "substitution": 457,
     "person": 165,
     "governance": 86
    },
@@ -15562,9 +15574,9 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 501,
+    "agent": 515,
     "escalation": 0,
-    "substitution": 13,
+    "substitution": 14,
     "person": 2,
     "governance": 0
    },
@@ -15579,6 +15591,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2032,
+    "at_utc": "2026-12-16T15:39:39Z",
+    "who": "Session (session_01CXLi5iLst3anfJEs8iHMJS)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2029,
     "at_utc": "2026-12-16T15:38:57Z",
@@ -15746,13 +15765,6 @@
     "who": "Escalation (session_01CXLi5hY4ZaFVmBgS7HfqDe)",
     "step": "result",
     "role": "System Architect"
-   },
-   {
-    "ticket": 237,
-    "at_utc": "2026-12-12T17:37:57Z",
-    "who": "Escalation (session_01CXLi5hSTiLw2qLeg5faSgn)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  }
