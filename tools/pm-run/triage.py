@@ -38,7 +38,7 @@ EXEC = {'project-manager': 'COO', 'customer-service-manager': 'COO', 'accounting
         'release-qa-lead': 'CTO', 'editorial-director': 'CMO', 'marketing-director': 'CMO', 'sales-director': 'CMO'}
 KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
                'session', 'release', 'priority', 'level', 'tier', 'due', 'checklist', 'goal', 'done_when', 'in_scope', 'out_scope',
-               'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake')
+               'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake', 'retake_by')
 
 
 def lane_of(t):
@@ -477,6 +477,17 @@ def delivered(t):
     return delivery(t)[0] == 'delivered'
 
 
+def retake_by(t):
+    """The earlier delivery's builder sessions ("Builder (pm-run N, group G)") on a re-taken ticket: their claims are released at the
+    re-take, since their zip lived only on their runner (#199: run 49893288187 stopped on run 49863476884's claim of FounderMail.php)."""
+    out = []
+    for h in t.get('history') or []:
+        for m in re.findall(r'Builder \(pm-run \d+, group \d+\)', _line(h) + ' ' + (str(h[1]) if isinstance(h, list) and len(h) > 1 else '')):
+            if m not in out:
+                out.append(m)
+    return out
+
+
 def order_key(r):
     """#186: one order for the Work queue and the PM's delivery. A ticket's place on the queue's In order fold ("order": the site's
     QueueTruth::sortKey, decisions/0183 §3: expedited, live harm, priority, due date, oldest) comes first; a read without it (an older
@@ -506,7 +517,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None):
             continue
         st, again = delivery(t)
         if st == 'again':
-            t = dict(t, retake=again)   # pm-run answers its earlier question on the ticket when it takes it again
+            t = dict(t, retake=again, retake_by=retake_by(t))   # pm-run answers its earlier question and frees the earlier run's claims
         ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
     ready.sort(key=order_key)
     groups, seen = [], set()
