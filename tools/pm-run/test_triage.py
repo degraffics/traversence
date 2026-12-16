@@ -286,6 +286,9 @@ def test_delivery_without_a_release_is_taken_again():
     q = 'Task #9 · Builder result: PM delivery run 5: question · which table holds the seats?'
     assert T.delivery(h(D, q)) == ('delivered', 'its question waits for its answer')
     assert T.delivery(h(D, q, 'Task #9 · CEO answer: the seats table'))[0] == 'again'
+    assert T.delivery(h(D, q, 'Task #9 · CEO (session_x) answered: the seats table'))[0] == 'again', 'the History line says "answered:" (QueueDispatch::RECORD_KINDS)'
+    claim = 'Task #199 · Builder (pm-run 49893288187, group 000) reported a result: PM delivery run 49893288187: question · `app/lib/FounderMail.php` is claimed for #199 by pm-run 49863476884 (`founder-notices-action-only.zip`) until 22:10 UTC.'
+    assert T.delivery(h(D, claim))[0] == 'again', 'a claim held by an earlier run is the machinery\'s question: taken again (and that run\'s claim freed)'
     assert T.delivery(h(D, 'Task #9 · B result: PM delivery run 5: failed · the call ended with no RESULT line'))[0] == 'again'
     assert T.delivery(h(D, 'Task #9 · B result: PM delivery run 5: done · x.zip'))[0] == 'delivered'
     assert T.delivery(dict(h(D, held), release='founder-notices-action-only.zip'))[0] == 'delivered'
