@@ -54,7 +54,7 @@ jobs:
       mariadb:
         # a verify call and an apply call start it (an empty image is no service). #1136 r6: an apply touching the pipeline is sent only once
         # send.py's e2e chain test passes, which needs this database and pytest; call 51-261212004711 was refused for want of both
-        image: ${{ (github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply') && 'mariadb:10.11' || '' }}
+        image: ${{ (github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply') && 'public.ecr.aws/docker/library/mariadb:10.11' || '' }}
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: lv_main
