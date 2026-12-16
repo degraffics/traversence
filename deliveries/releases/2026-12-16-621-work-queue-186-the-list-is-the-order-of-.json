@@ -1,0 +1,54 @@
+{
+    "id": 621,
+    "title": "Work queue (#186): the list is the order of work, numbered, with each ticket's stage and condition in plain words; the retired stage dispatch's stale conditions",
+    "why": "Jason, 2026-12-16 ~18:40 UTC (recorded on #186 by the CEO, move 13972): 'I cant see the real priority or order in which things are queued. It should feel like the list is the order in which it is to be done and if condition causes delays or is in progress I should be able to see that.' Already set, built (R3): decisions/0183 §3 (the order: expedited, live harm, priority, due date, oldest, QueueTruth::sortKey, the one ordering function) and 0183's note of 2026-12-12 §1, §3 (priority, stage and condition as three fields; Moving, Delayed with its reason, Escalated, each with the event that ends it). (1) The Work queue's first fold under Needs Founder is In order: every open ticket of the four stages numbered 1..n, in progress first, then QueueTruth::sortKey's order; the first three queued Next up; each row its stage and its condition (QueueTruth::condition: in progress with what, delayed with why and until what, waiting on whom, escalated). The stage folds stay, closed by default, with the same numbers. The deciding PM's delivery takes its groups by the same numbers (docs repo: tools/pm-run/triage.py order_key reads each ticket's order from the queue read, live-read-queue.mjs carries it). (2) 'Waiting on Jason' only for a real open Tier 5 brief (a Resolution at Waiting, as Needs Founder); a Tier 5 hold with no brief is Escalated (R20). With the deciding PM on (#2035), the retired design and scope waits are no longer shown; the row says the PM's next step. (3) The data fix, backed up first, with Undo (QueueReview::cleanConditions, key conditions-186, runs once by itself on the queue's first read after this release; Undo: queue.py undo-review 186 conditions-186): the stage-dispatched task calls' open questions and help requests asked before the switch (move 13807) closed, their claims cleared, and Tier 5 holds the ADR manager found 'already set' or 'below Tier 5' (handoffs/2035-tier5-briefs.md) or a Founder's ruling answered set back to Tier 2 or 4, with, on 'already set', the questions asked before the verdict answered (#1136's 'Waiting on Jason · 22 open questions'). Its counts are recorded on #186. (4) faq.md: In what order is the Work queue worked, and what do In progress, Next up, Delayed and Escalated mean? No migration, no spend. Built on Sync 2026-12-16 19:19 UTC.",
+    "proposals": "",
+    "zip": "work-queue-order-186.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/control-console.php": {
+            "sha": "f1c98056b7d3ed3ff50720fe8510348bd0de6ec764589320ed79bd28d3481f7f",
+            "size": 375514,
+            "live_was": "bfad6514542cb65fa0dd1bf2ef486aa333cbabf8b27863f3f261ea418d0aaa58"
+        },
+        "app/ui/faq.md": {
+            "sha": "35b12c7e238a77b428a67359e446b48e1f7f4d258b49ff3f14ef63f3e43fb6e2",
+            "size": 548379,
+            "live_was": "0fb6cf1faa0bc505e738d36cf17adc05794b5a08f1613adc482395d5e81b9c52"
+        },
+        "app/lib/QueueTruth.php": {
+            "sha": "95df0142cb340b51b10cba36bcda293d9e8dc627e9fba74bea20130117862fe7",
+            "size": 33184,
+            "live_was": "aef53ebcca0134121d95c1ff2b3ddd01cda56e3b7b0e01602fb6622ac3373391"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "eef073ce852e82073301e212a9cccccb6c0a48efba235dca6347c6d1ef01b9b3",
+            "size": 119260,
+            "live_was": "64009d25c6862c90dfcb146430bb5e1a45dc9f4e9229b2aeaa31280a1dd6bb3a"
+        },
+        "website/js/admin-control.js": {
+            "sha": "12c5938e4b5fb21aad887835b9e1364840c9a9678d0f5ce352f66e5a1fdae88d",
+            "size": 118971,
+            "live_was": "ad25d4a11f8c4139fd9c6a7214f195fd7e9012c54bd377600c1eba7001ec7a74"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T19:44:49+00:00",
+            "by": 0,
+            "msg": "Uploaded work-queue-order-186.zip: 5 files."
+        }
+    ]
+}
