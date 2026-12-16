@@ -87,6 +87,67 @@
    "expires": "2026-12-16T18:55:04Z",
    "release": "queue-cleanup-2030.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "add"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "#2031 \u00b7 #2031: a system state about a ticket is a condition on it, never a new ticket; one open system ticket per cause",
+   "since": "2026-12-16T14:55:14Z",
+   "expires": "2026-12-16T18:55:14Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {
+    "add": [
+     "app/lib/Corrections.php",
+     "app/lib/Dispatcher.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/MarketCheckout.php",
+     "app/lib/PmCommand.php",
+     "app/lib/Preflight.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/SiteHealth.php",
+     "app/lib/SystemTickets.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php",
+     "app/lib/TeamVet.php",
+     "app/lib/TicketIntake.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/FlowGuard.php",
+   "functions": [
+    "trip"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "#2031 \u00b7 #2031: a system state about a ticket is a condition on it, never a new ticket; one open system ticket per cause",
+   "since": "2026-12-16T14:55:14Z",
+   "expires": "2026-12-16T18:55:14Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {
+    "trip": [
+     "app/lib/FlowMeasures.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TeamRunner.php",
+   "functions": [
+    "accept"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "#2031 \u00b7 #2031: a system state about a ticket is a condition on it, never a new ticket; one open system ticket per cause",
+   "since": "2026-12-16T14:55:14Z",
+   "expires": "2026-12-16T18:55:14Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
