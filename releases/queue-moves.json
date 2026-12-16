@@ -2,38 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "new": {
-    "gauge": "area:scheduler",
-    "what": "When Claude's subscription refuses a call (UsageMeter::hold), every task call of every kind waits (UsageMeter::capacityWhy ignores the kind), so no agent work moves: 0 calls 11:32-14:30 UTC 2026-12-16 with 166 Building tickets ready. Jason, 2026-12-16: 'If sessions are required, but not available how do we keep working on non-session required work?' Build: (1) while the hold is in force, a call ki",
-    "why": "Jason's direction of 2026-12-16 (CEO session): work that needs no session keeps moving while the subscription is held; the prepaid API credit (12.92 + 15.89 promotional, expiring 2026-12-27) sits unused.",
-    "source": "",
-    "goal": "Live harm: all agent work stops while Claude's subscription usage is held",
-    "goal_words": "Live harm: all agent work stops while Claude's subscription usage is held",
-    "level": "urgent",
-    "asked_by": "Jason",
-    "done_when": "On live, with the usage hold set, a PM or ADR-check step on a ready ticket is sent by Batch and its answer applied; apply and verify calls show Delayed with the reset time; a Batch spend-limit refusal shows one hold line, not repeated incidents; tested with the hold set on staging."
-   },
-   "n": 13470,
-   "at": "2026-12-16T14:39:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
-   "new": {
-    "gauge": "area:scheduler",
-    "what": "BatchRun::CAP_USD is a hard-coded 50.0 (sync-app/lib/BatchRun.php:20; 0180's note, Jason 2026-12-03): the site refuses a batch once the month's batch spend passes 50 USD, below the Console's organization limit. Jason raised the Console's monthly spend limit to 109 USD on 2026-12-16 (80.05 spent, 12.92 paid credit + 15.89 promotional left) and asked 'how do we use the entire promotional credit up?'",
-    "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
-    "source": "",
-    "goal": "Money protected: the prepaid promotional API credit (15.89 USD, expires 2026-12-27 14:12 UTC) used, not lost",
-    "goal_words": "Money protected: the prepaid promotional API credit (15.89 USD, expires 2026-12-27 14:12 UTC) used, not lost",
-    "level": "urgent",
-    "asked_by": "Jason",
-    "done_when": "On live, Thresholds shows batch_month_usd 109; a site batch submits past 50 USD of month spend and is refused only at 109; batch jobs naming #2030 and Planning tickets run before 2026-12-25; the Console's promotional balance reads 0 by 2026-12-27."
-   },
-   "n": 13471,
-   "at": "2026-12-16T14:43:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
    "id": 2033,
    "expedite": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
    "n": 13472,
@@ -5900,7 +5868,18 @@
    },
    "n": 14038,
    "at": "2026-12-16T20:29:14Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49900417000)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 49900417000 routes (#2035), mode deliver: build: route: session, because a release built, tested and sent from the repo needs the repo and tools, which only a session has, and a session may start now; plan: route: session, because a session may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 14039,
+   "at": "2026-12-16T20:44:42Z"
   }
  ],
- "last_n": 14035
+ "last_n": 14039
 }
