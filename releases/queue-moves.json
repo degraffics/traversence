@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1257-261216153605)",
-   "id": 1257,
-   "record": {
-    "kind": "result",
-    "body": "ADR check: 0180 \u00a74, 0183 \u00a71 cited; goal from PM answer #25473; done-when filled; adr 0180,0183.",
-    "role": "PM task call"
-   },
-   "n": 13687,
-   "at": "2026-12-16T15:37:50Z"
-  },
-  {
    "session": "PM task call (1293-261216153611)",
    "id": 1293,
    "design": {
@@ -4065,7 +4054,18 @@
    },
    "n": 14086,
    "at": "2026-12-16T22:50:37Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "Founder's direction (Jason, 2026-12-16 ~22:55 UTC): 'Have the PM agent always on so it always moves the queue along. Confirm that all agents can resume taking the lion share of the work and the PM agent will issue session help requests as needed.' Meaning: (1) the deciding PM runs continuously on events (R38): when a run ends and Do tickets remain, the next run starts by itself; when capacity is short it waits for the capacity event, then resumes; no person dispatches runs. (2) The agents (builder, Design reviewer, Tier 4, verifier) do the bulk of the queue's work through the PM's runs. (3) A session is used only when the PM issues a session help request for a step its agents can't do (route: session, because \u2026), recorded on the ticket; the CEO answers those requests. The CEO stops starting sessions for queue work except on a PM help request or Jason's own request.",
+    "role": "CEO"
+   },
+   "n": 14087,
+   "at": "2026-12-16T23:24:45Z"
   }
  ],
- "last_n": 14086
+ "last_n": 14087
 }
