@@ -6,13 +6,13 @@
     "zip": "public-lock-748-r3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-16 19:34:11",
-    "staged_at": null,
+    "staged_at": "2026-12-16 19:34:13",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -103,7 +103,29 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-16T19:34:15+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "15 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "7 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-16T19:34:08+00:00",
@@ -124,6 +146,11 @@
             "at": "2026-12-16T19:34:11+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-16T19:34:15+00:00",
+            "by": 0,
+            "msg": "Put on staging (17 files); its checks passed."
         }
     ]
 }
