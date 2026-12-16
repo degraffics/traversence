@@ -984,15 +984,16 @@ $t('flow r4', 'stage time is work time: Critical at Build for 60 min, 30 of them
 $trip0 = $hasFm ? FlowMeasures::watch($pdo) : [];
 $gs = $hasGuard ? FlowGuard::get($pdo, 'guard:s:' . $fw . ':building') : null; $cs = $gs ? $row((int) $gs['cause']) : null;
 $ge = $hasGuard ? FlowGuard::get($pdo, 'guard:s:' . $fe . ':escalated') : null;
-$t('flow r4', '… past its time trips the guard rail to the COO\'s lane, said on the ticket, and pauses nothing (its next call still starts)', $gs && $cs && (string) $cs['lane'] === 'project-manager' && str_contains((string) $gs['why'], 'past its expected 15 min')
-    && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = " . $fw . " AND body LIKE 'Guard rail tripped: Critical at Build%'")->fetchColumn() === 1 && FlowGuard::pausedWhy($pdo, $fw, 'apply') === '', [$trip0, $gs]);
+// #2031 (Jason, 2026-12-16: "a ticket should not spawn multiple tickets that clog the queue"): late is the ticket's condition and a record on it, no ticket
+$t('flow r4', '… past its time trips the guard rail: its condition and a record on the ticket, no ticket opened (#2031), and it pauses nothing (its next call still starts)', $gs && $cs === null && (int) $gs['cause'] === 0 && str_contains((string) $gs['why'], 'past its expected 15 min')
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = " . $fw . " AND body LIKE 'Past its time: Critical at Build%'")->fetchColumn() === 1 && FlowGuard::pausedWhy($pdo, $fw, 'apply') === '', [$trip0, $gs]);
 $t('flow r4', 'Escalated past its expected time (Urgent: 2 h) trips to the COO\'s lane too; a ticket open before the watch began is shown, never tripped', $ge && str_contains((string) $ge['why'], 'Escalated for 180 min, past its expected 120')
     && !array_filter(array_keys(FlowGuard::all($pdo)), fn ($k) => str_starts_with($k, 'guard:s:' . $fo . ':')), [$trip0, $ge]);
 $trip1 = $hasFm ? FlowMeasures::watch($pdo) : ['x'];
 $pdo->prepare("INSERT INTO control_gauge_task_moves (task_id, at, tz, from_stage, to_stage, who, why) VALUES (?, ?, '', 'building', 'implementation', 'system', 'e2e')")->execute([$fw, gmdate('Y-m-d H:i:s', $T0 + 70 * 60)]);
 $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'implementation' WHERE id = ?")->execute([$fw]); if ($hasFm) FlowMeasures::watch($pdo);
 $t('flow r4', '… once per ticket and stage (watched again, no second ticket); moved on to Implement, the key is free for its next stage', !in_array('guard:s:' . $fw . ':building', $trip1, true) && $hasGuard && FlowGuard::get($pdo, 'guard:s:' . $fw . ':building') === null
-    && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE what = 'Guard rail: #" . $fw . " past its Build time'")->fetchColumn() === 1, $trip1);
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE what LIKE 'Guard rail: %past its Build time'")->fetchColumn() === 0, $trip1);
 // the seed gives way to the measured norm: five Critical Plan stages of 8 minutes each finished
 for ($k = 0; $k < 5; $k++) { $x = $mk('E2E flow r4: a Critical plan ' . $k, 'planning'); $pdo->prepare("UPDATE control_gauge_tasks SET at = ?, priority = 1 WHERE id = ?")->execute([gmdate('Y-m-d H:i:s', $T0), $x]);
     $pdo->prepare("INSERT INTO control_gauge_task_moves (task_id, at, tz, from_stage, to_stage, who, why) VALUES (?, ?, '', 'planning', 'building', 'system', 'e2e')")->execute([$x, gmdate('Y-m-d H:i:s', $T0 + 480)]); }
