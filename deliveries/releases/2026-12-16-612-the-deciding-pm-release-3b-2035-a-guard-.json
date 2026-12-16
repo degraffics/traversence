@@ -6,7 +6,7 @@
     "zip": "guard-as-state-2035-r3b3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -71,9 +71,9 @@
         "app/migrations/2026-12-16_ticket_guard.sql"
     ],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-16T18:25:30+00:00",
+        "at": "2026-12-16T18:30:15+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -99,9 +99,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "2 problems: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop) · https://github.com/degraffics/traversence/actions/runs/49871616438"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 2 problems: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop) · https://github.com/degraffics/traversence/actions/runs/49871616438"
     },
     "log": [
         {
@@ -128,6 +133,21 @@
             "at": "2026-12-16T18:25:30+00:00",
             "by": 0,
             "msg": "Put on staging (10 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T18:25:32+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check rechecks it now (resend fast path: release #610's before look reused, no new one)."
+        },
+        {
+            "at": "2026-12-16T18:30:15+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)"
+        },
+        {
+            "at": "2026-12-16T18:30:15+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 2 problems: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop) · https://github.com/degraffics/traversence/actions/runs/49871616438). Nothing on the live site changed; the session that built it sends a fixed build (8 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
