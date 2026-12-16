@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#2028 Control board: The Team's runner</title><style>
+*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:15px/1.45 Inter,system-ui,sans-serif}
+.bar{background:#3E2B1F;color:#EFE3C8;padding:12px 16px;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:12px}h1{font:700 22px Merriweather,Georgia,serif;margin:8px 0}
+h2{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#7A6A52;margin:18px 0 6px}
+.card{background:#F6F1E4;border-radius:.5rem;padding:12px;margin:0 0 3px;border:1px solid #d8cfb6}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.meta{color:#7A6A52;font-size:13px}.b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+.ok{background:#4f7a62}.late{background:#8f5600}.closed{background:#7A6A52}
+.mark{outline:2px dashed #C85A17;outline-offset:3px;position:relative}
+.lbl{display:block;color:#C85A17;font-size:12px;font-weight:600;margin:4px 0}
+.btn{width:30px;height:30px;border-radius:50%;border:1px solid #bfb393;background:#F6F1E4;display:inline-flex;align-items:center;justify-content:center}
+.sec{background:#EDE6D5;border-radius:.5rem;padding:8px;margin-bottom:10px}
+@media(max-width:767px){main{padding:6px 0}h1,h2,.lbl{padding:0 10px}.sec{padding:3px;border-radius:0}.card{border-radius:.5rem}}
+</style></head><body><div class="bar">Admin · Config · Control</div><main>
+<h1>Control board</h1>
+<h2>State 1 · Failure: runner late, alarm open</h2><div class="sec">
+<div class="card mark"><div class="row"><b>The Team's runner</b><span class="b late">Late</span></div>
+<div class="meta">team_tick · next start 14:05 UTC (expected 14:00) · overdue 5 min</div></div>
+<span class="lbl">▸ Today: start slips, alarm joblate:team_tick raised and cleared again and again</span>
+<div class="card"><div class="row"><span><b>The Team's runner is late</b><br><span class="meta">Alarm joblate:team_tick · raised 3 times today</span></span><span class="btn" title="Details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E2B1F" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg></span></div></div></div>
+<h2>State 2 · Recovery: next start on time, alarm closed by itself</h2><div class="sec">
+<div class="card mark"><div class="row"><b>The Team's runner</b><span class="b ok">On time</span></div>
+<div class="meta">team_tick · next start 14:10 UTC · last start 14:00 UTC</div></div>
+<span class="lbl">▸ Change: next start on time on the job list</span>
+<div class="card mark"><div class="row"><span><b>The Team's runner is late</b><br><span class="meta">Closed by itself: It started on time (14:00 UTC).</span></span><span class="b closed">Closed</span></div></div>
+<span class="lbl">▸ Change: alarm closed by itself and stays closed (fewer than control_fix_tries raises a day)</span></div>
+<h2>State 3 · Empty: no open alarms</h2><div class="sec"><div class="card mark"><span class="meta">No open alarms for jobs. All jobs started on time.</span></div>
+<span class="lbl">▸ Change: nothing listed for team_tick</span></div>
+</main></body></html>
