@@ -1,0 +1,39 @@
+{
+    "id": 604,
+    "title": "Admin 'Runs:' line: a job the one scheduler call runs says so, instead of a red 'not set up in cPanel'",
+    "why": "Ticket #2029 (Jason, 2026-12-16, move 13467): since #1200 moved jobs onto the one scheduler call and removed their own cron lines, every page whose job moved (seen on /admin/config/releases, 6:45 AM MST) showed 'Runs: not set up in cPanel' as a red notice minutes after the job ran, a false alarm that trains people to ignore real ones. tv_job_when() read only each job's own line from storage/job-schedules.json. Now, when a job has no line of its own, the one call is running (Scheduler::oneCall), its line is there, and it runs that job (Scheduler::byOneCall, not kept on its own line), the line reads 'Runs: from the one scheduler call (every minute) · last ran …', not red, the same rule the Scheduled tasks page uses. 'not set up in cPanel' and the red notice stay for a job with neither its own line nor the one call (one call off, its line missing, or the job kept on its own line). Late and stopped still turn it red. FAQ: the scheduled-task line entry says so. No data changed, no migration, no new setting. Tests: tools/scheduler-tests/one-call-line.php (18 pass; the live copy fails 4), control-board-tests/quiet-job.php passes. Mockup at 1280 and 390: design/mockups/2029/.",
+    "proposals": "",
+    "zip": "runs-line-2029.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/job-line.php": {
+            "sha": "832e52c634cc5907c8eb1d4ac3a2f28853c93ad93a1889714529de97d2322272",
+            "size": 11906,
+            "live_was": "deaf7d0514c196d7f43bd4976289759c5154dd917a9b2c175780f43c95761ac2"
+        },
+        "app/ui/faq.md": {
+            "sha": "86e29f33693e98aa293e5ab125d538580616ded1e76b68b64874d19e5a1aafe6",
+            "size": 536728,
+            "live_was": "0e85682a0c5b22e609fd51f818d02571d679b079691232800c4da4ec2137a948"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T15:27:10+00:00",
+            "by": 0,
+            "msg": "Uploaded runs-line-2029.zip: 2 files."
+        }
+    ]
+}
