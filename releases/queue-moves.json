@@ -4,17 +4,6 @@
    "session": "PM task call (1218-261214000230)",
    "id": 1218,
    "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: agreed, no page change (notpage). The Done when (alarm clears, not raised again for a day, ticket closes itself) is a behaviour of the existing alarm per decisions/0171 \u00a75 and \u00a77; /admin/config/control already shows it (0171 \u00a77 note, #743) and #19987 and #21059 already answered 'not a page'. Nothing to draw, so design before build (decisions/0180 note 2026-12-03) is met by the notpage ruling, as ruled on the same footing for #1324. R5 link already set: Jason's ruling of 2026-12-10, #628 move 1990 (3). Not a Founder matter.",
-    "role": "PM task call"
-   },
-   "n": 12974,
-   "at": "2026-12-14T00:03:57Z"
-  },
-  {
-   "session": "PM task call (1218-261214000230)",
-   "id": 1218,
-   "record": {
     "kind": "end",
     "body": "answered notpage",
     "role": "PM task call",
@@ -4444,7 +4433,18 @@
    "build_brief": "Live mirror: team_tick is already PACED at 5min (Scheduler::PACED, keepPace re-times its line hourly), so the cause is not the line's pace; the alarm is ControlAlarms's joblate block (raise at last start + preset + 300 s, line 1304; clearOthers clears it on the next start), which flaps when cron misses a start or two. ControlAlarms.php (the job-lateness block of the tick): before raising joblate:<job> for a PACED job whose cron line reads at its preset, read its last 6 gaps between starts in job_runs; if only one gap exceeded the limit and the job has started since (a single missed cron), raise only after a second late gap, and put the last gaps in the alarm's detail so Done-when's cause (cron missed vs run overlong) shows. A job with no line, or a line off its preset, still raises at once. Scheduler.php::keepPace: when joblate:team_tick has been raised control_fix_tries times in a day and the line is at its preset, log a ControlLog line naming the gaps (no new cron edits). Open point for the PM: the real cause of the missed starts (shared host cron vs overlong runs) is not in the mirror; the gaps logged by this change settle it; a deeper fix is a follow-up. Test: the apply session adds a joblate case to the existing control-alarm tests under tools/ (one missed start no alarm, two raise, no-line raises at once, clears on start, not raised again for 24 h under control_fix_tries=3).",
    "n": 13373,
    "at": "2026-12-16T05:16:36Z"
+  },
+  {
+   "session": "PM task call (1918-261216051512)",
+   "id": 1918,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlAlarms.php, app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 13374,
+   "at": "2026-12-16T05:16:38Z"
   }
  ],
- "last_n": 13373
+ "last_n": 13374
 }
