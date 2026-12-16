@@ -1,0 +1,3703 @@
+{
+ "tickets": [
+  {
+   "id": 2038,
+   "verdict": "close",
+   "why": "A guard-rail ticket (guard:m:over): its trip is a state on its own record, never a new ticket (Jason 2026-12-16; handoffs/2026-12-16-wq2035-build/README.md; FlowGuard clears it when allocations fit)."
+  },
+  {
+   "id": 747,
+   "verdict": "do",
+   "why": "Launch gate 6 part 1 (decisions/0181 §1), a Launch Checklist item, late and in Building; replaces #114-116, #428, #442. Not yet true on live.",
+   "group": "launch gate 6 search",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 748,
+   "verdict": "tier5",
+   "question": "On what date should the one release lift the search lock (remove the fixed noindex, release #315) so the site becomes findable in search?",
+   "why": "Gate 6 part 2 (decisions/0181 §1 item 6, §4): launch date is Jason's. Already Tier 5, chased 12 times, waiting on Jason."
+  },
+  {
+   "id": 58,
+   "verdict": "do",
+   "why": "Open work on the before-and-after check's false blocks; parked by R5 (logged), still real; keep P3.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a count of false blocks over a week on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 12,
+   "verdict": "do",
+   "why": "Plain alarm titles; R5-parked, small and real. Keep P3.",
+   "group": "alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: the page shows the plain name on live",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 688,
+   "verdict": "do",
+   "why": "Replaces #56 per the queue review (#618); staging load timeouts on the sources and crawler admin pages are still wanted.",
+   "group": "staging health",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 760,
+   "verdict": "close",
+   "why": "Unstick ticket for #10: its cause is recorded on #10 itself (Jason, 2026-12-16: a guard's trip is a state on its ticket, never a new ticket); #10 is in Confirmation."
+  },
+  {
+   "id": 811,
+   "verdict": "close",
+   "why": "Unstick ticket for #11: the stall is recorded on #11 itself (Jason, 2026-12-16: a guard's trip is a state on its ticket, never a new ticket)."
+  },
+  {
+   "id": 10,
+   "verdict": "do",
+   "why": "In confirmation with a release in flight; keep. Its escalation is a state on this ticket.",
+   "group": "crawler loads",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 149,
+   "verdict": "do",
+   "why": "A session holds it (Release line); #351/#353 passed after-look but never went Live; real pipeline fault.",
+   "group": "release pipeline",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1123,
+   "verdict": "do",
+   "why": "Jason's own request (2026-12-11): recheck only what withdrew a release, expedited; in building.",
+   "group": "release pipeline",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 678,
+   "verdict": "do",
+   "why": "Verify outcome 'not yet observable' is a change to 0182 §2.4 suggested by the PM role; in building, keep.",
+   "group": "task calls",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 160,
+   "verdict": "do",
+   "why": "Jason's direction (2026-12-02): code first, then session, no paid-API rung; a Builder session holds it.",
+   "group": "agents",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1061,
+   "verdict": "do",
+   "why": "Claude calls failing (316 of 339 in 24h); likely linked to the usage-limit hold of #2033 (handoffs/2033-batch-limit.md); verify on live, then close its state.",
+   "group": "alarms: claude",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1234,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 836,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 857,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 1235,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 838,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 1228,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 2028,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same cause as #1219: a scheduled job late past its due time while the scheduler itself is down; fix the scheduler once."
+  },
+  {
+   "id": 1219,
+   "verdict": "do",
+   "why": "The scheduler's Fast lane is late since Dec 12; the root of the late-job alarms (#1234, #836, #857, #1235, #838, #1228, #2028 merge here).",
+   "group": "alarms: scheduler",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: Fast jobs run on time 24 h on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1221,
+   "verdict": "merge",
+   "into": 1219,
+   "why": "Same scheduler outage (Routine lane late since Dec 12); one fix with #1219."
+  },
+  {
+   "id": 1685,
+   "verdict": "do",
+   "why": "Staging's live-changes push overruns 14 times in a row since Dec 14; a distinct cause from the scheduler.",
+   "group": "staging health",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: the job completes without overrun 3 runs in a row",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 864,
+   "verdict": "do",
+   "why": "77 sources read outside our region since Nov 18; a data-hygiene alarm still open (decisions/0164, 0163).",
+   "group": "crawler sources",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: sources outside the region listed or removed",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 46,
+   "verdict": "do",
+   "why": "Jason's request: a task links governance docs and ADRs as references; in building.",
+   "group": "queue features",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 32,
+   "verdict": "do",
+   "why": "Backups for parts with none; R5-parked, names gate 4 (adr-manager/ticket-decisions-after-triage.md); overlaps #715 but keeps its own scope.",
+   "group": "backups",
+   "priority": "P2",
+   "scope": "missing: which parts have no backup",
+   "done_when": "missing: each part's backup restored once",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 94,
+   "verdict": "do",
+   "why": "The 341 towns within 200 miles of Four Corners from free sources (Brief B1/E1; decisions/0163, 0164); revenue goal.",
+   "group": "1A towns",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: count of towns live with listings",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 38,
+   "verdict": "do",
+   "why": "Communications' open items; parked after launch; its texting item needs a decision first.",
+   "group": "communications",
+   "priority": "P3",
+   "scope": "missing: split texting from the rest",
+   "done_when": "missing: each item checkable on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 85,
+   "verdict": "do",
+   "why": "Contrast and focus (C.6) against brand.md §4; late, in building, visitor-visible.",
+   "group": "accessibility",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1164,
+   "verdict": "tier5",
+   "question": "Do you approve the Terms and Seller Agreement text after the attorney's review, for publishing (F.7)?",
+   "why": "Legal texts are Tier 5 (decisions/0182 Settled 3); brief for task #113."
+  },
+  {
+   "id": 1169,
+   "verdict": "tier5",
+   "question": "Do you approve our own identity verification (QR to phone, ID barcode, name match) with no outside service?",
+   "why": "Privacy and identity policy: Tier 5 (decisions/0182 Settled 3); brief for #1160."
+  },
+  {
+   "id": 706,
+   "verdict": "tier5",
+   "question": "Do you still want stages and statuses renamed on the pages (queue truth part 2)?",
+   "why": "Brief for #705; only Jason can say if he still wants it."
+  },
+  {
+   "id": 703,
+   "verdict": "tier5",
+   "why": "Brief for #702 (policy: the system learns from corrections); a Founder ruling under decisions/0180 §1; its brief fields are still empty and must be filled before it reaches him.",
+   "question": "Approve making typed corrections, a daily tally and repeat-to-check the system's standing way of learning (#702)?"
+  },
+  {
+   "id": 4,
+   "verdict": "do",
+   "why": "Real, still wanted; task call ended failed, needs one fresh call. In-scope files named; Diagnostics step process not live.",
+   "group": "Diagnostics & alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 100,
+   "verdict": "do",
+   "why": "Wanted (0164's Google rule, parent #91); P3, not a gate, built after launch checklist (R5). Needs a goal.",
+   "group": "Directory content (D)",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 101,
+   "verdict": "do",
+   "why": "Parent #91; wanted but P3, after launch (R5). Who starts the groups is open; needs a goal.",
+   "group": "Directory content (D)",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 35,
+   "verdict": "do",
+   "why": "Free insight, after launch (R5); still wanted. Done when and a decision are missing.",
+   "group": "Insights & maps",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a checkable Done when (people vs bots split visible in Insights on live)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 50,
+   "verdict": "do",
+   "why": "Later item from M2b scope; still wanted, parked after launch (R5). Needs a goal and Done when.",
+   "group": "Later / outside services",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: goal and a checkable Done when",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 33,
+   "verdict": "do",
+   "why": "In Jason's scope doc; OSM layer from our Geofabrik copy (R28). After launch (R5); needs Done when.",
+   "group": "Insights & maps",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a checkable Done when (OSM coverage count shown from our copy)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 9,
+   "verdict": "do",
+   "why": "Jason, 2026-11-24 'Sure' (CLAUDE.md, outside links); P3 after launch. Changes what pages show, so design mockup first.",
+   "group": "Admin polish",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 39,
+   "verdict": "do",
+   "why": "In Jason's scope doc; after launch (R5). Needs a goal, Done when and a decision.",
+   "group": "Pulse",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a goal and a checkable Done when",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 276,
+   "verdict": "close",
+   "why": "Incident's cause is fixed and recorded on its own ticket: 0180's old role table carries the 'Superseded by G1' marker (#1963); evidence in handoffs/ceo-2026-12-03b.md (#1961)."
+  },
+  {
+   "id": 278,
+   "verdict": "close",
+   "why": "Cause fixed and recorded on its own tickets (#1964/#1965, moves 667/668): a permission-check refusal is solved in code in its tier's lane, never asked of Jason (R20)."
+  },
+  {
+   "id": 170,
+   "verdict": "do",
+   "why": "Real live gap: listing/view.php prints raw hours with no Open now line while its card shows one (C.8, parent #80). Shared fact, P3.",
+   "group": "Hours (open now)",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: checkable on live, e.g. a listing page shows the same Open/Closes line as its card",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 19,
+   "verdict": "do",
+   "why": "decisions/0178 Orders 6: Net 15/Net 30 credit terms granted by Jason only; money-touching, CFO reviews.",
+   "group": "Money: orders",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: checkable on live (only the Founder can grant Net 15/30; shown on the order)",
+   "team": [
+    "builder",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 1114,
+   "verdict": "do",
+   "why": "Second-time correction type; the fix goes into code or rules (item 9 (4)); in scope and Done when set. Same pipeline as #612.",
+   "group": "Corrections become checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 889,
+   "verdict": "do",
+   "why": "Second-time correction type; the fix goes into code or rules (item 9 (4)); in scope and Done when set. Same pipeline as #612.",
+   "group": "Corrections become checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 888,
+   "verdict": "do",
+   "why": "Second-time correction type; the fix goes into code or rules (item 9 (4)); in scope and Done when set. Same pipeline as #612.",
+   "group": "Corrections become checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 887,
+   "verdict": "do",
+   "why": "Second-time correction type; the fix goes into code or rules (item 9 (4)); in scope and Done when set. Same pipeline as #612.",
+   "group": "Corrections become checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1115,
+   "verdict": "do",
+   "why": "Second-time correction type; the fix goes into code or rules (item 9 (4)); in scope and Done when set. Same pipeline as #612.",
+   "group": "Corrections become checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 201,
+   "verdict": "do",
+   "why": "Live harm (R5): empty briefs shown to Jason (incident #200). Set by 0180 §1, 0179 rule 3; waits on a new mockup.",
+   "group": "Founder notices",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 3,
+   "verdict": "do",
+   "why": "CLAUDE.md #1314/#1315: a record is edited, never undone. In scope files and Done when named; not yet live.",
+   "group": "Alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: checkable on live (an acknowledged alarm shows 'Seen by …, time' and no Undo)",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 199,
+   "verdict": "do",
+   "why": "Jason, 2026-12-03: notices only when he must act. Same area as #704 but it is the further along (in design); keep and review.",
+   "group": "Founder notices",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 689,
+   "verdict": "do",
+   "why": "Replaces #25-27 (queue review #618); 0175 R3/R4 and 0169. Touches admin modules (high-risk) so the COO's Tier 4 review is recorded first.",
+   "group": "Admin modules",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a decision attached",
+   "team": [
+    "builder",
+    "design",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 862,
+   "verdict": "do",
+   "why": "System-opened pre-flight ticket; the vector index is 3,365 of 15,695 listings, real work for search; closes by itself when the line passes.",
+   "group": "Pre-flight",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 863,
+   "verdict": "merge",
+   "why": "Same cause as #862: its own text says the vector index waits on the Supabase line (#pf-svc-supabase).",
+   "into": 862
+  },
+  {
+   "id": 1292,
+   "verdict": "do",
+   "why": "System-opened: 48 of 52 jobs have no cron line; scheduler is Launch-critical (R35, Scheduler::JOBS). Closes by itself on pass.",
+   "group": "Pre-flight",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 169,
+   "verdict": "do",
+   "why": "Real accessibility bug at pulse-ui.php:1333; a session already has it; fix named (role=region, drop aria-modal). Parent #80.",
+   "group": "Pulse",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: checkable on live (one dialog only when a tool pop-up opens)",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 705,
+   "verdict": "tier5",
+   "why": "Renaming stages and statuses changes decisions/0179; its own title says only if Jason still wants it after part 1 (#706 is its brief).",
+   "question": "After part 1, do you want the stages and statuses renamed on the pages (New, Ready, Working…) and 0179 changed to match?"
+  },
+  {
+   "id": 692,
+   "verdict": "do",
+   "why": "R38 (CLAUDE.md, 0183); replaces #192,#267-269,#299. Done when and files set; needs its release named; #694 is its planning twin.",
+   "group": "Timed jobs (R38)",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 215,
+   "verdict": "merge",
+   "why": "Same release #405 as #216 ('withdrew itself: send its fixed build'), which is the one further along.",
+   "into": 216
+  },
+  {
+   "id": 274,
+   "verdict": "merge",
+   "why": "Same release #408 as #275 ('withdrew itself: send its fixed build'), which is the one further along.",
+   "into": 275
+  },
+  {
+   "id": 898,
+   "verdict": "merge",
+   "into": 900,
+   "why": "Same withdrawn release #505; #900 is its build ticket, further along (Building)."
+  },
+  {
+   "id": 902,
+   "verdict": "merge",
+   "into": 907,
+   "why": "Same withdrawn release #507; #907 carries it (its own history names #903/#904)."
+  },
+  {
+   "id": 912,
+   "verdict": "merge",
+   "into": 917,
+   "why": "Same withdrawn release #514; #917 is the release's own ticket."
+  },
+  {
+   "id": 1121,
+   "verdict": "merge",
+   "into": 1122,
+   "why": "Same withdrawn release #528; #1122 is the release's own ticket."
+  },
+  {
+   "id": 1188,
+   "verdict": "merge",
+   "into": 1189,
+   "why": "Same withdrawn release #548; #1189 is the release's own ticket."
+  },
+  {
+   "id": 1190,
+   "verdict": "merge",
+   "into": 1187,
+   "why": "Same release #545 (staging passed, publish refused); #1187 is the release's stuck ticket."
+  },
+  {
+   "id": 877,
+   "verdict": "merge",
+   "into": 697,
+   "why": "Unstick of #697; its own parent is #697, which carries the same migration-runner fix."
+  },
+  {
+   "id": 826,
+   "verdict": "merge",
+   "into": 138,
+   "why": "Unstick ticket of #138 (weekly ladder report); the failed call is a state on #138 (Jason, 2026-12-16)."
+  },
+  {
+   "id": 31,
+   "verdict": "close",
+   "why": "Scope 'leftovers' is undefined: no goal, Done when or decision (queue standard §5); R5 After launch. Re-ticket any named leftover."
+  },
+  {
+   "id": 219,
+   "verdict": "do",
+   "why": "Release card shows named exemptions; After launch (R5), CEO Tier 3 said after launch-gate work.",
+   "group": "release-card",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a card on live shows the namedLines rows of a release",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 8,
+   "verdict": "do",
+   "why": "Kit-buttons part d: fix follow-through; has scope files and goal, Building.",
+   "group": "fix-follow",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 146,
+   "verdict": "do",
+   "why": "Jason 2026-11-27 said yes to role queues (decided-not-live.md); After launch (R5).",
+   "group": "queues-inbox",
+   "priority": "P3",
+   "scope": "missing: goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 147,
+   "verdict": "do",
+   "why": "Executive channel with To: CEO (decided-not-live.md, 0180 notes); After launch (R5).",
+   "group": "queues-inbox",
+   "priority": "P3",
+   "scope": "missing: goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 37,
+   "verdict": "do",
+   "why": "Routes on our map via openrouteservice (0174 R5); waits for its 2 hosts; After launch.",
+   "group": "maps-routes",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a route draws on a live map page",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 30,
+   "verdict": "do",
+   "why": "State licence lists; needs a decision first; After launch (R5).",
+   "group": "licence-lists",
+   "priority": "P3",
+   "scope": "missing: goal, decision",
+   "done_when": "missing: a goal and checkable Done when",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 144,
+   "verdict": "do",
+   "why": "1A territory prospects (launch-plan H.2); After launch, no rep for now.",
+   "group": "sales-prospects",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 7,
+   "verdict": "do",
+   "why": "Find box in System Configuration; board feature, After launch (R5); needs mockup review.",
+   "group": "board-polish",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: '/' opens Find on live and finds a service, key or setting",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 69,
+   "verdict": "do",
+   "why": "Kit's ask/choose boxes lack a visible × (CLAUDE.md R24, 0058); design fix across the kit.",
+   "group": "board-polish",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: × shows on ask() and choose() on live at 1280 and 390",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 5,
+   "verdict": "do",
+   "why": "Workflow-shape audit report (research/workflow-shapes-2026-11-23.md); After launch.",
+   "group": "audit-reports",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 92,
+   "verdict": "do",
+   "why": "Winslow shows wrong 'no listings' note: Gate 3 live harm (R26, paths J02).",
+   "group": "winslow",
+   "priority": "P2",
+   "scope": "missing: goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 997,
+   "verdict": "do",
+   "why": "Runner Playwright install fails: after looks and live reads break; ticket names its fix (pw-install.sh).",
+   "group": "runners",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 746,
+   "verdict": "do",
+   "why": "Live harm: other sites on the shared Bluehost account touched; has scope and test (AccountBoundary, R35).",
+   "group": "account-boundary",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 166,
+   "verdict": "do",
+   "why": "Sign-up path ends with no way on (R26 never a dead end); owner has it, urgent.",
+   "group": "signup",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: paths sign-up on live ends with dashboard or Sign in",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1159,
+   "verdict": "do",
+   "why": "Sign-up contact preferences (Jason 2026-12-03); builds on 0014, 0108; Tier 4 review pending; logged per R5.",
+   "group": "signup",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 265,
+   "verdict": "do",
+   "why": "Page-tree stray-pages audit report, part 1 of #198; reads 0145 §1a, no new checks.",
+   "group": "page-tree",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 994,
+   "verdict": "do",
+   "why": "In Confirmation: apply brief fix (taskcall-g23-628.zip) so #372 stops looping; verify on live.",
+   "group": "pipeline-repairs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 697,
+   "verdict": "do",
+   "why": "Live harm: data migration marked applied unrun (0162 note 2026-12-10); Tier 4 review of #366 needed.",
+   "group": "migration-runner",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 220,
+   "verdict": "do",
+   "why": "In Confirmation: vector index alarm 'Behind' not 'Down' (0164 §5.2 note); release vector-behind-220-r2.",
+   "group": "vector-index",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 41,
+   "verdict": "do",
+   "why": "Nov 17 cleanup lists in handoffs/session-manager.md item 6; Done when checkable against it.",
+   "group": "cleanup",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 833,
+   "verdict": "do",
+   "why": "Guides on demand job late and alarmed (0171 §5, §7); fix the job so the alarm clears itself.",
+   "group": "alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 102,
+   "verdict": "do",
+   "why": "Still wanted: repo faq.md must equal live app/ui/faq.md (R16, decisions/0057); on hold only for R5 goal.",
+   "group": "faq truth",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1220,
+   "verdict": "do",
+   "why": "Live job guide_ondemand_tick overruns its limit and is set aside (#608 dispatcher); fix at the cause.",
+   "group": "scheduled job overruns",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a checkable end state (the job finishes within its limit on 3 runs in a row on live)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1214,
+   "verdict": "do",
+   "why": "Live job staging_push_tick overruns its limit and is set aside (#608 dispatcher); fix at the cause.",
+   "group": "scheduled job overruns",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a checkable end state (the job finishes within its limit on 3 runs in a row on live)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1293,
+   "verdict": "merge",
+   "into": 1292,
+   "why": "Same cause: scheduled jobs stopped because cron lines are missing (#1292's pre-flight lists 48 of 52 jobs without a cron line)."
+  },
+  {
+   "id": 273,
+   "verdict": "do",
+   "why": "R0 system-knowledge fix: marker in decisions/0180 that G1 supersedes the 32-role appendix.",
+   "group": "docs truth",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 139,
+   "verdict": "do",
+   "why": "Founder's meetings kit from existing parts; visitors see the pages.",
+   "group": "multiplier kit",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a checkable list of the kit's parts live",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 93,
+   "verdict": "do",
+   "why": "Gate 3: each 1A town with a guide; Winslow's search offers none (R5 checklist item).",
+   "group": "launch gate 3 towns",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1290,
+   "verdict": "do",
+   "why": "Live alarm: Daily report is late and flapping; fix at the cause (likely missing cron lines, #1292).",
+   "group": "late scheduled jobs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: alarm clear for 24 h on live without flapping",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1323,
+   "verdict": "do",
+   "why": "Live alarm: Email to the Founder is late and flapping; fix at the cause (likely missing cron lines, #1292).",
+   "group": "late scheduled jobs",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: alarm clear for 24 h on live without flapping",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1510,
+   "verdict": "do",
+   "why": "Live alarm: Mailboxes in Pulse is late and flapping; fix at the cause (likely missing cron lines, #1292).",
+   "group": "late scheduled jobs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: alarm clear for 24 h on live without flapping",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1324,
+   "verdict": "do",
+   "why": "Live alarm: Quiet hours: held email is late and flapping; fix at the cause (likely missing cron lines, #1292).",
+   "group": "late scheduled jobs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: alarm clear for 24 h on live without flapping",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2027,
+   "verdict": "do",
+   "why": "Live alarm: The Work queue's drain is late and flapping; fix at the cause (likely missing cron lines, #1292).",
+   "group": "late scheduled jobs",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: alarm clear for 24 h on live without flapping",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1382,
+   "verdict": "do",
+   "why": "Live alarm: Work order reminders is late and flapping; fix at the cause (likely missing cron lines, #1292).",
+   "group": "late scheduled jobs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: alarm clear for 24 h on live without flapping",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 721,
+   "verdict": "do",
+   "why": "Claims verification change touches access/privacy; replaces #128, #203.",
+   "group": "claims verification",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 749,
+   "verdict": "tier5",
+   "question": "Approve Launch gate 6 part 2: one release lifts the search lock on Jason's date, with its FAQ entry and Search Console?",
+   "why": "Brief already filed as Tier 5 (decisions/0182 Settled 3); needs a Founder ruling on the date."
+  },
+  {
+   "id": 753,
+   "verdict": "do",
+   "why": "decisions/0182 finish: rules in system, jobs out of sessions.",
+   "group": "system rules",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 695,
+   "verdict": "do",
+   "why": "One stray-page audit then fold in or retire pages (R13).",
+   "group": "page structure",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 690,
+   "verdict": "do",
+   "why": "Duplicate areas merged with Undo (W15, decisions/0170).",
+   "group": "data areas",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 750,
+   "verdict": "do",
+   "why": "Every ticket under a goal with owner, measure, due date, decision (R0, 0180).",
+   "group": "queue governance",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 696,
+   "verdict": "do",
+   "why": "One roster and escalation line: 0180 G1 and 0179 read right.",
+   "group": "roster docs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 260,
+   "verdict": "do",
+   "why": "Suggest a change to 0181 §2; 0179 order 1 only is decided; PM plus COO.",
+   "group": "queue governance",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 710,
+   "verdict": "do",
+   "why": "New badge, entered time, newest sort for new work; replaces #378, #382; visitor-visible.",
+   "group": "new work visible",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 614,
+   "verdict": "do",
+   "why": "Founder mail tick not run since 12-03; sessions can't reach Jason (R19); Jason: 'fix this then too'.",
+   "group": "late scheduled jobs",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: one founder message delivered on live after the fix",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 86,
+   "verdict": "do",
+   "why": "Get Local filter slows at ~10,000 rows (C.7); performance.",
+   "group": "performance",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a measured time at 10,000 rows",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1162,
+   "verdict": "do",
+   "why": "Incident follow-up: routing is the PM agent's work (R0); needs its system-knowledge fix.",
+   "group": "routing incident",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 84,
+   "verdict": "merge",
+   "into": 701,
+   "why": "#701 names layout shift fixed among its parts (layout shift, contrast, focus); same Core Web Vitals work."
+  },
+  {
+   "id": 618,
+   "verdict": "do",
+   "why": "The trial's own queue review (#2035 carries it); keep until applied.",
+   "group": "queue review",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 701,
+   "verdict": "do",
+   "why": "Stylesheet via tailwindcss CLI, contrast, focus, layout shift (absorbs #84).",
+   "group": "page quality",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 120,
+   "verdict": "do",
+   "why": "Parked after launch by the CEO's Tier 4 ruling; still wanted, not a launch item.",
+   "group": "after launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: goal and checkable end state",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 82,
+   "verdict": "do",
+   "why": "Repair path checker sign-in and staff two-step (C.2): joining and claiming can't be called ready without it.",
+   "group": "path checker",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 118,
+   "verdict": "do",
+   "why": "The Jan 1 launch goal (decisions/0181; R5): Dec 31 go/no-go against six gates is the live company goal; keep.",
+   "group": "launch goal",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 81,
+   "verdict": "do",
+   "why": "Gate 1 note (0181, #1579): outbound promise check still not live; due Dec 10, guard-paused only.",
+   "group": "launch checks",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 735,
+   "verdict": "do",
+   "why": "Queue-truth work (research/ai-results/618-queue-review/apply.json); Active now live read still missing.",
+   "group": "work queue",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1024,
+   "verdict": "do",
+   "why": "Tier 4 review of #690 is a required step with a logbook run; still open with a question.",
+   "group": "tier4 reviews",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 694,
+   "verdict": "do",
+   "why": "R38 (CLAUDE.md): timed-job audit and event-driven jobs; held for a Done when naming Scheduler::JOBS keys.",
+   "group": "timed jobs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name each recurring job by its Scheduler::JOBS key",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 785,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #191, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 770,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #201, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 772,
+   "verdict": "do",
+   "why": "S05 ?removed= staff block is a GET with no CSRF; original #224 is no longer open, so this is the live work. Access change.",
+   "group": "security fixes",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 829,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #612, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 957,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #710, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 972,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #737, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 976,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #742, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 978,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #750, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 986,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #836, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 812,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #86, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 1183,
+   "verdict": "close",
+   "why": "Unstick ticket: its cause is a state on #996, still open; a guard's trip is never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 737,
+   "verdict": "do",
+   "why": "V12 roster everywhere (0180 G1): appendix still unmarked; open work; absorbs its Unstick #972.",
+   "group": "roster",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 185,
+   "verdict": "do",
+   "why": "Queue dispatch per handoffs/queue-overhaul/frd-2026-12-03.md; still Planning, owned by a session.",
+   "group": "work queue",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 186,
+   "verdict": "do",
+   "why": "Queue table per the FRD and design directives; a visitor-facing view at 1280 and 390.",
+   "group": "work queue",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1126,
+   "verdict": "do",
+   "why": "Confirmation of 0183's Building items; in flight, waiting on a help request.",
+   "group": "operating model",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1380,
+   "verdict": "do",
+   "why": "Alarm got_it_tick: job late and flapping; real-money approval pending (Did it arrive?).",
+   "group": "job alarms",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 1053,
+   "verdict": "do",
+   "why": "Alarm pay_wait_tick: payment reminders not running on schedule is live money harm (R29 area).",
+   "group": "job alarms",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 1488,
+   "verdict": "do",
+   "why": "Alarm batch_tick late and flapping; batches' look is the batch spend meter (0180 note).",
+   "group": "job alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2033,
+   "verdict": "do",
+   "why": "BatchRun::CAP_USD hard-coded 50; release batch-limit-2033.zip merged, awaiting confirmation on live; touches money.",
+   "group": "batch cap",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "tier4",
+    "verifier"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 135,
+   "verdict": "tier5",
+   "question": "Brief D ruling: hosting after B.6's test?",
+   "why": "Brief D is Founder rulings on money and going to market (0180 §3; research/launch-plan-jan1-2026-11-26.md §7)."
+  },
+  {
+   "id": 131,
+   "verdict": "tier5",
+   "question": "Brief D ruling: legal texts?",
+   "why": "Brief D is Founder rulings on money and going to market (0180 §3; research/launch-plan-jan1-2026-11-26.md §7)."
+  },
+  {
+   "id": 127,
+   "verdict": "tier5",
+   "question": "Brief D ruling: Order #12 and M2b?",
+   "why": "Brief D is Founder rulings on money and going to market (0180 §3; research/launch-plan-jan1-2026-11-26.md §7)."
+  },
+  {
+   "id": 134,
+   "verdict": "tier5",
+   "question": "Brief D ruling: the lock's lift date and Search Console?",
+   "why": "Brief D is Founder rulings on money and going to market (0180 §3; research/launch-plan-jan1-2026-11-26.md §7)."
+  },
+  {
+   "id": 124,
+   "verdict": "tier5",
+   "question": "Brief D ruling: which priced items sell on Jan 1?",
+   "why": "Brief D is Founder rulings on money and going to market (0180 §3; research/launch-plan-jan1-2026-11-26.md §7)."
+  },
+  {
+   "id": 603,
+   "verdict": "do",
+   "why": "Collect 22 paid batch answers with task calls held; pm_task_calls switch not yet listed; still needed.",
+   "group": "batch answers",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1158,
+   "verdict": "do",
+   "why": "commercial.md §4/§6 still use the old $19/$79/$249 model (commercial.md l.258 note); words must stay true (R7). Starts after #124's hold.",
+   "group": "commercial doc",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 1285,
+   "verdict": "merge",
+   "into": 1158,
+   "why": "Split from #1158: its ADR-manager/Tier 4 check is part of #1158's own Needs; one ticket carries it."
+  },
+  {
+   "id": 758,
+   "verdict": "tier5",
+   "question": "Once the sandbox payments checklist passes, do you approve switching marketplace payments live (launch gate 5)?",
+   "why": "Live money switch is a Founder ruling (0182 Settled 3; 0180 §1); Brief stage, replaces #109/#110/#111/#429/#444."
+  },
+  {
+   "id": 1199,
+   "verdict": "do",
+   "why": "Jason's 2026-12-12 ruling; decisions/0183 exists but only 5 decisions carry 'Replaced by 0183' and CLAUDE.md points to it 3 times, so the sweep is unfinished.",
+   "group": "operating model",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 699,
+   "verdict": "do",
+   "why": "decisions/0182 releases 4, 5, 7 (rules.json, jobs out of sessions) cut session cost (R0, R6, R38); building, release not yet named.",
+   "group": "0182 system runs work",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 745,
+   "verdict": "do",
+   "why": "Jason 2026-12-03 ask to end random pages; R5 names no checklist item so P3; done_when is checkable (pages.md/manifests, redirects).",
+   "group": "site structure",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 704,
+   "verdict": "do",
+   "why": "FounderMail must run (#614 shows founder_mail_tick stale); protects the Tier 5 route (R20). In Planning, awaiting lane approval.",
+   "group": "founder notices",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 191,
+   "verdict": "do",
+   "why": "Launch Checklist is the R5 gate itself (decisions/0181 note 2026-12-03); in Building, needs its release named.",
+   "group": "launch checklist",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 15,
+   "verdict": "do",
+   "why": "M3 Money section (research/order-management-design-2026-11-23.md §6; decided-not-live Orders 2); due 2027-01-15.",
+   "group": "orders money",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: no Done when written; needs a live check of aging, cross-order payment, credits",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 16,
+   "verdict": "do",
+   "why": "M4 guided Place an order, retires the archived E-Commerce orders page (decided-not-live Orders 3); due 2027-01-15.",
+   "group": "orders money",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: no Done when written; needs a live check of the guided flow and the retired page redirect",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 89,
+   "verdict": "do",
+   "why": "Launch gate 2 (launch-plan-jan1 §3): paths for 1A towns, Shop, plan-buy, Marketplace-buy, sandbox only (R29); overdue Dec 13, its task call failed.",
+   "group": "launch paths",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 1686,
+   "verdict": "do",
+   "why": "Live harm: Jason cannot place a client order (client picker stale, new customer hard to add); decisions 0111, 0178, 0098 attached. Scope waits on someone taking it.",
+   "group": "place an order",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 90,
+   "verdict": "do",
+   "why": "Revenue goal: QR plan and Maps add-on priced (commercial §1.3, §2) but not buyable; release 2026-12-13-90-qr-plan-maps-addon.zip awaiting approval at Confirmation.",
+   "group": "shop buyable",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 195,
+   "verdict": "do",
+   "why": "Bookkeeper module per Jason 2026-12-03 (builds on 0166, 0178); money-side; in Building, release unnamed.",
+   "group": "bookkeeper",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 200,
+   "verdict": "do",
+   "why": "Jason 2026-12-03 'Yes': sessions only for building (R6, R0, 0182 §3); at Confirmation waiting on a help request, so in flight.",
+   "group": "session cost",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2034,
+   "verdict": "do",
+   "why": "Jason 2026-12-16 direction; release batch-cache-2034.zip live (PR #2358), at Confirmation: its Done when (80% cache hit on a 10+ job batch) is still to be confirmed.",
+   "group": "batch cost",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 194,
+   "verdict": "do",
+   "why": "Jason 2026-12-03: the approval matrix must be ironclad for autonomy (0180 tiers, 0178, R20); release approval-matrix-2.zip named, waiting approval.",
+   "group": "approval matrix",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 751,
+   "verdict": "do",
+   "why": "Queue review #618: daily goal check opens tickets for owners (R6: goals live in the queue); Planning, waiting on lane approval.",
+   "group": "goal check",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 137,
+   "verdict": "do",
+   "why": "Pilot success ladder (decisions/0181 launch plan §9, Jason 2026-11-27 'Yes'): the revenue goal itself.",
+   "group": "pilot ladder",
+   "priority": "P2",
+   "scope": "missing: scope not written (in/out of scope)",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 709,
+   "verdict": "do",
+   "why": "R6's 200k hand-off check on each event; session manager ran to 735k context and ~$62-64; keeps #956 as a duplicate-unstick.",
+   "group": "session manager",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 87,
+   "verdict": "do",
+   "why": "Launch gate 1: ends CDN layout shift sitewide (0135, 0098, css-theme-brand note; Jason 2026-11-27); overdue Dec 14.",
+   "group": "stylesheet",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 702,
+   "verdict": "tier5",
+   "question": "Do you approve the system recording typed corrections, tallying them daily and turning repeated ones into checks?",
+   "why": "Ticket is Tier 5 and waits on Jason (Decision Brief chased 12 times); a new learning policy is a Founder ruling (0180 §1)."
+  },
+  {
+   "id": 138,
+   "verdict": "do",
+   "why": "Weekly ladder report, counts only (0181 note, 'Reported weekly'); serves the pilot ladder revenue goal; batch answer pending.",
+   "group": "pilot ladder",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 1165,
+   "verdict": "do",
+   "why": "Tier 4 review of #603 (0180 §4): pm_task_calls switch and ai_batches data fix; needs the review recorded before live release.",
+   "group": "paid batch recovery",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 769,
+   "verdict": "close",
+   "why": "Unstick ticket for #200; a guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16). #200 carries the work."
+  },
+  {
+   "id": 646,
+   "verdict": "close",
+   "why": "Unstick ticket for #603; guard-rail trips are states on the ticket, not tickets (Jason 2026-12-16). #603 and #1165 carry the work."
+  },
+  {
+   "id": 956,
+   "verdict": "close",
+   "why": "Unstick ticket for #709; guard-rail trips are states on the ticket, not new tickets (Jason 2026-12-16). #709 carries the work."
+  },
+  {
+   "id": 1173,
+   "verdict": "close",
+   "why": "Brief of #1136 pipeline repairs already ruled by Jason (R0 'Only Tier 5 reaches Jason', #1136 move 7899); meta loop closed by #2030; #1136 carries the work."
+  },
+  {
+   "id": 142,
+   "verdict": "do",
+   "why": "Magazine-style maker stories from January (Jason 2026-11-27, privacy line); parked after launch, R5 no checklist item; kept on hold.",
+   "group": "after-launch stories",
+   "priority": "P3",
+   "scope": "missing: a goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 122,
+   "verdict": "do",
+   "why": "After launch a person checks four nations' visitor rules (decisions/0181 Q9, 0058 §26, 0066); parked, high-risk territory needs Tier 4 first.",
+   "group": "nations rules",
+   "priority": "P3",
+   "scope": "missing: a goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 1109,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 1110,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 686,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 687,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 1021,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 1022,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 1099,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 1100,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 922,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 923,
+   "verdict": "merge",
+   "into": 756,
+   "why": "Unstick/privacy-check chain ticket: #756's Done when closes every open chain ticket as consolidated into #756; Jason 2026-12-16: a guard's trip is a state, not a ticket (#2031)."
+  },
+  {
+   "id": 1082,
+   "verdict": "merge",
+   "into": 1135,
+   "why": "Tier 4 review of #1056, an Unstick of real CSRF fix #224/#772; one review lives with the real fix #1135."
+  },
+  {
+   "id": 1063,
+   "verdict": "merge",
+   "into": 1135,
+   "why": "Tier 4 review of #772, an Unstick of real CSRF fix #224; one review lives with the real fix #1135."
+  },
+  {
+   "id": 1135,
+   "verdict": "do",
+   "why": "Real fix: staff ?removed= block in search.php is a GET with no CSRF (S05); stalls were Unstick noise, the fix stands.",
+   "group": "privacy-fixes",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 756,
+   "verdict": "do",
+   "why": "Stops the Unstick/privacy loop; the root the chain tickets consolidate into (#618 move 1764, #2031).",
+   "group": "queue-hygiene",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2031,
+   "verdict": "do",
+   "why": "Jason 2026-12-16 ruling: one ticket must not spawn many; prevention rule, scope and build brief set.",
+   "group": "queue-hygiene",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2030,
+   "verdict": "do",
+   "why": "Founder-approved cleanup release #603 live, but verify failed (391 open vs ~314, 42 Unstick left); needs finishing.",
+   "group": "queue-hygiene",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1168,
+   "verdict": "do",
+   "why": "Privacy check for real ticket #87 (stylesheet build); may record 'touches none'.",
+   "group": "privacy-checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 1287,
+   "verdict": "do",
+   "why": "In flight (Building): ADR manager's note on #1159 citing decisions/0108 line 213; no page changes.",
+   "group": "privacy-checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 734,
+   "verdict": "do",
+   "why": "One privacy/0066 answer for real tickets #8, #374, #613; waits on COO approval (Tier 4).",
+   "group": "privacy-checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 684,
+   "verdict": "do",
+   "why": "Release #481 stopped: a test account could sign in before and not after; access issue unresolved, no Done when.",
+   "group": "audit-access",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: name the test account and a live sign-in check",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 143,
+   "verdict": "do",
+   "why": "On hold per its record; native makers only through pilot multipliers (0066); keep held.",
+   "group": "held-0066",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 98,
+   "verdict": "do",
+   "why": "On hold until CO and UT open; 0066 holds what it holds.",
+   "group": "held-0066",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 95,
+   "verdict": "do",
+   "why": "On hold; 1A duplicates and misfiled towns still open.",
+   "group": "held-backlog",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 67,
+   "verdict": "do",
+   "why": "On hold; decisions/0180 §4 territory 7 deadlock detection not built.",
+   "group": "held-backlog",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a checkable live outcome",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 743,
+   "verdict": "do",
+   "why": "Replaces #607, #653: one ticket per red pre-flight line, matching #2031's one-per-subject rule.",
+   "group": "queue-hygiene",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 843,
+   "verdict": "do",
+   "why": "Real alarm: staging nightly full pass down since Dec 13; closes itself when cleared.",
+   "group": "alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 741,
+   "verdict": "do",
+   "why": "Ask the PM conversation on Work queue page, in Building (replaces #369, #385).",
+   "group": "queue-tools",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 736,
+   "verdict": "do",
+   "why": "Create-new-ticket finished, session drafts queued by tier (0180 G11); replaces #182, #281, #402.",
+   "group": "queue-tools",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1136,
+   "verdict": "tier5",
+   "question": "Approve the pipeline repairs (expedite flag that skips queue order; Founder's stated directions queued without a press) as a change to the operating model?",
+   "why": "Decision Brief already open to the Founder (Chase 19); the expedite flag changes queue order policy (0183)."
+  },
+  {
+   "id": 1322,
+   "verdict": "tier5",
+   "question": "Approve changing 0161 §6 so a withdrawn release's delivery record is closed as withdrawn?",
+   "why": "Tier 5 per decisions/0182 Settled 3: deliveries.py has no withdrawn status; the ticket is the Decision Brief."
+  },
+  {
+   "id": 739,
+   "verdict": "tier5",
+   "question": "Approve #738: intake sets each ticket's level, real due date, checklist item and scope, as a change to decisions/0181 (replacing #257, #258, #262, #471, #475, #477)?",
+   "why": "Approval task of #738 (Tier 5, decisions/0182 Settled 3): a change to a Founder ruling's intake policy."
+  },
+  {
+   "id": 34,
+   "verdict": "do",
+   "why": "On hold, decision first; still named in the queue, keep it for the dispatch tool's remainder.",
+   "group": "Queue dispatch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 924,
+   "verdict": "do",
+   "why": "Real fix in DraftCheck::failedChecks (9 of 10 checks behind escalations were the pipeline's); at Confirmation.",
+   "group": "Draft check",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1673,
+   "verdict": "do",
+   "why": "Scheduled job preflight_tick set aside after 2 runs past its 10 s limit (ticket #608's dispatcher); still failing.",
+   "group": "Scheduled jobs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1579,
+   "verdict": "do",
+   "why": "Scheduled job staging_night_tick set aside after 2 failures (process ended -1); still failing.",
+   "group": "Scheduled jobs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2037,
+   "verdict": "close",
+   "why": "Guard rail trips are a state on their ticket, never a new ticket (Jason, 2026-12-16, ruling of queue move 13497); cause recorded on the ticket it names."
+  },
+  {
+   "id": 2036,
+   "verdict": "close",
+   "why": "Guard rail trips are a state on their ticket, never a new ticket (Jason, 2026-12-16, ruling of queue move 13497); cause recorded on the ticket it names."
+  },
+  {
+   "id": 1240,
+   "verdict": "close",
+   "why": "Guard rail trips are a state on their ticket, never a new ticket (Jason, 2026-12-16, ruling of queue move 13497); cause recorded on the ticket it names."
+  },
+  {
+   "id": 1260,
+   "verdict": "close",
+   "why": "Guard rail trips are a state on their ticket, never a new ticket (Jason, 2026-12-16, ruling of queue move 13497); cause recorded on the ticket it names."
+  },
+  {
+   "id": 284,
+   "verdict": "do",
+   "why": "Jason, 2026-12-04: immediate actions for live harms (raw JSON on staging admin URL, test accounts can't sign in); stated direction is the ruling (R20).",
+   "group": "Live harms",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: staging admin URL shows a page, not JSON, and a test account signs in on staging",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1209,
+   "verdict": "do",
+   "why": "Ticket at the wrong stage corrected twice on #1126; fix goes in GaugeTasks::move and PmCommand::reconcile.",
+   "group": "Queue truth",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 105,
+   "verdict": "do",
+   "why": "notify-founder links so Tier 5 briefs and live harm reach Jason with a way forward (R26); on hold under #104.",
+   "group": "Founder notices",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 744,
+   "verdict": "do",
+   "why": "One scheduler dispatcher (replaces #608, #652 per #618's review); at Confirmation, in flight.",
+   "group": "Scheduled jobs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 742,
+   "verdict": "do",
+   "why": "One test ticket runs the whole chain on staging; stalled at Building, needs its release named.",
+   "group": "Queue chain test",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 998,
+   "verdict": "do",
+   "why": "queue.py new writes 'goal' not 'goal_words', so tickets hold at Planning (G29); a code fix.",
+   "group": "Queue moves",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 866,
+   "verdict": "do",
+   "why": "Queue truth part 1 release 2: level and flag chips and filters (Jason, 2026-12-09: item 8 approved to build); visitor-visible admin UI.",
+   "group": "Queue truth",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1031,
+   "verdict": "do",
+   "why": "QueueDispatch::sweep frees a running call's claim before its outcome (G32); fix in app/lib/QueueDispatch.php.",
+   "group": "Queue dispatch",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 906,
+   "verdict": "merge",
+   "into": 909,
+   "why": "Same rail count badges 4.5:1 work (#903) stopped by the before-and-after check; #909 is the later release (#511)."
+  },
+  {
+   "id": 909,
+   "verdict": "do",
+   "why": "Release #511 stopped by the before-and-after check: rail count badges 4.5:1 (#903, G14); selector #ta-rail doesn't match, so Done when needs fixing.",
+   "group": "Before-and-after stops",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1046,
+   "verdict": "do",
+   "why": "Release #525 stopped by the before-and-after check: Thresholds & gates share-of-week display; a view got worse, fix and re-release.",
+   "group": "Before-and-after stops",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1194,
+   "verdict": "do",
+   "why": "Release #559 stopped by the before-and-after check on its own changed lines: Control Board gauges with their age.",
+   "group": "Before-and-after stops",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 996,
+   "verdict": "do",
+   "why": "Release watch: byte-check a live release at its sync, not releases_tick's next run (G27, 0183); at Confirmation.",
+   "group": "Release watch",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1258,
+   "verdict": "do",
+   "why": "Split from #1162: ADR manager's check asked on the ticket once queued (R20); touches public addresses, Tier 4.",
+   "group": "ADR check on intake",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 311,
+   "verdict": "do",
+   "why": "Status report for expected work-queue output; asked by Jason, still wanted, in Planning.",
+   "group": "Status report",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 738,
+   "verdict": "do",
+   "why": "Suggest a change to 0181: intake sets level, due date, checklist item and scope (#618's review replaces six tickets); awaits the Founder's approval via #739.",
+   "group": "Queue intake",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1010,
+   "verdict": "do",
+   "why": "A call on a just-made ticket records before the list in git shows it (G30); queue.py refuses it; fix in task-call records.",
+   "group": "Queue moves",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 905,
+   "verdict": "do",
+   "why": "TaskCall: a question is the next step, not a failure (G17, G15); 14 correct calls became failures.",
+   "group": "Task calls",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 628,
+   "verdict": "do",
+   "why": "DraftCheck sends tickets back for 'plan names no file'; the plan step is missing (0182 §2.1); in Building.",
+   "group": "Draft check",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 151,
+   "verdict": "do",
+   "why": "The PM agent takes and assigns the queue's tickets (Jason, 2026-12-02); a session owns it, in Planning.",
+   "group": "PM agent",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 612,
+   "verdict": "do",
+   "why": "System learns from corrections (item 9): typed corrections, team_audit_tick never ran: find why and fix; in Building (Jason, 2026-12-09).",
+   "group": "System learning",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check on live that shows it",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 68,
+   "verdict": "do",
+   "why": "Real, not built; zipcheck.py doesn't check seed text vs column length. Parked After launch under R5 but a live-data guard; kept.",
+   "group": "queue-guards",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: names no checkable live check",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1241,
+   "verdict": "do",
+   "why": "Tier 4 review (decisions/0180 §4) of #1216 is required before that task proceeds; still open.",
+   "group": "tier4-reviews",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 637,
+   "verdict": "do",
+   "why": "Tier 4 review (0180 §4) of #373 Queue truth conditions; required, still open.",
+   "group": "tier4-reviews",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 366,
+   "verdict": "do",
+   "why": "Tier 4 review (0180 §4) of #42 migration runner, protects live data; required, still open.",
+   "group": "tier4-reviews",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 1144,
+   "verdict": "do",
+   "why": "Tier 4 review (0180 §4) of #696; its last call failed, a fresh call is needed. Roster/escalation fix is wanted.",
+   "group": "tier4-reviews",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 918,
+   "verdict": "close",
+   "why": "Tier 4 review of Unstick #877; Unstick tickets are closed per Jason's 2026-12-16 ruling; #697's own Tier 4 review covers it."
+  },
+  {
+   "id": 792,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 1069,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 950,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 970,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 1012,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 991,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497). #1234 is the alarm ticket."
+  },
+  {
+   "id": 1178,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 1179,
+   "verdict": "close",
+   "why": "Unstick ticket: a stall is a state on its own ticket, never a new ticket (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 2032,
+   "verdict": "do",
+   "why": "Live harm: Claude usage hold stops all agent work; Jason 2026-12-16 direction; decisions/0182, 0183 attached. Not built.",
+   "group": "usage-hold",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 22,
+   "verdict": "do",
+   "why": "Work queue phase 2 (transition plan, handoffs/decided-not-live.md) in Confirmation with 2 open questions; in flight, keep.",
+   "group": "queue-core",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1381,
+   "verdict": "do",
+   "why": "Lead scores job (sales_tick) alarm still raised; revenue pipeline per decisions/0108; no cause recorded as gone.",
+   "group": "alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 14,
+   "verdict": "do",
+   "why": "M2b order legs, approved by Jason 2026-11-24, built as PR #1346; awaiting CMO approval; not live.",
+   "group": "orders",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 921,
+   "verdict": "do",
+   "why": "Live harm: ReleaseWatch LIMIT 40 stops byte checks; release #516 in Confirmation, in flight.",
+   "group": "release-watch",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1014,
+   "verdict": "do",
+   "why": "Partials split unblocks #48 and #14 (help plan G10); in design, no render change.",
+   "group": "orders",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 148,
+   "verdict": "close",
+   "why": "Phase 2 task-notes carry-over: held by R5 with no goal; #22 (phase 2) supersedes, files read in its thread."
+  },
+  {
+   "id": 48,
+   "verdict": "do",
+   "why": "Order page at 390: Jason's Order #12 screenshots, R17; not live.",
+   "group": "orders",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 1511,
+   "verdict": "do",
+   "why": "W2 crawl identity endpoint receives 5 but counts 1; alarm open since Dec 14; listings freshness is a launch item (R5).",
+   "group": "worker alarms",
+   "priority": "P2",
+   "scope": "missing: name the endpoint file and the fix",
+   "done_when": "missing: alarm clears and stays quiet a day, checked on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 840,
+   "verdict": "merge",
+   "why": "Same W2 'Keeping listings current' alarm (counting in /api/crawl endpoints); #1511 is further along (Building).",
+   "into": 1511
+  },
+  {
+   "id": 841,
+   "verdict": "do",
+   "why": "W9 /api/crawl/landmarks received 435 but counted 413; the counting in its endpoint needs a fix (alarm text).",
+   "group": "worker alarms",
+   "priority": "P3",
+   "scope": "missing: name the endpoint file",
+   "done_when": "missing: alarm clears and stays quiet a day, checked on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 842,
+   "verdict": "do",
+   "why": "W1 overture_bulk times out in its own code (run #1290); read its why and fix source or settings.",
+   "group": "worker alarms",
+   "priority": "P3",
+   "scope": "missing: the file and the timeout fix",
+   "done_when": "missing: next overture_bulk run succeeds on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1253,
+   "verdict": "do",
+   "why": "A session call is already scoping it (ADR check on a queued Tier 4 ticket, R20, split from #1163); still wanted as a live-harm guard for data integrity.",
+   "group": "ticket checks",
+   "priority": "P3",
+   "scope": "missing: scope not set",
+   "done_when": "missing: no Done when set; add a check on live that a Tier 4 data ticket carries its ADR check",
+   "team": [
+    "builder",
+    "verifier"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 1193,
+   "verdict": "do",
+   "why": "Release check finding on /admin/ (release #557 didn't cause it); fix at its cause in its own release.",
+   "group": "release check findings",
+   "priority": "P3",
+   "scope": "missing: cause of the change not named",
+   "done_when": "missing: the before-and-after check finds nothing on /admin/",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 903,
+   "verdict": "do",
+   "why": "Count badges white on #C85A17 are 4.26:1, below css-theme-brand.md's 4.5:1; fix named (--tv-btn-inv pair, theme-tokens.php); also unblocks withdrawn #505.",
+   "group": "brand contrast",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 900,
+   "verdict": "merge",
+   "why": "Release #505 withdrew over the 4.26:1 badge contrast; #903 carries that exact fix and #505 is 'replaced' (deliveries/README.md).",
+   "into": 903
+  },
+  {
+   "id": 1161,
+   "verdict": "do",
+   "why": "Before-and-after check reads a page new in its release as a drop from the fallback page (it withdrew #408); the fix is still wanted, Done when is checkable.",
+   "group": "release check",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 890,
+   "verdict": "do",
+   "why": "Learning-loop ticket (R0): a draft makes a table without classing it in staging-tables.php; fix goes into DraftCheck::RULES (decisions/0165).",
+   "group": "learning checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check fails a draft with an unclassed table",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1207,
+   "verdict": "do",
+   "why": "Learning-loop ticket (R0): task calls returning no outcome, corrected 70 times; the most repeated kind.",
+   "group": "learning checks",
+   "priority": "P3",
+   "scope": "missing: name where the check lives (TaskCall::outcome)",
+   "done_when": "missing: a check that flags a call with no outcome",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 891,
+   "verdict": "do",
+   "why": "Learning-loop ticket (R0): a task call couldn't read the live mirror; fix in TaskCall::start (check out before the call, or refuse at once).",
+   "group": "learning checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check refusing the call when the mirror is unreadable",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1208,
+   "verdict": "do",
+   "why": "Learning-loop ticket (R0): a verify call's live read couldn't reach the site; pm-task.yml retries 3 times, TaskCall::outcome retries up to MAX_FAILS.",
+   "group": "learning checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check proving a failed live read retries and doesn't count",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1206,
+   "verdict": "do",
+   "why": "Learning-loop ticket (R0): an apply blocked at send by claims held by another release; TaskCall::start('apply') should read releases/checkouts.json first.",
+   "group": "learning checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a check that apply start reads the claims",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 193,
+   "verdict": "do",
+   "why": "Jason 2026-12-03 and R0 ('nothing approved is re-approved'): a rules change citing his recorded ruling must not clear TeamRunner::treeApproval; Done when is checkable.",
+   "group": "approvals",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 207,
+   "verdict": "do",
+   "why": "Release #373 (Pulse case under its row) withdrew itself, no replacement shown in deliveries/README.md; send the fixed build (list count 152→151 on Pulse stream).",
+   "group": "withdrawn releases",
+   "priority": "P3",
+   "scope": "missing: cause of the count drop",
+   "done_when": "missing: the release goes live byte-checked",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 216,
+   "verdict": "done",
+   "why": "Release #405 (needs-founder.zip) is 'replaced' by needs-founder-2.zip, live as release #406 (deliveries/README.md).",
+   "evidence": "release #406"
+  },
+  {
+   "id": 275,
+   "verdict": "close",
+   "why": "Release #408 (company-identity.zip) is 'replaced' per deliveries/README.md; a fixed build was sent, so this send-the-fix ticket is superseded."
+  },
+  {
+   "id": 298,
+   "verdict": "close",
+   "why": "Release #426 is withdrawn; its 'stuck at Vetted' state is gone, and the runner went live earlier (team-runner.zip live). A stall is a state on its ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 1122,
+   "verdict": "close",
+   "why": "Release #528 (usage-stop-real-signal.zip) is 'replaced' in deliveries/README.md; the fix is carried by a later build."
+  },
+  {
+   "id": 1189,
+   "verdict": "do",
+   "why": "Release #548 (access-cron-51: scheduled jobs no longer the Founder) withdrew over new colours on /directory/; the access change is still wanted (ticket #51).",
+   "group": "withdrawn releases",
+   "priority": "P3",
+   "scope": "missing: the colours must come from the palette",
+   "done_when": "missing: release live byte-checked, no new colours",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 1198,
+   "verdict": "done",
+   "why": "Release #571 was resent unchanged as access-cron-379-b and is live as release #573 (deliveries/README.md).",
+   "evidence": "release #573"
+  },
+  {
+   "id": 1204,
+   "verdict": "do",
+   "why": "Release #578 (flow-r4-1126) withdrew: migration hit a missing ai_jobs table on staging; resend with the fix (#1126).",
+   "group": "withdrawn releases",
+   "priority": "P3",
+   "scope": "missing: migration guard for staging's absent table",
+   "done_when": "missing: the release live and its migration safe twice (R11)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 755,
+   "verdict": "do",
+   "why": "Sign-in, password and guest-code guessing limits with resend cooldown is a live-harm security item; replaces #223, #230, #233 etc. (queue review #618).",
+   "group": "account security",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: checkable limits on live (attempts, lockout, cooldown)",
+   "team": [
+    "builder",
+    "verifier"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 372,
+   "verdict": "do",
+   "why": "Proper fix after #367's Tier 4 FAIL: one collation on both sides by a migration safe twice (R34); in confirmation, in flight.",
+   "group": "staging collation",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 367,
+   "verdict": "do",
+   "why": "Live harm: staging's nightly full pass fails on mixed collations (alarm 2061); in the proving set and at Confirmation.",
+   "group": "staging collation",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 263,
+   "verdict": "close",
+   "why": "The learning loop is already set: CLAUDE.md R0 (the system builds its own knowledge, Jason 2026-12-03) and the 'Make this a check or rule' tickets carry it; no separate suggestion needed."
+  },
+  {
+   "id": 2029,
+   "verdict": "do",
+   "why": "The 'Runs:' line shows 'not set up in cPanel' for jobs moved to the one scheduler call (#1200); a Builder session has it (fix visible in job-line.php).",
+   "group": "admin job line",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1174,
+   "verdict": "close",
+   "why": "Unstick ticket: a guard's trip is a state on its own ticket, never a new ticket (Jason, 2026-12-16); #1117's work lives on its own ticket."
+  },
+  {
+   "id": 1177,
+   "verdict": "close",
+   "why": "Unstick ticket for #372: a stall is a state on #372, never a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 1015,
+   "verdict": "close",
+   "why": "Unstick ticket: a guard's trip is a state on its own ticket (#842), never a new one (Jason, 2026-12-16 ruling, move 13497)."
+  },
+  {
+   "id": 1187,
+   "verdict": "close",
+   "why": "Release-watch stuck alert: state is recorded on release #545 and its ticket #224; a stall is a state on that ticket, not a new ticket (2026-12-16 ruling)."
+  },
+  {
+   "id": 1191,
+   "verdict": "do",
+   "why": "Release #546 withdrew: FAQ names a 'This wasn't me' button that doesn't exist; a fixed build is still needed (R16, faq.md).",
+   "group": "release fixes",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name the fixed zip and the faq.md anchors checked; live byte-check",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1321,
+   "verdict": "tier5",
+   "question": "Approve a dated note to decisions/0161 §6: a withdrawn release's delivery record closes as withdrawn so it stops blocking later releases?",
+   "why": "Suggest a change to an ADR (0161 §6): a policy change is Tier 5 (0180 §1); Decision Brief already asked (Chase 3)."
+  },
+  {
+   "id": 722,
+   "verdict": "do",
+   "why": "Replaces #150; no-page releases go live on code tests (0179 order 2); still open, not live.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 718,
+   "verdict": "do",
+   "why": "Admin links failing show raw JSON; replaces #285; a way forward is required (R26).",
+   "group": "admin way-forward",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 822,
+   "verdict": "do",
+   "why": "A send.py refusal from another pending zip should not count as a failed call (0182 §2.4); not yet built.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 280,
+   "verdict": "do",
+   "why": "Before/after check reads a section new on staging as a drop (release #408); test in tools/piece3-tests/ still wanted.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 107,
+   "verdict": "do",
+   "why": "No capacity target or test exists (B.6); needed before launch traffic.",
+   "group": "launch readiness",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: state the target (50 at once, median TTFB under 500 ms) as a decision suggestion and where the numbers are recorded",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 712,
+   "verdict": "do",
+   "why": "Core paths 5 green runs on live as guest and member at 390px; a launch gate (0181 §2); in progress.",
+   "group": "core paths",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 691,
+   "verdict": "do",
+   "why": "Laws from official sources for CO and UT; replaces #97/#103; Launch Checklist data item (0181 §2).",
+   "group": "launch data",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 106,
+   "verdict": "do",
+   "why": "SES_MODE in the Service register, DKIM and DMARC; mail is a launch need; Jason's call to switch is a stated step.",
+   "group": "mail",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 715,
+   "verdict": "do",
+   "why": "Nightly backups and one restore drill; replaces #104; protects data (R5); awaiting lane approval.",
+   "group": "backups",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 754,
+   "verdict": "do",
+   "why": "One daily digest replaces per-release Live emails; replaces #152; not live.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 907,
+   "verdict": "done",
+   "evidence": "release #515",
+   "why": "#515 design-calls-904-2 went live 2026-12-10 19:29 UTC (handoffs/2026-12-10-design-calls-628.md); deliveries/releases shows live."
+  },
+  {
+   "id": 908,
+   "verdict": "done",
+   "evidence": "release #513",
+   "why": "#513 badges-903-3 is live 2026-12-10 18:59 UTC and replaces #509 (deliveries/releases/…-513-…json state live)."
+  },
+  {
+   "id": 917,
+   "verdict": "done",
+   "evidence": "release #515",
+   "why": "Its Done when says #515 went Live 2026-12-10 19:29 UTC and is byte-identical in Sync: confirm, then close."
+  },
+  {
+   "id": 740,
+   "verdict": "do",
+   "why": "Pre-live checks cover scope only; the post-live audit opens tickets (0179); replaces #196/#348; not built.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 752,
+   "verdict": "do",
+   "why": "Parallel publishing and FAQ merge at publish (0179 order 1); replaces #159/#206; not live.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 700,
+   "verdict": "do",
+   "why": "Path checker must sign in and cover launch paths and outbound messages; replaces #431-433; a launch gate.",
+   "group": "core paths",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1289,
+   "verdict": "do",
+   "why": "Tier 4 review record of #722 required by 0180 §4; Design call found no page change.",
+   "group": "release pipeline",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 939,
+   "verdict": "close",
+   "why": "Unstick ticket for #713: its cause is recorded on #713; a guard's trip is a state, not a ticket (2026-12-16 ruling)."
+  },
+  {
+   "id": 942,
+   "verdict": "close",
+   "why": "Unstick ticket for #715: its cause is recorded on #715 (2026-12-16 ruling)."
+  },
+  {
+   "id": 113,
+   "verdict": "tier5",
+   "question": "Founder and attorney: approve and publish the reviewed Terms and Seller Agreement as versions in effect?",
+   "why": "Legal texts need the Founder and attorney (F.7); a Decision Brief is already open (Chase 4)."
+  },
+  {
+   "id": 1047,
+   "verdict": "do",
+   "why": "Release #525 withdrew; the fixed build -2 must show 'Claude this week' on Thresholds & gates.",
+   "group": "usage measure",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1262,
+   "verdict": "close",
+   "why": "Release-watch stuck alert for #90's release #601: state lives on #90 (Confirmation) and its CFO review; a stall is a state, not a ticket."
+  },
+  {
+   "id": 1257,
+   "verdict": "do",
+   "why": "ADR check plus Tier 4 review recorded on money tickets (R20, 0180 §4); split from #1161; awaiting approval.",
+   "group": "tier 4 flow",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 259,
+   "verdict": "do",
+   "why": "Six batch rules in 0180 need the CTO tier's accept or reject, recorded citing the line.",
+   "group": "batch rules",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 264,
+   "verdict": "do",
+   "why": "batch.py should warn/refuse when expected output exceeds max_tokens (#151 evidence); not done.",
+   "group": "batch rules",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 713,
+   "verdict": "do",
+   "why": "Replaces #88; new paths in the sandbox 5 runs; sandbox only so no real money (R29); Tier 4 territory.",
+   "group": "core paths",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 732,
+   "verdict": "do",
+   "why": "Privacy/0066 check of claim verification before release #409's switch goes on; Tier 4 approval pending (decisions/0066, 0180 §4).",
+   "group": "privacy-signin-checks",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 685,
+   "verdict": "do",
+   "why": "Release #481 withdrew on a member sign-in loss; fixed -2 resend still needed (builder-playbook §3; decisions/0179 rule 2). Overlaps #733's sign-in cause.",
+   "group": "signin-withdrawn-releases",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 733,
+   "verdict": "do",
+   "why": "Cause of #369/#380 sign-in stops unrecorded; in Building, Launch gate 1 (decisions/0181 §1). Tier 4 review #1152 folds in.",
+   "group": "signin-withdrawn-releases",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 667,
+   "verdict": "do",
+   "why": "StagingSync collation fix for alarm 2061 (error 1253); follows #367/#372 collation work, in Building with a test named.",
+   "group": "staging-collation",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1163,
+   "verdict": "do",
+   "why": "Incident: before-and-after check falsely withdrew #408 by comparing against a fallback; a live harm to the release line (decisions/0179 notes 2026-11-28).",
+   "group": "release-check-fixes",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: name the check and the live proof that it compares against the real prior page, not a fallback",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 910,
+   "verdict": "do",
+   "why": "Release #511 withdrew; Done when allows closing with release #513 evidence if it satisfies it; verify first, else send -2 (builder-playbook §3).",
+   "group": "signin-withdrawn-releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1152,
+   "verdict": "merge",
+   "into": 733,
+   "why": "Tier 4 review of #733 is a step of #733 itself (decisions/0180 §4); record it on #733, not as a separate ticket."
+  },
+  {
+   "id": 1070,
+   "verdict": "do",
+   "why": "A send.py zipcheck wait (decisions/0161) counted as a failed call escalates tickets; machinery fix keeps checklist tickets moving (0182 §2.4).",
+   "group": "machinery-fixes",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 716,
+   "verdict": "do",
+   "why": "Jan 1 launch (#118): Marketplace Shops and Aftermarket live; stalled 5 days at Building, money-touching, Tier 4 CFO review required (decisions/0135 note 2026-11-27).",
+   "group": "jan1-marketplace",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  }
+ ]
+}
