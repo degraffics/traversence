@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `batch-limit-2033.zip` | 1265351 Sync: 2026-12-16 02:04 UTC | pending |  | `app/lib/ApiBalance.php`, `app/lib/BatchRun.php`, `app/lib/Thresholds.php`, `app/ui/faq.md` | #2033 built on Sync: 2026-12-16T02:04:00+00:00 Sent through git (releases/inbox). |
+| `queue-cleanup-2030.zip` | 16ebf05 Sync: 2026-12-16 15:05 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php` | #2030 built on Sync 2026-12-16 15:05 UTC (16ebf05) Sent through git (releases/inbox). |
+| `batch-limit-2033.zip` | 1265351 Sync: 2026-12-16 02:04 UTC | live | Release #602 (byte-checked by the site, sync 16ebf05) |  | #2033 built on Sync: 2026-12-16T02:04:00+00:00 Sent through git (releases/inbox). |
 | `2026-12-13-90-qr-plan-maps-addon.zip` | 09e01bb Sync: 2026-12-12 20:56 UTC | live | Release #601 (byte-checked by the site, sync 049037c) |  | QR plan + Maps add-on (#90), built on the mirror of Sat Dec 12 20:56:51 2026 +0000 Sent through git (releases/inbox). |
 | `loads-receipt-11.zip` | 09e01bb Sync: 2026-12-12 20:56 UTC | live | Release #599 (byte-checked by the site, sync 67463a0) |  | Open load receipts add up (#11), built on Sync: 2026-12-12T20:56:51Z Sent through git (releases/inbox). |
 | `rereview-brief-1033.zip` | 09e01bb Sync: 2026-12-12 20:56 UTC | live | Release #600 (byte-checked by the site, sync d518635) |  | Design re-review brief: checks only what was asked, what changed, a broken standard (#1033), built on Sync: 2026-12-12T20:56:51Z Sent through git (releases/inbox). |
