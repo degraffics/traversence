@@ -59,3 +59,19 @@ and Jason's ruling of 14:55 UTC (move 13476: "we don't create arbitrary dates an
 
 Tests: `tools/queue-truth-tests/stage_truth_test.php`, `tools/queue-review-tests/queue_dues_186_test.php` (SQLite), and the updated
 `queue_truth_test.php` (an invented date is never Late).
+
+## Release 2b: the Design reviewer's changes (work-queue-marks-186-r2b.zip)
+
+From the Design reviewer's review of #621 recorded on #186: In order has no Sort select or sortable headers (the stage folds keep
+them); Escalated a red diamond, Waiting on… a ringed mark, Delayed the amber dot (`QueueTruth::condition` tones alert / wait / held);
+the Sort select aligned to the rows in the theme's select style; an Expedited tag on an expedited ticket (#1136 above a Critical).
+Screenshots: `wq-truth-r2b-1280.png`, `wq-truth-r2b-390.png`.
+
+## What the system learned (release 2)
+
+- 172 of 173 tickets stored at Building had no claim, zip, release or delivery run: the stored stage drifted from the work. The rows now
+  say where each really is from the records (`QueueTruth::stageTruth`), and the check (`QueueTruth::odd`) names each contradiction.
+- A due date needs who set it and why (`due_by`, `due_why`), or it isn't a deadline (Jason, move 13476).
+- An area guessed from title, why and goal run together lets a goal or a cost note decide; weigh the title first.
+- Artifacts from live-read can't be fetched here (blob host refused): `to_log=true` puts queue.json in the run's log as base64.
+- send.py's chain test needs MariaDB: `apt-get install mariadb-server`, then DB_HOST/DB_DATABASE=lv_main/DB_USERNAME/DB_PASSWORD.
