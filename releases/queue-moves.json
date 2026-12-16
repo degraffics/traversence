@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1234-261214003502)",
-   "id": 1234,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1234-261214003502: asked \u00b7 Design: no page changes. The Done when is the booking_remind job's alarm behaviour (decisions/0171 \u00a75, \u00a77), and the /admin/config/control Alarms panel already shows open and cleared alarms. Earlier questions #20830, #21940 and #23394 already settled notpage. The Project Manager decides. (cost $0.08) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49185967534",
-    "role": "PM task call"
-   },
-   "n": 13069,
-   "at": "2026-12-14T00:36:43Z"
-  },
-  {
    "session": "PM task call (1510-261214020003)",
    "id": 1510,
    "record": {
@@ -4432,7 +4421,23 @@
    },
    "n": 13468,
    "at": "2026-12-16T14:17:17Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "Prevention rule for the Work queue (Jason, 2026-12-16: 'a ticket should not spawn multiple tickets that clog the queue'). Pairs with the queue-cleanup ticket (move 13468). Build in the ticket-making paths (FlowGuard, the time/plan/build guards, Unstick, the privacy/0066 check, the split/ADR-check and before-and-after paths, TicketIntake): (1) system states about a ticket (late, stalled, over cost,",
+    "why": "Today's cleanup closes the symptom; without this rule the guards and loops refill the queue. Every hold or check needs its effect on the subject ticket, not a new ticket (the lesson from 2026-12-12's deadlocks).",
+    "source": "",
+    "goal": "Live harm: the Work queue clogs itself; one ticket spawned up to 3+ tickets about itself (1052 open on 2026-12-16, ~735 machine-made)",
+    "goal_words": "Live harm: the Work queue clogs itself; one ticket spawned up to 3+ tickets about itself (1052 open on 2026-12-16, ~735 machine-made)",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "Tests: a late, stalled, over-cost or check-stopped ticket gains a condition and no new ticket; a second trip on the same subject and kind updates the open ticket; an Unstick or check never targets a system-made ticket; the growth check alarms and pauses a spawning path in a simulated flood. On live, 24 h after Live: system-made tickets opened are <= one per subject and kind, and none nested."
+   },
+   "n": 13469,
+   "at": "2026-12-16T14:18:23Z"
   }
  ],
- "last_n": 13468
+ "last_n": 13469
 }
