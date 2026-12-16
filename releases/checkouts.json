@@ -1,6 +1,38 @@
 {
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
- "claims": [],
+ "claims": [
+  {
+   "path": "app/lib/BatchRun.php",
+   "functions": [
+    "CAP_USD",
+    "send"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iyqNyyJHSSjbKBzR9",
+   "why": "#2033 \u00b7 #2033: the batch month limit from Thresholds batch_month_usd; one hold on the API's usage-limit refusal",
+   "since": "2026-12-16T14:47:44Z",
+   "expires": "2026-12-16T18:47:44Z",
+   "release": "",
+   "callers": {
+    "CAP_USD": [
+     "app/lib/ApiBalance.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/ApiBalance.php",
+   "functions": [
+    "earmarks"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iyqNyyJHSSjbKBzR9",
+   "why": "#2033 \u00b7 #2033: the batch month limit from Thresholds batch_month_usd; one hold on the API's usage-limit refusal",
+   "since": "2026-12-16T14:47:44Z",
+   "expires": "2026-12-16T18:47:44Z",
+   "release": "",
+   "callers": {}
+  }
+ ],
  "lapsed": [
   {
    "path": "website/api/search_listings.php",
