@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T14:46:50.852Z",
+ "at": "2026-12-16T14:55:22.923Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -33326,6 +33326,37 @@
    "was": "task",
    "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
    "source": "",
+   "owner": "system · Project Manager",
+   "release": "batch-limit-2033.zip",
+   "ticket": "work",
+   "stage": "building",
+   "tier": null,
+   "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
+   "session": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "2026-12-16T14:46:40Z",
+   "expedited_why": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
+   "late": false
+  },
+  {
+   "id": 2034,
+   "at_utc": "2026-12-16T14:47:43Z",
+   "gauge": "area:scheduler",
+   "build": "",
+   "item": "Stack the cost levers on the site's Batch lane (Jason, 2026-12-16: 'Stack prompt caching, model routing, effort tuning, and context/tool hygiene on top of the Message Batches API's 50% discount'). Found (CEO, BatchRun.php on the live mirror): (1) only the",
+   "what": "Stack the cost levers on the site's Batch lane (Jason, 2026-12-16: 'Stack prompt caching, model routing, effort tuning, and context/tool hygiene on top of the Message Batches API's 50% discount'). Found (CEO, BatchRun.php on the live mirror): (1) only the jobs' system prompt is cached (BatchRun::build line ~82, 5-minute TTL); the repo files attached to each job, the largest shared part, go in the",
+   "was": "task",
+   "why": "Jason's direction of 2026-12-16; with #2033 the batch lane is the only Claude work that runs while the subscription is held (#2032), so its cost per answer decides how much work the credit buys.",
+   "source": "",
    "owner": "",
    "release": "",
    "ticket": "work",
@@ -33338,9 +33369,9 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "expedited_utc": "2026-12-16T14:46:40Z",
-   "expedited_why": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
-   "hold": "",
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -33815,13 +33846,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 12793,
+   "agent": 12794,
    "escalation": 108,
-   "substitution": 629,
+   "substitution": 632,
    "person": 329,
    "governance": 146
   },
-  "agent_share": 0.946,
+  "agent_share": 0.945,
   "days": [
    {
     "day": "2026-12-03",
@@ -33929,9 +33960,9 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 560,
+    "agent": 561,
     "escalation": 0,
-    "substitution": 1,
+    "substitution": 4,
     "person": 0,
     "governance": 0
    }
@@ -34027,9 +34058,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11350,
+    "agent": 11351,
     "escalation": 51,
-    "substitution": 444,
+    "substitution": 447,
     "person": 163,
     "governance": 86
    },
@@ -34761,14 +34792,35 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 294,
+    "agent": 295,
     "escalation": 0,
-    "substitution": 1,
+    "substitution": 4,
     "person": 0,
     "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2033,
+    "at_utc": "2026-12-16T14:54:51Z",
+    "who": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2033,
+    "at_utc": "2026-12-16T14:48:17Z",
+    "who": "Builder (session_01CXLi5iyqNyyJHSSjbKBzR9)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2033,
+    "at_utc": "2026-12-16T14:47:43Z",
+    "who": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2033,
     "at_utc": "2026-12-16T14:46:40Z",
@@ -34921,27 +34973,6 @@
     "at_utc": "2026-12-12T13:41:16Z",
     "who": "Escalation (session_01CXLi5i8aho8JzbPBvfYEq8)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-12T13:22:23Z",
-    "who": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-12T12:58:34Z",
-    "who": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-12T12:42:28Z",
-    "who": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
-    "step": "answer",
     "role": "Project Manager"
    }
   ]
