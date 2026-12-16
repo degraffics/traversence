@@ -1,17 +1,17 @@
 {
     "id": 622,
-    "title": "The deciding PM, release 3c (#2035): the PM closes any ticket to Done on a live, byte-checked release and a passing verifier; a verify waiting on an event is a ",
+    "title": "The deciding PM, release 3c (#2035): the PM closes any ticket to Done on a live, byte-checked release and a passing verifier; a verify waiting on an event is a",
     "why": "#2035 release 3c, the CEO's item 0 (2026-12-16 18:59 and 19:17 UTC): the PM owns Confirmation for every ticket, not only those it delivered. With pm_task_calls off, only a PM-delivered ticket's verify call could close it, so a ticket shipped by a session (#2029: release #604 Live, its verifier's pass, move 13977) sat at Confirmation for good. (1) DecidingPm::confirmOne: a ticket at Confirmation whose release is Live and byte-checked by the site (its byte-check record, or ReleaseWatch's state) and whose latest verifier record since Confirmation passes ('Verify: pass', role verifier), with no failed verify call after it and every step confirmed, is closed to Done, said on the ticket with its Undo (queue.py pm <id> unconfirm: open at Confirmation again; the same record never closes it again). It runs on the record's own event (TaskCall::onRecord: a verifier's record or a byte check) and on the queue drain as its backstop (DecidingPm::resume), never a timer (R38). (2) 'Verify: waits on: <event>' (#2032, #2034) is a condition on the ticket, said once; TeamRunner::stallFor never calls it a stall. A failing verify, a release not yet Live or not byte-checked, or an open step: not closed, said once each. Quiet records only (DecidingPm::note): no Team step, PM event or task call starts from them. No data change, no migration. Undo: the release rolls back on the Releases page; each Done: queue.py pm <id> unconfirm.",
     "proposals": "",
     "zip": "deciding-pm-2035-r3c.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "approved",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
+    "plan_at": "2026-12-16 20:04:09",
     "staged_at": null,
     "vetted_at": null,
     "live_at": null,
@@ -44,6 +44,26 @@
             "at": "2026-12-16T19:59:42+00:00",
             "by": 0,
             "msg": "Uploaded deciding-pm-2035-r3c.zip: 4 files."
+        },
+        {
+            "at": "2026-12-16T19:59:44+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/deciding-pm-2035-r3c.zip (git f4d0ca3d6f)."
+        },
+        {
+            "at": "2026-12-16T19:59:44+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-16T20:00:09+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 19:59 UTC: https://github.com/degraffics/traversence/actions/runs/49891287371."
+        },
+        {
+            "at": "2026-12-16T20:04:09+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
         }
     ]
 }
