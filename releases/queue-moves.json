@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1488-261214003026)",
    "id": 1488,
-   "scope": "app/lib/BatchRun.php, app/lib/Thresholds.php",
-   "build_brief": "Cause: batch_tick is class fast (45s kill, 2 strikes then set aside) but BatchRun::raw uses a 120s curl timeout and tick() makes up to 20 calls, so one slow call overruns and the job shows late. Thresholds.php: add GATES keys batch_look_timeout (number, default 30, 5-45, seconds; a look or fetch call must end inside the 45s kill) and batch_tick_budget (number, default 35, 10-44, seconds; the tick stops taking rows past it); defaults ruled by Tier 4; read with Thresholds::get (tick has a PDO). BatchRun.php: raw takes a per-call timeout (look/answers use batch_look_timeout, submit keeps 120); a look timeout is a reach failure handled by trouble() (backoff). tick(): monotonic start (hrtime), stop taking new rows once batch_tick_budget used, rows left stay due and are taken next minute (claim guards overlaps), LIMIT 10 stays. Dispatcher.php needs no change (class stays fast). Test: apply session adds tools/batch-tests/test_batch_tick_budget.py (budget stop, per-call timeout, thresholds keys present). Follow-up: none.",
-   "n": 13043,
-   "at": "2026-12-14T00:31:53Z"
-  },
-  {
-   "session": "PM task call (1488-261214003026)",
-   "id": 1488,
    "record": {
     "kind": "files",
     "body": "app/lib/BatchRun.php, app/lib/Thresholds.php",
@@ -4418,7 +4410,19 @@
    },
    "n": 13442,
    "at": "2026-12-16T11:09:59Z"
+  },
+  {
+   "session": "PM task call (2028-261216110834)",
+   "id": 2028,
+   "record": {
+    "kind": "end",
+    "body": "answered: notpage, no page changes",
+    "role": "PM task call",
+    "cost_usd": 0.2
+   },
+   "n": 13443,
+   "at": "2026-12-16T11:10:01Z"
   }
  ],
- "last_n": 13442
+ "last_n": 13443
 }
