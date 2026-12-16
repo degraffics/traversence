@@ -1,0 +1,22 @@
+{
+  "ticket": 2033,
+  "title": "Claude's Batch API: the month's limit is a Thresholds setting (109 USD for December), and the API's own usage-limit refusal holds batches once instead of an incident every try",
+  "why": "Jason, 2026-12-16 ~14:50 UTC: \"fix the limit on batch calls immediately\" (#2033, expedited). BatchRun::CAP_USD was a hard-coded $50 (decisions/0180's note), so the site refused batches it could afford once Jason set the Console's limit to 109 USD for December to use the promotional credit; and when Anthropic refused a submit with \"You have reached your specified API usage limits\", every try logged a new 0182 incident (#1918 and #2028 got one every 30 to 45 minutes from 08:00 UTC). Now: BatchRun::capUsd() reads Thresholds batch_month_usd (default 109, 0 to 500, USD), in the submit check, the start note and ApiBalance's earmark; CAP_USD stays only as capUsd()'s fallback when Thresholds can't be read. A refused submit (4xx) whose line names the usage limit sets one batch hold (search_index_state batch_usage_hold, like UsageMeter::hold) until the reset it names, else the first of next month UTC; one incident on the ticket that hit it; every later submit or PM draft batch returns the hold's line before anything is reserved, called or recorded. Its way back: the hold ends at its moment, and changing batch_month_usd lifts it at once. No data is changed; no migration (the setting's default is read until someone stores a value).",
+  "proposals": [],
+  "switch": "",
+  "changes": [
+    {
+      "what": "The Batch API's month limit is set in Thresholds & gates (batch_month_usd, 109 USD)",
+      "where": "https://traversence.com/admin/config/thresholds"
+    },
+    {
+      "what": "A usage-limit refusal from Anthropic: one hold and one incident, later batch submits say Not sent with the hold's end",
+      "where": "https://traversence.com/admin/config/control#cb-wq"
+    }
+  ],
+  "checks": {
+    "batchrun-limit": "tools/batch-tests/batchrun_limit_test.php 20 checks: the limit is the setting (109 default; $60 spent still sends; a lower setting refuses before anything is reserved); the refusal sets one hold until 2027-01-01 00:00 UTC, one incident, $0; three later submits, another ticket's and a PM draft batch: no call, no ledger row, no incident, the hold's line; changing the setting lifts it; a hold past its moment is gone; limitReset reads the named reset, else the first of next month, and other refusals aren't the usage limit; another 4xx keeps its incident and sets no hold; Thresholds lists it at 109, 0 to 500, USD; ApiBalance reads capUsd().",
+    "batchrun-run": "tools/batch-tests/batchrun_run_test.php all passed (its cap check now at the cap from capUsd()).",
+    "batchrun-static": "tools/batch-tests/batchrun_test.php: the cap check updated; its checks 2 and 3 and the migration read fail on the live code too, unchanged by this release."
+  }
+}

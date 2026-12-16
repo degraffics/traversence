@@ -27,7 +27,7 @@ $t(BatchRun::errorLine(400, $body) === 'This API key is not scoped to a workspac
 $t(BatchRun::errorLine(0, 'Couldn\'t reach Claude (timeout).') === 'Couldn\'t reach Claude (timeout).', 'a network failure keeps its words');
 // the path 0180 sets: the hold, the cap, the reserve, never a retry, no key in the code
 $t(str_contains($src, 'StagingGate::hold(') && str_contains($src, 'Automation::provider(\'claude\')'), 'through StagingGate::hold and the pause switch');
-$t(str_contains($src, 'CAP_USD = 50.0') && str_contains($src, 'monthMicros($pdo) / 1e6') && str_contains($src, 'self::CAP_USD'), 'never past the $50 month');
+$t(str_contains($src, 'Thresholds::get($pdo, \'batch_month_usd\')') && str_contains($src, 'monthMicros($pdo) / 1e6') && str_contains($src, '$cap = self::capUsd($pdo)') && substr_count($src, 'self::CAP_USD') === 1, 'never past the month\'s batch limit (Thresholds batch_month_usd, #2033; CAP_USD only its fallback)');
 $t(str_contains($src, 'est_micros') && str_contains($src, 'cost_micros = ?') && str_contains($src, 'COALESCE(cost_micros, est_micros)'), 'reserved at submit, settled at the result');
 $t(!preg_match('/getMessage\(\)\s*\)?\s*;?\s*return|Response::error/', $src) && !str_contains($src, 'getenv(\'ANTHROPIC'), 'no exception text to users; the key only through AiClient::claudeKey()');
 $t(str_contains($src, 'AiClient::claudeKey()') && !str_contains($src, 'x-api-key: \' . $_'), 'the key is read once, in http()');
