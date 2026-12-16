@@ -34,3 +34,28 @@ first, safe twice: the stage-dispatched task calls' open questions and help requ
 their claims cleared, Tier 5 holds the ADR manager found "already set" / "below Tier 5" or a Founder's ruling answered no longer Tier 5
 (and, on "already set", the questions asked before the verdict answered: #1136's). Undo: `queue.py undo-review 186 conditions-186`.
 Its counts are recorded on #186.
+
+## Release 2: each row true to its records (work-queue-truth-186-r2.zip)
+
+The CEO's order of 2026-12-16 (~18:45 UTC, Jason, move 13976: "each stage of the queue needs to reflect accurate status and information")
+and Jason's ruling of 14:55 UTC (move 13476: "we don't create arbitrary dates and due"). Screenshots: `wq-truth-1280.png`, `wq-truth-390.png`
+(sample rows drawn by the release's `admin-control.js` and the console's CSS; no sideways scroll at either).
+
+- **Stage from records** (`QueueTruth::stageTruth`, a display rule): Building only with a claim, its release named or the PM's delivery run;
+  Confirmation only with its release Live (or a Live / on-main record). The live read of 2026-12-16 20:21 UTC found 172 of 173 Building
+  tickets with none of these: they show in Planning, each line saying "stage said Building, but no claim, zip, release or delivery run is on
+  record". A stage behind its records keeps its stage (the system's checks move it on).
+- **Done only verified**: closed without a check reads "Done, not verified". **Stuck** only with a stated reason.
+- **Late** only against a date a person or role set with its reason (`due_by`, `due_why`; `QueueTruth::dueSet`), the line saying who set it.
+  The Due editor asks why; `queue.py due <id> <date> --note "why"`. The data fix `QueueReview::cleanDues` (key `dues-186`, copied first,
+  runs once on the queue's first read; Undo `queue.py undo-review 186 dues-186`): dates the system set or nothing accounts for cleared (Due →
+  Routine); a date its goal carries kept with the goal's owner and the goal as its reason; a person's or role's kept with its setter.
+  111 open tickets had a due date on the live read; its counts are recorded on #186.
+- **Area** (`tv_cb_wq_route`): weighed from the ticket's own words (title 3 a word, why and goal 1, a lane 2, a money flag 3); a dollar cap and
+  R29's "no test moves real money" don't count. #99 is Guides, #89 isn't Money; 85 of 358 open tickets change area, most to Queue.
+- **The check** (`QueueTruth::odd`): "Records disagree" on a row whose state its records contradict, with what disagrees; Filters → Status
+  → Records disagree lists them.
+- **Next action**: with the deciding PM on, Open with the PM's next step as its title; "Request a session (manual override)" in ⋯.
+
+Tests: `tools/queue-truth-tests/stage_truth_test.php`, `tools/queue-review-tests/queue_dues_186_test.php` (SQLite), and the updated
+`queue_truth_test.php` (an invented date is never Late).
