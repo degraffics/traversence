@@ -4412,6 +4412,17 @@
    "stage": "planning",
    "n": 13880,
    "at": "2026-12-16T17:45:48Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
+   "id": 749,
+   "record": {
+    "kind": "decision",
+    "body": "Plan, ADR check first (R3, R3a). Already set: 0181 \u00a74 (the lock's coverage; lifting is Jason's alone; held pages: trial and unverified listings, first-look guides, drafts, story-only places, citing 0034, 0070, 0071, 0147); 0066/0164 R7 (nations' land and story-only places, Landmarks::STORY_ONLY); faq.md 'Can search engines find Traversence?' (the open wording is already written there); ApprovalMatrix founder_only rows (Access::can greys with ApprovalMatrix's reason); R35/R36 (no spend: Search Console and Bing are free). Live code: TV_SEARCH_LOCK is a constant in app/ui/search-lock.php ('one release sets it false'); page-shell.php prints noindex unconditionally (a gap: lifting the constant alone would index nothing drawn by tv_page_start, and the held pages carry no per-page noindex). Plan, one release: (1) app/lib/PublicLock.php: the lock's state in app/storage (never synced; staging keeps its own), missing or unreadable reads as locked; release() and its Undo restore(), each logged; robots.txt's header follows the state; (2) search-lock.php reads it; page-shell.php prints noindex while locked or when the page holds itself ('noindex' option); listing view (trial, claimed-unverified, pending-verification), hub (first look, not live), landmark (story only) pass it; sitemap.php leaves the same out; faq.php shows the {lock}/{open} wording by state; (3) Branding & SEO (config/branding, a 'coming' card in the manifests) becomes the page with the action: a new ApprovalMatrix row launch.public-lock, founder_only, mapped from config.public-lock; (4) after release: submit the sitemap to Google (Search Console API with a service account key if set, property SEARCH_CONSOLE_PROPERTY as an EnvSettings setting, account pending the CEO's confirmation) and Bing (Webmaster API key if set), else a guided task with both links (R21, R22); (5) the SEO plan in research/, and 0181 \u00a74's dated note. Nothing new beyond the ruling's three items.",
+    "role": "builder \u00b7 plan"
+   },
+   "n": 13881,
+   "at": "2026-12-16T17:46:01Z"
   }
  ],
  "last_n": 13873
