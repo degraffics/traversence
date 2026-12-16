@@ -13,7 +13,7 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py release <id> <zip>                # being fixed in <zip>; done by itself once live
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
-    python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
+    python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none> --note "why"   # its due date, and who needs it by then (#186 r2)
     python3 tools/page-audit/queue.py pm 2035 on|undo                   # the deciding PM on, or back (#2035); pm <id> unconfirm: the Undo of its Done on <id>
     python3 tools/page-audit/queue.py priority <id> <critical|urgent|due|routine> [--asked-by NAME]   # its level (#609; #262)
     python3 tools/page-audit/queue.py expedite <id> "<Jason, 2026-12-11, queue move 7899>"|none   # taken next, ahead of the queue's order (#1136): only on the
@@ -186,6 +186,10 @@ def move_of(a):
     elif a.cmd == 'due':
         if a.arg != 'none':
             datetime.date.fromisoformat(a.arg or '')
+            # #186 r2 (Jason, 2026-12-16, move 13476: "we don't create arbitrary dates and due"): a date says why; Late counts only against one
+            if len((a.note or '').strip()) < 5:
+                raise SystemExit('Say why this date: due <id> <YYYY-MM-DD> --note "who needs it by then, and why". A date without a reason is never Late.')
+            m['note'] = a.note.strip()[:255]
         m['due'] = '' if a.arg == 'none' else a.arg
     elif a.cmd == 'adr':
         v = [x.strip() for x in (a.arg or '').split(',') if x.strip()]
