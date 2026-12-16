@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T15:17:44.761Z",
+ "at": "2026-12-16T15:22:18.357Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -33204,13 +33204,13 @@
    "was": "task",
    "why": "A false alarm on a healthy job trains people to ignore real ones; it appeared on every page whose job #1200 consolidated. Follow-up to #1200 / #1126.",
    "source": "",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "Session (session_01CXLi5gi5nb5FjcXETqHuxb)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -33242,7 +33242,7 @@
    "owner": "system · Project Manager",
    "release": "queue-cleanup-2030.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "session": "Builder (session_cse_01CXLi5mBYPWpEVnX5vDUWv8)",
@@ -33274,8 +33274,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "ADR check: already set: 0183 §5 (a trip records on its ticket, pauses only the offender, opens a ticket for the cause), 0182 Settled 6 (system findings become one ticket per finding), 0066/0180 §4 (privacy and Tier 4 reviews), 0171. Build (one release, one-ticket-per-cause-2031.zip): TicketGuard in GaugeTasks::add for system-made tickets (no nesting; one open per path and subject; growth check pauses a path past ticket_spawn_hour, seed 20, one ticket, Undo lift); FlowGuard slow trips are a condition and record only, ticket trips share one cause ticket per kind; TeamRunner privacy and tier4-data accepts go on the ticket; BeforeAfter one ba-late ticket; Releases::onItsTicket for check findings about a release; staging-tables ticket_guard own. Tests: tools/ticket-guard-tests (DB test + spawn_paths static check). Waits for #2030's queue-cleanup-2030.zip (GaugeTasks.php, QueueReview.php) to go live, then rebuilt on its copies.",
-   "session": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 16, 15:19 UTC: Session (session_01CXLi5h9evkSn4aMW7SwLmX) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -33369,6 +33369,35 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2035,
+   "at_utc": "2026-12-16T15:18:09Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "PM rebuilt as one deciding agent: per ticket it reads, plans, calls only the specialists it needs (builder; Design reviewer if visible; Tier 4 if high-risk; verifier) within its own run, clears its own obstacles, sends through the release path; plus a one",
+   "what": "PM rebuilt as one deciding agent: per ticket it reads, plans, calls only the specialists it needs (builder; Design reviewer if visible; Tier 4 if high-risk; verifier) within its own run, clears its own obstacles, sends through the release path; plus a one-week trial on the existing queue measured against sessions",
+   "was": "task",
+   "why": "Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo",
+   "source": "",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
    "ready": false,
    "priority": 2,
    "expedited_utc": "",
@@ -33698,8 +33727,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 88,
+   "count": 89,
    "last_day": [
+    {
+     "record": 25365,
+     "ticket": 2031,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5h9evkSn4aMW7SwLmX) · task #2031 · 2026-12-16 15:19 UTC · claim held after the session ended…"
+    },
     {
      "record": 25338,
      "ticket": 2028,
@@ -33813,12 +33848,6 @@
      "ticket": 1918,
      "kind": "incident",
      "words": "0182: Batch (site) · task #1918 · 2026-12-16 08:30 UTC · the submit stopped: nothing was sent · You have reached your s…"
-    },
-    {
-     "record": 25079,
-     "ticket": 1918,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #1918 · 2026-12-16 08:00 UTC · the submit stopped: nothing was sent · You have reached your s…"
     }
    ]
   },
@@ -33848,9 +33877,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 12801,
+   "agent": 12802,
    "escalation": 108,
-   "substitution": 635,
+   "substitution": 636,
    "person": 330,
    "governance": 146
   },
@@ -33962,9 +33991,9 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 568,
+    "agent": 569,
     "escalation": 0,
-    "substitution": 7,
+    "substitution": 8,
     "person": 1,
     "governance": 0
    }
@@ -34060,9 +34089,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11358,
+    "agent": 11359,
     "escalation": 51,
-    "substitution": 450,
+    "substitution": 451,
     "person": 164,
     "governance": 86
    },
@@ -34794,14 +34823,21 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 302,
+    "agent": 303,
     "escalation": 0,
-    "substitution": 7,
+    "substitution": 8,
     "person": 1,
     "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2031,
+    "at_utc": "2026-12-16T15:19:59Z",
+    "who": "Session (session_01CXLi5h9evkSn4aMW7SwLmX)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2031,
     "at_utc": "2026-12-16T15:09:51Z",
@@ -34968,13 +35004,6 @@
     "at_utc": "2026-12-12T14:06:09Z",
     "who": "Builder (session_01CXLi5iLnRYHc89CRznVmZt)",
     "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1205,
-    "at_utc": "2026-12-12T13:54:16Z",
-    "who": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
-    "step": "result",
     "role": "Project Manager"
    }
   ]
