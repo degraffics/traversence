@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1324-261214003423)",
-   "id": 1324,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1324-261214003423: asked \u00b7 Design: no page changes (job-timing fix for notify_release; /admin/config/control only shows the existing alarm, and #22342, #22374 and #23378 already agreed). The Project Manager decides notpage. (cost $0.09) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49185896470",
-    "role": "PM task call"
-   },
-   "n": 13068,
-   "at": "2026-12-14T00:36:37Z"
-  },
-  {
    "session": "PM task call (1234-261214003502)",
    "id": 1234,
    "record": {
@@ -4427,7 +4416,23 @@
    },
    "n": 13467,
    "at": "2026-12-16T14:00:31Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066 ",
+    "why": "About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.",
+    "source": "",
+    "goal": "Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets",
+    "goal_words": "Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "On live: no open 'Guard rail: \u2026 past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick."
+   },
+   "n": 13468,
+   "at": "2026-12-16T14:17:17Z"
   }
  ],
- "last_n": 13467
+ "last_n": 13468
 }
