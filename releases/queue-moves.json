@@ -4384,6 +4384,17 @@
    },
    "n": 13871,
    "at": "2026-12-16T17:17:45Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5h92xuQr6ZNh1oyPSn)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "Release 3a sent (deciding-pm-2035-r3.zip, PR #2368, 606163e0e in main). Decisions: (1) the first deliver run 49854467975 delivered nothing: health.php's full report gave no answer 3 times (curl -sf, silent), so it waited; fixed with health.php?part=claude_capacity and the HTTP status kept in the reason. (2) Route by 'should use, because' (move 13860): DecidingPm::choose takes each route for what it gives the step now (needs repo/tools, urgency, capacity, the Batch pool); a route with no performer for a step (Batch for triage/review/build, a direct API call anywhere yet) is never taken and is named in the because. (3) The plan step reuses the site's scope call for the Batch route (R3: TaskCall's scope kind already writes goal, Done when and decisions) and is one PM call per group in the run on the session route. (4) Joins are restarted on the drain from the records (no timer, R38). #2031's guard-as-state is release 3b.",
+    "role": "builder"
+   },
+   "n": 13872,
+   "at": "2026-12-16T17:22:19Z"
   }
  ],
  "last_n": 13871
