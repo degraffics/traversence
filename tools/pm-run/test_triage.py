@@ -114,3 +114,78 @@ def test_cost():
         a = os.path.join(tmp, 'a.json'); json.dump([{'type': 'x'}, {'type': 'result', 'total_cost_usd': 1.25}], open(a, 'w'))
         b = os.path.join(tmp, 'b.json'); json.dump({'type': 'result', 'total_cost_usd': 0.5}, open(b, 'w'))
         assert T.cost([a, b, os.path.join(tmp, 'none.json')]) == 1.75
+
+
+# ---- release 2 (Part 2): delivery ---------------------------------------------------------------------------------------------------
+
+def test_capacity_never_bypassed():
+    assert T.capacity({'claude_capacity': {'ok': True, 'session': ''}}) == (True, '')
+    ok, why = T.capacity({'claude_capacity': {'ok': False, 'session': 'paused: Claude usage limit stopped x'}})
+    assert not ok and why.startswith('paused: Claude usage')
+    assert T.capacity({})[0] is False, 'an older site with no claude_capacity is not ok: the run never spends past an unread check'
+    assert T.capacity({'claude_capacity': {'ok': True, 'session': 'odd'}})[0] is False
+
+
+def _deliver_setup(tmp):
+    rd = os.path.join(tmp, 'done', 'run-1'); os.makedirs(rd)
+    vs = [{'id': 1, 'verdict': 'do', 'group': 'search', 'priority': 'P2', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder', 'verifier', 'tier4'], 'tier4_exec': 'CMO'},
+          {'id': 2, 'verdict': 'do', 'group': 'search', 'priority': 'P3', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder', 'design', 'verifier']},
+          {'id': 3, 'verdict': 'do', 'group': 'mail', 'priority': 'P1', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder', 'verifier']},
+          {'id': 4, 'verdict': 'do', 'group': 'x', 'priority': 'P1', 'scope': 'missing: y', 'done_when': 'ok', 'team': ['builder']},
+          {'id': 5, 'verdict': 'close', 'why': 'gone'},
+          {'id': 6, 'verdict': 'do', 'group': 'y', 'priority': 'P1', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder']},
+          {'id': 7, 'verdict': 'do', 'group': 'z', 'priority': 'P1', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder']}]
+    json.dump({'tickets': vs}, open(os.path.join(rd, 'verdicts.json'), 'w'))
+    q = {'tickets': [{'id': i, 'title': 'T%d' % i, 'what': 'w', 'stage': 'Building'} for i in (1, 2, 3, 4, 5, 6)]
+         + [{'id': 7, 'title': 'T7', 'history': [['2026-12-16', 'pm', T.DELIVER + 'pm-run 9 delivers it now']]}]}
+    q['tickets'][5]['session'] = 'session_01ABCDEFGH'
+    return os.path.join(tmp, 'done'), q
+
+
+def test_do_groups_ready_urgent_first_and_grouped():
+    with tempfile.TemporaryDirectory() as tmp:
+        done, q = _deliver_setup(tmp)
+        gs, skipped = T.do_groups(q, done, most=0)
+        assert [[t['id'] for t in g['tickets']] for g in gs] == [[3], [1, 2]], 'P1 first; like tickets one release'
+        assert gs[1]['team'] == ['builder', 'design', 'tier4', 'verifier'] and gs[1]['tier4_exec'] == 'CMO'
+        assert skipped == {'its scope or Done when is missing': 1, 'a session has it': 1, 'delivered already': 1}
+        gs, _ = T.do_groups(q, done, most=1)
+        assert len(gs) == 1
+        gs, sk = T.do_groups(q, done, most=0, only={2})
+        assert [[t['id'] for t in g['tickets']] for g in gs] == [[2]] and sk.get('only these tickets were asked')
+
+
+def test_deliver_brief_names_the_release_path():
+    with tempfile.TemporaryDirectory() as tmp:
+        done, q = _deliver_setup(tmp)
+        gs, _ = T.do_groups(q, done, most=0)
+        b = T.deliver_brief(gs[1], '42')
+        for w in ('#2035', '"ticket": 1, "team_ticket": 1', '--team-ticket 1', 'checkout.py claim', 'queue.py release 1', 'RESULT: done',
+                  'Design reviewer reviews it', 'The CMO (Tier 4)', 'OUTSIDE the mirror'):
+            assert w in b, w
+        b0 = T.deliver_brief(gs[0], '42')
+        assert 'No Design reviewer' in b0 and 'No Tier 4 review' in b0
+
+
+def test_result_line():
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(tmp, 'x.json')
+        json.dump([{'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Built.\nRESULT: done — a-b.zip'}]}},
+                   {'type': 'result', 'result': 'Sent.\nRESULT: done — deciding-x.zip', 'total_cost_usd': 1.5}], open(p, 'w'))
+        assert T.result(p) == ('done', 'deciding-x.zip')
+        json.dump([{'type': 'result', 'result': 'I stopped.'}], open(p, 'w'))
+        assert T.result(p)[0] == 'failed'
+        assert T.result(os.path.join(tmp, 'none.json'))[0] == 'failed'
+
+
+def test_main_do_groups_and_capacity(capsys):
+    with tempfile.TemporaryDirectory() as tmp:
+        done, q = _deliver_setup(tmp)
+        qp = os.path.join(tmp, 'q.json'); json.dump(q, open(qp, 'w'))
+        T.main(['do-groups', qp, '--done', done, '--out', os.path.join(tmp, 'g'), '--max', '2'])
+        out = capsys.readouterr().out
+        assert 'matrix=["000", "001"]' in out and 'n=2' in out and os.path.exists(os.path.join(tmp, 'g', 'g001.json'))
+        hp = os.path.join(tmp, 'h.json'); json.dump({'claude_capacity': {'ok': False, 'session': 'paused: x'}}, open(hp, 'w'))
+        T.main(['capacity', hp]); out = capsys.readouterr().out
+        assert 'ok=0' in out and 'why=paused: x' in out
+        T.main(['capacity', os.path.join(tmp, 'missing.json')]); assert 'ok=0' in capsys.readouterr().out

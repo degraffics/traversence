@@ -17,6 +17,11 @@ ticket), with ONE Undo: queue.py undo-review 2035 <key>.
     triage.py check-review <sample.json> <review.json>
     triage.py plan <batches DIR> <verdicts DIR> --review review.json --key K --move N --out apply.json --summary summary.json
     triage.py cost <execution_file>…                                              # the calls' cost in dollars
+  Release 2 (Part 2, delivery):
+    triage.py capacity <health.json>                                              # ok=1|0, why=… (health.php's claude_capacity)
+    triage.py do-groups <queue.json> --done DIR --out DIR [--max 1] [--tickets 12,34]   # matrix=[…], n=<groups>: the Do tickets to deliver
+    triage.py deliver-brief <group.json> --key <run id>                           # the builder's brief for one group
+    triage.py result <execution_file>                                             # status=done|question|refused|failed, line=…
 
 Pure files in, files out: no network, no queue move. The workflow does the moves (queue.py).
 """
@@ -365,13 +370,132 @@ def cost(paths):
     return round(tot, 2)
 
 
+# ---- Release 2 (Part 2): delivery -------------------------------------------------------------------------------------------------
+DELIVER = 'PM delivery (#2035): '      # DecidingPm::DELIVER: the run's plan on a ticket (the site lets its event calls start)
+WAIT = 'PM run waits for capacity (#2035): '   # DecidingPm::WAIT: a state on #2035, resumed by the site (DecidingPm::resume)
+PRIO = {'P1': 1, 'P2': 2, 'P3': 3}
+GROUP_MAX = 3   # tickets in one release: one coherent release (playbook §2), small enough for one builder call
+
+
+def capacity(health):
+    """Pure: (ok, why) from health.php's JSON. No claude_capacity (an older site) or an unknown answer is not ok: the run never
+    spends past a check it couldn't read (#2032: never bypass it)."""
+    c = (health or {}).get('claude_capacity')
+    if not isinstance(c, dict):
+        return False, 'the site gave no claude_capacity (health.php), so the run cannot check capacity'
+    if c.get('ok') is True and not c.get('session'):
+        return True, ''
+    return False, str(c.get('session') or 'capacity unknown')
+
+
+def do_verdicts(done_dir):
+    """The latest Do verdict per ticket from the committed runs (research/ai-results/2035-triage/run-*/verdicts.json, oldest run first)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(done_dir or '', 'run-*', 'verdicts.json'))):
+        try:
+            for v in json.load(open(p)).get('tickets', []):
+                out[int(v['id'])] = v
+        except Exception:
+            pass
+    return {i: v for i, v in out.items() if v.get('verdict') == 'do'}
+
+
+def delivered(t):
+    return any(DELIVER in str(h[-1] if isinstance(h, list) else h) for h in (t.get('history') or []))
+
+
+def do_groups(q, done_dir, most=1, only=None):
+    """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
+    Ready: still open in the queue, its scope and Done when checked ("ok"), no session holding it, not delivered already, not at
+    Confirmation. A Do ticket whose scope or Done when is missing waits for its plan step (the next release's), named in skipped."""
+    vs = do_verdicts(done_dir); live = {int(t['id']): t for t in q.get('tickets', []) if int(t.get('id') or 0) > 0}
+    ready, skipped = [], {}
+    for i, v in vs.items():
+        t = live.get(i)
+        why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
+               'delivered already' if delivered(t) else 'a session has it' if (t.get('session') or '').strip() else
+               'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
+               'its scope or Done when is missing' if v.get('scope') != 'ok' or v.get('done_when') != 'ok' else '')
+        if why:
+            skipped[why] = skipped.get(why, 0) + 1
+            continue
+        ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
+    ready.sort(key=lambda r: r[:3])
+    groups, seen = [], set()
+    for p, qp, i, v, t in ready:
+        if i in seen:
+            continue
+        g = [(i, v, t)] + [(j, w, u) for _, _, j, w, u in ready if j != i and j not in seen and (w.get('group') or '') == (v.get('group') or '') and v.get('group')][:GROUP_MAX - 1]
+        seen.update(x[0] for x in g)
+        team = sorted({m for _, w, _ in g for m in (w.get('team') or [])} | {'builder', 'verifier'}, key=TEAM.index)
+        groups.append({'group': v.get('group') or 'ticket %d' % i, 'priority': v.get('priority') or 'P3', 'team': team,
+                       'tier4_exec': next((w.get('tier4_exec') for _, w, _ in g if w.get('tier4_exec')), ''),
+                       'tickets': [dict(trimmed(u), verdict=w) for _, w, u in g]})
+    return (groups[:most] if most else groups), skipped
+
+
+def deliver_brief(g, key):
+    ids = [int(t['id']) for t in g['tickets']]; lead = ids[0]
+    L = ['TASK BRIEF · the deciding PM\'s delivery (#%d, Jason\'s rulings of 2026-12-16, move 13497) · pm-run %s · group "%s" · tickets %s' % (
+        TICKET, key, g['group'], ', '.join('#%d' % i for i in ids)),
+        'You are the builder the Project Manager calls within its run: build ONE coherent release that makes these tickets\' Done when true,',
+        'test it, and send it with send.py. Then record it and end. The PM run already decided them (Do) and checked their scope and Done when.', '',
+        '1. The tickets']
+    for t in g['tickets']:
+        v = t.get('verdict') or {}
+        L += ['- #%d %s' % (int(t['id']), t.get('title') or ''),
+              '  What: ' + short(t.get('what'), 1500), '  Goal: ' + short(t.get('goal') or 'none written', 300),
+              '  Done when: ' + short(t.get('done_when') or 'none written', 600),
+              '  In scope: ' + short(t.get('in_scope') or 'not written', 600), '  The PM\'s triage: ' + short(v.get('why'), 400)]
+    L += ['', '2. The team (the PM\'s call)',
+          '- You (the builder), then the verifier after Live and the byte check (the site starts it on that event: TaskCall::onLive).',
+          '- ' + ('The Design reviewer reviews it on staging (a visitor sees it): keep decisions/0058 §11, R17 at 1280 and 390.' if 'design' in g['team'] else 'No Design reviewer: no visitor sees it. If your change turns out visible to visitors, say so in your result.'),
+          '- ' + ('The %s (Tier 4) reviews it on staging with the Prior Ruling Check (money, privacy or access).' % (g.get('tier4_exec') or 'executive over its lane') if 'tier4' in g['team'] else 'No Tier 4 review: nothing high-risk (money, privacy, access). If it touches any, say so in your result.'),
+          '', '3. How (the rules that apply; read each before writing)',
+          '- CLAUDE.md (loaded) and handoffs/builder-playbook.md: R3 build on what is there (git grep decisions/ and the live mirror first, cite what is set); R7 end to end; R10 the release path; R16 faq.md; R29 no real money; R37 PHP 8.0.',
+          '- The live mirror is traverse-3way-sync/ (sync-app/ = app/, sync-storage/ = website/, sync-trvgo/ = trvgo/). Start every file from it; build in a folder OUTSIDE the mirror (send.py puts the mirror back from its own commit).',
+          '- Claim before writing: python3 tools/page-audit/checkout.py claim <path>[::<fn>,…] --change|--add --ticket %d --why "<one line>".' % lead,
+          '- Test the happy path, the failures and the recovery (php -l every PHP file; the area\'s tools/*-tests where they exist; a test database is running: MariaDB at 127.0.0.1, user tv, password tv).',
+          '- release.json: {"ticket": %d, "team_ticket": %d, "title": …, "why": …}; the zip holds real paths (app/…, website/…) and an faq.md entry for what changed.' % (lead, lead),
+          '- Send: python3 tools/page-audit/send.py <zip> --mirror traverse-3way-sync --team-ticket %d --note "<what>; built on Sync: <the mirror\'s last Sync commit time>". Then name it on the ticket: python3 tools/page-audit/queue.py release %d <zip name> --as "$QUEUE_AS". The job lands it on main (land.py).' % (lead, lead),
+          '- A tools-only change (this repository only, no site file): no zip and no send.py; commit it on the branch pm-task-$CALL (git checkout -b pm-task-$CALL && git add <paths> && git commit) and stop; never push to main or merge: the job lands it (land.py).',
+          '- Never: a live-site action, a real payment, a file outside its claims, a drop (the zip check blocks drops).',
+          '', '4. When you cannot',
+          '- A real gap (a decision not set, a key, money): record one question on the ticket (python3 tools/page-audit/queue.py record %d question --as "$QUEUE_AS" --note "<exactly what is missing and who decides it>") and end with RESULT: question — <it>.' % lead,
+          '- Already true on live: say where (the release or file) and end with RESULT: refused — already done: <evidence>.',
+          '', 'End with exactly one last line: RESULT: done — <zip name> | RESULT: question — <the question> | RESULT: refused — <why>.']
+    return '\n'.join(L)
+
+
+def result(path):
+    """The builder call's RESULT line from its execution file: (status, line). No RESULT line is a failure."""
+    text = ''
+    try:
+        data = json.load(open(path))
+        for m in data if isinstance(data, list) else [data]:
+            if isinstance(m, dict) and m.get('type') == 'result':
+                text = str(m.get('result') or '')
+            elif isinstance(m, dict) and m.get('type') == 'assistant':
+                for c in (m.get('message') or {}).get('content') or []:
+                    if isinstance(c, dict) and c.get('type') == 'text':
+                        text = c.get('text') or text
+    except Exception as e:
+        return 'failed', 'the call left no readable steps (%s)' % str(e)[:120]
+    ms = re.findall(r'RESULT:\s*(done|question|refused)\s*[—-]+\s*(.+)', text)
+    if not ms:
+        return 'failed', 'the call ended with no RESULT line'
+    st, line = ms[-1]
+    return st, short(line.strip().splitlines()[0], 300)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost'])
+    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
     ap.add_argument('--key'); ap.add_argument('--move', type=int, default=0); ap.add_argument('--summary'); ap.add_argument('--index')
+    ap.add_argument('--tickets', default='')
     a = ap.parse_args(argv)
     if a.cmd == 'batches':
         q = json.load(open(a.args[0]))
@@ -432,6 +556,28 @@ def main(argv=None):
         return 0
     if a.cmd == 'cost':
         print('usd=%.2f' % cost(a.args)); return 0
+    if a.cmd == 'capacity':
+        try:
+            h = json.load(open(a.args[0]))
+        except Exception as e:
+            h = {}
+        ok, why = capacity(h)
+        print('ok=%d' % ok); print('why=' + why.replace('\n', ' ')[:400]); return 0
+    if a.cmd == 'do-groups':
+        only = {int(x) for x in re.findall(r'\d+', a.tickets)} or None
+        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only)
+        os.makedirs(a.out, exist_ok=True)
+        for n, g in enumerate(gs):
+            json.dump(g, open(os.path.join(a.out, 'g%03d.json' % n), 'w'), ensure_ascii=False, indent=1)
+        print('matrix=' + json.dumps(['%03d' % n for n in range(len(gs))]))
+        print('n=%d' % len(gs))
+        print('skipped=' + ', '.join('%d %s' % (c, w) for w, c in sorted(skipped.items())))
+        return 0
+    if a.cmd == 'deliver-brief':
+        print(deliver_brief(json.load(open(a.args[0])), a.key or '')); return 0
+    if a.cmd == 'result':
+        st, line = result(a.args[0])
+        print('status=' + st); print('line=' + line.replace('\n', ' ')); return 0
 
 
 if __name__ == '__main__':
