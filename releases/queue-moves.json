@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1292-261216153458)",
-   "id": 1292,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "Checked components, brand CSS, 1280 and 390, all five states. At 390 the line name is cut off with an ellipsis ('The scheduler: every automa\u2026'), and the Test button is small. Let the name wrap to two lines at 390 (drop nowrap) and keep Test at a 30px tap target. Recovery state shows three unlabeled round marks (check, X, X) under a passing line: label them ('Last 3 runs, newest first') or drop them. Otherwise states, SVG icons, no dialogs, one primary button are right."
-   },
-   "n": 13653,
-   "at": "2026-12-16T15:36:22Z"
-  },
-  {
-   "session": "PM task call (2036-261216153436)",
-   "id": 2036,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 \u00a74 table (Confirm: Critical 5, Urgent 15, Due 60, Routine 240 min are seeds, 'most time allowed, never a hold on ready work', replaced by measured norms) and \u00a72 Confirm row ('Done is set by code, only on a pass'; the AFTER audit is code's work, not a session's). Facts: releases/queue-moves.json shows #2033's Builder end record (move 13488, 15:06Z, batch-limit-2033.zip Live and byte-checked) and no Confirm/AFTER-audit or Done move for #2033 after it, so the wait was the AFTER audit not yet having run or recorded, not rework and not a session's own work; no check failed. 0183 \u00a75: a guard rail trips on harm, not volume, and pauses only the offender; a Confirm that is slow with no failure and no live harm is not that, and nothing is paused (0183 \u00a71.3). So the slow Confirm is not the Builder's work; the open item is that the AFTER audit's trigger on Live (0183 \u00a76, 'being built', #1126) did not fire for #2033: that goes to the PM/COO flow lane as the cause to check, not decided here. Retire question: Suggest a change to #2030's Done when: add the 'past its Confirm time' guard rail kind to the retired set, since #2030's FAIL record (move 13530) found 5 of them open and the Founder's 2026-12-16 ~15:22Z direction (#2030 move 13512) is a queue with less noise; not applied here, the COO's lane decides (0183 \u00a71.7). The 6.3 min figure is a measurement; the 15 min Urgent seed still governs until the norm replaces it (0183 \u00a74).",
-    "role": "PM task call"
-   },
-   "n": 13654,
-   "at": "2026-12-16T15:36:23Z"
-  },
-  {
    "session": "PM task call (2036-261216153436)",
    "id": 2036,
    "record": {
@@ -4225,7 +4202,18 @@
    "release": "faq-entries-2035-r3d2.zip",
    "n": 14063,
    "at": "2026-12-16T21:36:22Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5h7zhtBojY2UynbWkz)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "Suggest a change to decisions/0161 \u00a77: app/ui/faq.md's entries now ride as one file each (app/ui/faq/<NNN>-<topic>/<NNNN>-<question>.md, assembled by app/ui/faq-source.php), carrying out 0161 \u00a75's 'split into one file per feature \u2026 that the central file loads' for faq.md. \u00a77's 'wait for the other release to go live, re-apply your entries' then applies only to two releases changing the same entry (one file, claimed as any file); adding an entry never waits. The zip check blocks a new entry put in faq.md. Release faq-entries-2035-r3d2.zip.",
+    "role": "builder"
+   },
+   "n": 14064,
+   "at": "2026-12-16T21:36:24Z"
   }
  ],
- "last_n": 14063
+ "last_n": 14064
 }
