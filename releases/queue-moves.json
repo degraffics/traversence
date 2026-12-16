@@ -5838,6 +5838,17 @@
    },
    "n": 14050,
    "at": "2026-12-16T21:01:49Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
+   "id": 186,
+   "record": {
+    "kind": "result",
+    "body": "Release #626 (work-queue-truth-186-r2.zip) Live and byte-checked (Delivery 65ea4f1, Sync 21:01 UTC). Each Work queue row now true to its records: (a) stage from records (QueueTruth::stageTruth: Building only with a claim, zip or delivery run, Confirmation only with a Live release; the 20:21 UTC live read had 172 of 173 Building tickets with none, now shown in Planning saying why), Done only verified ('Done, not verified'), Stuck only with a reason; (b) Late only against a due date a person or role set with its reason, saying who (due_by, due_why); the data fix QueueReview::cleanDues (dues-186) ran on the queue's first read, copied first, its counts recorded on #186 by it; Undo: queue.py undo-review 186 dues-186; (c) Area from the ticket's words (#99 Guides, #89 not Money; 85 of 358 change, most to Queue); (d) the check QueueTruth::odd: 'Records disagree' with what disagrees, Filters > Status > Records disagree; (e) with the deciding PM on, Open with the PM's next step, 'Request a session (manual override)' in the more menu. The Design reviewer's changes to #621 follow as work-queue-marks-186-r2b.zip. Pack: handoffs/186-work-queue-order/ (wq-truth-*.png). PRs #2401, #2403.",
+    "role": ""
+   },
+   "n": 14051,
+   "at": "2026-12-16T21:03:30Z"
   }
  ],
  "last_n": 14045
