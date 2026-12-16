@@ -89,10 +89,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}   # health.php is locked (decisions/0145 §1): the site audit's token
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}   # its health_token when HEALTH_TOKEN isn't set (as gauge-requests and stray-folders read it)
           QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
         run: |
           # the first deliver run (49854467975) read the whole report with curl -sf three times and got nothing, silently: the small part,
-          # the token as the other workflows send it, and the status kept for the reason
+          # the token as the other workflows send it, and the status kept for the reason. #2035 r3b: run 49861950941 got 401 three times,
+          # its HEALTH_TOKEN empty: the token is CHECK_ACCOUNTS' health_token, as gauge-requests.mjs and stray-folders.yml read it
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=000
           for wait in 0 30 90; do sleep $wait
             code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
@@ -372,7 +375,9 @@ jobs:
         name: The build step's route now (should use, because)
         env:
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${{ matrix.g }}.json')).get('priority') == 'P1' else '')")
           python3 tools/pm-run/triage.py route health.json build "$code" $urgent | tee r.txt
@@ -465,9 +470,11 @@ jobs:
         name: The plan step's route now (should use, because), recorded on each ticket
         env:
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           P=plans/p${{ matrix.p }}.json
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('$P')).get('urgent') else '')")
           python3 tools/pm-run/triage.py route health.json plan "$code" $urgent | tee r.txt
