@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1510-261214020003)",
    "id": 1510,
-   "record": {
-    "kind": "start",
-    "body": "Scope gate: ADR check for joblate:mail_sync flapping alarm",
-    "role": "PM task call"
-   },
-   "n": 13070,
-   "at": "2026-12-14T02:00:57Z"
-  },
-  {
-   "session": "PM task call (1510-261214020003)",
-   "id": 1510,
    "goal": "Keep the Mailboxes in Pulse job (mail_sync, decisions/0172 \u00a74.7) running on its 5-minute pace so connected mailboxes reach Pulse; an alarm that keeps flapping is a ticket per decisions/0171 \u00a77 note (2026-12-10, #743). Indirect link (R5): not live harm by 0171 \u00a77's duty rule; no Launch Checklist item names mailboxes (0181).",
    "n": 13071,
    "at": "2026-12-14T02:01:10Z"
@@ -4437,7 +4426,23 @@
    },
    "n": 13469,
    "at": "2026-12-16T14:18:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
+   "new": {
+    "gauge": "area:scheduler",
+    "what": "When Claude's subscription refuses a call (UsageMeter::hold), every task call of every kind waits (UsageMeter::capacityWhy ignores the kind), so no agent work moves: 0 calls 11:32-14:30 UTC 2026-12-16 with 166 Building tickets ready. Jason, 2026-12-16: 'If sessions are required, but not available how do we keep working on non-session required work?' Build: (1) while the hold is in force, a call ki",
+    "why": "Jason's direction of 2026-12-16 (CEO session): work that needs no session keeps moving while the subscription is held; the prepaid API credit (12.92 + 15.89 promotional, expiring 2026-12-27) sits unused.",
+    "source": "",
+    "goal": "Live harm: all agent work stops while Claude's subscription usage is held",
+    "goal_words": "Live harm: all agent work stops while Claude's subscription usage is held",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "On live, with the usage hold set, a PM or ADR-check step on a ready ticket is sent by Batch and its answer applied; apply and verify calls show Delayed with the reset time; a Batch spend-limit refusal shows one hold line, not repeated incidents; tested with the hold set on staging."
+   },
+   "n": 13470,
+   "at": "2026-12-16T14:39:53Z"
   }
  ],
- "last_n": 13469
+ "last_n": 13470
 }
