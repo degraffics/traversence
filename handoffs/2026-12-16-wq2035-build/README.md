@@ -83,6 +83,18 @@ PRs #2372, #2374, #2376, #2380. The deliver run after the token fix (49863476884
 Tests: ticket-guard 34/34, spawn_paths, meta-loop 63, guard-tests 4/4, deciding-pm r1 21, r2 22, r3 39, team-flow-db and
 team-tier4-data-db (its accept check now expects no review ticket). The e2e chain test fails the same 7 checks as live alone does.
 
+## Next release (3c): the deciding PM owns Confirmation for every ticket (the CEO, 2026-12-16 18:59 and 19:17 UTC)
+
+0. **Confirmation owner.** A session can't set Done; only the site's verify call closes a ticket. With `pm_task_calls` off, that call
+   runs only for PM-delivered tickets (`TaskCall::pmDelivers`), so a ticket shipped by a session (#2029 now; #2032 and #2034 once their
+   events happen) sits in Confirmation for good. The deciding PM closes ANY ticket to Done once it has a live release (Live plus the byte
+   check) and a passing verifier record (role verifier, e.g. move 13977). Put it on the drain beside `DecidingPm::joins`, on the events,
+   with no timer (R38). A verify that waits on an event is recorded as a condition on the ticket, never as a stall. Tests: happy path,
+   no verifier record, a failing verify, a release not yet live, and Undo.
+1. TeamRunner's $0 stage steps stay on until #186 shows the queue's true state; then the CEO decides.
+2. #199's send: the deliver run's zip lived only on its runner, so deliver run 49882474355 (`tickets=199`) builds it again; read its
+   records on #199 and #2035. Then start the next deliver run (groups 1), one at a time: two runs that both carry faq.md block each other.
+
 ## Release 3 (the original list, kept)
 
 1. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/`): a guard's trip is a
