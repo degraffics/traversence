@@ -1,0 +1,39 @@
+{
+    "id": 633,
+    "title": "The deciding PM, release 3e (#2035): a pre-build sketch step confirmed by its recorded mockup; a delivered ticket left at Planning goes to Confirmation for its ",
+    "why": "Item 0 of the CEO's 3e brief: #113 stayed open after #629 (confirm by records) went live. Live record 26613 (21:45 UTC): 'its verifier passed it (record 26589) and release #617 is Live and byte-checked; it closes once its 1 open step is confirmed': step 151, the Public UI/UX Designers' pre-build 'Draw the flow screen by screen ... before it's built', which nobody confirms after the build though its mockups were recorded. #199 (#628) and #284 (#620), built and sent by deliver runs, sat at Planning: the system's stage moves start at Building and a verify call is refused before Implementation (#369), so no verify started and nothing could confirm them. (1) DecidingPm::sketchSteps: an open pre-build sketch step is confirmed by the ticket's latest recorded mockup once its release is Live (not a step whose confirm asks a Tier 4 review; not without a mockup), said on the ticket with its evidence. (2) DecidingPm::deliveredLive / advanceDelivered: a PM-delivered ticket at Planning whose own release went Live after its delivery and is byte-checked moves to Confirmation (its History and a note, with Undo via queue.py pm <id> unconfirm, never moved again on that release) and its verify starts (TaskCall::onLive), on the byte check's event (onRecord) with the drain's joins() as backstop. (3) The FAQ's 'Who closes a ticket' entry says both.",
+    "proposals": "",
+    "zip": "deciding-pm-2035-r3e.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DecidingPm.php": {
+            "sha": "43dc4f14803781d49ee75f9071712366eccaffb974b29807674c37e53413cd69",
+            "size": 61640,
+            "live_was": "4175f01ba7cee4c5655e3e2477d16cc0e122299d8fffd637cfe9a2840823e0cd"
+        },
+        "app/ui/faq/030-the-directory-get-local/0710-i-m-on-the-traversence-team-who-closes-a-ticket-once-its-cha.md": {
+            "sha": "f35006fabc90f02026195aac6016de71d1cdf88a1b5e77650477ef8352dfd46c",
+            "size": 2143,
+            "live_was": "eb0b0c51b7707fe34bbeffce3d6af6c59ed45f78f1566102e754dafb60614823"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T22:50:33+00:00",
+            "by": 0,
+            "msg": "Uploaded deciding-pm-2035-r3e.zip: 2 files."
+        }
+    ]
+}
