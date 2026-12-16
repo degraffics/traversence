@@ -253,3 +253,29 @@ for every PM join and close, waited 45 minutes. Machinery, for the session manag
   ticket's next steps, and a guard line that starts steps can feed the loop it is guarding against.
 - The resend fast path reuses the withdrawn release's before look: a change to how the look reads a page (design-rules.mjs) makes before
   and after unequal until a fresh before look is taken (#612). A zip with the same bytes as a withdrawn one is "already in": change release.json.
+
+## Release 3f (built): always on — the PM's runs start on events; the drain's own slot; the session help request; queue truth
+
+Builder session_01CXLi5jMrSpMt5DHWggtSNt, on the CEO's 3f brief (Jason's moves 13497, 13860, 14087: "Have the PM agent always on so it
+always moves the queue along"). Agents aren't sessions: the runs are pm-run.yml, site-dispatched; a session is only an escalation.
+- **Site** (`pm-always-on-2035-r3f.zip`, PR #2414): `DecidingPm::kick()` asks repository_dispatch pm-run (AuditClock::askGitHub) for the
+  next work (`work()`: untriaged open tickets → triage, batches 0; else Do tickets not delivered → deliver, groups 1, triage.py's dispatch
+  order) unless a run is queued or running (`AuditClock::active('pm-run.yml')`, GitHub's own list, leaving out the run whose outcome it
+  reads; the run state in search_index_state `deciding_pm_run` as the fallback). Events: a run's outcome on #2035 (`onRecord` → `outcome()`),
+  a new ticket (`QueueTruth::onNew`), Critical (`QueueTruth::set`), expedite, "Escalation done" (any record). Backstop: `resume()` on the
+  drain when no ask or outcome came in PmCommand::BACKSTOP_MINUTES. Capacity short → a WAIT on #2035; `rerun()` asks again once it frees.
+  A run that ended with the same work waiting unchanged trips `guard:pm:spin` (FlowGuard, COO lane, one cause ticket) and no run is asked
+  for that same work until it changes (no count); the change settles it.
+  `liveVerify()`: a release's byte check (ReleaseWatch's outcome record) starts the verify for ANY ticket the release names (moved to
+  Confirmation, a session's left-over name cleared, with Undo `queue.py pm <id> unconfirm`); `liveVerifies()` is the drain's backstop,
+  one at a time while no PM task call is out. `TaskCall::onLive($pm)`. `helpRequest()`: a PM record "route: session, because …" opens ONE
+  help request on the ticket ("Waiting on a session", the CEO's lane), never a ticket; `choose()` names in-run calls `agent`.
+  `Dispatcher::FIRST` = queue_drain_tick: it takes Fast's first slot (team_tick 40 s + batch_tick 45 s starved it at 23:00 and 23:15).
+  Queue truth: `QueueTruth::condition` reads `rel_live` (the zip Live, or the newest Live release whose release.json named the ticket and
+  no named zip still on its way: control-console's tv_cb_wq_records) as "Waiting on its verify", never "going live"; `settle()`: a row
+  with the stalled flag is "Stalled", never "In progress", and its chip is dropped. #2033 was already Done on live (23:33 UTC).
+- **Docs:** pm-run.yml records an outcome on #2035 when a run takes nothing or its read fails (the chain never stops silently), accepts
+  the `agent` route; triage.py route tuple and the deliver brief's escalation line; tests `deciding_pm_r3f_db.php` 38/38 (the four end-to-end
+  cases: a run ending starts the next, a capacity wait resumes, a run that changes nothing trips the guard, Live starts its verify),
+  r1/r2/r3/r3c/r3d/r3e pass (r3's route words and r3e's "not the PM's" case updated for 3f), dispatch r1 48/48 (the drain first),
+  test_triage 18.
