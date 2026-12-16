@@ -2,61 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/OutsideServices.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gduGmAciR6eszszvV",
-   "why": "#748 \u00b7 #748-public-lock",
-   "since": "2026-12-16T18:09:24Z",
-   "expires": "2026-12-16T22:09:24Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "website/faq.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gduGmAciR6eszszvV",
-   "why": "release public-lock-748.zip",
-   "since": "2026-12-16T18:09:56Z",
-   "expires": "2026-12-16T22:09:56Z",
-   "release": "public-lock-748.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/KindCheckout.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49866194075, group 000)",
-   "why": "#252 \u00b7 Seat/date oversell lock, client payment lock and ledger-kept, return once",
-   "since": "2026-12-16T18:19:59Z",
-   "expires": "2026-12-16T22:19:59Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/MarketCheckout.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49866194075, group 000)",
-   "why": "#252 \u00b7 Seat/date oversell lock, client payment lock and ledger-kept, return once",
-   "since": "2026-12-16T18:20:02Z",
-   "expires": "2026-12-16T22:20:02Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "faq.md",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49866194075, group 000)",
-   "why": "#252 \u00b7 faq entry",
-   "since": "2026-12-16T18:20:06Z",
-   "expires": "2026-12-16T22:20:06Z",
-   "release": "",
-   "callers": {}
-  },
-  {
    "path": "app/lib/FounderMail.php",
    "functions": [],
    "kind": "change",
@@ -7295,9 +7240,80 @@
    "expires": "2026-12-17T02:02:40Z",
    "release": "faq-entries-2035-r3d2b.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49919170511, group 000)",
+   "why": "#735 \u00b7 #735: Working needs a live worker inside its stall time; hold text recomputed; one stall flag per period",
+   "since": "2026-12-16T22:26:53Z",
+   "expires": "2026-12-17T02:26:53Z",
+   "release": "",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/OutsideServices.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5gduGmAciR6eszszvV",
+   "why": "#748 \u00b7 #748-public-lock",
+   "since": "2026-12-16T18:09:24Z",
+   "expires": "2026-12-16T22:09:24Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2026-12-16T22:26:53Z"
+  },
+  {
+   "path": "website/faq.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5gduGmAciR6eszszvV",
+   "why": "release public-lock-748.zip",
+   "since": "2026-12-16T18:09:56Z",
+   "expires": "2026-12-16T22:09:56Z",
+   "release": "public-lock-748.zip",
+   "callers": {},
+   "lapsed": "2026-12-16T22:26:53Z"
+  },
+  {
+   "path": "app/lib/KindCheckout.php",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49866194075, group 000)",
+   "why": "#252 \u00b7 Seat/date oversell lock, client payment lock and ledger-kept, return once",
+   "since": "2026-12-16T18:19:59Z",
+   "expires": "2026-12-16T22:19:59Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2026-12-16T22:26:53Z"
+  },
+  {
+   "path": "app/lib/MarketCheckout.php",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49866194075, group 000)",
+   "why": "#252 \u00b7 Seat/date oversell lock, client payment lock and ledger-kept, return once",
+   "since": "2026-12-16T18:20:02Z",
+   "expires": "2026-12-16T22:20:02Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2026-12-16T22:26:53Z"
+  },
+  {
+   "path": "faq.md",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49866194075, group 000)",
+   "why": "#252 \u00b7 faq entry",
+   "since": "2026-12-16T18:20:06Z",
+   "expires": "2026-12-16T22:20:06Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2026-12-16T22:26:53Z"
+  },
   {
    "path": "website/api/health.php",
    "functions": [],
@@ -8000,76 +8016,6 @@
    "release": "g24-data-6.zip",
    "callers": {},
    "lapsed": "2026-12-11T01:29:40Z"
-  },
-  {
-   "path": "app/lib/Preflight.php",
-   "functions": [
-    "(top)",
-    "supabase"
-   ],
-   "kind": "change",
-   "session": "PM task call (220-261210175210)",
-   "why": "release release-220-vector-behind.zip",
-   "since": "2026-12-10T17:54:21Z",
-   "expires": "2026-12-10T21:54:21Z",
-   "release": "release-220-vector-behind.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T22:06:42Z"
-  },
-  {
-   "path": "app/lib/Vectors.php",
-   "functions": [
-    "embed",
-    "tick"
-   ],
-   "kind": "change",
-   "session": "PM task call (220-261210175210)",
-   "why": "release release-220-vector-behind.zip",
-   "since": "2026-12-10T17:54:21Z",
-   "expires": "2026-12-10T21:54:21Z",
-   "release": "release-220-vector-behind.zip",
-   "callers": {
-    "tick": [
-     "app/scripts/vectors_tick.php"
-    ]
-   },
-   "lapsed": "2026-12-10T22:06:42Z"
-  },
-  {
-   "path": "app/lib/ControlAlarms.php",
-   "functions": [],
-   "kind": "add",
-   "session": "PM task call (220-261210175210)",
-   "why": "release release-220-vector-behind.zip",
-   "since": "2026-12-10T17:54:21Z",
-   "expires": "2026-12-10T21:54:21Z",
-   "release": "release-220-vector-behind.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T22:06:42Z"
-  },
-  {
-   "path": "app/lib/PaidLedger.php",
-   "functions": [],
-   "kind": "add",
-   "session": "6-261210170503",
-   "why": "release paid-ledger-6.zip",
-   "since": "2026-12-10T17:06:33Z",
-   "expires": "2026-12-10T21:06:33Z",
-   "release": "paid-ledger-6.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T21:33:31Z"
-  },
-  {
-   "path": "app/admin/operations-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "6-261210170503",
-   "why": "release paid-ledger-6.zip",
-   "since": "2026-12-10T17:06:33Z",
-   "expires": "2026-12-10T21:06:33Z",
-   "release": "paid-ledger-6.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T21:33:31Z"
   }
  ]
 }
