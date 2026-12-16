@@ -1,0 +1,39 @@
+{
+    "id": 606,
+    "title": "Batch lane: cached shared files, the first job first, model and effort by kind",
+    "why": "Ticket #2034 (Jason, 2026-12-16, move 13477: 'Stack prompt caching, model routing, effort tuning, and context/tool hygiene on top of the Message Batches API's 50% discount'; decisions/0183 §4.6). BatchRun::build cached only the jobs' system prompt; each job's attached files came after its question, so no two jobs shared them. Now a job's files go first, each its own block, its question last; the system and the files carry a cache marker only when another job in the file shares them (1 hour when 3+ share a prefix of ~512+ tokens), so a prefix no one reads back pays no write premium. A fan-out waits for the first answer: a group sharing a 1-hour prefix sends its first job now (ledger path '<file>#lead', answers in <name>-lead/) and the rest once it ends (followLead, from tick; '#rest', the lead's exact prefix, within what the file was allowed less the lead's cost); jobs sharing nothing go at once. A job's kind (classify, check: Haiku 5.5 low; review, draft: Sonnet 5.5 low; hard: Opus 5.5 medium) gives its model, effort and output limit; its own choices win. A file named twice is sent once. cost() prices 1-hour writes at 2x (finish() passes them in #2032's release, by agreement with its builder); cacheShare() gives the hit rate and cost per answer for the cost record. fastDraft's estimate reads the blocks (chars()). No data changed, no migration, no setting, no page. Tests: tools/batch-tests/batchrun_cache_test.php 34 pass (live fails); batchrun_limit 20, batchrun_run 24, chain 18 pass; batchrun_test, fastlane, draftcheck and the e2e chain fail only what live already fails. Before: 283 batches, 468 answers, $0.1081 an answer, 0.3% of input from the cache.",
+    "proposals": "",
+    "zip": "batch-cache-2034.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "6c7d5f50665df034043915d630220d95950af14d531a0d4a58b04d860742fd22",
+            "size": 539332,
+            "live_was": "4314db07c03860b24798a877799f59698dcd9f9e631f51d25951ad584d4cb55a"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "974a353bd1ccbd6330d6b401a0f8d018782fbbfda1f6f21d90c3f3e485bae6b7",
+            "size": 53991,
+            "live_was": "50cba2ce5c046324489ee22a2c13331e8c7907d947d4c7001268ea1baba8cdd5"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T16:02:31+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-cache-2034.zip: 2 files."
+        }
+    ]
+}
