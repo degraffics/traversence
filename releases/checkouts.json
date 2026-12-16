@@ -4,15 +4,25 @@
   {
    "path": "app/lib/TaskCall.php",
    "functions": [
+    "forStall",
+    "onHeld",
     "start"
    ],
    "kind": "change",
    "session": "session_01CXLi5h92xuQr6ZNh1oyPSn",
    "why": "#2035 \u00b7 #2035 r3: a delivered ticket's call lane by DecidingPm::route, its because recorded",
    "since": "2026-12-16T17:09:43Z",
-   "expires": "2026-12-16T21:09:43Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-16T21:20:40Z",
+   "release": "deciding-pm-2035-r3.zip",
+   "callers": {
+    "forStall": [
+     "app/lib/QueueDispatch.php",
+     "app/lib/TeamRunner.php"
+    ],
+    "onHeld": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
   },
   {
    "path": "app/lib/DecidingPm.php",
@@ -21,9 +31,16 @@
    "session": "session_01CXLi5h92xuQr6ZNh1oyPSn",
    "why": "#2035 \u00b7 #2035 r3: route by should-use-because, plan step, no dropped joins",
    "since": "2026-12-16T17:19:00Z",
-   "expires": "2026-12-16T21:19:00Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-16T21:20:40Z",
+   "release": "deciding-pm-2035-r3.zip",
+   "callers": {
+    "capacity": [
+     "website/api/health.php"
+    ],
+    "resume": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
   },
   {
    "path": "website/api/health.php",
@@ -34,6 +51,17 @@
    "since": "2026-12-16T17:19:03Z",
    "expires": "2026-12-16T21:19:03Z",
    "release": "",
+   "callers": {}
+  },
+  {
+   "path": "website/api/health.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5h92xuQr6ZNh1oyPSn",
+   "why": "release deciding-pm-2035-r3.zip",
+   "since": "2026-12-16T17:20:40Z",
+   "expires": "2026-12-16T21:20:40Z",
+   "release": "deciding-pm-2035-r3.zip",
    "callers": {}
   }
  ],
