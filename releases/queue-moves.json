@@ -4661,6 +4661,13 @@
    "done_when": "ClientOrders::recordPayment (app/lib/ClientOrders.php:2184) takes the tv-pay-<oid> lock as lines 937/1721/1774 do; its dedupe key is no longer the minute-bucket hash of cents|method|ref: the same submission twice posts once, two identical real payments entered separately are both kept; the card path (:1735-1744) writes its order_ledger row even if received() throws; a duplicate-webhook/double-submit sandbox test (tools/money-review-tests/client-payment-once.php, staging, QuickBooks sandbox only, R29) passes; re-checks of ClientOrders.php:2184-2194, :2193,2194,2202 and :1735,1738,1744 find the defects gone",
    "n": 13908,
    "at": "2026-12-16T17:55:49Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49863476884, plan 000)",
+   "id": 759,
+   "scope": "app/lib/ClientOrders.php, app/lib/Orders.php, tools/money-review-tests/client-payment-once.php",
+   "n": 13909,
+   "at": "2026-12-16T17:55:51Z"
   }
  ],
  "last_n": 13873
