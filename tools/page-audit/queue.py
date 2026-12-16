@@ -54,6 +54,9 @@ No release per move. New work is a ticket first.
                                                                         # (each Consolidated into it in the same move; one in flight is kept)
     python3 tools/page-audit/queue.py apply-review <ticket> <plan.json> # #618 release 2: the reviewed apply (its plan on main, by its sha1;
                                                                         # safe twice); undo-review <ticket> <key> is its Undo
+    python3 tools/page-audit/queue.py clean 2030                       # #2030: the Work queue's cleanup (guard-rail tickets into the ticket they
+                                                                        # name, the Unstick/privacy loop into its real ticket, the empty proving
+                                                                        # set's hold lifted); run again, it goes on; Undo: undo-review 2030 clean-2030
     python3 tools/page-audit/queue.py switch 1126 open|undo|front-off|front-on
                                                                         # #1126 r2 (g): the switch, one move with one Undo, flipped by the CEO: open
                                                                         # empties releases/proving-set.json (its list kept under "was") and, in the
@@ -305,6 +308,10 @@ def move_of(a):
         if r.returncode != 0:
             raise SystemExit('The plan isn\'t on main yet: merge it first (the site reads it from main).')
         m['apply_review'] = {'path': path, 'sha1': hashlib.sha1(r.stdout).hexdigest()}
+    elif a.cmd == 'clean':   # #2030: the Work queue's cleanup, one move with one Undo (undo-review 2030 clean-2030); run again, it goes on
+        if (a.id or '').lstrip('#') != '2030':
+            raise SystemExit('queue.py clean 2030')
+        m['clean_queue'] = 2030
     elif a.cmd == 'undo-review':
         if not re.fullmatch(r'[a-z0-9-]{3,40}', a.arg or ''):
             raise SystemExit('Name the apply to undo by its key (e.g. 618-r2).')
@@ -435,7 +442,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct', 'switch'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
