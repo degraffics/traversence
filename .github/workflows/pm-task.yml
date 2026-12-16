@@ -9,30 +9,15 @@ concurrency:
 permissions: {}
 jobs:
   gate:
-    # The proving set (Jason, 2026-12-11; #1136): while releases/proving-set.json lists tickets, a call runs only for one of them.
-    # No Claude session starts otherwise. An empty list or no file lets every call through. Undo: empty the list.
-    # A Critical ticket's call always runs (#1126; the Founder's ruling, move 10376): the site sends client_payload.critical.
+    # The proving set's gate is retired (Jason, 2026-12-16 ~15:25 UTC, #2035 move 13497: "remove the proving set so it doesn't gate our
+    # work any more"): every call runs. The job stays so task.needs keeps its shape; releases/proving-set.json is kept on record, unread.
+    # Undo: put back this job's earlier step from git history (git log -p .github/workflows/pm-task.yml).
     runs-on: ubuntu-latest
     outputs:
       ok: ${{ steps.g.outputs.ok }}
     steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout: releases/proving-set.json
-          sparse-checkout-cone-mode: false
       - id: g
-        env:
-          TICKET: ${{ github.event.client_payload.ticket }}
-          CRITICAL: ${{ github.event.client_payload.critical }}
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-          try: ids = [int(i) for i in json.load(open('releases/proving-set.json')).get('tickets', [])]
-          except Exception: ids = []
-          t = os.environ.get('TICKET', '').strip().lstrip('#')
-          crit = os.environ.get('CRITICAL', '').strip().lower() == 'true'   # #1126: a Critical ticket's call always runs (move 10376)
-          print('ok=' + ('true' if crit or not ids or (t.isdigit() and int(t) in ids) else 'false'))
-          PY
+        run: echo "ok=true" >> "$GITHUB_OUTPUT"
   task:
     needs: gate
     if: needs.gate.outputs.ok == 'true'

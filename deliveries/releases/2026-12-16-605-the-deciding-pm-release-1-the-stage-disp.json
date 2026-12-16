@@ -1,0 +1,128 @@
+{
+    "id": 605,
+    "title": "The deciding PM, release 1: the stage-dispatched task calls switched off with one Undo, and the PM's triage verdicts recorded on their tickets",
+    "why": "Ticket #2035 (Jason's rulings of 2026-12-16, queue move 13497): the PM rebuilt as one deciding agent; 'the rigid stage-dispatch rules are retired, kept on record, not deleted'. Site half of release 1 (Part 1 of the one-week trial, triage). (1) A new queue move, deciding_pm (queue.py pm 2035 on|undo; GaugeTasks::fromGit, refused from a task call): DecidingPm::flip turns the switch pm_task_calls off, keeping its state before in control_queue_apply (pm-2035-N), so TaskCall::on is false and no stage call (scope, approve, mockup, design-review, apply, verify, collect, release-review) starts; the code stays. Undo: queue.py pm 2035 undo puts the switch back as it stood (state, share, kill, note). Nothing changes on release: the move is sent after Live. (2) QueueReview::apply's plan may carry 'notes': each ticket's triage verdict recorded on it as the Project Manager's decision (DecidingPm::note: a quiet record, no Team step, PM event or task call from it), once per plan key (safe twice), counted in the apply's words; the reviewed apply's own copy first, merge, retire-as-History and Undo (queue.py undo-review) are unchanged. The PM's runs are .github/workflows/pm-run.yml in the docs repository (tools/pm-run/triage.py), which also retires the proving set's gate (pm-task.yml; Jason ~15:25 UTC). FAQ: a staff entry on how the PM decides now. No migration, no new table, no new setting, no page changes. Tests: tools/deciding-pm-tests/deciding_pm_db.php (21 pass), queue-review-tests apply (all pass) and clean-2030 (31 pass), the chain test (18 pass); corrections and needs-founder fail the same lines on the live copy as on this build.",
+    "proposals": "",
+    "zip": "deciding-pm-2035.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-16 15:46:30",
+    "staged_at": "2026-12-16 15:46:33",
+    "vetted_at": "2026-12-16 15:49:40",
+    "live_at": "2026-12-16 15:49:40",
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "4314db07c03860b24798a877799f59698dcd9f9e631f51d25951ad584d4cb55a",
+            "size": 538014,
+            "live_was": "86e29f33693e98aa293e5ab125d538580616ded1e76b68b64874d19e5a1aafe6",
+            "existed": true,
+            "old_sha": "86e29f33693e98aa293e5ab125d538580616ded1e76b68b64874d19e5a1aafe6"
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "52d7165b018be3bb9d7fed28a3049c091cf560a1a14098693a9cdf0a4d47b009",
+            "size": 124190,
+            "live_was": "a51bfe899b1ea194f8f66c831a12b96cca5caf42887af9b98cdf93936d5bcdc1",
+            "existed": true,
+            "old_sha": "a51bfe899b1ea194f8f66c831a12b96cca5caf42887af9b98cdf93936d5bcdc1"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "5a4a1c009852b9a53ddb74b4562cd98ea0d29eb725440ebec597167f48f96261",
+            "size": 7510,
+            "live_was": null,
+            "existed": false
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "a625028de07065dd82f2ae0e6b5d5f773dc1e1e19f38cc1806483045f11e182d",
+            "size": 106708,
+            "live_was": "e49deec76393c8db1cd86311e4b719dc03a5a9c528d1102ea1de5df051a4a41e",
+            "existed": true,
+            "old_sha": "e49deec76393c8db1cd86311e4b719dc03a5a9c528d1102ea1de5df051a4a41e"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-16T15:49:44+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "3 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-16T15:41:51+00:00",
+            "by": 0,
+            "msg": "Uploaded deciding-pm-2035.zip: 4 files."
+        },
+        {
+            "at": "2026-12-16T15:41:52+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/deciding-pm-2035.zip (git 5a654048b3)."
+        },
+        {
+            "at": "2026-12-16T15:41:53+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-16T15:43:07+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 15:41 UTC: https://github.com/degraffics/traversence/actions/runs/49836090152."
+        },
+        {
+            "at": "2026-12-16T15:46:30+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-16T15:46:33+00:00",
+            "by": 0,
+            "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T15:46:37+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-16T15:49:40+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-16T15:49:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-16T15:49:40+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-16T15:49:43+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

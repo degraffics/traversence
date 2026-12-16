@@ -1,0 +1,229 @@
+name: PM run (the deciding PM)
+# #2035 (Jason's rulings of 2026-12-16, queue move 13497): ONE PM run works the queue, in place of the stage-dispatched task calls
+# (switched off on the site by queue.py pm 2035 on; Undo: queue.py pm 2035 undo). Release 1 is Part 1 of the one-week trial, triage:
+#   read      the open queue once, as the test Executive (live-read's queue-review export: words, fields, History), in batches of like tickets
+#   triage    the Project Manager gives each ticket one verdict: Do (grouped, prioritised, scope and Done when checked, its team), Merge,
+#             Close, Done (a cited release) or Tier 5 (tools/pm-run/triage.py's brief); a batch whose verdicts fail their check is left
+#             for the next run
+#   review    the executive over each lane spot-checks a sample of the closing verdicts (a judging role, its own call): a disagreement
+#             keeps the ticket open
+#   apply     ONE reviewed apply on the site (QueueReview::apply: a copy of the tables first; merged, retired as History, kept, each verdict
+#             recorded on its ticket), the run's files on main under research/ai-results/2035-triage/, its line and cost on #2035.
+#             Undo: queue.py undo-review 2035 triage-2035-<run id>
+# A ticket a run decided is skipped by the next (its verdicts on main). Started by hand or by the CEO (Run workflow, or the API's
+# workflow dispatch); the site may send repository_dispatch pm-run later (Part 2).
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: 'Tickets per PM call'
+        default: '30'
+      batches:
+        description: 'How many batches this run takes (0: every open ticket not yet triaged)'
+        default: '2'
+      per_lane:
+        description: 'Closing verdicts each lane''s executive spot-checks'
+        default: '4'
+  repository_dispatch:
+    types: [pm-run]
+concurrency:
+  group: pm-run
+  cancel-in-progress: false
+permissions: {}
+env:
+  SIZE: ${{ github.event.inputs.size || github.event.client_payload.size || '30' }}
+  BATCHES: ${{ github.event.inputs.batches || github.event.client_payload.batches || '2' }}
+  PER_LANE: ${{ github.event.inputs.per_lane || github.event.client_payload.per_lane || '4' }}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.b.outputs.matrix }}
+      n: ${{ steps.b.outputs.n }}
+      tickets: ${{ steps.b.outputs.tickets }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: The open queue, read once as the test Executive (read-only)
+        env:
+          SITE: https://traversence.com
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          READ: queue-review
+          OUT: live-read
+        run: |
+          bash tools/page-audit/pw-install.sh
+          for wait in 0 60 180; do
+            sleep $wait
+            if node tools/page-audit/live-read.mjs; then exit 0; fi
+            echo "::warning::the live read didn't reach the site; trying again after a wait"
+          done
+          exit 1
+      - id: b
+        name: Batches of like tickets, those not yet triaged
+        run: python3 tools/pm-run/triage.py batches live-read/queue.json --out batches --size "$SIZE" --max "$BATCHES" --done research/ai-results/2035-triage >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batches
+          path: batches/
+          retention-days: 3
+  triage:
+    needs: read
+    if: needs.read.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        b: ${{ fromJSON(needs.read.outputs.matrix) }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: degraffics/traverse-3way-sync
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: traverse-3way-sync
+          sparse-checkout: |
+            sync-app
+            sync-storage
+      - uses: actions/download-artifact@v4
+        with:
+          name: batches
+          path: batches
+      - id: brief
+        run: |
+          mkdir -p verdicts
+          { echo 'text<<EOF_BRIEF_2035'; python3 tools/pm-run/triage.py brief batches/b${{ matrix.b }}.json verdicts/b${{ matrix.b }}.json; echo 'EOF_BRIEF_2035'; } >> "$GITHUB_OUTPUT"
+      - id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ steps.brief.outputs.text }}
+          claude_args: --max-turns 80 --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/pm-run/triage.py:*)"
+      - name: The verdicts' check (a batch that fails is left for the next run)
+        if: always()
+        run: |
+          python3 tools/pm-run/triage.py check batches/b${{ matrix.b }}.json verdicts/b${{ matrix.b }}.json
+          python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//' > verdicts/b${{ matrix.b }}.cost
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdicts-${{ matrix.b }}
+          path: verdicts/
+          retention-days: 3
+  review:
+    needs: [read, triage]
+    if: always() && needs.read.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: degraffics/traverse-3way-sync
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: traverse-3way-sync
+          sparse-checkout: |
+            sync-app
+            sync-storage
+      - uses: actions/download-artifact@v4
+        with:
+          name: batches
+          path: batches
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verdicts-*
+          path: verdicts
+          merge-multiple: true
+      - id: s
+        run: |
+          mkdir -p review
+          python3 tools/pm-run/triage.py sample batches verdicts --out review/sample.json --per-lane "$PER_LANE" >> "$GITHUB_OUTPUT"
+          { echo 'text<<EOF_REVIEW_2035'; python3 tools/pm-run/triage.py review-brief review/sample.json review/review.json; echo 'EOF_REVIEW_2035'; } >> "$GITHUB_OUTPUT"
+      - id: claude
+        if: steps.s.outputs.n != '0'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ steps.s.outputs.text }}
+          claude_args: --max-turns 50 --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/pm-run/triage.py:*)"
+      - name: The review's check
+        run: |
+          if [ "${{ steps.s.outputs.n }}" = "0" ]; then echo '{"reviews": []}' > review/review.json; fi
+          python3 tools/pm-run/triage.py check-review review/sample.json review/review.json
+          python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//' > review/review.cost
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: review/
+          retention-days: 3
+  apply:
+    needs: [read, triage, review]
+    if: always() && needs.read.outputs.n != '0' && needs.review.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write          # asks queue-ping.yml at once: a push with this token starts no workflow (R38)
+    env:
+      QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+      KEY: triage-2035-${{ github.run_id }}
+      RUN: research/ai-results/2035-triage/run-${{ github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: |
+          git config --global user.name "PM run"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: actions/download-artifact@v4
+        with:
+          name: batches
+          path: batches
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verdicts-*
+          path: verdicts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: review
+          path: review
+      - name: The run's review move on #2035, the plan, the run's files on main, the apply
+        run: |
+          cost=$(cat verdicts/*.cost review/review.cost 2>/dev/null | awk '{s+=$1} END {printf "%.2f", s}')
+          python3 tools/pm-run/triage.py plan batches verdicts --review review/review.json --key "$KEY" --move 1 --out /tmp/probe.json --summary /tmp/probe-summary.json > /tmp/probe.txt
+          n=$(sed -n 's/^n=//p' /tmp/probe.txt); line=$(sed -n 's/^line=//p' /tmp/probe.txt)
+          if [ "${n:-0}" = "0" ]; then
+            python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }}: no batch's verdicts passed their check, so nothing applied; the next run takes them (cost \$$cost). https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            exit 0
+          fi
+          mv_out=$(python3 tools/page-audit/queue.py record 2035 decision --note "PM triage run ${{ github.run_id }} (the deciding PM, Part 1): $line. Verdicts, the executives' spot-check and the plan: $RUN/ on main; applied as $KEY. Undo: queue.py undo-review 2035 $KEY")
+          echo "$mv_out"; move=$(echo "$mv_out" | sed -n 's/^Move \([0-9]*\) .*/\1/p')
+          mkdir -p "$RUN"
+          python3 tools/pm-run/triage.py plan batches verdicts --review review/review.json --key "$KEY" --move "$move" --out "research/ai-results/2035-triage/apply-${{ github.run_id }}.json" --summary "$RUN/summary.json"
+          python3 - <<'PY'
+          import glob, json, os
+          run = os.environ['RUN']; out = {'tickets': []}
+          for p in sorted(glob.glob('verdicts/b*.json')):
+              b = 'batches/' + os.path.basename(p)
+              if os.path.exists(b) and __import__('subprocess').run(['python3', 'tools/pm-run/triage.py', 'check', b, p], capture_output=True).returncode == 0:
+                  out['tickets'] += json.load(open(p))['tickets']
+          json.dump(out, open(run + '/verdicts.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+          cp review/review.json review/sample.json "$RUN/"
+          git add research/ai-results/2035-triage
+          git commit -q -m "PM triage run ${{ github.run_id }} (#2035): $line"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 3)); done
+          python3 tools/page-audit/queue.py apply-review 2035 "research/ai-results/2035-triage/apply-${{ github.run_id }}.json"
+          python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }} sent to the site as $KEY: $line; cost \$$cost (the PM's and the executives' calls). Tier 5 for the CEO: $(python3 -c "import json; print(', '.join('#%d' % t['id'] for t in json.load(open('$RUN/summary.json'))['tier5']) or 'none')"). Undo: queue.py undo-review 2035 $KEY"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || echo "::warning::queue-ping not asked; its 10-minute run applies the moves"
