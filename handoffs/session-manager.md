@@ -586,7 +586,7 @@ steps 2–7 (#130–#147).
        is built from it (then queued: W14's five step states, the letter template, the registry-number field and a
        one-look task, a SAM.gov reader, the aggregator's PaidOverride need). Fold queue 3a's monthly manual exports in
        as a step if he agrees.
-     - `GITHUB_SYNC_TOKEN` renewed by Jason 2026-12-16 (read-only: Actions, Contents, Metadata on both repos); expires Dec 16, 2027: renew at https://github.com/settings/tokens. (`HF_TOKEN` and
+     - `GITHUB_SYNC_TOKEN` renewed by Jason 2026-12-16 (both repos; Actions and Contents read and write, Metadata read: ReleaseWatch needs Actions write to start the 3-way sync, a read-only token stopped syncs 17:55-19:10 UTC); expires Dec 16, 2027: renew at https://github.com/settings/tokens. (`HF_TOKEN` and
        `BRAVE_API_KEY` are set on Railway.)
      **Visual fixes** (Jason, 2026-11-17: "add to visual fixes queue"):
      - **Discovery's hero doesn't follow the process already decided** (Jason, 2026-11-17: "when I click regions it
