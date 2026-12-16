@@ -36,7 +36,7 @@ Migrations (decisions/0162): one that changes rows (UPDATE, DELETE, TRUNCATE, a 
 "data_reason" (a sentence); a drop (R08) passes only when release.json names it under "removes" ("table t", "column t.c",
 "index t.i"): the site then checks it's a recorded leftover of a rolled-back release, and copies the table first.
 """
-import argparse, difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, difflib, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit  # noqa: E402
@@ -406,6 +406,12 @@ def main():
                     if not n.endswith('/'):
                         for nm in named(n, z.read(n).decode('utf-8', 'replace')):
                             have.setdefault(nm, []).append(n)
+            # the FAQ's entry files already live keep a question that leaves faq.md too (#2035 r3d2b: its first part put 354 live)
+            fdir = os.path.join(a.mirror, BACK['app'], 'ui', 'faq')
+            for f in (glob.glob(os.path.join(fdir, '*', '*.md')) if os.path.isdir(fdir) else []):
+                rel = 'app/' + os.path.relpath(f, os.path.join(a.mirror, BACK['app']))
+                for nm in named(f, open(f, encoding='utf-8', errors='replace').read()):
+                    have.setdefault(nm, []).append(rel)
             moved = [(n, nm, have[nm]) for n, nm in dropped if any(o != n for o in have.get(nm, []))]
             dropped = [(n, nm) for n, nm in dropped if not any(o != n for o in have.get(nm, []))]
         with zipfile.ZipFile(a.zip) as z:
