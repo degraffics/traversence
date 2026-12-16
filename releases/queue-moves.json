@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1234-261214003502)",
-   "id": 1234,
-   "record": {
-    "kind": "end",
-    "body": "Ended with a question, no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 13067,
-   "at": "2026-12-14T00:36:08Z"
-  },
-  {
    "session": "PM task call (1324-261214003423)",
    "id": 1324,
    "record": {
@@ -4423,7 +4411,23 @@
    },
    "n": 13466,
    "at": "2026-12-16T11:32:21Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
+   "new": {
+    "gauge": "area:scheduler",
+    "what": "The 'Runs:' line on admin pages (sync-app/admin/job-line.php, tv_job_when/tv_admin_job_line) says 'not set up in cPanel' and shows a red notice for every job #1200 moved onto the one scheduler call, even when the job ran minutes ago (seen on /admin/config/releases, 2026-12-16 6:45 AM MST). It reads each job's own cPanel line from storage/job-schedules.json; #1200 removed those lines. Show 'runs fr",
+    "why": "A false alarm on a healthy job trains people to ignore real ones; it appeared on every page whose job #1200 consolidated. Follow-up to #1200 / #1126.",
+    "source": "",
+    "goal": "Live harm: false red alarm on every admin page whose job moved to the one scheduler call (#1200)",
+    "goal_words": "Live harm: false red alarm on every admin page whose job moved to the one scheduler call (#1200)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "On live, a job run by scheduler_call shows a normal 'Runs: from the one scheduler call (every minute) \u00b7 last ran \u2026' line; 'not set up in cPanel' and the red notice appear only for a job with neither its own line nor the one call; tested at 1280 and 390."
+   },
+   "n": 13467,
+   "at": "2026-12-16T14:00:31Z"
   }
  ],
- "last_n": 13466
+ "last_n": 13467
 }
