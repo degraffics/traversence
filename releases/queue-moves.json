@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1918-261216051512)",
    "id": 1918,
-   "scope": "app/lib/ControlAlarms.php, app/lib/Scheduler.php",
-   "build_brief": "Live mirror: team_tick is already PACED at 5min (Scheduler::PACED, keepPace re-times its line hourly), so the cause is not the line's pace; the alarm is ControlAlarms's joblate block (raise at last start + preset + 300 s, line 1304; clearOthers clears it on the next start), which flaps when cron misses a start or two. ControlAlarms.php (the job-lateness block of the tick): before raising joblate:<job> for a PACED job whose cron line reads at its preset, read its last 6 gaps between starts in job_runs; if only one gap exceeded the limit and the job has started since (a single missed cron), raise only after a second late gap, and put the last gaps in the alarm's detail so Done-when's cause (cron missed vs run overlong) shows. A job with no line, or a line off its preset, still raises at once. Scheduler.php::keepPace: when joblate:team_tick has been raised control_fix_tries times in a day and the line is at its preset, log a ControlLog line naming the gaps (no new cron edits). Open point for the PM: the real cause of the missed starts (shared host cron vs overlong runs) is not in the mirror; the gaps logged by this change settle it; a deeper fix is a follow-up. Test: the apply session adds a joblate case to the existing control-alarm tests under tools/ (one missed start no alarm, two raise, no-line raises at once, clears on start, not raised again for 24 h under control_fix_tries=3).",
-   "n": 13373,
-   "at": "2026-12-16T05:16:36Z"
-  },
-  {
-   "session": "PM task call (1918-261216051512)",
-   "id": 1918,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlAlarms.php, app/lib/Scheduler.php",
@@ -4343,7 +4335,18 @@
    },
    "n": 13772,
    "at": "2026-12-16T15:44:33Z"
+  },
+  {
+   "session": "PM task call (1293-261216154248)",
+   "id": 1293,
+   "record": {
+    "kind": "result",
+    "body": "All five roles passed",
+    "role": "PM task call"
+   },
+   "n": 13773,
+   "at": "2026-12-16T15:44:35Z"
   }
  ],
- "last_n": 13772
+ "last_n": 13773
 }
