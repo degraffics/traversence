@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1511-261214023023)",
    "id": 1511,
-   "scope": "app/lib/IdentityJobs.php",
-   "build_brief": "Cause: /api/crawl/identity receives found[] (n_received = count of found) but ControlLedger::counts reads only stored + count(applied); a find that is dropped (not a known fact, no http url, bad evidence/value, evidence-only host, Identity::add duplicate) or a job that errors/vanishes is counted nowhere, so 'received 3, accounted for 1' raises ep:crawl/identity:count.\napp/lib/IdentityJobs.php::complete \u2014 every return (error path, missing listing, normal) also carries 'seen' => count($found) (the received count, as the endpoint's listed() counts it, not the 30-slice) and 'kept' => $stored. ControlLedger::counts already reads {seen,kept} (Geofabrik branch: kept stored, seen-kept refused, reason 'not kept'), so stored+refused = received exactly; the old 'stored','applied','waiting' keys stay for the worker. No change to ControlLedger or website/api/crawl/identity.php (it merges complete()'s array).\nTests: apply session adds tools/identity-tests test calling complete() with 3 finds (1 valid, 1 bad url, 1 duplicate), an error call and a missing job, asserting ControlLedger::counts gives stored+refused == count(found) with no alarm; then read /admin/config/control#cb-ala after a live run. Follow-up (not here): none; ControlLedger is already correct.",
-   "n": 13153,
-   "at": "2026-12-14T02:32:07Z"
-  },
-  {
-   "session": "PM task call (1511-261214023023)",
-   "id": 1511,
    "record": {
     "kind": "files",
     "body": "app/lib/IdentityJobs.php",
@@ -4359,7 +4351,18 @@
    },
    "n": 13552,
    "at": "2026-12-16T15:32:18Z"
+  },
+  {
+   "session": "PM task call (1293-261216153016)",
+   "id": 1293,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/mockups/1293/1293-261216153016-1280.png design/mockups/1293/1293-261216153016-390.png design/mockups/1293/1293-261216153016.html",
+    "note": "Pre-flight 'Scheduled jobs' line in failing (per-job rows, Run it now), running, recovered and empty states at 1280 and 390"
+   },
+   "n": 13553,
+   "at": "2026-12-16T15:32:23Z"
   }
  ],
- "last_n": 13552
+ "last_n": 13553
 }
