@@ -83,7 +83,37 @@ PRs #2372, #2374, #2376, #2380. The deliver run after the token fix (49863476884
 Tests: ticket-guard 34/34, spawn_paths, meta-loop 63, guard-tests 4/4, deciding-pm r1 21, r2 22, r3 39, team-flow-db and
 team-tier4-data-db (its accept check now expects no review ticket). The e2e chain test fails the same 7 checks as live alone does.
 
-## Next release (3c): the deciding PM owns Confirmation for every ticket (the CEO, 2026-12-16 18:59 and 19:17 UTC)
+## Release 3c (built): the PM owns Confirmation; a delivery without a release is taken again
+
+Builder session_01CXLi5m7YXoRR89rsJ1iL5J. Site: `DecidingPm.php` (`verifyVerdict()` (pure: "Verify: pass" / "fails" / "waits on: <event>"),
+`lastVerifier()`, `condition()`, `liveRelease()`, `owns()`, `byteChecked()`, `confirmOne()`, `confirm()` on the drain via `resume()`,
+`onRecord()`, `unconfirm()` through `flip('unconfirm:<id>')`; `CONFIRM`, `CONDITION`, `OPEN_STAGES`, `CONFIRM_PLAN`), `TaskCall::onRecord`
+(a verifier's record or a byte check calls `DecidingPm::onRecord`), `TeamRunner::stallFor` (a ticket on its condition is never stalled),
+`faq.md` (staff entry "Who closes a ticket once its change is live?"). Docs: `triage.py` (`delivery()`, `retake_by()`: a delivery that
+ended question/refused/failed with no release is taken again: at once for send.py's held files or a claim, after its answer otherwise; at
+most 3), `pm-run.yml` (on a re-take: the earlier run's claims released, the earlier question answered), `queue.py pm <id> unconfirm`,
+the test MariaDB from ECR Public in pm-run and pm-task (Docker Hub 429). Tests: `deciding_pm_r3c_db.php` 41/41, r1 21, r2 22, r3 39,
+meta-loop 63, review-pause 13, ticket-guard all pass, `test_triage.py` 18; the e2e chain fails the same 7 as live alone.
+**Live**: #622 (deciding-pm-2035-r3c.zip) Live 20:07 UTC, Sync 20:08, 4/4 byte-match; #623 (r3c2: a ticket a session shipped without
+moving its stages, as #2029 at Planning) Live 20:26, Sync 20:28, byte-checked by the site. PRs #2390, #2393, #2394, #2396, #2399, #2402.
+On live (rows read through live-read, logs deleted): #2029 Done 20:45:04 UTC ("runs-line-2029.zip is live and byte-checked, and its
+verifier passed"); #2032 and #2034 carry their conditions ("a real usage hold", "a live batch of 10+ jobs sharing files"); #2030 "not
+closed: its verifier found it failing".
+Deliver run 49884048086: planned #57, delivered #284 (nav-json-284.zip, #620 Live) without its FAQ entry (faq.md held by #748's zips;
+its question is move 14018). #199: re-taken by 49893288187 (answer and plan recorded), stopped on its own earlier run's FounderMail.php
+claim (freed by hand, and pm-run now frees it itself); 49900417000 failed twice on Docker Hub's 429; after the ECR fix, deliver run
+49902506275 built and sent founder-notices-199.zip ($0.64; release #628 on staging 21:15 UTC). Its reviews and verify start on their own
+events; the PM closes it on its verifier's pass.
+
+## Next (3d)
+
+1. **faq.md serialises every release** (0161 §7: add-only, shared): every zip carrying it waits for every other pending one; a builder in
+   a run drops its entry (R16) rather than wait (#284). Suggest a change to 0161 §7: an add-only faq.md entry rides as its own file
+   (e.g. `app/ui/faq.d/<ticket>.md` merged at read), so entries never block each other. #284's entry is still owed.
+2. See #628 (#199) to Live and its verify; then the next deliver run (groups 1), one at a time while any carries faq.md.
+
+## (kept) The CEO's brief for 3c
+### Next release (3c): the deciding PM owns Confirmation for every ticket (the CEO, 2026-12-16 18:59 and 19:17 UTC)
 
 0. **Confirmation owner.** A session can't set Done; only the site's verify call closes a ticket. With `pm_task_calls` off, that call
    runs only for PM-delivered tickets (`TaskCall::pmDelivers`), so a ticket shipped by a session (#2029 now; #2032 and #2034 once their
@@ -131,6 +161,15 @@ team-tier4-data-db (its accept check now expects no review ticket). The e2e chai
 4. TeamRunner's $0 stage steps (gate, stall, sequence) are still on: decide with the CEO whether they go off with the delivery run.
 
 ## What the system learned
+
+- A ticket's stage isn't proof of where its work is: a session can ship a release that names a ticket and never move it (#2029 sat at
+  Planning with #604 live and verified). Confirmation reads the evidence (the release's own ticket, its byte check, the verifier's
+  record that names it), not the stage alone.
+- The History lines say "answered:", "reported a result:" (QueueDispatch::RECORD_KINDS), not the record kind's own word: a reader of
+  live-read's history matches the label.
+- A delivery's builder claims its files on its runner; when its zip never leaves the runner, the claim outlives it and blocks the
+  ticket's own next delivery. A re-take frees them.
+- live-read's `rows` with ids ("26560,26561") reads whole rows (bodies), where a search gives only labels.
 
 - `QueueDispatch::record` starts a Team step, a PM event and TaskCall::onRecord on every record: a bulk write of verdicts through it
   would start the very loops being retired, so bulk notes go in quietly (`DecidingPm::note`).
