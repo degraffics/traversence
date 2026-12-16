@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1510-261214020003)",
-   "id": 1510,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1510-261214020003: done \u00b7 #1510's goal, Done when and decisions 0171, 0172 and 0175 are recorded. (cost $0.13) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49195407984",
-    "role": "PM task call"
-   },
-   "n": 13077,
-   "at": "2026-12-14T02:01:55Z"
-  },
-  {
    "session": "PM task call (1510-261214020206)",
    "id": 1510,
    "record": {
@@ -4445,7 +4434,23 @@
    },
    "n": 13476,
    "at": "2026-12-16T14:47:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
+   "new": {
+    "gauge": "area:scheduler",
+    "what": "Stack the cost levers on the site's Batch lane (Jason, 2026-12-16: 'Stack prompt caching, model routing, effort tuning, and context/tool hygiene on top of the Message Batches API's 50% discount'). Found (CEO, BatchRun.php on the live mirror): (1) only the jobs' system prompt is cached (BatchRun::build line ~82, 5-minute TTL); the repo files attached to each job, the largest shared part, go in the ",
+    "why": "Jason's direction of 2026-12-16; with #2033 the batch lane is the only Claude work that runs while the subscription is held (#2032), so its cost per answer decides how much work the credit buys.",
+    "source": "",
+    "goal": "Money protected: every Batch API dollar buys the most work (the promotional and paid API credit)",
+    "goal_words": "Money protected: every Batch API dollar buys the most work (the promotional and paid API credit)",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "On live, a batch of 10+ jobs sharing files reports cache_read_input_tokens on every job after the first and a hit rate of at least 80% of its input on its ticket; its cost record shows the cached share; tested on staging with a real batch."
+   },
+   "n": 13477,
+   "at": "2026-12-16T14:47:13Z"
   }
  ],
- "last_n": 13476
+ "last_n": 13477
 }
