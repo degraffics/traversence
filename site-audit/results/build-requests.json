@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T18:20:45.762Z",
+ "at": "2026-12-16T18:25:28.716Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,14 +40,6 @@
    "tier": null,
    "offered_utc": "2026-12-16T17:45:09Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 252,
-   "what": "M19: Seats and rental dates can be oversold",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-03T20:00:06Z"
   },
   {
    "id": 366,
@@ -4563,16 +4555,16 @@
    "why": "Wave 3 live check 2026-12-03 (m19 f19, extract-money.md): freeOn/available checked, then INSERT with no lock or transaction, so concurrent buyers can oversell. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:156; sync-app/lib/MarketCheckout.php:351-353,379.",
    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-KindCheckout-php.md (no f19 draft; file-level only)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "payments-oversell-once.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12250,7 +12242,7 @@
    "why": "Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "guard-as-state-2035-r3b2.zip",
+   "release": "guard-as-state-2035-r3b3.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
@@ -13162,7 +13154,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13202,
+   "agent": 13203,
    "escalation": 109,
    "substitution": 694,
    "person": 769,
@@ -13276,7 +13268,7 @@
    },
    {
     "day": "2026-12-16",
-    "agent": 969,
+    "agent": 970,
     "escalation": 1,
     "substitution": 66,
     "person": 440,
@@ -13374,7 +13366,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11720,
+    "agent": 11721,
     "escalation": 52,
     "substitution": 460,
     "person": 366,
@@ -14169,7 +14161,7 @@
    {
     "day": "2026-12-16",
     "role": "Project Manager",
-    "agent": 664,
+    "agent": 665,
     "escalation": 1,
     "substitution": 17,
     "person": 203,
