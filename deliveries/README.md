@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `deciding-pm-2035-r2.zip` | 0fbe604 Sync: 2026-12-16 16:27 UTC | pending |  | `app/admin/operations-console.php`, `app/lib/DecidingPm.php`, `app/lib/QueueDispatch.php`, `app/lib/TaskCall.php`, `app/ui/faq.md` … | #2035 release 2: delivery run's site half, capacity, trial measures; built on Sync: 2026-12-16 16:27 UTC Sent through git (releases/inbox). |
 | `batch-lane-2032.zip` | 3c2afd2 Sync: 2026-12-16 16:11 UTC | live | Release #607 (byte-checked by the site, sync 0fbe604) |  | #2032 the Batch lane; built on Sync: 3c2afd2 (16 Dec 2026 16:11 UTC), which carries #2034 (batch-cache-2034) Sent through git (releases/inbox). |
 | `batch-cache-2034.zip` | 1e74f05 Sync: 2026-12-16 15:50 UTC | live | Release #606 (byte-checked by the site, sync 3c2afd2) |  | #2034: BatchRun cached shared files, lead-then-rest fan-out, kinds route model and effort; FAQ. built on Sync: 2026-12-16 15:50 UTC Sent through git (releases/inbox). |
 | `deciding-pm-2035.zip` | 8349244 Sync: 2026-12-16 15:37 UTC | live | Release #605 (byte-checked by the site, sync 1e74f05) |  | #2035 release 1: the deciding PM (stage dispatch off with Undo; triage notes on tickets); built on Sync: 2026-12-16 15:37 UTC Sent through git (releases/inbox). |
