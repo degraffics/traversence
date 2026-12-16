@@ -1,0 +1,34 @@
+{
+    "id": 629,
+    "title": "The deciding PM, release 3d1 (#2035): Confirmation by records, not stage (#113 sat at Planning with #617 live and verified)",
+    "why": "#2035 release 3d item 0. #113's release #617 is live and byte-checked and its verifier passed it (move 14045), but the ticket stayed at Planning: the verifier wrote 'release #617' in lower case and DecidingPm::liveRelease read only 'Release #N', so it found no release and closed nothing. liveRelease now reads the ticket's records in order: its named zip when Live, the release its verifier names (any case), else the newest Live release whose release.json named the ticket (wqticket). Off Confirmation, confirmOne passes the ticket's own row, so its named release counts too; still owned, Live, byte-checked, not moved since its verify, not one part of several. A verifier's 'waits on: X' is the ticket's condition at any open stage (condition() was Confirmation-only), so #747/#748 waiting on Jason's 'Release the public lock' are never stalled and never closed. The PM's Done still reads as verified by #186's QueueTruth::DONE_VERIFIED. No data change, no migration. FAQ wording follows in r3d2 (its own entry file).",
+    "proposals": "",
+    "zip": "deciding-pm-2035-r3d1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DecidingPm.php": {
+            "sha": "4175f01ba7cee4c5655e3e2477d16cc0e122299d8fffd637cfe9a2840823e0cd",
+            "size": 51721,
+            "live_was": "5ed6bbe290e4661b490ebb4762a29ef184a36760d77d4e842d1cc53c5384596a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T21:26:42+00:00",
+            "by": 0,
+            "msg": "Uploaded deciding-pm-2035-r3d1.zip: 1 files."
+        }
+    ]
+}
