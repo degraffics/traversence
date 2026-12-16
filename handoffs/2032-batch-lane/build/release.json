@@ -1,0 +1,22 @@
+{
+  "ticket": 2032,
+  "title": "Work keeps moving while Claude's subscription is held: the planning and review steps go by the Batch API, the rest wait Delayed with their start time",
+  "why": "Jason, 2026-12-16 (CEO session, move 13470): \"If sessions are required, but not available how do we keep working on non-session required work?\" When Claude's subscription refused a call (UsageMeter::hold), every task-call kind waited (UsageMeter::capacityWhy ignores the kind): 0 calls 11:32-14:30 UTC with 166 Building tickets ready, while the prepaid API credit sat unused. decisions/0183 note 8: the plan's usage and the API balance are separate pools. Now (TaskCall::start): while the plan's pool is short, a step that needs no session (UsageMeter::BATCH_KINDS: scope, the PM's step with the ADR manager's check; approve, the tier's review or answer) goes as one batch on the API credit (BatchRun::submitTask, the same cap, #2033 hold, balance floor and ledger), its brief plus decisions/index.md and the decisions it cites; the call is a call as any other (the ticket's session names it; its record 'Called a task session (<kind>, call <call>) by the Batch lane'); when the batch ends (BatchRun::finish) its answer is applied as the call's own records (goal, Done when, decisions, its question, its verdict or answer) and its outcome, read by outcome() as any call's; the lost-call sweep leaves it to its batch and a batch that ends with no answer ends the call failed (batchLost). Apply, verify and the other session steps stay Delayed, their ticket line naming the reset they wait for. When the Batch API is short too (its usage hold), the step is Delayed with that one line and one incident, not one a try. When the hold passes, everything goes by session as before. No data changed, no migration. Rebuilt on the live copy after #2034 (batch-cache-2034.zip): finish() also carries #2034's agreed lines (1-hour cache writes priced, the answers' cache fields, cost.json's cache share and the result note's cache line).",
+  "proposals": [],
+  "switch": "",
+  "changes": [
+    {
+      "what": "While Claude's subscription is held, a ticket's planning step (scope) and tier review (approve) go by the Batch lane; its record says so and its answer is applied when it comes back",
+      "where": "https://traversence.com/admin/config/control#cb-wq"
+    },
+    {
+      "what": "Apply and verify calls held by the subscription show Delayed with the time they start again",
+      "where": "https://traversence.com/admin/config/control#cb-wq"
+    }
+  ],
+  "checks": {
+    "e2e-chain": "tools/batch-tests/e2e_chain_test.php <app>: new step 'flow 2032', 13 checks, all pass: (a) with the usage hold set a scope step is sent by Batch, no GitHub run, its record marked, the lost-call sweep leaves it; (c) apply and verify Delayed with the reset named; (b) the answer applied (goal, Done when, decision 0182), outcome done, ticket freed, no 'Batch … ended' draft record; the parser reads dressed-up lines; batchFiles carries index + attached + cited decisions; (d) the Batch API's usage-limit refusal: one hold line, one incident, the API asked once, nothing more said on re-asks; (e) a batch with no answer ends the call failed and frees the ticket; (e2) an approve answer is its verdict, read as any approve call's; (f) when the reset passes apply and verify start by session. 34/35 steps; flow r3 fails the same 6 checks without this zip (its migration file is not in the live mirror).",
+    "task-call": "tools/pm-task/task-call-test.php all passed.",
+    "batch": "batchrun_limit_test, batchrun_run_test and batchrun_cache_test (#2034, from main) all pass on this build; batchrun_test, draftcheck_test, fastlane_test and planstep_test fail the same checks on the live code without this zip."
+  }
+}
