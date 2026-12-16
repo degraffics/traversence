@@ -44,3 +44,19 @@ sideways scroll at 390 (scrollWidth 390).
 `php tools/legal-tests/launch.php <build app> <mirror sync-app>` on MariaDB: 42 checks pass (fresh site, safe twice, a
 person's edits kept, a gap holds only its text, published by hand only marked, the lock, LEGAL_PHONE once, analytics on
 and off).
+
+## Result (2026-12-16)
+
+Live as release #617 (`legal-texts-113b.zip`, main 4a3774f), 19:18 UTC; Sync 19:19 UTC byte-identical for all four files.
+`/terms.php` and `/privacy.php` show "Version v2026.1 · in effect December 16, 2026", with no draft banner or bracketed gap.
+The first send (#614) was withdrawn by the before-and-after check for the intended drop of the analytics cookie row.
+
+## What the system learned
+
+- A release that removes rows from a page on purpose names the drop in `release.json`'s `also_changes`
+  (`{"page", "why", "fewer": "rows", "at_least": n}`): the before-and-after check then notes it instead of blocking.
+- A data change made by code at first view (here `LegalTexts::launch`) runs on staging when the check looks, so the
+  Done-when checks can read it there, and Publish carries the rows (content_templates is a records table).
+- Open for the Design reviewer's follow-up: the legal pages' links were not checked against brand.md:98 (#92400E,
+  underlined). From this container the Tailwind CDN is blocked, so the computed colour read here (browser blue) isn't
+  the live one. A live read with the stylesheet is needed before opening a ticket for the renderer.
