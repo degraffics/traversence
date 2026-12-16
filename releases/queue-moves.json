@@ -3,13 +3,6 @@
   {
    "session": "PM task call (1919-261216054504)",
    "id": 1919,
-   "done_when": "The joblate:queue_drain_tick alarm (https://traversence.com/admin/config/control#cb-alarm-5255) has cleared and is not raised again for a day (0171 \u00a77 note), and Scheduled tasks shows the Work queue drain job with its cron line present and its last start on time.",
-   "n": 13380,
-   "at": "2026-12-16T05:46:12Z"
-  },
-  {
-   "session": "PM task call (1919-261216054504)",
-   "id": 1919,
    "adrs": [
     "0171",
     "0175",
@@ -4350,7 +4343,15 @@
    },
    "n": 13779,
    "at": "2026-12-16T15:46:37Z"
+  },
+  {
+   "session": "PM task call (2037-261216154505)",
+   "id": 2037,
+   "scope": "app/lib/FlowMeasures.php",
+   "build_brief": "Cause (from #2030's history, handoffs/queue-cleanup-2030.md): its Confirm held while the clean move waited on the CEO's word, then ran 1058\u2192391 in bulk; that wait is Moving time in FlowMeasures::board, so the stage clock passed the 6.3 min measured norm (8.7 min) with no Delayed or Escalated condition open. Change: FlowMeasures::watch trips a stage only when over by its condition-free minutes AND no open held-gate/awaiting-ruling condition (reuse the existing 'Escalated: a held gate' trigger of 0183 \u00a77); FlowMeasures::board reports over='' for such a ticket and shows the hold as its cond. A bulk Confirm that is actually running stays watched. Record as a check (0183 \u00a78): the watch's trip text names the ticket's open hold when one exists. Test (apply session adds tools/guard-tests/test_flow_hold_not_slow.php): a Confirm span of 8.7 min with an open held-gate condition makes no trip; without it, the same span trips once. Follow-up: whether the CEO's wait should open the held-gate condition by code (separate ticket).",
+   "n": 13780,
+   "at": "2026-12-16T15:46:39Z"
   }
  ],
- "last_n": 13779
+ "last_n": 13780
 }
