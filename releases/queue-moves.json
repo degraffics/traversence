@@ -1,70 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2028-261216113013)",
-   "id": 2028,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: naming files for team_tick alarm",
-    "role": "PM task call"
-   },
-   "n": 13461,
-   "at": "2026-12-16T11:31:14Z"
-  },
-  {
-   "session": "PM task call (2028-261216113013)",
-   "id": 2028,
-   "scope": "app/lib/ControlAlarms.php, app/lib/Scheduler.php",
-   "build_brief": "Cause (live mirror): joblate:team_tick is raised in ControlAlarms::tick when MAX(started_at) of job_runs is older than the cron preset + 5 min; the job flaps when the live cron line drifts/skips (Scheduler::keepPace only re-times a line on the job's own run, and only if it ever starts) so the alarm raises, clears on the next start, and re-raises (control_fix_tries per day trips the ticket). No new file; no site change outside these two.\n1. app/lib/Scheduler.php::keepPace,sync: when joblate has raised for a PACED job (line missing or off its preset), re-time or re-add the line from the board's own tick, not only from the job's run (a job that isn't starting can't repair itself); log it in ControlLog; leave 'changed'/'removed' alone.\n2. app/lib/ControlAlarms.php::tick (late block): for a PACED job, call Scheduler::keepPace($pdo,$job,true) before raising joblate; raise only when the line is at its preset and still late; keep one alarm key (no clear/raise churn within the 5-minute margin).\nTest (apply session adds a tools/ test): stub Scheduler::$cpanel with a drifted team_tick line and old job_runs row; tick re-times it and raises no joblate; a line at preset with a stale run still raises once; a changed/removed line is untouched; run existing scheduler and control-alarm tests. Follow-up: if live shows lines correct yet starts skipped, that is the host's cron (Bluehost), not code; ticket #2028 stays with the Project Manager.",
-   "n": 13462,
-   "at": "2026-12-16T11:31:38Z"
-  },
-  {
-   "session": "PM task call (2028-261216113013)",
-   "id": 2028,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/ControlAlarms.php, app/lib/Scheduler.php",
-    "role": "PM task call"
-   },
-   "n": 13463,
-   "at": "2026-12-16T11:31:40Z"
-  },
-  {
-   "session": "PM task call (2028-261216113013)",
-   "id": 2028,
-   "record": {
-    "kind": "result",
-    "body": "Scope and brief set via queue.py plan; read-only, no file changed",
-    "role": "PM task call"
-   },
-   "n": 13464,
-   "at": "2026-12-16T11:31:42Z"
-  },
-  {
-   "session": "PM task call (2028-261216113013)",
-   "id": 2028,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 13465,
-   "at": "2026-12-16T11:31:44Z"
-  },
-  {
-   "session": "PM task call (2028-261216113013)",
-   "id": 2028,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2028-261216113013: done \u00b7 scope set to app/lib/ControlAlarms.php and app/lib/Scheduler.php, with a build brief covering both and the test the apply session adds (move 13462). (cost $0.20) (limit five_hour allowed, resets 2026-12-16T16:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49786322576",
-    "role": "PM task call"
-   },
-   "n": 13466,
-   "at": "2026-12-16T11:32:21Z"
-  },
-  {
    "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
    "new": {
     "gauge": "area:scheduler",
@@ -4395,7 +4331,18 @@
    },
    "n": 13872,
    "at": "2026-12-16T17:22:19Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49859867275)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run waits for capacity (#2035): mode deliver, run 49859867275: build: the site gave no claude_capacity (health.php: HTTP 401), so the run cannot check what is free; plan: the site gave no claude_capacity (health.php: HTTP 401), so the run cannot check what is free. The site starts it again on the event that frees capacity (DecidingPm::resume).",
+    "role": ""
+   },
+   "n": 13873,
+   "at": "2026-12-16T17:32:37Z"
   }
  ],
- "last_n": 13871
+ "last_n": 13873
 }
