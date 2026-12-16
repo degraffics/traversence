@@ -3,13 +3,6 @@
   {
    "session": "PM task call (1510-261214020003)",
    "id": 1510,
-   "goal": "Keep the Mailboxes in Pulse job (mail_sync, decisions/0172 \u00a74.7) running on its 5-minute pace so connected mailboxes reach Pulse; an alarm that keeps flapping is a ticket per decisions/0171 \u00a77 note (2026-12-10, #743). Indirect link (R5): not live harm by 0171 \u00a77's duty rule; no Launch Checklist item names mailboxes (0181).",
-   "n": 13071,
-   "at": "2026-12-14T02:01:10Z"
-  },
-  {
-   "session": "PM task call (1510-261214020003)",
-   "id": 1510,
    "done_when": "Job mail_sync shows on time on the Scheduled tasks page with its 5-minute line present (Scheduler::JOBS/AUTO), and alarm joblate:mail_sync (control board, cb-alarm-4518) stays cleared for a day, not raised control_fix_tries (3) times (decisions/0171 \u00a77 note); the ticket then closes by itself.",
    "n": 13072,
    "at": "2026-12-14T02:01:12Z"
@@ -4442,7 +4435,23 @@
    },
    "n": 13470,
    "at": "2026-12-16T14:39:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kbvpU1hYYz89E26NQ)",
+   "new": {
+    "gauge": "area:scheduler",
+    "what": "BatchRun::CAP_USD is a hard-coded 50.0 (sync-app/lib/BatchRun.php:20; 0180's note, Jason 2026-12-03): the site refuses a batch once the month's batch spend passes 50 USD, below the Console's organization limit. Jason raised the Console's monthly spend limit to 109 USD on 2026-12-16 (80.05 spent, 12.92 paid credit + 15.89 promotional left) and asked 'how do we use the entire promotional credit up?'",
+    "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
+    "source": "",
+    "goal": "Money protected: the prepaid promotional API credit (15.89 USD, expires 2026-12-27 14:12 UTC) used, not lost",
+    "goal_words": "Money protected: the prepaid promotional API credit (15.89 USD, expires 2026-12-27 14:12 UTC) used, not lost",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "On live, Thresholds shows batch_month_usd 109; a site batch submits past 50 USD of month spend and is refused only at 109; batch jobs naming #2030 and Planning tickets run before 2026-12-25; the Console's promotional balance reads 0 by 2026-12-27."
+   },
+   "n": 13471,
+   "at": "2026-12-16T14:43:41Z"
   }
  ],
- "last_n": 13470
+ "last_n": 13471
 }
