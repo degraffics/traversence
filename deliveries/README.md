@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `guard-as-state-2035-r3b2.zip` | 2557821 Sync: 2026-12-16 17:38 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/FlowGuard.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php`, `app/lib/Releases.php` … | #2035 r3b, sent again after #610's withdrawal (its before look read the Work queue mid-load; the look now waits for it): built on Sync: 2026-12-16 17:38 UTC Sent through git (releases/inbox). |
 | `guard-as-state-2035-r3b.zip` | 2557821 Sync: 2026-12-16 17:38 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/FlowGuard.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php`, `app/lib/Releases.php` … | #2035 r3b: #2031's guard-as-state, built on Sync: 2026-12-16 17:38 UTC Sent through git (releases/inbox). |
 | `deciding-pm-2035-r3.zip` | c72df2e Sync: 2026-12-16 17:03 UTC | live | Release #609 (byte-checked by the site, sync 2557821) |  | The deciding PM release 3: route by should-use-because, the plan step's Batch path, no dropped joins, health.php?part=claude_capacity; built on Sync: 2026-12-16 17:03 UTC Sent through git (releases/inbox). |
 | `deciding-pm-2035-r2.zip` | 0fbe604 Sync: 2026-12-16 16:27 UTC | live | Release #608 (byte-checked by the site, sync c72df2e) |  | #2035 release 2: delivery run's site half, capacity, trial measures; built on Sync: 2026-12-16 16:27 UTC Sent through git (releases/inbox). |

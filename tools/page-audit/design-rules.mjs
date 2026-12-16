@@ -109,6 +109,10 @@ export function readingLevel(text) {
 /** The design readings for one page view: what pageCheck keeps as f.design. */
 export async function designReadings(page, size, url) {
   const admin = /^\/admin(\/|\.|$)/.test(url);
+  // #2035 r3b: release #610 was blocked for "1 more" non-standard table because its before look read the Work queue while a section's
+  // rows were still loading (aria-busy) and its after look read them loaded: the readings wait for a page's lazy parts to settle (15 s at most)
+  // (a closed section's rows stay busy until it opens: only what is shown is waited for)
+  await page.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some(el => !el.closest('details:not([open])')), null, { timeout: 15000 }).catch(() => {});
   const d = await page.evaluate(readInPage, { phone: size === 'phone', admin, palette: PALETTE, typeMin: TYPE_MIN, contrast: CONTRAST });
   const r = readingLevel(d.prose); delete d.prose;
   return { ...d, grade: r.grade, words: r.words };
