@@ -122,13 +122,15 @@
   {
    "path": "app/lib/FlowGuard.php",
    "functions": [
+    "lift",
+    "staleCauses",
     "trip"
    ],
    "kind": "change",
    "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
-   "why": "#2031 \u00b7 #2031: a system state about a ticket is a condition on it, never a new ticket; one open system ticket per cause",
+   "why": "#2031 \u00b7 #2031: one guard-rail ticket per cause, shared by its offenders",
    "since": "2026-12-16T14:55:14Z",
-   "expires": "2026-12-16T18:55:14Z",
+   "expires": "2026-12-16T18:59:33Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {
     "trip": [
@@ -157,6 +159,19 @@
    "why": "#2031 \u00b7 #2031: TicketGuard, the one gate for system-made tickets",
    "since": "2026-12-16T14:55:18Z",
    "expires": "2026-12-16T18:55:18Z",
+   "release": "one-ticket-per-cause-2031.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QueueReview.php",
+   "functions": [
+    "escalationRuns"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h9evkSn4aMW7SwLmX",
+   "why": "#2031 \u00b7 #2031: one guard-rail ticket per cause, shared by its offenders",
+   "since": "2026-12-16T14:59:33Z",
+   "expires": "2026-12-16T18:59:33Z",
    "release": "one-ticket-per-cause-2031.zip",
    "callers": {}
   }
