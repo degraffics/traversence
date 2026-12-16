@@ -892,9 +892,17 @@
    "session": "Builder (pm-run 49866194075, group 000)",
    "why": "#252 \u00b7 Seat/date oversell lock, client payment lock and ledger-kept, return once",
    "since": "2026-12-16T18:20:04Z",
-   "expires": "2026-12-16T22:20:04Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-16T22:23:17Z",
+   "release": "payments-oversell-once.zip",
+   "callers": {
+    "recordPayment": [
+     "app/lib/Pulse.php",
+     "website/admin/client-order.php"
+    ],
+    "pay": [
+     "website/api/client-order.php"
+    ]
+   }
   },
   {
    "path": "faq.md",
@@ -905,6 +913,28 @@
    "since": "2026-12-16T18:20:06Z",
    "expires": "2026-12-16T22:20:06Z",
    "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/MarketCheckout.php",
+   "functions": [],
+   "kind": "add",
+   "session": "Builder (pm-run 49866194075, group 000)",
+   "why": "release payments-oversell-once.zip",
+   "since": "2026-12-16T18:23:17Z",
+   "expires": "2026-12-16T22:23:17Z",
+   "release": "payments-oversell-once.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/KindCheckout.php",
+   "functions": [],
+   "kind": "add",
+   "session": "Builder (pm-run 49866194075, group 000)",
+   "why": "release payments-oversell-once.zip",
+   "since": "2026-12-16T18:23:17Z",
+   "expires": "2026-12-16T22:23:17Z",
+   "release": "payments-oversell-once.zip",
    "callers": {}
   }
  ],
