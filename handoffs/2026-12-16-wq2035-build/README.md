@@ -136,6 +136,47 @@ Builder session_01CXLi5h7zhtBojY2UynbWkz, on the CEO's brief of 2026-12-16 ~21:2
 1. Check #113 closed on live (the drain or its next record; its Done names legal-texts-113b.zip) and #747/#748 show their condition.
 2. Start the next deliver run (groups 1): faq.md no longer serialises deliveries once r3d2b is live.
 
+## Release 3e (built): the sketch step by its mockup; a delivered ticket at Planning to Confirmation
+
+Builder session_01CXLi5jtXBEF2QpVdcbL2Go, on the CEO's 3e brief (~22:20 UTC).
+- **Item 0, #113's close (live evidence, read through live-read):** r3d1 works. Its confirm ran on #113 at 21:45 UTC
+  (control_ticket_sessions 26613): "its verifier passed it (record 26589) and release #617 is Live and byte-checked; it closes once its
+  1 open step is confirmed". That step is 151, the Public UI/UX Designers' pre-build "Draw the flow screen by screen … before it's built"
+  (TeamRunner::flowFrom, 2026-12-10). Nobody confirms it after the build, though its mockups were recorded. #199 (#628) and #284 (#620)
+  had no verifier record. They are delivered tickets left at Planning: GaugeTasks::advance's moves start at Building and a verify call is
+  refused before Implementation (#369), so their verify never started. #284 also has the same open sketch step (252); #199 has no step.
+- **Site** (`deciding-pm-2035-r3e.zip`, PR #2412): `DecidingPm::sketchSteps` confirms an open pre-build sketch step by the ticket's latest
+  mockup record (control_design_reviews), once its release is Live. It isn't used on a step whose confirm asks a Tier 4 review, or when no
+  mockup is recorded. It runs in confirmOne and on the move. `deliveredLive` / `advanceDelivered` handle a PM-delivered ticket at Planning
+  whose own release went Live after its delivery and is byte-checked (and isn't one part of more): it moves to Confirmation (History,
+  note, Undo `queue.py pm <id> unconfirm`, never moved again on that release) and `TaskCall::onLive` starts its verify. This runs on the
+  byte check's event (onRecord), with `joins()` as the backstop. The FAQ's "Who closes a ticket" entry is updated.
+- **Docs:** `tools/deciding-pm-tests/deciding_pm_r3e_db.php` passes 28/28 on MariaDB (13 fail on the live copy); r1/r2/r3/r3c/r3d pass.
+  `live-read.mjs` rows accepts `column=value` (e.g. `task_id=113`: a ticket's steps, which no text search finds). deliveries r3d2a/r3d2b
+  are verified live: their stale "pending" records blocked the FAQ file.
+- **Item 1, deliver run 49919170511:** it ran cleanly: planned #153 ($0.14) and delivered #185 + #735 as queue-truth-735.zip ($0.55,
+  release #632). Each run plans only one group of the 110 tickets still missing scope or Done when (`groups=1`).
+
+What the system learned: a step the system adds "before it's built" needs its own evidence after the build, or it holds the close for
+good. The mockup record is that evidence. A run that builds and sends never moves stages, so the stage machine and the verify gate (#369)
+must take their cue from the release's Live and byte check, not from a stage a session moved.
+
+**Live**: #633 (deciding-pm-2035-r3e.zip), Live 22:58 UTC; Sync 6ccd41f (22:59 UTC), 2/2 byte-match. PRs #2412 and this hand-off's.
+The first drain after Live, at 23:30 UTC (records 26744-26749, read through live-read):
+- #113 is **Done**: step 151 was confirmed by design record 2022 (the six mockups), then "legal-texts-113b.zip is live and byte-checked,
+  and its verifier passed (record 26589)".
+- #284 is at Confirmation: step 252 was confirmed by design record 686, and verify call 284-261216233002 started.
+- #199 is at Confirmation: its verify waits for its Done when's daily run and starts at 2026-12-17 21:32 UTC (TaskCall::verifyWait, #13).
+Seen on the way: the drain didn't run at 23:00 or 23:15 UTC. The one scheduler call (cron every 15 min) ran out of its fast lane's
+budget: team_tick took 40 s and batch_tick was stopped at its 45 s limit ("Fast: Ran 2, 8 to the next run"). So the drain, the backstop
+for every PM join and close, waited 45 minutes. Machinery, for the session manager.
+
+## Next (3f)
+
+1. Read #284's verify outcome (call 284-261216233002) and #199's on 2026-12-17 after 21:32 UTC: each closes on its pass.
+2. The next deliver run (groups 1) once #632 (queue-truth-735, on staging since 22:40 UTC) is Live.
+3. The drain's starvation in the one scheduler call's fast lane, for the session manager (above).
+
 ## (kept) The CEO's brief for 3c
 ### Next release (3c): the deciding PM owns Confirmation for every ticket (the CEO, 2026-12-16 18:59 and 19:17 UTC)
 
