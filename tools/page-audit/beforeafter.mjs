@@ -127,12 +127,16 @@ export async function extra(p, size) {
     const cardsN = document.querySelectorAll('.card, .ak-card, .tv-card, article').length, rowsN = document.querySelectorAll('tbody tr').length, pins = document.querySelectorAll('.leaflet-marker-icon, [data-pin]').length;
     // overlap between controls and cards that aren't one inside the other
     const boxes = ctl.slice(0, 200).map(el => [el, el.getBoundingClientRect()]);
-    const over = [];
+    const over = [], overDiag = [];
     for (let i = 0; i < boxes.length && over.length < 5; i++) for (let j = i + 1; j < boxes.length && over.length < 5; j++) {
       const [a, ra] = boxes[i], [b, rb] = boxes[j]; if (a.contains(b) || b.contains(a) || (a.closest(REC) && b.closest(REC))) continue;   // two controls in records: their data
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (w > 4 && h > 4) over.push(name(a) + ' × ' + name(b));
+      if (w > 4 && h > 4) { over.push(name(a) + ' × ' + name(b)); overDiag.push({ a: name(a), b: name(b), ra: [ra.left, ra.top, ra.width, ra.height].map(Math.round), rb: [rb.left, rb.top, rb.width, rb.height].map(Math.round), pa: getComputedStyle(a).position, pb: getComputedStyle(b).position, ina: !!a.closest('#ta-rail, nav'), inb: !!b.closest('#ta-rail, nav') }); }
     }
+    // #748 (the CEO, 2026-12-16): each overlap's geometry, printed to the job log (no artifact needed): both boxes, the
+    // scroll, the window, the side rail's box and position, the work area's box
+    const geo = el => { if (!el) return null; const q = el.getBoundingClientRect(); return { r: [q.left, q.top, q.width, q.height].map(Math.round), pos: getComputedStyle(el).position, ov: getComputedStyle(el).overflowY }; };
+    if (overDiag.length) overDiag.push({ scrollY: Math.round(scrollY), innerW: innerWidth, innerH: innerHeight, docH: document.documentElement.scrollHeight, rail: geo(document.getElementById('ta-rail')), list: geo(document.getElementById('ta-list')), work: geo(document.getElementById('ta-work')), main: geo(document.querySelector('main')), wide: document.documentElement.classList.contains('ta-wide') });
     const clipped = [...document.querySelectorAll('h1, h2, h3, p, a, button, td, th, label, span')].filter(el => vis(el) && el.children.length === 0 && (el.innerText || '').trim()
       && el.scrollWidth > el.clientWidth + 1 && /hidden|clip/.test(getComputedStyle(el).overflowX) && getComputedStyle(el).textOverflow !== 'ellipsis').slice(0, 5).map(el => (el.innerText || '').slice(0, 60));
     const offscreen = ctl.filter(el => !el.closest(REC)).filter(el => { const r = el.getBoundingClientRect(); return getComputedStyle(el).position !== 'fixed' && (r.right > W + 1 || r.left < -1); }).slice(0, 5).map(name);
@@ -157,9 +161,11 @@ export async function extra(p, size) {
     const lines = [...new Set(all.filter(el => el.matches(STRUCT) && !el.closest(STATE) && !el.closest(REC)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 400);
     const dlines = [...new Set(all.filter(el => el.matches(STRUCT) && !el.closest(STATE) && !el.closest(REC) && secOf(el)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 400);   // headings of sections that hold records
     const state = [...new Set(all.filter(el => el.closest(STATE)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 200);   // checked only when the release draws them
-    return { lines, dlines, wideRec, prose, state, controls, regions, totals, cards: cardsN, rows: rowsN, recs: document.querySelectorAll(REC).length, pins, overlap: over, clipped, offscreen, primary, heading: heading.replace(/\s+/g, ' ').trim().slice(0, 120), nav, canaries, text: text.slice(0, 20000), words };
+    return { lines, dlines, wideRec, prose, state, controls, regions, totals, cards: cardsN, rows: rowsN, recs: document.querySelectorAll(REC).length, pins, overlap: over, overDiag, clipped, offscreen, primary, heading: heading.replace(/\s+/g, ' ').trim().slice(0, 120), nav, canaries, text: text.slice(0, 20000), words };
   });
   r.landed_signin = SIGNIN.test(new URL(p.url()).pathname);
+  if (r.overDiag?.length) console.log('overlap-geometry ' + p.url().replace(/^https?:\/\/[^/]+/, '') + ' ' + size + ' ' + JSON.stringify(r.overDiag));
+  delete r.overDiag;
   return { ba: r };
 }
 
