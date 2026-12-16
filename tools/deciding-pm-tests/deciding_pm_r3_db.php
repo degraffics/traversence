@@ -1,4 +1,5 @@
 <?php
+// #2035 r3f: a run's own call is the route "agent" (a GitHub run on the plan); "session" is only an escalation (DecidingPm::choose).
 // tools/deciding-pm-tests/deciding_pm_r3_db.php — ticket #2035 release 3 on a real MariaDB: the live app with this build's files over it.
 //   php deciding_pm_r3_db.php <app folder: the live sync-app with the build's app/ copied over it>   (DB_HOST, DB_USERNAME, DB_PASSWORD)
 // The CEO's order of release 3: (0) route by "should use, because" (Jason, move 13860): DecidingPm::choose (pure) and route (the facts
@@ -33,11 +34,11 @@ $ok($t2035 === 2035 && DecidingPm::on($pdo) && !TaskCall::on($pdo), 'the decidin
 // ---- (0) choose(): pure, each route for what it gives the step now, and waiting as a route with its reason
 $held = 'paused: Claude usage limit stopped call 9 at 2026-12-16 17:00 UTC';
 $c = DecidingPm::choose(DecidingPm::step('build') + ['session' => '']);
-$ok($c['route'] === 'session' && str_contains($c['because'], 'needs the repo and tools'), 'a build with a session free: session, because it needs the repo and tools');
+$ok($c['route'] === 'agent' && str_contains($c['because'], 'needs the repo and tools'), 'a build with a session free: session, because it needs the repo and tools');
 $c = DecidingPm::choose(DecidingPm::step('build') + ['session' => $held, 'batch' => '']);
-$ok($c['route'] === 'wait' && str_contains($c['because'], 'only a session has') && str_contains($c['because'], $held), 'a build while sessions are held: wait, because only a session can, naming the hold (never the Batch API)');
+$ok($c['route'] === 'wait' && str_contains($c['because'], 'which an agent run has') && str_contains($c['because'], $held), 'a build while sessions are held: wait, because only a session can, naming the hold (never the Batch API)');
 $c = DecidingPm::choose(DecidingPm::step('plan') + ['session' => '']);
-$ok($c['route'] === 'session' && str_contains($c['because'], 'costs nothing more'), 'a plan with a session free: session, because it costs nothing more on the plan');
+$ok($c['route'] === 'agent' && str_contains($c['because'], 'costs nothing more'), 'a plan with a session free: session, because it costs nothing more on the plan');
 $c = DecidingPm::choose(DecidingPm::step('plan') + ['session' => $held, 'batch' => '', 'priority' => 'routine']);
 $ok($c['route'] === 'batch' && str_contains($c['because'], 'half the API price') && str_contains($c['because'], 'routine'), 'a routine plan while held: batch, because half the price and not urgent');
 $c = DecidingPm::choose(['can' => ['session', 'batch', 'api'], 'what' => 'x', 'tools' => false, 'session' => $held, 'batch' => '', 'api' => '', 'urgent' => true, 'priority' => 'critical']);
@@ -56,14 +57,14 @@ $ok(DecidingPm::line(['route' => 'batch', 'because' => 'x']) === 'route: batch, 
 // ---- (0) route() and capacity(): the facts now
 UsageMeter::forget(); putenv('ANTHROPIC_API_KEY=sk-test');
 $r = DecidingPm::route($pdo, 'plan', ['priority' => 4]);
-$ok($r['route'] === 'session', 'route(): nothing held, a plan goes as a session (' . $r['because'] . ')');
+$ok($r['route'] === 'agent', 'route(): nothing held, a plan goes as a session (' . $r['because'] . ')');
 $r = DecidingPm::route($pdo, 'plan', ['priority' => 4, 'goal' => 'g', 'done_when' => 'd']);
 $ok($r['route'] === 'code', 'route(): a plan whose goal and Done when are written: code');
 $cap = DecidingPm::capacity($pdo);
-$ok(isset($cap['routes']['triage']['routine'], $cap['routes']['verify']['urgent']) && count($cap['routes']) === 5 && $cap['routes']['build']['routine']['route'] === 'session', 'capacity() names each run step\'s route, routine and urgent (health.php?part=claude_capacity)');
+$ok(isset($cap['routes']['triage']['routine'], $cap['routes']['verify']['urgent']) && count($cap['routes']) === 5 && $cap['routes']['build']['routine']['route'] === 'agent', 'capacity() names each run step\'s route, routine and urgent (health.php?part=claude_capacity)');
 UsageMeter::hold($pdo, time() + 3600, 'a test call'); UsageMeter::forget();
 $r = DecidingPm::route($pdo, 'plan', ['priority' => 4]);
-$ok($r['route'] === 'batch' && str_contains($r['because'], 'sessions are held'), 'route(): held, a routine plan goes by the Batch API (' . mb_substr($r['because'], 0, 70) . '…)');
+$ok($r['route'] === 'batch' && str_contains($r['because'], 'agent runs are held'), 'route(): held, a routine plan goes by the Batch API (' . mb_substr($r['because'], 0, 70) . '…)');
 $ok(DecidingPm::route($pdo, 'build', ['priority' => 1])['route'] === 'wait', 'route(): held, a build waits even when critical');
 $cap = DecidingPm::capacity($pdo);
 $ok($cap['ok'] === false && $cap['routes']['plan']['routine']['route'] === 'batch' && $cap['routes']['triage']['routine']['route'] === 'wait', 'capacity() while held: the plan step can still go (batch), triage waits');

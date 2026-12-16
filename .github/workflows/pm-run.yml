@@ -153,6 +153,16 @@ jobs:
           name: plans
           path: plans/
           retention-days: 3
+      # #2035 r3f (always on): every run ends with an outcome on #2035, and that outcome is the event the site asks the next run on
+      # (DecidingPm::outcome); a run that finds nothing to take, or can't read the queue, says so, so the chain never stops silently. A
+      # run that changes nothing while the same work waits trips the spinning guard on the site, never a retry loop.
+      - name: Nothing to take, or the read failed (the outcome the next run starts on)
+        if: always() && (failure() || (steps.cap.outputs.ok == '1' && ((env.MODE == 'triage' && (steps.b.outputs.n == '' || steps.b.outputs.n == '0')) || (env.MODE == 'deliver' && (steps.g.outputs.n == '' || steps.g.outputs.n == '0') && (steps.g.outputs.pn == '' || steps.g.outputs.pn == '0')))))
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          word=$([ "$MODE" = deliver ] && echo delivery || echo triage)
+          if [ "${{ job.status }}" = "failure" ]; then what="its read failed before any ticket was taken (see the run's log)"; else what="nothing ready to take ($( [ "$MODE" = deliver ] && echo "no Do group is ready to deliver or plan: ${{ steps.g.outputs.skipped }}" || echo "every open ticket has its verdict"))"; fi
+          python3 tools/page-audit/queue.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
   triage:
     needs: read
     if: needs.read.outputs.n != '0' && needs.read.outputs.n != ''
@@ -382,7 +392,7 @@ jobs:
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${{ matrix.g }}.json')).get('priority') == 'P1' else '')")
           python3 tools/pm-run/triage.py route health.json build "$code" $urgent | tee r.txt
           r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
-          { echo "ok=$([ "$r" = session ] && echo 1 || echo 0)"; echo "why=route: $r, because $because"; echo "route=route: $r, because $because"; } >> "$GITHUB_OUTPUT"
+          { echo "ok=$([ "$r" = agent ] || [ "$r" = session ] && echo 1 || echo 0)"; echo "why=route: $r, because $because"; echo "route=route: $r, because $because"; } >> "$GITHUB_OUTPUT"
       - id: plan
         name: The PM's plan on each ticket (DecidingPm::DELIVER), stage Building
         if: steps.cap.outputs.ok == '1'
@@ -496,14 +506,14 @@ jobs:
           { echo 'text<<EOF_PLAN_2035'; python3 tools/pm-run/triage.py plan-brief "$P" --key "${{ github.run_id }}"; echo 'EOF_PLAN_2035'; } >> "$GITHUB_OUTPUT"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
       - id: claude
-        if: steps.r.outputs.route == 'session'
+        if: steps.r.outputs.route == 'agent' || steps.r.outputs.route == 'session'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: ${{ steps.r.outputs.text }}
           claude_args: --max-turns 60 --allowedTools "Read,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/page-audit/queue.py:*)"
       - name: The plan call's result and cost on #2035
-        if: always() && steps.claude.outcome != 'skipped' && steps.r.outputs.route == 'session'
+        if: always() && steps.claude.outcome != 'skipped' && (steps.r.outputs.route == 'agent' || steps.r.outputs.route == 'session')
         run: |
           python3 tools/pm-run/triage.py result "${{ steps.claude.outputs.execution_file }}" > res.txt || echo "status=failed" > res.txt
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)

@@ -83,7 +83,8 @@ Dispatcher::$now = $now + 600; $order = [];
 Dispatcher::$runner = function ($job, $kill) use (&$order) { $order[] = $job; return $job === 'mail_sync' ? ['overrun', 'ran past its 45 s limit'] : ['ok', '']; };
 Dispatcher::tick($pdo, 'fast');
 $st = $pdo->query("SELECT * FROM dispatch_state WHERE job = 'mail_sync'")->fetch(PDO::FETCH_ASSOC);
-$t('the deferred one goes first next run (ageing)', ($order[0] ?? '') === 'team_tick', $order);
+// #2035 r3f: the drain (Dispatcher::FIRST) takes Fast's first slot; the deferred one goes first after it
+$t('the deferred one goes first next run (ageing), after the drain\'s own first slot', (array_values(array_diff($order, Dispatcher::FIRST))[0] ?? '') === 'team_tick' && (!in_array('queue_drain_tick', $order, true) || $order[0] === 'queue_drain_tick'), $order);
 $t('a second in a row: set aside 10 minutes', (int) $st['strikes'] === 2 && (int) $st['aside_until'] === $now + 600 + 600 && (int) $st['backoff_min'] === 10, $st);
 $al = $pdo->query("SELECT * FROM control_alarms WHERE akey = 'dispatch:mail_sync'")->fetchAll(PDO::FETCH_ASSOC);
 $t('… one alarm', count($al) === 1, $al);
