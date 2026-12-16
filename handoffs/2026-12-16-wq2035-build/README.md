@@ -94,6 +94,10 @@ team-tier4-data-db (its accept check now expects no review ticket). The e2e chai
 1. TeamRunner's $0 stage steps stay on until #186 shows the queue's true state; then the CEO decides.
 2. #199's send: the deliver run's zip lived only on its runner, so deliver run 49882474355 (`tickets=199`) builds it again; read its
    records on #199 and #2035. Then start the next deliver run (groups 1), one at a time: two runs that both carry faq.md block each other.
+   **Found:** run 49882474355 skipped #199 as "delivered already". Its first delivery ended on a question, with no release, but the
+   delivered mark stays, so no deliver run takes it again and `DecidingPm::joins` only restarts reviews and verifies. Fix in 3c beside
+   item 0: a delivery that ended without a release (a question, or send.py blocked) is open to the next deliver run, and its question
+   is answered on the event that clears it (here: the blocking zip's Live). Next deliver run (groups 1) dispatched after it.
 
 ## Release 3 (the original list, kept)
 
