@@ -28,14 +28,14 @@ class StubPDO extends PDO {
         $this->log[] = [$sql, $a]; $s = new StubStmt();
         if (str_contains($sql, 'GET_LOCK')) $s->v = 1;
         elseif (str_contains($sql, 'SUM(COALESCE')) $s->v = $this->month;
-        elseif (str_contains($sql, 'ticket = ? AND jobs_path = ?')) $s->v = $this->open;
+        elseif (preg_match('/ticket = \? AND jobs_path (= \?|IN \()/', $sql)) $s->v = $this->open;
         elseif (str_starts_with(ltrim($sql), 'UPDATE')) $s->rc = $this->rc;
         elseif (str_contains($sql, "status = 'sent' AND next_at")) $s->v = $this->due;
         elseif (str_contains($sql, "status = 'sending'")) $s->v = [];
         return $s;
     }
     #[\ReturnTypeWillChange] public function query($sql, $m = null, ...$a) { return $this->stmt($sql); }
-    #[\ReturnTypeWillChange] public function prepare($sql, $o = []) { $self = $this; return new class($self, $sql) extends StubStmt { public function __construct(public $p, public $q) {} public function execute($a = null): bool { $this->p->log[] = [$this->q, (array) $a]; $this->p->last = $this->q; return true; } public function fetch($m = 0, $o = 0, $x = 0): mixed { return str_contains($this->q, 'ticket = ? AND jobs_path = ?') ? $this->p->open : false; } public function rowCount(): int { if (!str_starts_with(ltrim($this->q), 'UPDATE')) return 1; return str_contains($this->q, "status = 'done'") && $this->p->rcSettle !== null ? $this->p->rcSettle : $this->p->rc; } }; }
+    #[\ReturnTypeWillChange] public function prepare($sql, $o = []) { $self = $this; return new class($self, $sql) extends StubStmt { public function __construct(public $p, public $q) {} public function execute($a = null): bool { $this->p->log[] = [$this->q, (array) $a]; $this->p->last = $this->q; return true; } public function fetch($m = 0, $o = 0, $x = 0): mixed { return preg_match('/ticket = \? AND jobs_path (= \?|IN \()/', $this->q) ? $this->p->open : false; } public function rowCount(): int { if (!str_starts_with(ltrim($this->q), 'UPDATE')) return 1; return str_contains($this->q, "status = 'done'") && $this->p->rcSettle !== null ? $this->p->rcSettle : $this->p->rc; } }; }
     public function lastInsertId($n = null): string|false { return '7'; }
     public ?string $last = null;
     public function sqls(): string { return implode("\n", array_map(fn ($l) => $l[0], $this->log)); }

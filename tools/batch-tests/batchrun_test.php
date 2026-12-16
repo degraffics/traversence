@@ -14,7 +14,7 @@ $t(abs(BatchRun::cost('claude-haiku-5-5', 2000000, 0) - 0.10) < 1e-9, 'Haiku at 
 $read = fn ($f) => $f === 'a/b.md' ? 'FILE' : null;
 $line = fn (array $j) => json_encode($j);
 [$r, $m, $e] = BatchRun::build($line(['id' => 'x', 'ticket' => 286, 'model' => 'claude-haiku-5-5', 'max_tokens' => 100, 'prompt' => 'hi', 'files' => ['a/b.md']]), 286, $read);
-$t(count($r) === 1 && $r[0]['custom_id'] === 'x' && str_contains($r[0]['params']['messages'][0]['content'], '<file path="a/b.md">') && $m === ['x' => 'claude-haiku-5-5'] && $e > 0, 'a job becomes a request with its file attached');
+$t(count($r) === 1 && $r[0]['custom_id'] === 'x' && str_contains($r[0]['params']['messages'][0]['content'][0]['text'] ?? '', '<file path="a/b.md">') && ($r[0]['params']['messages'][0]['content'][1]['text'] ?? '') === 'hi' && $m === ['x' => 'claude-haiku-5-5'] && $e > 0, 'a job becomes a request with its file attached (#2034: the file first, the question last)');
 $t(BatchRun::build($line(['id' => 'x', 'ticket' => 287, 'prompt' => 'hi']), 286, $read)[3] !== '', 'a job of another ticket is refused');
 $t(BatchRun::build($line(['id' => 'x', 'ticket' => 286, 'prompt' => 'hi', 'model' => 'gpt']), 286, $read)[3] !== '', 'an unknown model is refused');
 $t(BatchRun::build($line(['id' => 'x', 'ticket' => 286, 'prompt' => 'hi', 'files' => ['nope.md']]), 286, $read)[3] !== '', 'a file not on main is refused');
