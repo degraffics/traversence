@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#866 mockup: Work queue chips and filters</title>
+<style>
+:root{--tv-ink:#2A1D14;--tv-meta:#6B5B45;--tv-card-a:#F6F1E4;--tv-line-strong:#CBB98D;--tv-sage:#92BEA5;--tv-umber:#3E2B1F;--tv-font-ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#FBF8F0;color:var(--tv-ink);font:15px/1.45 var(--tv-font-ui)}
+main{max-width:1100px;margin:0 auto;padding:1rem}h1{font-size:1.15rem;margin:.2rem 0 .8rem}h2{font-size:.95rem;margin:1.4rem 0 .4rem;color:var(--tv-meta)}
+.mk{outline:2px dashed #B4532A;outline-offset:3px;position:relative;margin-top:1.3rem}.mk::before{content:attr(data-l);position:absolute;top:-1.15rem;left:0;font:600 .72rem var(--tv-font-ui);color:#8A3A0C;background:#FBF8F0;padding:0 .3rem}
+.wq-tb{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.wq-srch{flex:1 1 14rem;min-width:0}.wq-srch input{width:100%;padding:.5rem .7rem;border:1px solid var(--tv-line-strong);border-radius:.6rem;background:#fff;font:inherit}
+.wq-fb{display:inline-flex;align-items:center;gap:.35rem;background:var(--tv-card-a);border:1px solid var(--tv-line-strong);border-radius:.6rem;padding:.45rem .8rem;font:600 .88rem var(--tv-font-ui);color:var(--tv-ink);white-space:nowrap}
+.wq-fb b{background:var(--tv-sage);color:var(--tv-umber);border-radius:999px;padding:0 .4rem;font-size:.75rem}
+.wq-new{background:var(--tv-umber);color:#fff;border:0;border-radius:.6rem;padding:.5rem .8rem;font:600 .88rem var(--tv-font-ui);white-space:nowrap}
+.wq-tags{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.5rem 0;font-size:.85rem;color:var(--tv-meta)}
+.wq-stl{display:inline-flex;align-items:center;gap:.3rem;border:1px solid #B4532A;background:#FBEDE4;color:#8A3A0C;border-radius:999px;padding:.1rem .6rem;font:600 .8rem var(--tv-font-ui);min-height:28px}
+.wq-stl[aria-pressed=true]{background:#8A3A0C;color:#FFF;border-color:#8A3A0C}.wq-stl svg{width:14px;height:14px}
+.fl{background:#fff;border:1px solid var(--tv-line-strong);border-radius:.7rem;padding:.7rem;max-width:22rem;box-shadow:0 6px 18px rgba(62,43,31,.12)}
+.fl h4{margin:.3rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--tv-meta)}
+.fl button{display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:.4rem .5rem;border-radius:.4rem;font:inherit;text-align:left}.fl button[aria-checked=true]{background:var(--tv-card-a);font-weight:600}.fl button span{color:var(--tv-meta)}
+.rows{border:1px solid var(--tv-line-strong);border-radius:.7rem;background:#fff;overflow:hidden}
+.row{display:flex;gap:.7rem;padding:.6rem .8rem;border-top:1px solid #EFE6D0;align-items:flex-start}.row:first-child{border-top:0}
+.id{color:var(--tv-meta);font-size:.8rem;min-width:3rem}.bd{flex:1 1 auto;min-width:0}.t{font-weight:600}.sub{font-size:.8rem;color:var(--tv-meta);max-width:26rem;overflow-wrap:anywhere}
+.st{font-size:.8rem;white-space:nowrap;color:var(--tv-meta)}
+.wq-chips{display:flex;flex-wrap:wrap;gap:.25rem;margin:.2rem 0 .05rem}
+.wq-chip{display:inline-block;border:1px solid var(--tv-line-strong);background:#FFFBF2;color:var(--tv-ink);border-radius:999px;padding:0 .5rem;font:600 .72rem/1.55 var(--tv-font-ui);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wq-chip.critical{background:#8A3A0C;border-color:#8A3A0C;color:#FFF}.wq-chip.urgent{background:#FBEDE4;border-color:#B4532A;color:#8A3A0C}.wq-chip.due{background:#F6F1E4;color:#5A4632}.wq-chip.routine{background:transparent;color:var(--tv-meta)}
+.wq-chip.late,.wq-chip.stalled{background:#FFF4E0;border-color:#8f5600;color:#7a4900}.wq-chip.ask{background:#EEF5F0;border-color:#92BEA5;color:#2F5A45;max-width:14rem}
+.empty{padding:1rem;font-size:.9rem;color:var(--tv-meta)}.empty a{color:#8A3A0C;font-weight:600}
+.fail{background:#FBEDE4;border:1px solid #B4532A;color:#8A3A0C;border-radius:.6rem;padding:.6rem .8rem;font-size:.88rem}
+@media(max-width:767px){main{padding:.5rem 0}h1,h2,.wq-tb,.wq-tags,.fl,.fail{margin-left:.6rem;margin-right:.6rem}.mk{margin-left:3px;margin-right:3px}.rows{border-radius:.5rem;border-left:0;border-right:0}.row{flex-wrap:wrap;gap:.2rem .6rem}.st{flex-basis:100%;padding-left:3.6rem}}
+</style></head><body><main>
+<h1>Work queue: level and flag chips, Level and Status filters, Stalled count (#866)</h1>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol></svg>
+
+<h2>1. Default: rows with chips, toolbar with the Stalled count</h2>
+<div class="wq-tb"><label class="wq-srch"><input type="search" placeholder="Search tickets: id, title, role, area"></label><span class="wq-fb"><svg width="16" height="16"><use href="#i-filter"/></svg> Filters <b>0</b> ▾</span><button class="wq-new">+ New ticket</button></div>
+<div class="wq-tags"><span>312 open</span><button class="wq-stl" aria-pressed="false" title="Show only the stalled tickets"><svg><use href="#i-clock"/></svg> 4 stalled</button></div>
+<div class="rows mk" data-l="Changed: chips on each row">
+<div class="row"><span class="id">#901</span><div class="bd"><div class="t">Sample: fix the sign-in link</div><div class="wq-chips"><span class="wq-chip critical">Critical</span><span class="wq-chip stalled">Stalled</span></div><div class="sub">Quiet for 3 hours (Critical stalls at 1 hour)</div></div><span class="st">Working</span></div>
+<div class="row"><span class="id">#902</span><div class="bd"><div class="t">Sample: update the partner page</div><div class="wq-chips"><span class="wq-chip urgent">Urgent</span><span class="wq-chip ask">Asked by Founder</span></div></div><span class="st">Ready</span></div>
+<div class="row"><span class="id">#903</span><div class="bd"><div class="t">Sample: tidy the map legend</div><div class="wq-chips"><span class="wq-chip due">Due</span><span class="wq-chip late">Late</span></div><div class="sub">Due 2026-12-12, 4 days late</div></div><span class="st">Waiting on Design</span></div>
+<div class="row"><span class="id">#904</span><div class="bd"><div class="t">Sample: rename a help article</div><div class="wq-chips"><span class="wq-chip routine">Routine</span></div></div><span class="st">Ready</span></div>
+</div>
+
+<h2>2. Filters open (one dropdown): Level and Status, counts match the rows</h2>
+<div class="fl mk" data-l="Changed: Level and Status filters">
+<h4>Level</h4><button role="menuitemradio" aria-checked="false">Critical <span>1</span></button><button role="menuitemradio" aria-checked="false">Urgent <span>9</span></button><button role="menuitemradio" aria-checked="false">Due <span>118</span></button><button role="menuitemradio" aria-checked="false">Routine <span>184</span></button>
+<h4>Status</h4><button role="menuitemradio" aria-checked="true">All open <span>312</span></button><button role="menuitemradio" aria-checked="false">Late <span>6</span></button><button role="menuitemradio" aria-checked="false">Stalled <span>4</span></button><button role="menuitemradio" aria-checked="false">Special request <span>3</span></button><button role="menuitemradio" aria-checked="false">Under review <span>2</span></button></div>
+
+<h2>3. Stalled tapped (one tap): only stalled rows, button pressed</h2>
+<div class="wq-tags"><span>4 of 312 shown</span><button class="wq-stl" aria-pressed="true" title="Showing only stalled: tap to show all"><svg><use href="#i-clock"/></svg> 4 stalled</button></div>
+<div class="rows"><div class="row"><span class="id">#901</span><div class="bd"><div class="t">Sample: fix the sign-in link</div><div class="wq-chips"><span class="wq-chip critical">Critical</span><span class="wq-chip stalled">Stalled</span></div></div><span class="st">Working</span></div>
+<div class="row"><span class="id">#905</span><div class="bd"><div class="t">Sample: check the export job</div><div class="wq-chips"><span class="wq-chip urgent">Urgent</span><span class="wq-chip stalled">Stalled</span><span class="wq-chip late">Late</span></div></div><span class="st">Working</span></div></div>
+
+<h2>4. Empty and recovery: nothing stalled</h2>
+<div class="wq-tags"><span>0 shown</span><button class="wq-stl" aria-pressed="true"><svg><use href="#i-clock"/></svg> 0 stalled</button></div>
+<div class="rows"><div class="empty">Nothing is stalled right now. <a href="#">Show all open tickets</a></div></div>
+
+<h2>5. Failure: the counts could not load</h2>
+<div class="fail" role="alert">The queue's counts didn't load, so the filters are hidden. <a href="#" style="color:#8A3A0C;font-weight:600">Try again</a></div>
+</main></body></html>
