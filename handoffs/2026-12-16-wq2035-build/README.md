@@ -11,7 +11,17 @@ Docs repo: `.github/workflows/pm-run.yml` (read â†’ triage (matrix, 2 at once) â
 `pm-task.yml`'s proving-set gate retired (always ok), `queue.py pm 2035 on|undo`, `switch 1126 open|undo` refused, `releases/proving-set.json`
 marked retired (kept).
 
-After Live: `queue.py pm 2035 on` (the stage dispatch off), then dispatch pm-run.yml with batches=2 as the first slice; then batches=0.
+**Live**: release #605, Live 15:49 UTC; Sync 2026-12-16 15:50 UTC, all 4 files byte-match. Merged in main as 7afd3f10f (PR #2357).
+`queue.py pm 2035 on` (move 13807) applied on live: "The deciding PM is on (pm-2035-1)". Triage runs (both applied on live, checked
+through live-read rows of control_gauge_task_git):
+- pm-run 49838208633 (2 batches, move 13809): 57 tickets, 44 do / 5 merge / 7 close / 0 done / 1 tier5, spot-check 5/5, $0.46.
+- pm-run 49841708566 (the rest, move 13817): 334 tickets, 235 do / 30 merge / 45 close / 5 done / 19 tier5, spot-check 7/9, $2.92.
+  Site: 22 consolidated, 5 done, 12 retired, 281 kept, 334 verdicts recorded (the apply's exemptions kept in-flight and Critical ones open).
+- 391 tickets is every ticket the live Work queue table lists open (live-read's queue-review); the ~1,052 of the CEO's 14:15 count include
+  tickets outside its open sections (On hold, the proving-set holds #2030 is lifting). A later run (`batches=0`) takes any ticket not yet
+  decided, so tickets that come back into the open sections are triaged then.
+- Tier 5 for the CEO's Decision Briefs: #1160, #113, #124, #127, #131, #134, #135, #702, #703, #705, #706, #739, #748, #749, #758, #1136,
+  #1164, #1169, #1321, #1322 (questions in each run's summary.json).
 Undo: `queue.py pm 2035 undo`; each run `queue.py undo-review 2035 triage-2035-<run id>`.
 
 ## Release 2 (next session): Part 2, delivery, and the trial's measures
