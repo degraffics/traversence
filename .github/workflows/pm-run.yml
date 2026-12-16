@@ -391,6 +391,9 @@ jobs:
           ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))")
           line=$(python3 -c "import json; g=json.load(open('$G')); print('group \"%s\", %s, team: %s%s' % (g['group'], g['priority'], ', '.join(g['team']), (' (Tier 4: ' + g['tier4_exec'] + ')') if g.get('tier4_exec') else ''))")
           for i in $ids; do
+            # #2035 r3c: a ticket whose last delivery ended with no release is taken again; its earlier question is answered by this event
+            again=$(python3 -c "import json; print(next((t.get('retake') or '' for t in json.load(open('$G'))['tickets'] if int(t['id']) == $i), ''))")
+            [ -z "$again" ] || python3 tools/page-audit/queue.py record "$i" answer --role project-manager --as "$PM_AS" --note "PM delivery (#2035) answer: $again, so pm-run ${{ github.run_id }} takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks)." || true
             python3 tools/page-audit/queue.py stage "$i" building --as "$PM_AS" || true
             python3 tools/page-audit/queue.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. Build: ${{ steps.cap.outputs.route }}. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins)."
           done
