@@ -1,0 +1,49 @@
+{
+    "id": 613,
+    "title": "Seats and rental dates sold once; client payments recorded once, card ledger row kept",
+    "why": "#252, #727, #759: the last seat or rental date can no longer be sold twice (one lock around check and order), a rental return runs once, a client-order payment takes the tv-pay lock with a true dedupe key, and a charged card always has its ledger row.",
+    "proposals": "",
+    "zip": "payments-oversell-once.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/MarketCheckout.php": {
+            "sha": "34c5585ef73a0ae50a6d3be27017e8e1a66ff608476548928adfeee254069880",
+            "size": 68550,
+            "live_was": "ce595face56fecb7d97d9d344bbbe688224a0aece6ac46fe47cd13ebe8c88f9e"
+        },
+        "app/lib/KindCheckout.php": {
+            "sha": "ead8190e9abf8f309693ecda18875773c0ee65c563109ee88698f4b56ffddcbd",
+            "size": 21403,
+            "live_was": "93be97e3ed7f12078c1862f6583d36ea621cd237061d530bd4088d07846ed057"
+        },
+        "app/lib/ClientOrders.php": {
+            "sha": "b0ef89056dbd4446ecffb571c0aa4f7053752d688fdc777c6c086137fc370e33",
+            "size": 248716,
+            "live_was": "c023acdc942a0446d82308658df55c3c3f47e0c1cdd9cad268928ac6c5b5cace"
+        },
+        "app/ui/faq.md": {
+            "sha": "04807fae79e06cca8d1cc2944743f91d6f502d7d00ce05027de055a4d0d36a1b",
+            "size": 544506,
+            "live_was": "d601db7c8c82d03ba3b8a8da8b1e7628578df639a03926d52edad1d2ed741585"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T18:26:42+00:00",
+            "by": 0,
+            "msg": "Uploaded payments-oversell-once.zip: 4 files."
+        }
+    ]
+}
