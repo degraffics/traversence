@@ -26,6 +26,13 @@ Undo: `queue.py pm 2035 undo`; each run `queue.py undo-review 2035 triage-2035-<
 
 ## Release 2 (next session): Part 2, delivery, and the trial's measures
 
+0. **Capacity first (the CEO, 2026-12-16 15:37 UTC, on #2032, Jason's own request):** pm-run.yml's PM and executive calls go through
+   the same capacity check as task calls, `UsageMeter::capacityWhy` (the week stop and Claude's own hold), and use #2032's Batch lane
+   during a usage hold. Never bypass it. Release 1 doesn't check this: the site doesn't expose `capacityWhy` (health.php's
+   `claude_week` carries only the week stop), and `UsageMeter.php`/`TaskCall.php` are claimed by #2032 (session_01CXLi5iLst3anfJEs8iHMJS).
+   Build it after #2032 is live, on its live copies, with claims through checkout.py. pm-run's read job asks the site (a read-only
+   endpoint or health.php field giving capacityWhy and the Batch lane's state). When held, it routes the calls to the Batch lane, or
+   records the wait on #2035 as a state (not a ticket) and starts again on the hold's reset event.
 1. **Delivery run** (`pm-run.yml` mode `deliver`): for the Do tickets (their notes `PM triage (#2035): Do — … team: …`), one PM run per
    ticket or group: plan → builder call (the existing apply brief, send.py path unchanged) → Design reviewer call only if `design` →
    Tier 4 call only if `tier4` → verifier after Live and the byte check. All within the run (jobs of one workflow), never queue hand-offs.
