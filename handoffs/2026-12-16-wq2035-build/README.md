@@ -68,6 +68,19 @@ the site has no triage job kind).
 2. TeamRunner's $0 stage steps stay on (the CEO's call); revisit once 3b is live.
 3. Read the deliver and plan runs after 3a is live (#2035's records "PM run … routes", "PM plan run …"); fix what they show.
 
+## Release 3b (built): #2031's guard-as-state, sent as `guard-as-state-2035-r3b.zip`, built on Sync: 2026-12-16 17:38 UTC
+
+Builder session_01CXLi5jtiahr1N65ifMy22u. Release 3a's defect came first. The CEO's deliver run 49861950941 got HTTP 401 from
+health.php three times because the run's `HEALTH_TOKEN` was empty. pm-run.yml now falls back to CHECK_ACCOUNTS' health_token, as
+gauge-requests.mjs and stray-folders.yml do (PR #2370, de2309346).
+Site: #2031's build (branch `claude/wq2031-one-ticket-per-cause`), 3-way merged from its base (Sync 15:05 UTC) onto the 17:38 copies with
+no conflicts. GaugeTasks::add's guard and QueueReview::escalationRuns' `cause:` runs went onto #605/#608's copies; BeforeAfter, FlowGuard,
+Releases, TeamRunner and staging-tables are unchanged on live since. TicketGuard.php and the ticket_guard migration are new, and faq.md has
+a staff entry. One change on top of the build: TicketGuard::say writes a quiet record (DecidingPm::note), so the guard's own lines start no
+Team step, PM event or task call. TeamRunner's $0 stage steps stay on.
+Tests: ticket-guard 34/34, spawn_paths, meta-loop 63, guard-tests 4/4, deciding-pm r1 21, r2 22, r3 39, team-flow-db and
+team-tier4-data-db (its accept check now expects no review ticket). The e2e chain test fails the same 7 checks as live alone does.
+
 ## Release 3 (the original list, kept)
 
 1. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/`): a guard's trip is a
@@ -108,3 +121,7 @@ the site has no triage job kind).
 - `health.php` is locked (HEALTH_TOKEN, decisions/0145 §1): a workflow reading it sends `X-Health-Token` from the secret of that name.
 - send.py's e2e chain test needs `DB_DATABASE=lv_main` and a running MariaDB beside DB_HOST/DB_USERNAME/DB_PASSWORD; in a cloud session
   `apt-get install mariadb-server` and `mysqld_safe &` give one.
+- A workflow's secret that reads as empty in the log (`HEALTH_TOKEN: ` with no `***`) isn't set in this repo: the site's health token
+  lives in CHECK_ACCOUNTS (health_token), and every workflow reading health.php falls back to it.
+- A guard's own line on a ticket is a quiet record (DecidingPm::note), never QueueDispatch::record: a record is an event that starts the
+  ticket's next steps, and a guard line that starts steps can feed the loop it is guarding against.

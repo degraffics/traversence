@@ -60,13 +60,14 @@ check('applies: once per ticket', !TeamRunner::applies($pdo, 'tier4-data', Gauge
 $undoRefused = false; try { TeamRunner::undo($pdo, (int) $run['id'], $who); } catch (RuntimeException $x) { $undoRefused = true; }
 check('undo: a proposal has nothing to undo', $undoRefused);
 
-// a person accepts: a review ticket opens as a child, the original's words untouched
+// a person accepts: #2031 (Jason, 2026-12-16: "a ticket should not spawn multiple tickets"): the review is logbook lines and a record on
+// THIS ticket, never a review ticket; the original's words untouched
+$before = (int) $pdo->query('SELECT COUNT(*) FROM control_gauge_tasks')->fetchColumn();
 $msg = TeamRunner::accept($pdo, (int) $run['id'], $who);
-preg_match('/task #(\d+)/', $msg, $m); $cid = (int) ($m[1] ?? 0); if ($cid) $made[] = $cid;
-$c = $cid ? GaugeTasks::task($pdo, $cid) : null;
-check('accept: a review ticket opened', $c !== null && (int) $c['parent_id'] === $a && str_starts_with((string) $c['source'], TeamRunner::CIO_SOURCE . $a));
+$st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND body LIKE 'Tier 4 review accepted%'"); $st->execute([$a]);
+check('accept: no review ticket opened; the review is a record on the ticket itself (#2031)', (int) $pdo->query('SELECT COUNT(*) FROM control_gauge_tasks')->fetchColumn() === $before
+    && (int) $st->fetchColumn() === 1 && str_contains($msg, 'task #' . $a));
 check('accept: never over a person\'s words', (string) GaugeTasks::task($pdo, $a)['what'] === $what);
-check('accept: the review ticket is not reviewed again', $c === null || !TeamRunner::applies($pdo, 'tier4-data', $c));
 $again = false; try { TeamRunner::accept($pdo, (int) $run['id'], $who); } catch (RuntimeException $x) { $again = true; }
 check('accept: a second Accept is refused', $again);
 

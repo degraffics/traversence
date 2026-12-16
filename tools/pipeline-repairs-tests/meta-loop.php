@@ -3,7 +3,7 @@
 // privacy-check loop is stopped and its tickets closed with a copy, a reason and Undo. On the real classes (TeamRunner, QueueReview,
 // GaugeTasks, QueueDispatch) against MariaDB:
 //   - pure: TeamRunner::metaKind; QueueReview::metaPlan (keep, merge, retire);
-//   - the privacy step still proposes on a real ticket (the edge: a real control stays) and its Accept still opens the check ticket;
+//   - the privacy step still proposes on a real ticket (the edge: a real control stays) and its Accept puts the checks on the ticket itself as steps, never a check ticket (#2031);
 //     it never proposes on an Unstick ticket or a check ticket;
 //   - the stall step still flags a real ticket; never an Unstick ticket, never a privacy-check ticket;
 //   - the cleanup (QueueReview::consolidateMeta): nested tickets consolidated into their root, an Unstick of a closed ticket too, a
@@ -82,7 +82,7 @@ $pdo->prepare("INSERT INTO team_runs (at, role, task_id, step, state, proposal) 
 $rid = (int) $pdo->lastInsertId(); $msg = '';
 try { $msg = TeamRunner::accept($pdo, $rid, 'tester'); } catch (Throwable $x) { $msg = 'threw: ' . $x->getMessage(); }
 $p1 = TeamRunner::privacyTicket($pdo, $r1);
-$ok($p1 > 0 && str_contains($msg, 'opened for the privacy and 0066 check'), '… and accepting it still opens "Privacy and 0066 check for task #' . $r1 . '"', $msg);
+$ok($p1 === 0 && str_contains($msg, 'No check ticket is opened') && count(GaugeTasks::steps($pdo, $r1)) > 0, '… and accepting it puts its checks on task #' . $r1 . ' as steps, no check ticket (#2031)', $msg);
 if ($p1 <= 0) $p1 = $check($r1, 'A personal email address shows on the members page');
 $pdo->exec("UPDATE control_gauge_tasks SET at = UTC_TIMESTAMP() - INTERVAL 4 DAY, stage_at = UTC_TIMESTAMP() - INTERVAL 3 DAY, goal = 'g', done_when = 'd' WHERE id = $p1");
 $tp = GaugeTasks::task($pdo, $p1);
