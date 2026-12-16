@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#1293 mockup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}
+header{background:#3E2B1F;color:#EFE3C8;padding:.7rem 1rem;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:.75rem}
+h1{font:600 1.25rem Merriweather,Georgia,serif;margin:.5rem 0}h2{font:600 1rem Merriweather,Georgia,serif;margin:0 0 .5rem}
+.card{background:#F6F1E4;border-radius:.5rem;padding:.75rem;margin:3px 0 .6rem;border:1px solid #eadfce}
+.cap{color:#4F4232;font-size:.875rem;margin:.1rem 0 .5rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}li,details{min-width:0}.row .n{white-space:normal}.row{flex-wrap:wrap}
+summary,.row{display:flex;align-items:center;gap:.5rem;padding:.2rem .5rem;min-height:2rem;background:#fff;border:1px solid #eadfce;border-radius:.4rem}
+.n{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t{font-size:.875rem;color:#4F4232}.m{width:20px;height:20px;flex:none}
+.b{display:inline-block;padding:.3rem .7rem;border-radius:.4rem;border:1px solid #C85A17;background:#fff;color:#8f3f0c;font:inherit;text-decoration:none;cursor:pointer}
+.b.go{background:#C85A17;color:#fff}
+.body{padding:.4rem .6rem .5rem 2.1rem;font-size:.9rem}
+.st{margin:.2rem 0;padding:.35rem .6rem;border-left:4px solid}
+.st.bad{border-color:#a62b2b;background:#f7e6e3}.st.ok{border-color:#4f8a68;background:#e8f1ea}.st.info{border-color:#8f5600;background:#f6ecd6}
+.note{color:#4F4232;font-size:.875rem;margin:.3rem 0}
+.chg{outline:2px dashed #C85A17;outline-offset:3px;margin-top:2.6rem;position:relative}
+.chg::before{content:attr(data-l);display:block;position:absolute;bottom:100%;left:0;margin-bottom:6px;font-size:.875rem;color:#8f3f0c;background:#F6F1E4;padding:0 .3rem;max-width:100%}
+.fx{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 0}
+@media(max-width:767px){summary .t:nth-of-type(2){display:none}summary{flex-wrap:wrap}main{padding:.25rem 0}.card{border-radius:.5rem;margin:3px 0}.chg{margin-top:3.4rem}.chg::before{white-space:normal;width:100%}h1{padding:0 .75rem}.cap{padding:0}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#4f8a68"/><path d="M5.5 10.5l3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none"/></symbol>
+<symbol id="bad" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#a62b2b"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="wait" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#8f5600"/><path d="M10 5v5l3 2" stroke="#fff" stroke-width="2" fill="none"/></symbol></defs></svg>
+<header>Admin · Config · Pre-flight</header>
+<main>
+<h1>Pre-flight: Scheduled jobs (sample data)</h1>
+<p class="cap" style="padding:0 .75rem">Only the line changes: it names each stopped job, its last error and a one-button fix, and passes by itself once the job runs clean.</p>
+
+<section class="card"><h2>1 · Failing: a job stopped in the last day</h2><ul><li>
+<details open><summary><svg class="m"><use href="#bad"/></svg><span class="n">Scheduled jobs: none stopped in the last day</span><span class="t">Optional</span><span class="t">2 min ago</span><button class="b">Test</button></summary>
+<div class="body">
+<p class="st bad"><b>Not ready:</b> Two jobs stopped in the last day.</p>
+<div class="chg" data-l="Changed: each stopped job on its own row, with its last error and one button">
+<ul>
+<li class="row"><span class="n"><b>Link check</b> · stopped 2× · last 09:14 EST · “Timed out after 30 s”</span><button class="b go">Run it now</button></li>
+<li class="row"><span class="n"><b>Digest email</b> · stopped 1× · last 06:02 · “Mail host refused”</span><button class="b go">Run it now</button></li>
+</ul></div>
+<p class="fx"><a class="b" href="#">Scheduled tasks</a></p></div></details></li></ul></section>
+
+<section class="card"><h2>2 · Running: after “Run it now”</h2><ul><li>
+<details open><summary><svg class="m"><use href="#wait"/></svg><span class="n">Scheduled jobs: none stopped in the last day</span><span class="t">Optional</span><span class="t">now</span><button class="b" disabled>Testing…</button></summary>
+<div class="body"><p class="st info"><b>Waiting:</b> Link check is running; Digest email ran clean at 10:41 EST.</p></div></details></li></ul></section>
+
+<section class="card"><h2>3 · Failure: “Run it now” itself fails</h2><ul><li>
+<details open><summary><svg class="m"><use href="#bad"/></svg><span class="n">Scheduled jobs: none stopped in the last day</span><span class="t">Optional</span><span class="t">now</span><button class="b">Test</button></summary>
+<div class="body"><p class="st bad"><b>Not ready:</b> Link check is still stopped.</p>
+<div class="chg" data-l="Changed: a failed run shows the new error and the button comes back">
+<ul><li class="row"><span class="n"><b>Link check</b> · stopped 3× · last 10:42 EST · “Database connection refused”</span><button class="b go">Run it now</button></li></ul></div>
+<p class="fx"><a class="b" href="#">Scheduled tasks</a></p></div></details></li></ul></section>
+
+<section class="card"><h2>4 · Recovery: passes, ticket closes by itself</h2><ul><li>
+<details open><summary><svg class="m"><use href="#ok"/></svg><span class="n">Scheduled jobs: none stopped in the last day</span><span class="t">Optional</span><span class="t">now</span><button class="b">Test</button></summary>
+<div class="body"><p class="st ok"><b>Works:</b> None stopped in the last day.</p>
+<div class="chg" data-l="Changed: says what recovered"><p class="note" style="margin:0">Recovered just now: Link check ran clean at 10:42 EST, Digest email at 10:41 EST.</p></div></div></details></li></ul></section>
+
+<section class="card"><h2>5 · Empty: no job has run yet</h2><ul><li>
+<details open><summary><svg class="m"><use href="#wait"/></svg><span class="n">Scheduled jobs: none stopped in the last day</span><span class="t">Optional</span><span class="t">not run yet</span><button class="b">Test</button></summary>
+<div class="body"><p class="st info"><b>Waiting:</b> No scheduled job has recorded a run yet, so none can have stopped.</p>
+<div class="chg" data-l="Changed: an empty record says so and points the way"><p class="fx" style="margin:0"><a class="b" href="#">Scheduled tasks</a></p></div></div></details></li></ul></section>
+</main></body></html>
