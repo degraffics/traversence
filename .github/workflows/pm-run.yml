@@ -344,7 +344,7 @@ jobs:
       DB_PASSWORD: tv
     services:
       mariadb:
-        image: mariadb:10.11
+        image: public.ecr.aws/docker/library/mariadb:10.11   # #2035 r3c: Docker Hub's pull limit (429) failed run 49900417000 twice; the same official image from ECR Public
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: lv_main
