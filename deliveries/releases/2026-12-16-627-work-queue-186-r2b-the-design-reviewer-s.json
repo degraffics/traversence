@@ -6,42 +6,50 @@
     "zip": "work-queue-marks-186-r2b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-16 21:08:00",
     "staged_at": "2026-12-16 21:08:02",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-16 21:11:07",
+    "live_at": "2026-12-16 21:11:07",
     "files": {
         "app/admin/control-console.php": {
             "sha": "369e778c46d1c813aeae2b9c784c522d53d23a9e3fe654cef2a15b4694a13f3f",
             "size": 381881,
-            "live_was": "16ba65b3213f49ee197fedbad2e433d299f956eaf04f273767cd1ae328022e45"
+            "live_was": "16ba65b3213f49ee197fedbad2e433d299f956eaf04f273767cd1ae328022e45",
+            "existed": true,
+            "old_sha": "16ba65b3213f49ee197fedbad2e433d299f956eaf04f273767cd1ae328022e45"
         },
         "app/ui/faq.md": {
             "sha": "2004349c059468e4984645ee710355b7dbd88510a668724a4ba0554578c82311",
             "size": 553639,
-            "live_was": "50ed9eedb4321b02e9bdf6fbc714c3133fa7b842ec701d827b8dacb0cf8f55ea"
+            "live_was": "50ed9eedb4321b02e9bdf6fbc714c3133fa7b842ec701d827b8dacb0cf8f55ea",
+            "existed": true,
+            "old_sha": "50ed9eedb4321b02e9bdf6fbc714c3133fa7b842ec701d827b8dacb0cf8f55ea"
         },
         "app/lib/QueueTruth.php": {
             "sha": "56081bfb313ffcdb378b480b68fbe76bd0233393e83809cf278b504c4229d5f3",
             "size": 40016,
-            "live_was": "a73960272a0f660261739a12be1559a14c973a1617630aabe5a37b9ac69c5894"
+            "live_was": "a73960272a0f660261739a12be1559a14c973a1617630aabe5a37b9ac69c5894",
+            "existed": true,
+            "old_sha": "a73960272a0f660261739a12be1559a14c973a1617630aabe5a37b9ac69c5894"
         },
         "website/js/admin-control.js": {
             "sha": "e186181b439db91c2a0c66110a67d30f88548789cfd39b7045ac55ac5622054f",
             "size": 119868,
-            "live_was": "2a65dcd6daca3676b452d5607f773c95a046ea7aa7d57b8c04a014276a0b80d3"
+            "live_was": "2a65dcd6daca3676b452d5607f773c95a046ea7aa7d57b8c04a014276a0b80d3",
+            "existed": true,
+            "old_sha": "2a65dcd6daca3676b452d5607f773c95a046ea7aa7d57b8c04a014276a0b80d3"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-16T21:08:02+00:00",
+        "where": "live",
+        "at": "2026-12-16T21:11:11+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +59,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +99,31 @@
             "at": "2026-12-16T21:08:02+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T21:08:04+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-16T21:11:07+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-16T21:11:07+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-16T21:11:07+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-16T21:11:10+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
