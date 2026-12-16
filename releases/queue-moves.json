@@ -5198,6 +5198,17 @@
    },
    "n": 13965,
    "at": "2026-12-16T18:25:56Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jtiahr1N65ifMy22u)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "Release #612 (guard-as-state-2035-r3b3.zip): #610's table block is resolved. It was withdrawn on a new one: '406 /api/stg-csp.php' on the Work queue page after the change. The fast path reused #610's before look, which was taken before the look waited for lazy rows (PR #2374), so before and after were read differently: the CSP report fires only once the page has fully loaded, on staging only, and this release outputs no HTML. Next: once #613 (payments-oversell-once.zip, which also carries faq.md) is live and synced, rebuild faq.md on the new copy and send it again, with a fresh before look on the same footing.",
+    "role": ""
+   },
+   "n": 13966,
+   "at": "2026-12-16T18:35:34Z"
   }
  ],
  "last_n": 13873
