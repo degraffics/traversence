@@ -4,17 +4,6 @@
    "session": "PM task call (1324-261214003423)",
    "id": 1324,
    "record": {
-    "kind": "question",
-    "body": "Design: no page changes. Done when is the notify_release job (Quiet hours: held email) running on its 10-minute schedule so its alarm clears (decisions/0172 \u00a73-\u00a74.4, 0171 \u00a75 note 2026-12-09); /admin/config/control only shows the existing alarm (0109, R14), and Questions #22342, #22374, #23378 already agreed there is nothing to draw. The Project Manager decides (queue.py design 1324 notpage --note ...)",
-    "role": "PM task call"
-   },
-   "n": 13062,
-   "at": "2026-12-14T00:35:19Z"
-  },
-  {
-   "session": "PM task call (1324-261214003423)",
-   "id": 1324,
-   "record": {
     "kind": "end",
     "body": "No mockup drawn: job-timing fix, no page a person sees changes; question recorded",
     "role": "PM task call",
@@ -4426,7 +4415,15 @@
    },
    "n": 13461,
    "at": "2026-12-16T11:31:14Z"
+  },
+  {
+   "session": "PM task call (2028-261216113013)",
+   "id": 2028,
+   "scope": "app/lib/ControlAlarms.php, app/lib/Scheduler.php",
+   "build_brief": "Cause (live mirror): joblate:team_tick is raised in ControlAlarms::tick when MAX(started_at) of job_runs is older than the cron preset + 5 min; the job flaps when the live cron line drifts/skips (Scheduler::keepPace only re-times a line on the job's own run, and only if it ever starts) so the alarm raises, clears on the next start, and re-raises (control_fix_tries per day trips the ticket). No new file; no site change outside these two.\n1. app/lib/Scheduler.php::keepPace,sync: when joblate has raised for a PACED job (line missing or off its preset), re-time or re-add the line from the board's own tick, not only from the job's run (a job that isn't starting can't repair itself); log it in ControlLog; leave 'changed'/'removed' alone.\n2. app/lib/ControlAlarms.php::tick (late block): for a PACED job, call Scheduler::keepPace($pdo,$job,true) before raising joblate; raise only when the line is at its preset and still late; keep one alarm key (no clear/raise churn within the 5-minute margin).\nTest (apply session adds a tools/ test): stub Scheduler::$cpanel with a drifted team_tick line and old job_runs row; tick re-times it and raises no joblate; a line at preset with a stale run still raises once; a changed/removed line is untouched; run existing scheduler and control-alarm tests. Follow-up: if live shows lines correct yet starts skipped, that is the host's cron (Bluehost), not code; ticket #2028 stays with the Project Manager.",
+   "n": 13462,
+   "at": "2026-12-16T11:31:38Z"
   }
  ],
- "last_n": 13461
+ "last_n": 13462
 }
