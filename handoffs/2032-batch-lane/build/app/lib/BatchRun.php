@@ -10,6 +10,10 @@
 //             timeout is an incident carrying the API's own error line, never a retry (0182 section 2.4). A reach or save failure while Claude holds the results
 //             (29 days) is a back-off, never an end: past its window it alarms and opens an incident on the ticket and looks hourly (#604); every call reports through
 //             ServiceHealth and the call log (ClaudeCalls, #605)
+//   #2034 (decisions/0183 §4.6, Jason 2026-12-16: "stack prompt caching, model routing, effort tuning and context hygiene on the
+//             batch discount"): a job's files go before its question as cached blocks; a prefix 3+ jobs share is cached an hour
+//             and its group's first job goes alone, the rest following once it ends so they read the cache (followLead); a prefix
+//             no other job shares carries no write premium; a job's kind picks the cheapest model and effort that does the work
 // The key is AiClient::claudeKey(), which is empty on staging; nothing is ever shown of it. ai_batches is the ledger.
 declare(strict_types=1);
 
@@ -34,6 +38,21 @@ final class BatchRun
     public const BY = 'Batch (site)';
     /** dollars per million tokens (input, output): the Batch API's half of the list prices. */
     public const PRICE = ['claude-haiku-5-5' => [0.05, 0.25], 'claude-sonnet-5-5' => [1.00, 5.00], 'claude-opus-5-5' => [2.00, 10.00]];
+    /**
+     * A job's kind => [model, effort, max_tokens] (#2034; 0183 §1's Build row: the cheapest model that does the work). A job's own
+     * model, effort or max_tokens wins; no kind keeps the defaults (Haiku 5.5, low, 2000).
+     */
+    public const KINDS = [
+        'classify' => ['claude-haiku-5-5', 'low', 1000],    // a label, a yes or no, a lane: Haiku at low effort
+        'check'    => ['claude-haiku-5-5', 'low', 2000],    // an ADR or FAQ check against cited text
+        'review'   => ['claude-sonnet-5-5', 'low', 4000],   // reading code or words for faults
+        'draft'    => ['claude-sonnet-5-5', 'low', 4000],   // a plan and code changes (TeamRunner::draftJob's model and limit)
+        'hard'     => ['claude-opus-5-5', 'medium', 16000], // the rare job the others can't do
+    ];
+    /** The smallest prefix worth a cache marker: about 512 tokens, the least the current models cache (shorter is silently not cached). */
+    public const MIN_CACHE_CHARS = 2048;
+    /** Jobs sharing a prefix before it is cached an hour (2× write) and its group goes lead first: the 1-hour write pays from the third read on. */
+    public const SHARE_1H = 3;
 
     /** Tests only (cli with TV_TEST): answers the API in place of the network, fn(method, url, json): [code, body]. */
     public static $fake = null;
@@ -54,46 +73,129 @@ final class BatchRun
     }
 
     /** What the answer's usage cost, at the batch price. */
-    public static function cost(string $model, int $in, int $out, int $cacheRead = 0, int $cacheWrite = 0): float
+    public static function cost(string $model, int $in, int $out, int $cacheRead = 0, int $cacheWrite = 0, int $cacheWrite1h = 0): float
     {
         [$pi, $po] = self::PRICE[$model] ?? [2.00, 10.00];
         // #1126 r4 (0183 §4.6): input_tokens is the uncached rest; cache reads at 0.05× (Opus 5.5, Sonnet 5.5) or 0.1×, writes 1.25×
+        // (#2034: the 1-hour share of cache_creation_input_tokens, usage.cache_creation.ephemeral_1h_input_tokens, at 2×)
         $rx = in_array($model, ['claude-opus-5-5', 'claude-sonnet-5-5'], true) ? 0.05 : 0.1;
-        return $in / 1e6 * $pi + $cacheRead / 1e6 * $pi * $rx + $cacheWrite / 1e6 * $pi * 1.25 + $out / 1e6 * $po;
+        $w1 = min(max(0, $cacheWrite1h), max(0, $cacheWrite));
+        return $in / 1e6 * $pi + $cacheRead / 1e6 * $pi * $rx + ($cacheWrite - $w1) / 1e6 * $pi * 1.25 + $w1 / 1e6 * $pi * 2.0 + $out / 1e6 * $po;
     }
 
-    /** The jobs file's lines as API requests: [[requests], [id => model], estimate usd] or [[], [], 0.0, why]. $read(path): ?string reads a file of the repo. */
-    public static function build(string $jobsText, int $ticket, callable $read): array
+    /** The characters a request sends (its system and its first message, a string or text blocks): for estimates. */
+    public static function chars(array $params): int
     {
-        $reqs = []; $models = []; $est = 0.0; $n = 0;
+        $n = 0;
+        foreach (is_array($params['system'] ?? null) ? $params['system'] : [['text' => (string) ($params['system'] ?? '')]] as $b) $n += mb_strlen((string) ($b['text'] ?? ''));
+        $c = $params['messages'][0]['content'] ?? '';
+        foreach (is_array($c) ? $c : [['text' => (string) $c]] as $b) $n += mb_strlen((string) ($b['text'] ?? ''));
+        return $n;
+    }
+
+    /** A batch's answers' cache share (#2034; 0183 §4.6 records it per call): input tokens read, written and uncached, the hit rate (% of input read from the cache) and the cost per answer. */
+    public static function cacheShare(array $answers): array
+    {
+        $rd = 0; $wr = 0; $un = 0; $usd = 0.0; $n = 0;
+        foreach ($answers as $a) {
+            $rd += (int) ($a['cache_read_input_tokens'] ?? 0); $wr += (int) ($a['cache_creation_input_tokens'] ?? 0); $un += (int) ($a['in'] ?? 0);
+            $usd += (float) ($a['usd'] ?? 0); $n++;
+        }
+        $all = $rd + $wr + $un;
+        return ['input' => $all, 'read' => $rd, 'written' => $wr, 'uncached' => $un, 'hit_rate' => $all > 0 ? round(100 * $rd / $all, 1) : 0.0,
+            'answers' => $n, 'per_answer_usd' => $n > 0 ? round($usd / $n, 4) : 0.0];
+    }
+
+    /**
+     * The jobs file's lines as API requests: [[requests], [id => model], estimate usd] or [[], [], 0.0, why]. $read(path): ?string reads a file of the repo.
+     * #2034 (0183 §4.6): a job's files go first, each its own block, its question last, so jobs that attach the same files share a prefix;
+     * the system and the files each carry a cache marker only when another job of the batch shares them (a 1-hour one when SHARE_1H do and
+     * the prefix is big enough to cache), so a prefix no one reads back pays no write premium. The system keeps its marker even alone: the
+     * PM's draft batches send one job each with the same rules. A job's kind (KINDS) gives its model, effort and output limit; a file named
+     * twice is sent once. $only: the ids to return (a lead's rest), its markers counted over the whole file so they match the lead's.
+     */
+    public static function build(string $jobsText, int $ticket, callable $read, ?array $only = null): array
+    {
+        $jobs = []; $count = []; $n = 0;
         foreach (preg_split('/\R/', $jobsText) as $line) {
             if (trim($line) === '') continue;
             $n++;
             $j = json_decode($line, true);
             if (!is_array($j) || !isset($j['id'], $j['prompt'])) return [[], [], 0.0, 'Line ' . $n . ' of the jobs file is not a job (id and prompt).'];
             if ((string) ($j['ticket'] ?? '') !== (string) $ticket) return [[], [], 0.0, 'Job ' . (string) $j['id'] . ' names ticket ' . (string) ($j['ticket'] ?? 'none') . ', not #' . $ticket . '. A batch runs on one ticket.'];
-            $model = (string) ($j['model'] ?? 'claude-haiku-5-5');
+            $kind = (string) ($j['kind'] ?? '');
+            if ($kind !== '' && !isset(self::KINDS[$kind])) return [[], [], 0.0, 'Job ' . (string) $j['id'] . ': unknown kind ' . $kind . ' (' . implode(', ', array_keys(self::KINDS)) . ').'];
+            [$km, $ke, $kx] = $kind !== '' ? self::KINDS[$kind] : ['claude-haiku-5-5', 'low', 2000];
+            $model = (string) ($j['model'] ?? $km);
             if (!isset(self::PRICE[$model])) return [[], [], 0.0, 'Job ' . (string) $j['id'] . ': unknown model ' . $model . '.'];
-            $text = (string) $j['prompt'];
-            foreach ((array) ($j['files'] ?? []) as $f) {
-                $c = $read((string) $f);
-                if ($c === null) return [[], [], 0.0, 'Job ' . (string) $j['id'] . ': the file ' . (string) $f . ' is not on main.'];
-                $text .= "\n\n<file path=\"" . $f . "\">\n" . $c . "\n</file>";
+            $blocks = [];
+            foreach (array_values(array_unique(array_map('strval', (array) ($j['files'] ?? [])))) as $f) {   // a file named twice is sent once
+                $c = $read($f);
+                if ($c === null) return [[], [], 0.0, 'Job ' . (string) $j['id'] . ': the file ' . $f . ' is not on main.'];
+                $blocks[] = ['type' => 'text', 'text' => "<file path=\"" . $f . "\">\n" . $c . "\n</file>"];
             }
-            $max = (int) ($j['max_tokens'] ?? 2000);
-            $params = ['model' => $model, 'max_tokens' => $max, 'messages' => [['role' => 'user', 'content' => $text]]];
+            $effort = (string) ($j['effort'] ?? $ke);
+            $thinking = $j['thinking'] ?? ($model === 'claude-sonnet-5-5' && in_array($effort, ['low', 'medium', 'high'], true) ? ['type' => 'between_tools'] : null);
+            $system = (string) ($j['system'] ?? '');
+            // what makes two jobs' prefixes the same: the model, the effort and thinking (a change of either is a new cache), then the system, then the files
+            $sk = md5(json_encode([$model, $effort, $thinking, $system]));
+            $fk = $blocks ? md5($sk . json_encode($blocks)) : '';
+            $count[$sk] = ($count[$sk] ?? 0) + 1; if ($fk !== '') $count[$fk] = ($count[$fk] ?? 0) + 1;
+            $jobs[] = [$j, $model, $effort, $thinking, $system, $blocks, $sk, $fk, (int) ($j['max_tokens'] ?? $kx)];
+        }
+        if (!$jobs) return [[], [], 0.0, 'The jobs file has no jobs.'];
+        $mark = function (int $share, int $chars, bool $alone = false): ?array {
+            if ($share < 2 && !$alone) return null;                            // nothing else reads it back: no write premium
+            return $share >= self::SHARE_1H && $chars >= self::MIN_CACHE_CHARS ? ['type' => 'ephemeral', 'ttl' => '1h'] : ['type' => 'ephemeral'];
+        };
+        $reqs = []; $models = []; $est = 0.0;
+        foreach ($jobs as [$j, $model, $effort, $thinking, $system, $blocks, $sk, $fk, $max]) {
+            if ($only !== null && !in_array((string) $j['id'], $only, true)) continue;
+            $content = (string) $j['prompt'];
+            if ($blocks) {
+                $fchars = mb_strlen($system); foreach ($blocks as $b) $fchars += mb_strlen($b['text']);
+                if (($m = $mark($count[$fk], $fchars)) !== null) $blocks[count($blocks) - 1]['cache_control'] = $m;
+                $content = array_merge($blocks, [['type' => 'text', 'text' => (string) $j['prompt']]]);   // the question last: the part no two jobs share
+            }
+            $params = ['model' => $model, 'max_tokens' => $max, 'messages' => [['role' => 'user', 'content' => $content]]];
             // #1126 r4 (0183 §4.6): the jobs' shared system prompt is the fixed prefix, cached at its end so the batch's other requests read it
-            if (!empty($j['system'])) $params['system'] = [['type' => 'text', 'text' => (string) $j['system'], 'cache_control' => ['type' => 'ephemeral']]];
-            $effort = (string) ($j['effort'] ?? 'low');
+            if ($system !== '') $params['system'] = [['type' => 'text', 'text' => $system, 'cache_control' => $mark($count[$sk], mb_strlen($system), true)]];
             $params['output_config'] = ['effort' => $effort];   // thinking is capped so the output limit goes to the answer (waves 1 and 2)
-            if (isset($j['thinking'])) $params['thinking'] = $j['thinking'];
-            elseif ($model === 'claude-sonnet-5-5' && in_array($effort, ['low', 'medium', 'high'], true)) $params['thinking'] = ['type' => 'between_tools'];
+            if ($thinking !== null) $params['thinking'] = $thinking;
             $reqs[] = ['custom_id' => (string) $j['id'], 'params' => $params];
             $models[(string) $j['id']] = $model;
-            $est += self::estimate($model, mb_strlen($text . (string) ($j['system'] ?? '')), $max);
+            $est += self::estimate($model, self::chars($params), $max);
         }
-        if (!$reqs) return [[], [], 0.0, 'The jobs file has no jobs.'];
+        if (!$reqs) return [[], [], 0.0, 'None of the jobs asked for is in the file.'];
         return [$reqs, $models, $est];
+    }
+
+    /** A request's deepest prefix cached an hour (a 1-hour marker on its files, else on its system), as a key; '' when it has none. */
+    public static function prefixKeys(array $params): string
+    {
+        $c = $params['messages'][0]['content'] ?? '';
+        $head = ['model' => $params['model'] ?? '', 'output_config' => $params['output_config'] ?? null, 'thinking' => $params['thinking'] ?? null, 'system' => $params['system'] ?? null];
+        if (is_array($c)) {
+            for ($i = count($c) - 1; $i >= 0; $i--) if (($c[$i]['cache_control']['ttl'] ?? '') === '1h') return md5(json_encode($head + ['files' => array_slice($c, 0, $i + 1)]));
+        }
+        foreach ((array) ($params['system'] ?? []) as $b) if (is_array($b) && ($b['cache_control']['ttl'] ?? '') === '1h') return md5(json_encode($head));
+        return '';
+    }
+
+    /**
+     * A fan-out waits for the first response so the rest read the cache (0183 §4.6; #2034): requests sharing a 1-hour prefix send their
+     * group's first now and the rest once it has ended (followLead); requests that share nothing go now. [[requests now], [ids later]].
+     */
+    public static function split(array $reqs): array
+    {
+        $seen = []; $now = []; $later = [];
+        foreach ($reqs as $r) {
+            $k = self::prefixKeys((array) $r['params']);
+            if ($k !== '' && isset($seen[$k])) { $later[] = (string) $r['custom_id']; continue; }
+            if ($k !== '') $seen[$k] = true;
+            $now[] = $r;
+        }
+        return [$now, $later];
     }
 
     /** The month's batch limit in USD: Thresholds batch_month_usd (Jason 2026-12-16, #2033: 109 for December; was the $50 of 0180's note). Never throws. */
@@ -279,7 +381,7 @@ final class BatchRun
         [$reqs, , , $bwhy] = self::build(json_encode($job, JSON_UNESCAPED_UNICODE), $ticket, fn ($f) => DocsRepo::now($f)) + [3 => ''];
         if (!$reqs) return 'Not sent fast: ' . $bwhy;
         $params = $reqs[0]['params']; $model = (string) $params['model'];
-        $chars = mb_strlen((string) ($params['messages'][0]['content'] ?? '') . (is_array($params['system'] ?? null) ? implode('', array_column($params['system'], 'text')) : (string) ($params['system'] ?? '')));   // #1126 r4: the system as cached blocks
+        $chars = self::chars($params);   // #1126 r4: the system as cached blocks; #2034: the files as blocks before the question
         $est = AiClient::estimate($model, (int) ceil($chars / 3.5), (int) $params['max_tokens'], 0);   // the list price: no batch half
         if ($est > $maxUsd) return sprintf('Not sent fast: the estimate $%.2f is over the limit $%.2f.', $est, $maxUsd);
         [$ok, $no] = AiClient::allow($pdo, 'pm_draft');
@@ -322,26 +424,35 @@ final class BatchRun
         return '';
     }
 
-    private static function send(PDO $pdo, string $jobsPath, string $text, int $ticket, float $maxUsd, string $by): string
+    private static function send(PDO $pdo, string $jobsPath, string $text, int $ticket, float $maxUsd, string $by, ?array $only = null): string
     {
         if (($w = self::holdLine($pdo)) !== '') return $w;   // #2033: one hold on the API's usage-limit refusal, no incident a try
         // #1126 r3 (decisions/0183 §4.3): the real API balance's floor is never spent (ApiBalance): nothing is sent or reserved at it
         try { require_once __DIR__ . '/ApiBalance.php'; if (($w = ApiBalance::stopWhy($pdo)) !== '') return 'Not sent: ' . substr($w, strlen('paused: ')) . '.'; } catch (Throwable $x) { error_log('api balance: ' . $x->getMessage()); }
         require_once __DIR__ . '/DocsRepo.php';
-        [$reqs, $models, $est, $bwhy] = self::build($text, $ticket, fn ($f) => DocsRepo::now($f)) + [3 => ''];
+        [$reqs, $models, $est, $bwhy] = self::build($text, $ticket, fn ($f) => DocsRepo::now($f), $only) + [3 => ''];
         if (!$reqs) return $bwhy;
+        // #2034 (0183 §4.6): a group sharing a 1-hour prefix sends its first job now and the rest once it ends (followLead), so they read the cache.
+        // The whole file's estimate is checked and reserved now; the rest is checked again when it goes. A '#rest' send never splits again.
+        $base = (string) preg_replace('/#(lead|led|rest)$/', '', $jobsPath); $later = [];
+        if ($jobsPath === $base) { [$reqs, $later] = self::split($reqs); if ($later) { $models = array_intersect_key($models, array_flip(array_column($reqs, 'custom_id'))); $jobsPath = $base . '#lead'; } }
         if ($est > $maxUsd) return sprintf('The estimate $%.2f is over the limit $%.2f. Split the jobs or ask for more with a reason.', $est, $maxUsd);
         // one at a time: the cap check, the duplicate check and the reserve are one step (CFO Tier 4, items 3 and 4)
         $lock = (int) $pdo->query("SELECT GET_LOCK('tv-batch-cap', 10)")->fetchColumn();
         if ($lock !== 1) return 'Another batch is being sent right now; ask again in a minute.';
         try {
-            $open = $pdo->prepare('SELECT batch_id, status FROM ' . Database::t('ai_batches') . " WHERE ticket = ? AND jobs_path = ? AND (status IN ('sending', 'sent') OR created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE)) ORDER BY id DESC LIMIT 1");
-            $open->execute([$ticket, $jobsPath]);
+            if (str_ends_with($jobsPath, '#rest')) {   // the rest of a lead batch: only another rest still out stops it (its lead ended moments ago)
+                $open = $pdo->prepare('SELECT batch_id, status FROM ' . Database::t('ai_batches') . " WHERE ticket = ? AND jobs_path = ? AND status IN ('sending', 'sent') ORDER BY id DESC LIMIT 1");
+                $open->execute([$ticket, $jobsPath]);
+            } else {   // the file, its lead or its rest out: one batch at a time per file
+                $open = $pdo->prepare('SELECT batch_id, status FROM ' . Database::t('ai_batches') . " WHERE ticket = ? AND jobs_path IN (?, ?, ?, ?) AND (status IN ('sending', 'sent') OR created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE)) ORDER BY id DESC LIMIT 1");
+                $open->execute([$ticket, $base, $base . '#lead', $base . '#led', $base . '#rest']);
+            }
             if (($o = $open->fetch(PDO::FETCH_ASSOC)) !== false) return 'That jobs file is already out for #' . $ticket . ' (' . ((string) ($o['batch_id'] ?? '') !== '' ? 'batch ' . $o['batch_id'] : 'being sent') . '): one batch at a time per file.';
             $month = self::monthMicros($pdo) / 1e6;
             $cap = self::capUsd($pdo);
             if ($month + $est > $cap) return sprintf('This month\'s batch limit is $%.2f: $%.2f is spent or reserved and this one needs about $%.2f.', $cap, $month, $est);
-            $name = preg_replace('/\.jsonl$/', '', basename($jobsPath));
+            $name = preg_replace('/\.jsonl$/', '', basename($base)) . ($later ? '-lead' : '');   // a lead's answers in <name>-lead/, the rest's in <name>/
             $pdo->prepare('INSERT INTO ' . Database::t('ai_batches') . " (ticket, name, jobs_path, jobs, status, est_micros, max_micros, by_who, tries, next_at, created_at) VALUES (?, ?, ?, ?, 'sending', ?, ?, ?, 0, UTC_TIMESTAMP(), UTC_TIMESTAMP())")
                 ->execute([$ticket, mb_substr($name, 0, 120), mb_substr($jobsPath, 0, 255), json_encode($models), (int) round($est * 1e6), (int) round($maxUsd * 1e6), mb_substr($by, 0, 80)]);
             $id = (int) $pdo->lastInsertId();
@@ -362,8 +473,37 @@ final class BatchRun
         }
         $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'sent', batch_id = ?, next_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 MINUTE) WHERE id = ?")->execute([(string) $j['id'], $id]);
         self::note($pdo, $ticket, 'start', sprintf('Batch %s submitted by the site: %d job(s) from %s, estimated $%.2f (limit $%.2f; the month\'s batch spend so far $%.2f of $%.0f), asked by %s.',
-            (string) $j['id'], count($reqs), $jobsPath, $est, $maxUsd, $month, $cap, $by));
+            (string) $j['id'], count($reqs), $jobsPath, $est, $maxUsd, $month, $cap, $by)
+            . ($later ? sprintf(' The first job of each shared prefix goes first; the other %d follow when it ends, reading the cache (0183 §4.6).', count($later)) : ''));
         return '';
+    }
+
+    /**
+     * A lead batch has ended (#2034; 0183 §4.6): the rest of its file goes now, while the hour's cache holds, within what the file was
+     * allowed less what the lead cost. Once only: the row's path turns '#led' first. A rest that can't go is an incident on the ticket. '' when not due.
+     */
+    public static function followLead(PDO $pdo, array $r): string
+    {
+        $id = (int) $r['id']; $ticket = (int) $r['ticket']; $lead = (string) $r['jobs_path'];
+        if (!str_ends_with($lead, '#lead')) return '';
+        $base = substr($lead, 0, -5);
+        $claim = $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET jobs_path = ? WHERE id = ? AND jobs_path = ? AND status IN ('done', 'failed') AND batch_id <> ''");   // a lead Claude never took: nothing follows
+        $claim->execute([$base . '#led', $id, $lead]);
+        if ($claim->rowCount() !== 1) return '';
+        $row = $pdo->prepare('SELECT * FROM ' . Database::t('ai_batches') . ' WHERE id = ?'); $row->execute([$id]);
+        $r = $row->fetch(PDO::FETCH_ASSOC) ?: $r;
+        $sent = json_decode((string) ($r['jobs'] ?? ''), true) ?: [];
+        require_once __DIR__ . '/DocsRepo.php';
+        $text = DocsRepo::now($base);
+        $rest = [];
+        foreach (preg_split('/\R/', (string) $text) as $line) { $j = json_decode($line, true); if (is_array($j) && isset($j['id']) && !isset($sent[(string) $j['id']])) $rest[] = (string) $j['id']; }
+        $why = $text === null ? 'the jobs file ' . $base . ' is no longer on main' : ($rest ? '' : 'none');
+        if ($why === 'none') return '';
+        $left = max(0.01, ((int) ($r['max_micros'] ?? 0) - (int) ($r['cost_micros'] ?? 0)) / 1e6);
+        if ($why === '') $why = self::send($pdo, $base . '#rest', (string) $text, $ticket, $left, (string) ($r['by_who'] ?? 'pm'), $rest);
+        if ($why === '') return '#' . $ticket . ' the rest of ' . $base . ' (' . count($rest) . ' job(s)) sent after its lead ' . (string) $r['batch_id'] . '.';
+        self::incident($pdo, $ticket, 'the rest of ' . $base . ' (' . count($rest) . ' job(s)) was not sent after its lead batch ' . (string) $r['batch_id'] . ' ended: ' . $why);
+        return '#' . $ticket . ' the rest of ' . $base . ' was not sent: ' . $why;
     }
 
     /** Looks at each batch that is due; lines for the run's note. */
@@ -376,6 +516,10 @@ final class BatchRun
             $st = $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = est_micros, error = 'left sending: no record of the answer', done_at = UTC_TIMESTAMP() WHERE id = ? AND status = 'sending'");
             $st->execute([(int) $o['id']]);
             if ($st->rowCount() === 1) { self::incident($pdo, (int) $o['ticket'], 'a batch from ' . (string) $o['jobs_path'] . ' was left sending with no record of its answer; it may exist at Anthropic and its reserve stays counted'); $out[] = '#' . (int) $o['ticket'] . ' an orphan sending row closed.'; }
+        }
+        // #2034: a lead batch that has ended (or failed) sends the rest of its file: at once below, and here for one that ended another way
+        foreach ($pdo->query('SELECT * FROM ' . Database::t('ai_batches') . " WHERE status IN ('done', 'failed') AND jobs_path LIKE '%#lead' AND batch_id <> '' ORDER BY id LIMIT 10")->fetchAll(PDO::FETCH_ASSOC) as $l) {
+            if (($w = self::followLead($pdo, $l)) !== '') $out[] = $w;
         }
         $rows = $pdo->query('SELECT * FROM ' . Database::t('ai_batches') . " WHERE status = 'sent' AND next_at <= UTC_TIMESTAMP() ORDER BY id LIMIT 10")->fetchAll(PDO::FETCH_ASSOC);
         foreach ($rows as $r) {
@@ -390,6 +534,7 @@ final class BatchRun
             if ($code !== 200 || !is_array($j)) { $out[] = self::trouble($pdo, $r, 'could not look at the batch: ' . self::errorLine($code, $body)); continue; }   // a reach failure backs off; past its window it alarms and tickets, and still looks
             if (($j['processing_status'] ?? '') !== 'ended') { $out[] = self::trouble($pdo, $r, 'not ended after ' . self::TIMEOUT_MIN . ' minutes (' . (string) ($j['processing_status'] ?? '?') . ')', null, '#' . $ticket . ' ' . $bid . ' still ' . (string) ($j['processing_status'] ?? '?') . '.'); continue; }
             $out[] = self::finish($pdo, $r, (string) ($j['results_url'] ?? ''));
+            if (str_ends_with((string) $r['jobs_path'], '#lead') && ($w = self::followLead($pdo, $r)) !== '') $out[] = $w;
         }
         return $out ?: ['Nothing due.'];
     }
@@ -461,19 +606,20 @@ final class BatchRun
             $a = json_decode($line, true);
             if (!is_array($a) || !isset($a['custom_id'])) continue;
             $cid = (string) $a['custom_id']; $msg = $a['result']['message'] ?? null;
-            $text = ''; $in = 0; $outT = 0; $stop = ''; $cr = 0; $cw = 0;
+            $text = ''; $in = 0; $outT = 0; $stop = ''; $cr = 0; $cw = 0; $w1 = 0;
             if (($a['result']['type'] ?? '') === 'succeeded' && is_array($msg)) {
                 foreach ((array) ($msg['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') $text .= (string) ($b['text'] ?? '');
                 $in = (int) ($msg['usage']['input_tokens'] ?? 0); $outT = (int) ($msg['usage']['output_tokens'] ?? 0); $stop = (string) ($msg['stop_reason'] ?? '');
-                $cr = (int) ($msg['usage']['cache_read_input_tokens'] ?? 0); $cw = (int) ($msg['usage']['cache_creation_input_tokens'] ?? 0);
+                $cr = (int) ($msg['usage']['cache_read_input_tokens'] ?? 0); $cw = (int) ($msg['usage']['cache_creation_input_tokens'] ?? 0); $w1 = (int) ($msg['usage']['cache_creation']['ephemeral_1h_input_tokens'] ?? 0);   // #2034: 1-hour cache writes
             } else $stop = (string) ($a['result']['type'] ?? 'unknown');
-            $c = self::cost((string) ($models[$cid] ?? ''), $in, $outT, $cr, $cw); $usd += $c;
+            $c = self::cost((string) ($models[$cid] ?? ''), $in, $outT, $cr, $cw, $w1); $usd += $c;
             $safe = preg_replace('/[^A-Za-z0-9._-]/', '-', $cid);
             if (trim($text) === '') { $blank[] = $cid; $paths[$dir . $safe . '.BLANK.json'] = json_encode(['id' => $cid, 'stop_reason' => $stop, 'output_tokens' => $outT, 'result' => $a['result']['type'] ?? null], JSON_PRETTY_PRINT) . "\n"; }
             else { $paths[$dir . $safe . '.md'] = $text . "\n"; $first[] = '[' . $cid . '] ' . mb_substr(trim($text), 0, self::SNIPPET); }
-            $answers[] = ['id' => $cid, 'model' => $models[$cid] ?? '', 'stop_reason' => $stop, 'in' => $in, 'out' => $outT, 'cache_read_input_tokens' => $cr, 'usd' => round($c, 4)];
+            $answers[] = ['id' => $cid, 'model' => $models[$cid] ?? '', 'stop_reason' => $stop, 'in' => $in, 'out' => $outT, 'cache_read_input_tokens' => $cr, 'cache_creation_input_tokens' => $cw, 'cache_1h_input_tokens' => $w1, 'usd' => round($c, 4)];
         }
-        $paths[$dir . 'cost.json'] = json_encode(['batch' => $bid, 'usd' => round($usd, 4), 'at' => gmdate('Y-m-d\TH:i\Z'), 'answers' => $answers, 'blank' => $blank], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
+        $share = method_exists(self::class, 'cacheShare') ? self::cacheShare($answers) : null;   // #2034: the cached share of the input
+        $paths[$dir . 'cost.json'] = json_encode(['batch' => $bid, 'usd' => round($usd, 4), 'at' => gmdate('Y-m-d\TH:i\Z'), 'answers' => $answers, 'blank' => $blank] + ($share !== null ? ['cache' => $share] : []), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
         require_once __DIR__ . '/DocsRepo.php';
         foreach ($paths as $path => $text) {
             $save = self::$save !== null && PHP_SAPI === 'cli' && getenv('TV_TEST') ? (self::$save)($path, $text, 'Batch ' . $bid . ': ticket #' . $ticket . ' answers') : DocsRepo::saveAnswer($path, $text, 'Batch ' . $bid . ': ticket #' . $ticket . ' answers');
@@ -495,7 +641,7 @@ final class BatchRun
             return '#' . $ticket . ' ' . $bid . ' (task call ' . $call . ') done, $' . number_format($usd, 4) . '.';
         }
         self::note($pdo, $ticket, 'result', sprintf("Batch %s ended. Cost for this ticket's jobs: \$%.4f. BLANK: %d%s.\nOutput: %s.\n%s", $bid, $usd, count($blank), $blank ? ' (' . implode(', ', $blank) . ')' : '',
-            implode(', ', array_keys($paths)), implode("\n", $first)));
+            implode(', ', array_keys($paths)), implode("\n", $first)) . ($share !== null ? sprintf(' Input %d tokens, %.1f%% read from the cache; $%.4f an answer.', $share['input'], $share['hit_rate'], $share['per_answer_usd']) : ''));
         // a site draft: check it before anything applies it (collect, check, review first; #604 release 2); $0, no Claude, never stops the settle
         if (preg_match('/^site:draft-' . $ticket . '(-r\d+)?$/', (string) $r['name']) && is_file(__DIR__ . '/DraftCheck.php')) {
             foreach ($paths as $pp => $tx) if (str_ends_with($pp, '/draft-' . $ticket . '.md')) { try { require_once __DIR__ . '/DraftCheck.php'; DraftCheck::onAnswer($pdo, $ticket, $tx); } catch (Throwable $x) { error_log('draft check #' . $ticket . ': ' . $x->getMessage()); } }
