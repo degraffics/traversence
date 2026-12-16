@@ -19,21 +19,24 @@
   {
    "path": "app/lib/UsageMeter.php",
    "functions": [
+    "(top)",
     "capacityWhy"
    ],
    "kind": "change",
    "session": "session_01CXLi5iLst3anfJEs8iHMJS",
    "why": "#2032 \u00b7 #2032: the Batch lane for no-session task calls while Claude's subscription is held",
    "since": "2026-12-16T15:25:07Z",
-   "expires": "2026-12-16T19:25:07Z",
-   "release": "",
+   "expires": "2026-12-16T19:38:16Z",
+   "release": "batch-lane-2032.zip",
    "callers": {}
   },
   {
    "path": "app/lib/TaskCall.php",
    "functions": [
+    "(top)",
     "delay",
     "delayKind",
+    "forStall",
     "resumeDelayed",
     "start"
    ],
@@ -41,9 +44,17 @@
    "session": "session_01CXLi5iLst3anfJEs8iHMJS",
    "why": "#2032 \u00b7 #2032: the Batch lane for no-session task calls while Claude's subscription is held",
    "since": "2026-12-16T15:25:07Z",
-   "expires": "2026-12-16T19:25:07Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-16T19:38:16Z",
+   "release": "batch-lane-2032.zip",
+   "callers": {
+    "forStall": [
+     "app/lib/QueueDispatch.php",
+     "app/lib/TeamRunner.php"
+    ],
+    "resumeDelayed": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
   },
   {
    "path": "app/lib/BatchRun.php",
@@ -109,8 +120,8 @@
    "session": "session_01CXLi5iLst3anfJEs8iHMJS",
    "why": "#2032 \u00b7 #2032: the Batch lane",
    "since": "2026-12-16T15:25:10Z",
-   "expires": "2026-12-16T19:25:10Z",
-   "release": "",
+   "expires": "2026-12-16T19:38:16Z",
+   "release": "batch-lane-2032.zip",
    "callers": {}
   },
   {
@@ -202,6 +213,17 @@
      "app/lib/GaugeTasks.php"
     ]
    }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iLst3anfJEs8iHMJS",
+   "why": "release batch-lane-2032.zip",
+   "since": "2026-12-16T15:38:16Z",
+   "expires": "2026-12-16T19:38:16Z",
+   "release": "batch-lane-2032.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
