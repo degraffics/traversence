@@ -1,0 +1,35 @@
+# #2035: the deciding PM — the build's record and the next release's hand-off
+
+Ticket #2035 (Jason's rulings of 2026-12-16, queue move 13497, through the CEO). Builder session_01CXLi5hwwzgdM6g2VC6LDJq.
+
+## Release 1 (this build): Part 1, triage — sent as `deciding-pm-2035.zip`, built on Sync: 2026-12-16 15:37 UTC
+
+Site (`app/lib`): `DecidingPm.php` (new: `flip()` on/undo of the stage dispatch's switch `pm_task_calls`, its state kept in
+`control_queue_apply` as `pm-2035-N`; `note()` a quiet decision record), `GaugeTasks.php::fromGit` (the `deciding_pm` move, refused
+from a task call), `QueueReview.php::apply` (a plan's `notes`: each verdict recorded once per key, counted), `app/ui/faq.md` (staff entry).
+Docs repo: `.github/workflows/pm-run.yml` (read → triage (matrix, 2 at once) → the executives' review → one apply), `tools/pm-run/triage.py`,
+`pm-task.yml`'s proving-set gate retired (always ok), `queue.py pm 2035 on|undo`, `switch 1126 open|undo` refused, `releases/proving-set.json`
+marked retired (kept).
+
+After Live: `queue.py pm 2035 on` (the stage dispatch off), then dispatch pm-run.yml with batches=2 as the first slice; then batches=0.
+Undo: `queue.py pm 2035 undo`; each run `queue.py undo-review 2035 triage-2035-<run id>`.
+
+## Release 2 (next session): Part 2, delivery, and the trial's measures
+
+1. **Delivery run** (`pm-run.yml` mode `deliver`): for the Do tickets (their notes `PM triage (#2035): Do — … team: …`), one PM run per
+   ticket or group: plan → builder call (the existing apply brief, send.py path unchanged) → Design reviewer call only if `design` →
+   Tier 4 call only if `tier4` → verifier after Live and the byte check. All within the run (jobs of one workflow), never queue hand-offs.
+   The site may start it with `repository_dispatch pm-run` (TaskCall's dispatch path, AuditClock::askGitHub) on a Do ticket's event.
+2. **The trial's measures on Operations, beside sessions'**: triage accuracy (the spot-check's agreed/sampled from each run's
+   `summary.json`, and later reversals by Undo), Done on live with a passing verify, cost per Done (the runs' `cost` lines on #2035),
+   zero session rescues, time to Done. FlowMeasures.php is the likely home (read it first).
+3. **#2031's build** (branch `claude/wq2031-one-ticket-per-cause`, 33f3ca4cb; `handoffs/2026-12-16-wq2031-build/`): a guard's trip is a
+   state on its ticket, never a new ticket. Rebuild its GaugeTasks/QueueReview changes on the live copies after this release.
+4. TeamRunner's $0 stage steps (gate, stall, sequence) are still on: decide with the CEO whether they go off with the delivery run.
+
+## What the system learned
+
+- `QueueDispatch::record` starts a Team step, a PM event and TaskCall::onRecord on every record: a bulk write of verdicts through it
+  would start the very loops being retired, so bulk notes go in quietly (`DecidingPm::note`).
+- `TaskCall::start` itself doesn't read the switch; its callers do (`on()`), so the switch is the one off point for every stage call.
+- `send.py` puts the mirror back from its own commit after zipping: keep the build's files outside the mirror (the zip folder).
