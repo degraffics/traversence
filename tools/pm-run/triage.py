@@ -442,7 +442,7 @@ def do_verdicts(done_dir):
 
 DELIVERY_END = re.compile(r'PM delivery run \d+: (done|question|refused|failed)\b')   # pm-run.yml's result record on each ticket
 # a question that is the machinery's, not a person's: send.py stopped on files another release holds (#199, run 49863476884)
-SEND_HELD = re.compile(r'send\.py (?:blocks|blocked|refus)|unlanded zip|\b(?:held|claimed) by (?:another|a pending)|its files (?:are )?held', re.I)
+SEND_HELD = re.compile(r'send\.py (?:blocks|blocked|refus)|unlanded zip|\b(?:held|claimed) by (?:another|a pending)|its files (?:are )?held|\bis (?:claimed|held) for #?\d+ by\b|blocked by a claim', re.I)
 RETAKE_MAX = 3   # deliveries of one ticket that ended without a release before it stays with the PM's question
 
 
@@ -468,7 +468,7 @@ def delivery(t):
         return 'delivered', 'its delivery ended done'
     if len(plans) >= RETAKE_MAX:
         return 'delivered', 'delivered %d times without a release: the PM asks' % len(plans)
-    if st == 'question' and not SEND_HELD.search(hs[i]) and not any(re.search(r'\banswer: ', h) for h in hs[i + 1:]):
+    if st == 'question' and not SEND_HELD.search(hs[i]) and not any(re.search(r'\banswer(?:ed)?: ', h) for h in hs[i + 1:]):
         return 'delivered', 'its question waits for its answer'
     return 'again', 'its delivery ended %s with no release%s' % (st, ' (send.py stopped on held files)' if SEND_HELD.search(hs[i]) else '')
 
