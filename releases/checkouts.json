@@ -33,47 +33,6 @@
    }
   },
   {
-   "path": "app/lib/LegalTexts.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5i7AdHcaWkcjawFdV3",
-   "why": "#113 \u00b7 #113 legal texts publish (0142, Jason's ruling A)",
-   "since": "2026-12-16T18:00:26Z",
-   "expires": "2026-12-16T23:07:49Z",
-   "release": "legal-texts-113b.zip",
-   "callers": {
-    "seed": [
-     "app/admin/sections.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/legal-seed.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5i7AdHcaWkcjawFdV3",
-   "why": "#113 \u00b7 #113 legal texts publish (0142, Jason's ruling A)",
-   "since": "2026-12-16T18:00:26Z",
-   "expires": "2026-12-16T23:07:49Z",
-   "release": "legal-texts-113b.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/legal-editor.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5i7AdHcaWkcjawFdV3",
-   "why": "#113 \u00b7 #113 legal texts publish (0142, Jason's ruling A)",
-   "since": "2026-12-16T18:00:26Z",
-   "expires": "2026-12-16T23:07:49Z",
-   "release": "legal-texts-113b.zip",
-   "callers": {
-    "tv_legal_editor": [
-     "website/admin/content-template.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/PublicLock.php",
    "functions": [],
    "kind": "add",
@@ -324,28 +283,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/QueueTruth.php",
-   "functions": [
-    "(top)",
-    "WAIT_KINDS",
-    "waitingOn"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
-   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
-   "since": "2026-12-16T18:43:08Z",
-   "expires": "2026-12-16T23:43:10Z",
-   "release": "work-queue-order-186.zip",
-   "callers": {
-    "WAIT_KINDS": [
-     "app/admin/control-console.php"
-    ],
-    "waitingOn": [
-     "app/lib/GaugeTasks.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/QueueReview.php",
    "functions": [
     "undoApply"
@@ -363,43 +300,6 @@
    }
   },
   {
-   "path": "app/admin/control-console.php",
-   "functions": [
-    "(top)",
-    "TV_WQ_SECTIONS",
-    "tv_cb_workqueue",
-    "tv_cb_wq_list",
-    "tv_cb_wq_sections",
-    "tv_cb_wq_trow"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
-   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
-   "since": "2026-12-16T18:43:08Z",
-   "expires": "2026-12-16T23:43:10Z",
-   "release": "work-queue-order-186.zip",
-   "callers": {
-    "tv_cb_wq_list": [
-     "app/admin/tools.php"
-    ]
-   }
-  },
-  {
-   "path": "website/js/admin-control.js",
-   "functions": [
-    "WQ_EMPTY",
-    "wqtLoad",
-    "wqtRow"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
-   "why": "#186 \u00b7 #186 \u00b7 the Work queue in its one order (QueueTruth::order), conditions in plain words, the stale-condition fix",
-   "since": "2026-12-16T18:43:08Z",
-   "expires": "2026-12-16T23:43:10Z",
-   "release": "work-queue-order-186.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/QueueTruth.php",
    "functions": [],
    "kind": "add",
@@ -408,17 +308,6 @@
    "since": "2026-12-16T18:43:15Z",
    "expires": "2026-12-16T22:43:15Z",
    "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QueueReview.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m35u5b4BsJpp3K77t",
-   "why": "#186 \u00b7 #186 \u00b7 QueueTruth::condition/pmNow, QueueReview::cleanConditions",
-   "since": "2026-12-16T18:43:15Z",
-   "expires": "2026-12-16T23:43:10Z",
-   "release": "work-queue-order-186.zip",
    "callers": {}
   },
   {
@@ -489,39 +378,6 @@
    "since": "2026-12-16T19:35:24Z",
    "expires": "2026-12-16T23:58:53Z",
    "release": "deciding-pm-2035-r3c.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/admin/api.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49884048086, group 000)",
-   "why": "#284 \u00b7 no raw JSON from admin links (nav-json-fix patches)",
-   "since": "2026-12-16T19:41:47Z",
-   "expires": "2026-12-16T23:42:29Z",
-   "release": "nav-json-284.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/js/admin-releases.js",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49884048086, group 000)",
-   "why": "#284 \u00b7 no raw JSON from admin links (nav-json-fix patches)",
-   "since": "2026-12-16T19:41:47Z",
-   "expires": "2026-12-16T23:42:29Z",
-   "release": "nav-json-284.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/admin/api.php.orig",
-   "functions": [],
-   "kind": "add",
-   "session": "Builder (pm-run 49884048086, group 000)",
-   "why": "release nav-json-284.zip",
-   "since": "2026-12-16T19:42:00Z",
-   "expires": "2026-12-16T23:42:00Z",
-   "release": "nav-json-284.zip",
    "callers": {}
   }
  ],
