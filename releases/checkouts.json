@@ -2,17 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "website/api/health.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5h92xuQr6ZNh1oyPSn",
-   "why": "#2035 \u00b7 #2035 r3: ?part=claude_capacity fast path for pm-run",
-   "since": "2026-12-16T17:19:03Z",
-   "expires": "2026-12-16T21:19:03Z",
-   "release": "",
-   "callers": {}
-  },
-  {
    "path": "app/lib/OutsideServices.php",
    "functions": [],
    "kind": "add",
@@ -98,9 +87,40 @@
    "expires": "2026-12-17T01:13:47Z",
    "release": "founder-notices-199.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/DecidingPm.php",
+   "functions": [
+    "condition",
+    "confirmOne",
+    "liveRelease"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h7zhtBojY2UynbWkz",
+   "why": "#2035 \u00b7 #2035 r3d1: confirm by records, not stage (#113)",
+   "since": "2026-12-16T21:22:58Z",
+   "expires": "2026-12-17T01:22:58Z",
+   "release": "deciding-pm-2035-r3d1.zip",
+   "callers": {
+    "condition": [
+     "app/lib/TeamRunner.php"
+    ]
+   }
   }
  ],
  "lapsed": [
+  {
+   "path": "website/api/health.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5h92xuQr6ZNh1oyPSn",
+   "why": "#2035 \u00b7 #2035 r3: ?part=claude_capacity fast path for pm-run",
+   "since": "2026-12-16T17:19:03Z",
+   "expires": "2026-12-16T21:19:03Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2026-12-16T21:22:58Z"
+  },
   {
    "path": "website/api/search_listings.php",
    "functions": [],
@@ -852,18 +872,6 @@
   },
   {
    "path": "app/admin/operations-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "6-261210170503",
-   "why": "release paid-ledger-6.zip",
-   "since": "2026-12-10T17:06:33Z",
-   "expires": "2026-12-10T21:06:33Z",
-   "release": "paid-ledger-6.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T21:33:31Z"
-  },
-  {
-   "path": "app/admin/manifests.php",
    "functions": [],
    "kind": "add",
    "session": "6-261210170503",
