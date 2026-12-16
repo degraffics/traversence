@@ -4,17 +4,6 @@
    "session": "PM task call (1919-261216054723)",
    "id": 1919,
    "record": {
-    "kind": "start",
-    "body": "Mockup call started",
-    "role": "PM task call"
-   },
-   "n": 13385,
-   "at": "2026-12-16T05:48:34Z"
-  },
-  {
-   "session": "PM task call (1919-261216054723)",
-   "id": 1919,
-   "record": {
     "kind": "question",
     "body": "Design: no page changes. The Done when is operational (the joblate:queue_drain_tick alarm cleared and not raised for a day; Scheduled tasks showing the drain's cron line and an on-time last start): both are existing board components (the alarm's li in #cb-alarms, the Scheduled tasks row) showing existing states, and nothing new is drawn; the ticket names /admin/config/control only as where the alarm is read; the Project Manager decides (queue.py design 1919 notpage --note \u2026)",
     "role": "PM task call"
@@ -4348,7 +4337,18 @@
    "build_brief": "ADR check: already set: 0183 \u00a75 (a trip records on its ticket, pauses only the offender), 0182 Settled 6 (one ticket per finding). One release. GaugeTasks::add: TicketGuard for system-made tickets (source 'The system\u2026'/system who): no nesting under a system-made parent, one open per path+subject (openFor widened to subject+kind); a repeat trip updates the open ticket (condition/note) not a new row; growth check pauses a path past ticket_spawn_hour (seed 20/h in Thresholds), opens one ticket, Undo lifts. FlowGuard::trip,sweep: slow/late/over-cost trips are a condition + record on the ticket; ticket trips share one cause ticket per kind. TeamRunner::accept: privacy and tier4-data accepts (lines ~2873,2941) go on the ticket as records, not new tickets; split/ONB/retention children keep one per subject. BeforeAfter: one ba-late ticket per release (auditOpen). Releases (onItsTicket, new, beside the line-1914 add): check findings about a release go on its ticket. SystemTickets::onAlarm and ReleaseWatch: use the guard (one per subject+kind). Unstick/check never targets a system-made ticket (guard in the targets query). Test the apply session adds: tools/ticket-guard-tests (DB test + simulated flood: late/stalled/over-cost gain a condition and no ticket; second trip updates; flood pauses the path). Follow-up: the queue-cleanup ticket (move 13468) and the 24h live check.",
    "n": 13784,
    "at": "2026-12-16T15:46:49Z"
+  },
+  {
+   "session": "PM task call (259-261216154518)",
+   "id": 259,
+   "record": {
+    "kind": "start",
+    "body": "collect: naming files and brief",
+    "role": "PM task call"
+   },
+   "n": 13785,
+   "at": "2026-12-16T15:46:51Z"
   }
  ],
- "last_n": 13784
+ "last_n": 13785
 }
