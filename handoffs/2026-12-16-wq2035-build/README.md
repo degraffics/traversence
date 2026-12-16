@@ -78,6 +78,8 @@ no conflicts. GaugeTasks::add's guard and QueueReview::escalationRuns' `cause:` 
 Releases, TeamRunner and staging-tables are unchanged on live since. TicketGuard.php and the ticket_guard migration are new, and faq.md has
 a staff entry. One change on top of the build: TicketGuard::say writes a quiet record (DecidingPm::note), so the guard's own lines start no
 Team step, PM event or task call. TeamRunner's $0 stage steps stay on.
+**Live**: release #616 (guard-as-state-2035-r3b4.zip), Live 19:03 UTC; Sync 2026-12-16 19:07 UTC, 8 of 8 lib files byte-match (the migration is live per the release record). It took three sends. #610 was withdrawn because its before look read the Work queue mid-load; fixed in design-rules.mjs, which now waits for aria-busy parts (PR #2374). #612 was withdrawn on a 406 from staging's CSP endpoint, seen only by an after look that waited when the reused before look hadn't. #616 had a fresh before look; faq.md was already live through #613's copy.
+PRs #2372, #2374, #2376, #2380. The deliver run after the token fix (49863476884) planned 5 Money tickets ($0.20) and built #199 ($0.79), but its send was blocked on faq.md behind this release; re-run its send now that #616 is live.
 Tests: ticket-guard 34/34, spawn_paths, meta-loop 63, guard-tests 4/4, deciding-pm r1 21, r2 22, r3 39, team-flow-db and
 team-tier4-data-db (its accept check now expects no review ticket). The e2e chain test fails the same 7 checks as live alone does.
 
@@ -125,3 +127,5 @@ team-tier4-data-db (its accept check now expects no review ticket). The e2e chai
   lives in CHECK_ACCOUNTS (health_token), and every workflow reading health.php falls back to it.
 - A guard's own line on a ticket is a quiet record (DecidingPm::note), never QueueDispatch::record: a record is an event that starts the
   ticket's next steps, and a guard line that starts steps can feed the loop it is guarding against.
+- The resend fast path reuses the withdrawn release's before look: a change to how the look reads a page (design-rules.mjs) makes before
+  and after unequal until a fresh before look is taken (#612). A zip with the same bytes as a withdrawn one is "already in": change release.json.
