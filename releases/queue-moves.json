@@ -4597,6 +4597,13 @@
    "done_when": "KindCheckout::prepare/seatsLeft/freeOn and MarketCheckout's order insert check availability and write the order inside one transaction or lock (GET_LOCK or SELECT \u2026 FOR UPDATE on the item), so the check and the insert can't be separated; a sandbox test (tools/money-review-tests/oversell.php, staging, test accounts, mock gateway only per R29) fires two concurrent checkouts at the last seat and the last rental date: exactly one order is made, the other is told 'Those dates are taken' or no seats left; re-check of app/lib/KindCheckout.php:156 finds the defect gone; Money Tier 4 executive's review recorded on the ticket (0180 \u00a73)",
    "n": 13900,
    "at": "2026-12-16T17:55:30Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49863476884, plan 000)",
+   "id": 252,
+   "scope": "app/lib/KindCheckout.php, app/lib/MarketCheckout.php, tools/money-review-tests/oversell.php, faq.md",
+   "n": 13901,
+   "at": "2026-12-16T17:55:32Z"
   }
  ],
  "last_n": 13873
