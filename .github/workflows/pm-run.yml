@@ -79,9 +79,10 @@ jobs:
         name: Capacity first (health.php's claude_capacity)
         env:
           GH_TOKEN: ${{ github.token }}
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}   # health.php is locked (decisions/0145 §1): the site audit's token
           QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
         run: |
-          for wait in 0 30 90; do sleep $wait; curl -sf --max-time 30 https://traversence.com/api/health.php -o health.json && break; done
+          for wait in 0 30 90; do sleep $wait; curl -sf --max-time 60 -H "X-Health-Token: $HEALTH_TOKEN" https://traversence.com/api/health.php -o health.json && break; done
           python3 tools/pm-run/triage.py capacity health.json | tee cap.txt
           ok=$(sed -n 's/^ok=//p' cap.txt); why=$(sed -n 's/^why=//p' cap.txt)
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
@@ -345,8 +346,10 @@ jobs:
           python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || true
       # capacity again just before the call (a group after the first may meet a hold the read didn't)
       - id: cap
+        env:
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
         run: |
-          curl -sf --max-time 30 https://traversence.com/api/health.php -o health.json || true
+          curl -sf --max-time 60 -H "X-Health-Token: $HEALTH_TOKEN" https://traversence.com/api/health.php -o health.json || true
           python3 tools/pm-run/triage.py capacity health.json | tee -a "$GITHUB_OUTPUT"
       - id: plan
         name: The PM's plan on each ticket (DecidingPm::DELIVER), stage Building
