@@ -1,0 +1,114 @@
+{
+    "id": 619,
+    "title": "Launch gate 6 part 2 (#748): Release the public lock, Founder only, with Undo, built and not pressed; the sitemap submission to Google Search Console and Bing W",
+    "why": "Jason's ruling, 2026-12-16 (Work-queue #749, move 13878): the lock (decisions/0181 §4) stays on until he says 'release the public lock' after the official launch, with a site submission and an SEO plan; this makes that one sentence enough. (1) app/lib/PublicLock.php: the lock's state in app/storage/public-lock.json (never synced; staging keeps its own); missing or unreadable reads as locked; release() and its Undo restore() are read back before they're called done, write robots.txt's header for the state and log to the audit log. search-lock.php reads it (TV_SEARCH_LOCK, tv_robots_meta() unchanged so #747's change lands on it). (2) System Configuration → Branding & SEO (the manifests' 'coming' card) becomes the page: Release the public lock and Put the lock back, Founder only (Access::can and Access::isFounder; greyed with the reason for everyone else), each with a confirm; Release also checks, and greys with the reason, that launch gate 6 part 1 (#747) is live (page-shell no longer printing noindex on every page): it is, since release #611 (live 18:30 UTC), so the guard reads ready on live. (3) After release: the sitemap goes to Search Console (service account key SEARCH_CONSOLE_SA_JSON, property SEARCH_CONSOLE_PROPERTY, a setting, default sc-domain:traversence.com) and Bing (BING_WEBMASTER_API_KEY) through their APIs where keys are set, else a guided step with each one's link and I've submitted it (with its Undo); never from staging. Search Console and Bing Webmaster Tools are their own free entries in service-defs (the CEO's word), with In our admin linking to the action; the account shown at release is Search Console's card's, else the Google entry's sign-in, with a link to set another. (4) The FAQ's search answer follows the lock ({lock}/{open} lines in faq.md, faq.php), and a team entry says how the site is opened. Nothing is pressed; the lock stays on. No data change, no migration, $0. (5) Built on #747 (release #611), not redoing it: faq.php opts in with 'index' => true (#611's note left it to #748); sign-in, sign-up and password reset print their own noindex instead of the lock's tv_robots_meta(), so they stay out once it's released. Rebuilt on Sync 2026-12-16 18:48 UTC (faq.md re-applied on #613's copy). Resent after #615 withdrew itself on its layout check (/admin/config/branding, executive: the side menu's items × an inline 'Set it on Search Console's card' link, run 49878768971): the inline links are now ak-b buttons in their own rows in the cards' flow. Sent a third time (r3, same files as r2) with beforeafter.mjs printing each overlap's geometry to the job log (the CEO's ask), to find whether the work area sits under the side rail or the check counts scrolled-out rail items.",
+    "proposals": "",
+    "zip": "public-lock-748-r3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/sections.php": {
+            "sha": "7e4fac2673e08dd32a0f3ab0426874418a9b446c1d0472f4de21512a5fd3e6e6",
+            "size": 281728,
+            "live_was": "d95242e718a6a2915657953dff9392bf63e6f69b113c2f0bbc6c714bb738599e"
+        },
+        "app/admin/manifests.php": {
+            "sha": "48a1bfce023d31a41e4fe370e7dc5c1d9234e2a7063bac83daffb1191daa27f9",
+            "size": 24386,
+            "live_was": "03fbfdd3509a2edade8a8bccd6b2ff40de357bcafbc9514fefc481566b0bf2cb"
+        },
+        "app/admin/public-lock-console.php": {
+            "sha": "1595e29514c3248af89046b06b00037a5ea3082a5dd4ab43291dfa1be99eb606",
+            "size": 10711,
+            "live_was": null
+        },
+        "app/ui/search-lock.php": {
+            "sha": "fc60999197abb4c989447972fbe26c9465333583a536e9b8e6ad8c373df845e3",
+            "size": 1346,
+            "live_was": "67ec8985651e1b7eedeb1b7a6a40e5e76626eefaa86dcfe06f782c16de13300c"
+        },
+        "app/ui/security-headers.php": {
+            "sha": "ac0012b95e114bfa1b522966219f8b935bde847575a44cf9c92cd972c5a84df5",
+            "size": 2670,
+            "live_was": "faa068161e98ac35a3510108beef1fdc8f6f618c237edfdf4cd6e5b31119edfc"
+        },
+        "app/ui/faq.md": {
+            "sha": "387d17138345486cda0fb1954d5a721796a42da403b3dbcdb78d6d90dcf0f6bb",
+            "size": 547616,
+            "live_was": "0fb6cf1faa0bc505e738d36cf17adc05794b5a08f1613adc482395d5e81b9c52"
+        },
+        "app/lib/EnvSettings.php": {
+            "sha": "d2fd6497499ee25ae59d656821df8c4536b8dd5eb0c05a05c4ca0cf7e432bc9b",
+            "size": 30281,
+            "live_was": "999a994b645f760f21db520b52cdba28fcac12cc3238cebfe4b185d9f59a6d55"
+        },
+        "app/lib/Operations.php": {
+            "sha": "a4986715cbf9f13db701628a2987d98e13a44b0206278fb92398cdb403f61217",
+            "size": 79810,
+            "live_was": "e4b90da734f16792706edbb4390502d2d415b8dfea7fb1bb1b3c31c895b60e47"
+        },
+        "app/lib/PublicLock.php": {
+            "sha": "b20f63976ce9a34e7efd4e4e4394decb4af931a0859bffb21128ed87a4169449",
+            "size": 14837,
+            "live_was": null
+        },
+        "app/lib/StagingGate.php": {
+            "sha": "32a5aa02a94eaedb0da862a1beab87b4e3f59f49a23a8b06b69bc4b9de924b45",
+            "size": 24625,
+            "live_was": "b4a86ac95b4547fd69418a8eedab3ba9ddefd264ccdd1a01bd280d94ab2e89cc"
+        },
+        "app/lib/OutsideServices.php": {
+            "sha": "2c68b2bc42f84524a40647d0f12ac736ff6f6a120be6f827032d440a5db74f20",
+            "size": 92101,
+            "live_was": "e7bcb267563a128ab91473aae372d8d32cb0257cda31f744a4eb855026a51f5b"
+        },
+        "app/lib/service-defs.php": {
+            "sha": "1f19f7d0292160388bed997b67b6555a442cb7afcb06ae41dce55588517406e6",
+            "size": 45462,
+            "live_was": "67c63549db9b51aeb9ef277144b572e7ebd6012c55acc10568b545743e1dae59"
+        },
+        "website/register.php": {
+            "sha": "701a0a005e36e9b1e23268a461e51a8f3a917bb8641d642181a37683d028788f",
+            "size": 10431,
+            "live_was": "7e0de52da5679f0b220384877c9aacbcc55972a578784c11d56b3183f3d0b71f"
+        },
+        "website/faq.php": {
+            "sha": "3ba92394d50bf1b7e52f0d9784830e0963bfeba268de739595d7767538e80e92",
+            "size": 9105,
+            "live_was": "83ce911bcca1cdafb2e68d3681c2f9247ed66c49cb044f0657f7d1ef827fa076"
+        },
+        "website/forgot-password.php": {
+            "sha": "a03bb81ae37448ba91ab3e1aa0e42f3f83bc886d823a90a429acf0f15a7611aa",
+            "size": 4141,
+            "live_was": "ae7682ecc49cad55b7bf76f28239ee0aebf04e49ac59e9a1beb670b1f3a5a590"
+        },
+        "website/login.php": {
+            "sha": "f8ff8a24d42de3f8d7fb5f9af6bba93c2fb5978bf4ffe03cb298b41440b3ac81",
+            "size": 20551,
+            "live_was": "02694d90a1c6a4f5a29ccad430551ef84cd6b8446771b5aeff3f0c51b3aa511a"
+        },
+        "website/robots.txt": {
+            "sha": "491be96c9ff0fb5bdca2426180243a5c14afe48b086a51f13532c4f5e9f7eb8d",
+            "size": 630,
+            "live_was": "49cba436169f52b42af292bb46e98fd5c4160c4146061e436bc3513ba5c8870d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-16T19:34:08+00:00",
+            "by": 0,
+            "msg": "Uploaded public-lock-748-r3.zip: 17 files."
+        }
+    ]
+}
