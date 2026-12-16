@@ -93,6 +93,26 @@ under 60 by Dec 6, 0 late P1 by Dec 9; the daily digest shows open, late, done t
   (a guide indexable, a trial listing not).
 - **Pages held after the lift:** trial and unverified listings, first-look guides, drafts and story-only places stay
   noindex (0034, 0070, 0071, 0147).
+- **Note (Jason, 2026-12-16, Tier 5, Brief 1b; Work-queue #749, move 13878):** "this is actually a public view lock
+  where our site pages are withheld from outside indexing. Once we have the site functional and officially launched I
+  want to be able to say release the public lock and allow indexing, along with a site submission and SEO plan." So the
+  lock has no set date and isn't tied to the Dec 31 go/no-go: it's released on Jason's word after the official launch. "Jason's
+  date" above and gate 6 in §1 read as that word. To make the one sentence enough, #749 builds one Founder-only action,
+  **Release the public lock** (System Configuration → Branding & SEO), with an Undo that puts it back; it's built and
+  live but not pressed (the build ticket is #748, the release action of gate 6 part 2; #749 is this ruling's Resolution).
+  It turns indexing on, updates robots.txt, the sitemap and the FAQ, then submits the sitemap to Google Search Console and
+  Bing Webmaster Tools (their APIs if keys are set, else a guided step with links). Both are their own free entries in the
+  Service register; Search Console signs in as the Google entry's account unless its own card names another, shown at
+  release. It builds on gate 6 part 1 (#747: only the pages that should be indexed lose noindex, the held pages above and
+  places on nations' land (0066) keep it, a true sitemap and tags) and waits, greyed with that reason, until #747 is live.
+- **Note (2026-12-16, #749): the SEO plan builds on what's set.** `research/seo-plan-2026-12-16.md` cites: (a) gate 6's
+  two parts, #747 and #748 (#747's draft: `research/ai-results/site-draft-747/draft-747.md`); (b) commercial.md's
+  "Local SEO markup stays on every listing" (schema.org LocalBusiness on every free listing; Core's "automated local
+  SEO"); (c) admin-architecture.md's and master-aos.md's Branding & SEO (permalink rules, schema builders: decided, not
+  built); (d) Jason, 2026-11-26 (handoffs/decided-not-live.md): "I've kept the system locked for SEO until its built
+  right … so we can strategies how to penetrate 1a properly". None of them settles the 1A-first order of what's indexed,
+  the per-page-kind titles and structured data, or the 30/60/90-day measures: those are the plan's **proposal**, for the
+  marketing executive's lane (Tier 4) to accept on #749; nothing in it spends money.
 
 ## Consequences
 
