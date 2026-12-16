@@ -64,8 +64,8 @@ foreach ([0, 503] as $c) { [$why, $pdo] = $run(fn ($m, $u, $j) => [$c, 'x']); $t
 [$why, $pdo] = $run(fn ($m, $u, $j) => [200, '{}'], ['key' => '']);
 $t(str_contains($pdo->sqls(), 'cost_micros = 0') && !str_contains($pdo->sqls(), 'cost_micros = est_micros'), 'no key: refused before any request, $0');
 // the cap: the month's $50, and the request's own limit
-[$why, $pdo] = $run(fn ($m, $u, $j) => [200, '{}'], ['month' => 49999999]);
-$t(str_contains($why, 'limit') && !str_contains($pdo->sqls(), 'INSERT INTO'), 'the month\'s $50 stops a submit that would pass it');
+[$why, $pdo] = $run(fn ($m, $u, $j) => [200, '{}'], ['month' => (int) (BatchRun::CAP_USD * 1e6) - 1]);   // #2033: the cap is Thresholds batch_month_usd (CAP_USD its fallback)
+$t(str_contains($why, 'limit') && !str_contains($pdo->sqls(), 'INSERT INTO'), 'the month\'s batch limit stops a submit that would pass it');
 [$why, $pdo] = $run(fn ($m, $u, $j) => [200, json_encode(['id' => 'b'])], ['month' => 0]);
 $t($why === '', 'an empty month sends');
 [$why, $pdo] = $run(fn ($m, $u, $j) => [200, json_encode(['id' => 'b'])], ['month' => 49000000]);
