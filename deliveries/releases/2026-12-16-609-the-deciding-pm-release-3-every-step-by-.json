@@ -6,42 +6,50 @@
     "zip": "deciding-pm-2035-r3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-16 17:33:18",
     "staged_at": "2026-12-16 17:33:20",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-16 17:37:04",
+    "live_at": "2026-12-16 17:37:04",
     "files": {
         "app/ui/faq.md": {
             "sha": "d601db7c8c82d03ba3b8a8da8b1e7628578df639a03926d52edad1d2ed741585",
             "size": 542472,
-            "live_was": "7c98833dcfe5f0666037aee6b08bc318ff3ecf891a50a8b6733165698772a21c"
+            "live_was": "7c98833dcfe5f0666037aee6b08bc318ff3ecf891a50a8b6733165698772a21c",
+            "existed": true,
+            "old_sha": "7c98833dcfe5f0666037aee6b08bc318ff3ecf891a50a8b6733165698772a21c"
         },
         "app/lib/TaskCall.php": {
             "sha": "39207ef04734110c4c17a50bd29ffe9a51e1c5d2563c15ff76e43a1d9178d924",
             "size": 267076,
-            "live_was": "56cd420b7f0840018cf7dba0bb59802636559335327c0ea52ad96f51d508422d"
+            "live_was": "56cd420b7f0840018cf7dba0bb59802636559335327c0ea52ad96f51d508422d",
+            "existed": true,
+            "old_sha": "56cd420b7f0840018cf7dba0bb59802636559335327c0ea52ad96f51d508422d"
         },
         "app/lib/DecidingPm.php": {
             "sha": "912c6651e9b750a8e29d92e413d97308442da1fe3b1478f991ae47840b7b9a90",
             "size": 33293,
-            "live_was": "b4c7d9bda0bb656792d20210565b33e1fe0841e798cb2b5c14c7087f441db00a"
+            "live_was": "b4c7d9bda0bb656792d20210565b33e1fe0841e798cb2b5c14c7087f441db00a",
+            "existed": true,
+            "old_sha": "b4c7d9bda0bb656792d20210565b33e1fe0841e798cb2b5c14c7087f441db00a"
         },
         "website/api/health.php": {
             "sha": "8c06d6c8c8c2fb80d1b928c53372c30154cf51fb988a35752ce79142f9f103d3",
             "size": 30181,
-            "live_was": "0c4b5f3d89591bedd1b57ef721325006bd4c72c394fb53d73116aa377fea3e0d"
+            "live_was": "0c4b5f3d89591bedd1b57ef721325006bd4c72c394fb53d73116aa377fea3e0d",
+            "existed": true,
+            "old_sha": "0c4b5f3d89591bedd1b57ef721325006bd4c72c394fb53d73116aa377fea3e0d"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-16T17:33:20+00:00",
+        "where": "live",
+        "at": "2026-12-16T17:37:08+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +59,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +99,31 @@
             "at": "2026-12-16T17:33:20+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T17:33:22+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-16T17:37:04+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-16T17:37:04+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-16T17:37:04+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-16T17:37:08+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
