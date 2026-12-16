@@ -1,6 +1,6 @@
 # Decision register
 
-Decision 0145 §1a. Generated on 2026-12-16 07:16 UTC from `decisions/` and the live mirror (`1265351`). Don't edit by hand:
+Decision 0145 §1a. Generated on 2026-12-16 19:09 UTC from `decisions/` and the live mirror (`8da712a`). Don't edit by hand:
 edit the decision, and this follows. "Missing files" are files a decision names that the site no longer has: the
 decision may be stale, or the file moved.
 
@@ -147,7 +147,7 @@ decision may be stale, or the file moved.
 | 0139 | [Storefronts on trvgo.us and Businesses' Own Domains](0139-storefronts-and-domains.md) | accepted |  | 4 | 7 |  |
 | 0140 | [Market 360 for a Business: One Module, Guided Segments](0140-market-360-for-a-business.md) | accepted |  |  | 4 |  |
 | 0141 | [Market 360° Architecture: Four Levels, Six Modules, Nine Item Kinds](0141-market-360-architecture.md) | accepted |  | 1 | 5 |  |
-| 0142 | [Terms, Store Policies and the Acceptance Log](0142-terms-policies-and-acceptance-log.md) | proposed |  | 1 | 3 |  |
+| 0142 | [Terms, Store Policies and the Acceptance Log](0142-terms-policies-and-acceptance-log.md) | proposed |  | 2 | 3 |  |
 | 0143 | [The Stock Library: a System Repository of Non-User Photos](0143-stock-library.md) | accepted |  | 4 | 36 |  |
 | 0144 | [Word Suggestions and the List ⓘ](0144-word-suggestions-and-list-help.md) | accepted |  |  | 3 |  |
 | 0145 | [The Site Audit and Phased Releases](0145-site-audit-and-phased-releases.md) | accepted |  | 9 | 1 |  |
