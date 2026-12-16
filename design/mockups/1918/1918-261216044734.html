@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#1918 mockup: Team's runner alarm and its job</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--ink:#2A1D14;--taupe:#7A6A52;--umber:#3E2B1F;--amber:#8f5600;--sage:#3f7a5a;--copper:#C85A17;--edge:#cbbf9f}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#EFE3C8;padding:.7rem 1rem;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:1rem}
+h1{font:600 1.35rem Merriweather,Georgia,serif;margin:.2rem 0 1rem}h2{font:600 1.05rem Merriweather,Georgia,serif;margin:1.4rem 0 .5rem}
+.state{font-size:.8rem;color:var(--taupe);text-transform:uppercase;letter-spacing:.05em;margin:1.4rem 0 .3rem}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:.9rem 1rem;margin-bottom:.6rem}
+.row{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start}
+.pill{display:inline-block;font-size:.75rem;padding:.1rem .5rem;border-radius:99px;color:#fff}
+.warn{background:var(--amber)}.ok{background:var(--sage)}.mute{background:var(--taupe)}
+.meta{color:var(--taupe);font-size:.85rem}
+.btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+.btn{border:1px solid var(--copper);background:var(--copper);color:#fff;border-radius:6px;padding:.4rem .8rem;font:inherit;font-size:.9rem}
+.btn.alt{background:transparent;color:var(--copper)}
+.ico{width:30px;height:30px;border-radius:50%;border:1px solid var(--edge);display:inline-grid;place-items:center;background:var(--sec);flex:none}
+.ico svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}
+.new{outline:2px dashed var(--copper);outline-offset:3px;position:relative;margin-top:1.3rem}
+.new::before{content:attr(data-label);position:absolute;top:-1.15rem;left:0;font-size:.72rem;color:var(--copper);background:var(--page);padding:0 .3rem}
+code{background:var(--sec);padding:0 .25rem;border-radius:3px;font-size:.85rem;word-break:break-all}
+.runs{list-style:none;margin:.4rem 0 0;padding:0}.runs li{display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0;border-top:1px solid var(--edge);font-size:.88rem}
+@media(max-width:767px){main{padding:.5rem 0}h1,.state,h2{padding:0 .75rem}.card{border-radius:.5rem;margin-bottom:3px;border-left:0;border-right:0}.new{outline-offset:-2px}}
+</style></head><body>
+<div class="bar">Admin · Config · Control board</div>
+<main>
+<h1>Control board: the Team's runner</h1>
+
+<div class="state">State 1 · Failure: alarm open (/admin/config/control)</div>
+<div class="card new" data-label="Alarm as raised today; Done when: this clears">
+ <div class="row"><div><strong>The Team's runner is late</strong> <span class="pill warn">warning</span><div class="meta">Its cron line is there, but the server didn't start it on time; what it does waits.</div></div>
+ <span class="ico" title="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+ <div class="meta" style="margin-top:.4rem">due 14:05 UTC · last started 13:50 UTC · raised again 3 times today</div>
+ <div class="btns"><button class="btn">Open its job: The Team's runner</button></div></div>
+
+<div class="state">State 2 · Its job page (/admin/config/scheduler#job-team_tick), cron line present, runs late</div>
+<div class="card new" data-label="Job page shows the line and recent runs">
+ <div class="row"><strong>The Team's runner</strong><span class="pill warn">late</span></div>
+ <div class="meta">Cron line: <code>*/5 * * * * php /home/…/cron.php team_tick</code> · present</div>
+ <ul class="runs"><li><span>13:50 UTC</span><span class="meta">ok · 4s</span></li><li><span>13:45 UTC</span><span class="meta">ok · 5s</span></li><li><span>13:25 UTC</span><span class="meta">gap: 3 runs missed</span></li></ul></div>
+
+<div class="state">State 3 · Line missing (recovery action)</div>
+<div class="card">
+ <div class="row"><strong>The Team's runner</strong><span class="pill warn">no cron line</span></div>
+ <div class="meta">Its cron line isn't in cPanel any more, so nothing starts it; what it does waits.</div>
+ <div class="btns"><button class="btn">Set them up now</button></div></div>
+
+<div class="state">State 4 · Recovery: started on time, alarm closed</div>
+<div class="card new" data-label="Closed on the next on-time start; not raised again for 24 h">
+ <div class="row"><div><strong>The Team's runner is late</strong> <span class="pill ok">cleared</span><div class="meta">It started on time (14:10 UTC).</div></div></div>
+ <ul class="runs"><li><span>14:10 UTC</span><span class="meta">ok · 4s · on time</span></li><li><span>14:05 UTC</span><span class="meta">ok · 5s</span></li></ul>
+ <div class="meta" style="margin-top:.4rem">Not raised again for 24 hours (3 fix tries used).</div></div>
+
+<div class="state">State 5 · Empty: no alarms</div>
+<div class="card"><span class="meta">Nothing needs attention. Every job started on time.</span></div>
+</main></body></html>
