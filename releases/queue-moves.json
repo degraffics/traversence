@@ -5765,6 +5765,17 @@
    "release": "work-queue-order-186.zip",
    "n": 14021,
    "at": "2026-12-16T19:44:27Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5m7YXoRR89rsJ1iL5J)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "Release 3c: (a) deliver run 49884048086 (groups 1) read the queue for 15 minutes (19:25-19:40 UTC; the run before read it in 5), then planned #57 ($0.13) and delivered #284 as nav-json-284.zip (release #620, $0.26), but without its FAQ entry: app/ui/faq.md was held by #748's pending zips, and its question (move 14018) is left for the next release after them. (b) The same faq.md hold stops this release (deciding-pm-2035-r3c.zip, built and tested: r3c DB test 35/35, r1 21, r2 22, r3 39, meta-loop 63, review-pause 13, ticket-guard all pass, e2e chain the same 7 as live): first #748's r2/r3 (both since withdrawn), now #186's work-queue-order-186. Finding for the system: faq.md is add-only and shared (0161 \u00a77), yet every release carrying it waits for every other; a builder in a run drops its entry (R16) rather than wait. It is sent as soon as #186's zip is live. (c) Docs side in main (PR #2390, 68350422e): a delivery that ended with no release is taken again (#199), queue.py pm <id> unconfirm.",
+    "role": "builder"
+   },
+   "n": 14022,
+   "at": "2026-12-16T19:45:41Z"
   }
  ],
  "last_n": 13873
