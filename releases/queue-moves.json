@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1919-261216054504)",
-   "id": 1919,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1919-261216054504: done \u00b7 goal, Done when and decisions 0171, 0175, 0182 recorded on #1919 (cost $0.11) (limit five_hour allowed, resets 2026-12-16T06:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49728987234",
-    "role": "PM task call"
-   },
-   "n": 13384,
-   "at": "2026-12-16T05:47:10Z"
-  },
-  {
    "session": "PM task call (1919-261216054723)",
    "id": 1919,
    "record": {
@@ -4351,7 +4340,15 @@
    },
    "n": 13783,
    "at": "2026-12-16T15:46:46Z"
+  },
+  {
+   "session": "PM task call (2031-261216154509)",
+   "id": 2031,
+   "scope": "app/lib/GaugeTasks.php::add,openFor,auditOpen, app/lib/FlowGuard.php::trip,sweep, app/lib/TeamRunner.php::accept, app/lib/BeforeAfter.php, app/lib/Releases.php, app/lib/Thresholds.php, app/lib/SystemTickets.php::onAlarm, app/lib/ReleaseWatch.php",
+   "build_brief": "ADR check: already set: 0183 \u00a75 (a trip records on its ticket, pauses only the offender), 0182 Settled 6 (one ticket per finding). One release. GaugeTasks::add: TicketGuard for system-made tickets (source 'The system\u2026'/system who): no nesting under a system-made parent, one open per path+subject (openFor widened to subject+kind); a repeat trip updates the open ticket (condition/note) not a new row; growth check pauses a path past ticket_spawn_hour (seed 20/h in Thresholds), opens one ticket, Undo lifts. FlowGuard::trip,sweep: slow/late/over-cost trips are a condition + record on the ticket; ticket trips share one cause ticket per kind. TeamRunner::accept: privacy and tier4-data accepts (lines ~2873,2941) go on the ticket as records, not new tickets; split/ONB/retention children keep one per subject. BeforeAfter: one ba-late ticket per release (auditOpen). Releases (onItsTicket, new, beside the line-1914 add): check findings about a release go on its ticket. SystemTickets::onAlarm and ReleaseWatch: use the guard (one per subject+kind). Unstick/check never targets a system-made ticket (guard in the targets query). Test the apply session adds: tools/ticket-guard-tests (DB test + simulated flood: late/stalled/over-cost gain a condition and no ticket; second trip updates; flood pauses the path). Follow-up: the queue-cleanup ticket (move 13468) and the 24h live check.",
+   "n": 13784,
+   "at": "2026-12-16T15:46:49Z"
   }
  ],
- "last_n": 13783
+ "last_n": 13784
 }
