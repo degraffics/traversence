@@ -24,6 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 
+MAX_FILES = 400   # Releases: "a release carries at most 400" (the site's own refusal)
+
+
 SITE_DIRS = {'sync-app/': 'app/', 'sync-storage/': 'website/', 'sync-trvgo/': 'trvgo/'}
 
 
@@ -281,6 +284,10 @@ def main():
         why = ticket_rule.check(plan.get('ticket'))   # no release without its Work-queue ticket (Jason, 2026-11-28); before anything is claimed or recorded
         if why:
             sys.exit('Refused (nothing was claimed, nothing sent): release.json has ' + why)
+        files = [n for n in z.namelist() if not n.endswith('/')]
+        if len(files) > MAX_FILES:   # the site takes at most 400 files a release (#2035 r3d2's 653 were "not taken" after it was merged)
+            sys.exit('Refused (nothing was claimed, nothing sent): %d files; a release carries at most %d (the site refuses more). Split it '
+                     'into releases that each fit, the later ones naming what comes next in release.json\'s "more".' % (len(files), MAX_FILES))
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
