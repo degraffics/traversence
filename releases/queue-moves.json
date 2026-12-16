@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1511-261214023023)",
    "id": 1511,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: finding files for crawl/identity accounting",
-    "role": "PM task call"
-   },
-   "n": 13152,
-   "at": "2026-12-14T02:31:41Z"
-  },
-  {
-   "session": "PM task call (1511-261214023023)",
-   "id": 1511,
    "scope": "app/lib/IdentityJobs.php",
    "build_brief": "Cause: /api/crawl/identity receives found[] (n_received = count of found) but ControlLedger::counts reads only stored + count(applied); a find that is dropped (not a known fact, no http url, bad evidence/value, evidence-only host, Identity::add duplicate) or a job that errors/vanishes is counted nowhere, so 'received 3, accounted for 1' raises ep:crawl/identity:count.\napp/lib/IdentityJobs.php::complete \u2014 every return (error path, missing listing, normal) also carries 'seen' => count($found) (the received count, as the endpoint's listed() counts it, not the 30-slice) and 'kept' => $stored. ControlLedger::counts already reads {seen,kept} (Geofabrik branch: kept stored, seen-kept refused, reason 'not kept'), so stored+refused = received exactly; the old 'stored','applied','waiting' keys stay for the worker. No change to ControlLedger or website/api/crawl/identity.php (it merges complete()'s array).\nTests: apply session adds tools/identity-tests test calling complete() with 3 finds (1 valid, 1 bad url, 1 duplicate), an error call and a missing job, asserting ControlLedger::counts gives stored+refused == count(found) with no alarm; then read /admin/config/control#cb-ala after a live run. Follow-up (not here): none; ControlLedger is already correct.",
    "n": 13153,
@@ -4359,7 +4348,18 @@
    },
    "n": 13551,
    "at": "2026-12-16T15:32:16Z"
+  },
+  {
+   "session": "PM task call (1579-261216153017)",
+   "id": 1579,
+   "record": {
+    "kind": "result",
+    "body": "Gate filled: goal (0165 safety net, live harm), done-when, adr 0165,0182. Not verified: the cause of exit code -1 (no run log in repo); not the same as G7's alarm 2061 collation error, which is cited as related only.",
+    "role": "PM task call"
+   },
+   "n": 13552,
+   "at": "2026-12-16T15:32:18Z"
   }
  ],
- "last_n": 13551
+ "last_n": 13552
 }
