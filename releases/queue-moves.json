@@ -1,46 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50041157326)",
-   "id": 194,
-   "stage": "building",
-   "n": 15919,
-   "at": "2026-12-17T11:23:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50041157326)",
-   "id": 194,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50041157326 delivers it now, group \"approval matrix\", P2, team: builder, tier4, verifier (Tier 4: CTO); with #194. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 15920,
-   "at": "2026-12-17T11:23:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50041157326, plan 000)",
-   "id": 862,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 #220's rework is live: traverse-3way-sync/sync-app/lib/Preflight.php:1222-1227 reads 'Behind: N to go, about X' (mark 'behind', Preflight.php:51) while Supabase answers and is locked down and the index is only incomplete; 'Not ready' only when down, unlocked or stalled; commit 5636b8281 (#220) with tools/preflight-tests/preflight-behind.php (not run here: needs MariaDB). The red 'Not ready' of 2026-12-10 predates it; the verifier should check /admin/config/preflight#pf-svc-supabase on live.",
-    "role": "project-manager"
-   },
-   "n": 15921,
-   "at": "2026-12-17T11:23:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50041157326, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50041157326 plan 000 (#862): done \u00b7 0 planned, 0 asked \u00b7 cost $0.12",
-    "role": ""
-   },
-   "n": 15922,
-   "at": "2026-12-17T11:23:55Z"
-  },
-  {
    "session": "Builder (pm-run 50041157326, group 000)",
    "id": 194,
    "record": {
@@ -15212,7 +15172,18 @@
    },
    "n": 17327,
    "at": "2026-12-17T17:23:20Z"
+  },
+  {
+   "session": "PM task call (614-261217171509)",
+   "id": 614,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read/ for founder_mail_tick",
+    "role": "PM task call"
+   },
+   "n": 17328,
+   "at": "2026-12-17T17:24:00Z"
   }
  ],
- "last_n": 17326
+ "last_n": 17328
 }
