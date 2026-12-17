@@ -143,19 +143,23 @@
    "path": "app/lib/GaugeTasks.php",
    "functions": [
     "advance",
+    "fromGit",
     "move"
    ],
    "kind": "change",
    "session": "session_01CXLi5mHsPUzcdarjQA4yA8",
-   "why": "#2061 \u00b7 #2061 r0: a ticket moved back isn't pulled to Confirmation by an earlier release's Live",
+   "why": "#2061 \u00b7 #2061 r1: the rescue counter on the Board; moves marked as applied",
    "since": "2026-12-17T02:04:11Z",
-   "expires": "2026-12-17T06:04:11Z",
-   "release": "wq2061-r0.zip",
+   "expires": "2026-12-17T06:15:20Z",
+   "release": "wq2061-r1.zip",
    "callers": {
     "move": [
      "app/lib/QueueDispatch.php",
      "app/lib/TaskCall.php",
      "app/lib/TeamRunner.php"
+    ],
+    "fromGit": [
+     "website/api/queue-pull.php"
     ]
    }
   },
@@ -246,6 +250,19 @@
    "why": "#2061 \u00b7 #2061 r1: the rescue counter",
    "since": "2026-12-17T02:15:17Z",
    "expires": "2026-12-17T06:15:17Z",
+   "release": "wq2061-r1.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [
+    "tv_cb_workqueue"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5mHsPUzcdarjQA4yA8",
+   "why": "#2061 \u00b7 #2061 r1: the rescue counter on the Board; moves marked as applied",
+   "since": "2026-12-17T02:15:20Z",
+   "expires": "2026-12-17T06:15:20Z",
    "release": "wq2061-r1.zip",
    "callers": {}
   }
