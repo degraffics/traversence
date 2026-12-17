@@ -16,7 +16,7 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "Founder's direction (Jason, 2026-12-16 ~22:55 UTC): 'Have the PM agent always on so it always moves the queue along. Confirm that all agents can resume taking the lion share of the work and the PM agent will issue session help requests as needed.' Meaning: (1) the deciding PM runs continuously on events (R38): when a run ends and Do tickets remain, the next run starts by itself; when capacity is short it waits for the capacity event, then resumes; no person dispatches runs. (2) The agents (builder, Design reviewer, Tier 4, verifier) do the bulk of the queue's work through the PM's runs. (3) A session is used only when the PM issues a session help request for a step its agents can't do (route: session, because \u2026), recorded on the ticket; the CEO answers those requests. The CEO stops starting sessions for queue work except on a PM help request or Jason's own request.",
+    "body": "Founder's direction (Jason, 2026-12-16 ~22:55 UTC): 'Have the PM agent always on so it always moves the queue along. Confirm that all agents can resume taking the lion share of the work and the PM agent will issue session help requests as needed.' Meaning: (1) the deciding PM runs continuously on events (R38): when a run ends and Do tickets remain, the next run starts by itself; when capacity is short it waits for the capacity event, then resumes; no person dispatches runs. (2) The agents (builder, Design reviewer, Tier 4, verifier) do the bulk of the queue's work through the PM's runs. (3) A session is used only when the PM issues a session help request for a step its agents can't do (route: session, because …), recorded on the ticket; the CEO answers those requests. The CEO stops starting sessions for queue work except on a PM help request or Jason's own request.",
     "role": "CEO"
    },
    "n": 14087,
@@ -85,7 +85,7 @@
    "id": 284,
    "record": {
     "kind": "outcome",
-    "body": "Task call 284-261216233002: failed \u00b7 raw-JSON fix is live and its test passes, but staging test-account sign-in, #410's re-run and the incident records aren't shown (cost $0.15) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49932109627",
+    "body": "Task call 284-261216233002: failed · raw-JSON fix is live and its test passes, but staging test-account sign-in, #410's re-run and the incident records aren't shown (cost $0.15) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49932109627",
     "role": "PM task call"
    },
    "n": 14093,
@@ -96,7 +96,7 @@
    "id": 2033,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 money review (after release): changes. Passed: the hold can't loop or spend (send() returns holdLine() before any reserve or call; the hold is set only on a 4xx naming the usage limit, booked $0, one incident when new; each submit is asked for, never retried); cost is recorded per call (reserve at submit under the tv-batch-cap lock, $0 on refusal, reserve kept on a timeout or 5xx, settled once with a ClaudeCalls row; monthMicros counts every row); the $40 ledger is untouched (BatchRun's cap never reads ai_month_usd; fastDraft stays on AiClient's cap). The Console's limit can't be passed: Anthropic enforces it and the hold catches its refusal. Changes, next steps on #2033: (1) the site's AI and the Batch API share one ANTHROPIC_API_KEY (AiClient.php:351, BatchRun.php:280), so the Console's $109 covers both; batch_month_usd = 109 lets batches take the whole limit and starve the site's $40 AI, whose refusal isn't held. Set batch_month_usd to the Console limit less ai_month_usd (109 - 40 = 69), or have send() check batch month + AiClient::monthUsd against the Console limit. (2) The range 0-500 is wider than what can be spent: cap its max at the Console limit (109) until a new Console reading is recorded. (3) The Thresholds note says 109 is 'for December' but nothing returns it on 2027-01-01: state the January figure or record the 109 as standing. (4) Words kept true: BatchRun.php:374 and :420-421 still say 'the batch's $50' in a comment and in the ticket note; say 'the month's batch limit'. (5) Suggest a change to decisions/0180's note and 0183 \u00a74.4 (both still say $50 a month): record Jason's 2026-12-16 Console limit there.",
+    "body": "Tier 4 money review (after release): changes. Passed: the hold can't loop or spend (send() returns holdLine() before any reserve or call; the hold is set only on a 4xx naming the usage limit, booked $0, one incident when new; each submit is asked for, never retried); cost is recorded per call (reserve at submit under the tv-batch-cap lock, $0 on refusal, reserve kept on a timeout or 5xx, settled once with a ClaudeCalls row; monthMicros counts every row); the $40 ledger is untouched (BatchRun's cap never reads ai_month_usd; fastDraft stays on AiClient's cap). The Console's limit can't be passed: Anthropic enforces it and the hold catches its refusal. Changes, next steps on #2033: (1) the site's AI and the Batch API share one ANTHROPIC_API_KEY (AiClient.php:351, BatchRun.php:280), so the Console's $109 covers both; batch_month_usd = 109 lets batches take the whole limit and starve the site's $40 AI, whose refusal isn't held. Set batch_month_usd to the Console limit less ai_month_usd (109 - 40 = 69), or have send() check batch month + AiClient::monthUsd against the Console limit. (2) The range 0-500 is wider than what can be spent: cap its max at the Console limit (109) until a new Console reading is recorded. (3) The Thresholds note says 109 is 'for December' but nothing returns it on 2027-01-01: state the January figure or record the 109 as standing. (4) Words kept true: BatchRun.php:374 and :420-421 still say 'the batch's $50' in a comment and in the ticket note; say 'the month's batch limit'. (5) Suggest a change to decisions/0180's note and 0183 §4.4 (both still say $50 a month): record Jason's 2026-12-16 Console limit there.",
     "role": "CFO"
    },
    "n": 14094,
@@ -174,7 +174,7 @@
    "id": 2035,
    "record": {
     "kind": "outcome",
-    "body": "Task call 2035-261217000325: failed \u00b7 the deciding PM is live and byte-checked, but the one-week trial (started 2026-12-16), its Operations measures and its verdict are not shown yet. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49937579322",
+    "body": "Task call 2035-261217000325: failed · the deciding PM is live and byte-checked, but the one-week trial (started 2026-12-16), its Operations measures and its verdict are not shown yet. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49937579322",
     "role": "PM task call"
    },
    "n": 14101,
@@ -230,7 +230,7 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "Suggest a change to 0183 \u00a77/\u00a79 ('shown on Operations'), decided by the CEO at its tier after conferring with the original CEO (Jason asked for a page from the site's menu, not a random one): 'Operations' = 0163's operations view, which is existing System Configuration sections, not one page. Placement: (1) flow (result vs time per step and role against 0183's expectations, Done per day, the trial's measures beside sessions', guard trips and escalations by lane, each linked to its ticket) goes on the menu's Board = System Control Board (/admin/config/control), its 'Is it delivering?' view (TV_CB_VIEWS 'deliver': 'Healthy, held, needs me'); (2) money (cost per Done by call kind, spend against allocations, the trial's cost beside sessions') stays on Costs (/admin/config/costs, 0163 \u00a72). No new admin page (R14). The daily digest carries both to the lanes, not to Jason (move 10368).",
+    "body": "Suggest a change to 0183 §7/§9 ('shown on Operations'), decided by the CEO at its tier after conferring with the original CEO (Jason asked for a page from the site's menu, not a random one): 'Operations' = 0163's operations view, which is existing System Configuration sections, not one page. Placement: (1) flow (result vs time per step and role against 0183's expectations, Done per day, the trial's measures beside sessions', guard trips and escalations by lane, each linked to its ticket) goes on the menu's Board = System Control Board (/admin/config/control), its 'Is it delivering?' view (TV_CB_VIEWS 'deliver': 'Healthy, held, needs me'); (2) money (cost per Done by call kind, spend against allocations, the trial's cost beside sessions') stays on Costs (/admin/config/costs, 0163 §2). No new admin page (R14). The daily digest carries both to the lanes, not to Jason (move 10368).",
     "role": "CEO"
    },
    "n": 14106,
@@ -318,7 +318,7 @@
    "id": 186,
    "record": {
     "kind": "outcome",
-    "body": "Task call 186-261217001502: failed \u00b7 #186's releases are Live (#627 byte-checked), but live-read/ has no Work queue page read, so the table, its four sections, 1280/390 layout, filters, `/` search and in-row toasts are not shown. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49939490264",
+    "body": "Task call 186-261217001502: failed · #186's releases are Live (#627 byte-checked), but live-read/ has no Work queue page read, so the table, its four sections, 1280/390 layout, filters, `/` search and in-row toasts are not shown. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49939490264",
     "role": "PM task call"
    },
    "n": 14114,
@@ -379,7 +379,7 @@
    "id": 99,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (per-ring guide counts on live, score >= 70, inside $40) and scope written from Guides::draftTick's ring loop (3 zone, 4 clusters, 5 towns) and publishesItself (guide_publish, 70); cites decisions/0181 E.1. Note: ringOrder is not a separate function, the order is inline in draftTick.",
+    "body": "PM plan (#2035): planned — goal, Done when (per-ring guide counts on live, score >= 70, inside $40) and scope written from Guides::draftTick's ring loop (3 zone, 4 clusters, 5 towns) and publishesItself (guide_publish, 70); cites decisions/0181 E.1. Note: ringOrder is not a separate function, the order is inline in draftTick.",
     "role": "project-manager"
    },
    "n": 14121,
@@ -390,7 +390,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49940076198 plan 000 (#99): done \u00b7 1 planned, 0 asked \u00b7 cost $0.15",
+    "body": "PM plan run 49940076198 plan 000 (#99): done · 1 planned, 0 asked · cost $0.15",
     "role": ""
    },
    "n": 14122,
@@ -435,7 +435,7 @@
    "id": 47,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49940076198: failed \u00b7 the call ended with no RESULT line \u00b7 cost $2.01 (the builder's call, for the group #47). https://github.com/degraffics/traversence/actions/runs/49940076198",
+    "body": "PM delivery run 49940076198: failed · the call ended with no RESULT line · cost $2.01 (the builder's call, for the group #47). https://github.com/degraffics/traversence/actions/runs/49940076198",
     "role": "Builder"
    },
    "n": 14127,
@@ -446,7 +446,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49940076198 group 000 (#47): failed \u00b7 the call ended with no RESULT line; cost $2.01",
+    "body": "PM delivery run 49940076198 group 000 (#47): failed · the call ended with no RESULT line; cost $2.01",
     "role": "Project Manager"
    },
    "n": 14128,
@@ -540,7 +540,7 @@
    "id": 151,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (a live check on the Work queue: untaken ready tickets owned by the PM, ready_to_run, recorded task calls, hold reasons) and scope from decisions/0179 order 4, 0180 and 0182 \u00a72 and the live QueueDispatch/DecidingPm code; nothing new set",
+    "body": "PM plan (#2035): planned — wrote goal, Done when (a live check on the Work queue: untaken ready tickets owned by the PM, ready_to_run, recorded task calls, hold reasons) and scope from decisions/0179 order 4, 0180 and 0182 §2 and the live QueueDispatch/DecidingPm code; nothing new set",
     "role": "project-manager"
    },
    "n": 14138,
@@ -551,7 +551,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49941374887 plan 000 (#151): done \u00b7 1 planned, 0 asked \u00b7 cost $0.14",
+    "body": "PM plan run 49941374887 plan 000 (#151): done · 1 planned, 0 asked · cost $0.14",
     "role": ""
    },
    "n": 14139,
@@ -562,7 +562,7 @@
    "id": 47,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49941374887: question \u00b7 #47's Done when needs the four .cjs suites (m1, m1b, collect-balance, complete-owed) run on the design harness (site + browser), which this run can't do; a session that can should run them. The PHP suites m1.php and m1b.php pass, and the fix is committed on branch pm-task-pm-49941374887-000. \u00b7 cost $0.91 (the builder's call, for the group #47). https://github.com/degraffics/traversence/actions/runs/49941374887",
+    "body": "PM delivery run 49941374887: question · #47's Done when needs the four .cjs suites (m1, m1b, collect-balance, complete-owed) run on the design harness (site + browser), which this run can't do; a session that can should run them. The PHP suites m1.php and m1b.php pass, and the fix is committed on branch pm-task-pm-49941374887-000. · cost $0.91 (the builder's call, for the group #47). https://github.com/degraffics/traversence/actions/runs/49941374887",
     "role": "Builder"
    },
    "n": 14140,
@@ -573,7 +573,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49941374887 group 000 (#47): question \u00b7 #47's Done when needs the four .cjs suites (m1, m1b, collect-balance, complete-owed) run on the design harness (site + browser), which this run can't do; a session that can should run them. The PHP suites m1.php and m1b.php pass, and the fix is committed on branch pm-task-pm-49941374887-000.; cost $0.91",
+    "body": "PM delivery run 49941374887 group 000 (#47): question · #47's Done when needs the four .cjs suites (m1, m1b, collect-balance, complete-owed) run on the design harness (site + browser), which this run can't do; a session that can should run them. The PHP suites m1.php and m1b.php pass, and the fix is committed on branch pm-task-pm-49941374887-000.; cost $0.91",
     "role": "Project Manager"
    },
    "n": 14141,
@@ -636,7 +636,7 @@
   {
    "session": "Project Manager (pm-run 49945618118, plan 000)",
    "id": 161,
-   "done_when": "https://traversence.com/terms.php#fix-credit-refund shows the standard-order section (scope, all sales final, eligibility and time limits, remedies, refunds) with anchors fix-credit-refund, what-is-a-fix, shipping-delays and client-orders still present; the Terms says credits last 12 months and the deposit is non-refundable once the vendor's work order is scheduled for production, with no [confirm with counsel] on it and the 'Last updated' date filled instead of [date of publishing]; faq.php#what-if-something-s-wrong-with-my-order says 12 months, not 90 days; Orders::CREDIT_DAYS (sync-app/lib/Orders.php:134) is 12 months and a newly issued credit shows its expiry date; the order cancel window uses the same production-scheduled moment (0178 \u00a72 amended)",
+   "done_when": "https://traversence.com/terms.php#fix-credit-refund shows the standard-order section (scope, all sales final, eligibility and time limits, remedies, refunds) with anchors fix-credit-refund, what-is-a-fix, shipping-delays and client-orders still present; the Terms says credits last 12 months and the deposit is non-refundable once the vendor's work order is scheduled for production, with no [confirm with counsel] on it and the 'Last updated' date filled instead of [date of publishing]; faq.php#what-if-something-s-wrong-with-my-order says 12 months, not 90 days; Orders::CREDIT_DAYS (sync-app/lib/Orders.php:134) is 12 months and a newly issued credit shows its expiry date; the order cancel window uses the same production-scheduled moment (0178 §2 amended)",
    "n": 14148,
    "at": "2026-12-17T01:02:36Z"
   },
@@ -652,7 +652,7 @@
    "id": 161,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (terms.php anchors, FAQ entry, 12-month credit in Orders.php, deposit moment) and scope written from 0178 notes of 2026-12-02 and handoffs/terms-refunds/draft.md; note Orders::CREDIT_DAYS=90 and Pulse.php:1307 still say 90 days; the cancel-window code (0178 \u00a72 'vendor accepts') is to be aligned to 'scheduled for production' by the builder, with the ADR amended",
+    "body": "PM plan (#2035): planned — goal, Done when (terms.php anchors, FAQ entry, 12-month credit in Orders.php, deposit moment) and scope written from 0178 notes of 2026-12-02 and handoffs/terms-refunds/draft.md; note Orders::CREDIT_DAYS=90 and Pulse.php:1307 still say 90 days; the cancel-window code (0178 §2 'vendor accepts') is to be aligned to 'scheduled for production' by the builder, with the ADR amended",
     "role": "project-manager"
    },
    "n": 14150,
@@ -663,7 +663,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49945618118 plan 000 (#161): done \u00b7 1 planned, 0 asked \u00b7 cost $0.15",
+    "body": "PM plan run 49945618118 plan 000 (#161): done · 1 planned, 0 asked · cost $0.15",
     "role": ""
    },
    "n": 14151,
@@ -685,7 +685,7 @@
    "id": 81,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49945618118: done \u00b7 branch pm-task-pm-49945618118-000 (tools-only: paths.mjs, message-promise.mjs, test_message_promise.mjs) \u00b7 cost $0.41 (the builder's call, for the group #81). https://github.com/degraffics/traversence/actions/runs/49945618118",
+    "body": "PM delivery run 49945618118: done · branch pm-task-pm-49945618118-000 (tools-only: paths.mjs, message-promise.mjs, test_message_promise.mjs) · cost $0.41 (the builder's call, for the group #81). https://github.com/degraffics/traversence/actions/runs/49945618118",
     "role": "Builder"
    },
    "n": 14153,
@@ -696,7 +696,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49945618118 group 000 (#81): done \u00b7 branch pm-task-pm-49945618118-000 (tools-only: paths.mjs, message-promise.mjs, test_message_promise.mjs); cost $0.41",
+    "body": "PM delivery run 49945618118 group 000 (#81): done · branch pm-task-pm-49945618118-000 (tools-only: paths.mjs, message-promise.mjs, test_message_promise.mjs); cost $0.41",
     "role": "Project Manager"
    },
    "n": 14154,
@@ -741,7 +741,7 @@
    "id": 2035,
    "record": {
     "kind": "start",
-    "body": "Builder session_01CXLi5kGn8st51gbYp1rQ9X starts #2035 r3g-2: item 0 first (release #632 staged since 22:40 UTC with no after-look decision: find the cause from evidence, fix it so any release in that state moves on by itself and the overdue expectation kicks the PM; never pushed by hand, move 10357), pm-run 49940076198's failure; then items 1 (PmCommand::onEvent \u2192 DecidingPm::kick) and 4 (QueueDispatch::record who/what/where/when/why) on #632's live copies.",
+    "body": "Builder session_01CXLi5kGn8st51gbYp1rQ9X starts #2035 r3g-2: item 0 first (release #632 staged since 22:40 UTC with no after-look decision: find the cause from evidence, fix it so any release in that state moves on by itself and the overdue expectation kicks the PM; never pushed by hand, move 10357), pm-run 49940076198's failure; then items 1 (PmCommand::onEvent → DecidingPm::kick) and 4 (QueueDispatch::record who/what/where/when/why) on #632's live copies.",
     "role": "Builder"
    },
    "n": 14158,
@@ -813,7 +813,7 @@
    "id": 166,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (paths sign-up ends with dashboard or Sign in) and scope from decisions/0014 (since 2026-11-05: three steps, then Sign in) and 0145 J01; live verify-email.php already has the final Sign in/dashboard link, so the build first reproduces the staging dead end",
+    "body": "PM plan (#2035): planned — wrote goal, Done when (paths sign-up ends with dashboard or Sign in) and scope from decisions/0014 (since 2026-11-05: three steps, then Sign in) and 0145 J01; live verify-email.php already has the final Sign in/dashboard link, so the build first reproduces the staging dead end",
     "role": "project-manager"
    },
    "n": 14166,
@@ -824,7 +824,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49947297846 plan 000 (#166): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49947297846 plan 000 (#166): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14167,
@@ -850,7 +850,7 @@
    "id": 2033,
    "record": {
     "kind": "question",
-    "body": "Built batch-limit-2033-r2 for the Tier 4 changes (batch+site AI under the shared Console limit; batch_month_usd max 109 and standing; $50 wording; FAQ) but send.py refuses: #2033 is at confirmation, not Planning/Building. I moved it to building (move 14168); once applied, re-run the delivery. Also open: decisions/0180's note and 0183 \u00a74.4 still say $50 (item 5), a Suggest-a-change for its tier, not in this zip's scope.",
+    "body": "Built batch-limit-2033-r2 for the Tier 4 changes (batch+site AI under the shared Console limit; batch_month_usd max 109 and standing; $50 wording; FAQ) but send.py refuses: #2033 is at confirmation, not Planning/Building. I moved it to building (move 14168); once applied, re-run the delivery. Also open: decisions/0180's note and 0183 §4.4 still say $50 (item 5), a Suggest-a-change for its tier, not in this zip's scope.",
     "role": "Builder"
    },
    "n": 14170,
@@ -861,7 +861,7 @@
    "id": 2033,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49947297846: question \u00b7 I built the Tier 4 fixes for #2033 but couldn't send them. `send.py` refuses because #2033 is at confirmation, not Planning or Building. I moved the ticket to building (move 14168) and recorded this on the ticket (move 14170). The delivery needs re-running once the site applies that move. \u00b7 cost $0.34 (the builder's call, for the group #2033). https://github.com/degraffics/traversence/actions/runs/49947297846",
+    "body": "PM delivery run 49947297846: question · I built the Tier 4 fixes for #2033 but couldn't send them. `send.py` refuses because #2033 is at confirmation, not Planning or Building. I moved the ticket to building (move 14168) and recorded this on the ticket (move 14170). The delivery needs re-running once the site applies that move. · cost $0.34 (the builder's call, for the group #2033). https://github.com/degraffics/traversence/actions/runs/49947297846",
     "role": "Builder"
    },
    "n": 14171,
@@ -872,7 +872,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49947297846 group 000 (#2033): question \u00b7 I built the Tier 4 fixes for #2033 but couldn't send them. `send.py` refuses because #2033 is at confirmation, not Planning or Building. I moved the ticket to building (move 14168) and recorded this on the ticket (move 14170). The delivery needs re-running once the site applies that move.; cost $0.34",
+    "body": "PM delivery run 49947297846 group 000 (#2033): question · I built the Tier 4 fixes for #2033 but couldn't send them. `send.py` refuses because #2033 is at confirmation, not Planning or Building. I moved the ticket to building (move 14168) and recorded this on the ticket (move 14170). The delivery needs re-running once the site applies that move.; cost $0.34",
     "role": "Project Manager"
    },
    "n": 14172,
@@ -950,7 +950,7 @@
    "id": 2033,
    "record": {
     "kind": "outcome",
-    "body": "Task call 2033-261217011152: failed \u00b7 release 602 live and Thresholds shows 109, but reopen items 1\u20134 (cap netted against the site's AI limit, range max 109, January figure, \"$50\" wording) are not in the live mirror, and continuous batch running is not shown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49948414173",
+    "body": "Task call 2033-261217011152: failed · release 602 live and Thresholds shows 109, but reopen items 1–4 (cap netted against the site's AI limit, range max 109, January figure, \"$50\" wording) are not in the live mirror, and continuous batch running is not shown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49948414173",
     "role": "PM task call"
    },
    "n": 14179,
@@ -1001,7 +1001,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49948898732 plan 000 (#755): done \u00b7 0 planned, 1 asked \u00b7 cost $0.12",
+    "body": "PM plan run 49948898732 plan 000 (#755): done · 0 planned, 1 asked · cost $0.12",
     "role": ""
    },
    "n": 14184,
@@ -1012,7 +1012,7 @@
    "id": 82,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49948898732: refused \u00b7 already done: `tools/page-audit/check-kit.mjs` `staffIn` already never reuses a two-step step and retries on the next step, up to 8 times. The `sign-in` path in `tools/page-audit/paths.mjs` (line ~310) already uses the current menu selectors (`a.tvpm-sin`, `a.tvn-in`). I ran `tools/path-checker-tes\u2026 \u00b7 cost $0.15 (the builder's call, for the group #82). https://github.com/degraffics/traversence/actions/runs/49948898732",
+    "body": "PM delivery run 49948898732: refused · already done: `tools/page-audit/check-kit.mjs` `staffIn` already never reuses a two-step step and retries on the next step, up to 8 times. The `sign-in` path in `tools/page-audit/paths.mjs` (line ~310) already uses the current menu selectors (`a.tvpm-sin`, `a.tvn-in`). I ran `tools/path-checker-tes… · cost $0.15 (the builder's call, for the group #82). https://github.com/degraffics/traversence/actions/runs/49948898732",
     "role": "Builder"
    },
    "n": 14185,
@@ -1023,7 +1023,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49948898732 group 000 (#82): refused \u00b7 already done: `tools/page-audit/check-kit.mjs` `staffIn` already never reuses a two-step step and retries on the next step, up to 8 times. The `sign-in` path in `tools/page-audit/paths.mjs` (line ~310) already uses the current menu selectors (`a.tvpm-sin`, `a.tvn-in`). I ran `tools/path-checker-tes\u2026; cost $0.15",
+    "body": "PM delivery run 49948898732 group 000 (#82): refused · already done: `tools/page-audit/check-kit.mjs` `staffIn` already never reuses a two-step step and retries on the next step, up to 8 times. The `sign-in` path in `tools/page-audit/paths.mjs` (line ~310) already uses the current menu selectors (`a.tvpm-sin`, `a.tvn-in`). I ran `tools/path-checker-tes…; cost $0.15",
     "role": "Project Manager"
    },
    "n": 14186,
@@ -1125,7 +1125,7 @@
    "id": 755,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when written with checkable limits (attempts, lockout, cooldown) as Thresholds settings (Thresholds.php: limits are settings, 0163/0171); no decision sets the numbers, so the defaults need the Tier 4 verdict the Thresholds comments name; login.php:30 itself says the limiter was never built",
+    "body": "PM plan (#2035): planned — Done when written with checkable limits (attempts, lockout, cooldown) as Thresholds settings (Thresholds.php: limits are settings, 0163/0171); no decision sets the numbers, so the defaults need the Tier 4 verdict the Thresholds comments name; login.php:30 itself says the limiter was never built",
     "role": "project-manager"
    },
    "n": 14197,
@@ -1136,7 +1136,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49950743893 plan 000 (#755): done \u00b7 1 planned, 0 asked \u00b7 cost $0.12",
+    "body": "PM plan run 49950743893 plan 000 (#755): done · 1 planned, 0 asked · cost $0.12",
     "role": ""
    },
    "n": 14198,
@@ -1180,7 +1180,7 @@
    "id": 82,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49950743893: refused \u00b7 already done: the sign-in selector and the staff two-step retry are already in `tools/page-audit/paths.mjs` and `check-kit.mjs`, and `tools/path-checker-tests/staff-in.mjs` passes (4 of 4); only a live run record can confirm the rest. \u00b7 cost $0.16 (the builder's call, for the group #82). https://github.com/degraffics/traversence/actions/runs/49950743893",
+    "body": "PM delivery run 49950743893: refused · already done: the sign-in selector and the staff two-step retry are already in `tools/page-audit/paths.mjs` and `check-kit.mjs`, and `tools/path-checker-tests/staff-in.mjs` passes (4 of 4); only a live run record can confirm the rest. · cost $0.16 (the builder's call, for the group #82). https://github.com/degraffics/traversence/actions/runs/49950743893",
     "role": "Builder"
    },
    "n": 14202,
@@ -1191,7 +1191,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49950743893 group 000 (#82): refused \u00b7 already done: the sign-in selector and the staff two-step retry are already in `tools/page-audit/paths.mjs` and `check-kit.mjs`, and `tools/path-checker-tests/staff-in.mjs` passes (4 of 4); only a live run record can confirm the rest.; cost $0.16",
+    "body": "PM delivery run 49950743893 group 000 (#82): refused · already done: the sign-in selector and the staff two-step retry are already in `tools/page-audit/paths.mjs` and `check-kit.mjs`, and `tools/path-checker-tests/staff-in.mjs` passes (4 of 4); only a live run record can confirm the rest.; cost $0.16",
     "role": "Project Manager"
    },
    "n": 14203,
@@ -1299,7 +1299,7 @@
    "id": 757,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now lists the 10 payments-checklist steps with sandbox results, plus marketplace sandbox and Jason-ruled live switch; cites decisions/0181 gate 5, 0135 Step 4a, site-audit/payments-checklist.md",
+    "body": "PM plan (#2035): planned — Done when now lists the 10 payments-checklist steps with sandbox results, plus marketplace sandbox and Jason-ruled live switch; cites decisions/0181 gate 5, 0135 Step 4a, site-audit/payments-checklist.md",
     "role": "project-manager"
    },
    "n": 14215,
@@ -1310,7 +1310,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49952276683 plan 000 (#757): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49952276683 plan 000 (#757): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14216,
@@ -1332,7 +1332,7 @@
    "id": 82,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49952276683: done \u00b7 branch pm-task-82 (tools-only: tools/page-audit/paths.mjs, no zip) \u00b7 cost $0.29 (the builder's call, for the group #82). https://github.com/degraffics/traversence/actions/runs/49952276683",
+    "body": "PM delivery run 49952276683: done · branch pm-task-82 (tools-only: tools/page-audit/paths.mjs, no zip) · cost $0.29 (the builder's call, for the group #82). https://github.com/degraffics/traversence/actions/runs/49952276683",
     "role": "Builder"
    },
    "n": 14218,
@@ -1343,7 +1343,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49952276683 group 000 (#82): done \u00b7 branch pm-task-82 (tools-only: tools/page-audit/paths.mjs, no zip); cost $0.29",
+    "body": "PM delivery run 49952276683 group 000 (#82): done · branch pm-task-82 (tools-only: tools/page-audit/paths.mjs, no zip); cost $0.29",
     "role": "Project Manager"
    },
    "n": 14219,
@@ -1387,7 +1387,7 @@
    "id": 735,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 review of release #632: pass \u2014 Prior Ruling Check: decisions/0182 Settled 1 (stall P1 1h, P2 4h, else 12h) and Settled 7 (PM reconciles against reality); the diff gates Working on a worker AND an event inside the stall time, rereads/clears 'Still missing' holds, and keeps one stall flag per ticket per period; no new rule, no money, FAQ-only page change looks clean at 1280/390",
+    "body": "Tier 4 review of release #632: pass — Prior Ruling Check: decisions/0182 Settled 1 (stall P1 1h, P2 4h, else 12h) and Settled 7 (PM reconciles against reality); the diff gates Working on a worker AND an event inside the stall time, rereads/clears 'Still missing' holds, and keeps one stall flag per ticket per period; no new rule, no money, FAQ-only page change looks clean at 1280/390",
     "role": "Project Manager"
    },
    "n": 14223,
@@ -1432,7 +1432,7 @@
    "id": 735,
    "record": {
     "kind": "outcome",
-    "body": "Task call 735-261217014501: done \u00b7 Tier 4 review of release #632 recorded as pass; it matches decisions/0182 Settled 1 and 7, and adds no new rule or money change. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49953328500",
+    "body": "Task call 735-261217014501: done · Tier 4 review of release #632 recorded as pass; it matches decisions/0182 Settled 1 and 7, and adds no new rule or money change. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49953328500",
     "role": "PM task call"
    },
    "n": 14227,
@@ -1546,7 +1546,7 @@
    "id": 905,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (live Queue shows no help request on ask/stale/unreachable, fenced ticket gets no apply; task-call-test.php and test_outcome.py pass) and scope from TaskCall.php (ASK_KINDS, STALE_TYPE, site-unreachable retry) per decisions/0182 \u00a72.4 and help plan G15/G17/G20",
+    "body": "PM plan (#2035): planned — wrote goal, Done when (live Queue shows no help request on ask/stale/unreachable, fenced ticket gets no apply; task-call-test.php and test_outcome.py pass) and scope from TaskCall.php (ASK_KINDS, STALE_TYPE, site-unreachable retry) per decisions/0182 §2.4 and help plan G15/G17/G20",
     "role": "project-manager"
    },
    "n": 14239,
@@ -1557,7 +1557,7 @@
    "id": 185,
    "record": {
     "kind": "outcome",
-    "body": "Task call 185-261217014919: done \u00b7 release #632 is Live and byte-checked and the scope gate is in the mirror; the dispatch toast, the ids-in-git list and eligible tickets reaching Building by themselves are not fully shown. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49953965086",
+    "body": "Task call 185-261217014919: done · release #632 is Live and byte-checked and the scope gate is in the mirror; the dispatch toast, the ids-in-git list and eligible tickets reaching Building by themselves are not fully shown. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49953965086",
     "role": "PM task call"
    },
    "n": 14240,
@@ -1576,7 +1576,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49953545776 plan 000 (#905): done \u00b7 1 planned, 0 asked \u00b7 cost $0.12",
+    "body": "PM plan run 49953545776 plan 000 (#905): done · 1 planned, 0 asked · cost $0.12",
     "role": ""
    },
    "n": 14242,
@@ -1587,7 +1587,7 @@
    "id": 89,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49953545776: refused \u00b7 already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for. \u00b7 cost $0.17 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49953545776",
+    "body": "PM delivery run 49953545776: refused · already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for. · cost $0.17 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49953545776",
     "role": "Builder"
    },
    "n": 14243,
@@ -1598,7 +1598,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49953545776 group 000 (#89): refused \u00b7 already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for.; cost $0.17",
+    "body": "PM delivery run 49953545776 group 000 (#89): refused · already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for.; cost $0.17",
     "role": "Project Manager"
    },
    "n": 14244,
@@ -1723,7 +1723,7 @@
    "id": 998,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now names the live check (the Work queue page: #921/#924/#925 out of Planning, the new ticket's goal shown); scope kept; cites CLAUDE.md R3a (Planning gate) and the test's test_goal_words_carried",
+    "body": "PM plan (#2035): planned — Done when now names the live check (the Work queue page: #921/#924/#925 out of Planning, the new ticket's goal shown); scope kept; cites CLAUDE.md R3a (Planning gate) and the test's test_goal_words_carried",
     "role": "project-manager"
    },
    "n": 14256,
@@ -1748,7 +1748,7 @@
    "id": 1010,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now names the live check (a new ticket's first task call shows all its records on the queue thread); help-plan.json G30 already notes PR #2215 built the fix, so the next triage can confirm it on live; cites CLAUDE.md R0 (sessions mirror agents)",
+    "body": "PM plan (#2035): planned — Done when now names the live check (a new ticket's first task call shows all its records on the queue thread); help-plan.json G30 already notes PR #2215 built the fix, so the next triage can confirm it on live; cites CLAUDE.md R0 (sessions mirror agents)",
     "role": "project-manager"
    },
    "n": 14259,
@@ -1766,7 +1766,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49954902034 plan 000 (#998, #1010): done \u00b7 2 planned, 0 asked \u00b7 cost $0.10",
+    "body": "PM plan run 49954902034 plan 000 (#998, #1010): done · 2 planned, 0 asked · cost $0.10",
     "role": ""
    },
    "n": 14261,
@@ -1788,7 +1788,7 @@
    "id": 89,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49954902034: done \u00b7 tools-only: branch pm-task-89 (4c87ddec5), no zip \u00b7 cost $0.13 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49954902034",
+    "body": "PM delivery run 49954902034: done · tools-only: branch pm-task-89 (4c87ddec5), no zip · cost $0.13 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49954902034",
     "role": "Builder"
    },
    "n": 14263,
@@ -1799,7 +1799,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49954902034 group 000 (#89): done \u00b7 tools-only: branch pm-task-89 (4c87ddec5), no zip; cost $0.13",
+    "body": "PM delivery run 49954902034 group 000 (#89): done · tools-only: branch pm-task-89 (4c87ddec5), no zip; cost $0.13",
     "role": "Project Manager"
    },
    "n": 14264,
@@ -1870,7 +1870,7 @@
   {
    "session": "Project Manager (pm-run 49956065218, plan 000)",
    "id": 1031,
-   "done_when": "On the live Work queue, no ticket held by a 'PM task call (\u2026)' session is returned by QueueDispatch::sweep before its outcome record, and a gate or design move written after the call's own 'end' is applied, not refused; tools/queue-dispatch-tests/sweep.php passes on MariaDB showing a PM task call's claim kept until TaskCall::outcome clears it, a never-posting call still returned by silent(), and an ordinary session that ends and keeps its claim still returned",
+   "done_when": "On the live Work queue, no ticket held by a 'PM task call (…)' session is returned by QueueDispatch::sweep before its outcome record, and a gate or design move written after the call's own 'end' is applied, not refused; tools/queue-dispatch-tests/sweep.php passes on MariaDB showing a PM task call's claim kept until TaskCall::outcome clears it, a never-posting call still returned by silent(), and an ordinary session that ends and keeps its claim still returned",
    "n": 14271,
    "at": "2026-12-17T02:11:57Z"
   },
@@ -1886,7 +1886,7 @@
    "id": 1031,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when rewritten as a live check plus the MariaDB test; scope QueueDispatch::sweep and tools/queue-dispatch-tests/sweep.php; cites releases/help-plan.json G32 (fix: sweep leaves a 'PM task call (\u2026)' claim to TaskCall::outcome; silent() still returns a call that never posts one).",
+    "body": "PM plan (#2035): planned — Done when rewritten as a live check plus the MariaDB test; scope QueueDispatch::sweep and tools/queue-dispatch-tests/sweep.php; cites releases/help-plan.json G32 (fix: sweep leaves a 'PM task call (…)' claim to TaskCall::outcome; silent() still returns a call that never posts one).",
     "role": "project-manager"
    },
    "n": 14273,
@@ -1908,7 +1908,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49956065218 plan 000 (#1031, #34): done \u00b7 1 planned, 1 asked \u00b7 cost $0.15",
+    "body": "PM plan run 49956065218 plan 000 (#1031, #34): done · 1 planned, 1 asked · cost $0.15",
     "role": ""
    },
    "n": 14275,
@@ -1933,7 +1933,7 @@
    "id": 99,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49956065218: done \u00b7 g99.zip \u00b7 cost $0.31 (the builder's call, for the group #99). https://github.com/degraffics/traversence/actions/runs/49956065218",
+    "body": "PM delivery run 49956065218: done · g99.zip · cost $0.31 (the builder's call, for the group #99). https://github.com/degraffics/traversence/actions/runs/49956065218",
     "role": "Builder"
    },
    "n": 14278,
@@ -1944,7 +1944,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49956065218 group 000 (#99): done \u00b7 g99.zip; cost $0.31",
+    "body": "PM delivery run 49956065218 group 000 (#99): done · g99.zip; cost $0.31",
     "role": "Project Manager"
    },
    "n": 14279,
@@ -2012,7 +2012,7 @@
   {
    "session": "Project Manager (pm-run 49957651922, plan 000)",
    "id": 3,
-   "goal": "Staff who acknowledge an alarm see 'Seen by <name>, <time>' as its state line with an Undo, on every alarm kind, so a mistaken acknowledgement can be taken back (decisions/0171 \u00a77, R23)",
+   "goal": "Staff who acknowledge an alarm see 'Seen by <name>, <time>' as its state line with an Undo, on every alarm kind, so a mistaken acknowledgement can be taken back (decisions/0171 §7, R23)",
    "n": 14286,
    "at": "2026-12-17T02:22:08Z"
   },
@@ -2035,7 +2035,7 @@
    "id": 3,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when and scope; decisions/0171 \u00a77 (Done = acknowledged, Undo reopens) and R23; live code shows unack exists (ControlAlarms::unack, api.php, Pulse::mark) but control-console.php:678 omits Undo for whole-workflow trips, the gap to close",
+    "body": "PM plan (#2035): planned — wrote goal, Done when and scope; decisions/0171 §7 (Done = acknowledged, Undo reopens) and R23; live code shows unack exists (ControlAlarms::unack, api.php, Pulse::mark) but control-console.php:678 omits Undo for whole-workflow trips, the gap to close",
     "role": "project-manager"
    },
    "n": 14289,
@@ -2046,7 +2046,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49957651922 plan 000 (#3): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49957651922 plan 000 (#3): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14290,
@@ -2068,7 +2068,7 @@
    "id": 118,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49957651922: question \u00b7 #118 can't be built as a release. Its Done when is the Dec 31, 2026 go/no-go against the six gates, which is a dated event, and its scope isn't written. The executives need to run the go/no-go, and the PM needs to ticket each open gate with a written scope. \u00b7 cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49957651922",
+    "body": "PM delivery run 49957651922: question · #118 can't be built as a release. Its Done when is the Dec 31, 2026 go/no-go against the six gates, which is a dated event, and its scope isn't written. The executives need to run the go/no-go, and the PM needs to ticket each open gate with a written scope. · cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49957651922",
     "role": "Builder"
    },
    "n": 14292,
@@ -2079,7 +2079,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49957651922 group 000 (#118): question \u00b7 #118 can't be built as a release. Its Done when is the Dec 31, 2026 go/no-go against the six gates, which is a dated event, and its scope isn't written. The executives need to run the go/no-go, and the PM needs to ticket each open gate with a written scope.; cost $0.08",
+    "body": "PM delivery run 49957651922 group 000 (#118): question · #118 can't be built as a release. Its Done when is the Dec 31, 2026 go/no-go against the six gates, which is a dated event, and its scope isn't written. The executives need to run the go/no-go, and the PM needs to ticket each open gate with a written scope.; cost $0.08",
     "role": "Project Manager"
    },
    "n": 14293,
@@ -2146,7 +2146,7 @@
    "id": 2061,
    "record": {
     "kind": "outcome",
-    "body": "Task call 2061-261217022314: failed \u00b7 release #637 is live and byte-checked, but the open-ticket stops, the five-in-a-row count, the two clean hours and the Board measures are not shown (alarms are open, and there is no rescue counter). (cost $0.13) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49958843345",
+    "body": "Task call 2061-261217022314: failed · release #637 is live and byte-checked, but the open-ticket stops, the five-in-a-row count, the two clean hours and the Board measures are not shown (alarms are open, and there is no rescue counter). (cost $0.13) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49958843345",
     "role": "PM task call"
    },
    "n": 14299,
@@ -2228,7 +2228,7 @@
   {
    "session": "Project Manager (pm-run 49958911161, plan 000)",
    "id": 6,
-   "goal": "Staff and the CFO see one row per paid account on the Ledger tab in Modules (Service register): its cap, this month's spend, its bills and their source, so 'no income, no expense' (decisions/0163 \u00a72, R36) is checked in one place",
+   "goal": "Staff and the CFO see one row per paid account on the Ledger tab in Modules (Service register): its cap, this month's spend, its bills and their source, so 'no income, no expense' (decisions/0163 §2, R36) is checked in one place",
    "n": 14308,
    "at": "2026-12-17T02:34:06Z"
   },
@@ -2251,7 +2251,7 @@
    "id": 6,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal and live Done when written; scope as set (PaidLedger.php and paid-ledger-console.php are new files, not yet on the live mirror); cites decisions/0163 \u00a72 (spend in one place, no new ledgers: read crawl_costs, ai_jobs, SES) and 0171/0175 (Modules = Service register)",
+    "body": "PM plan (#2035): planned — goal and live Done when written; scope as set (PaidLedger.php and paid-ledger-console.php are new files, not yet on the live mirror); cites decisions/0163 §2 (spend in one place, no new ledgers: read crawl_costs, ai_jobs, SES) and 0171/0175 (Modules = Service register)",
     "role": "project-manager"
    },
    "n": 14311,
@@ -2262,7 +2262,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49958911161 plan 000 (#6): done \u00b7 1 planned, 0 asked \u00b7 cost $0.16",
+    "body": "PM plan run 49958911161 plan 000 (#6): done · 1 planned, 0 asked · cost $0.16",
     "role": ""
    },
    "n": 14312,
@@ -2327,7 +2327,7 @@
    "id": 149,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49958911161: done \u00b7 wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed) \u00b7 cost $0.71 (the builder's call, for the group #149, #280, #722). https://github.com/degraffics/traversence/actions/runs/49958911161",
+    "body": "PM delivery run 49958911161: done · wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed) · cost $0.71 (the builder's call, for the group #149, #280, #722). https://github.com/degraffics/traversence/actions/runs/49958911161",
     "role": "Builder"
    },
    "n": 14319,
@@ -2338,7 +2338,7 @@
    "id": 280,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49958911161: done \u00b7 wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed) \u00b7 cost $0.71 (the builder's call, for the group #149, #280, #722). https://github.com/degraffics/traversence/actions/runs/49958911161",
+    "body": "PM delivery run 49958911161: done · wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed) · cost $0.71 (the builder's call, for the group #149, #280, #722). https://github.com/degraffics/traversence/actions/runs/49958911161",
     "role": "Builder"
    },
    "n": 14320,
@@ -2349,7 +2349,7 @@
    "id": 722,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49958911161: done \u00b7 wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed) \u00b7 cost $0.71 (the builder's call, for the group #149, #280, #722). https://github.com/degraffics/traversence/actions/runs/49958911161",
+    "body": "PM delivery run 49958911161: done · wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed) · cost $0.71 (the builder's call, for the group #149, #280, #722). https://github.com/degraffics/traversence/actions/runs/49958911161",
     "role": "Builder"
    },
    "n": 14321,
@@ -2360,7 +2360,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49958911161 group 000 (#149, #280, #722): done \u00b7 wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed); cost $0.71",
+    "body": "PM delivery run 49958911161 group 000 (#149, #280, #722): done · wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed); cost $0.71",
     "role": "Project Manager"
    },
    "n": 14322,
@@ -2438,7 +2438,7 @@
   {
    "session": "Project Manager (pm-run 49960837285, plan 000)",
    "id": 15,
-   "done_when": "/admin/backoffice/money opens with tabs Outstanding, Credits on account, Refunds & credit memos (design \u00a74.4); Outstanding lists each client with money owed: amount, oldest due, aging buckets current/1-30/31-60/61-90/90+, last reminder, and a total that matches the board's Balance due; Take a payment drawer records one payment across ticked open orders oldest first (0177 \u00a74) with a receipt, and each order's Paid/Owed updates, corrections by Cancel the record or Refund, never Undo (0178 note 2026-11-23); Credits on account shows each client's issued, used and 90-day expiry (0098) and Apply to an order writes credit_used with Undo (0178 \u00a73); no keyed cards (0178 \u00a75), tests go through QuickBooksPay::guardReal()/testHere(); the page has no sideways scroll at 390 and 1280; live-read.yml run as the test Executive reads the page",
+   "done_when": "/admin/backoffice/money opens with tabs Outstanding, Credits on account, Refunds & credit memos (design §4.4); Outstanding lists each client with money owed: amount, oldest due, aging buckets current/1-30/31-60/61-90/90+, last reminder, and a total that matches the board's Balance due; Take a payment drawer records one payment across ticked open orders oldest first (0177 §4) with a receipt, and each order's Paid/Owed updates, corrections by Cancel the record or Refund, never Undo (0178 note 2026-11-23); Credits on account shows each client's issued, used and 90-day expiry (0098) and Apply to an order writes credit_used with Undo (0178 §3); no keyed cards (0178 §5), tests go through QuickBooksPay::guardReal()/testHere(); the page has no sideways scroll at 390 and 1280; live-read.yml run as the test Executive reads the page",
    "n": 14330,
    "at": "2026-12-17T02:44:04Z"
   },
@@ -2454,7 +2454,7 @@
    "id": 15,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from design \u00a74.4/M3 (research/order-management-design-2026-11-23.md) and decisions/0178 \u00a73, \u00a75 and its 2026-11-23 money-note (Cancel the record, never Undo, which overrides the design's Undo wording); 0177 \u00a74 order of payment",
+    "body": "PM plan (#2035): planned — goal, Done when and scope written from design §4.4/M3 (research/order-management-design-2026-11-23.md) and decisions/0178 §3, §5 and its 2026-11-23 money-note (Cancel the record, never Undo, which overrides the design's Undo wording); 0177 §4 order of payment",
     "role": "project-manager"
    },
    "n": 14332,
@@ -2470,7 +2470,7 @@
   {
    "session": "Project Manager (pm-run 49960837285, plan 000)",
    "id": 16,
-   "done_when": "/admin/backoffice/orders/new opens the guided record page with 0129's command strip, no breadcrumbs, five steps Client, Items, Where and tax, Payment terms, Review and send; a finished step folds to one line with Change; every step has Back and a draft is kept; Send the order creates the order and Save as a draft keeps it; pickup asks for no address and a deposit shows cost + 15% (design \u00a74.2); /admin/ecommerce.php orders and its #orders links redirect to /admin/backoffice/orders (design M4; archive.md lists the page); no page links the old E-Commerce breadcrumb; no sideways scroll at 390; live-read.yml run as the test Executive reads the new page",
+   "done_when": "/admin/backoffice/orders/new opens the guided record page with 0129's command strip, no breadcrumbs, five steps Client, Items, Where and tax, Payment terms, Review and send; a finished step folds to one line with Change; every step has Back and a draft is kept; Send the order creates the order and Save as a draft keeps it; pickup asks for no address and a deposit shows cost + 15% (design §4.2); /admin/ecommerce.php orders and its #orders links redirect to /admin/backoffice/orders (design M4; archive.md lists the page); no page links the old E-Commerce breadcrumb; no sideways scroll at 390; live-read.yml run as the test Executive reads the new page",
    "n": 14334,
    "at": "2026-12-17T02:44:11Z"
   },
@@ -2486,7 +2486,7 @@
    "id": 16,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from design \u00a74.2 and M4 (research/order-management-design-2026-11-23.md); several-destination invoices stay M5 and credit terms M7 (0178 \u00a74), so not in scope",
+    "body": "PM plan (#2035): planned — goal, Done when and scope written from design §4.2 and M4 (research/order-management-design-2026-11-23.md); several-destination invoices stay M5 and credit terms M7 (0178 §4), so not in scope",
     "role": "project-manager"
    },
    "n": 14336,
@@ -2497,7 +2497,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49960837285 plan 000 (#15, #16): done \u00b7 2 planned, 0 asked \u00b7 cost $0.17",
+    "body": "PM plan run 49960837285 plan 000 (#15, #16): done · 2 planned, 0 asked · cost $0.17",
     "role": ""
    },
    "n": 14337,
@@ -2530,7 +2530,7 @@
    "id": 722,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 review of release #640: pass \u2014 Prior Ruling Check: decisions/0179 note of 2026-12-02 'fix the release bottleneck', order 2 (backend-only releases skip the browser look; money, security, private data, access and 0066 never skipped); decisions/0180 \u00a74 (high-risk territories). The change keeps both: ReleaseKind::pageless refuses app/admin, app/ui, app/storage, website/, trvgo/ and any file not in the reach map (unknown = keeps its look), then re-runs territory(), so high-risk files keep their full check; passPageless needs staging checks_ok. Note for Done when: no pageless test found under tools/ yet; the ticket still owes one per case.",
+    "body": "Tier 4 review of release #640: pass — Prior Ruling Check: decisions/0179 note of 2026-12-02 'fix the release bottleneck', order 2 (backend-only releases skip the browser look; money, security, private data, access and 0066 never skipped); decisions/0180 §4 (high-risk territories). The change keeps both: ReleaseKind::pageless refuses app/admin, app/ui, app/storage, website/, trvgo/ and any file not in the reach map (unknown = keeps its look), then re-runs territory(), so high-risk files keep their full check; passPageless needs staging checks_ok. Note for Done when: no pageless test found under tools/ yet; the ticket still owes one per case.",
     "role": "Release & QA Engineering Lead"
    },
    "n": 14340,
@@ -2564,7 +2564,7 @@
    "id": 722,
    "record": {
     "kind": "outcome",
-    "body": "Task call 722-261217024353: done \u00b7 Tier 4 review of #640 recorded as pass; it follows 0179 order 2 and fails closed, but the per-case tests are still owed. (cost $0.18) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49961724827",
+    "body": "Task call 722-261217024353: done · Tier 4 review of #640 recorded as pass; it follows 0179 order 2 and fails closed, but the per-case tests are still owed. (cost $0.18) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49961724827",
     "role": "PM task call"
    },
    "n": 14343,
@@ -2593,7 +2593,7 @@
    "id": 151,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49960837285: done \u00b7 b151.zip (partial: the Work queue page's count is still to add) \u00b7 cost $0.36 (the builder's call, for the group #151). https://github.com/degraffics/traversence/actions/runs/49960837285",
+    "body": "PM delivery run 49960837285: done · b151.zip (partial: the Work queue page's count is still to add) · cost $0.36 (the builder's call, for the group #151). https://github.com/degraffics/traversence/actions/runs/49960837285",
     "role": "Builder"
    },
    "n": 14346,
@@ -2604,7 +2604,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49960837285 group 000 (#151): done \u00b7 b151.zip (partial: the Work queue page's count is still to add); cost $0.36",
+    "body": "PM delivery run 49960837285 group 000 (#151): done · b151.zip (partial: the Work queue page's count is still to add); cost $0.36",
     "role": "Project Manager"
    },
    "n": 14347,
@@ -2710,7 +2710,7 @@
    "id": 722,
    "record": {
     "kind": "outcome",
-    "body": "Task call 722-261217024753: failed \u00b7 The code is live (release #640, byte-checked), but no test proves each case, and no later backend-only release shows it publishing without a browser look. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49962276148",
+    "body": "Task call 722-261217024753: failed · The code is live (release #640, byte-checked), but no test proves each case, and no later backend-only release shows it publishing without a browser look. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49962276148",
     "role": "PM task call"
    },
    "n": 14357,
@@ -2832,7 +2832,7 @@
    "id": 19,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from decisions/0178 \u00a74 (terms granted by Jason only, replace invoice later, due by terms' date, vendor/delivery don't wait) and 0101's Net 15/Net 30 invoice terms; scope paths are named from the decisions, the builder confirms them against live code",
+    "body": "PM plan (#2035): planned — goal, Done when and scope written from decisions/0178 §4 (terms granted by Jason only, replace invoice later, due by terms' date, vendor/delivery don't wait) and 0101's Net 15/Net 30 invoice terms; scope paths are named from the decisions, the builder confirms them against live code",
     "role": "project-manager"
    },
    "n": 14370,
@@ -2843,7 +2843,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49963665873 plan 000 (#19): done \u00b7 1 planned, 0 asked \u00b7 cost $0.10",
+    "body": "PM plan run 49963665873 plan 000 (#19): done · 1 planned, 0 asked · cost $0.10",
     "role": ""
    },
    "n": 14371,
@@ -2861,7 +2861,7 @@
    "id": 153,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49963665873: done \u00b7 pf153.zip \u00b7 cost $0.30 (the builder's call, for the group #153). https://github.com/degraffics/traversence/actions/runs/49963665873",
+    "body": "PM delivery run 49963665873: done · pf153.zip · cost $0.30 (the builder's call, for the group #153). https://github.com/degraffics/traversence/actions/runs/49963665873",
     "role": "Builder"
    },
    "n": 14373,
@@ -2872,7 +2872,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49963665873 group 000 (#153): done \u00b7 pf153.zip; cost $0.30",
+    "body": "PM delivery run 49963665873 group 000 (#153): done · pf153.zip; cost $0.30",
     "role": "Project Manager"
    },
    "n": 14374,
@@ -2962,7 +2962,7 @@
    "id": 21,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now names the existing sandbox_check vendor-default-category (VerifyReads, #628, R29 GETs only) as the sandbox confirmation plus a live check of verify_releases; cites handoffs/order-management-m2.md (confirm the field in the sandbox first) and 2026-12-10-verify-reads-628.md",
+    "body": "PM plan (#2035): planned — Done when now names the existing sandbox_check vendor-default-category (VerifyReads, #628, R29 GETs only) as the sandbox confirmation plus a live check of verify_releases; cites handoffs/order-management-m2.md (confirm the field in the sandbox first) and 2026-12-10-verify-reads-628.md",
     "role": "project-manager"
    },
    "n": 14384,
@@ -2973,7 +2973,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49964960211 plan 000 (#21): done \u00b7 1 planned, 0 asked \u00b7 cost $0.12",
+    "body": "PM plan run 49964960211 plan 000 (#21): done · 1 planned, 0 asked · cost $0.12",
     "role": ""
    },
    "n": 14385,
@@ -2995,7 +2995,7 @@
    "id": 160,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49964960211: question \u00b7 #160's last open work is the four CTO/CIO step mismatches in `app/lib/TeamRunner.php`. I couldn't build it because another builder holds a whole-file change claim on that file for #722 (`wq722-pageless.zip`) until 2026-12-17T06:32Z. I've recorded this on the ticket and need a re-dispatch once that \u2026 \u00b7 cost $0.35 (the builder's call, for the group #160). https://github.com/degraffics/traversence/actions/runs/49964960211",
+    "body": "PM delivery run 49964960211: question · #160's last open work is the four CTO/CIO step mismatches in `app/lib/TeamRunner.php`. I couldn't build it because another builder holds a whole-file change claim on that file for #722 (`wq722-pageless.zip`) until 2026-12-17T06:32Z. I've recorded this on the ticket and need a re-dispatch once that … · cost $0.35 (the builder's call, for the group #160). https://github.com/degraffics/traversence/actions/runs/49964960211",
     "role": "Builder"
    },
    "n": 14387,
@@ -3006,7 +3006,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49964960211 group 000 (#160): question \u00b7 #160's last open work is the four CTO/CIO step mismatches in `app/lib/TeamRunner.php`. I couldn't build it because another builder holds a whole-file change claim on that file for #722 (`wq722-pageless.zip`) until 2026-12-17T06:32Z. I've recorded this on the ticket and need a re-dispatch once that \u2026; cost $0.35",
+    "body": "PM delivery run 49964960211 group 000 (#160): question · #160's last open work is the four CTO/CIO step mismatches in `app/lib/TeamRunner.php`. I couldn't build it because another builder holds a whole-file change claim on that file for #722 (`wq722-pageless.zip`) until 2026-12-17T06:32Z. I've recorded this on the ticket and need a re-dispatch once that …; cost $0.35",
     "role": "Project Manager"
    },
    "n": 14388,
@@ -3073,7 +3073,7 @@
   {
    "session": "Project Manager (pm-run 49965499038, plan 000)",
    "id": 28,
-   "done_when": "The two stores are named: the Shop's App store tab (find, get, buy; website/shop/) lists all six apps with the kinds of account each is for (0169 \u00a72), and the account's Apps page (run: status, settings, Remove) shows each installed app; each app takes Install, Configure, Use and Remove end to end on staging, with its sandbox/pre-flight check passing (0175 stage 2) and Remove stating what happens to the data (0169 \u00a75); live check: the six apps appear in the App store listing on live and an installed test app shows on the Apps page; QuickBooksPay::guardReal()/testHere() proves no test moved real money (R29)",
+   "done_when": "The two stores are named: the Shop's App store tab (find, get, buy; website/shop/) lists all six apps with the kinds of account each is for (0169 §2), and the account's Apps page (run: status, settings, Remove) shows each installed app; each app takes Install, Configure, Use and Remove end to end on staging, with its sandbox/pre-flight check passing (0175 stage 2) and Remove stating what happens to the data (0169 §5); live check: the six apps appear in the App store listing on live and an installed test app shows on the Apps page; QuickBooksPay::guardReal()/testHere() proves no test moved real money (R29)",
    "n": 14395,
    "at": "2026-12-17T03:13:20Z"
   },
@@ -3089,7 +3089,7 @@
    "id": 28,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (names the two stores: the Shop's App store to find/get, the account's Apps page to run, 0169 \u00a71/\u00a75; live listing check; sandbox check per 0175; R29) and scope from 0169 Build order 2 and live app/lib files",
+    "body": "PM plan (#2035): planned — wrote goal, Done when (names the two stores: the Shop's App store to find/get, the account's Apps page to run, 0169 §1/§5; live listing check; sandbox check per 0175; R29) and scope from 0169 Build order 2 and live app/lib files",
     "role": "project-manager"
    },
    "n": 14397,
@@ -3100,7 +3100,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49965499038 plan 000 (#28): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49965499038 plan 000 (#28): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14398,
@@ -3118,7 +3118,7 @@
    "id": 161,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49965499038: done \u00b7 r161.zip \u00b7 cost $0.21 (the builder's call, for the group #161). https://github.com/degraffics/traversence/actions/runs/49965499038",
+    "body": "PM delivery run 49965499038: done · r161.zip · cost $0.21 (the builder's call, for the group #161). https://github.com/degraffics/traversence/actions/runs/49965499038",
     "role": "Builder"
    },
    "n": 14400,
@@ -3129,7 +3129,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49965499038 group 000 (#161): done \u00b7 r161.zip; cost $0.21",
+    "body": "PM delivery run 49965499038 group 000 (#161): done · r161.zip; cost $0.21",
     "role": "Project Manager"
    },
    "n": 14401,
@@ -3238,7 +3238,7 @@
    "id": 118,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (its lane manager) Tier 3 answer: already set. (1) The Dec 31 go/no-go is an event, not a build: decisions/0181 \u00a71 ('Go/no-go on Dec 31') and its note 4 ('The Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked)'). The CEO gathers the Tier 4 executives' Launch Checklist items; a Tier 5 item (Jason's real $4.95 purchase and refund, 0181 \u00a71 gate 5, 0180 \u00a74.1) stays his. (2) \u00a71's six gates are replaced by the Launch Checklist (0181 note, 2026-12-02, point 2); each item has its own tickets and is ticked only by its check passing on live (point 3); the checklist is #191, and every open ticket sits under a goal (#750). So no gate gets a separate scope under #118: each open item is split into its own ticket under #191 with a written scope when its owner reports it failing, and #118 stays the dated umbrella that the Dec 31 run closes. (3) R5 link: already set, Jason 2026-12-10, #628 move 1990 (3), help-intake-2026-12-10-r2.md G18: no queue filter limits what agents take. Nothing is invented or applied here; nothing is Tier 5. The Dec 31 run is the CEO and Tier 4's; the Project Manager moves #118 on the evidence.",
+    "body": "the Project Manager (its lane manager) Tier 3 answer: already set. (1) The Dec 31 go/no-go is an event, not a build: decisions/0181 §1 ('Go/no-go on Dec 31') and its note 4 ('The Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked)'). The CEO gathers the Tier 4 executives' Launch Checklist items; a Tier 5 item (Jason's real $4.95 purchase and refund, 0181 §1 gate 5, 0180 §4.1) stays his. (2) §1's six gates are replaced by the Launch Checklist (0181 note, 2026-12-02, point 2); each item has its own tickets and is ticked only by its check passing on live (point 3); the checklist is #191, and every open ticket sits under a goal (#750). So no gate gets a separate scope under #118: each open item is split into its own ticket under #191 with a written scope when its owner reports it failing, and #118 stays the dated umbrella that the Dec 31 run closes. (3) R5 link: already set, Jason 2026-12-10, #628 move 1990 (3), help-intake-2026-12-10-r2.md G18: no queue filter limits what agents take. Nothing is invented or applied here; nothing is Tier 5. The Dec 31 run is the CEO and Tier 4's; the Project Manager moves #118 on the evidence.",
     "role": "PM task call"
    },
    "n": 14411,
@@ -3249,7 +3249,7 @@
    "id": 118,
    "record": {
     "kind": "result",
-    "body": "answered already set, citing 0181 \u00a71 and its 2026-12-02 note points 2-4, #191, #628 move 1990",
+    "body": "answered already set, citing 0181 §1 and its 2026-12-02 note points 2-4, #191, #628 move 1990",
     "role": "PM task call"
    },
    "n": 14412,
@@ -3305,7 +3305,7 @@
    "id": 755,
    "record": {
     "kind": "decision",
-    "body": "the CTO (the executive the question names) Tier 4 answer: ADR check: not already set. git grep of decisions/, faq.md, handoffs/ and traverse-3way-sync/sync-app/lib/Thresholds.php (GATES) finds no sign-in, current-password or guest-code limit and no resend cooldown (decisions/0105 line 98 only names a 'failed sign-in spike' Pulse source; no AuthThrottle exists on the live mirror). Setting these security defaults is Tier 4 security-lane work, not a new Founder rule, money policy or mission (R20, 0179/0180 \u00a71), so not tier 5. Suggest a change to decisions/0133/0163 (Thresholds::GATES, numbers, tunable, each 'number' kind, read by AuthThrottle): auth_fail_per_account = 5 wrong tries per email/account (min 3, max 20); auth_fail_per_address = 20 wrong tries per IP address across accounts (min 5, max 100); auth_fail_window_min = 15 minutes (window counting failures and lockout length once the limit is hit; min 5, max 120); guest_code_tries = 5 wrong guest message codes per code/listing thread and per address (min 3, max 20), same window and lockout; resend_cooldown_sec = 60 seconds between resendConfirm sends to one address (min 30, max 600). Rules: current-password tries on change-password.php and request-change.php share the per-account count with sign-in; a success clears that account's count (not the address's); while locked, even the right password is refused with 429 and a retry time; refusals say how to go on (R26: wait N minutes, or reset the password / ask our team); counts keyed on the account/email and address, stored in app/migrations/755_auth_throttle.sql, no extra spend (R36); lockout events feed the Pulse Security source (0105). Proceed with the plan on these defaults; staff may tune within the min/max in Thresholds.",
+    "body": "the CTO (the executive the question names) Tier 4 answer: ADR check: not already set. git grep of decisions/, faq.md, handoffs/ and traverse-3way-sync/sync-app/lib/Thresholds.php (GATES) finds no sign-in, current-password or guest-code limit and no resend cooldown (decisions/0105 line 98 only names a 'failed sign-in spike' Pulse source; no AuthThrottle exists on the live mirror). Setting these security defaults is Tier 4 security-lane work, not a new Founder rule, money policy or mission (R20, 0179/0180 §1), so not tier 5. Suggest a change to decisions/0133/0163 (Thresholds::GATES, numbers, tunable, each 'number' kind, read by AuthThrottle): auth_fail_per_account = 5 wrong tries per email/account (min 3, max 20); auth_fail_per_address = 20 wrong tries per IP address across accounts (min 5, max 100); auth_fail_window_min = 15 minutes (window counting failures and lockout length once the limit is hit; min 5, max 120); guest_code_tries = 5 wrong guest message codes per code/listing thread and per address (min 3, max 20), same window and lockout; resend_cooldown_sec = 60 seconds between resendConfirm sends to one address (min 30, max 600). Rules: current-password tries on change-password.php and request-change.php share the per-account count with sign-in; a success clears that account's count (not the address's); while locked, even the right password is refused with 429 and a retry time; refusals say how to go on (R26: wait N minutes, or reset the password / ask our team); counts keyed on the account/email and address, stored in app/migrations/755_auth_throttle.sql, no extra spend (R36); lockout events feed the Pulse Security source (0105). Proceed with the plan on these defaults; staff may tune within the min/max in Thresholds.",
     "role": "PM task call"
    },
    "n": 14417,
@@ -3347,7 +3347,7 @@
    "id": 118,
    "record": {
     "kind": "outcome",
-    "body": "Task call 118-261217032018: done \u00b7 answered \"already set\" (0181 \u00a71 and its 2026-12-02 note, points 2\u20134; Launch Checklist #191); the Dec 31 go/no-go is the CEO's and Tier 4's to run, and no new scope was invented. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966779891",
+    "body": "Task call 118-261217032018: done · answered \"already set\" (0181 §1 and its 2026-12-02 note, points 2–4; Launch Checklist #191); the Dec 31 go/no-go is the CEO's and Tier 4's to run, and no new scope was invented. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49966779891",
     "role": "PM task call"
    },
    "n": 14421,
@@ -3380,7 +3380,7 @@
    "id": 755,
    "record": {
     "kind": "outcome",
-    "body": "Task call 755-261217032016: done \u00b7 Decision recorded on #755 as a Tier 4 CTO answer: not already set, so the plan proceeds on these defaults. They are 5 wrong tries per account, 20 per address, a 15-minute window and lockout, 5 guest-code tries, and a 60-second resend cooldown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966775014",
+    "body": "Task call 755-261217032016: done · Decision recorded on #755 as a Tier 4 CTO answer: not already set, so the plan proceeds on these defaults. They are 5 wrong tries per account, 20 per address, a 15-minute window and lockout, 5 guest-code tries, and a 60-second resend cooldown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49966775014",
     "role": "PM task call"
    },
    "n": 14424,
@@ -3391,7 +3391,7 @@
    "id": 160,
    "record": {
     "kind": "outcome",
-    "body": "Task call 160-261217032018: done \u00b7 recorded \"already set\": the CTO/CIO split follows 0180's 2026-12-02 note; the only block is Builder's #722 claim on TeamRunner.php, so re-dispatch after it is released. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966780945",
+    "body": "Task call 160-261217032018: done · recorded \"already set\": the CTO/CIO split follows 0180's 2026-12-02 note; the only block is Builder's #722 claim on TeamRunner.php, so re-dispatch after it is released. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49966780945",
     "role": "PM task call"
    },
    "n": 14425,
@@ -3459,7 +3459,7 @@
    "id": 728,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (fail-closed on DB error M09/M10, parallel-ask test M11, M25 confirmed on #255 or un-multiplied) and scope incl. a test folder; cites R36 (money line) and 0163 \u00a77 AI cap",
+    "body": "PM plan (#2035): planned — wrote goal, Done when (fail-closed on DB error M09/M10, parallel-ask test M11, M25 confirmed on #255 or un-multiplied) and scope incl. a test folder; cites R36 (money line) and 0163 §7 AI cap",
     "role": "project-manager"
    },
    "n": 14433,
@@ -3470,7 +3470,7 @@
    "id": 43,
    "record": {
     "kind": "question",
-    "body": "PM plan (#2035): #43 can't get a Done when from the decisions. 0163 \u00a711 sets Gemini as free tier only, no billing linked; 0180 (Jason 2026-11-26) says Google AI is a paid subscription held by a person and 'the amount is the Founder's to set'; 0164 \u00a70.8 note (2026-12-10) allows staff text to the paid key only for named essential jobs. Missing: (1) the prepaid balance amount that becomes Gemini's cap, and (2) the revenue that covers it under R36 (no income, no expense). The Founder (Tier 5, via the CEO) decides both; once named, Done when = register, cap and Ledger show 'Paid tier' and that balance.",
+    "body": "PM plan (#2035): #43 can't get a Done when from the decisions. 0163 §11 sets Gemini as free tier only, no billing linked; 0180 (Jason 2026-11-26) says Google AI is a paid subscription held by a person and 'the amount is the Founder's to set'; 0164 §0.8 note (2026-12-10) allows staff text to the paid key only for named essential jobs. Missing: (1) the prepaid balance amount that becomes Gemini's cap, and (2) the revenue that covers it under R36 (no income, no expense). The Founder (Tier 5, via the CEO) decides both; once named, Done when = register, cap and Ledger show 'Paid tier' and that balance.",
     "role": "project-manager"
    },
    "n": 14434,
@@ -3488,7 +3488,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49966840624 plan 000 (#43, #728): done \u00b7 1 planned, 1 asked \u00b7 cost $0.18",
+    "body": "PM plan run 49966840624 plan 000 (#43, #728): done · 1 planned, 1 asked · cost $0.18",
     "role": ""
    },
    "n": 14436,
@@ -3517,7 +3517,7 @@
    "id": 166,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49966840624: done \u00b7 wq166-signup-way-on.zip (#166 only; #1159 is recorded as a question and not built) \u00b7 cost $0.29 (the builder's call, for the group #166, #1159). https://github.com/degraffics/traversence/actions/runs/49966840624",
+    "body": "PM delivery run 49966840624: done · wq166-signup-way-on.zip (#166 only; #1159 is recorded as a question and not built) · cost $0.29 (the builder's call, for the group #166, #1159). https://github.com/degraffics/traversence/actions/runs/49966840624",
     "role": "Builder"
    },
    "n": 14439,
@@ -3528,7 +3528,7 @@
    "id": 1159,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49966840624: done \u00b7 wq166-signup-way-on.zip (#166 only; #1159 is recorded as a question and not built) \u00b7 cost $0.29 (the builder's call, for the group #166, #1159). https://github.com/degraffics/traversence/actions/runs/49966840624",
+    "body": "PM delivery run 49966840624: done · wq166-signup-way-on.zip (#166 only; #1159 is recorded as a question and not built) · cost $0.29 (the builder's call, for the group #166, #1159). https://github.com/degraffics/traversence/actions/runs/49966840624",
     "role": "Builder"
    },
    "n": 14440,
@@ -3539,7 +3539,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49966840624 group 000 (#166, #1159): done \u00b7 wq166-signup-way-on.zip (#166 only; #1159 is recorded as a question and not built); cost $0.29",
+    "body": "PM delivery run 49966840624 group 000 (#166, #1159): done · wq166-signup-way-on.zip (#166 only; #1159 is recorded as a question and not built); cost $0.29",
     "role": "Project Manager"
    },
    "n": 14441,
@@ -3645,7 +3645,7 @@
    "id": 118,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49967491377: question \u00b7 #118 is the company goal, and its Done when is the Dec 31, 2026 go/no-go against decisions/0181's six gates. That isn't a build. Its scope is also not written. The executives must either decide the go/no-go on Dec 31 or give it an In scope list of child tickets. \u00b7 cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49967491377",
+    "body": "PM delivery run 49967491377: question · #118 is the company goal, and its Done when is the Dec 31, 2026 go/no-go against decisions/0181's six gates. That isn't a build. Its scope is also not written. The executives must either decide the go/no-go on Dec 31 or give it an In scope list of child tickets. · cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49967491377",
     "role": "Builder"
    },
    "n": 14451,
@@ -3656,7 +3656,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49967491377 group 000 (#118): question \u00b7 #118 is the company goal, and its Done when is the Dec 31, 2026 go/no-go against decisions/0181's six gates. That isn't a build. Its scope is also not written. The executives must either decide the go/no-go on Dec 31 or give it an In scope list of child tickets.; cost $0.08",
+    "body": "PM delivery run 49967491377 group 000 (#118): question · #118 is the company goal, and its Done when is the Dec 31, 2026 go/no-go against decisions/0181's six gates. That isn't a build. Its scope is also not written. The executives must either decide the go/no-go on Dec 31 or give it an In scope list of child tickets.; cost $0.08",
     "role": "Project Manager"
    },
    "n": 14452,
@@ -3678,7 +3678,7 @@
    "id": 43,
    "record": {
     "kind": "question",
-    "body": "PM plan (#2035, pm-run 49967491377): still open, same as the question at move 14434: the Done when needs the prepaid balance that becomes Gemini's cap and the revenue that covers it (R36). Neither is set in 0163 \u00a711, 0164 \u00a70.8's 2026-12-10 note or 0180. The Founder (Tier 5, via the CEO) decides both.",
+    "body": "PM plan (#2035, pm-run 49967491377): still open, same as the question at move 14434: the Done when needs the prepaid balance that becomes Gemini's cap and the revenue that covers it (R36). Neither is set in 0163 §11, 0164 §0.8's 2026-12-10 note or 0180. The Founder (Tier 5, via the CEO) decides both.",
     "role": ""
    },
    "n": 14454,
@@ -3689,7 +3689,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49967491377 plan 000 (#43): done \u00b7 0 planned, 1 asked \u00b7 cost $0.14",
+    "body": "PM plan run 49967491377 plan 000 (#43): done · 0 planned, 1 asked · cost $0.14",
     "role": ""
    },
    "n": 14455,
@@ -3711,7 +3711,7 @@
    "id": 161,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 review of release #645: pass \u2014 Prior Ruling Check: decisions/0178 note 2026-12-02 ~14:40 \u00a71 (credits last 12 months; CREDIT_DAYS 90\u2192365, Pulse text and Terms/FAQ say 12 months) and ~14:50 note (deposit non-refundable once the vendor's work order is scheduled for production; Terms and FAQ say so, no [confirm with counsel] on it); decisions/0098 \u00a7credits (12 months). No money moved or refund rules changed (R29). Residual for the Builder: the code's cancel window (0178 \u00a72, vendor acceptance) is untouched by this release, to be checked as that note asks.",
+    "body": "Tier 4 review of release #645: pass — Prior Ruling Check: decisions/0178 note 2026-12-02 ~14:40 §1 (credits last 12 months; CREDIT_DAYS 90→365, Pulse text and Terms/FAQ say 12 months) and ~14:50 note (deposit non-refundable once the vendor's work order is scheduled for production; Terms and FAQ say so, no [confirm with counsel] on it); decisions/0098 §credits (12 months). No money moved or refund rules changed (R29). Residual for the Builder: the code's cancel window (0178 §2, vendor acceptance) is untouched by this release, to be checked as that note asks.",
     "role": "CFO"
    },
    "n": 14457,
@@ -3756,7 +3756,7 @@
    "id": 161,
    "record": {
     "kind": "outcome",
-    "body": "Task call 161-261217032630: done \u00b7 CFO Tier 4 review of #645: passed, consistent with 0178 and 0098; the cancel-window check is left to the Builder. (cost $0.17) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49967657596",
+    "body": "Task call 161-261217032630: done · CFO Tier 4 review of #645: passed, consistent with 0178 and 0098; the cancel-window check is left to the Builder. (cost $0.17) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49967657596",
     "role": "PM task call"
    },
    "n": 14461,
@@ -3778,7 +3778,7 @@
    "id": 118,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0181 \u00a71 (six gates; Dec 22 code freeze; Dec 31 go/no-go against the gates) as amended by its 2026-12-02 note (Launch Checklist replaces the gates; each item has its tickets; 'the Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked)'). #118 is a goal ticket, not a build: its scope is the Launch Checklist items and their tickets (each ticket names its item), not a separate In scope list written here. The go/no-go is decided on Dec 31 by the executives (CEO gathers the checklist) on the checks passing on live; the real $4.95 purchase/refund stays Jason's own (0180 \u00a74.1, R29). R5 link already set (Jason 2026-12-10, #628 move 1990 (3)). No child list invented here; if checklist items lack tickets, that is the executives' gap to ticket, not a Tier 5 ruling.",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0181 §1 (six gates; Dec 22 code freeze; Dec 31 go/no-go against the gates) as amended by its 2026-12-02 note (Launch Checklist replaces the gates; each item has its tickets; 'the Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked)'). #118 is a goal ticket, not a build: its scope is the Launch Checklist items and their tickets (each ticket names its item), not a separate In scope list written here. The go/no-go is decided on Dec 31 by the executives (CEO gathers the checklist) on the checks passing on live; the real $4.95 purchase/refund stays Jason's own (0180 §4.1, R29). R5 link already set (Jason 2026-12-10, #628 move 1990 (3)). No child list invented here; if checklist items lack tickets, that is the executives' gap to ticket, not a Tier 5 ruling.",
     "role": "PM task call"
    },
    "n": 14463,
@@ -3823,7 +3823,7 @@
    "id": 118,
    "record": {
     "kind": "outcome",
-    "body": "Task call 118-261217032746: done \u00b7 answered \"already set\": decisions/0181 \u00a71 and its 2026-12-02 note set the Dec 31 go/no-go against the Launch Checklist items and their tickets, so no separate scope list is needed. (cost $0.10) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49967825223",
+    "body": "Task call 118-261217032746: done · answered \"already set\": decisions/0181 §1 and its 2026-12-02 note set the Dec 31 go/no-go against the Launch Checklist items and their tickets, so no separate scope list is needed. (cost $0.10) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49967825223",
     "role": "PM task call"
    },
    "n": 14467,
@@ -3885,7 +3885,7 @@
    "id": 118,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49967976411: question \u00b7 #118 is the standing Jan 1 launch goal (the Dec 31 go/no-go against the six gates), not a buildable release. Its In scope is empty and its Done when is a date-bound measure that no zip can make true. The Project Manager needs to either split it into per-gate tickets, each naming the checklist item \u2026 \u00b7 cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49967976411",
+    "body": "PM delivery run 49967976411: question · #118 is the standing Jan 1 launch goal (the Dec 31 go/no-go against the six gates), not a buildable release. Its In scope is empty and its Done when is a date-bound measure that no zip can make true. The Project Manager needs to either split it into per-gate tickets, each naming the checklist item … · cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49967976411",
     "role": "Builder"
    },
    "n": 14473,
@@ -3896,7 +3896,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49967976411 group 000 (#118): question \u00b7 #118 is the standing Jan 1 launch goal (the Dec 31 go/no-go against the six gates), not a buildable release. Its In scope is empty and its Done when is a date-bound measure that no zip can make true. The Project Manager needs to either split it into per-gate tickets, each naming the checklist item \u2026; cost $0.08",
+    "body": "PM delivery run 49967976411 group 000 (#118): question · #118 is the standing Jan 1 launch goal (the Dec 31 go/no-go against the six gates), not a buildable release. Its In scope is empty and its Done when is a date-bound measure that no zip can make true. The Project Manager needs to either split it into per-gate tickets, each naming the checklist item …; cost $0.08",
     "role": "Project Manager"
    },
    "n": 14474,
@@ -3912,7 +3912,7 @@
   {
    "session": "Project Manager (pm-run 49967976411, plan 000)",
    "id": 43,
-   "done_when": "Service register's Gemini card says Paid tier (no 'free tier' wording) and names the prepaid balance as its cap (gemini_balance_usd, $20 as funded by Jason's Cloud Prepay top-up, R36 top-up first, Tier 4 confirms); Operations usage and the Ledger show Gemini's spend in dollars against that balance; calls stop when the month's counted spend reaches it; the staging hold and 0164 \u00a70.8 public-only rule are unchanged",
+   "done_when": "Service register's Gemini card says Paid tier (no 'free tier' wording) and names the prepaid balance as its cap (gemini_balance_usd, $20 as funded by Jason's Cloud Prepay top-up, R36 top-up first, Tier 4 confirms); Operations usage and the Ledger show Gemini's spend in dollars against that balance; calls stop when the month's counted spend reaches it; the staging hold and 0164 §0.8 public-only rule are unchanged",
    "n": 14476,
    "at": "2026-12-17T03:31:10Z"
   },
@@ -3928,7 +3928,7 @@
    "id": 43,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (revenue = Jason's $20 prepaid top-up per R36/handoffs/task-seed.md; cap gemini_balance_usd) and scope written; cites decisions/0164 \u00a70.8 + 0163 \u00a711; drafts at research/ai-results/site-draft-43-r3",
+    "body": "PM plan (#2035): planned — goal, Done when (revenue = Jason's $20 prepaid top-up per R36/handoffs/task-seed.md; cap gemini_balance_usd) and scope written; cites decisions/0164 §0.8 + 0163 §11; drafts at research/ai-results/site-draft-43-r3",
     "role": "project-manager"
    },
    "n": 14478,
@@ -3939,7 +3939,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49967976411 plan 000 (#43): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49967976411 plan 000 (#43): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14479,
@@ -3979,7 +3979,7 @@
    "id": 118,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (its lane manager) Tier 3 answer: keep #118 open as the parent goal; it is not a buildable release and needs no In scope list of its own. Already set: decisions/0181 note of 2026-12-03 item 4 (Jason, Tier 5): the Dec 22 code freeze and the Dec 31 go/no-go stand, and go means every Launch Checklist item ticked; item 2 replaces \u00a71's six gates with the Launch Checklist (gates are candidate items), item 3: each item has its tickets, each ticket names its item, an item is ticked only by its check passing on live. So the builds live on the checklist items' own tickets (CLAUDE.md R5), not on #118. Closing it is the executives' Dec 31 go/no-go on live checks (0181 \u00a71; 0179/0180 tiers); the Project Manager moves its stage on that evidence (R0, 0182 \u00a72.5), and no Founder ruling is needed unless a Tier 5 item (e.g. the real $4.95 purchase and refund, R29) is among the unticked. R5 link: already set, Jason 2026-12-10, #628 move 1990 (3).",
+    "body": "the Project Manager (its lane manager) Tier 3 answer: keep #118 open as the parent goal; it is not a buildable release and needs no In scope list of its own. Already set: decisions/0181 note of 2026-12-03 item 4 (Jason, Tier 5): the Dec 22 code freeze and the Dec 31 go/no-go stand, and go means every Launch Checklist item ticked; item 2 replaces §1's six gates with the Launch Checklist (gates are candidate items), item 3: each item has its tickets, each ticket names its item, an item is ticked only by its check passing on live. So the builds live on the checklist items' own tickets (CLAUDE.md R5), not on #118. Closing it is the executives' Dec 31 go/no-go on live checks (0181 §1; 0179/0180 tiers); the Project Manager moves its stage on that evidence (R0, 0182 §2.5), and no Founder ruling is needed unless a Tier 5 item (e.g. the real $4.95 purchase and refund, R29) is among the unticked. R5 link: already set, Jason 2026-12-10, #628 move 1990 (3).",
     "role": "PM task call"
    },
    "n": 14483,
@@ -4013,7 +4013,7 @@
    "id": 118,
    "record": {
     "kind": "outcome",
-    "body": "Task call 118-261217033002: done \u00b7 answered #27256: keep #118 open as the parent goal, as already set by decisions/0181's 2026-12-03 note (Launch Checklist, Dec 31 go/no-go); no Founder ruling needed. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49968126056",
+    "body": "Task call 118-261217033002: done · answered #27256: keep #118 open as the parent goal, as already set by decisions/0181's 2026-12-03 note (Launch Checklist, Dec 31 go/no-go); no Founder ruling needed. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49968126056",
     "role": "PM task call"
    },
    "n": 14486,
@@ -4080,7 +4080,7 @@
    "id": 153,
    "record": {
     "kind": "result",
-    "body": "Release #643 live 2026-12-17 03:16 UTC, byte-checked (live-read/ticket.json). Mirror lib/Preflight.php:1778-1790 reports the Nov 29 stall cause (web request ended, run Interrupted, nightly tick skipped while one waited) and the tick now continues/skips/cancels by itself; interrupted state offers Continue/Cancel (Preflight.php:442-506). Scheduled tasks page shows Pre-flight job last ran 2 min ago (verify-scheduler-1280.txt:430). NOT SHOWN: the nightly run finishing 193 of 193 \u2014 no Pre-flight page is in live-read/; needs the next 2 am Arizona run (09:00 UTC 2026-12-17; now 03:34 UTC).",
+    "body": "Release #643 live 2026-12-17 03:16 UTC, byte-checked (live-read/ticket.json). Mirror lib/Preflight.php:1778-1790 reports the Nov 29 stall cause (web request ended, run Interrupted, nightly tick skipped while one waited) and the tick now continues/skips/cancels by itself; interrupted state offers Continue/Cancel (Preflight.php:442-506). Scheduled tasks page shows Pre-flight job last ran 2 min ago (verify-scheduler-1280.txt:430). NOT SHOWN: the nightly run finishing 193 of 193 — no Pre-flight page is in live-read/; needs the next 2 am Arizona run (09:00 UTC 2026-12-17; now 03:34 UTC).",
     "role": "PM task call"
    },
    "n": 14492,
@@ -4154,7 +4154,7 @@
    "id": 151,
    "record": {
     "kind": "outcome",
-    "body": "Task call 151-261217033012: failed \u00b7 release #641 is Live and byte-checked, but the live-read pages don't show the PM taking tickets, ready_to_run, a task call or the Work queue's untaken count (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49968150066",
+    "body": "Task call 151-261217033012: failed · release #641 is Live and byte-checked, but the live-read pages don't show the PM taking tickets, ready_to_run, a task call or the Work queue's untaken count (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49968150066",
     "role": "PM task call"
    },
    "n": 14499,
@@ -4209,7 +4209,7 @@
    "id": 107,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 busy-hours pacing already exists (Thresholds.php indexer_busy_* l.79-82, Frontier.php l.86-91, defaults marked Tier 4 to confirm); the missing piece is the concurrent test (load-check.mjs is one-at-a-time) so a new capacity-test.mjs records numbers; target 50 at once / median TTFB <500 ms is a Suggest a change to 0181 gate 4, for Tier 4 to decide; cites 0181 \u00a71 gate 4, 0165",
+    "body": "PM plan (#2035): planned — busy-hours pacing already exists (Thresholds.php indexer_busy_* l.79-82, Frontier.php l.86-91, defaults marked Tier 4 to confirm); the missing piece is the concurrent test (load-check.mjs is one-at-a-time) so a new capacity-test.mjs records numbers; target 50 at once / median TTFB <500 ms is a Suggest a change to 0181 gate 4, for Tier 4 to decide; cites 0181 §1 gate 4, 0165",
     "role": "project-manager"
    },
    "n": 14505,
@@ -4220,7 +4220,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49968482479 plan 000 (#107): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49968482479 plan 000 (#107): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14506,
@@ -4242,7 +4242,7 @@
    "id": 160,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49968482479: question \u00b7 app/lib/TeamRunner.php is still claimed by Builder (pm-run 49958911161, #722) until 2026-12-17T06:32Z even though wq722-pageless.zip is Live and byte-checked; the PM or CEO needs to release that claim (Jason's #2061 direction allows it), then re-dispatch #160 for the tier4-eng/tier4-data fixes. \u00b7 cost $0.25 (the builder's call, for the group #160). https://github.com/degraffics/traversence/actions/runs/49968482479",
+    "body": "PM delivery run 49968482479: question · app/lib/TeamRunner.php is still claimed by Builder (pm-run 49958911161, #722) until 2026-12-17T06:32Z even though wq722-pageless.zip is Live and byte-checked; the PM or CEO needs to release that claim (Jason's #2061 direction allows it), then re-dispatch #160 for the tier4-eng/tier4-data fixes. · cost $0.25 (the builder's call, for the group #160). https://github.com/degraffics/traversence/actions/runs/49968482479",
     "role": "Builder"
    },
    "n": 14508,
@@ -4253,7 +4253,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49968482479 group 000 (#160): question \u00b7 app/lib/TeamRunner.php is still claimed by Builder (pm-run 49958911161, #722) until 2026-12-17T06:32Z even though wq722-pageless.zip is Live and byte-checked; the PM or CEO needs to release that claim (Jason's #2061 direction allows it), then re-dispatch #160 for the tier4-eng/tier4-data fixes.; cost $0.25",
+    "body": "PM delivery run 49968482479 group 000 (#160): question · app/lib/TeamRunner.php is still claimed by Builder (pm-run 49958911161, #722) until 2026-12-17T06:32Z even though wq722-pageless.zip is Live and byte-checked; the PM or CEO needs to release that claim (Jason's #2061 direction allows it), then re-dispatch #160 for the tier4-eng/tier4-data fixes.; cost $0.25",
     "role": "Project Manager"
    },
    "n": 14509,
@@ -4264,7 +4264,7 @@
    "id": 161,
    "record": {
     "kind": "outcome",
-    "body": "Task call 161-261217033043: failed \u00b7 everything shows except the cancel window, which still uses \"work order sent to vendor\" (Orders.php:826), not \"scheduled for production\" (cost $0.15) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49968233016",
+    "body": "Task call 161-261217033043: failed · everything shows except the cancel window, which still uses \"work order sent to vendor\" (Orders.php:826), not \"scheduled for production\" (cost $0.15) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49968233016",
     "role": "PM task call"
    },
    "n": 14510,
@@ -4287,7 +4287,7 @@
    "session": "Builder (session_01CXLi5kNCKFPzUS7ktx7zmh)",
    "id": 2061,
    "stage": "building",
-   "note": "r2a\u2013r2c live; r2d next (handoff)",
+   "note": "r2a–r2c live; r2d next (handoff)",
    "n": 14512,
    "at": "2026-12-17T03:36:04Z"
   },
@@ -4295,7 +4295,7 @@
    "session": "Builder (session_01CXLi5kNCKFPzUS7ktx7zmh)",
    "id": 2061,
    "free": true,
-   "note": "Given back at a hand-off point: r2a\u2013r2c Live; r2d and r2e next per handoffs/2026-12-17-wq2061-build/README.md",
+   "note": "Given back at a hand-off point: r2a–r2c Live; r2d and r2e next per handoffs/2026-12-17-wq2061-build/README.md",
    "n": 14513,
    "at": "2026-12-17T03:36:06Z"
   },
@@ -4326,7 +4326,7 @@
    "id": 160,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set. decisions/0161 \u00a76: a claim is released by itself when its release is verified live, or by its session (checkout.py release), and the session manager may release a claim whose session has ended; \u00a76 expiry: it lapses 4 h after the last send (this one, Builder pm-run 49958911161 #722 on app/lib/TeamRunner.php, expires 2026-12-17T06:32:49Z in releases/checkouts.json). A claim is not a decision (CTO answer on #160, move 3478). So: the session manager runs 'checkout.py release app/lib/TeamRunner.php' (or release-live) now that wq722-pageless.zip is Live and byte-checked; if not released first, it lapses at 06:32Z. Then re-dispatch #160 for the tier4-eng/tier4-data build as the CTO answered (0180 note of 2026-12-02, handoffs/team-agents-rules.md). This call changes no file (scope none), so it does not release the claim itself. R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Goal and Done when still unset: suggested Done when = tier4-eng/tier4-data lanes match the 0180 note, 2026-11-27 wording fixed, tests pass.",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set. decisions/0161 §6: a claim is released by itself when its release is verified live, or by its session (checkout.py release), and the session manager may release a claim whose session has ended; §6 expiry: it lapses 4 h after the last send (this one, Builder pm-run 49958911161 #722 on app/lib/TeamRunner.php, expires 2026-12-17T06:32:49Z in releases/checkouts.json). A claim is not a decision (CTO answer on #160, move 3478). So: the session manager runs 'checkout.py release app/lib/TeamRunner.php' (or release-live) now that wq722-pageless.zip is Live and byte-checked; if not released first, it lapses at 06:32Z. Then re-dispatch #160 for the tier4-eng/tier4-data build as the CTO answered (0180 note of 2026-12-02, handoffs/team-agents-rules.md). This call changes no file (scope none), so it does not release the claim itself. R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Goal and Done when still unset: suggested Done when = tier4-eng/tier4-data lanes match the 0180 note, 2026-11-27 wording fixed, tests pass.",
     "role": "PM task call"
    },
    "n": 14516,
@@ -4337,7 +4337,7 @@
    "id": 160,
    "record": {
     "kind": "end",
-    "body": "answered: already set (0161 \u00a76)",
+    "body": "answered: already set (0161 §6)",
     "role": "PM task call",
     "cost_usd": 0.15
    },
@@ -4406,7 +4406,7 @@
    "id": 166,
    "record": {
     "kind": "decision",
-    "body": "Design review of release #647: pass \u2014 Looked at /verify-email.php and /faq.php before/after at 1280 and 390: no sideways scroll, card edge to edge at 390 (tv-bleed, 3px, .5rem), no emoji or dialogs, one button per task. The screens only reach the no-token and loading states, so the last step was read in the code: a single full-width Sign in / Go to your dashboard button after Continue or Skip on question 4, using the existing .vs-go/.vs-c styles. The new FAQ entry promises only what the code does (R16).",
+    "body": "Design review of release #647: pass — Looked at /verify-email.php and /faq.php before/after at 1280 and 390: no sideways scroll, card edge to edge at 390 (tv-bleed, 3px, .5rem), no emoji or dialogs, one button per task. The screens only reach the no-token and loading states, so the last step was read in the code: a single full-width Sign in / Go to your dashboard button after Continue or Skip on question 4, using the existing .vs-go/.vs-c styles. The new FAQ entry promises only what the code does (R16).",
     "role": "design-reviewer"
    },
    "n": 14524,
@@ -4417,7 +4417,7 @@
    "id": 166,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 review of release #647: pass \u2014 Prior Ruling Check: decisions/0014 (registration flow and email verification) and 0027; CLAUDE.md R26 (never a dead end); R16 (FAQ). The change keeps the flow (link, four questions, then dashboard or Sign in) and adds no new rule, spend or data.",
+    "body": "Tier 4 review of release #647: pass — Prior Ruling Check: decisions/0014 (registration flow and email verification) and 0027; CLAUDE.md R26 (never a dead end); R16 (FAQ). The change keeps the flow (link, four questions, then dashboard or Sign in) and adds no new rule, spend or data.",
     "role": "Chief Operating Officer"
    },
    "n": 14525,
@@ -4451,7 +4451,7 @@
    "id": 160,
    "record": {
     "kind": "outcome",
-    "body": "Task call 160-261217033559: done \u00b7 answered \"already set\" (0161 \u00a76): the session manager releases the stale #722 claim on TeamRunner.php, or it lapses at 06:32Z, then #160 is re-dispatched. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49968978810",
+    "body": "Task call 160-261217033559: done · answered \"already set\" (0161 §6): the session manager releases the stale #722 claim on TeamRunner.php, or it lapses at 06:32Z, then #160 is re-dispatched. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49968978810",
     "role": "PM task call"
    },
    "n": 14528,
@@ -4462,7 +4462,7 @@
    "id": 166,
    "record": {
     "kind": "outcome",
-    "body": "Task call 166-261217033615: done \u00b7 Design reviewer and COO Tier 4 both recorded pass on release #647 (sign-up ends in dashboard or Sign in, no dead end). (cost $0.16) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49969009558",
+    "body": "Task call 166-261217033615: done · Design reviewer and COO Tier 4 both recorded pass on release #647 (sign-up ends in dashboard or Sign in, no dead end). (cost $0.16) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49969009558",
     "role": "PM task call"
    },
    "n": 14529,
@@ -4559,7 +4559,7 @@
    "id": 2061,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from live code: r0 (GaugeTasks.php:753 earlier-Live guard) and r1 (Rescues.php, control-console.php:2204 counter) are live; remaining r2d (land.py call_branch accepts pm-<run>-<group>, ON_MAIN record via DecidingPm::onRecord, tools-only not 'delivered' unless landed, rework re-take) and r2e (dated events as watch verdicts, CEO guards), per handoffs/2026-12-17-wq2061-build/README.md",
+    "body": "PM plan (#2035): planned — goal, Done when and scope written from live code: r0 (GaugeTasks.php:753 earlier-Live guard) and r1 (Rescues.php, control-console.php:2204 counter) are live; remaining r2d (land.py call_branch accepts pm-<run>-<group>, ON_MAIN record via DecidingPm::onRecord, tools-only not 'delivered' unless landed, rework re-take) and r2e (dated events as watch verdicts, CEO guards), per handoffs/2026-12-17-wq2061-build/README.md",
     "role": "project-manager"
    },
    "n": 14540,
@@ -4570,7 +4570,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49969130394 plan 000 (#2061): done \u00b7 1 planned, 0 asked \u00b7 cost $0.15",
+    "body": "PM plan run 49969130394 plan 000 (#2061): done · 1 planned, 0 asked · cost $0.15",
     "role": ""
    },
    "n": 14541,
@@ -4603,7 +4603,7 @@
    "id": 366,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49969130394: already \u00b7 file:line sync-app/lib/DbUpdates.php:77 \u00b7 #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no\u2026 \u00b7 cost $0.17 (the builder's call, for the group #366, #637, #1144). https://github.com/degraffics/traversence/actions/runs/49969130394",
+    "body": "PM delivery run 49969130394: already · file:line sync-app/lib/DbUpdates.php:77 · #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no… · cost $0.17 (the builder's call, for the group #366, #637, #1144). https://github.com/degraffics/traversence/actions/runs/49969130394",
     "role": "Builder"
    },
    "n": 14544,
@@ -4614,7 +4614,7 @@
    "id": 637,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49969130394: already \u00b7 file:line sync-app/lib/DbUpdates.php:77 \u00b7 #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no\u2026 \u00b7 cost $0.17 (the builder's call, for the group #366, #637, #1144). https://github.com/degraffics/traversence/actions/runs/49969130394",
+    "body": "PM delivery run 49969130394: already · file:line sync-app/lib/DbUpdates.php:77 · #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no… · cost $0.17 (the builder's call, for the group #366, #637, #1144). https://github.com/degraffics/traversence/actions/runs/49969130394",
     "role": "Builder"
    },
    "n": 14545,
@@ -4625,7 +4625,7 @@
    "id": 1144,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49969130394: already \u00b7 file:line sync-app/lib/DbUpdates.php:77 \u00b7 #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no\u2026 \u00b7 cost $0.17 (the builder's call, for the group #366, #637, #1144). https://github.com/degraffics/traversence/actions/runs/49969130394",
+    "body": "PM delivery run 49969130394: already · file:line sync-app/lib/DbUpdates.php:77 · #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no… · cost $0.17 (the builder's call, for the group #366, #637, #1144). https://github.com/degraffics/traversence/actions/runs/49969130394",
     "role": "Builder"
    },
    "n": 14546,
@@ -4636,7 +4636,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49969130394 group 000 (#366, #637, #1144): refused \u00b7 #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no\u2026; cost $0.17",
+    "body": "PM delivery run 49969130394 group 000 (#366, #637, #1144): refused · #366 already done: `DbUpdates::all/ranAlready/run` on the live mirror (sync-app/lib/DbUpdates.php:77,117,171) count a data file as run only by its own `db_updates_log` entry, using `DbCopies::writesData`. `tools/migration-tests/bench_284.php` passed (All passed), and my 3-check script (data file no…; cost $0.17",
     "role": "Project Manager"
    },
    "n": 14547,
@@ -4669,7 +4669,7 @@
    "id": 160,
    "record": {
     "kind": "decision",
-    "body": "the CTO (the executive the question names) Tier 4 answer: already set: decisions/0161 \u00a76 \u2014 a claim is released when its release is verified live (deliveries.py verify) or by the session (checkout.py release); the session manager may release a claim whose session has ended; \u00a76 expiry lapses a claim after 4 h. Builder pm-run 49958911161's #722 release (wq722-pageless.zip) is Live and byte-checked, so its claim on app/lib/TeamRunner.php is stale and the PM (session-manager lane, Jason's direction on #2061) releases it with checkout.py release, then re-dispatches the #2061 build. Nothing needs Tier 5; a session's own refused release is not to be routed around (auto-mode rules).",
+    "body": "the CTO (the executive the question names) Tier 4 answer: already set: decisions/0161 §6 — a claim is released when its release is verified live (deliveries.py verify) or by the session (checkout.py release); the session manager may release a claim whose session has ended; §6 expiry lapses a claim after 4 h. Builder pm-run 49958911161's #722 release (wq722-pageless.zip) is Live and byte-checked, so its claim on app/lib/TeamRunner.php is stale and the PM (session-manager lane, Jason's direction on #2061) releases it with checkout.py release, then re-dispatches the #2061 build. Nothing needs Tier 5; a session's own refused release is not to be routed around (auto-mode rules).",
     "role": "PM task call"
    },
    "n": 14550,
@@ -4680,7 +4680,7 @@
    "id": 160,
    "record": {
     "kind": "result",
-    "body": "answered: already set 0161 \u00a76",
+    "body": "answered: already set 0161 §6",
     "role": "PM task call"
    },
    "n": 14551,
@@ -4714,7 +4714,7 @@
    "id": 160,
    "record": {
     "kind": "outcome",
-    "body": "Task call 160-261217034002: done \u00b7 answered \"already set\": decisions/0161 \u00a76 lets the session manager or PM release the stale TeamRunner.php claim with `checkout.py release`, then re-dispatch. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49969508864",
+    "body": "Task call 160-261217034002: done · answered \"already set\": decisions/0161 §6 lets the session manager or PM release the stale TeamRunner.php claim with `checkout.py release`, then re-dispatch. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49969508864",
     "role": "PM task call"
    },
    "n": 14554,
@@ -4775,7 +4775,7 @@
    "id": 139,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, a six-part checkable Done when and scope from 0181's multiplier kit, 0034, 0094, 0081, 0139; none of the five parts is a built kit yet on the live mirror (no leave-behind page, no kit checklist; GO Codes, QR, Promotions and Storefront libs exist to extend)",
+    "body": "PM plan (#2035): planned — wrote goal, a six-part checkable Done when and scope from 0181's multiplier kit, 0034, 0094, 0081, 0139; none of the five parts is a built kit yet on the live mirror (no leave-behind page, no kit checklist; GO Codes, QR, Promotions and Storefront libs exist to extend)",
     "role": "project-manager"
    },
    "n": 14561,
@@ -4786,7 +4786,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49969684906 plan 000 (#139): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49969684906 plan 000 (#139): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14562,
@@ -4883,7 +4883,7 @@
    "id": 366,
    "record": {
     "kind": "outcome",
-    "body": "Task call 366-261217034005: done \u00b7 DbUpdates counts a file as run only by its own log entry and never clears a data file on table existence (writesData); bench_284 passed against the mirror. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49969511141",
+    "body": "Task call 366-261217034005: done · DbUpdates counts a file as run only by its own log entry and never clears a data file on table existence (writesData); bench_284 passed against the mirror. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49969511141",
     "role": "PM task call"
    },
    "n": 14571,
@@ -4894,7 +4894,7 @@
    "id": 637,
    "record": {
     "kind": "outcome",
-    "body": "Task call 637-261217034006: failed \u00b7 The 3 conditions are in the live mirror, but the CIO/CTO Tier 4 review isn't on the ticket and run #1968's 5 checks aren't shown. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49969515033",
+    "body": "Task call 637-261217034006: failed · The 3 conditions are in the live mirror, but the CIO/CTO Tier 4 review isn't on the ticket and run #1968's 5 checks aren't shown. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49969515033",
     "role": "PM task call"
    },
    "n": 14572,
@@ -4905,7 +4905,7 @@
    "id": 697,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49969684906: done \u00b7 migration-runner-697.zip \u00b7 cost $0.30 (the builder's call, for the group #697). https://github.com/degraffics/traversence/actions/runs/49969684906",
+    "body": "PM delivery run 49969684906: done · migration-runner-697.zip · cost $0.30 (the builder's call, for the group #697). https://github.com/degraffics/traversence/actions/runs/49969684906",
     "role": "Builder"
    },
    "n": 14573,
@@ -4916,7 +4916,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49969684906 group 000 (#697): done \u00b7 migration-runner-697.zip; cost $0.30",
+    "body": "PM delivery run 49969684906 group 000 (#697): done · migration-runner-697.zip; cost $0.30",
     "role": "Project Manager"
    },
    "n": 14574,
@@ -4992,7 +4992,7 @@
    "id": 164,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (seven items D6 to D12 each answered and recorded as a note) and scope written from handoffs/adr-manager/drift-2026-12-02.md batches 2 and 3; cites 0179, 0180, 0181 and R20",
+    "body": "PM plan (#2035): planned — goal, Done when (seven items D6 to D12 each answered and recorded as a note) and scope written from handoffs/adr-manager/drift-2026-12-02.md batches 2 and 3; cites 0179, 0180, 0181 and R20",
     "role": "project-manager"
    },
    "n": 14582,
@@ -5003,7 +5003,7 @@
    "id": 164,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): scope note \u2014 this ticket touches no site code; it edits only handoffs/adr-manager/drift-2026-12-02.md and, for a no, the cited lines in decisions/0179, 0180, 0181. queue.py plan --scope refuses those paths (accepts app/, website/, trvgo/, tools/, .github/, workers/ only), so no scope was set.",
+    "body": "PM plan (#2035): scope note — this ticket touches no site code; it edits only handoffs/adr-manager/drift-2026-12-02.md and, for a no, the cited lines in decisions/0179, 0180, 0181. queue.py plan --scope refuses those paths (accepts app/, website/, trvgo/, tools/, .github/, workers/ only), so no scope was set.",
     "role": "project-manager"
    },
    "n": 14583,
@@ -5014,7 +5014,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49970395989 plan 000 (#164): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49970395989 plan 000 (#164): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14584,
@@ -5061,7 +5061,7 @@
    "id": 160,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49970395989: partial \u00b7 a partial delivery: the rest is added to its Done when \u00b7 code-first-160.zip (partial: the paid-API rung in `STEP_AI['stall']` needs a Founder tree re-approval, and the remaining steps-to-jobs moves are not built) \u00b7 cost $0.81 (the builder's call, for the group #160). https://github.com/degraffics/traversence/actions/runs/49970395989",
+    "body": "PM delivery run 49970395989: partial · a partial delivery: the rest is added to its Done when · code-first-160.zip (partial: the paid-API rung in `STEP_AI['stall']` needs a Founder tree re-approval, and the remaining steps-to-jobs moves are not built) · cost $0.81 (the builder's call, for the group #160). https://github.com/degraffics/traversence/actions/runs/49970395989",
     "role": "Builder"
    },
    "n": 14589,
@@ -5072,7 +5072,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49970395989 group 000 (#160): done \u00b7 code-first-160.zip (partial: the paid-API rung in `STEP_AI['stall']` needs a Founder tree re-approval, and the remaining steps-to-jobs moves are not built); cost $0.81",
+    "body": "PM delivery run 49970395989 group 000 (#160): done · code-first-160.zip (partial: the paid-API rung in `STEP_AI['stall']` needs a Founder tree re-approval, and the remaining steps-to-jobs moves are not built); cost $0.81",
     "role": "Project Manager"
    },
    "n": 14590,
@@ -5192,7 +5192,7 @@
    "id": 697,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 review of release #648: pass \u2014 Prior Ruling Check: decisions/0162 \u00a74 and its notes of 2026-11-25 and 2026-12-10 (a data file counts as run only by its own db_updates_log entry; never cleared because its tables exist); this extends that to the hand-cleared path (DbUpdates::clear) and the 'run by hand' state, and treats LOAD DATA and CALL as data writers. A file that only makes schema is still cleared as before, so no ruling is dropped (R3). PHP lints clean; after look (faq.php at 1280 and 390) passes with no blocks. Note: tools/migration-tests/test_697.php is not in this zip, so the ticket's Done-when test is still the Project Manager's to confirm.",
+    "body": "Tier 4 review of release #648: pass — Prior Ruling Check: decisions/0162 §4 and its notes of 2026-11-25 and 2026-12-10 (a data file counts as run only by its own db_updates_log entry; never cleared because its tables exist); this extends that to the hand-cleared path (DbUpdates::clear) and the 'run by hand' state, and treats LOAD DATA and CALL as data writers. A file that only makes schema is still cleared as before, so no ruling is dropped (R3). PHP lints clean; after look (faq.php at 1280 and 390) passes with no blocks. Note: tools/migration-tests/test_697.php is not in this zip, so the ticket's Done-when test is still the Project Manager's to confirm.",
     "role": "CIO"
    },
    "n": 14602,
@@ -5233,7 +5233,7 @@
    "id": 697,
    "record": {
     "kind": "outcome",
-    "body": "Task call 697-261217035408: done \u00b7 Tier 4 review of #648 recorded as pass; it follows decisions/0162 \u00a74 and its notes, and the Done-when test is still for the PM to confirm. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49971366353",
+    "body": "Task call 697-261217035408: done · Tier 4 review of #648 recorded as pass; it follows decisions/0162 §4 and its notes, and the Done-when test is still for the PM to confirm. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49971366353",
     "role": "PM task call"
    },
    "n": 14606,
@@ -5258,7 +5258,7 @@
    "id": 169,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 scope app/ui/pulse-ui.php only: open() (:1325) sets CASE role=region and drops aria-modal, home() (:1324) restores role=dialog aria-modal=true; live mirror still has aria-modal at :619 and no change in open(). An earlier build (pulse-one-dialog.zip, #1788, handoffs/pulse-one-dialog/app/ui/pulse-ui.php:1334) was withdrawn, never live; rebuild from the newest live copy and re-run tools/pulse-tests/one-dialog.cjs. No decision conflicts (0172 in-place open, 0175 peek).",
+    "body": "PM plan (#2035): planned — scope app/ui/pulse-ui.php only: open() (:1325) sets CASE role=region and drops aria-modal, home() (:1324) restores role=dialog aria-modal=true; live mirror still has aria-modal at :619 and no change in open(). An earlier build (pulse-one-dialog.zip, #1788, handoffs/pulse-one-dialog/app/ui/pulse-ui.php:1334) was withdrawn, never live; rebuild from the newest live copy and re-run tools/pulse-tests/one-dialog.cjs. No decision conflicts (0172 in-place open, 0175 peek).",
     "role": "project-manager"
    },
    "n": 14609,
@@ -5269,7 +5269,7 @@
    "id": 39,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 Pulse's load-time warning is live: app/lib/ControlSensor.php:129 pulseTimed() records each gather, ControlSensor.php:156 raises warning 'slow:site:pulse' (\"Pulse is slow to gather\") past control_pulse_ms, Thresholds.php:103 sets the limit (2 s); app/ui/pulse-ui.php:148 times each open (all on traverse-3way-sync/sync-app/\u2026, mirror at Sync 2026-12-17 03:33 UTC); specified by decisions/0171 \u00a7(Pulse part on the board, site:pulse); commit 438e54f8e. Read from the live mirror's code, not run.",
+    "body": "PM plan (#2035): already done — Pulse's load-time warning is live: app/lib/ControlSensor.php:129 pulseTimed() records each gather, ControlSensor.php:156 raises warning 'slow:site:pulse' (\"Pulse is slow to gather\") past control_pulse_ms, Thresholds.php:103 sets the limit (2 s); app/ui/pulse-ui.php:148 times each open (all on traverse-3way-sync/sync-app/…, mirror at Sync 2026-12-17 03:33 UTC); specified by decisions/0171 §(Pulse part on the board, site:pulse); commit 438e54f8e. Read from the live mirror's code, not run.",
     "role": "project-manager"
    },
    "n": 14610,
@@ -5280,7 +5280,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49971316621 plan 000 (#169, #39): done \u00b7 1 planned, 0 asked (#169 planned; #39 recorded as already done) \u00b7 cost $0.23",
+    "body": "PM plan run 49971316621 plan 000 (#169, #39): done · 1 planned, 0 asked (#169 planned; #39 recorded as already done) · cost $0.23",
     "role": ""
    },
    "n": 14611,
@@ -5302,7 +5302,7 @@
    "id": 700,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49971316621: question \u00b7 #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi\u2026 \u00b7 cost $0.38 (the builder's call, for the group #700, #712, #713). https://github.com/degraffics/traversence/actions/runs/49971316621",
+    "body": "PM delivery run 49971316621: question · #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi… · cost $0.38 (the builder's call, for the group #700, #712, #713). https://github.com/degraffics/traversence/actions/runs/49971316621",
     "role": "Builder"
    },
    "n": 14613,
@@ -5313,7 +5313,7 @@
    "id": 712,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49971316621: question \u00b7 #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi\u2026 \u00b7 cost $0.38 (the builder's call, for the group #700, #712, #713). https://github.com/degraffics/traversence/actions/runs/49971316621",
+    "body": "PM delivery run 49971316621: question · #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi… · cost $0.38 (the builder's call, for the group #700, #712, #713). https://github.com/degraffics/traversence/actions/runs/49971316621",
     "role": "Builder"
    },
    "n": 14614,
@@ -5324,7 +5324,7 @@
    "id": 713,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49971316621: question \u00b7 #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi\u2026 \u00b7 cost $0.38 (the builder's call, for the group #700, #712, #713). https://github.com/degraffics/traversence/actions/runs/49971316621",
+    "body": "PM delivery run 49971316621: question · #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi… · cost $0.38 (the builder's call, for the group #700, #712, #713). https://github.com/degraffics/traversence/actions/runs/49971316621",
     "role": "Builder"
    },
    "n": 14615,
@@ -5335,7 +5335,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49971316621 group 000 (#700, #712, #713): question \u00b7 #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi\u2026; cost $0.38",
+    "body": "PM delivery run 49971316621 group 000 (#700, #712, #713): question · #712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi…; cost $0.38",
     "role": "Project Manager"
    },
    "n": 14616,
@@ -5413,7 +5413,7 @@
   {
    "session": "Project Manager (pm-run 49971925271, plan 000)",
    "id": 170,
-   "done_when": "a listing page with known hours shows the same Open \u00b7 Closes / Closed \u00b7 Opens line as its directory card; a listing without hours shows 'Hours not known', never a guess; checked on live at 1280 and 390",
+   "done_when": "a listing page with known hours shows the same Open · Closes / Closed · Opens line as its directory card; a listing without hours shows 'Hours not known', never a guess; checked on live at 1280 and 390",
    "n": 14624,
    "at": "2026-12-17T04:00:49Z"
   },
@@ -5429,7 +5429,7 @@
    "id": 170,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when and scope; cites decisions/0181 (Open now reopens, C.8: hours known only, else 'hours not known') and Hours::status() already driving the card via api/search_listings.php:496; listing/view.php has no hours line yet",
+    "body": "PM plan (#2035): planned — wrote goal, Done when and scope; cites decisions/0181 (Open now reopens, C.8: hours known only, else 'hours not known') and Hours::status() already driving the card via api/search_listings.php:496; listing/view.php has no hours line yet",
     "role": "project-manager"
    },
    "n": 14626,
@@ -5440,7 +5440,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49971925271 plan 000 (#170): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
+    "body": "PM plan run 49971925271 plan 000 (#170): done · 1 planned, 0 asked · cost $0.13",
     "role": ""
    },
    "n": 14627,
@@ -5499,7 +5499,7 @@
    "id": 81,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49971925271: partial \u00b7 a partial delivery: the rest is added to its Done when \u00b7 promise-check-81.zip (partial: the message-paths.mjs walk is only in the scheduled site-checks, not yet in the before/after release gate that holds a release) \u00b7 cost $0.41 (the builder's call, for the group #81). https://github.com/degraffics/traversence/actions/runs/49971925271",
+    "body": "PM delivery run 49971925271: partial · a partial delivery: the rest is added to its Done when · promise-check-81.zip (partial: the message-paths.mjs walk is only in the scheduled site-checks, not yet in the before/after release gate that holds a release) · cost $0.41 (the builder's call, for the group #81). https://github.com/degraffics/traversence/actions/runs/49971925271",
     "role": "Builder"
    },
    "n": 14633,
@@ -5510,7 +5510,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49971925271 group 000 (#81): done \u00b7 promise-check-81.zip (partial: the message-paths.mjs walk is only in the scheduled site-checks, not yet in the before/after release gate that holds a release); cost $0.41",
+    "body": "PM delivery run 49971925271 group 000 (#81): done · promise-check-81.zip (partial: the message-paths.mjs walk is only in the scheduled site-checks, not yet in the before/after release gate that holds a release); cost $0.41",
     "role": "Project Manager"
    },
    "n": 14634,
@@ -5521,7 +5521,7 @@
    "id": 697,
    "record": {
     "kind": "outcome",
-    "body": "Task call 697-261217035810: failed \u00b7 release #648 is live and byte-checked, but test_697.php doesn't exist and #366's Tier 4 review isn't recorded. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49971876370",
+    "body": "Task call 697-261217035810: failed · release #648 is live and byte-checked, but test_697.php doesn't exist and #366's Tier 4 review isn't recorded. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49971876370",
     "role": "PM task call"
    },
    "n": 14635,
@@ -5668,7 +5668,7 @@
    "id": 160,
    "record": {
     "kind": "outcome",
-    "body": "Task call 160-261217040248: failed \u00b7 release 649 is Live and byte-checked, but the paid-API rung is still off (AGENTS_API_LIVE=false, no re-approval shown) and the remaining steps-to-jobs moves are not shown built (cost $0.11) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49972497683",
+    "body": "Task call 160-261217040248: failed · release 649 is Live and byte-checked, but the paid-API rung is still off (AGENTS_API_LIVE=false, no re-approval shown) and the remaining steps-to-jobs moves are not shown built (cost $0.11) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49972497683",
     "role": "PM task call"
    },
    "n": 14649,
@@ -5796,7 +5796,7 @@
    "id": 89,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49973246901: already \u00b7 file:line regions.md line 17 \u00b7 already done: `tools/page-audit/paths.mjs` holds the 1A town paths (eat, stay, see, guide; lines 436\u2013484, towns read from regions.md line 17's 1A list), plus `plan-buy`, `shop-buy` and `market-buy` (lines 491\u2013496). Their runners are in `tools/page-audit/paths-staging.mjs` (`market-buy` at line 369)\u2026 \u00b7 cost $0.14 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49973246901",
+    "body": "PM delivery run 49973246901: already · file:line regions.md line 17 · already done: `tools/page-audit/paths.mjs` holds the 1A town paths (eat, stay, see, guide; lines 436–484, towns read from regions.md line 17's 1A list), plus `plan-buy`, `shop-buy` and `market-buy` (lines 491–496). Their runners are in `tools/page-audit/paths-staging.mjs` (`market-buy` at line 369)… · cost $0.14 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49973246901",
     "role": "Builder"
    },
    "n": 14661,
@@ -5807,7 +5807,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49973246901 group 000 (#89): refused \u00b7 already done: `tools/page-audit/paths.mjs` holds the 1A town paths (eat, stay, see, guide; lines 436\u2013484, towns read from regions.md line 17's 1A list), plus `plan-buy`, `shop-buy` and `market-buy` (lines 491\u2013496). Their runners are in `tools/page-audit/paths-staging.mjs` (`market-buy` at line 369)\u2026; cost $0.14",
+    "body": "PM delivery run 49973246901 group 000 (#89): refused · already done: `tools/page-audit/paths.mjs` holds the 1A town paths (eat, stay, see, guide; lines 436–484, towns read from regions.md line 17's 1A list), plus `plan-buy`, `shop-buy` and `market-buy` (lines 491–496). Their runners are in `tools/page-audit/paths-staging.mjs` (`market-buy` at line 369)…; cost $0.14",
     "role": "Project Manager"
    },
    "n": 14662,
@@ -5839,7 +5839,7 @@
    "id": 614,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (incl. one founder message delivered on live) and scope written from Scheduler::JOBS 'founder_mail_tick' (10min), founder_mail_tick.php and FounderMail.php; cites CLAUDE.md R19 and decisions/0182 Settled 6; note live shows '*/16' while JOBS says 10min, so the builder checks the cPanel line first.",
+    "body": "PM plan (#2035): planned — goal, Done when (incl. one founder message delivered on live) and scope written from Scheduler::JOBS 'founder_mail_tick' (10min), founder_mail_tick.php and FounderMail.php; cites CLAUDE.md R19 and decisions/0182 Settled 6; note live shows '*/16' while JOBS says 10min, so the builder checks the cPanel line first.",
     "role": "project-manager"
    },
    "n": 14666,
@@ -5871,7 +5871,7 @@
    "id": 1290,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'daily_report' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "body": "PM plan (#2035): planned — goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'daily_report' and ControlAlarms::tick's joblate check; cites decisions/0171 §7 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 §7 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
     "role": "project-manager"
    },
    "n": 14670,
@@ -5903,7 +5903,7 @@
    "id": 1323,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'founder_mail_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "body": "PM plan (#2035): planned — goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'founder_mail_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 §7 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 §7 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
     "role": "project-manager"
    },
    "n": 14674,
@@ -5935,7 +5935,7 @@
    "id": 1324,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'notify_release' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "body": "PM plan (#2035): planned — goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'notify_release' and ControlAlarms::tick's joblate check; cites decisions/0171 §7 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 §7 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
     "role": "project-manager"
    },
    "n": 14678,
@@ -5967,7 +5967,7 @@
    "id": 1382,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'work_orders_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "body": "PM plan (#2035): planned — goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'work_orders_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 §7 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 §7 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
     "role": "project-manager"
    },
    "n": 14682,
@@ -5976,7 +5976,7 @@
   {
    "session": "Project Manager (pm-run 49973246901, plan 000)",
    "id": 1510,
-   "goal": "Keep mail_sync (5min, decisions/0172 \u00a74.7) on time so connected mailboxes reach Pulse. Alarm 'joblate:mail_sync' (Mailboxes in Pulse) keeps flapping; for the Founder and the people the job serves.",
+   "goal": "Keep mail_sync (5min, decisions/0172 §4.7) on time so connected mailboxes reach Pulse. Alarm 'joblate:mail_sync' (Mailboxes in Pulse) keeps flapping; for the Founder and the people the job serves.",
    "n": 14683,
    "at": "2026-12-17T04:11:34Z"
   },
@@ -5999,7 +5999,7 @@
    "id": 1510,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'mail_sync' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "body": "PM plan (#2035): planned — goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'mail_sync' and ControlAlarms::tick's joblate check; cites decisions/0171 §7 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 §7 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
     "role": "project-manager"
    },
    "n": 14686,
@@ -6008,7 +6008,7 @@
   {
    "session": "Project Manager (pm-run 49973246901, plan 000)",
    "id": 2027,
-   "goal": "Keep queue_drain_tick on time so the Work queue drains and tickets are dispatched (decisions/0182 \u00a72). Alarm 'joblate:queue_drain_tick' (The Work queue's drain) keeps flapping; for the Founder and the people the job serves.",
+   "goal": "Keep queue_drain_tick on time so the Work queue drains and tickets are dispatched (decisions/0182 §2). Alarm 'joblate:queue_drain_tick' (The Work queue's drain) keeps flapping; for the Founder and the people the job serves.",
    "n": 14687,
    "at": "2026-12-17T04:11:42Z"
   },
@@ -6031,7 +6031,7 @@
    "id": 2027,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'queue_drain_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "body": "PM plan (#2035): planned — goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'queue_drain_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 §7 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 §7 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
     "role": "project-manager"
    },
    "n": 14690,
@@ -6042,7 +6042,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49973246901 plan 000 (#614, #1290, #1323, #1324, #1382, #1510, #2027): done \u00b7 7 planned, 0 asked \u00b7 cost $0.19",
+    "body": "PM plan run 49973246901 plan 000 (#614, #1290, #1323, #1324, #1382, #1510, #2027): done · 7 planned, 0 asked · cost $0.19",
     "role": ""
    },
    "n": 14691,
@@ -6086,7 +6086,7 @@
    "id": 99,
    "record": {
     "kind": "answer",
-    "body": "PM delivery (#2035) answer: its release g99.zip (release #638) was withdrawn by its checks on staging: the rework, sent again as a fixed build (a new name, \"replaces\": [\"g99.zip\"]); the checks found: (Release check (before and after): 3 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme\u2026. Back at \u2026, so pm-run 49973846330 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
+    "body": "PM delivery (#2035) answer: its release g99.zip (release #638) was withdrawn by its checks on staging: the rework, sent again as a fixed build (a new name, \"replaces\": [\"g99.zip\"]); the checks found: (Release check (before and after): 3 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme…. Back at …, so pm-run 49973846330 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
     "role": "project-manager"
    },
    "n": 14695,
@@ -6115,7 +6115,7 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 release #456 is Live (deliveries/releases/2026-12-09-456-the-plan-step-a-ticket-s-scope-and-brief.json, state live, 2026-12-09 20:50:15 UTC; handoffs/2026-12-09-plan-step.md); queue.py plan sets scope and build_brief (tools/page-audit/queue.py:291); the mirror carries DraftCheck::COLLECTABLE with 'names no file' (traverse-3way-sync/sync-app/lib/DraftCheck.php:794) so a collect call answers the ask; later releases speed-chain and quick-lane (#2107, #2109) extended it. I could not run tools/batch-tests/planstep_test.php here (needs the live app root); the verifier proves it on live.",
+    "body": "PM plan (#2035): already done — release #456 is Live (deliveries/releases/2026-12-09-456-the-plan-step-a-ticket-s-scope-and-brief.json, state live, 2026-12-09 20:50:15 UTC; handoffs/2026-12-09-plan-step.md); queue.py plan sets scope and build_brief (tools/page-audit/queue.py:291); the mirror carries DraftCheck::COLLECTABLE with 'names no file' (traverse-3way-sync/sync-app/lib/DraftCheck.php:794) so a collect call answers the ask; later releases speed-chain and quick-lane (#2107, #2109) extended it. I could not run tools/batch-tests/planstep_test.php here (needs the live app root); the verifier proves it on live.",
     "role": "project-manager"
    },
    "n": 14698,
@@ -6126,7 +6126,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49973846330 plan 000 (#628): done \u00b7 0 planned, 0 asked (#628 recorded as already done: release #456 is live; the verifier proves it on live) \u00b7 cost $0.12",
+    "body": "PM plan run 49973846330 plan 000 (#628): done · 0 planned, 0 asked (#628 recorded as already done: release #456 is live; the verifier proves it on live) · cost $0.12",
     "role": ""
    },
    "n": 14699,
@@ -6193,7 +6193,7 @@
    "id": 89,
    "record": {
     "kind": "outcome",
-    "body": "Task call 89-261217041052: failed \u00b7 paths exist in `paths.mjs` but no live run is shown, and the batch draft isn't applied to `buy-runners.mjs`. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49973601540",
+    "body": "Task call 89-261217041052: failed · paths exist in `paths.mjs` but no live run is shown, and the batch draft isn't applied to `buy-runners.mjs`. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49973601540",
     "role": "PM task call"
    },
    "n": 14705,
@@ -6211,7 +6211,7 @@
    "id": 99,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49973846330: failed \u00b7 the call ended with no RESULT line \u00b7 cost $0.41 (the builder's call, for the group #99). https://github.com/degraffics/traversence/actions/runs/49973846330",
+    "body": "PM delivery run 49973846330: failed · the call ended with no RESULT line · cost $0.41 (the builder's call, for the group #99). https://github.com/degraffics/traversence/actions/runs/49973846330",
     "role": "Builder"
    },
    "n": 14707,
@@ -6222,7 +6222,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49973846330 group 000 (#99): failed \u00b7 the call ended with no RESULT line; cost $0.41",
+    "body": "PM delivery run 49973846330 group 000 (#99): failed · the call ended with no RESULT line; cost $0.41",
     "role": "Project Manager"
    },
    "n": 14708,
@@ -6284,7 +6284,7 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 the plan move and its answer are on the live mirror: tools/page-audit/queue.py:278 (plan --scope/--brief sets scope and build_brief), traverse-3way-sync/sync-app/lib/DraftCheck.php:816 setPlan (records 'Plan set: ', :787), :875 askCollect, :794 COLLECTABLE includes 'names no file', TaskCall.php:1837 collect brief tells the call to run queue.py plan; handoffs/2026-12-09-plan-step.md. Ran tools/batch-tests/test_queue_plan.py: 3 of 4 pass; the 1 failure (test_refusals, 'workers/x.py' scope no longer refused) is a stale test, since DraftCheck.php:298 now accepts tools/, .github/ and workers/ scopes. Not checked: whether #370, #372, #373, #374 are now drafted (needs a live read).",
+    "body": "PM plan (#2035): already done — the plan move and its answer are on the live mirror: tools/page-audit/queue.py:278 (plan --scope/--brief sets scope and build_brief), traverse-3way-sync/sync-app/lib/DraftCheck.php:816 setPlan (records 'Plan set: ', :787), :875 askCollect, :794 COLLECTABLE includes 'names no file', TaskCall.php:1837 collect brief tells the call to run queue.py plan; handoffs/2026-12-09-plan-step.md. Ran tools/batch-tests/test_queue_plan.py: 3 of 4 pass; the 1 failure (test_refusals, 'workers/x.py' scope no longer refused) is a stale test, since DraftCheck.php:298 now accepts tools/, .github/ and workers/ scopes. Not checked: whether #370, #372, #373, #374 are now drafted (needs a live read).",
     "role": "project-manager"
    },
    "n": 14714,
@@ -6295,7 +6295,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49974498050 plan 000 (#628): done \u00b7 0 planned, 0 asked (#628 recorded as already done) \u00b7 cost $0.15",
+    "body": "PM plan run 49974498050 plan 000 (#628): done · 0 planned, 0 asked (#628 recorded as already done) · cost $0.15",
     "role": ""
    },
    "n": 14715,
@@ -6335,7 +6335,7 @@
    "id": 755,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49974498050: done \u00b7 auth-throttle-755.zip \u00b7 cost $0.39 (the builder's call, for the group #755). https://github.com/degraffics/traversence/actions/runs/49974498050",
+    "body": "PM delivery run 49974498050: done · auth-throttle-755.zip · cost $0.39 (the builder's call, for the group #755). https://github.com/degraffics/traversence/actions/runs/49974498050",
     "role": "Builder"
    },
    "n": 14719,
@@ -6346,7 +6346,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49974498050 group 000 (#755): done \u00b7 auth-throttle-755.zip; cost $0.39",
+    "body": "PM delivery run 49974498050 group 000 (#755): done · auth-throttle-755.zip; cost $0.39",
     "role": "Project Manager"
    },
    "n": 14720,
@@ -6452,7 +6452,7 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 queue.py plan --scope/--brief (tools/page-audit/queue.py:280-291, moves scope, build_brief); live mirror traverse-3way-sync/sync-app/lib/DraftCheck.php:294-298 (plan names no file) and :794 COLLECTABLE ('names no file'), sync-app/lib/TaskCall.php:1837 (collect brief tells the call to run queue.py plan); delivered as plan-step.zip (handoffs/2026-12-09-plan-step.md). Not verified: tools/batch-tests/test_queue_plan.py runs 4 tests, 1 fails (test_refusals, likely the later tools-only scope widening); the live check that #370/#372/#373/#374 are drafted was not run.",
+    "body": "PM plan (#2035): already done — queue.py plan --scope/--brief (tools/page-audit/queue.py:280-291, moves scope, build_brief); live mirror traverse-3way-sync/sync-app/lib/DraftCheck.php:294-298 (plan names no file) and :794 COLLECTABLE ('names no file'), sync-app/lib/TaskCall.php:1837 (collect brief tells the call to run queue.py plan); delivered as plan-step.zip (handoffs/2026-12-09-plan-step.md). Not verified: tools/batch-tests/test_queue_plan.py runs 4 tests, 1 fails (test_refusals, likely the later tools-only scope widening); the live check that #370/#372/#373/#374 are drafted was not run.",
     "role": "project-manager"
    },
    "n": 14731,
@@ -6463,7 +6463,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49975125337 plan 000 (#628): done \u00b7 0 planned, 0 asked (1 recorded already done: #628) \u00b7 cost $0.12",
+    "body": "PM plan run 49975125337 plan 000 (#628): done · 0 planned, 0 asked (1 recorded already done: #628) · cost $0.12",
     "role": ""
    },
    "n": 14732,
@@ -6474,7 +6474,7 @@
    "id": 756,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49975125337: already \u00b7 file:line TeamRunner.php:1882; a passing test (34 of 34 PASS) \u00b7 already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi\u2026 \u00b7 cost $0.20 (the builder's call, for the group #756, #2031, #743). https://github.com/degraffics/traversence/actions/runs/49975125337",
+    "body": "PM delivery run 49975125337: already · file:line TeamRunner.php:1882; a passing test (34 of 34 PASS) · already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi… · cost $0.20 (the builder's call, for the group #756, #2031, #743). https://github.com/degraffics/traversence/actions/runs/49975125337",
     "role": "Builder"
    },
    "n": 14733,
@@ -6485,7 +6485,7 @@
    "id": 2031,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49975125337: already \u00b7 file:line TeamRunner.php:1882; a passing test (34 of 34 PASS) \u00b7 already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi\u2026 \u00b7 cost $0.20 (the builder's call, for the group #756, #2031, #743). https://github.com/degraffics/traversence/actions/runs/49975125337",
+    "body": "PM delivery run 49975125337: already · file:line TeamRunner.php:1882; a passing test (34 of 34 PASS) · already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi… · cost $0.20 (the builder's call, for the group #756, #2031, #743). https://github.com/degraffics/traversence/actions/runs/49975125337",
     "role": "Builder"
    },
    "n": 14734,
@@ -6496,7 +6496,7 @@
    "id": 743,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49975125337: already \u00b7 file:line TeamRunner.php:1882; a passing test (34 of 34 PASS) \u00b7 already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi\u2026 \u00b7 cost $0.20 (the builder's call, for the group #756, #2031, #743). https://github.com/degraffics/traversence/actions/runs/49975125337",
+    "body": "PM delivery run 49975125337: already · file:line TeamRunner.php:1882; a passing test (34 of 34 PASS) · already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi… · cost $0.20 (the builder's call, for the group #756, #2031, #743). https://github.com/degraffics/traversence/actions/runs/49975125337",
     "role": "Builder"
    },
    "n": 14735,
@@ -6507,7 +6507,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49975125337 group 000 (#756, #2031, #743): refused \u00b7 already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi\u2026; cost $0.20",
+    "body": "PM delivery run 49975125337 group 000 (#756, #2031, #743): refused · already done: #756 TeamRunner.php:1882 and :2896 with test_one_ticket_per_cause.php 34 of 34 PASS; #2031 same test 34 of 34 plus spawn_paths.py \"30 ticket-making sites, 27 registered; ALL PASS\"; #743 lib/SystemTickets.php live, system_tickets_db.php all cases ok except the migration-file check, whi…; cost $0.20",
     "role": "Project Manager"
    },
    "n": 14736,
@@ -6580,7 +6580,7 @@
    "id": 757,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49975729248: question \u00b7 Jason must rule on switching `MARKET_PAY_ENV=live` (Stripe platform and Square app) and make his one real $4.95 purchase and refund, recorded on #109; no agent can do either. \u00b7 cost $0.08 (the builder's call, for the group #757). https://github.com/degraffics/traversence/actions/runs/49975729248",
+    "body": "PM delivery run 49975729248: question · Jason must rule on switching `MARKET_PAY_ENV=live` (Stripe platform and Square app) and make his one real $4.95 purchase and refund, recorded on #109; no agent can do either. · cost $0.08 (the builder's call, for the group #757). https://github.com/degraffics/traversence/actions/runs/49975729248",
     "role": "Builder"
    },
    "n": 14743,
@@ -6591,7 +6591,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 49975729248 group 000 (#757): question \u00b7 Jason must rule on switching `MARKET_PAY_ENV=live` (Stripe platform and Square app) and make his one real $4.95 purchase and refund, recorded on #109; no agent can do either.; cost $0.08",
+    "body": "PM delivery run 49975729248 group 000 (#757): question · Jason must rule on switching `MARKET_PAY_ENV=live` (Stripe platform and Square app) and make his one real $4.95 purchase and refund, recorded on #109; no agent can do either.; cost $0.08",
     "role": "Project Manager"
    },
    "n": 14744,
@@ -6600,7 +6600,7 @@
   {
    "session": "Project Manager (pm-run 49975729248, plan 000)",
    "id": 628,
-   "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: \u2026' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
+   "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
    "n": 14745,
    "at": "2026-12-17T04:28:56Z"
   },
@@ -6609,7 +6609,7 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now names the live check (Plan set records on #370/#372/#373/#374, no open 'names no file' ask; DraftCheck::setPlan/mayPlan/askCollect at traverse-3way-sync/sync-app/lib/DraftCheck.php:816/855/875, TeamRunner.php:2600). Scope unchanged (R3, decisions/0182 \u00a72.1-2.2). Found: tools/batch-tests/test_queue_plan.py test_refusals fails (expects workers/x.py refused, DraftCheck.php:298 now allows workers/); stale test, fix it in the build.",
+    "body": "PM plan (#2035): planned — Done when now names the live check (Plan set records on #370/#372/#373/#374, no open 'names no file' ask; DraftCheck::setPlan/mayPlan/askCollect at traverse-3way-sync/sync-app/lib/DraftCheck.php:816/855/875, TeamRunner.php:2600). Scope unchanged (R3, decisions/0182 §2.1-2.2). Found: tools/batch-tests/test_queue_plan.py test_refusals fails (expects workers/x.py refused, DraftCheck.php:298 now allows workers/); stale test, fix it in the build.",
     "role": "project-manager"
    },
    "n": 14746,
@@ -6620,7 +6620,7 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM plan run 49975729248 plan 000 (#628): done \u00b7 1 planned, 0 asked \u00b7 cost $0.17",
+    "body": "PM plan run 49975729248 plan 000 (#628): done · 1 planned, 0 asked · cost $0.17",
     "role": ""
    },
    "n": 14747,
@@ -6670,6 +6670,13 @@
    },
    "n": 14751,
    "at": "2026-12-17T04:30:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 1126,
+   "flow_switch": "front-off",
+   "n": 14752,
+   "at": "2026-12-17T04:30:47Z"
   }
  ],
  "last_n": 14749
