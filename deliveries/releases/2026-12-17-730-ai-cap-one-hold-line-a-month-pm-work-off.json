@@ -6,32 +6,35 @@
     "zip": "ai-cap-hold-2144.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 22:12:32",
     "staged_at": "2026-12-17 22:12:33",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 22:15:56",
+    "live_at": "2026-12-17 22:15:56",
     "files": {
         "app/ui/faq/130-privacy-and-your-account/0740-why-does-ai-assist-sometimes-say-it-is-resting-for-the-month.md": {
             "sha": "a894a4242c7150eb88ffd8345e41f640e511363c7c31f3a8101219e8ac2ac94e",
             "size": 288,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/AiClient.php": {
             "sha": "b966f28c4a4918d9401917b76a2de44618e958eff26cfb3ccefd9d5add4e39bf",
             "size": 49570,
-            "live_was": "9d789feef628608d4d7cf08288edd69e8c923a46d170a2eaf35360d294a725f1"
+            "live_was": "9d789feef628608d4d7cf08288edd69e8c923a46d170a2eaf35360d294a725f1",
+            "existed": true,
+            "old_sha": "9d789feef628608d4d7cf08288edd69e8c923a46d170a2eaf35360d294a725f1"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T22:12:34+00:00",
+        "where": "live",
+        "at": "2026-12-17T22:16:00+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,31 @@
             "at": "2026-12-17T22:12:34+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T22:12:36+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T22:15:56+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T22:15:56+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T22:15:56+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T22:16:00+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
