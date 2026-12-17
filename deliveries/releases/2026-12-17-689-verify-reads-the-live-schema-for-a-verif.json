@@ -6,47 +6,56 @@
     "zip": "verify-reads-2067-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 13:21:51",
     "staged_at": "2026-12-17 13:21:53",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:29:05",
+    "live_at": "2026-12-17 13:29:05",
     "files": {
         "app/admin/tools.php": {
             "sha": "f618cbda0723db7aeee3e1c7cba734502d8f57f09ccd7aaecc720cc2825ec0f3",
             "size": 291738,
-            "live_was": "1bb9428337261097ed3f304ce6893f2b48a26a937f44782443db26e2f38e3564"
+            "live_was": "1bb9428337261097ed3f304ce6893f2b48a26a937f44782443db26e2f38e3564",
+            "existed": true,
+            "old_sha": "1bb9428337261097ed3f304ce6893f2b48a26a937f44782443db26e2f38e3564"
         },
         "app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-does-a-verify-call-read-befo.md": {
             "sha": "709f76466144e74d826d73a405d2429c06286d8cfd43ed62b9099541deb6d771",
             "size": 898,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Corrections.php": {
             "sha": "641aaf09007768acb5f9c548287977c68d9705b651c32e55ca8a8fb140ec357b",
             "size": 26996,
-            "live_was": "0c9a39b4d0575b997c8447f970b38e04da3b88de45e8a50f2677b9f00e8d2f53"
+            "live_was": "0c9a39b4d0575b997c8447f970b38e04da3b88de45e8a50f2677b9f00e8d2f53",
+            "existed": true,
+            "old_sha": "0c9a39b4d0575b997c8447f970b38e04da3b88de45e8a50f2677b9f00e8d2f53"
         },
         "app/lib/VerifyReads.php": {
             "sha": "5e11be9db074f2db8eb551e685119fcf4ad1cae0cdbd5ccde860d1d2b2e9ca4f",
             "size": 13501,
-            "live_was": "2366daf350a6ad55550317d5d81fe21ed9051300d8b2c698416458be8c58b7de"
+            "live_was": "2366daf350a6ad55550317d5d81fe21ed9051300d8b2c698416458be8c58b7de",
+            "existed": true,
+            "old_sha": "2366daf350a6ad55550317d5d81fe21ed9051300d8b2c698416458be8c58b7de"
         },
         "app/lib/TaskCall.php": {
             "sha": "a706d970104ab9c0e3106d200b803ddbbdef79ac83ec66820af4e7e3729ee0d6",
             "size": 277335,
-            "live_was": "a89cb329e4c9246fd84baf393418464430ba0af5d46cd9be7fadce35b45ff0dd"
+            "live_was": "a89cb329e4c9246fd84baf393418464430ba0af5d46cd9be7fadce35b45ff0dd",
+            "existed": true,
+            "old_sha": "a89cb329e4c9246fd84baf393418464430ba0af5d46cd9be7fadce35b45ff0dd"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T13:21:53+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:29:08+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +65,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +100,31 @@
             "at": "2026-12-17T13:21:53+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:21:55+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:29:05+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T13:29:05+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:29:05+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:29:08+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
