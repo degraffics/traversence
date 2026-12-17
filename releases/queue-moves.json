@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r4 complete (all parts Live, byte-checked): r4a #688, r4a-2 #694 (escalations paced after the 13:26-14:08 flood), r4b #697 (work() reads an overdue re-take), r4c #701 (paced by class, re-triage first, every late ticket's condition), r4c-2 #703 (a watched condition with no date waits; an answered 'don't plan' becomes the watched condition: #124, #135), r4b-2 #706 (17:44 UTC: the Work queue's late flag and on-time gauge read the expected times, on #735's #704). Tools in main: triage.py re-take/re-triage/answered-hold, live-read READ=expected and READ=schema, pm-run deliver loads the live schema. Late (READ=expected): 74 at 14:09, 84 at 14:40, 88 ~17:05, 86 ~17:25: not falling yet; clearing is bound by PM-run throughput and the paced escalations (the COO/CFO lanes' call). Hand-off: handoffs/2067-r4-result-vs-time.md (What the system learned). Claims end with their verified Live.",
-    "role": "Builder"
-   },
-   "n": 17419,
-   "at": "2026-12-17T17:44:20Z"
-  },
-  {
-   "session": "PM task call (193-261217173909)",
-   "id": 193,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 193-261217173909: done \u00b7 #705 live and byte-checked; treeApproval keeps approval and ceiling for cited rulings and clears otherwise; tree-ruling.php 22 of 22 passing (cost $0.14) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50116347766",
-    "role": "PM task call"
-   },
-   "n": 17420,
-   "at": "2026-12-17T17:44:34Z"
-  },
-  {
    "session": "Project Manager (pm-run 50117425906)",
    "id": 2035,
    "record": {
@@ -14155,7 +14133,18 @@
    },
    "n": 18743,
    "at": "2026-12-17T23:44:08Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50185895648)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50185895648 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 18744,
+   "at": "2026-12-17T23:45:09Z"
   }
  ],
- "last_n": 18743
+ "last_n": 18744
 }
