@@ -1,78 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (153-261217171508)",
-   "id": 153,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 153-261217171508: done \u00b7 the nightly run now finishes in 30 s and no longer stays at 0. The \"193 of 193\" figure (run now totals 186 lines) and the report's Nov 29 cause are not shown. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50111322241",
-    "role": "PM task call"
-   },
-   "n": 17355,
-   "at": "2026-12-17T17:30:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305, plan 000)",
-   "id": 2110,
-   "goal": "Every Team role is active with a passing test ticket, so no lane's work is passed upward because its roles are on standby (Jason, for the whole team)",
-   "n": 17356,
-   "at": "2026-12-17T17:30:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305, plan 000)",
-   "id": 2110,
-   "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
-   "n": 17357,
-   "at": "2026-12-17T17:30:20Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305, plan 000)",
-   "id": 2110,
-   "scope": "app/admin/tools.php, app/lib/TeamVet.php, app/lib/TeamRunner.php",
-   "n": 17358,
-   "at": "2026-12-17T17:30:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305, plan 000)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (staging-checkable on /admin/config/team) and scope written; Run a test ticket is TeamVet (app/lib/TeamVet.php, tools.php:2570), FAQ 0950",
-    "role": "project-manager"
-   },
-   "n": 17359,
-   "at": "2026-12-17T17:30:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50113991305 plan 000 (#2110): done \u00b7 1 planned, 0 asked \u00b7 cost $0.11",
-    "role": ""
-   },
-   "n": 17360,
-   "at": "2026-12-17T17:30:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305)",
-   "id": 2109,
-   "stage": "building",
-   "n": 17361,
-   "at": "2026-12-17T17:30:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50113991305)",
-   "id": 2109,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50113991305 delivers it now, group \"incident-routes\", P3, team: builder, verifier; with #2109. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17362,
-   "at": "2026-12-17T17:30:41Z"
-  },
-  {
    "session": "Builder (pm-run 50113991305, group 000)",
    "id": 2109,
    "record": {
@@ -14562,7 +14490,18 @@
    },
    "n": 18718,
    "at": "2026-12-17T23:30:07Z"
+  },
+  {
+   "session": "Builder (pm-run 50183139566, group 000)",
+   "id": 603,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50183139566: already \u00b7 file:line traverse-3way-sync/sync-app/lib/Switches.php:22, sync-app/lib/TaskCall.php:86 \u00b7 already done: the switch is registered on the live mirror (`traverse-3way-sync/sync-app/lib/Switches.php:22`: `pm_task_calls`, default 'off', and `TaskCall::SWITCH` at `sync-app/lib/TaskCall.php:86`). Release #440 shipped it and the rows 1\u201322 data fix. #441 (`deliveries/releases/2026-12-09-441-\u2026jso\u2026 \u00b7 cost $0.17 (the builder's call, for the group #603). https://github.com/degraffics/traversence/actions/runs/50183139566",
+    "role": "Builder"
+   },
+   "n": 18719,
+   "at": "2026-12-17T23:30:53Z"
   }
  ],
- "last_n": 18717
+ "last_n": 18719
 }
