@@ -1,61 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49997508489, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49997508489 plan 000 (#106): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
-    "role": ""
-   },
-   "n": 15065,
-   "at": "2026-12-17T07:07:26Z"
-  },
-  {
-   "session": "Builder (pm-run 49997508489, group 000)",
-   "id": 998,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49997508489: already \u00b7 file:line queue.py:123 \u00b7 already done: #998 already done: queue.py:123-125 writes goal_words (PR #2213, help-plan G29), test_queue_new_goal.py passes 4 of 4; #1010 already done: queue.py:159-163 lets a task call record on its own new ticket (PR #2215, help-plan G30), test_own_ticket_passes and test_other_ticket_or_session_\u2026 \u00b7 cost $0.11 (the builder's call, for the group #998, #1010). https://github.com/degraffics/traversence/actions/runs/49997508489",
-    "role": "Builder"
-   },
-   "n": 15066,
-   "at": "2026-12-17T07:07:41Z"
-  },
-  {
-   "session": "Builder (pm-run 49997508489, group 000)",
-   "id": 1010,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49997508489: already \u00b7 file:line queue.py:159 \u00b7 already done: #998 already done: queue.py:123-125 writes goal_words (PR #2213, help-plan G29), test_queue_new_goal.py passes 4 of 4; #1010 already done: queue.py:159-163 lets a task call record on its own new ticket (PR #2215, help-plan G30), test_own_ticket_passes and test_other_ticket_or_session_\u2026 \u00b7 cost $0.11 (the builder's call, for the group #998, #1010). https://github.com/degraffics/traversence/actions/runs/49997508489",
-    "role": "Builder"
-   },
-   "n": 15067,
-   "at": "2026-12-17T07:07:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49997508489 group 000 (#998, #1010): already (#998 already; #1010 already) \u00b7 already done: #998 already done: queue.py:123-125 writes goal_words (PR #2213, help-plan G29), test_queue_new_goal.py passes 4 of 4; #1010 already done: queue.py:159-163 lets a task call record on its own new ticket (PR #2215, help-plan G30), test_own_ticket_passes and test_other_ticket_or_session_\u2026; cost $0.11",
-    "role": "Project Manager"
-   },
-   "n": 15068,
-   "at": "2026-12-17T07:07:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 49997508489 ended (#2035): mode deliver; jobs: read success, triage skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/49997508489",
-    "role": ""
-   },
-   "n": 15069,
-   "at": "2026-12-17T07:09:08Z"
-  },
-  {
    "session": "Project Manager (pm-run 49998173240)",
    "id": 2035,
    "record": {
@@ -13485,7 +13430,29 @@
    },
    "n": 16358,
    "at": "2026-12-17T13:07:22Z"
+  },
+  {
+   "id": 2067,
+   "record": {
+    "kind": "start",
+    "body": "r2k (Builder): queue.py brief <id> answer a|b|o --note \"<the Founder's words>\" applied through GaugeTasks::answer (answerRelayed); after decided the held work goes back to the PM on that event (both doors); DecidingPm RETAKE_MAX_WITHDRAWN 2. Built on #201 move 16304.",
+    "role": "Builder"
+   },
+   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
+   "n": 16359,
+   "at": "2026-12-17T13:09:17Z"
+  },
+  {
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r2k design (cites #201 move 16304, GaugeTasks::answer, PmCommand::steer's Founder-answered approval, DecidingPm::onRecord's answer kick, r2i's RETAKE_MAX_WITHDRAWN): one answer() for both doors; it records 'The Founder answered its Decision Brief, task #N: \u2026' (an answer) on the held Work ticket (its parent), which answers its approval question, lets PmCommand act and kicks the deciding PM; DecidingPm::work() puts a tier5-verdict ticket answered since its verdict back in triage, and triage.py answered_ids re-batches it with the answer as its retriage note. A brief with no held ticket still kicks. RETAKE_MAX_WITHDRAWN 2 on the site counts any self-withdrawal (Done when too) and reads the PM's replan choice as triage.py does. Release brief-answer-2067.zip waits on parallel-pm-752.zip (staged, holds DecidingPm::ask,kick; mine is built over it).",
+    "role": "Builder"
+   },
+   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
+   "n": 16360,
+   "at": "2026-12-17T13:09:17Z"
   }
  ],
- "last_n": 16358
+ "last_n": 16359
 }
