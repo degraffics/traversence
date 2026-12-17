@@ -6,42 +6,50 @@
     "zip": "stg-csp-2142.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 20:26:23",
     "staged_at": "2026-12-17 20:26:24",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 20:33:25",
+    "live_at": "2026-12-17 20:33:25",
     "files": {
         "app/ui/faq/030-the-directory-get-local/0360-what-does-staging-hold-and-where-do-i-see-it.md": {
             "sha": "926265a5b583dcef095d0bd24409eb58825643fe42ed2d22388764a1ca65687f",
             "size": 2656,
-            "live_was": "a821658f4db57a9607bc5e229f20f93eb2f97d4e86b79d462a2f2e7a4618b728"
+            "live_was": "a821658f4db57a9607bc5e229f20f93eb2f97d4e86b79d462a2f2e7a4618b728",
+            "existed": true,
+            "old_sha": "a821658f4db57a9607bc5e229f20f93eb2f97d4e86b79d462a2f2e7a4618b728"
         },
         "app/lib/Staging.php": {
             "sha": "e2717af4bc37e47fee686709b65989a14456bed121a59c23fc87bbd231ea3296",
             "size": 18205,
-            "live_was": "bbcb70185633b7746c27e7bf5e9cf16b03c84f5c9be190db2c9120a9ba06822a"
+            "live_was": "bbcb70185633b7746c27e7bf5e9cf16b03c84f5c9be190db2c9120a9ba06822a",
+            "existed": true,
+            "old_sha": "bbcb70185633b7746c27e7bf5e9cf16b03c84f5c9be190db2c9120a9ba06822a"
         },
         "app/lib/StagingGate.php": {
             "sha": "e25eeda9a78cb3045d07de4fbef910fca1184351103dddf74110750b35a2daaa",
             "size": 26582,
-            "live_was": "5397a4dd2754a4abbbfd6dd6d0791ea0b2ee66c5a94002f461966d0cc461f0d4"
+            "live_was": "5397a4dd2754a4abbbfd6dd6d0791ea0b2ee66c5a94002f461966d0cc461f0d4",
+            "existed": true,
+            "old_sha": "5397a4dd2754a4abbbfd6dd6d0791ea0b2ee66c5a94002f461966d0cc461f0d4"
         },
         "website/api/stg-csp.php": {
             "sha": "cef1df498e8ed5006332ebb89b5ea4c6c0f9c3d27ccfcc8238d8d41713f6e5bb",
             "size": 1409,
-            "live_was": "8adc57c5005977b4a033bf15d1393e5d9819bbd29124b29bf2b91a62054a34aa"
+            "live_was": "8adc57c5005977b4a033bf15d1393e5d9819bbd29124b29bf2b91a62054a34aa",
+            "existed": true,
+            "old_sha": "8adc57c5005977b4a033bf15d1393e5d9819bbd29124b29bf2b91a62054a34aa"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T20:26:25+00:00",
+        "where": "live",
+        "at": "2026-12-17T20:33:27+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +59,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +94,31 @@
             "at": "2026-12-17T20:26:25+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T20:26:27+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T20:33:25+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T20:33:25+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T20:33:25+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T20:33:27+00:00",
+            "by": 0,
+            "msg": "Live: the 3-way sync's run 50150840596 (pending) covers it; the site byte-checks the files once its commit is in."
         }
     ]
 }
