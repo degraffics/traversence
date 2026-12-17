@@ -1,0 +1,22 @@
+{
+ "tickets": [
+  {
+   "id": 2106,
+   "verdict": "do",
+   "why": "Real: scheduled job team_tick ran past its 30 s limit twice and was set aside (#608 dispatcher); a recurring job failing is live platform harm. Fix at the cause (R0: code does routine work).",
+   "group": "scheduled jobs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: team_tick finishes within its 30 s limit on the scheduler page and its last-ran time advances for 3 consecutive runs",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2105,
+   "verdict": "close",
+   "why": "A verify call's inability to judge is a state on #3 (its read couldn't see drawer content; the mirror code has all three parts), not a new ticket (Jason, 2026-12-16 ruling, #2035; R5 no new tooling)."
+  }
+ ]
+}

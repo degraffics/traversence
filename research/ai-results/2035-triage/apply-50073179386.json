@@ -1,0 +1,26 @@
+{
+ "key": "triage-2035-50073179386",
+ "ticket": 2035,
+ "review_move": 17062,
+ "groups": [],
+ "done": [],
+ "retire": [
+  {
+   "id": 2105,
+   "why": "PM triage (#2035): Close: A verify call's inability to judge is a state on #3 (its read couldn't see drawer content; the mirror code has all three parts), not a new ticket (Jason, 2026-12-16 ruling, #2035; R5 no new tooling)."
+  }
+ ],
+ "keep": [
+  2106
+ ],
+ "notes": [
+  {
+   "id": 2105,
+   "note": "PM triage (#2035): Close: A verify call's inability to judge is a state on #3 (its read couldn't see drawer content; the mirror code has all three parts), not a new ticket (Jason, 2026-12-16 ruling, #2035; R5 no new tooling). · spot-checked by the CTO: agreed (A verify call that could not judge is a state on the ticket it checked (#3), not the ticket's failure and not new work;…) · Undo: queue.py undo-review 2035 triage-2035-50073179386"
+  },
+  {
+   "id": 2106,
+   "note": "PM triage (#2035): Do: Real: scheduled job team_tick ran past its 30 s limit twice and was set aside (#608 dispatcher); a recurring job failing is live platform harm. Fix at the cause (R0: code does routine work). · group: scheduled jobs · P3 · scope: ok · Done when: missing: team_tick finishes within its 30 s limit on the scheduler page and its last-ran time advances for 3 consecutive runs · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50073179386"
+  }
+ ]
+}
