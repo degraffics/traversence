@@ -4,17 +4,6 @@
    "session": "PM task call (252-261216183504)",
    "id": 252,
    "record": {
-    "kind": "files",
-    "body": "read: releases/inbox zip (via git 271e97704^), deliveries/payments-oversell-once.json, site-audit/results/beforeafter/613.json, tools/money-review-tests/oversell.php; no file changed",
-    "role": "PM task call"
-   },
-   "n": 13968,
-   "at": "2026-12-16T18:36:55Z"
-  },
-  {
-   "session": "PM task call (252-261216183504)",
-   "id": 252,
-   "record": {
     "kind": "result",
     "body": "Zip adds KindCheckout::locked (GET_LOCK per business) around seat/date check and order insert, per-order pay lock, once-only rental return, card ledger row kept via same request_key. No price, charge, refund, payout or ledger rule changed. Before/after faq.php looks pass (57 views). I did not run oversell.php (needs MariaDB); the mirror was not available.",
     "role": "PM task call"
@@ -3999,7 +3988,14 @@
    "goal": "Net 15 / Net 30 credit terms on a client's account, granted by the Founder only, replacing \"invoice later\" and shown on the order",
    "n": 14367,
    "at": "2026-12-17T03:05:03Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49963665873, plan 000)",
+   "id": 19,
+   "done_when": "On live, only the Founder (Tier 5) can grant Net 15 or Net 30 to a client's account; every other role sees it greyed with the reason (Access::can); an order on terms shows its terms and due-by date and vendor/delivery don't wait for payment; the old invoice-later choice is replaced; test: tools/ order-terms test passes",
+   "n": 14368,
+   "at": "2026-12-17T03:05:05Z"
   }
  ],
- "last_n": 14367
+ "last_n": 14368
 }
