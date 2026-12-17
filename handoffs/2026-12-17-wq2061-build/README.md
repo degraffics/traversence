@@ -55,7 +55,7 @@ byte-checked. PR #2428 (760d0c2) in main. Proof still to see: the next PM run's 
 - Tests: `tools/deciding-pm-tests/questions_2061_db.php` 21/21; r3–r3g2, question-verdict.php, stall-route.php as on the live copy.
   Live 03:18 UTC, Sync 03:19 UTC, byte-checked. PR #2430 (b4f1676) in main.
 
-## r2c (sent): verdicts need evidence — `wq2061-r2c.zip`
+## r2c (Live): verdicts need evidence — `wq2061-r2c.zip`, release #646
 
 - Site: `DecidingPm::alreadyDone` on a delivery's "already ·" result, the older "refused · already done:", or the plan step's
   "PM plan (#2035): already done —": counted only with a commit, a file:line on the live mirror, a passing test or a live-read row and no
@@ -64,7 +64,9 @@ byte-checked. PR #2428 (760d0c2) in main. Proof still to see: the next PM run's 
 - Tools (on main with it): `triage.py ticket-result` gives each ticket its own status from the group's RESULT (already; failed for an
   unproven claim: "#149 … likely fixed"; partial, the rest appended to its Done when by `pm-run.yml`); `delivery()` never re-takes a counted
   claim; the plan and deliver briefs check for already-done first and state the rule; a triage "done" saying "likely" fails its check.
-- Tests: `claims_2061_db.php` 17/17, `test_triage.py` 20/20. PR #2432 (11bac1c) in main.
+- Tests: `claims_2061_db.php` 17/17, `test_triage.py` 20/20. PR #2432 (11bac1c) in main. Live 03:31 UTC, Sync 03:33 UTC, byte-checked.
+
+Hand-off point: r2a–r2c Live and synced, claims returned, #2061 given back at Building (r2d next).
 
 ## Next (r2 onward): what's left of #2061, each its own small release
 
