@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:30:48.930Z",
+ "at": "2026-12-17T22:32:54.643Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -48,6 +48,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-17T04:39:45Z"
+  },
+  {
+   "id": 2110,
+   "what": "Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
+   "owner": "system · Project Manager",
+   "tier": 5,
+   "offered_utc": "2026-12-17T20:15:20Z",
+   "at_utc": "2026-12-17T14:46:39Z"
   },
   {
    "id": 86,
@@ -9797,7 +9805,7 @@
    "fence": "backend",
    "shown": "implementation",
    "shown_stage": "Implementation",
-   "status": "Waiting on its verify",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10535,43 +10543,6 @@
    "late": false
   },
   {
-   "id": 2090,
-   "at_utc": "2026-12-17T12:29:37Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
-   "what": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
-   "was": "task",
-   "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Task #2090: The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site\nWhy: Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).\nGoal: Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader\nDone when: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "2026-12-17T12:29:41Z",
-   "expedited_why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report … generated from site actual data and available from session or site request'",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T20:45:17Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 2093,
    "at_utc": "2026-12-17T12:56:00Z",
    "gauge": "area:releases",
@@ -10833,9 +10804,9 @@
    "why": "Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "team-vet-standin-2110-r2.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
@@ -10845,7 +10816,7 @@
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
@@ -10854,7 +10825,7 @@
    "offered_utc": "2026-12-17T20:15:20Z",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11966,10 +11937,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17005,
-   "escalation": 213,
+   "agent": 17020,
+   "escalation": 215,
    "substitution": 632,
-   "person": 2585,
+   "person": 2587,
    "governance": 203
   },
   "agent_share": 0.953,
@@ -12080,10 +12051,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3696,
-    "escalation": 104,
+    "agent": 3711,
+    "escalation": 106,
     "substitution": 90,
-    "person": 1947,
+    "person": 1949,
     "governance": 47
    }
   ],
@@ -12157,7 +12128,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 805,
+    "person": 807,
     "governance": 20
    },
    {
@@ -12194,8 +12165,8 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14289,
-    "escalation": 139,
+    "agent": 14303,
+    "escalation": 141,
     "substitution": 419,
     "person": 986,
     "governance": 111
@@ -12274,7 +12245,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 545,
+    "agent": 546,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13069,7 +13040,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 751,
+    "person": 753,
     "governance": 10
    },
    {
@@ -13102,8 +13073,8 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2492,
-    "escalation": 87,
+    "agent": 2506,
+    "escalation": 89,
     "substitution": 64,
     "person": 651,
     "governance": 24
@@ -13174,7 +13145,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 524,
+    "agent": 525,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13383,8 +13354,8 @@
   "briefs_being_completed": 4,
   "building": 1,
   "implementation": 1,
-  "confirmation": 68,
+  "confirmation": 67,
   "stuck": 42,
-  "done": 972
+  "done": 973
  }
 }
