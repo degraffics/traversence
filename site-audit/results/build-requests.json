@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:15:35.232Z",
+ "at": "2026-12-17T22:18:23.772Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,6 +40,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T18:24:36Z"
+  },
+  {
+   "id": 2033,
+   "what": "BatchRun::CAP_USD is a hard-coded 50.0 (sync-app/lib/BatchRun.php:20; 0180's note, Jason 2026-12-03): the site refuses a batch once the month's batch spend passes 50 USD, below the Console's organization limit. Jason raised the Console's monthly spend limit to 109 USD on 2026-12-16 (80.05 spent, 12.92 paid credit + 15.89 promotional left) and asked 'how do we use the entire promotional credit up?'",
+   "owner": "system · Project Manager",
+   "tier": 5,
+   "offered_utc": "2026-12-17T19:45:20Z",
+   "at_utc": "2026-12-16T14:43:51Z"
   },
   {
    "id": 86,
@@ -2942,7 +2950,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "PM task call (139-261217220003)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -4895,7 +4903,7 @@
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
    "done_when": "A data migration is recorded as applied only after it runs. A test shows an unrun data migration is run, not cleared. #366's Tier 4 review is recorded.",
-   "session": "PM task call (697-261217221501)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 697-261217035810 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -5607,7 +5615,7 @@
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "done_when": "A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.",
-   "session": "PM task call (722-261217221506)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7517,7 +7525,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A release reads Live, byte-checked within a couple of minutes of its Sync commit; tickPace's test puts a drifted line back; releases-pull.php runs the release watch.",
-   "session": "PM task call (996-261217221504)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 996-261212000514 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -9765,9 +9773,9 @@
    "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "batch-limit-2033-r2.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 5,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
    "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; the newest rows of the ai_batches table show batches sent past 50 USD of month spend, with no submit past the Console limit less the site's AI (its spend or its 40 USD cap); batchrun_run_test passes (a Batch spend-limit refusal sets one hold line, not repeated incidents); batchrun_test passes and the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; batch_feeder_test passes; the newest rows of the ai_batches table show the Batch feeder's submits since the release (drafts of ready Building tickets and Planning tickets' scope calls by the Batch lane), each batch's end followed by the next, while the promotional balance lasts, and #2033 carries one 'Batch first' line, then one hold line when the promotional balance reads $0.00",
@@ -9778,7 +9786,7 @@
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 2033-261217220002 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-16T14:46:40Z",
    "expedited_why": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
@@ -9789,7 +9797,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -9976,10 +9984,10 @@
    "release": "",
    "ticket": "work",
    "stage": "planning",
-   "tier": null,
+   "tier": 5,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (2051-261217214505)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9998,7 +10006,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Waiting on approval",
    "late": false
   },
   {
@@ -10543,7 +10551,7 @@
    "tier": null,
    "build_brief": "Task #2090: The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site\nWhy: Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).\nGoal: Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader\nDone when: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "PM task call (2090-261217214503)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11275,11 +11283,11 @@
    "owner": "system · Project Manager",
    "release": "ai-cap-hold-2144.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/ai shows 'What the site spends on AI, feature by feature'; ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line); ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit); the cap and its reset date are recorded on this ticket by the CFO",
-   "session": "",
+   "session": "PM task call (2144-261217221736)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11288,17 +11296,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Still missing: its verifier can't read this clause of its Done when: \"the cap and its reset date are recorded on this ticket by the CFO\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"),",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2144 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11372,6 +11374,39 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2148,
+   "at_utc": "2026-12-17T22:15:43Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Decide: Run the 3-way sync: release #611 is live and GitHub refused the site's request",
+   "what": "Decide: Run the 3-way sync: release #611 is live and GitHub refused the site's request",
+   "was": "task",
+   "why": "The Project Manager asks the Founder to approve task #2051 (Tier 5, decisions/0182 Settled 3): Release #611 (Search, part 1 (#747, decisions/0181 gate 6): only the pages that should be inde) went live 18:30 UTC; the site asked for the 3-way sync and GitHub said 403: Resource not accessible by personal access token. Start it (https://github.com",
+   "source": "the Project Manager (approval of task #2051)",
+   "owner": "",
+   "release": "",
+   "ticket": "resolution",
+   "stage": "brief",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Resolution · Brief",
+   "status": "Brief being written",
+   "late": false
   }
  ],
  "corrections": {
@@ -11406,11 +11441,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 30,
-    "new_since_last_audit": 30,
+    "total": 31,
+    "new_since_last_audit": 31,
     "trend": "new",
     "by": {
-     "TaskCall": 21,
+     "TaskCall": 22,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11698,7 +11733,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 159,
+   "TaskCall": 160,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11822,8 +11857,14 @@
    }
   ],
   "untyped": {
-   "count": 404,
+   "count": 405,
    "last_day": [
+    {
+     "record": 34175,
+     "ticket": 139,
+     "kind": "outcome",
+     "words": "Task call 139-261217220003: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
     {
      "record": 34162,
      "ticket": 1031,
@@ -11937,18 +11978,12 @@
      "ticket": 194,
      "kind": "outcome",
      "words": "Task call 194-261217211509: failed · the machinery: usage-stopped (Claude's usage or rate limit stopped the session bef…"
-    },
-    {
-     "record": 33933,
-     "ticket": 1199,
-     "kind": "outcome",
-     "words": "Task call 1199-261217211504: failed · the machinery: usage-stopped (Claude's usage or rate limit stopped the session be…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (30): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (31): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -11974,10 +12009,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16937,
-   "escalation": 206,
+   "agent": 16962,
+   "escalation": 207,
    "substitution": 630,
-   "person": 2584,
+   "person": 2585,
    "governance": 203
   },
   "agent_share": 0.953,
@@ -12088,10 +12123,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3628,
-    "escalation": 97,
+    "agent": 3653,
+    "escalation": 98,
     "substitution": 88,
-    "person": 1946,
+    "person": 1947,
     "governance": 47
    }
   ],
@@ -12202,10 +12237,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14247,
-    "escalation": 132,
+    "agent": 14270,
+    "escalation": 133,
     "substitution": 418,
-    "person": 985,
+    "person": 986,
     "governance": 111
    },
    {
@@ -12282,7 +12317,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 536,
+    "agent": 538,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13110,10 +13145,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2450,
-    "escalation": 80,
+    "agent": 2473,
+    "escalation": 81,
     "substitution": 63,
-    "person": 650,
+    "person": 651,
     "governance": 24
    },
    {
@@ -13182,7 +13217,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 515,
+    "agent": 517,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13388,10 +13423,10 @@
  "sections": {
   "needs": 0,
   "planning": 183,
-  "briefs_being_completed": 3,
+  "briefs_being_completed": 4,
   "building": 1,
   "implementation": 0,
-  "confirmation": 68,
+  "confirmation": 69,
   "stuck": 40,
   "done": 971
  }
