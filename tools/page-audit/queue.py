@@ -20,6 +20,8 @@ No release per move. New work is a ticket first.
                                                                         # Founder's recorded direction, cited (who and where: a queue move, a decision or
                                                                         # its date); none clears it (its Undo). The order only: no gate or review is skipped
     python3 tools/page-audit/queue.py goal    <id> "<its goal>"          # its goal, e.g. its Launch Checklist item (#185, #194)
+                                                                        # #2067 r6: past Planning the terms are locked (decisions/0183 §2): goal, done-when
+                                                                        # and plan --scope rewrite a written one only with --why "<what changed and why>"
     python3 tools/page-audit/queue.py done-when <id> "<clause>; <clause>" [--live-only "why"] [--adds "tools/<area>-tests/<file>"]   # its Done when; at least one clause the staging
                                                                         # gate checks: "/admin/<module>/<section> shows '<words>'" or "<name>-test passes"
                                                                         # (decisions/0183 §2; #2067 r2g), else --live-only says why only live shows it
@@ -371,6 +373,10 @@ def move_of(a):
         if a.stage not in STAGES:
             raise SystemExit('A stage is one of: ' + ', '.join(STAGES))
         m['stage'] = a.stage
+    if a.cmd in ('goal', 'done-when', 'plan') and (getattr(a, 'why', '') or '').strip():
+        # #2067 r6 (decisions/0183 §2: the terms lock at the Plan gate's exit): past Planning a rewrite of a written goal, Done when or
+        # scope applies only with its why, recorded on the ticket as its new plan (GaugeTasks::termsLock); without one the site refuses it
+        m['terms_why'] = ' '.join(a.why.split())[:400]
     if a.note:
         m['note'] = a.note[:400]
     return m
