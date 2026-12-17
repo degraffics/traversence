@@ -1,9 +1,106 @@
 {
  "release": "717",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T20:12:04.903Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: /admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (executive, /admin/config/team, desktop)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/team",
+   "size": "desktop",
+   "what": "/admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page",
+   "before": "",
+   "after": "\"Passed\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/team",
+   "size": "phone",
+   "what": "/admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page",
+   "before": "",
+   "after": "\"Passed\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
+ "done_when": [
+  {
+   "what": "/admin/config/team shows 'Passed' under Test ticket for each role made active",
+   "page": "/admin/config/team",
+   "shows": "Passed",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "/admin/config/team shows no role on standby",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "each role whose test failed has its own ticket with the failure",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the count active / failed / why is recorded on this ticket",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "/admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (/admin/config/team, desktop)",
+  "/admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (/admin/config/team, phone)"
+ ],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 107,
- "run": "https://github.com/degraffics/traversence/actions/runs/50145362155",
- "signins_failed": {}
+ "seconds": 320,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50146563425",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/team",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/717/admin-config-team-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/717/admin-config-team-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/team",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/717/admin-config-team-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/717/admin-config-team-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/717/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/717/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/717/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/717/faq-php-390-after.jpg"
+  }
+ ]
 }
