@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5jJQ62XvMtjGv4YzKG)",
    "id": 2035,
    "record": {
-    "kind": "decision",
-    "body": "Release 2 decision (R38): a delivered ticket's staging reviews (as agentGate finds them due) and its verify after Live and the byte check start on those events as task calls (TaskCall::pmDelivers), not as jobs waiting inside the run: a job waiting for Live would be a timer.",
-    "role": "builder"
-   },
-   "n": 13866,
-   "at": "2026-12-16T17:04:49Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jJQ62XvMtjGv4YzKG)",
-   "id": 2035,
-   "record": {
     "kind": "end",
     "body": "Release 2 live: #608 (deciding-pm-2035-r2.zip), Live 17:01 UTC, Sync 17:03 UTC, 6 of 6 files byte-match; docs in main (cdebb6049, 06d453b78). pm-run mode deliver ready; its first run not started here (the dispatch waits for an OK in this session's permission prompt): Run workflow, mode deliver, groups 1. Next: handoffs/2026-12-16-wq2035-build/README.md, Release 3 (#2031 guard-as-state, the plan step for Do tickets missing scope, the Batch lane for pm-run's judging calls). Cost: one builder session, about 160k tokens of context on the plan's usage; no API spend.",
     "role": "builder"
@@ -3964,7 +3953,18 @@
    },
    "n": 14265,
    "at": "2026-12-17T02:03:31Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49956065218)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 49956065218 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 14266,
+   "at": "2026-12-17T02:04:36Z"
   }
  ],
- "last_n": 14265
+ "last_n": 14266
 }
