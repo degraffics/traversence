@@ -146,6 +146,8 @@ jobs:
       - id: g
         name: The Do groups ready to deliver
         if: steps.cap.outputs.ok == '1' && env.MODE == 'deliver'
+        env:
+          GH_TOKEN: ${{ github.token }}   # #2067 r2e-c: a claim's holder run read on GitHub (checkout.holder); unreadable, an ended run's claim held 6 tickets (run 49994301902)
         # #2061 r2e: main's moves say who took a ticket since the read (a session, another run); acts.json: the PM's one-time moves
         run: python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --plans plans --max "$GROUPS" --tickets "$TICKETS" --moves releases/queue-moves.json --run "${{ github.run_id }}" --acts acts.json | tee -a "$GITHUB_OUTPUT"
       - name: The PM's one-time moves (watched conditions, review routes, one escalation of a repeat), #2061 r2e
