@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T15:45:52.005Z",
+ "at": "2026-12-17T16:01:18.639Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1285,7 +1285,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2449,7 +2449,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -3372,7 +3372,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: no sideways scroll, cards keep 3px edge margin, brand check/info/x SVG icons, no em…, a design review from the Simplicity Guardian (15), a new mockup with the changes the Editorial Director (12) asked for: Voice: drop internal jargon in staff-facing lines: 'rules f",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3689,7 +3689,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Components, brand CSS, 1280/390 and the empty/failure/recovery states are drawn and keep R17/R23/R24 (SVG icons, edge-t…, a new mockup with the changes the Simplicity Guardian (15) asked for: Remove the blue info note 'Banking and licences work now... start about Dec 17' from the Founder EMPTY state:",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3793,7 +3793,7 @@
    "build_brief": "Tools-only ticket (no site file). Draft's question (has the CTO tier accepted the six rules?): that is the CTO's decision, recorded on the ticket citing the 0180 line changed or none; the apply carries only accepted rules, each a named constant, and 0180's wording stays the CTO's decision note.\ntools/batch/batch.py::build: refuse a job whose max_tokens exceeds its kind's budget (sized output budgets); refuse a code-writing kind (analysis not code); warn when model is not claude-haiku-5-5 and no haiku_reason is given (Haiku first); refuse a ticket+job id already in the .map.json beside the jobs file (one pass; a same-file guard only, said in the docstring).\ntools/batch/batch.py::submit_moves: state the 48h apply-or-discard deadline in the start record.\ntools/batch/batch.py::fetch_moves: flag results ended over 48h ago as discard in the result record.\nJust in time is not enforceable in code: noted in the docstring. Limits stay named constants until Thresholds can be read from Python.\nTest: new tools/batch/test_batch_rules.py covers each refusal, the Haiku warning, the 48h deadline and discard flag; existing test_batch_*.py must still pass.",
    "done_when": "The CTO's tier has accepted or rejected each of the six batch rules in 0180 (recorded on the ticket, citing the ADR line changed or none); if accepted, 0180's batch section states them and tools/batch/batch.py enforces them (or notes it does not).",
    "session": "",
-   "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (259-261216154518) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -4229,7 +4229,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs, all 7 states. Change: (1) State 1 says Open 3 but the third goal (crawler, 0164) shows no pr…, a new mockup with the changes the Editor (26) asked for: Change: '1 new tickets' to '1 new ticket'; 'Age: new' column reads as meaningless, show a date or drop; State 4 evidenc…, ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4268,7 +4268,7 @@
    "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
    "session": "",
-   "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (628-261216154510) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 628-261217110419 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
@@ -4410,7 +4410,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4448,7 +4448,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4615,7 +4615,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6), a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand tokens, 30px SVG icons, cards edge to edge at 390, no sideways scroll: good. …, a new mockup with th",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5162,7 +5162,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5228,7 +5228,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: 1) Literal '<region>' in the guide-2 title, list row and FAQ question: use the real label wording shown to buyers (e.g.…, design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5266,7 +5266,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280/390, all states drawn, no sideways scroll, brand colours. Changes: (1) icons only on state 1 buttons; give…, a new mockup with the changes the Editorial Director (12) asked for: Voice is plain and calm. Change state 3 'Something went wrong. Try again.' to say what happened to the report,",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5382,7 +5382,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 against the brand CSS, components, states A-G3. Good: edge-to-edge cards at 390, brand SVG icons, …, a design review from the Guest advocate (A1), a design review from the Business owner advocate, a new mockup with the changes the Staff Views advocate (A12) asked for: Staff view ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5469,7 +5469,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5603,7 +5603,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5641,7 +5641,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5714,7 +5714,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5787,7 +5787,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5853,7 +5853,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 5: a Founder ruling first (decisions/0180 §3)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6177,7 +6177,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6267,7 +6267,7 @@
    "tier": 4,
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
    "done_when": "On live, N wrong sign-in passwords for one email, or from one address, get a refused (429) answer with a retry time, and the right password is refused until the lockout ends; N wrong current-password tries on change-password.php are refused the same way, and request-change.php shares that count; wrong guest codes at listing/api/leave.php are refused after N tries, and a resend (ListingMessages::resendConfirm) inside the cooldown is refused with the wait shown; N, the lockout minutes and the cooldown seconds are Thresholds settings read by AuthThrottle (none only in code), the refusals say how to go on (R26); tests prove repeated failures are refused and a success clears the count; a re-check of login.php:14,27-31, change-password.php:24-28, request-change.php:29-34 and leave.php:46,48,57 finds each defect gone; live, synced and byte-checked",
-   "session": "",
+   "session": "PM task call (755-261217160003)",
    "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
    "help": [
     "Help request: task call 755-261217043421 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6434,7 +6434,7 @@
    "tier": null,
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
    "done_when": "A send.py refusal only because another pending release holds the same file ends the apply call as 'waiting on release <zip>': not counted toward the 2-failure escalation, no help request; the call starts again on that release's Live event; tests cover both.",
-   "session": "",
+   "session": "PM task call (822-261217160007)",
    "returned": "",
    "help": [
     "Help request: task call 822-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -6479,7 +6479,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6517,7 +6517,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Tribal nations' land and sensitive sites (0066), so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6602,7 +6602,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 17, 2:15 PM UTC · last started Dec 17, 2:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5723. Opened by the system; it clo",
+   "why": "It stays down: open since Dec 17, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 17, 3:15 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5767. Opened by the system; i",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -6621,7 +6621,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Change: (1) the disabled 'Check and start again' in state 4 is at .45 opacity, below readable contrast: raise it to at …, a new mockup with the changes the Staff Views advocate (A12) asked for: Change: (1) the 24-bar strip is colour-only with the meaning only in a hover title (no hover on a phone): add a visible…, design appro",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6645,7 +6645,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 17, 1:15 PM UTC · last started Dec 17, 1:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5747. Opened by the system; it closes b",
+   "why": "It stays down: open since Dec 17, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 17, 3:15 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5769. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -6699,7 +6699,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Reword 'Failure: after Start' line: '1,240 wait: its task is off, so nothing fills it' to '1,240 listings are waiting f…, design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6761,7 +6761,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Each Work queue row shows level, Late, Stalled and special request as chips (not in the status word); Filters has Level and Status values whose counts match the rows; a Stalled count on the toolbar filters in one tap; 1280 and 390 pass the Design reviewer with no sideways scroll; tested in tools/queue-truth-tests; live and synced (release #492 per handoffs/queue-truth-609/README.md).",
-   "session": "PM task call (866-261217153008)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 866-261217064536 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7383,7 +7383,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7556,7 +7556,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1,",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -7860,7 +7860,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7928,7 +7928,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1158): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found 0108 (Sales & Growth: the merchant funnel, AI Assist credits, OCR, promotions, plans and onboarding), decisions/0108-sales-and-growth.md; \"I'm on the T",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8022,7 +8022,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1161): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the Traversence team. What is the before-and-after check?\", faq.md#i-m-on-the-tra",
+   "hold": "",
    "design_due": [
     {
      "role": "project-manager",
@@ -8058,7 +8058,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: Where do you see it: which page or record? What should happen instead of what you see now? The ADR manager's check (asked on ticket #1162): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found 0182 (The system runs the work; the PM is in full command and calls sessions for tasks), decisions/0182-the-system-runs-the-work-pm-in-fu",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8090,7 +8090,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1163): Tier 4, it touches Deleting or reshaping major data: the ADR manager checks it (the site found 0085 (Continue with Google; the cr",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8488,7 +8488,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -8520,7 +8520,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8624,7 +8624,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked brand colours, icons (SVG, no emoji), all five states, 1280 and 390. Change: at 390 the alarm cards sit inset i…, design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8958,7 +8958,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: The ADR manager's check (asked on ticket #1321): a Founder ruling (Tier 5): the ADR manager checks it. · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -8971,7 +8971,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 17, 3:10 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5757. Opened by the system; it cl",
+   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 17, 3:10 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5757. Opened by the system; it closes ",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9003,7 +9003,7 @@
    "item": "Alarm: Quiet hours: held email keeps flapping",
    "what": "Alarm: Quiet hours: held email keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Quiet hours: held email is late (due Dec 17, 3:10 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5758. Opened by the system; it",
+   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Quiet hours: held email is late (due Dec 17, 3:10 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5758. Opened by the system; it clos",
    "source": "The system: an alarm (joblate:notify_release)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9041,7 +9041,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 17, 1:30 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5739. Opened by the system; it closes by its",
+   "why": "It stays down: open since Dec 17, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 17, 3:45 PM UTC · last started Dec 17, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5766. Opened by the system; it closes b",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9060,7 +9060,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9079,7 +9079,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 17, 1:30 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5746. Opened by the system; it closes by itself",
+   "why": "It stays down: open since Dec 17, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 17, 3:45 PM UTC · last started Dec 17, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5768. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9111,7 +9111,7 @@
    "item": "Alarm: Work order reminders keeps flapping",
    "what": "Alarm: Work order reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Work order reminders is late (due Dec 17, 1:30 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5749. Opened by the system; it closes ",
+   "why": "It stays down: open since Dec 17, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 17, 3:45 PM UTC · last started Dec 17, 2:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5770. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:work_orders_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9149,7 +9149,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 17, 1:31 PM UTC · last started Dec 17, 1:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5734. Opened by the system; it closes by i",
+   "why": "It stays down: open since Dec 17, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 17, 3:46 PM UTC · last started Dec 17, 3:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5765. Opened by the system; it close",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9157,7 +9157,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause: batch_tick is class fast (45s kill, 2 strikes then set aside) but BatchRun::raw uses a 120s curl timeout and tick() makes up to 20 calls, so one slow call overruns and the job shows late. Thresholds.php: add GATES keys batch_look_timeout (number, default 30, 5-45, seconds; a look or fetch call must end inside the 45s kill) and batch_tick_budget (number, default 35, 10-44, seconds; the tick stops taking rows past it); defaults ruled by Tier 4; read with Thresholds::get (tick has a PDO). BatchRun.php: raw takes a per-call timeout (look/answers use batch_look_timeout, submit keeps 120); a look timeout is a reach failure handled by trouble() (backoff). tick(): monotonic start (hrtime), stop taking new rows once batch_tick_budget used, rows left stay due and are taken next minute (claim guards overlaps), LIMIT 10 stays. Dispatcher.php needs no change (class stays fast). Test: apply session adds tools/batch-tests/test_batch_tick_budget.py (budget stop, per-call timeout, thresholds keys present). Follow-up: none.",
-   "done_when": "batch_tick is no longer late on https://traversence.com/admin/config/control#cb-alarm-4476 and stays clear for a day (raised fewer than control_fix_tries = 3 times), so the alarm clears and this ticket closes by itself (decisions/0171 §5 note 2026-12-09).",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
    "session": "",
    "returned": "",
    "help": [],
@@ -9435,7 +9435,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 3:05 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 3:35 PM UTC · last started Dec 17, 3:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it close",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10519,7 +10519,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10579,7 +10579,7 @@
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:37Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'yes, but do it under the cheapest method possible and using our system'",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10615,7 +10615,7 @@
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11245,7 +11245,7 @@
    }
   ],
   "untyped": {
-   "count": 366,
+   "count": 361,
    "last_day": [
     {
      "record": 31869,
@@ -11397,7 +11397,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15707,
+   "agent": 15735,
    "escalation": 153,
    "substitution": 604,
    "person": 2061,
@@ -11511,7 +11511,7 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2398,
+    "agent": 2426,
     "escalation": 44,
     "substitution": 62,
     "person": 1423,
@@ -11545,7 +11545,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 27,
+    "agent": 28,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11553,7 +11553,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11625,7 +11625,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13496,
+    "agent": 13507,
     "escalation": 79,
     "substitution": 398,
     "person": 723,
@@ -11689,7 +11689,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 230,
+    "agent": 241,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11705,7 +11705,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 339,
+    "agent": 343,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12461,7 +12461,7 @@
    {
     "day": "2026-12-17",
     "role": "Chief Information Officer",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12470,7 +12470,7 @@
    {
     "day": "2026-12-17",
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12524,7 +12524,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1699,
+    "agent": 1710,
     "escalation": 27,
     "substitution": 43,
     "person": 389,
@@ -12587,7 +12587,7 @@
    {
     "day": "2026-12-17",
     "role": "result vs time (#2067)",
-    "agent": 230,
+    "agent": 241,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12596,7 +12596,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 318,
+    "agent": 322,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
