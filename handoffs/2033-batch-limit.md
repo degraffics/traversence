@@ -42,3 +42,40 @@ failed because none of it was built (an earlier pm-run built an r2 and never sen
 - A test whose default path is an old build folder (`batchrun_run_test.php` → #286's build) goes stale silently: tests default to the live
   mirror.
 - Migrations never sync, so a test reading one from the mirror fails forever; read it from the build folder that shipped it.
+
+# r3: the Batch feeder, Done when item h (2026-12-17)
+
+Release `batch-limit-2033-r3.zip` (#731, PR #2591; builder session_01CXLi5hKMKoTEbV3FgBwFXK). Built on Sync 22:17 UTC. Live at 22:42 UTC;
+Sync 2ff11ff (22:44 UTC) byte-matches all 7 files.
+
+- `app/lib/BatchFeeder.php`: `why()` is '' while the promotional balance is above 0 (`ApiBalance::report` promo_left), the Batch API has
+  no hold, the key is set and the month leaves $2 under `BatchRun::limitUsd`. Otherwise it gives ONE hold line, said once on #2033
+  (`search_index_state` `batch_feeder_line`). `first($kind)` covers scope, approve and draft.
+- Batch first: `TaskCall::flow` sends scope and approve (UsageMeter::BATCH_KINDS) to the Batch lane even when the plan pool is free.
+  `TeamRunner::draftBatch` skips `fastDraft` while it's first, so the site's AI pool (#2144) is never drawn.
+- Events, not timers (R38): `BatchRun::tick` calls `BatchFeeder::feed` after each finished batch. It feeds a ready Building ticket's
+  draft (`TeamRunner::onPlan`), else a Planning ticket whose gate misses its scope (`TaskCall::start` scope), with at most 3 out.
+  `QueueDispatch::drain` is the backstop when the lane is idle.
+- `DecidingPm::capacity` (health.php) carries `batch_first` and `batch_first_why`. pm-run's `triage.py route()` (`batch_first`) and
+  `pm-run.yml`'s triage lane take the Batch lane while it's on (#2030's classification).
+- Where it lives: the site, not pm-run. Under decisions/0180's note the batch path reserves and settles in BatchRun; under 0183 note 8
+  the two pools are read apart; a pm-run step is itself a plan call.
+- Not built: verify stays a session step because it needs live reads, even though the CEO's message listed verify briefs.
+- Tests: `tools/batch-tests/batch_feeder_test.php` passes 21/21 and fails on the copy before r3. `tools/pm-run/test_batch_first_2033.py`
+  passes 6/6. batchrun_limit, run and test are unchanged. The e2e chain is 34/36 with and without the zip, the same as before.
+- Done when rewritten (move 18380): items e, f, g and h are now readable by the verifier (#2067 r6b): `ai_batches`' newest rows and named tests.
+
+## What the system learned
+- A Done when item that names behaviour ("runs continuously") but no code path is reported Done unbuilt. The verifier couldn't read it,
+  so Done went in on a partial verify (move 18212). The Plan gate's readable clauses (#2067 r6b) now catch this; item h is one of them.
+- Reopening a Done ticket has one path: `queue.py pm <id> reopen`, on a Tier 4 "changes" verdict newer than the last reopen.
+  - A plain stage move refuses any ticket with `cleared_at` set (`GaugeTasks::move`).
+  - `pm <id> unconfirm` undoes only the deciding PM's own close.
+  - Two moves (18286, 18322) silently did nothing before this was found. Candidate check: queue.py refuses a stage move on a Done
+    ticket and names the reopen path.
+- A delivery record closed by hand (`live_in` says withdrawn) but left at status "pending" blocks every later zip with its files
+  (guard-as-state-2035-r3b2, for 30 hours). Closing a record should set its status, which `deliveries.py` should do.
+- A claim made after mine on the same file, for another release, blocks my send: zips carry whole files. An expedited release
+  needed a session-manager ruling to clear it (move 18518). Claims on the same file for different releases should name their order.
+- The e2e chain test needs MariaDB. A cloud session without it can't send a pipeline release until it installs one (apt
+  mariadb-server; root user, lv_main).
