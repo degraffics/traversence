@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:55:12.312Z",
+ "at": "2026-12-17T23:57:19.273Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -11039,9 +11039,11 @@
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/ai shows 'What the site spends on AI, feature by feature'; ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line); ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit); the cap and its reset date are recorded on this ticket by the CFO",
-   "session": "PM task call (2144-261217234537)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 2144-261217234537 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
@@ -11088,6 +11090,45 @@
    "shown": "planning",
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
+   "late": false
+  },
+  {
+   "id": 2157,
+   "at_utc": "2026-12-17T23:56:51Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Admin → Crawler → Review (/admin/crawler-review.php) takes about 40 s to open, so the release check times out on it at 390",
+   "what": "Admin → Crawler → Review (/admin/crawler-review.php) takes about 40 s to open, so the release check times out on it at 390",
+   "was": "task",
+   "why": "Live read 50186616565 (23:51 UTC, test Executive): /admin/crawler-review.php took ~40 s at 1280 (23:51:03→23:51:43) and ~44 s at 390 (→23:52:27), while every other admin page in the same run opened in 5–11 s. The release check's page.goto limit is 45 s, so on staging (slower) it times out at 390: it withdrew #2110 r3 twice (#732, #735; after looks 50178529591, 50184445281), though r3 loads nothing",
+   "source": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy), in Create new ticket, 2026-12-17 23:56 UTC · Create new ticket, draft #22",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "Admin → Crawler → Review (/admin/crawler-review.php) takes about 40 s to open, so the release check times out on it at 390: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2157 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -11516,8 +11557,20 @@
    }
   ],
   "untyped": {
-   "count": 393,
+   "count": 395,
    "last_day": [
+    {
+     "record": 34710,
+     "ticket": 2144,
+     "kind": "incident",
+     "words": "0182: PM task call (2144-261217234537) · task #2144 · 2026-12-17 23:55 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 34709,
+     "ticket": 2144,
+     "kind": "outcome",
+     "words": "Task call 2144-261217234537: failed · the CFO's record of the cap and its reset date isn't on #2144; the page and both …"
+    },
     {
      "record": 34620,
      "ticket": 603,
@@ -11625,18 +11678,6 @@
      "ticket": 2110,
      "kind": "outcome",
      "words": "Task call 2110-261217220016: failed · not yet observable: waits on team_audit_tick (The Team's daily audit) nightly ful…"
-    },
-    {
-     "record": 34110,
-     "ticket": 2059,
-     "kind": "outcome",
-     "words": "Task call 2059-261217220009: done · #2059 is already done: release #614 withdrew after its staging check failed, and it…"
-    },
-    {
-     "record": 34099,
-     "ticket": 905,
-     "kind": "incident",
-     "words": "0182: ticket #905 · task #905 · 2026-12-17 22:02 UTC · A fetched batch answer (Dec 17, 19:45 UTC) not applied: no files…"
     }
    ]
   },
@@ -11668,10 +11709,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17221,
-   "escalation": 233,
+   "agent": 17226,
+   "escalation": 234,
    "substitution": 632,
-   "person": 2711,
+   "person": 2714,
    "governance": 203
   },
   "agent_share": 0.952,
@@ -11782,17 +11823,17 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3912,
-    "escalation": 124,
+    "agent": 3917,
+    "escalation": 125,
     "substitution": 90,
-    "person": 2073,
+    "person": 2076,
     "governance": 47
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11816,7 +11857,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 31,
+    "agent": 32,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11824,7 +11865,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11859,7 +11900,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 864,
+    "person": 866,
     "governance": 20
    },
    {
@@ -11896,8 +11937,8 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14419,
-    "escalation": 159,
+    "agent": 14421,
+    "escalation": 160,
     "substitution": 419,
     "person": 1039,
     "governance": 111
@@ -11907,7 +11948,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 80,
-    "person": 321,
+    "person": 322,
     "governance": 25
    },
    {
@@ -12714,7 +12755,7 @@
    {
     "day": "2026-12-17",
     "role": "ADR check",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12741,7 +12782,7 @@
    {
     "day": "2026-12-17",
     "role": "Chief Information Officer",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12750,7 +12791,7 @@
    {
     "day": "2026-12-17",
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12771,7 +12812,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 810,
+    "person": 812,
     "governance": 10
    },
    {
@@ -12804,8 +12845,8 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2622,
-    "escalation": 107,
+    "agent": 2624,
+    "escalation": 108,
     "substitution": 64,
     "person": 704,
     "governance": 24
@@ -12816,7 +12857,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 12,
-    "person": 241,
+    "person": 242,
     "governance": 3
    },
    {
@@ -13081,7 +13122,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 169,
+  "planning": 170,
   "briefs_being_completed": 3,
   "building": 4,
   "implementation": 0,
