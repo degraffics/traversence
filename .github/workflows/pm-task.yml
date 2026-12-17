@@ -15,11 +15,39 @@ jobs:
     # work any more"): every call runs. The job stays so task.needs keeps its shape; releases/proving-set.json is kept on record, unread.
     # Undo: put back this job's earlier step from git history (git log -p .github/workflows/pm-task.yml).
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # r6g: a skipped call's outcome is a queue record
     outputs:
       ok: ${{ steps.g.outputs.ok }}
     steps:
+      # #2067 r6g (the CEO/PM's throughput finding, move 18748): a call that only repeats itself isn't run: a verify whose ticket was typed
+      # verify-unread twice on the same page (#139, #2144), a scope/collect/approve call whose question already has its answer (#99, #151).
+      # tools/pm-task/gate.py reads the ticket's History from the queue read; one it can't read lets the call run. The skipped call ends
+      # "asked" with the gap and its owner (neither a failure nor a help request). Undo: this step back to `echo "ok=true"`.
+      - uses: actions/checkout@v6
       - id: g
-        run: echo "ok=true" >> "$GITHUB_OUTPUT"
+        env:
+          TICKET: ${{ github.event.client_payload.ticket }}
+          KIND: ${{ github.event.client_payload.kind }}
+          CALL: ${{ github.event.client_payload.call }}
+          AS: ${{ github.event.client_payload.as }}
+          QUEUE_AS: ${{ github.event.client_payload.as }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
+          code=$(curl -sS --max-time 60 -A 'traversence-pm-task' -H "Authorization: Bearer $HEALTH_TOKEN" https://traversence.com/api/queue-read.php -o queue.json -w '%{http_code}' || true)
+          [ "$code" = "200" ] || { echo "::warning::the gate couldn't read the queue (HTTP $code): the call runs"; exit 0; }
+          GITHUB_OUTPUT=gate.out python3 tools/pm-task/gate.py decide queue.json
+          if grep -q '^ok=false' gate.out; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            line=$(grep '^line=' gate.out | cut -d= -f2-)
+            git config user.name "pm-task"; git config user.email "pm-task@users.noreply.github.com"
+            python3 tools/page-audit/queue.py record "$TICKET" outcome --as "$AS" --note "Task call $CALL: asked · $line" || true
+            echo "::notice::call $CALL isn't run: $line"
+          fi
   task:
     needs: gate
     if: needs.gate.outputs.ok == 'true'
