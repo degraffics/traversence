@@ -1,82 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49957651922, plan 000)",
-   "id": 3,
-   "goal": "Staff who acknowledge an alarm see 'Seen by <name>, <time>' as its state line with an Undo, on every alarm kind, so a mistaken acknowledgement can be taken back (decisions/0171 \u00a77, R23)",
-   "n": 14286,
-   "at": "2026-12-17T02:22:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49957651922, plan 000)",
-   "id": 3,
-   "done_when": "on live /admin control board, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "n": 14287,
-   "at": "2026-12-17T02:22:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49957651922, plan 000)",
-   "id": 3,
-   "scope": "app/admin/control-console.php app/admin/module-cards.php app/lib/Pulse.php app/lib/ControlAlarms.php website/admin/api.php",
-   "n": 14288,
-   "at": "2026-12-17T02:22:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49957651922, plan 000)",
-   "id": 3,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when and scope; decisions/0171 \u00a77 (Done = acknowledged, Undo reopens) and R23; live code shows unack exists (ControlAlarms::unack, api.php, Pulse::mark) but control-console.php:678 omits Undo for whole-workflow trips, the gap to close",
-    "role": "project-manager"
-   },
-   "n": 14289,
-   "at": "2026-12-17T02:22:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49957651922, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49957651922 plan 000 (#3): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
-    "role": ""
-   },
-   "n": 14290,
-   "at": "2026-12-17T02:22:17Z"
-  },
-  {
-   "session": "Builder (pm-run 49957651922, group 000)",
-   "id": 118,
-   "record": {
-    "kind": "question",
-    "body": "No build can make #118's Done when true: it is a dated event (go/no-go passed Thu Dec 31, 2026 against the six gates of decisions/0181), and its In scope is not written. Needed: the CEO/Tier 4 executives to run the Dec 31 go/no-go, and the PM to split any gate still open into its own ticket with a written scope.",
-    "role": "Builder"
-   },
-   "n": 14291,
-   "at": "2026-12-17T02:22:19Z"
-  },
-  {
-   "session": "Builder (pm-run 49957651922, group 000)",
-   "id": 118,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49957651922: question \u00b7 #118 can't be built as a release. Its Done when is the Dec 31, 2026 go/no-go against the six gates, which is a dated event, and its scope isn't written. The executives need to run the go/no-go, and the PM needs to ticket each open gate with a written scope. \u00b7 cost $0.08 (the builder's call, for the group #118). https://github.com/degraffics/traversence/actions/runs/49957651922",
-    "role": "Builder"
-   },
-   "n": 14292,
-   "at": "2026-12-17T02:22:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49957651922)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49957651922 group 000 (#118): question \u00b7 #118 can't be built as a release. Its Done when is the Dec 31, 2026 go/no-go against the six gates, which is a dated event, and its scope isn't written. The executives need to run the go/no-go, and the PM needs to ticket each open gate with a written scope.; cost $0.08",
-    "role": "Project Manager"
-   },
-   "n": 14293,
-   "at": "2026-12-17T02:22:26Z"
-  },
-  {
    "session": "Project Manager (pm-run 49957651922)",
    "id": 2035,
    "record": {
@@ -10653,7 +10577,18 @@
    },
    "n": 15325,
    "at": "2026-12-17T08:21:59Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50009167804, plan 000)",
+   "id": 260,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50009167804 plans its scope and Done when (with #260).",
+    "role": "project-manager"
+   },
+   "n": 15326,
+   "at": "2026-12-17T08:22:29Z"
   }
  ],
- "last_n": 15325
+ "last_n": 15326
 }
