@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T06:45:36.005Z",
+ "at": "2026-12-17T06:59:21.839Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -50,14 +50,6 @@
    "at_utc": "2026-12-10T18:24:36Z"
   },
   {
-   "id": 997,
-   "what": "Runners: Playwright installs without failing on an image whose apt can't see the Ubuntu archive (help plan G28)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T06:30:03Z",
-   "at_utc": "2026-12-10T21:33:27Z"
-  },
-  {
    "id": 998,
    "what": "Queue moves: a session's new ticket keeps its goal, so the Planning gate lets it move (help plan G29)",
    "owner": "system · System Architect",
@@ -80,14 +72,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T06:30:03Z",
    "at_utc": "2026-12-10T23:24:27Z"
-  },
-  {
-   "id": 1199,
-   "what": "Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T06:30:03Z",
-   "at_utc": "2026-12-12T11:21:57Z"
   },
   {
    "id": 86,
@@ -490,6 +474,14 @@
    "at_utc": "2026-12-10T08:26:42Z"
   },
   {
+   "id": 725,
+   "what": "Marketplace card payments: each charge matches exactly one order record, never twice, never unrecorded",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:47Z"
+  },
+  {
    "id": 726,
    "what": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
    "owner": "system · System Architect",
@@ -890,6 +882,14 @@
    "at_utc": "2026-12-10T22:20:07Z"
   },
   {
+   "id": 1024,
+   "what": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-17T05:30:07Z",
+   "at_utc": "2026-12-10T22:32:26Z"
+  },
+  {
    "id": 1061,
    "what": "Alarm: Anthropic (Claude) stays down",
    "owner": "system · System Architect",
@@ -968,6 +968,14 @@
    "tier": 2,
    "offered_utc": "2026-12-17T05:45:03Z",
    "at_utc": "2026-12-11T18:45:07Z"
+  },
+  {
+   "id": 1165,
+   "what": "Tier 4 review of task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-17T05:45:03Z",
+   "at_utc": "2026-12-11T18:53:02Z"
   },
   {
    "id": 1168,
@@ -1090,12 +1098,28 @@
    "at_utc": "2026-12-13T01:51:09Z"
   },
   {
+   "id": 1286,
+   "what": "Tier 4 review of task #728: AI credits and spend caps hold on a database error and under parallel asks",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T05:45:03Z",
+   "at_utc": "2026-12-13T02:47:58Z"
+  },
+  {
    "id": 1287,
    "what": "Split from task #1159: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Privacy: the ADR manager checks it (the site found 0108 (Sales & Growth: the merchant fu",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T05:45:03Z",
    "at_utc": "2026-12-13T02:55:13Z"
+  },
+  {
+   "id": 1289,
+   "what": "Tier 4 review of task #722: A release that touches no page goes live on its code tests; a page release is looked at on its own pages only",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T05:45:03Z",
+   "at_utc": "2026-12-13T03:35:12Z"
   },
   {
    "id": 1290,
@@ -3778,7 +3802,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (188-261217064502)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -6138,23 +6162,25 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #242, #243, #253, #319.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 4,
-   "build_brief": "",
+   "build_brief": "Task #725: Marketplace card payments: each charge matches exactly one order record, never twice, never unrecorded\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #242, #243, #253, #319. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Every Marketplace card charge matches exactly one order record, never twice and never unrecorded (buyers, businesses, bookkeeping)\nIn scope: app/lib/MarketCheckout.php, app/lib/MarketPay.php, website/api/market-pay.php, tools/money-review-tests/market-charge-match.php\nDone when: a reconciliation check on sandbox charges (tools/money-review-tests/market-charge-match.php, staging, mock/sandbox gateways only, R29) passes: cancelling a pending card order expires its Stripe session so no later charge lands without a record; a Square retry after a timeout charges once; a late-paid expired order is reconciled by a later tick; re-checks of MarketCheckout.php:518,788 and :804-805,810, website/api/market-pay.php:63-70,79 and MarketPay.php:290 find the defects gone\nDecisions: 0135 The Marketplace and Storefronts (the one record); 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -7815,25 +7841,21 @@
    "owner": "system · Project Manager",
    "release": "queue-truth-2.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 866-261217064536 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "project-manager",
-     "name": "Project Manager (8)",
-     "ask": "Every specialist passed: approve it (queue.py design 866 approve)"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -8858,16 +8880,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Tooling-only, no site file; lands on main (help plan G28). Checked now: pw-install.sh exists and all five workflows call it (site-checks at lines 94 and 217); no 'install --with-deps' remains. pw-install.sh: keep as is (npm retry, dpkg-lock wait, install-deps once, warn and fall back to 'playwright install chromium', exit 1 only if the browser is missing). Gap to verify, not code: install-deps runs without sudo; confirm in a run log that playwright's own sudo works. Workflows: each step calls only 'bash tools/page-audit/pw-install.sh'; no change expected. Test: run live-read.yml on main and see it pass; the log shows the warning line when deps fail. A .github/workflows file waits for a Tier 4 review of its draft.",
-   "session": "",
+   "session": "PM task call (997-261217065526)",
    "returned": "",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
+   "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9060,11 +9080,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Answers #690 draft's questions. ClusterAdmin::merge now DELETEs the from-cluster (against 'never deleted'): it first snapshots the from row (JSON) plus repointed ref ids per table (entities, cluster_overrides, users, user_places, cluster_subgroups) into new table cluster_merge_log (id, from_id, into_id, from_row JSON, refs JSON, merged_at, undone_at, by), then repoints; undoMerge(logId) re-inserts the row with its id and restores refs from the log, sets undone_at. Migration (new, safe twice, information_schema guard per R34) ships in this release with the class entry in staging-tables.php (same release, not a follow-up). repointCluster also records Subgroups moves in the log. ClusterRecluster::plan: besides cluster-auto-NNNNN stubs, groups clusters in one geo-hub with equal displayName(case-insensitive) (the 13+ Tucsons, Phoenix x3, New York, Albuquerque x10; the real area = the lowest-id cluster with a manual/anchored ZIP, never a cluster a person drew being merged away); ZIP-named clusters (name is a ZIP) merge into the cluster owning that ZIP's city. apply calls merge so each carries a log row. CrawlerIngest::resolveMicroClusterId: after the ZIP-coverage check, joins an existing cluster whose displayName equals the ZIP's city in the same geo-hub before seeding a new one. cluster-tools.php: Merge log list with Undo per row (data-confirm), notices box shows the result. Records from merged areas show under the real area. Test the apply session adds: a tools/ test of merge->undoMerge round-trip (rows, refs and id restored, nothing deleted without a log), plan grouping by name, and ingest joining not seeding. 1A's real-area id is read from data at apply time; Tier 4 verdict on #690's 5 checks stays the CIO/CTO's.",
-   "session": "PM task call (1024-261217064504)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 06:47 UTC: PM task call (1024-261217064504) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9893,11 +9913,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tier 4 review of #603 (CIO with CTO). (1) Switch: no file change; pm_task_calls is in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it (TaskCall::SWITCH), so it lists Off on System Configuration -> Switches; reviewer verifies by grep and Switches::all. (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql: data only, safe twice (guards via WHERE on current status), every UPDATE carries data_reason, backs up the touched ai_batches rows first (R11, R34: no DELIMITER, no IF NOT EXISTS in ALTER), Undo restores from the backup, no spend and no outside call (R29). Follow-up: none. Test the apply session adds: a tools/ test that runs the migration twice on a copy and checks rows, data_reason, backup and Undo.",
-   "session": "PM task call (1165-261217064505)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 06:47 UTC: PM task call (1165-261217064505) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10336,16 +10356,16 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #1199: Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'\nWhy: Jason, 2026-12-12: 'yes' to writing 0183 with seven additions and running the ADR sweep; rulings on #1126 moves 10329, 10332, 10354-10358 and #1136\nGoal: Live harm: the system runs on conflicting rules; one operating model (decisions/0183) makes every agent and gate follow the same rules (Jason, 2026-12-12; R5, R0; 0183 Context and §1)\nDone when: decisions/0183-the-operating-model.md is in main; every conflicting older rule is marked 'Replaced by 0183 §x' in its own file; CLAUDE.md's R-lines point to 0183; the PR is merged (git merge-base --is-ancestor)\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
-   "session": "",
+   "session": "PM task call (1199-261217065853)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"plan refuses a docs-only scope (decisions/, handoffs/, CLAUDE.md are not app/, website/, trvgo/, tools/, .github/ or workers/ paths). Ticket touches no site file and no tooling. Brief: finish the 0183 sweep in docs (marks in 0179-0182, playbook R6, a0-caps handoff, CLAUDE.md R3a/R6/R20, decisions/i…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10892,11 +10912,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1286: Tier 4 review of task #728: AI credits and spend caps hold on a database error and under parallel asks\nWhy: Tier 4 review (decisions/0180 §4) of task #728: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3787). (source: the CIO (Tier 4 review of task #728))\nGoal: Protects the money AI credits and the monthly AI cap guard: paid plans' AI credits and AI_MONTHLY_CAP_USD (decisions/0163 §7; 0180 §4.1 $0 spend line, R36 no income no expense) must never be overspent when a database error or parallel asks hit (indirect link per R5; Tier 4 review per decisions/0180 §4).\nDone when: The Tier 4 review's 5 checks (logbook run #3787) are recorded as passed on this ticket with the Prior Ruling Check: a database error leaves credits and spend counters unchanged (a refused ask, never a free one), and parallel asks cannot take more than the credits or cap remaining.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1286-261217064503)",
-   "returned": "Returned to the queue Dec 16, 15:34 UTC: PM task call (1286-261216153012) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 06:47 UTC: PM task call (1286-261217064503) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10954,11 +10974,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1289: Tier 4 review of task #722: A release that touches no page goes live on its code tests; a page release is looked at on its own pages only\nWhy: Tier 4 review (decisions/0180 §4) of task #722: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3797). (source: the CIO (Tier 4 review of task #722))\nGoal: Serves the Launch Checklist's release-speed goal: decisions/0179 order 2 (Look only where it matters) — a release that changes no page goes live on its code tests; a page release is looked at on its own pages only (0179 rule 2 and note of 2026-11-28; 0183 §2). Tier 4 review of #722 under 0180 §4.\nDone when: The Tier 4 review of #722 (data, CIO with CTO; run #3797's 5 checks) is recorded on the ticket, confirming #722's change keeps 0179 order 2: a no-page release goes live on its code tests, a page release is looked at only on its own pages, and money, security, private data, access and 0066 checks are never skipped.\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
-   "session": "PM task call (1289-261217064507)",
-   "returned": "Returned to the queue Dec 16, 15:35 UTC: PM task call (1289-261216153343) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 06:47 UTC: PM task call (1289-261217064507) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12048,7 +12068,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "Session (session_01CXLi5k7MbkSyR1LYgzReBc)",
+   "session": "Session (session_01CXLi5jpsuSEaGEMEhoZeaQ)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12488,8 +12508,44 @@
    }
   ],
   "untyped": {
-   "count": 276,
+   "count": 282,
    "last_day": [
+    {
+     "record": 28128,
+     "ticket": 866,
+     "kind": "incident",
+     "words": "0182: PM task call (866-261217064536) · task #866 · 2026-12-17 06:50 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 28127,
+     "ticket": 866,
+     "kind": "outcome",
+     "words": "Task call 866-261217064536: failed · release #492 is live and byte-checked, but the Work queue page wasn't read live an…"
+    },
+    {
+     "record": 28110,
+     "ticket": 1289,
+     "kind": "incident",
+     "words": "R6: PM task call (1289-261217064507) · task #1289 · 2026-12-17 06:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 28099,
+     "ticket": 1165,
+     "kind": "incident",
+     "words": "R6: PM task call (1165-261217064505) · task #1165 · 2026-12-17 06:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 28096,
+     "ticket": 1024,
+     "kind": "incident",
+     "words": "R6: PM task call (1024-261217064504) · task #1024 · 2026-12-17 06:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 28087,
+     "ticket": 1286,
+     "kind": "incident",
+     "words": "R6: PM task call (1286-261217064503) · task #1286 · 2026-12-17 06:47 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 28072,
      "ticket": 138,
@@ -12573,42 +12629,6 @@
      "ticket": 723,
      "kind": "incident",
      "words": "0182: ticket #723 · task #723 · 2026-12-17 06:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 28009,
-     "ticket": 711,
-     "kind": "incident",
-     "words": "0182: ticket #711 · task #711 · 2026-12-17 06:00 UTC · No activity for 14 hours at Building (Priority 3: its stall time…"
-    },
-    {
-     "record": 28008,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "0182: ticket #690 · task #690 · 2026-12-17 06:00 UTC · No activity for 13.6 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 28007,
-     "ticket": 678,
-     "kind": "incident",
-     "words": "0182: ticket #678 · task #678 · 2026-12-17 06:00 UTC · No activity for 13.6 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 28006,
-     "ticket": 1168,
-     "kind": "incident",
-     "words": "0182: ticket #1168 · task #1168 · 2026-12-17 06:00 UTC · No activity for 13.6 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 28005,
-     "ticket": 1162,
-     "kind": "incident",
-     "words": "0182: ticket #1162 · task #1162 · 2026-12-17 06:00 UTC · No activity for 13.6 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 28004,
-     "ticket": 1686,
-     "kind": "incident",
-     "words": "0182: ticket #1686 · task #1686 · 2026-12-17 05:45 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -12638,10 +12658,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13798,
-   "escalation": 121,
-   "substitution": 548,
-   "person": 1109,
+   "agent": 13833,
+   "escalation": 122,
+   "substitution": 549,
+   "person": 1146,
    "governance": 170
   },
   "agent_share": 0.954,
@@ -12752,10 +12772,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 489,
-    "escalation": 12,
-    "substitution": 6,
-    "person": 471,
+    "agent": 524,
+    "escalation": 13,
+    "substitution": 7,
+    "person": 508,
     "governance": 14
    }
   ],
@@ -12773,7 +12793,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 127,
+    "person": 135,
     "governance": 22
    },
    {
@@ -12829,7 +12849,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 231,
+    "person": 243,
     "governance": 17
    },
    {
@@ -12866,10 +12886,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12126,
-    "escalation": 53,
-    "substitution": 361,
-    "person": 492,
+    "agent": 12151,
+    "escalation": 54,
+    "substitution": 362,
+    "person": 503,
     "governance": 91
    },
    {
@@ -12909,7 +12929,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 20,
-    "person": 55,
+    "person": 61,
     "governance": 3
    },
    {
@@ -12918,6 +12938,14 @@
     "escalation": 0,
     "substitution": 1,
     "person": 16,
+    "governance": 0
+   },
+   {
+    "role": "failed runs (#2061)",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
     "governance": 0
    },
    {
@@ -12930,7 +12958,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 136,
+    "agent": 145,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13671,7 +13699,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 48,
+    "person": 56,
     "governance": 1
    },
    {
@@ -13716,7 +13744,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 177,
+    "person": 189,
     "governance": 7
    },
    {
@@ -13740,10 +13768,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 329,
-    "escalation": 1,
-    "substitution": 6,
-    "person": 158,
+    "agent": 354,
+    "escalation": 2,
+    "substitution": 7,
+    "person": 169,
     "governance": 4
    },
    {
@@ -13779,7 +13807,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 8,
+    "person": 14,
     "governance": 0
    },
    {
@@ -13793,8 +13821,17 @@
    },
    {
     "day": "2026-12-17",
+    "role": "failed runs (#2061)",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 115,
+    "agent": 124,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13811,6 +13848,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2067,
+    "at_utc": "2026-12-17T06:57:20Z",
+    "who": "Session (session_01CXLi5jpsuSEaGEMEhoZeaQ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2067,
     "at_utc": "2026-12-17T06:30:52Z",
@@ -13978,13 +14022,6 @@
     "who": "Builder (session_01CXLi5m7YXoRR89rsJ1iL5J)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 748,
-    "at_utc": "2026-12-16T19:41:10Z",
-    "who": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
-    "step": "result",
-    "role": "Marketing Director"
    }
   ]
  }
