@@ -1,205 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1053,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50048107953 plans its scope and Done when (with #1053, #1380).",
-    "role": "project-manager"
-   },
-   "n": 16076,
-   "at": "2026-12-17T12:03:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1380,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50048107953 plans its scope and Done when (with #1053, #1380).",
-    "role": "project-manager"
-   },
-   "n": 16077,
-   "at": "2026-12-17T12:04:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 259,
-   "stage": "building",
-   "n": 16078,
-   "at": "2026-12-17T12:04:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 259,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50048107953 delivers it now, group \"batch rules\", P3, team: builder, verifier; with #259, #264. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 16079,
-   "at": "2026-12-17T12:04:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 264,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended question with no release, so pm-run 50048107953 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 16080,
-   "at": "2026-12-17T12:04:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 264,
-   "stage": "building",
-   "n": 16081,
-   "at": "2026-12-17T12:04:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 264,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50048107953 delivers it now, group \"batch rules\", P3, team: builder, verifier; with #259, #264. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 16082,
-   "at": "2026-12-17T12:04:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1053,
-   "goal": "Clients who chose wire or check get their payment reminders on time (every 15 minutes), so unconfirmed orders get paid, and the Payment reminders alarm stops flapping",
-   "n": 16083,
-   "at": "2026-12-17T12:04:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1053,
-   "done_when": "/admin/config/scheduler shows 'Payment reminders'; pay-wait-tick-schedule-test passes; on live, Payment reminders (pay_wait_tick) runs on its 15-minute schedule (Scheduled tasks shows it not late) and the alarm at /admin/config/control#cb-alarm-3862 clears and is not raised again for a day (control_fix_tries, decisions/0171 \u00a77 note 2026-12-09)",
-   "n": 16084,
-   "at": "2026-12-17T12:04:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1053,
-   "scope": "app/scripts/pay_wait_tick.php, app/lib/Scheduler.php, app/lib/ClientOrders.php, tools/scheduler-tests/pay-wait-tick-schedule-test.php",
-   "n": 16085,
-   "at": "2026-12-17T12:04:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1053,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from decisions/0101 addendum 2026-10-28 and Scheduler::JOBS (pay_wait_tick, 15min, late at 60); builder finds why the run is late or failing, no new setting",
-    "role": "project-manager"
-   },
-   "n": 16086,
-   "at": "2026-12-17T12:04:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1380,
-   "goal": "Clients get the 72-hour 'Did it arrive?' reminder on time (hourly), so their orders complete and thank-yous aren't lost, and the Did it arrive? alarm stops flapping",
-   "n": 16087,
-   "at": "2026-12-17T12:04:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1380,
-   "done_when": "/admin/config/scheduler shows 'Did it arrive?'; got-it-tick-schedule-test passes; on live, got_it_tick's last run is on schedule (not late) and the alarm at /admin/config/control#cb-alarm-4384 clears and is not raised again for a day (decisions/0171 \u00a77 note 2026-12-09)",
-   "n": 16088,
-   "at": "2026-12-17T12:04:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1380,
-   "scope": "app/scripts/got_it_tick.php, app/lib/Scheduler.php, tools/scheduler-tests/got-it-tick-schedule-test.php",
-   "n": 16089,
-   "at": "2026-12-17T12:04:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 1380,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from decisions/0101 follow-up 2026-10-30 and Scheduler::JOBS (got_it_tick, hourly, late at 180); builder finds why the run is late or failing, no new setting",
-    "role": "project-manager"
-   },
-   "n": 16090,
-   "at": "2026-12-17T12:04:44Z"
-  },
-  {
-   "session": "Builder (pm-run 50048107953, group 000)",
-   "id": 259,
-   "record": {
-    "kind": "question",
-    "body": "The CTO tier has not accepted or rejected the six batch rules (just in time, analysis not code, Haiku first, one pass, sized output budgets, applied or discarded) for 0180; no decision or ticket text states them in full. The CTO decides each (accept/reject, citing the 0180 line); only accepted rules get written into 0180's batch section and enforced in batch.py.",
-    "role": "Builder"
-   },
-   "n": 16091,
-   "at": "2026-12-17T12:04:46Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50048107953 plan 000 (#1053, #1380): done \u00b7 2 planned, 0 asked \u00b7 cost $0.13",
-    "role": ""
-   },
-   "n": 16092,
-   "at": "2026-12-17T12:04:50Z"
-  },
-  {
-   "session": "Builder (pm-run 50048107953, group 000)",
-   "id": 259,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50048107953: question \u00b7 #264 already done: batch.py:56-90 refuses jobs whose expected output exceeds max_tokens, test_batch_maxtokens.py 6 of 6 pass (commit ea3f9fffd); #259 question: the CTO tier must accept or reject each of the six batch rules for 0180 (citing the line) before they can be written in and enforced. \u00b7 cost $0.11 (the builder's call, for the group #259, #264). https://github.com/degraffics/traversence/actions/runs/50048107953",
-    "role": "Builder"
-   },
-   "n": 16093,
-   "at": "2026-12-17T12:04:55Z"
-  },
-  {
-   "session": "Builder (pm-run 50048107953, group 000)",
-   "id": 264,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50048107953: already \u00b7 commit ea3f9fffd; file:line batch.py:56; a passing test (6 of 6 pass) \u00b7 #264 already done: batch.py:56-90 refuses jobs whose expected output exceeds max_tokens, test_batch_maxtokens.py 6 of 6 pass (commit ea3f9fffd); #259 question: the CTO tier must accept or reject each of the six batch rules for 0180 (citing the line) before they can be written in and enforced. \u00b7 cost $0.11 (the builder's call, for the group #259, #264). https://github.com/degraffics/traversence/actions/runs/50048107953",
-    "role": "Builder"
-   },
-   "n": 16094,
-   "at": "2026-12-17T12:04:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50048107953 group 000 (#259, #264): mixed (#259 question; #264 already) \u00b7 #264 already done: batch.py:56-90 refuses jobs whose expected output exceeds max_tokens, test_batch_maxtokens.py 6 of 6 pass (commit ea3f9fffd); #259 question: the CTO tier must accept or reject each of the six batch rules for 0180 (citing the line) before they can be written in and enforced.; cost $0.11",
-    "role": "Project Manager"
-   },
-   "n": 16095,
-   "at": "2026-12-17T12:05:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048107953)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50048107953 ended (#2035): mode deliver; jobs: read success, triage skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50048107953",
-    "role": ""
-   },
-   "n": 16096,
-   "at": "2026-12-17T12:05:44Z"
-  },
-  {
    "session": "PM task call (259-261217120528)",
    "id": 259,
    "record": {
@@ -15452,7 +15253,18 @@
    "note": "Replaced by #2123 (CEO as session manager): stuck at Confirmation after release #528 was stopped; its plan lives on #2123.",
    "n": 17501,
    "at": "2026-12-17T18:03:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jYuxNibaFXLN8BqnR)",
+   "id": 2067,
+   "record": {
+    "kind": "outcome",
+    "body": "r3b live: release #708 (wq2067-r3b.zip) Live 18:0x UTC, Sync 375f1ae (18:04), Releases.php and the FAQ byte-match; delivery recorded live. r3 complete (r3a #707, r3b #708); its behaviours on live wait on their events (handoffs/2067-r3-events-5w-runaway.md).",
+    "role": "Builder"
+   },
+   "n": 17502,
+   "at": "2026-12-17T18:05:53Z"
   }
  ],
- "last_n": 17495
+ "last_n": 17502
 }
