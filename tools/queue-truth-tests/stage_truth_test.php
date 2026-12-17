@@ -55,6 +55,12 @@ $ok(QueueTruth::stageTruth($t(['stage' => 'confirmation', 'session' => 'Builder 
 $ok(QueueTruth::stageTruth($t(['stage' => 'planning', 'session' => 'Builder (s)']), $ev())['why'] === '', 'a stage behind its records keeps its stage (the system moves it on)');
 $ok(QueueTruth::stageTruth($t(['stage' => 'waiting', 'ticket' => 'resolution']), $ev())['why'] === '', 'a Resolution is not judged by build records');
 
+// #735 r3 (the export of 2026-12-17 17:33: 53 tickets stored at Building shown at Confirmation on a record's words alone)
+$ok(QueueTruth::stageTruth($t(['stage' => 'building']), $ev(['lived' => true]))['stage'] === 'planning', 'Building, nobody on it, only a record saying "Live": Planning, not Confirmation');
+$ok(QueueTruth::stageTruth($t(['stage' => 'building']), $ev(['lived' => true, 'relt' => true]))['stage'] === 'confirmation', 'Building, nobody on it, a live release of its own (release.json): Confirmation');
+$ok(QueueTruth::stageTruth($t(['stage' => 'building', 'session' => 'B (session_z)']), $ev(['lived' => true]))['why'] === '', 'Building with a claim and a Live record: stays Building');
+$ok(QueueTruth::stageTruth($t(['stage' => 'confirmation']), $ev(['lived' => true]))['why'] === '', 'Confirmation with a Live record keeps Confirmation (tooling on main)');
+
 // (d) the check
 $ok(QueueTruth::odd($t(['stage' => 'building', 'session' => 'B (s)']), $ev()) === [], 'records agree: nothing flagged');
 $o = QueueTruth::odd($t(['stage' => 'building', 'due_on' => '2026-12-10', 'cond' => 'progress']), $ev());
