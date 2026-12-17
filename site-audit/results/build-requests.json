@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:32:54.643Z",
+ "at": "2026-12-17T22:40:22.161Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -48,14 +48,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-17T04:39:45Z"
-  },
-  {
-   "id": 2110,
-   "what": "Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
-   "owner": "system · Project Manager",
-   "tier": 5,
-   "offered_utc": "2026-12-17T20:15:20Z",
-   "at_utc": "2026-12-17T14:46:39Z"
   },
   {
    "id": 86,
@@ -1032,7 +1024,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (12-261217223914)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -2454,7 +2446,7 @@
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "done_when": "Count of guides per ring on live (zone tier 3, cluster tier 4, 1A towns tier 5) from place_guides joined to Guides::tree, shown on the admin Guides page (admin/resource-guides.php): each ring's published count equals its places with coordinates and at least min_listings listings (the zone exempt), and a later ring only has guides once the one before is written or skipped; every 1A town guide scores 70 or more (the 'Guides publish themselves' threshold, AiClient guide_publish) and is live, self-published at 70 or worked to 70 by the Editorial Director's lane; the month's AI spend stays at or under the $40 cap",
-   "session": "PM task call (99-261217223006)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 99-261217043122 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -3194,7 +3186,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "on live, an untaken Planning ticket with its goal, Done when and decision is owned by Project Manager (8) within one hour of the drain (queue_drain_tick), shown by its History record on the Work queue; a ready ticket appears in build-requests.json ready_to_run and gets a recorded task call (TaskCall); a ticket the gate refuses stays at Planning with its hold reason shown on its row; no ticket is left untaken at Planning with the gate passing, counted on the Work queue page",
-   "session": "PM task call (151-261217223004)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 151-261217033012 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6730,7 +6722,7 @@
    "tier": null,
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
    "done_when": "A send.py refusal only because another pending release holds the same file ends the apply call as 'waiting on release <zip>': not counted toward the 2-failure escalation, no help request; the call starts again on that release's Live event; tests cover both.",
-   "session": "PM task call (822-261217223008)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 822-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -6963,7 +6955,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
+   "done_when": "/admin/config/preflight shows 'none waiting'; vectors-backlog-test passes; live: the Supabase line on /admin/config/preflight is green and its ticket closes by itself",
    "session": "",
    "returned": "",
    "help": [
@@ -6975,7 +6967,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expecte",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7755,7 +7747,7 @@
    "tier": null,
    "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
    "done_when": "Re-reviews on #201 and #837 settle within one more round; the brief carries the paragraph",
-   "session": "PM task call (1033-261217223001)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 1033-261213022013 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -8625,7 +8617,7 @@
    "was": "task",
    "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: ran past its 45 s limit, stopped by the dispatcher",
    "source": "the scheduler (#608)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
@@ -8648,7 +8640,7 @@
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Escalated",
-   "late": true
+   "late": false
   },
   {
    "id": 1219,
@@ -9555,45 +9547,6 @@
    "late": false
   },
   {
-   "id": 1685,
-   "at_utc": "2026-12-14T11:00:16Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Staging: live's changes pushed stays down",
-   "what": "Alarm: Staging: live's changes pushed stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 14, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: live's changes pushed set aside by the scheduler (19 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4637. Opened by the system; ",
-   "source": "The system: an alarm (dispatch:staging_push_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1685 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 1686,
    "at_utc": "2026-12-14T13:45:52Z",
    "gauge": "area:issues",
@@ -10003,7 +9956,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 5: a Founder ruling first (decisions/0180 §3)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10014,7 +9967,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Waiting on approval",
+   "status": "Escalated",
    "late": false
   },
   {
@@ -10231,7 +10184,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Ready",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10803,29 +10756,31 @@
    "was": "task",
    "why": "Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.",
    "source": "",
-   "owner": "system · Project Manager",
-   "release": "",
+   "owner": "system · System Architect",
+   "release": "team-vet-2110-r3.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 5,
-   "build_brief": "",
-   "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
+   "build_brief": "Task #2110: Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix\nWhy: Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.\nGoal: Every Team role is active with a passing test ticket, so no lane's work is passed upward because its roles are on standby (Jason, for the whole team)\nIn scope: app/admin/tools.php, app/lib/TeamVet.php, app/lib/TeamRunner.php\nDone when: /admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
+   "done_when": "/admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
    "session": "",
    "returned": "",
    "help": [
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T20:15:20Z",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Delayed",
+   "brief_to": "build",
+   "fence": "backend",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11209,11 +11164,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/control shows 'System Control Board'; control-row-count-test passes",
-   "session": "",
+   "session": "PM task call (2132-261217223951)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11221,18 +11176,12 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2132 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Waiting on its release",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11302,36 +11251,36 @@
    "late": false
   },
   {
-   "id": 2148,
-   "at_utc": "2026-12-17T22:15:43Z",
-   "gauge": "area:releases",
+   "id": 2149,
+   "at_utc": "2026-12-17T22:35:08Z",
+   "gauge": "area:alarms",
    "build": "",
-   "item": "Decide: Run the 3-way sync: release #611 is live and GitHub refused the site's request",
-   "what": "Decide: Run the 3-way sync: release #611 is live and GitHub refused the site's request",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
    "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #2051 (Tier 5, decisions/0182 Settled 3): Release #611 (Search, part 1 (#747, decisions/0181 gate 6): only the pages that should be inde) went live 18:30 UTC; the site asked for the 3-way sync and GitHub said 403: Resource not accessible by personal access token. Start it (https://github.com",
-   "source": "the Project Manager (approval of task #2051)",
-   "owner": "",
+   "why": "The deciding PM's deliver run (asked at 22:35 UTC: a change on #2144: a decision record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #138, #169, #171, #188, #214, #218, #260, #265, #603, #667, #688, #689, #690 and 98 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on ",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
    "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
+   "ticket": "work",
+   "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "",
+   "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Resolution · Brief",
-   "status": "Brief being written",
+   "shown_stage": "Planning",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -11937,13 +11886,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17020,
-   "escalation": 215,
+   "agent": 17036,
+   "escalation": 218,
    "substitution": 632,
-   "person": 2587,
+   "person": 2614,
    "governance": 203
   },
-  "agent_share": 0.953,
+  "agent_share": 0.952,
   "days": [
    {
     "day": "2026-12-04",
@@ -12051,10 +12000,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3711,
-    "escalation": 106,
+    "agent": 3727,
+    "escalation": 109,
     "substitution": 90,
-    "person": 1949,
+    "person": 1976,
     "governance": 47
    }
   ],
@@ -12128,7 +12077,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 807,
+    "person": 813,
     "governance": 20
    },
    {
@@ -12165,10 +12114,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14303,
-    "escalation": 141,
+    "agent": 14316,
+    "escalation": 144,
     "substitution": 419,
-    "person": 986,
+    "person": 1002,
     "governance": 111
    },
    {
@@ -12176,7 +12125,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 80,
-    "person": 312,
+    "person": 314,
     "governance": 25
    },
    {
@@ -12208,7 +12157,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 109,
+    "person": 112,
     "governance": 10
    },
    {
@@ -12245,7 +12194,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 546,
+    "agent": 549,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13040,7 +12989,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 753,
+    "person": 759,
     "governance": 10
    },
    {
@@ -13073,10 +13022,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2506,
-    "escalation": 89,
+    "agent": 2519,
+    "escalation": 92,
     "substitution": 64,
-    "person": 651,
+    "person": 667,
     "governance": 24
    },
    {
@@ -13085,7 +13034,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 12,
-    "person": 232,
+    "person": 234,
     "governance": 3
    },
    {
@@ -13112,7 +13061,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 3,
-    "person": 63,
+    "person": 66,
     "governance": 7
    },
    {
@@ -13145,7 +13094,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 525,
+    "agent": 528,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13350,12 +13299,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 180,
-  "briefs_being_completed": 4,
+  "planning": 178,
+  "briefs_being_completed": 3,
   "building": 1,
-  "implementation": 1,
+  "implementation": 2,
   "confirmation": 67,
   "stuck": 42,
-  "done": 973
+  "done": 975
  }
 }
