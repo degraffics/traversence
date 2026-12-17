@@ -4,17 +4,6 @@
    "session": "PM task call (6-261217083446)",
    "id": 6,
    "record": {
-    "kind": "start",
-    "body": "verify #6 Ledger tab",
-    "role": "PM task call"
-   },
-   "n": 15377,
-   "at": "2026-12-17T08:38:39Z"
-  },
-  {
-   "session": "PM task call (6-261217083446)",
-   "id": 6,
-   "record": {
     "kind": "result",
     "body": "Release #665 ledger-6-2 live 08:32Z, byte-checked (live-read/ticket.json). Mirror has PaidLedger.php, paid-ledger-console.php, #ledger fold in operations-console.php:183-187 (folded card in Modules, not a separate tab; manifests 'register' at line 175). NOT shown: the Modules register page itself isn't in live-read/ (only Control Board/Alarms/Scheduled/Thresholds/Switches), so rows, per-row cap/spend/bills/source and row count vs paid count are unobserved live. tools/control-board-tests/paid-ledger-test.php run against the mirror: 1 passed, 5 failed (paid account listed, cap, billing link/source, our count only, flat plan spend) - fixtures use keys paidco/plainco not in PaidLedger::PAID, so the test doesn't pass on the live code.",
     "role": "PM task call"
@@ -18817,7 +18806,14 @@
    "goal": "Keep notify_release (10min) starting on time so what it does reaches the Founder and the people the job serves; the joblate:notify_release alarm stops flapping.",
    "n": 17140,
    "at": "2026-12-17T14:38:38Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50077503863, plan 000)",
+   "id": 1324,
+   "done_when": "/admin/config/scheduler shows 'Quiet hours: held email'; notify_release_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:notify_release on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
+   "n": 17141,
+   "at": "2026-12-17T14:38:40Z"
   }
  ],
- "last_n": 17138
+ "last_n": 17141
 }
