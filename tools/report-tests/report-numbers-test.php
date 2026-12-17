@@ -20,6 +20,22 @@ $n0 = ['open' => 5, 'days_to_zero' => null, 'past_expected' => 2, 'ftr_pct' => 8
 $ok(str_starts_with(Report::value('open tickets to zero; no ticket without a move past its expected time', $n0), '5 open (not falling) · 2 past expected time'), 'value: a measure that is a number on the site shows it');
 $ok(Report::value('the brand reads as one voice', $n0) === 'no number on the site measures it yet', 'value: never guessed');
 
+// ---- pure: In progress per Jason's steer (2026-12-17, on #2090): a line per stage with its flow, Building now in one table, the exceptions by name
+$row = fn (int $id, string $sec, array $x = []) => $x + ['id' => $id, 'title' => 'T' . $id, 'stage' => ucfirst($sec), 'at' => gmdate('c', time() - 3600), 'cond' => ['k' => 'queued', 'why' => '', 'until' => ''], 'status' => ['word' => 'Queued'], 'sub' => '', 'sort' => ['due' => PHP_INT_MAX]];
+$secs = ['needs' => [$row(90, 'needs')], 'planning' => [], 'building' => [], 'implementation' => [], 'confirmation' => [], 'stuck' => [], 'done' => [$row(80, 'done', ['_state' => 'done', '_stage' => 'confirmation', 'at' => gmdate('c', time() - 60)])]];
+for ($i = 1; $i <= 12; $i++) $secs['building'][] = $row($i, 'building', ['cond' => ['k' => 'progress', 'why' => 'building it', 'until' => ''], 'sess' => $i % 2 ? 'Session (session_x' . $i . ')' : 'PM task call (apply, call ' . $i . ')', 'status' => ['word' => 'In progress']]);
+for ($i = 20; $i < 25; $i++) $secs['planning'][] = $row($i, 'planning', $i === 20 ? ['_late' => true] : []);
+$pin = ['now' => time(), 'since' => time() - 86400, 'since_label' => '24 hours ago', 'sections' => $secs, 'verifies' => [], 'confirms' => [], 'releases' => [], 'withdrawn' => [],
+    'questions' => [], 'run_failures' => [], 'rulings' => [], 'jason' => [21], 'opened' => [time() - 100, time() - 200],
+    'moves' => [['id' => 3, 'from' => 'Planning', 'to' => 'Building', 'at' => time() - 500], ['id' => 4, 'from' => 'Planning', 'to' => 'Building', 'at' => time() - 400], ['id' => 5, 'from' => 'Building', 'to' => 'Implementation', 'at' => time() - 90000]]];
+$pr = Report::compose($pin); $pt = Report::text($pr); $ph = Report::html($pr);
+$ok(str_contains($pt, 'Planning: 5 · since 24 hours ago: 2 in, 2 out · 1 past expected time') && str_contains($pt, 'Building: 12 · since 24 hours ago: 2 in, 0 out · 0 past expected time') && str_contains($pt, 'Confirmation: 0 · since 24 hours ago: 0 in, 1 out'), 'In progress: a line per stage with its count and its flow since the last report (a move before it isn\'t counted)');
+$ok(str_contains($pt, 'Building now: 12') && str_contains($pt, '  Who · Ticket · What · Where it is · Next step') && substr_count($pt, ' · #') === 10 && str_contains($pt, 'and 2 more in progress'), 'Building now: sessions and agent runs in one table, 10 rows, then the count');
+$ok(str_contains($pt, 'Session (session_x1) · #1 · T1') && str_contains($pt, 'PM task call (apply, call 2) · #2 · T2'), 'Building now: a session and an agent run side by side, never a separate list');
+$ok(str_contains($pt, 'Jason\'s own requests open: 1') && str_contains($pt, '  #21 T21 · Planning') && !str_contains($pt, '  #22 T22'), 'by name: Jason\'s own requests; the rest counted, not listed');
+$ok(str_contains($pt, 'Named under Needs attention: 1 past expected time, 0 failed verifies, 0 withdrawn releases, 1 waiting on Jason.'), 'the other exceptions named once, under Needs attention');
+$ok(str_contains($ph, 'href="/admin/config/control?tab=development#wq-planning"') && str_contains($ph, '<table class="rp-tb">') && substr_count($ph, '<tr>') === 11 && !preg_match('/[\x02\x04\x05]/', $pt . $ph), 'the page: each stage links to its section on the Work queue; Building now a table; no marks left in text or page');
+
 // ---- MariaDB: the live tables, a known set of records ------------------------------------------------------------------------
 $pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';charset=utf8mb4', getenv('DB_USERNAME') ?: 't', getenv('DB_PASSWORD') ?: 't', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $pdo->exec('DROP DATABASE IF EXISTS qa_test_rep2090'); $pdo->exec('CREATE DATABASE qa_test_rep2090 CHARACTER SET utf8mb4'); $pdo->exec('USE qa_test_rep2090');
@@ -90,9 +106,12 @@ $ok(str_contains($text, 'Open: ' . $n['open'] . ' (Planning ' . $n['by_stage']['
 // the page and the session read the same lines
 $html = Report::html($r);
 $norm = fn (string $s) => array_values(array_filter(array_map(fn ($l) => trim(preg_replace('/\s+/u', ' ', $l)), explode("\n", $s)), fn ($l) => $l !== ''));
-$pageLines = $norm(html_entity_decode(strip_tags(str_replace(['<br>', '</li>', '</h3>', '</p>'], ["\n", "\n", "\n", "\n"], $html)), ENT_QUOTES, 'UTF-8'));
+$flat = fn (string $h) => $norm(html_entity_decode(strip_tags(preg_replace(['/<\/t[dh]><t[dh][^>]*>/', '/<\/tr>/'], [' · ', "\n"], str_replace(['<br>', '</li>', '</h3>', '</p>'], ["\n", "\n", "\n", "\n"], $h))), ENT_QUOTES, 'UTF-8'));
+$pageLines = $flat($html);
 $textLines = $norm($text); array_shift($textLines);
 $missing = array_values(array_diff($textLines, $pageLines));
+$pm = array_values(array_diff($norm($pt), $flat($ph))); array_shift($pm);
+$ok(!$pm, 'pure: the page (its table too) shows every line of the text' . ($pm ? ' (missing: ' . implode(' | ', array_slice($pm, 0, 3)) . ')' : ''));
 $ok(!$missing, 'the page shows every line the session\'s text has' . ($missing ? ' (missing: ' . implode(' | ', array_slice($missing, 0, 3)) . ')' : ''));
 $ok(substr_count($html, 'data-tv-time') >= 3 && !str_contains($html, "\x01"), 'times on the page in the viewer\'s zone (data-tv-time, R27), none left raw');
 $after = [(int) $pdo->query('SELECT COUNT(*) FROM control_gauge_tasks')->fetchColumn(), (int) $pdo->query('SELECT COUNT(*) FROM control_ticket_sessions')->fetchColumn(), (int) $pdo->query('SELECT COUNT(*) FROM site_releases')->fetchColumn()];
