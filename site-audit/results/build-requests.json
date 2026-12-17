@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T10:38:14.750Z",
+ "at": "2026-12-17T10:44:21.841Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2930,9 +2930,7 @@
    "done_when": "site-audit/results/capacity.json exists on main with one run on staging (50 visitors at once, read-only, signed out, key pages: median and p95 TTFB, errors, the date and the busy-window state at the run's hour); Suggest a change to decisions/0181 gate 4 (Tier 4 to confirm): 50 at once, median TTFB under 500 ms with no errors, recorded as a suggestion, not a decision; indexer_busy_* pacing (Thresholds.php, Frontier::settings) shows in the W0 run during the test window",
    "session": "",
    "returned": "",
-   "help": [
-    "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the capacity run itself needs the staging address and viewing password (CHECK_ACCOUNTS), which a build session lacks; capacity-test.mjs is built and tested (test_capacity.mjs) on branch pm-task-107, W0 busy pacing already exists (Frontier::settings, indexer_busy_*), so capacity.json only needs one run of 'node tools/page-audit/capacity-test.mjs' with staging in CHECK_ACCOUNTS. A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
-   ],
+   "help": [],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 4,
@@ -3542,10 +3540,10 @@
    "release": "",
    "ticket": "work",
    "stage": "planning",
-   "tier": null,
+   "tier": 5,
    "build_brief": "",
    "done_when": "handoffs/adr-manager/drift-2026-12-02.md has the Yes / no cell filled with the CEO's answer for each of D6, D7, D8, D9, D10, D11 and D12; seven notes are recorded on #164, titled 'D6 (1 of 7)' through 'D12 (7 of 7)', one per item; every 'no' has its line taken out of the cited decision (D6 and D10 in decisions/0180, D7 and D8 and D12 in decisions/0181, D9 and D11 in decisions/0179) and that removal is recorded as a note on #164",
-   "session": "PM task call (164-261217103653)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (164-261217073318) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
@@ -3709,7 +3707,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Every new ticket, opened either way, shows its ADR check on its record within a minute with sources cited; the ADR manager session is asked only for undecided or Tier 4–5 cases; AI calls counted within the cap",
-   "session": "PM task call (187-261217103655)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -4900,36 +4898,6 @@
    "offered_utc": "2026-12-17T10:15:02Z",
    "brief_to": "build",
    "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 684,
-   "at_utc": "2026-12-10T08:14:45Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "Release #481 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
-   "what": "Release #481 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
-   "was": "task",
-   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraffics/traversence/actions/runs/48502462952",
-   "source": "the daily audit (ba:481)",
-   "owner": "system · before-and-after check",
-   "release": "",
-   "ticket": "audit",
-   "stage": "found",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
    "late": false
   },
   {
@@ -12330,6 +12298,72 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2078,
+   "at_utc": "2026-12-17T10:39:27Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Decide: ADR manager: drift batches 2 and 3 (D6 to D12) answered and recorded",
+   "what": "Decide: ADR manager: drift batches 2 and 3 (D6 to D12) answered and recorded",
+   "was": "task",
+   "why": "The Project Manager asks the Founder to approve task #164 (Tier 5, decisions/0182 Settled 3): The ADR manager's drift check of 2026-12-02: seven items a session wrote without Jason's words (the escalation chain, the promise check's block, the search gate, add-only as Tier 2, Ops & Policy's solutions, wave 4 bundled, the Hometown walk), each t",
+   "source": "the Project Manager (approval of task #164)",
+   "owner": "",
+   "release": "",
+   "ticket": "resolution",
+   "stage": "brief",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2079,
+   "at_utc": "2026-12-17T10:43:52Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Count staging's 'Database connection failed' as a transient sign-in failure so #284's retry and 'couldn't judge' note apply",
+   "what": "Count staging's 'Database connection failed' as a transient sign-in failure so #284's retry and 'couldn't judge' note apply",
+   "was": "task",
+   "why": "Opened from Audit #684 (at found) by the plan step: Release #481 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
+   "source": "task #684 (Audit)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "transient-signin-test passes (tools/page-audit/test_transient_signin.mjs: check-kit.mjs TRANSIENT matches 'Database connection failed' and still refuses a real wrong-password answer, N of N); the next before-and-after look on staging shows advocate-member signins 'ok' or the #284 'couldn't reach staging' note, not 'could sign in before and can't after'; live-only: a member sign-in as advocate-member on the live site still opens /dashboard.php after the release",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2079 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12903,10 +12937,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14294,
+   "agent": 14310,
    "escalation": 122,
    "substitution": 555,
-   "person": 1476,
+   "person": 1489,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13017,10 +13051,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 985,
+    "agent": 1001,
     "escalation": 13,
     "substitution": 13,
-    "person": 838,
+    "person": 851,
     "governance": 15
    }
   ],
@@ -13094,7 +13128,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 384,
+    "person": 390,
     "governance": 17
    },
    {
@@ -13131,7 +13165,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12515,
+    "agent": 12530,
     "escalation": 54,
     "substitution": 365,
     "person": 583,
@@ -13142,7 +13176,7 @@
     "agent": 0,
     "escalation": 22,
     "substitution": 68,
-    "person": 163,
+    "person": 168,
     "governance": 24
    },
    {
@@ -13182,7 +13216,7 @@
     "agent": 7,
     "escalation": 0,
     "substitution": 2,
-    "person": 19,
+    "person": 21,
     "governance": 0
    },
    {
@@ -13203,7 +13237,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 210,
+    "agent": 211,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13989,7 +14023,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 330,
+    "person": 336,
     "governance": 7
    },
    {
@@ -14013,7 +14047,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 718,
+    "agent": 733,
     "escalation": 2,
     "substitution": 10,
     "person": 249,
@@ -14025,7 +14059,7 @@
     "agent": 0,
     "escalation": 3,
     "substitution": 0,
-    "person": 83,
+    "person": 88,
     "governance": 2
    },
    {
@@ -14061,7 +14095,7 @@
     "agent": 2,
     "escalation": 0,
     "substitution": 1,
-    "person": 7,
+    "person": 9,
     "governance": 0
    },
    {
@@ -14076,7 +14110,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 189,
+    "agent": 190,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
