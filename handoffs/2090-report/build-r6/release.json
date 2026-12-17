@@ -1,0 +1,34 @@
+{
+ "ticket": 2090,
+ "title": "The Report: stage counts from the queue's own stage records; Objectives only directions with a measure",
+ "why": "The CEO's verify of #2090 (move 17865) failed on two items. (2) The Report counted the table's folds (Planning 140, Building 2, Confirmation 120 at 19:20 UTC) while the queue's stage records said planning 89, building 96, confirmation 67, hold 40 (19:17). Now every stage count, In progress and Numbers alike, is the count of control_gauge_tasks.stage over the open tickets: the same rows and key GaugeTasks::report exports to build-requests.json, named by GaugeTasks::stageName, On hold included (an Audit's or a Resolution's stages by name). (4) Objectives lists only standing directions that have a measure, each with its measure and its Now reading; one-off rulings ('Lift A', 'Omit 6') and directions with no measure are one line, 'Directions with no measure set: N', naming the CEO as the one who sets it; still read from the recorded rulings. The FAQ entry says the same. Read only, as before. Admin's test: each stage's count matches the Work queue's stage records; Objectives shows only what a number can read; the count of directions without a measure says the CEO sets them.",
+ "proposals": "",
+ "switch": "",
+ "changes": [
+  {
+   "what": "Stage counts from the queue's stage records; Objectives only with a measure",
+   "where": "/admin/config/control?tab=report"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/control",
+   "shows": "Report",
+   "what": "/admin/config/control shows 'Report'",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "test": "tools/report-tests/report-test.php",
+   "what": "report-test passes on the live mirror's copy"
+  },
+  {
+   "test": "tools/report-tests/report-numbers-test.php",
+   "what": "every number equals the records read the same minute (report-numbers-test)"
+  },
+  {
+   "test": "tools/report-tests/report-stages-2090.php",
+   "what": "each stage count equals the queue's own count for the same snapshot; Objectives only directions with a measure (report-stages-2090)"
+  }
+ ]
+}

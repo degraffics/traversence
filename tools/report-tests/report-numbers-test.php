@@ -40,7 +40,7 @@ $ok(str_contains($ph, 'href="/admin/config/control?tab=development#wq-planning"'
 $pin2 = $pin; $pin2['rulings'] = [['id' => 201, 'at' => time() - 60, 'body' => "Founder's direction (Jason, 2026-12-17 ~13:00 UTC): 'I want to see the briefs from the queue.'"]];
 $pin2['sections']['building'][0]['sess'] = ['who' => 'Session', 'id' => 'session_01X', 'href' => 'https://claude.ai/code/session_01X'];
 $pt2 = Report::text(Report::compose($pin2));
-$ok(str_contains($pt2, "Measure: none recorded with it\n    Now: no measure recorded with it, so nothing to read yet") && !str_contains($pt2, 'of Jason\'s requests live\nFounder'), 'Objectives: no measure recorded, no number guessed from the direction\'s words (#692)');
+$ok(!str_contains($pt2, 'I want to see the briefs') && str_contains($pt2, 'Directions with no measure set: 1 (') && str_contains($pt2, 'the CEO sets one') && !str_contains($pt2, 'of Jason\'s requests live\nFounder'), 'Objectives: a direction with no measure is counted, not listed, naming who sets one; no number guessed from its words (#692; the CEO\'s verify, move 17865)');
 $ok(str_contains($pt2, '  Session · #1 · ') && !str_contains($pt2, 'Array'), 'Building now: a session row\'s {who, id, href} reads as its who, never "Array" (#692)');
 
 // ---- MariaDB: the live tables, a known set of records ------------------------------------------------------------------------
@@ -90,10 +90,12 @@ $r = Report::compose($in);
 $n = $r['numbers'];
 // the same records, read directly the same minute
 $secs = $in['sections'];
-$direct = []; foreach (['planning', 'building', 'implementation', 'confirmation'] as $k) $direct[$k] = count($secs[$k] ?? []);
+$direct = ['planning' => 0, 'building' => 0, 'implementation' => 0, 'confirmation' => 0, 'hold' => 0];   // the queue's own stage records (GaugeTasks::report's rows)
+foreach ($pdo->query("SELECT stage, COUNT(*) FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL GROUP BY stage")->fetchAll(PDO::FETCH_KEY_PAIR) as $k => $v) $direct[(string) $k] = (int) $v;
 $openDirect = array_map('intval', $pdo->query("SELECT id FROM control_gauge_tasks WHERE cleared_at IS NULL AND undone_at IS NULL")->fetchAll(PDO::FETCH_COLUMN));
-$ok($n['open'] === count($openDirect) && $n['open'] === array_sum($n['by_stage']) + $n['needs_founder'] + $n['stuck'] + $n['other'], 'open: ' . $n['open'] . ' = the open tickets in the table (' . count($openDirect) . ') = the sum by stage' . ($r['errors'] ? ' (not read: ' . implode('; ', $r['errors']) . ')' : ''));
-$ok($n['by_stage'] === $direct, 'open by stage = the Work queue\'s own stage rows (' . json_encode($n['by_stage']) . ')');
+$ok($n['open'] === count($openDirect) && $n['open'] === array_sum($n['by_stage']), 'open: ' . $n['open'] . ' = the open tickets in the table (' . count($openDirect) . ') = the sum by stage' . ($r['errors'] ? ' (not read: ' . implode('; ', $r['errors']) . ')' : ''));
+ksort($direct); $bs = $n['by_stage']; ksort($bs);
+$ok($bs === $direct, 'open by stage = the queue\'s own stage records (' . json_encode($n['by_stage']) . ')');
 $closedDirect = (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE cleared_at IS NOT NULL OR undone_at IS NOT NULL")->fetchColumn();
 $ok(array_sum($n['closed']) === $closedDirect && $n['closed']['withdrawn'] >= 1, 'closed or merged: ' . array_sum($n['closed']) . ' = the closed tickets (' . $closedDirect . '), withdrawn ' . $n['closed']['withdrawn']);
 $doneIds = array_map(fn ($x) => (int) $x['id'], array_filter($secs['done'] ?? [], fn ($x) => ($x['_state'] ?? '') === 'done'));

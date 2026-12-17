@@ -43,7 +43,7 @@ $in = Report::read($pdo, time());
 $ok(count((array) ($in['founder']['waiting'] ?? [])) === 1 && (int) $in['founder']['waiting'][0]['id'] === $brief && count((array) ($in['founder']['brief'] ?? [])) === 1, 'read: the Resolution briefs from the tickets: 1 waiting for Jason, 1 being written');
 $ok(count((array) ($in['expected'] ?? [])) === 4, 'read: every expected time (ExpectedTime::all)');
 $r = Report::compose($in); $t = Report::text($r); $num = $r['numbers'];
-$ok($num['needs_founder'] === 1 && str_contains($t, 'Needs Founder 1 (and 1 brief being completed)'), 'Numbers: Needs Founder counts the brief waiting for Jason (#749\'s case), and says the one being written');
+$ok($num['needs_founder'] === 1 && str_contains($t, 'Waiting on Jason: 1 Tier 5 brief (and 1 being completed)'), 'Numbers: waiting on Jason counts the brief waiting for him (#749\'s case), and says the one being written');
 $ok(str_contains($t, 'Tier 5 briefs (Needs Founder): 1') && str_contains($t, '#' . $brief . ' Decide: the date the search lock lifts · waiting since'), 'Needs attention: the waiting brief by name');
 $ok($num['past_expected'] === 2 && str_contains($t, 'Past expected time: 2'), 'Numbers: past expected time is ExpectedTime\'s late count (' . $num['past_expected'] . '), never the queue\'s due-date flag alone');
 $ok($num['past_expected'] === ExpectedTime::summary($pdo)['late'], 'the same number as result vs time\'s summary (queue-read.php\'s expected, live-read READ=expected)');
