@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5m35u5b4BsJpp3K77t)",
    "id": 186,
    "record": {
-    "kind": "result",
-    "body": "Release #621 (work-queue-order-186.zip) Live 19:55:35 UTC, byte-checked on Sync 19:57 UTC (deliveries.py verify: all 5 files match). The Work queue's In order fold numbers every open ticket in the one order (QueueTruth::sortKey, 0183 \u00a73), in progress first, three Next up, each with its stage and condition (why, until what). The deciding PM delivers by the same numbers (triage.py order_key, PR #2381). The data fix ran at 20:06:19 UTC on the queue's first read: 33 tickets' stale conditions cleared: 62 open questions closed (0 help requests), 2 task-call claims cleared, 7 settled Tier 5 holds no longer 'Waiting on Jason' (incl. #1136). Copied first; Undo: queue.py undo-review 186 conditions-186. Design review pack: handoffs/186-work-queue-order/ (1280, 390).",
-    "role": ""
-   },
-   "n": 14024,
-   "at": "2026-12-16T20:10:58Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5m35u5b4BsJpp3K77t)",
-   "id": 186,
-   "record": {
     "kind": "end",
     "body": "Builder session ends at its handoff point: release #621 live and byte-checked, claims returned, docs side on main (PRs #2381, #2392). Cost is an estimate (context ~190k). What the system learned: a data fix with Undo can run itself on its page's first read (QueueReview::cleanConditions, safe twice) instead of a queue move through GaugeTasks::fromGit, avoiding a hotspot file other builders hold; faq.md in nearly every release makes the in-flight check the main wait (two rebuilds here).",
     "role": "",
@@ -3994,7 +3983,18 @@
    },
    "n": 14423,
    "at": "2026-12-17T03:22:24Z"
+  },
+  {
+   "session": "PM task call (755-261217032016)",
+   "id": 755,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 755-261217032016: done \u00b7 Decision recorded on #755 as a Tier 4 CTO answer: not already set, so the plan proceeds on these defaults. They are 5 wrong tries per account, 20 per address, a 15-minute window and lockout, 5 guest-code tries, and a 60-second resend cooldown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966775014",
+    "role": "PM task call"
+   },
+   "n": 14424,
+   "at": "2026-12-17T03:22:27Z"
   }
  ],
- "last_n": 14423
+ "last_n": 14424
 }
