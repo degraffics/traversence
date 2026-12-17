@@ -6,42 +6,50 @@
     "zip": "r161.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 03:20:14",
     "staged_at": "2026-12-17 03:20:15",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 03:28:25",
+    "live_at": "2026-12-17 03:28:25",
     "files": {
         "app/ui/faq/080-go-codes-and-short-links/0030-what-if-something-s-wrong-with-my-order.md": {
             "sha": "12051118106a3b6ddcbd05107c0c614836cd575a0827cb8a718d66396768b097",
             "size": 2032,
-            "live_was": "f149122370a5a875704507992d620e597cefda567fbdde5dc01cb65b4653ba0b"
+            "live_was": "f149122370a5a875704507992d620e597cefda567fbdde5dc01cb65b4653ba0b",
+            "existed": true,
+            "old_sha": "f149122370a5a875704507992d620e597cefda567fbdde5dc01cb65b4653ba0b"
         },
         "app/lib/Orders.php": {
             "sha": "b1f4cb67409f4d5e71dbad137c608984a3068fa155031f4a2de1762fa5c2581c",
             "size": 64808,
-            "live_was": "a8e7b457fc6bf9b619a807a7b55698644abdd91fa441ee728400f0e2dbfaa2ca"
+            "live_was": "a8e7b457fc6bf9b619a807a7b55698644abdd91fa441ee728400f0e2dbfaa2ca",
+            "existed": true,
+            "old_sha": "a8e7b457fc6bf9b619a807a7b55698644abdd91fa441ee728400f0e2dbfaa2ca"
         },
         "app/lib/Pulse.php": {
             "sha": "4bdbf4b8995081f5b2aa2cdf01a7e9a72b631d80fdada822b5485e7f54b4d0a8",
             "size": 173611,
-            "live_was": "25d7a075660c1cc63c01134dce3aa09029f8c3ef453c4ca6e33ebaa22a672f91"
+            "live_was": "25d7a075660c1cc63c01134dce3aa09029f8c3ef453c4ca6e33ebaa22a672f91",
+            "existed": true,
+            "old_sha": "25d7a075660c1cc63c01134dce3aa09029f8c3ef453c4ca6e33ebaa22a672f91"
         },
         "website/terms.php": {
             "sha": "6f72aa7442b0c5613a68a84a52c1ba6f1f2fbe7046dbb13d5418d8dfcb9085f7",
             "size": 25152,
-            "live_was": "731caea2863a36e199b0eed5832b0669f9ff0340c4132db5178eb9e6600efda1"
+            "live_was": "731caea2863a36e199b0eed5832b0669f9ff0340c4132db5178eb9e6600efda1",
+            "existed": true,
+            "old_sha": "731caea2863a36e199b0eed5832b0669f9ff0340c4132db5178eb9e6600efda1"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T03:20:16+00:00",
+        "where": "live",
+        "at": "2026-12-17T03:28:28+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +59,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +99,46 @@
             "at": "2026-12-17T03:20:16+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T03:20:17+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T03:22:52+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 03:21 UTC: https://github.com/degraffics/traversence/actions/runs/49966990782."
+        },
+        {
+            "at": "2026-12-17T03:26:29+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (60 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T03:26:30+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #161's build: Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #161 (queue.py record 161 decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #645: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T03:28:25+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CFO passed it (Prior Ruling Check: decisions/0178 note 2026-12-02 ~14:40 §1 (credits last 12 months; CREDIT_DAYS 90→365, Pulse text and Terms/FAQ say 12 months) and ~14:50 note (deposit non-refundable once the vendo), 2026-12-17 03:28:25 UTC, ticket #161."
+        },
+        {
+            "at": "2026-12-17T03:28:25+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T03:28:25+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T03:28:28+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
