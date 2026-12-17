@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:25:26.625Z",
+ "at": "2026-12-17T04:26:36.113Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -32,14 +32,6 @@
    "tier": 4,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-12-10T08:26:48Z"
-  },
-  {
-   "id": 756,
-   "what": "Stop the privacy-check and Unstick loop: no check on a ticket that names no surface, no Unstick of an Unstick",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-10T08:26:56Z"
   },
   {
    "id": 903,
@@ -120,14 +112,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-12-12T11:21:57Z"
-  },
-  {
-   "id": 2031,
-   "what": "Prevention rule for the Work queue (Jason, 2026-12-16: 'a ticket should not spawn multiple tickets that clog the queue'). Pairs with the queue-cleanup ticket (move 13468). Build in the ticket-making paths (FlowGuard, the time/plan/build guards, Unstick, the privacy/0066 check, the split/ADR-check and before-and-after paths, TicketIntake): (1) system states about a ticket (late, stalled, over cost,",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-16T14:18:33Z"
   },
   {
    "id": 86,
@@ -6720,7 +6704,7 @@
    "owner": "system · Project Manager",
    "release": "alarm-tickets.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 §10 and 0171 §7.",
    "session": "",
@@ -6734,18 +6718,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all six states drawn, brand colours, SVG icons, no breadcrumbs, one button per task. Changes: (1) at 390 the cards sit inside .7rem padding, so they are not edge to edge (3px, .5rem corners, tv-bleed per R17): drop the pad padding below 768px. (2) Ticket 901 reads Tier 4 Infrastructure in the queue but its step is Tier 5 CEO: show both as 'ticket lane' and 'step routed to', or make them match. (3) Thread times mix '09:16' and 'Today 09:16' with no dates: give every entry a full date and UTC label (R27)."
-    },
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words checked. Changes: (1) the failure notice shows 'ticket_open_failed' as a code: keep the ref, drop the snake_case, or say 'ticket not saved'. (2) Thread dates are inconsistent: '09:16' vs 'Today 09:16' vs 'first seen Dec 10' vs ISO dates elsewhere: use one date format. (3) 'Passed · closed' and 'Closed itself ... line passed' say the same twice: keep one. Contrast and type sizes are fine."
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
@@ -7119,39 +7092,6 @@
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 756,
-   "at_utc": "2026-12-10T08:26:56Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Stop the privacy-check and Unstick loop: no check on a ticket that names no surface, no Unstick of an Unstick",
-   "what": "Stop the privacy-check and Unstick loop: no check on a ticket that names no surface, no Unstick of an Unstick",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #352, #363, #437, #461, #462, #476, #480, #481, #482, #483, #485, #486, #487, #491, #492, #493, #494, #497, #498, #499, #501, #502, #503, #504, #505, #506, #507, #508, #509, #510, #511, #512, #514, #517, #519, #520, #521, #522, #523, #524, #525, #527, #528, #529, #530, #531, #532, #533, #534, #535, #536, #537, #538, #539, #540, #",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": 4,
-   "build_brief": "Live mirror already stops Unstick tickets (sayStall, #1126 r2) and skips check/Unstick tickets (metaKind in the privacy gate); the remaining loop is the words-only privacy check. 1) TeamRunner.php::privacyFrom,privacyFor: when no target names a surface (by=words, no $hit), return null instead of a check, so a privacy check opens only for a ticket naming a page, file or table. 2) TeamRunner.php::stallFor,sayStall: unchanged; add a guard so a ticket whose metaKind is non-empty never gets a stall proposal that could open a child. 3) Thresholds.php: new setting privacy_check_pause_hours (number, Tier 4 to confirm, #618) read by privacyFor: when set, no words-only check is proposed for that period after deploy. Test: apply session adds tools/pipeline-repairs-tests/ case (privacyFrom with words only returns null; with a named path returns the check; metaKind tickets get none). Follow-up, no file: closing the open chain tickets (#561-#680) as consolidated into #756 is a queue.py data step by the PM after Live, not part of this scope.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 756-261213012513 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11834,14 +11774,14 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "ADR check: already set: 0183 §5 (a trip records on its ticket, pauses only the offender), 0182 Settled 6 (one ticket per finding). One release. GaugeTasks::add: TicketGuard for system-made tickets (source 'The system…'/system who): no nesting under a system-made parent, one open per path+subject (openFor widened to subject+kind); a repeat trip updates the open ticket (condition/note) not a new row; growth check pauses a path past ticket_spawn_hour (seed 20/h in Thresholds), opens one ticket, Undo lifts. FlowGuard::trip,sweep: slow/late/over-cost trips are a condition + record on the ticket; ticket trips share one cause ticket per kind. TeamRunner::accept: privacy and tier4-data accepts (lines ~2873,2941) go on the ticket as records, not new tickets; split/ONB/retention children keep one per subject. BeforeAfter: one ba-late ticket per release (auditOpen). Releases (onItsTicket, new, beside the line-1914 add): check findings about a release go on its ticket. SystemTickets::onAlarm and ReleaseWatch: use the guard (one per subject+kind). Unstick/check never targets a system-made ticket (guard in the targets query). Test the apply session adds: tools/ticket-guard-tests (DB test + simulated flood: late/stalled/over-cost gain a condition and no ticket; second trip updates; flood pauses the path). Follow-up: the queue-cleanup ticket (move 13468) and the 24h live check.",
-   "session": "",
+   "session": "PM task call (2031-261217042533)",
    "returned": "Returned to the queue Dec 16, 15:48 UTC: PM task call (2031-261216154509) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12886,10 +12826,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13605,
+   "agent": 13614,
    "escalation": 117,
    "substitution": 543,
-   "person": 1010,
+   "person": 1014,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13000,10 +12940,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 296,
+    "agent": 305,
     "escalation": 8,
     "substitution": 1,
-    "person": 372,
+    "person": 376,
     "governance": 10
    }
   ],
@@ -13077,7 +13017,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 194,
+    "person": 195,
     "governance": 17
    },
    {
@@ -13114,10 +13054,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11997,
+    "agent": 12000,
     "escalation": 52,
     "substitution": 356,
-    "person": 466,
+    "person": 469,
     "governance": 88
    },
    {
@@ -13178,7 +13118,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 96,
+    "agent": 102,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13964,7 +13904,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 140,
+    "person": 141,
     "governance": 7
    },
    {
@@ -13988,10 +13928,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 200,
+    "agent": 203,
     "escalation": 0,
     "substitution": 1,
-    "person": 132,
+    "person": 135,
     "governance": 1
    },
    {
@@ -14042,7 +13982,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 75,
+    "agent": 81,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
