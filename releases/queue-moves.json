@@ -13496,6 +13496,17 @@
    },
    "n": 16235,
    "at": "2026-12-17T12:40:22Z"
+  },
+  {
+   "session": "Builder (pm-run 50054613215, group 000)",
+   "id": 691,
+   "record": {
+    "kind": "question",
+    "body": "Missing, and who decides: (1) the GovInfo api.data.gov key (0164 'Laws read from their sources': the key is asked for at build time through the environment tools; none is set, so the Founder/CEO lane must supply GOVINFO_API_KEY via the outside-services registry, 0173). (2) The review itself: 'US, AZ, NM, CO and UT show as team-reviewed' is a person's act in Jurisdictions::review() (laws read and checked against official text, plus the sign-off name and date for federal/state records); no agent may mark them reviewed. Jurisdictions::OPENED must stay until all five are reviewed, else removing it closes AZ and NM live (regionOpen). Suggested split: build LawSources/law_sources_tick as a read-only fetcher that fills each record's laws as drafts once the key exists; a named reviewer then marks the five reviewed; then a final release removes OPENED.",
+    "role": "Builder"
+   },
+   "n": 16236,
+   "at": "2026-12-17T12:40:40Z"
   }
  ],
  "last_n": 16213
