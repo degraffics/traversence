@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T19:01:14.201Z",
+ "at": "2026-12-17T19:07:50.526Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,6 +40,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T18:45:10Z",
    "at_utc": "2026-12-10T18:24:36Z"
+  },
+  {
+   "id": 2067,
+   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T18:15:24Z",
+   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 86,
@@ -4703,9 +4711,7 @@
    "done_when": "Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).",
    "session": "",
    "returned": "",
-   "help": [
-    "Help request: task call 691-261213013024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 3,
@@ -7397,9 +7403,7 @@
    "done_when": "a scope or collect call that records its question shows the ticket asked with no incident and no help request, a stale apply a redraft record, an unreachable verify a retry, and a brief_to founder ticket no apply call started; G17's tickets show no open help requests; php tools/pm-task/task-call-test.php and python3 tools/pm-task/test_outcome.py pass",
    "session": "",
    "returned": "Returned to the queue Dec 17, 18:15 UTC: PM task call (905-261217134525) was silent on it.",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -10523,9 +10527,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · System Architect",
-   "release": "audit-path-2067.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why\n\nStill to do (a partial delivery, pm-run 50130972670): r5 the audit path; r2e-b, r3 and expected tests already pass on the mirror; still open: five consecutive tickets Do to Done with zero session touches, and two clean hours on live",
@@ -10535,7 +10539,7 @@
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10544,9 +10548,9 @@
    "offered_utc": "2026-12-17T18:15:24Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11170,7 +11174,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "parallel_752_db-test passes (tools/deciding-pm-tests/parallel_752_db.php on MariaDB: one triage beside N-1 deliveries, never two triage runs); pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait; no two runs share a ticket or scope file in releases/pm-locks.json",
-   "session": "PM task call (2102-261217185522)",
+   "session": "PM task call (2102-261217190351)",
    "returned": "Returned to the queue Dec 17, 13:41 UTC: Session (session_01CXLi5hfbEhoRNRrVujkcAd) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -11271,11 +11275,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
-   "session": "",
+   "session": "PM task call (2110-261217190606)",
    "returned": "",
    "help": [
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
@@ -11286,17 +11290,11 @@
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2110 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Waiting on the PM",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11696,7 +11694,9 @@
    "done_when": "",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the Decision Brief step: route: session, because its brief is still missing why it needs you, its high-risk territory, option a, a: pros, a: cons, option b, b: pros, b: cons, recommended, impact if delayed an hour after it reached Brief; the CEO's lane completes it so it reaches Needs Founder (#735). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "",
    "ready": false,
    "priority": 4,
@@ -11789,53 +11789,14 @@
    "late": false
   },
   {
-   "id": 2137,
-   "at_utc": "2026-12-17T18:51:17Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Project Manager's test ticket fails: its gate step doesn't apply to the test ticket as made (TeamVet, test #415)",
-   "what": "Project Manager's test ticket fails: its gate step doesn't apply to the test ticket as made (TeamVet, test #415)",
-   "was": "task",
-   "why": "Found on #2110 (team_settings vet:project-manager, read from live 2026-12-17). Cause from the code: TeamVet makes the test ticket's Done when 'its result is on the role's page'; 'page' matches EditorialDirector::SCREEN, so DesignGate asks for a mockup and GaugeTasks::gate isn't empty, so TeamRunner::applies('gate') is false. Fix carried in #2110's release.",
-   "source": "Session (Project Manager · collect), in Create new ticket, 2026-12-17 18:51 UTC · Create new ticket, draft #21",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 1,
-   "build_brief": "",
-   "done_when": "The Project Manager's Test ticket line on /admin/config/team reads Passed after team_audit_tick runs on staging",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2137 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2138,
-   "at_utc": "2026-12-17T18:58:36Z",
+   "id": 2139,
+   "at_utc": "2026-12-17T19:03:18Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: a PM run changed nothing (#2035)",
    "what": "Guard rail: a PM run changed nothing (#2035)",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 18:58 UTC: a change on #139: a incident record) ended and the same work waits, unchanged: #2137. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Escalation don",
+   "why": "The deciding PM's deliver run (asked at 19:03 UTC: a change on #2102: a result record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #169, #171, #188, #189, #191, #214, #218, #260, #265, #603, #618, #667, #688 and 114 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #",
    "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11852,17 +11813,11 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2138 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -12311,8 +12266,26 @@
    }
   ],
   "untyped": {
-   "count": 372,
+   "count": 375,
    "last_day": [
+    {
+     "record": 32914,
+     "ticket": 905,
+     "kind": "incident",
+     "words": "0182: ticket #905 · task #905 · 2026-12-17 19:06 UTC · A fetched batch answer (Dec 17, 18:45 UTC) not applied: no files…"
+    },
+    {
+     "record": 32907,
+     "ticket": 2067,
+     "kind": "incident",
+     "words": "0182: ticket #2067 · task #2067 · 2026-12-17 19:05 UTC · A fetched batch answer (Dec 17, 19:00 UTC) not applied: no fil…"
+    },
+    {
+     "record": 32891,
+     "ticket": 2102,
+     "kind": "outcome",
+     "words": "Task call 2102-261217185522: failed · not yet observable: waits on the next pm-run.yml dispatch with triage and deliver…"
+    },
     {
      "record": 32875,
      "ticket": 2067,
@@ -12414,24 +12387,6 @@
      "ticket": 139,
      "kind": "outcome",
      "words": "Task call 139-261217171507: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 32241,
-     "ticket": 614,
-     "kind": "outcome",
-     "words": "Task call 614-261217171509: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 32134,
-     "ticket": 153,
-     "kind": "outcome",
-     "words": "Task call 153-261217170002: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 32074,
-     "ticket": 1510,
-     "kind": "incident",
-     "words": "0182: ticket #1510 · task #1510 · 2026-12-17 17:00 UTC · No activity for 12.8 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -12463,10 +12418,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16239,
+   "agent": 16256,
    "escalation": 163,
-   "substitution": 608,
-   "person": 2307,
+   "substitution": 609,
+   "person": 2325,
    "governance": 200
   },
   "agent_share": 0.955,
@@ -12577,10 +12532,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2930,
+    "agent": 2947,
     "escalation": 54,
-    "substitution": 66,
-    "person": 1669,
+    "substitution": 67,
+    "person": 1687,
     "governance": 44
    }
   ],
@@ -12654,7 +12609,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 708,
+    "person": 716,
     "governance": 20
    },
    {
@@ -12691,17 +12646,17 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13830,
+    "agent": 13844,
     "escalation": 89,
     "substitution": 401,
-    "person": 836,
+    "person": 846,
     "governance": 109
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 74,
+    "substitution": 75,
     "person": 282,
     "governance": 25
    },
@@ -12771,7 +12726,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 418,
+    "agent": 421,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13566,7 +13521,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 654,
+    "person": 662,
     "governance": 10
    },
    {
@@ -13599,10 +13554,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2033,
+    "agent": 2047,
     "escalation": 37,
     "substitution": 46,
-    "person": 502,
+    "person": 512,
     "governance": 22
    },
    {
@@ -13610,7 +13565,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 6,
-    "substitution": 6,
+    "substitution": 7,
     "person": 202,
     "governance": 3
    },
@@ -13671,7 +13626,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 397,
+    "agent": 400,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13697,6 +13652,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 691,
+    "at_utc": "2026-12-17T19:04:30Z",
+    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+    "step": "answer",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2124,
     "at_utc": "2026-12-17T17:49:49Z",
@@ -13864,24 +13826,17 @@
     "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
     "step": "decision",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 939,
-    "at_utc": "2026-12-17T13:17:50Z",
-    "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 144,
+  "planning": 142,
   "briefs_being_completed": 3,
   "building": 2,
-  "implementation": 1,
-  "confirmation": 118,
+  "implementation": 0,
+  "confirmation": 120,
   "stuck": 40,
-  "done": 995
+  "done": 996
  }
 }
