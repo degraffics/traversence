@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T03:18:29.564Z",
+ "at": "2026-12-17T03:22:40.879Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3133,7 +3133,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (118-261217032018) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -3648,7 +3648,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (160-261217032018) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7205,7 +7205,7 @@
    "tier": 4,
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -11869,7 +11869,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12416,9 +12416,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "wq2061-r2c.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Task #2061: The deciding PM proven, functional and reliable (#2035's remaining work): (0) a ticket with several releases isn't pulled back to Confirmation by each earlier release's Live (GaugeTasks::advance), nor are #2033-style reopened tickets; (1) a rescue counter; (2) stall fixes: question routing, the 'already done' path straight to verify (and checked at plan), tools-only deliveries landing on main, the\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).\nGoal: Live harm: Jason's work only moves while the PM moves it; it must move every ticket to live on its own, Tier 5 the only stop\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
    "session": "Builder (session_01CXLi5kNCKFPzUS7ktx7zmh)",
@@ -12463,35 +12463,6 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2065,
-   "at_utc": "2026-12-17T03:15:02Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Fix the scheduled job queue_drain_tick: The Work queue's drain keeps failing",
-   "what": "Fix the scheduled job queue_drain_tick: The Work queue's drain keeps failing",
-   "was": "task",
-   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: Its process could not be started.",
-   "source": "the scheduler (#608)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -12917,8 +12888,26 @@
    }
   ],
   "untyped": {
-   "count": 170,
+   "count": 173,
    "last_day": [
+    {
+     "record": 27227,
+     "ticket": 160,
+     "kind": "incident",
+     "words": "R6: PM task call (160-261217032018) · task #160 · 2026-12-17 03:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 27224,
+     "ticket": 755,
+     "kind": "incident",
+     "words": "R6: PM task call (755-261217032016) · task #755 · 2026-12-17 03:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 27218,
+     "ticket": 118,
+     "kind": "incident",
+     "words": "R6: PM task call (118-261217032018) · task #118 · 2026-12-17 03:22 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 27181,
      "ticket": 21,
@@ -13020,24 +13009,6 @@
      "ticket": 186,
      "kind": "incident",
      "words": "0182: PM task call (186-261217001502) · task #186 · 2026-12-17 00:19 UTC · its check failed or it gave no verdict: #186…"
-    },
-    {
-     "record": 26871,
-     "ticket": 186,
-     "kind": "outcome",
-     "words": "Task call 186-261217001502: failed · #186's releases are Live (#627 byte-checked), but live-read/ has no Work queue pag…"
-    },
-    {
-     "record": 26838,
-     "ticket": 2031,
-     "kind": "incident",
-     "words": "0182: ticket #2031 · task #2031 · 2026-12-17 00:15 UTC · No activity for 5.6 hours at Building (Priority 2: its stall t…"
-    },
-    {
-     "record": 26836,
-     "ticket": 2030,
-     "kind": "incident",
-     "words": "0182: ticket #2030 · task #2030 · 2026-12-17 00:15 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -13067,10 +13038,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13441,
+   "agent": 13460,
    "escalation": 117,
    "substitution": 542,
-   "person": 838,
+   "person": 845,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13181,10 +13152,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 132,
+    "agent": 151,
     "escalation": 8,
     "substitution": 0,
-    "person": 200,
+    "person": 207,
     "governance": 8
    }
   ],
@@ -13250,7 +13221,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 130,
+    "person": 136,
     "governance": 16
    },
    {
@@ -13287,10 +13258,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11876,
+    "agent": 11894,
     "escalation": 52,
     "substitution": 355,
-    "person": 393,
+    "person": 394,
     "governance": 87
    },
    {
@@ -13343,7 +13314,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 61,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14111,7 +14082,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 76,
+    "person": 82,
     "governance": 6
    },
    {
@@ -14135,10 +14106,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 79,
+    "agent": 97,
     "escalation": 0,
     "substitution": 0,
-    "person": 59,
+    "person": 60,
     "governance": 0
    },
    {
@@ -14180,7 +14151,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 40,
+    "agent": 41,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
