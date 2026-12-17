@@ -265,9 +265,18 @@
    "session": "Builder (pm-run 49969684906, group 000)",
    "why": "#697 \u00b7 data migration never marked applied unrun",
    "since": "2026-12-17T03:43:55Z",
-   "expires": "2026-12-17T07:43:55Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-17T07:44:27Z",
+   "release": "migration-runner-697.zip",
+   "callers": {
+    "autoRun": [
+     "app/admin/sections.php",
+     "app/lib/Preflight.php",
+     "app/lib/Releases.php",
+     "app/lib/Scheduler.php",
+     "app/lib/SystemStart.php",
+     "website/api/staging-updates.php"
+    ]
+   }
   },
   {
    "path": "app/lib/DbCopies.php",
@@ -279,9 +288,13 @@
    "session": "Builder (pm-run 49969684906, group 000)",
    "why": "#697 \u00b7 data migration never marked applied unrun",
    "since": "2026-12-17T03:43:55Z",
-   "expires": "2026-12-17T07:43:55Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-17T07:44:27Z",
+   "release": "migration-runner-697.zip",
+   "callers": {
+    "writesData": [
+     "app/lib/DbUpdates.php"
+    ]
+   }
   },
   {
    "path": "app/admin/sections.php",
@@ -292,6 +305,17 @@
    "since": "2026-12-17T03:43:55Z",
    "expires": "2026-12-17T07:43:55Z",
    "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/140-how-the-site-works/0010-does-the-site-ever-skip-a-database-update-that-changes-data.md",
+   "functions": [],
+   "kind": "add",
+   "session": "Builder (pm-run 49969684906, group 000)",
+   "why": "release migration-runner-697.zip",
+   "since": "2026-12-17T03:44:27Z",
+   "expires": "2026-12-17T07:44:27Z",
+   "release": "migration-runner-697.zip",
    "callers": {}
   }
  ],
