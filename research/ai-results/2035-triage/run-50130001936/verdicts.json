@@ -1,0 +1,37 @@
+{
+ "tickets": [
+  {
+   "id": 187,
+   "verdict": "do",
+   "why": "Release adr-check.zip is Live and byte-checked; the CTO answered #29191 (already set, built in AdrCheck.php). Waits on its verifier's pass on live (waits on verifier, 2026-12-18), then the PM closes it.",
+   "group": "ADR check by the system",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2135,
+   "verdict": "close",
+   "why": "Guard-rail ticket: a guard's trip is a state on its ticket, never a new ticket (Jason, 2026-12-16); this triage run is the one that now decides #187 and #1014."
+  },
+  {
+   "id": 1014,
+   "verdict": "do",
+   "why": "Release order-partials.zip is Live and byte-checked; waits on its verifier's pass (byte-identical render at 1280 and 390), then close (waits on verifier, 2026-12-18). Touches billing pages, so Tier 4 CFO review.",
+   "group": "client-order partials",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  }
+ ]
+}
