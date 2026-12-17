@@ -15477,6 +15477,17 @@
    },
    "n": 16625,
    "at": "2026-12-17T13:37:50Z"
+  },
+  {
+   "session": "PM task call (744-261217133039)",
+   "id": 744,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: RE-TAKE #744 for one verify call, no split or rescope. Already set: decisions/0183 \u00a79 (Jason, 2026-12-12, move 10370: cron jobs consolidated into one sequential call; #744 built Dispatcher in measure mode, #1200 finishes the switch-over); releases/help-plan.json G12 (the switch to run, cron lines removed, is a Tier 3/lane decision with Undo via Switches). Evidence on main: Scheduler::JOBS has scheduler_call ('the one cron line... in place of a cron line per job', #1200), Dispatcher::CALL_BUDGET and per-class budget/kill/lock constants exist, and release runs-line-2029 (#2029) reads the one scheduler call because #1200 removed the per-job cPanel lines. So the overdue verify should now be re-taken against the Done-when: (1) Switches shows the dispatcher on run; (2) old cron lines gone; (3) Fast/Routine/Heavy runs recorded; (4) circuit breaker opens a ticket and crashes are recorded. Open gap, said as a question not a verdict: Done-when also needs the run budget and outside-call timeouts as Thresholds settings suggested for Tier 4 on #618; the mirror holds them as code constants (Dispatcher.php CALL_BUDGET, CLASSES) and I found no Thresholds entry. Suggest a change to decisions/0183 \u00a79: if the verify finds no Thresholds entries, the PM files that as a rework item on #744 (a build under R5 G18 link), not a Founder matter. Not tier 5. R29 untouched. Tool note: queue record claim failed twice with 'Main kept moving' before this record.",
+    "role": "PM task call"
+   },
+   "n": 16626,
+   "at": "2026-12-17T13:37:52Z"
   }
  ],
  "last_n": 16623
