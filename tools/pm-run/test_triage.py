@@ -136,8 +136,9 @@ def _deliver_setup(tmp):
           {'id': 6, 'verdict': 'do', 'group': 'y', 'priority': 'P1', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder']},
           {'id': 7, 'verdict': 'do', 'group': 'z', 'priority': 'P1', 'scope': 'ok', 'done_when': 'ok', 'team': ['builder']}]
     json.dump({'tickets': vs}, open(os.path.join(rd, 'verdicts.json'), 'w'))
-    q = {'tickets': [{'id': i, 'title': 'T%d' % i, 'what': 'w', 'stage': 'Building'} for i in (1, 2, 3, 4, 5, 6)]
-         + [{'id': 7, 'title': 'T7', 'history': [['2026-12-16', 'pm', T.DELIVER + 'pm-run 9 delivers it now']]}]}
+    W = {'goal': 'g', 'done_when': 'the page shows it', 'in_scope': 'app/lib/X.php'}   # #2061 r2e: written by the plan step first
+    q = {'tickets': [dict({'id': i, 'title': 'T%d' % i, 'what': 'w', 'stage': 'Building'}, **(W if i != 4 else {})) for i in (1, 2, 3, 4, 5, 6)]
+         + [dict({'id': 7, 'title': 'T7', 'history': [['2026-12-16', 'pm', T.DELIVER + 'pm-run 9 delivers it now']]}, **W)]}
     q['tickets'][5]['session'] = 'session_01ABCDEFGH'
     return os.path.join(tmp, 'done'), q
 
@@ -255,7 +256,7 @@ def test_plan_step_groups_planned_and_under_way():
         ps = []; gs, sk = T.do_groups(q, done, most=0, plans=ps)
         assert ps == [] and sk.get('its plan step is under way') == 1, 'a plan under way is not planned twice'
         q['tickets'][3]['history'].append(['2026-12-16', 'call', 'Task call 4-261216: done · scope written'])
-        q['tickets'][3]['done_when'] = 'the page shows it'
+        q['tickets'][3].update(done_when='the page shows it', goal='g', in_scope='app/lib/Y.php')
         gs, sk = T.do_groups(q, done, most=0)
         assert [4] in [[t['id'] for t in g['tickets']] for g in gs], 'the site\'s scope call planned it: ready to deliver'
         q['tickets'][3]['history'] = [['2026-12-16', 'pm', T.PLAN + 'planned — goal and Done when written']]

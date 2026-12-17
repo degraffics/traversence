@@ -40,7 +40,8 @@ EXEC = {'project-manager': 'COO', 'customer-service-manager': 'COO', 'accounting
         'release-qa-lead': 'CTO', 'editorial-director': 'CMO', 'marketing-director': 'CMO', 'sales-director': 'CMO'}
 KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
                'session', 'release', 'priority', 'level', 'tier', 'due', 'checklist', 'goal', 'done_when', 'in_scope', 'out_scope',
-               'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake', 'retake_by')
+               'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake', 'retake_by',
+               'watch', 'escalated', 'expedited')
 
 
 def lane_of(t):
@@ -445,7 +446,7 @@ def do_verdicts(done_dir):
     return {i: v for i, v in out.items() if v.get('verdict') == 'do'}
 
 
-DELIVERY_END = re.compile(r'PM delivery run \d+: (done|question|refused|failed|already|partial)\b')   # pm-run.yml's result record on each ticket
+DELIVERY_END = re.compile(r'PM delivery run \d+: (done|question|refused|failed|already|partial|watch|review)\b')   # pm-run.yml's result record on each ticket
 # #2061 r2c (the CEO's brief, item 2): verdicts need evidence. "Already done" or "fixed" counts only citing a commit, a file:line on the live
 # mirror, a passing test or a live-read row; "likely" or any unproven word is no claim (DecidingPm::claimCounts, the same words on the site).
 UNPROVEN = re.compile(r'\b(?:likely|probably|presumably|possibly|should (?:now )?(?:be|work|pass)|seems?|appears?|may (?:be|have|already)|might|I think|believed?|assum(?:e|ed|ing)|not (?:re)?(?:built|run|tested|verified|checked)|only (?:syntax-)?checked|unverified)\b', re.I)
@@ -488,6 +489,140 @@ def claim_watch(text, mine=(), docs=None, run_state=None):
     return ''
 
 
+# ---- #2061 r2e: repeats, watched conditions, held tickets, each ticket's own verdict --------------------------------------------------
+ASKED = re.compile(r'\basked: ')
+ANSWER = re.compile(r'\banswered: |\bQuestion #\d+ answered\b|\bTier \d answer: |\bEscalation done\b', re.I)
+SELF_ANSWER = 'PM delivery (#2035) answer:'          # pm-run's own re-take line, never an answer to a question
+WATCH = 'Watched condition (#2061): '               # DecidingPm::WATCH (the site skips it in work(); QueueRead exports it as "watch")
+WATCH_END = 'Watch ended (#2061): '                 # DecidingPm::WATCH_END
+ESCALATION = 'PM escalation (#2061): '              # the PM's one escalation of a repeat (a question its answerer gets: DecidingPm::questions)
+REVIEW_NOTE = 'PM review route (#2061): '           # a review-record ticket sent to its reviewer lane (a question naming its Tier 4 role)
+NEW_EVIDENCE = re.compile(r' edited: |\bbrief edited\b|\bEscalation done\b|Watch ended \(#2061\)|PM plan \(#2035\): planned\b|\bgoal: |\bdone[ _]when: |\bscope: ', re.I)
+AGENT = re.compile(r'\(pm-run \d+|PM task call|\bsystem\b|the deciding PM')
+# a Done when that is an event, not a build (#118: "go/no-go passed Thu Dec 31"; #700, #712, #713: "5 green paths.mjs runs")
+WATCH_LIKE = re.compile(r'\bgo/no-go\b[^.;]{0,90}|\b(?:\d+|two|three|four|five|six|seven|ten) (?:green|consecutive|clean|passing|successful) [\w./ -]{0,40}?runs?\b[^.;]{0,60}', re.I)
+UMBRELLA = re.compile(r'\b(?:umbrella|parent goal|company goal|launch goal)\b', re.I)
+# a delivery's question that says the ticket is an event or an umbrella, not a build (#118's three builders said so)
+WATCH_SAID = re.compile(r'\b(?:dated event|date-bound|a measure on a future date|company goal|parent goal|umbrella|launch goal|not a buildable release|no (?:build|zip|release) can make)\b', re.I)
+# a ticket that is a review's record, not a build (#637: "the CIO's (with the CTO's) Tier 4 review record ... route to the reviewers")
+REVIEW_RECORD = re.compile(r'\b(?:Tier 4 review(?: record)?|review record|Prior Ruling Check|(?:CIO|CTO|CFO|COO|CMO)\'s (?:\(with the \w+\'s\) )?(?:Tier 4 )?review)\b', re.I)
+REVIEW_SAID = re.compile(r'\breview(?:er)?s?(?: record)?\b.{0,120}\b(?:not a build|no code change|route (?:it )?to the reviewers?|reviewer lane)\b|\bnot a build\b.{0,80}\breview', re.I | re.S)
+
+
+def _who(h):
+    """The writer part of a History line ("Task #N · <who> asked: …" -> "<who> asked")."""
+    return _line(h).split(': ', 1)[0]
+
+
+def open_question(t):
+    """#2061 r2e: the newest question on the ticket while nothing answered it since ('' when none or answered). pm-run's own re-take line
+    is no answer. A plan or a re-take waits on it: #43's plan asked (move 14434), the next plan re-asked "still open" (14454) and the third
+    planned anyway (14478) with the question never answered."""
+    hs = [_line(h) for h in (t.get('history') or [])]
+    qs = [i for i, h in enumerate(hs) if ASKED.search(h)]
+    if not qs:
+        return ''
+    if any(ANSWER.search(h) and SELF_ANSWER not in h for h in hs[qs[-1] + 1:]):
+        return ''
+    return hs[qs[-1]].split(' asked: ', 1)[-1].strip()[:300]
+
+
+def plan_question(t):
+    """#2061 r2e: an open question that holds the plan step: any but a builder's (a delivery's question about missing words is what the
+    plan step answers, #1144); '' when none."""
+    hs = [_line(h) for h in (t.get('history') or [])]
+    qs = [h for h in hs if ASKED.search(h)]
+    q = open_question(t)
+    return '' if not q or (qs and re.search(r'\bBuilder \(pm-run', _who(qs[-1]))) else q
+
+
+def new_evidence(lines):
+    """#2061 r2e: whether anything between two deliveries can change the next one: an edit of its words (goal, Done when, scope), a plan,
+    "Escalation done", a watch's end, or a person's or session's answer. An agent's answer that only says "already set" is not (#118)."""
+    for h in lines:
+        if NEW_EVIDENCE.search(h):
+            return True
+        if ANSWER.search(h) and SELF_ANSWER not in h and not AGENT.search(_who(h)):
+            return True
+    return False
+
+
+def escalated(t):
+    return bool(t.get('escalated')) or any(ESCALATION in _line(h) for h in (t.get('history') or []))
+
+
+def watch_of(t):
+    """#2061 r2e: the ticket's watched condition ('' when none): the export's "watch" (the site's records), else its History."""
+    if (t.get('watch') or '').strip():
+        return t['watch'].strip()
+    w = ''
+    for h in t.get('history') or []:
+        x = _line(h)
+        if WATCH in x:
+            w = x.split(WATCH, 1)[1].strip()
+        elif WATCH_END in x:
+            w = ''
+    return w
+
+
+def watch_due(t):
+    """#2061 r2e: the event a Do ticket's Done when names when it is an event, not a build ('' when it is a build): a dated go/no-go or a
+    measure over runs (#118, #700, #712, #713). Such a ticket becomes a watched condition on that event, never a delivery."""
+    m = WATCH_LIKE.search(str(t.get('done_when') or ''))
+    if m:
+        return m.group(0).strip(' ,')
+    if UMBRELLA.search(' '.join(str(t.get(k) or '') for k in ('title', 'what'))) and not (t.get('in_scope') or '').strip():
+        return 'its child tickets (an umbrella: its own Done when is theirs)'
+    return ''
+
+
+def review_record(t):
+    """#2061 r2e: a ticket that is a review's record, not a build (#637), so its reviewer lane records the verdicts, never a builder."""
+    return bool(REVIEW_RECORD.search(' '.join(str(t.get(k) or '') for k in ('title', 'what'))))
+
+
+def scoped(t):
+    """#2061 r2e: its goal, Done when and scope are written (#1144 was delivered with all three "none written"): the plan step first."""
+    return all(str(t.get(k) or '').strip() for k in ('goal', 'done_when', 'in_scope'))
+
+
+def taken(moves, tid, run=''):
+    """#2061 r2e: who holds ticket tid now by the moves on main ('' when nobody): a session's take with no free after it, or another
+    pm-run's plan or delivery on it whose run has no end record ("PM run N ended") yet. pm-run 49969130394 planned #2061 a minute after
+    a session took it (move 14521), from a queue read made before the take."""
+    who, runs, ended = '', {}, set()
+    for m in moves or []:
+        if not isinstance(m, dict):
+            continue
+        body = str((m.get('record') or {}).get('body') or '')
+        e = re.match(r'PM run (\d+) ended\b', body)
+        if e:
+            ended.add(e.group(1))
+        if m.get('id') != tid:
+            continue
+        if m.get('take'):
+            who = str(m.get('session') or '')
+        elif m.get('free'):
+            who = ''
+        r = re.search(r'\(pm-run (\d+)', str(m.get('session') or ''))
+        if r and (body.startswith(PLAN) or body.startswith(DELIVER)):
+            runs[r.group(1)] = str(m.get('session'))
+    if who and not (run and re.search(r'\(pm-run %s\b' % re.escape(str(run)), who)):
+        return 'taken by ' + who
+    for r, s in runs.items():
+        if r != str(run) and r not in ended:
+            return 'pm-run %s has it (%s), not ended' % (r, s)
+    return ''
+
+
+def load_moves(path):
+    try:
+        d = json.load(open(path))
+        return d.get('moves', []) if isinstance(d, dict) else d
+    except Exception:
+        return []
+
+
 def delivery(t, held=None):
     """#2035 r3c: (state, why). state '' — never delivered; 'delivered' — under way, shipped, or waiting for its question's answer;
     'again' — its last delivery ended with no release (a question send.py raised on held files, refused, or failed), so the next deliver
@@ -517,6 +652,15 @@ def delivery(t, held=None):
         return 'delivered', 'its delivery ended done'
     if st == 'already':   # #2061 r2c: a counted claim goes to the verifier (DecidingPm::alreadyDone), never re-taken (#82, #89)
         return 'delivered', 'its builder found it already done, with evidence: the verifier proves it on live'
+    if st in ('watch', 'review'):
+        return 'delivered', 'its delivery said it is %s, not a build: the PM routed it' % ('a watched condition' if st == 'watch' else 'a review record')
+    # #2061 r2e: no re-run without new evidence: two deliveries in a row that ended the same way (question, refused, failed) with nothing
+    # between them that could change the next (#118 was taken 3x, each ending on the same question, the answers only "already set")
+    every = [(j, m.group(1)) for j, h in enumerate(hs) for m in [DELIVERY_END.search(h)] if m]
+    if len(every) >= 2 and every[-1][0] == i and every[-2][1] == st and st in ('question', 'refused', 'failed') and not SEND_HELD.search(hs[i]) and not new_evidence(hs[every[-2][0] + 1:]):
+        if escalated(t):
+            return 'delivered', 'escalated once already: it waits for new evidence (an edit of its words, a plan, or "Escalation done")'
+        return 'escalate', 'its last two deliveries ended %s with no new evidence between them (%s)' % (st, short(hs[i].split(': ', 2)[-1], 240))
     if len(plans) >= RETAKE_MAX:
         return 'delivered', 'delivered %d times without a release: the PM asks' % len(plans)
     if st == 'question' and not SEND_HELD.search(hs[i]) and not any(re.search(r'\banswer(?:ed)?: ', h) for h in hs[i + 1:]):
@@ -557,7 +701,16 @@ def claim_counts(s):
     return (True, e) if e else (False, 'it cites no commit, file:line on the live mirror, passing test or live-read row')
 
 
-def ticket_result(st, line, tid):
+def asked_in(moves, who, tid):
+    """#2061 r2e: the question this run's builder ($AS) recorded on ticket tid ('' when none): its own words for its own ticket."""
+    out = ''
+    for m in moves or []:
+        if isinstance(m, dict) and m.get('id') == int(tid) and str(m.get('session') or '') == who and (m.get('record') or {}).get('kind') == 'question':
+            out = str(m['record'].get('body') or '')
+    return out
+
+
+def ticket_result(st, line, tid, ids=(), asked=''):
     """#2061 r2c: one ticket's status from its group's RESULT (status, line): 'already' (a claim of already done with its evidence: the
     site sends it to the verifier), 'partial' (a step: it stays open, the rest added to its Done when), 'failed' for a claim that isn't
     counted (no claim: delivered again as usual), else the status as it was. A group's line that speaks of this ticket alone ("#149 was not
@@ -566,6 +719,19 @@ def ticket_result(st, line, tid):
     m = re.search(r'#%d\b([^#]{0,200})' % int(tid), line)
     if m:
         own = m.group(1)
+    # #2061 r2e: each ticket its own verdict. Its own question in this run says what it is (a watched condition, a review record, or a
+    # question), and a group line that speaks only of other tickets is no verdict for this one: #366's "already done" was set on #637 and
+    # #1144, whose builder had asked a question on each (run 49969130394)
+    said = asked or own
+    if WATCH_SAID.search(said) or (st == 'question' and not asked and WATCH_SAID.search(line)):
+        return 'watch', 'its Done when is an event or an umbrella, not a build: ' + short(said or line, 240)
+    if REVIEW_SAID.search(said) or (st == 'question' and not asked and REVIEW_SAID.search(line)):
+        return 'review', 'a review record, not a build: its reviewer lane records the verdicts'
+    if asked and not own:
+        return 'question', 'its own question in this run: ' + short(asked, 240)
+    others = [int(x) for x in re.findall(r'#(\d+)\s+(?:is |was )?(?:already|fixed|done|partial)', line) if int(x) != int(tid)]
+    if not own and others and set(others) & {int(x) for x in ids or ()}:
+        return 'failed', 'the group\'s result spoke for #%s only, nothing for #%d: delivered again with its own brief' % (', #'.join(map(str, others)), int(tid))
     said = own if own and (ALREADY.search(own) or UNPROVEN.search(own) or re.search(r'\bfixed\b', own, re.I)) else ''
     if said:
         ok, why = claim_counts(said)
@@ -576,6 +742,19 @@ def ticket_result(st, line, tid):
     if st == 'done' and re.search(r'\bpartial(?:ly)?\b', line, re.I):
         return 'partial', 'a partial delivery: the rest is added to its Done when'
     return st, ''
+
+
+def result_act(st, why, tid, run=''):
+    """#2061 r2e: the PM's one move after a delivery that said the ticket is no build: a watched condition (#118) or its reviewer lane (#637)."""
+    if st == 'watch':
+        m = WATCH_LIKE.search(why)
+        ev = m.group(0).strip(' ,') if m else 'the event or child tickets its Done when names'
+        return {'id': tid, 'kind': 'decision', 'note': WATCH + '%s; exits on that event\'s record ("%s…" on this ticket), its child tickets carry the builds. '
+                'Set by pm-run %s: its builder found it no build (%s).' % (ev, WATCH_END, run or '?', short(why, 200))}
+    if st == 'review':
+        return {'id': tid, 'kind': 'question', 'note': REVIEW_NOTE + 'this ticket is a review\'s record, not a build: its Tier 4 review records the verdicts '
+                '(the executive over its lane, with the Prior Ruling Check), never a builder (pm-run %s; #637, run 49969130394).' % (run or '?')}
+    return None
 
 
 def rest_of(line):
@@ -605,28 +784,57 @@ def order_key(r):
     site) falls back to the triage's priority, then the ticket's level, then its number, as before."""
     t = r[4] if len(r) > 4 else {}
     o = t.get('order') if isinstance(t, dict) else None
-    return (0, int(o), 0, r[2]) if isinstance(o, int) or (isinstance(o, str) and o.isdigit()) else (1, r[0], r[1], r[2])
+    j = 0 if jason_asked(t) else 1   # #2061 r2e: Jason's own requests first, then the queue's one order
+    return (j, 0, int(o), 0, r[2]) if isinstance(o, int) or (isinstance(o, str) and o.isdigit()) else (j, 1, r[0], r[1], r[2])
 
 
-def do_groups(q, done_dir, most=1, only=None, plans=None):
+def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None, run=''):
     """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
-    Ready: still open in the queue, its scope and Done when checked ("ok"), no session holding it, not delivered already, not at
-    Confirmation. A Do ticket whose scope or Done when is missing waits for its plan step (the next release's), named in skipped."""
+    Ready: still open in the queue, its goal, Done when and scope written (#2061 r2e: the plan step writes them first), no session or
+    other run holding it, not delivered already, not at Confirmation, no question of its own waiting, not a watched condition and not a
+    review's record. A Do ticket whose words are missing waits for its plan step, named in skipped. #2061 r2e: acts (a list) gets the PM's
+    one-time moves the run records: a watched condition for an event or umbrella ticket, a review record's route to its reviewer lane,
+    and one escalation of a repeat with no new evidence; moves (main's queue-moves) and run say who holds a ticket since the read."""
     vs = do_verdicts(done_dir); live = {int(t['id']): t for t in q.get('tickets', []) if int(t.get('id') or 0) > 0}
     ready, skipped = [], {}
+    acts = [] if acts is None else acts
     for i, v in vs.items():
         t = live.get(i)
+        w = watch_of(t) if t else ''
+        due = '' if not t or w else watch_due(t)
+        plans_n = sum(1 for h in (t or {}).get('history') or [] if PLAN + 'planned' in _line(h))
+        unscoped = bool(t) and not scoped(t) and not str(t.get('release') or '').strip()
         why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
-               'delivered already' if delivered(t) else 'a session has it' if (t.get('session') or '').strip() else
+               'watched: ' + short(w, 120) if w else
+               'a session has it' if (t.get('session') or '').strip() else
+               (lambda h: 'held: ' + h if h else '')(taken(moves, i, run)) or
                'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
+               'a watched condition now: ' + short(due, 120) if due else
+               'a review record: its reviewer lane' if review_record(t) else
+               ('its question waits for its answer' if plan_question(t) else
+                'its plan left its goal, Done when or scope empty twice: the PM asks' if plans_n >= 2 else
+                'its plan step is under way' if planning(t) else 'its scope or Done when is missing: its plan step') if unscoped else
+               'delivered already' if delivered(t) else
+               'its question waits for its answer' if open_question(t) and delivery(t)[0] != 'again' else
                '' if v.get('scope') == 'ok' and v.get('done_when') == 'ok' or planned(t) else
                'its plan step is under way' if planning(t) else 'its scope or Done when is missing: its plan step')
+        if t and due and why.startswith('a watched condition now'):
+            acts.append({'id': i, 'kind': 'decision', 'note': WATCH + '%s; exits on that event\'s record ("%s…" on this ticket), its child tickets carry the builds. '
+                         'Outside the Do set until then (#2061 r2e: a Done when that is an event is watched, never delivered).' % (due, WATCH_END)})
+        if t and why == 'a review record: its reviewer lane' and REVIEW_NOTE not in ' '.join(_line(h) for h in t.get('history') or []):
+            acts.append({'id': i, 'kind': 'question', 'note': REVIEW_NOTE + 'this ticket is a review\'s record, not a build: its Tier 4 review records the verdicts '
+                         '(the executive over its lane, with the Prior Ruling Check), never a builder (#637, run 49969130394).'})
         if why == 'its scope or Done when is missing: its plan step' and plans is not None:
             plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
         if why:
-            skipped[why] = skipped.get(why, 0) + 1
+            skipped[why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0]] = skipped.get(why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0], 0) + 1
             continue
         st, again = delivery(t)
+        if st == 'escalate':
+            acts.append({'id': i, 'kind': 'question', 'note': ESCALATION + again + '. Not taken again without new evidence: its answerer decides the next step '
+                         '(an edit of its words, a split into child tickets, a watched condition, or a close), once (the CEO\'s guard, #2061).'})
+            skipped['escalated once'] = skipped.get('escalated once', 0) + 1
+            continue
         if st == 'again':
             t = dict(t, retake=again, retake_by=retake_by(t))   # pm-run answers its earlier question and frees the earlier run's claims
         ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
@@ -675,6 +883,7 @@ def plan_brief(g, key):
           '- Its goal, one line: python3 tools/page-audit/queue.py goal <id> "<the outcome, for whom>"',
           '- Its Done when, checkable on the live site (a page that shows it, a count, a run that passes): python3 tools/page-audit/queue.py done-when <id> "<check>; <check>"',
           '- Its scope (the site files it touches, app/… or website/…; tools/… for this repository\'s own tooling): python3 tools/page-audit/queue.py plan <id> --scope "<paths>"',
+          '- All three (goal, Done when, scope) before "planned": a delivery takes only a ticket with all three written (#2061 r2e; #1144 was delivered with none).',
           '- Then: python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): planned — <one line: what you wrote, the decision cited>"',
           '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<exactly what is missing and who decides it>"',
           '- FIRST, before writing anything: is it already done on live? Check the live mirror and main. If it is, record (instead of planning it):',
@@ -718,13 +927,48 @@ def deliver_brief(g, key):
           '- A step no agent run can do (it needs a person-attended session: a login, a device, a judgment no decision covers): record it once (python3 tools/page-audit/queue.py record %d decision --role project-manager --as "$QUEUE_AS" --note "PM delivery (#2035) step: route: session, because <why>.") and end with RESULT: question — <it>. The site opens one help request on the ticket (Waiting on a session, the CEO\'s lane), never a new ticket (#2035 r3f).' % lead,
           '- Already true on live: end with RESULT: refused — already done: <evidence>, where the evidence is a commit, a file:line on the live mirror, a passing test you ran (its name and N of N) or a live-read row. "Likely", "should", "appears" or anything you did not run is no claim and is not counted (#2061): the ticket is delivered again. A counted claim goes to the verifier, who proves it on live before the ticket closes. In a group, say each ticket\'s own claim as "#N already done: <evidence>".',
           '- Part of it only: say "partial: <what is left>" in the RESULT line; the ticket stays open with the rest added to its Done when.',
+          '- No build at all (#2061 r2e): a Done when that is a dated event or a measure over runs, or an umbrella over child tickets, record one question saying "not a buildable release: <the event>"; a ticket that is a review\'s record, say "a review record, not a build: route to the reviewers". The PM makes it a watched condition or sends it to its reviewer lane.',
+          '- In a group, each ticket gets its own result: a question about one ticket goes on that ticket only, and the RESULT line names each ("#N done: …; #M question: …").',
           '', 'End with exactly one last line: RESULT: done — <zip name> | RESULT: question — <the question> | RESULT: refused — <why>.']
     return '\n'.join(L)
 
 
+def sent_zip(data):
+    """#2061 r2e: the zip a builder's send.py call sent (its command named it and its output did not refuse it), '' when none."""
+    msgs = data if isinstance(data, list) else [data]
+    cmds = {}
+    for m in msgs:
+        for c in ((m.get('message') or {}).get('content') or []) if isinstance(m, dict) else []:
+            if not isinstance(c, dict):
+                continue
+            if c.get('type') == 'tool_use':
+                z = re.search(r'send\.py\s+(?:\S*/)?([\w.-]+\.zip)\b', str((c.get('input') or {}).get('command') or ''))
+                if z:
+                    cmds[c.get('id')] = z.group(1)
+            elif c.get('type') == 'tool_result' and c.get('tool_use_id') in cmds:
+                out = c.get('content'); out = ' '.join(x.get('text', '') for x in out if isinstance(x, dict)) if isinstance(out, list) else str(out or '')
+                if c.get('is_error') or re.search(r'\bRefused\b|\bnot sent\b|Traceback', out):
+                    cmds.pop(c.get('tool_use_id'))
+                else:
+                    cmds[c.get('tool_use_id')] = cmds[c.get('tool_use_id')] + '\0ok'
+    ok = [z[:-3] for z in cmds.values() if z.endswith('\0ok')]
+    return ok[-1] if ok else ''
+
+
+def group_status(sts):
+    """#2061 r2e: a group's summary status from its tickets' own ("done" only when every ticket's is; #160 and #81 were partial)."""
+    sts = [s for s in sts if s]
+    return '' if not sts else sts[0] if len(set(sts)) == 1 else 'mixed'
+
+
+def jason_asked(t):
+    """#2061 r2e (the CEO's guard): Jason's own requests ("Asked by Jason", expedited on his recorded direction) come first in the order."""
+    return isinstance(t, dict) and bool(re.search(r'\bJason\b|\bFounder\b', str(t.get('asked_by') or '')) or t.get('expedited'))
+
+
 def result(path):
     """The builder call's RESULT line from its execution file: (status, line). No RESULT line is a failure."""
-    text = ''
+    text = ''; data = []
     try:
         data = json.load(open(path))
         for m in data if isinstance(data, list) else [data]:
@@ -738,6 +982,9 @@ def result(path):
         return 'failed', 'the call left no readable steps (%s)' % str(e)[:120]
     ms = re.findall(r'RESULT:\s*(done|question|refused)\s*[—-]+\s*(.+)', text)
     if not ms:
+        z = sent_zip(data)
+        if z:   # #2061 r2e (the CEO's guard): the call hit its max turns after send.py took its zip: done, on that evidence
+            return 'done', '%s (send.py sent it; the call ended at its max turns before its RESULT line)' % z
         return 'failed', 'the call ended with no RESULT line'
     st, line = ms[-1]
     return st, short(line.strip().splitlines()[0], 300)
@@ -765,13 +1012,15 @@ def queue_ok(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok', 'ticket-result'])
+    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'record-acts'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
     ap.add_argument('--key'); ap.add_argument('--move', type=int, default=0); ap.add_argument('--summary'); ap.add_argument('--index')
     ap.add_argument('--tickets', default=''); ap.add_argument('--urgent', action='store_true'); ap.add_argument('--mode', default='triage')
     ap.add_argument('--plans')
+    ap.add_argument('--moves', default=''); ap.add_argument('--run', default=''); ap.add_argument('--as', dest='as_', default='')
+    ap.add_argument('--ids', default=''); ap.add_argument('--acts', default='')
     a = ap.parse_args(argv)
     if a.cmd == 'batches':
         q = json.load(open(a.args[0]))
@@ -842,7 +1091,11 @@ def main(argv=None):
     if a.cmd == 'do-groups':
         only = {int(x) for x in re.findall(r'\d+', a.tickets)} or None
         ps = [] if a.plans else None
-        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps)
+        acts = []
+        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves) if a.moves else None, a.run)
+        if a.acts:   # #2061 r2e: the PM's one-time moves (watched conditions, review routes, one escalation), recorded by the read job
+            json.dump(acts, open(a.acts, 'w'), ensure_ascii=False, indent=1)
+            print('acts=%d' % len(acts))
         if a.plans:   # the plan step's groups (#2035 r3): the Do tickets whose scope or Done when is missing, planned in this run
             pg = plan_groups(ps, a.max); os.makedirs(a.plans, exist_ok=True)
             for n, g in enumerate(pg):
@@ -878,11 +1131,29 @@ def main(argv=None):
         print(plan_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'deliver-brief':
         print(deliver_brief(json.load(open(a.args[0])), a.key or '')); return 0
+    if a.cmd == 'group-status':
+        print(group_status(a.args)); return 0
+    if a.cmd == 'taken':   # #2061 r2e: exit 1 with who holds it when a session or another run took the ticket since the read
+        w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json')), int(a.args[0]), a.run)
+        print(w); return 1 if w else 0
+    if a.cmd == 'record-acts':   # #2061 r2e: each act once, through queue.py (the moves on main the site applies)
+        import subprocess
+        q = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit', 'queue.py')
+        for x in json.load(open(a.args[0])):
+            cmd = ['python3', q, 'record', str(int(x['id'])), x['kind'], '--note', x['note']] + (['--role', 'project-manager'] if x['kind'] == 'decision' else []) + (['--as', a.as_] if a.as_ else [])
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            print('#%d %s: %s' % (int(x['id']), x['kind'], (r.stdout or r.stderr).strip().splitlines()[-1:] or ['?']))
+        return 0
     if a.cmd == 'ticket-result':
-        st, why = ticket_result(a.args[0], a.args[1], int(a.args[2]))
+        ids = [int(x) for x in re.findall(r'\d+', a.ids)]
+        asked = asked_in(load_moves(a.moves), a.as_, int(a.args[2])) if a.moves and a.as_ else ''
+        st, why = ticket_result(a.args[0], a.args[1], int(a.args[2]), ids, asked)
         print('status=' + st); print('why=' + why.replace('\n', ' '))
         if st == 'partial':
             print('rest=' + rest_of(a.args[1]).replace('\n', ' '))
+        x = result_act(st, why, int(a.args[2]), a.run)
+        if x:   # #2061 r2e: the PM's move for a ticket its builder found an event, an umbrella or a review record (once: delivery() never re-takes it)
+            print('act_kind=' + x['kind']); print('act_note=' + x['note'].replace('\n', ' '))
         return 0
     if a.cmd == 'queue-ok':
         ok, why = queue_ok(a.args[0])
