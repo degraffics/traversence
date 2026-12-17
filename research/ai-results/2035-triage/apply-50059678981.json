@@ -1,0 +1,34 @@
+{
+ "key": "triage-2035-50059678981",
+ "ticket": 2035,
+ "review_move": 16361,
+ "groups": [],
+ "done": [],
+ "retire": [
+  {
+   "id": 2094,
+   "why": "PM triage (#2035): Close: A guard's trip is a state on its guard (decisions/0183 §5), never a new ticket (Jason, 2026-12-16); it self-clears when allocations fit the balance, so it needs no ticket."
+  },
+  {
+   "id": 2096,
+   "why": "PM triage (#2035): Close: Unstick ticket: cause is recorded on task #752's own ticket (held for Tier 4 review and Prior Ruling Check, decisions/0180 §4); a stuck state is not a new ticket (Jason, 2026-12-16)."
+  }
+ ],
+ "keep": [
+  2095
+ ],
+ "notes": [
+  {
+   "id": 2094,
+   "note": "PM triage (#2035): Close: A guard's trip is a state on its guard (decisions/0183 §5), never a new ticket (Jason, 2026-12-16); it self-clears when allocations fit the balance, so it needs no ticket. · spot-checked by the CFO: agreed (A guard-rail trip is a state on the guard per 0183 §5 and escalates by tier (§ escalation), not a new ticket. Over-allo…) · Undo: queue.py undo-review 2035 triage-2035-50059678981"
+  },
+  {
+   "id": 2095,
+   "note": "PM triage (#2035): Do: Release #684 withdrew itself: verify_schema.php fails with no DB config on staging; its builder must send the fixed build as -2 with replaces (builder-playbook §3). · group: release recovery · P3 · scope: ok · Done when: missing: name the replacing release; checkable: verify_schema.php loads twice on staging and live without error · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50059678981"
+  },
+  {
+   "id": 2096,
+   "note": "PM triage (#2035): Close: Unstick ticket: cause is recorded on task #752's own ticket (held for Tier 4 review and Prior Ruling Check, decisions/0180 §4); a stuck state is not a new ticket (Jason, 2026-12-16). · spot-checked by the CTO: agreed (A stuck release is a state; the cause sits on task #752's ticket (Tier 4 review hold). A duplicate unstick ticket adds …) · Undo: queue.py undo-review 2035 triage-2035-50059678981"
+  }
+ ]
+}
