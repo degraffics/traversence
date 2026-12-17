@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:01:49.560Z",
+ "at": "2026-12-17T12:10:43.982Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -122,14 +122,6 @@
    "at_utc": "2026-12-10T08:26:43Z"
   },
   {
-   "id": 746,
-   "what": "Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-17T11:30:02Z",
-   "at_utc": "2026-12-10T08:26:54Z"
-  },
-  {
    "id": 4,
    "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
    "owner": "system · System Architect",
@@ -218,28 +210,12 @@
    "at_utc": "2026-12-03T17:16:44Z"
   },
   {
-   "id": 259,
-   "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T11:30:02Z",
-   "at_utc": "2026-12-03T20:05:26Z"
-  },
-  {
    "id": 260,
    "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T11:30:02Z",
    "at_utc": "2026-12-03T20:05:26Z"
-  },
-  {
-   "id": 264,
-   "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T11:30:02Z",
-   "at_utc": "2026-12-03T20:17:37Z"
   },
   {
    "id": 265,
@@ -4218,13 +4194,13 @@
    "tier": null,
    "build_brief": "Tools-only ticket (no site file). Draft's question (has the CTO tier accepted the six rules?): that is the CTO's decision, recorded on the ticket citing the 0180 line changed or none; the apply carries only accepted rules, each a named constant, and 0180's wording stays the CTO's decision note.\ntools/batch/batch.py::build: refuse a job whose max_tokens exceeds its kind's budget (sized output budgets); refuse a code-writing kind (analysis not code); warn when model is not claude-haiku-5-5 and no haiku_reason is given (Haiku first); refuse a ticket+job id already in the .map.json beside the jobs file (one pass; a same-file guard only, said in the docstring).\ntools/batch/batch.py::submit_moves: state the 48h apply-or-discard deadline in the start record.\ntools/batch/batch.py::fetch_moves: flag results ended over 48h ago as discard in the result record.\nJust in time is not enforceable in code: noted in the docstring. Limits stay named constants until Thresholds can be read from Python.\nTest: new tools/batch/test_batch_rules.py covers each refusal, the Haiku warning, the 48h deadline and discard flag; existing test_batch_*.py must still pass.",
    "done_when": "The CTO's tier has accepted or rejected each of the six batch rules in 0180 (recorded on the ticket, citing the ADR line changed or none); if accepted, 0180's batch section states them and tools/batch/batch.py enforces them (or notes it does not).",
-   "session": "",
+   "session": "PM task call (259-261217120857)",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (259-261216154518) was silent on it.",
    "help": [
     "Help request: task call 259-261217114535 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4282,15 +4258,17 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Tools-only ticket: no site file; batch.py is this repo's own tooling (mirror has no copy).\ntools/batch/batch.py::build: read optional job field \"expect_tokens\" (expected answer length, set by the submitter, e.g. from a prior pass); compare with max_tokens. Over it: refuse the whole file before anything is sent (sys.exit 'Refused (nothing was sent): line N (id) expects ~X output tokens but max_tokens is Y'), like the existing ticket refusal. Job with \"allow_cut\": true is warned only (stderr WARNING), not refused.\nNo expect_tokens given: a cheap heuristic warns (never refuses) when max_tokens < 1500 and the prompt asks for many parts (e.g. >8 numbered/listed items or >3 files), since #151's cut-offs came from short limits on long answers.\nAlso print per-job warning count in submit's summary line. Update the module docstring's jobs.jsonl line to document expect_tokens/allow_cut.\ntools/batch/test_batch_maxtokens.py (new, same style as test_batch_blank.py, no network, ticket check stubbed as in test_batch_ticket.py): (1) expect 3000 vs max 2000 -> SystemExit, (2) expect 1000 vs 2000 -> passes, (3) allow_cut -> passes with warning, (4) heuristic warns not refuses. Shown by running python3 tools/batch/test_batch_maxtokens.py plus the existing batch tests.\nFollow-up: auto-measuring expected length from past cost.json answers is left out.",
    "done_when": "tools/batch/batch.py's submit warns or refuses (with a test in tools/) when a job's expected output exceeds its max_tokens, shown by a test run; the change is live in the mirror and byte-checked.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 264-261217120531 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5544,7 +5522,7 @@
    "owner": "system · System Architect",
    "release": "b711-2.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 1,
    "build_brief": "app/admin/team-console.php (the panel's words only; all in the one team-console function): (1) Tier 1 and 2 lines: drop 'waits for the Founder's daily batch' — a data_reason change goes to its Tier 4 executive's Prior Ruling Check per 0182 Settled, no daily batch; (2) Tier 3 line: 'The eight middle managers' (0180 V12, 36 roles, no IT Manager lane), PM obtains Tier 3-5 approvals; drop the 'next release (R2)' tense if live; (3) the spending note: replace 'each role may spend $0.00 a month' with the limits-bound wording (spend stays within each role's set limit, $0 until one is set; read TeamRunner::spendLimit per role, not a typed number); (4) 'Always the Founder's': remove 'approving the daily batch' and 'never answer a Tier 3' (PM obtains Tier 3-5 approvals); (5) the 'next step' note under the steps: 'Undo in the daily summary' stays only if the digest exists, else say 'in the digest'. Do NOT edit TeamRunner::STEPS/TERRITORIES/TIER1/TIER5_WORDS or ruleData: STEPS text (e.g. triage 'IT Manager's lane') is fingerprinted, so changing it clears the Founder's approval; list it as a follow-up under a Tier 5 ruling. Test the apply session adds: tools/team-tests/console-words.php renders the panel, asserts none of 'IT Manager', 'daily batch', '$0.00 a month', 'never answer a Tier 3' appear, and asserts TeamRunner::fingerprint() equals the pre-change value.",
    "done_when": "Every line on the decision tree panel (admin team console) matches decisions/0180 V12 (36 roles, no IT Manager, eight middle managers) and decisions/0182's Settled list (limits-bound spend, no daily batch, PM obtains Tier 3-5 approvals); the wording change leaves the tree fingerprint unchanged.",
@@ -6589,17 +6567,17 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Already built and live (decisions/0069; #746); the live mirror has all three files, so this plan names them for the AFTER audit and the draft changes nothing new.\napp/lib/AccountBoundary.php: ROOTS (public_html/traversence, its trvgo, staging.trvgo.us, traversence-private); check(), inside(), cpanel() refuse any path outside, symlink loops included. No change.\napp/lib/CPanel.php: every file, folder and cron call (Fileman included) passes AccountBoundary::cpanel first. No change.\napp/lib/StrayFolders.php: only lists (list_files/get_file_content) and carries the read-only NOTE. No change.\nTest: tools/hostfolders-tests/account-boundary.php already exists (60 passed, 0 failed); the apply session adds none. Follow-up: none.",
    "done_when": "Every file action through CPanel.php, Fileman and StrayFolders refuses any path outside public_html/traversence, the staging folder and the trvgo.us folder, and a test proves it. Listings of other folders are read-only and only report.",
-   "session": "",
+   "session": "PM task call (746-261217120900)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9045,7 +9023,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Payment reminders (pay_wait_tick) starts on its 15-minute schedule on the live site (Scheduled tasks shows it not late), and the alarm at /admin/config/control#cb-alarm-3862 clears and is not raised again for a day (control_fix_tries, decisions/0171 §7 note).",
+   "done_when": "/admin/config/scheduler shows 'Payment reminders'; pay-wait-tick-schedule-test passes; on live, Payment reminders (pay_wait_tick) runs on its 15-minute schedule (Scheduled tasks shows it not late) and the alarm at /admin/config/control#cb-alarm-3862 clears and is not raised again for a day (control_fix_tries, decisions/0171 §7 note 2026-12-09)",
    "session": "",
    "returned": "",
    "help": [
@@ -9675,7 +9653,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "done_when": "Incident: False withdrawal: the before-and-after check compared #218's new page against a fallback (21:16 UTC): its check passes on live and stays passing.",
+   "done_when": "beforeafter-new-page-test passes (a page whose admin section is not in the live manifest, or named in new_pages, is compared as new: its before look is never read as a fallback page, and it raises no drop, data or drift block); the release that carried #408 passes the before-and-after check on live with that page's standards, access, 0066 and errors still read; the live verdict for the next release adding an admin section lists it as new, not as compared against the Control Board",
    "session": "",
    "returned": "",
    "help": [
@@ -11005,7 +10983,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Job got_it_tick's alarm (/admin/config/control#cb-alarm-4384) stays clear: its last run is on schedule (not late) and it is not raised again for a day, so the system closes this ticket by itself (0171 note 2026-12-09).",
+   "done_when": "/admin/config/scheduler shows 'Did it arrive?'; got-it-tick-schedule-test passes; on live, got_it_tick's last run is on schedule (not late) and the alarm at /admin/config/control#cb-alarm-4384 clears and is not raised again for a day (decisions/0171 §7 note 2026-12-09)",
    "session": "",
    "returned": "",
    "help": [
@@ -11938,7 +11916,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "deciding_pm_r2e-test passes (a repeated or watched-condition ticket names its event; Releases::take keeps a boolean 'more' and send.py refuses a 'more' the site would drop; N of N); deciding_pm_r3-test passes (a change to a ticket kicks the PM; the 5W row is written by one writer; N of N); deciding_pm_r4-test passes (the ticket shows result vs time; N of N); deciding_pm_r5-test passes (the audit path; N of N); each part shown on live by its own check after publish (decisions/0182, 0183 §5)",
-   "session": "",
+   "session": "Session (session_01CXLi5jhmGS9qDHJjMYGNqX)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12791,8 +12769,20 @@
    }
   ],
   "untyped": {
-   "count": 353,
+   "count": 355,
    "last_day": [
+    {
+     "record": 29642,
+     "ticket": 264,
+     "kind": "incident",
+     "words": "0182: PM task call (264-261217120531) · task #264 · 2026-12-17 12:10 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 29641,
+     "ticket": 264,
+     "kind": "outcome",
+     "words": "Task call 264-261217120531: failed · the max_tokens refusal and its test pass (6 of 6), but the mirror and byte-check p…"
+    },
     {
      "record": 29521,
      "ticket": 259,
@@ -12900,18 +12890,6 @@
      "ticket": 139,
      "kind": "incident",
      "words": "0182: PM task call (139-261217102637) · task #139 · 2026-12-17 10:31 UTC · its check failed or it gave no verdict: rele…"
-    },
-    {
-     "record": 29174,
-     "ticket": 139,
-     "kind": "outcome",
-     "words": "Task call 139-261217102637: failed · release #673 is live and byte-checked, but none of the five rows' live pass/fail i…"
-    },
-    {
-     "record": 29094,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "0182: ticket #89 · task #89 · 2026-12-17 10:15 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall tim…"
     }
    ]
   },
@@ -12941,10 +12919,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14421,
+   "agent": 14446,
    "escalation": 124,
    "substitution": 559,
-   "person": 1651,
+   "person": 1676,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13055,10 +13033,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1112,
+    "agent": 1137,
     "escalation": 15,
     "substitution": 17,
-    "person": 1013,
+    "person": 1038,
     "governance": 15
    }
   ],
@@ -13132,7 +13110,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 462,
+    "person": 471,
     "governance": 17
    },
    {
@@ -13169,10 +13147,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12612,
+    "agent": 12630,
     "escalation": 55,
     "substitution": 367,
-    "person": 612,
+    "person": 620,
     "governance": 92
    },
    {
@@ -13180,7 +13158,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 69,
-    "person": 208,
+    "person": 216,
     "governance": 24
    },
    {
@@ -13241,7 +13219,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 236,
+    "agent": 243,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14027,7 +14005,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 408,
+    "person": 417,
     "governance": 7
    },
    {
@@ -14051,10 +14029,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 815,
+    "agent": 833,
     "escalation": 3,
     "substitution": 12,
-    "person": 278,
+    "person": 286,
     "governance": 5
    },
    {
@@ -14063,7 +14041,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 1,
-    "person": 128,
+    "person": 136,
     "governance": 2
    },
    {
@@ -14114,7 +14092,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 215,
+    "agent": 222,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
