@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
-   "id": 748,
-   "record": {
-    "kind": "result",
-    "body": "Release #615 (public-lock-748.zip, in main via PR #2378, fed387d2a) went on staging with its checks passed, then withdrew itself: the before-and-after look on /admin/config/branding (executive) counted new overlaps between the side menu's items and the page's controls (1280: '6. Sales & Growth' \u00d7 'Set it on Search Console's card'; 390: 'Staging' \u00d7 that link, 'Settings' \u00d7 'Release the public lock'), run https://github.com/degraffics/traversence/actions/runs/49878768971. The page was a Coming card before (no controls), so any control in that band counts as new. I can't reproduce it on the bench: the run's artifact host is blocked from this session and the bench has no full admin shell. Needed: the Design reviewer's look at the live admin shell on staging (the rail's items over the work area?), or the layout fix, then resend. The lock is on and nothing was pressed.",
-    "role": "builder"
-   },
-   "n": 13996,
-   "at": "2026-12-16T19:08:55Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
    "id": 749,
    "record": {
     "kind": "decision",
@@ -3981,7 +3970,14 @@
    "done_when": "The two stores are named: the Shop's App store tab (find, get, buy; website/shop/) lists all six apps with the kinds of account each is for (0169 \u00a72), and the account's Apps page (run: status, settings, Remove) shows each installed app; each app takes Install, Configure, Use and Remove end to end on staging, with its sandbox/pre-flight check passing (0175 stage 2) and Remove stating what happens to the data (0169 \u00a75); live check: the six apps appear in the App store listing on live and an installed test app shows on the Apps page; QuickBooksPay::guardReal()/testHere() proves no test moved real money (R29)",
    "n": 14395,
    "at": "2026-12-17T03:13:20Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49965499038, plan 000)",
+   "id": 28,
+   "scope": "app/lib/QuickBooksPay.php, app/lib/MarketPay.php, app/lib/Storefront.php, app/lib/AccountDomains.php, app/admin/manifests.php, app/ui/faq/, website/shop/, tools/ (tests per app)",
+   "n": 14396,
+   "at": "2026-12-17T03:13:22Z"
   }
  ],
- "last_n": 14395
+ "last_n": 14396
 }
