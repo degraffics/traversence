@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2030-261217134541)",
-   "id": 2030,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (Tier 4) answer: replan by rescope, not a re-take. Set already: the clean ran in full on Jason's ruling (handoffs/queue-cleanup-2030.md, 'The clean ran in full', move 13513; open 1058 to 391, none 'Paused for Proving set'; Undo: queue.py undo-review 2030 clean-2030); the Verifier (move 13979) found release #603 live and the test 31/31, and failed it only on the open count (356, not ~314). That gap is two causes outside this release: (1) new 'Guard rail' tickets (9 open) are born by the cause, which is #2031's (one ticket per cause), and (2) 39 Unstick and 3 privacy-check loop tickets that exempt() keeps while Building/in a release, which #618 and #1126 set and the #2035 triage handles. So #2030's Done when is read as: the clean is live, undoable, and a late ticket shows lateness on itself; the ~314 figure was an estimate taken before those causes, and is measured by #2031 and #2035, not here. No new event to wait on. The PM should re-verify #2030 against that reading (Confirm on the built release), and carry the residual guard-rail retirement on #2031 and the loop-ticket closes on #2035. No Founder ruling is needed (R20; nothing new set).",
-    "role": "PM task call"
-   },
-   "n": 16849,
-   "at": "2026-12-17T13:53:01Z"
-  },
-  {
-   "session": "PM task call (1199-261217134537)",
-   "id": 1199,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: re-take it at Confirm, no replan. ADR check: decisions/0183-the-operating-model.md is in main (incl. #2304); 'Replaced by 0183' marks exist in decisions/0179, 0180, 0181, 0182; CLAUDE.md R3a, R6, R20 cite 0183. Done-when evidence is in main, so the Project Manager re-runs the Confirm verify (merge-base --is-ancestor, mark sweep, R-line pointers); no split, rescope or close. R5 link already set: Jason's ruling 2026-12-10, #628 move 1990 (3). No Founder ruling needed.",
-    "role": "PM task call"
-   },
-   "n": 16850,
-   "at": "2026-12-17T13:53:03Z"
-  },
-  {
    "session": "PM task call (1382-261217134540)",
    "id": 1382,
    "record": {
@@ -12730,7 +12708,18 @@
    },
    "n": 18029,
    "at": "2026-12-17T19:53:00Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50142979010)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50142979010 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 18030,
+   "at": "2026-12-17T19:53:04Z"
   }
  ],
- "last_n": 18029
+ "last_n": 18030
 }
