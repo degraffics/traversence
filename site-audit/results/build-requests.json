@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T07:46:28.750Z",
+ "at": "2026-12-17T07:53:49.917Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -224,6 +224,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T07:15:03Z",
    "at_utc": "2026-11-24T13:54:18Z"
+  },
+  {
+   "id": 43,
+   "what": "Gemini on the paid tier",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T07:15:03Z",
+   "at_utc": "2026-11-25T01:18:19Z"
   },
   {
    "id": 46,
@@ -1050,6 +1058,14 @@
    "at_utc": "2026-12-12T20:21:34Z"
   },
   {
+   "id": 1241,
+   "what": "Tier 4 review of task #1216: Alarm: Bluehost stays down",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T07:00:03Z",
+   "at_utc": "2026-12-12T20:35:11Z"
+  },
+  {
    "id": 1260,
    "what": "Guard rail: apply calls failing on 3 tickets in a row",
    "owner": "system · Project Manager",
@@ -1748,7 +1764,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2070,12 +2086,12 @@
    "tier": null,
    "build_brief": "service-defs.php + OutsideServices.php: gemini card says Paid tier (prepaid balance), drops 'Not called yet'; caps add gemini_balance_usd; keep quota_reset (daily request limits still renew midnight Pacific).\nThresholds.php: new gemini_balance_usd (dollars, default 10, Tier 4 confirms); gemini_daily/per_minute labels drop 'free tier', described as pace limits.\nOperations.php: CAPS['gemini'] gains the balance; usage() adds 'Paid tier: balance used' (money true, unit dollars) from Gemini::monthUsd vs cap, shown on the Ledger.\nGemini.php: MODELS labels/header say paid tier; limits() adds the balance; room() refuses once balance spent (R36); read() records micros from usageMetadata x price constants (verify at ai.google.dev/pricing); new monthUsd(). safe()/refused() logic unchanged (0164 §0.8).\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; its monthUsd already sums ai_jobs micros.\nTest: apply session adds tools/ test checking register/cap text, balance refusal and micros recording. No prior questions open; real top-ups stay a person's check (R29).",
    "session": "",
-   "returned": "Returned to the queue Dec 17, 07:45 UTC: PM task call (43-261217074315) was silent on it.",
+   "returned": "Returned to the queue Dec 17, 07:48 UTC: PM task call (43-261217074705) was silent on it.",
    "help": [
     "Help request: task call 43-261211160503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2900,7 +2916,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -3226,7 +3242,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked at 1280 and 390: brand CSS, no sideways scroll, cards edge to edge, SVG icons, no dialogs, strip OK. Changes: (…, a new mockup with the changes the Editor (26) asked for: Words: (1) member copy 'Core adds more for your listing' is vague; name two or three concrete things Core includes. (2)…, ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3873,7 +3889,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: no sideways scroll, cards keep 3px edge margin, brand check/info/x SVG icons, no em…, a design review from the Simplicity Guardian (15), a new mockup with the changes the Editorial Director (12) asked for: Voice: drop internal jargon in staff-facing lines: 'rules f",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4037,12 +4053,12 @@
    "why": "Live harm (R5): #124-#136 showed Jason 'Tier 5: its brief is ready' with every brief field empty ('How am I supposed to process this?', incident #200 move 124). Set: 0180 §1 Tier 5's 4-part brief, 0179 rule 3, R20, R23, notices only when he must act (move 110), 0179 notes 2026-11-28 (findings to the owning lane), V12. Brief: handoffs/founder-briefs/needs-founder-2026-12-03.md",
    "source": "ADR manager for the PM (session manager, 15:54 UTC)",
    "owner": "system · Project Manager",
-   "release": "needs-founder-2.zip",
+   "release": "needs-founder-3.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (201-261217074321)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -4196,7 +4212,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Components, brand CSS, 1280/390 and the empty/failure/recovery states are drawn and keep R17/R23/R24 (SVG icons, edge-t…, a new mockup with the changes the Simplicity Guardian (15) asked for: Remove the blue info note 'Banking and licences work now... start about Dec 17' from the Founder EMPTY state:",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4517,7 +4533,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (284-261217074312)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 284-261216233002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4556,7 +4572,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: Who is it for? What question should it answer?",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4715,7 +4731,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4752,7 +4768,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs, all 7 states. Change: (1) State 1 says Open 3 but the third goal (crawler, 0164) shows no pr…, a new mockup with the changes the Editor (26) asked for: Change: '1 new tickets' to '1 new ticket'; 'Age: new' column reads as meaningless, show a date or drop; State 4 evidenc…, ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4989,7 +5005,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5057,7 +5073,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5094,7 +5110,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5256,7 +5272,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6), a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand tokens, 30px SVG icons, cards edge to edge at 390, no sideways scroll: good. …, a new mockup with th",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5789,7 +5805,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5853,7 +5869,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: 1) Literal '<region>' in the guide-2 title, list row and FAQ question: use the real label wording shown to buyers (e.g.…, design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5890,7 +5906,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280/390, all states drawn, no sideways scroll, brand colours. Changes: (1) icons only on state 1 buttons; give…, a new mockup with the changes the Editorial Director (12) asked for: Voice is plain and calm. Change state 3 'Something went wrong. Try again.' to say what happened to the report,",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5997,7 +6013,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 against the brand CSS, components, states A-G3. Good: edge-to-edge cards at 390, brand SVG icons, …, a new mockup with the changes the Staff Views advocate (A12) asked for: Staff view F/G reads well (one queue, one record page, icons titled). Missing state: Sales record picker wh",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6072,7 +6088,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6266,7 +6282,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6303,7 +6319,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6374,7 +6390,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6445,7 +6461,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6509,7 +6525,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 5: a Founder ruling first (decisions/0180 §3)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6856,7 +6872,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7009,7 +7025,9 @@
    "build_brief": "Task #757: Launch gate 5: payments checklist passed in the sandbox, then marketplace payments switched live on Jason's ruling\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #109, #110, #111, #429, #444. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Paying works end to end for members and businesses: proved in the sandbox, then once for real by Jason ($4.95 purchase and refund), protecting the money before the Jan 1, 2027 launch\nIn scope: site-audit/payments-checklist.md; app/lib/QuickBooksPay.php; .env (MARKET_PAY_ENV, by Jason)\nDone when: On Jason's ruling only: MARKET_PAY_ENV=live for the Stripe platform and Square app, and Jason's one real $4.95 purchase and refund recorded on #109 (decisions/0181 gate 5, 0180 4.1)\nDecisions: 0135 The Marketplace and Storefronts (the one record); 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the 10 checklist steps must be run as the test accounts on the site (sign-in, sandbox card entry, the video worker's 5-minute wait) and a builder run has no browser or live-site access (and no live-site actions are allowed); the result column and Status line can be written only from what those runs show. A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "accounting-manager",
    "ready": true,
    "priority": 2,
@@ -7523,7 +7541,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7560,7 +7578,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7661,7 +7679,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Change: (1) the disabled 'Check and start again' in state 4 is at .45 opacity, below readable contrast: raise it to at …, a new mockup with the changes the Staff Views advocate (A12) asked for: Change: (1) the 24-bar strip is colour-only with the meaning only in a hover title (no hover on a phone): add a visible…, design appro",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7737,7 +7755,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Reword 'Failure: after Start' line: '1,240 wait: its task is off, so nothing fills it' to '1,240 listings are waiting f…, design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8974,7 +8992,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9062,7 +9080,7 @@
    "owner": "system · Project Manager",
    "release": "wq1031.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
    "session": "",
@@ -9200,7 +9218,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -9588,7 +9606,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9654,7 +9672,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1158): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found 0108 (Sales & Growth: the merchant funnel, AI Assist credits, OCR, promotions, plans and onboarding), decisions/0108-sales-and-growth.md; \"I'm on the T",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9681,7 +9699,7 @@
     "Help request: the Chief Operating Officer (the executive over its lane)'s Tier 4 review asks changes before Building: Prior Ruling Check: research/ideas/2026-12-03-signup-preferences.md (Jason's idea, status 'logged (R5), not built', a follow-on once Twilio #142 is live); decisions/0014 (registration), 0108 (SMS consent, STOP/HELP, quiet hours), 0070/#128, 0100 (staff 2FA only; a member's 2FA is not set), 0172 (text only with that sender's consent); decisions/0181 §2 + 2026-12-03 note and CLAUDE.md R5: no Launch Checklist item, live harm, revenue goal or money named, so it is logged, not built. Changes needed: (1) name the checklist item/harm/revenue it ticks, or keep it logged; (2) a member's sign-in-code channel (member 2FA) is not set: file it as 'Suggest a change to 0100' for its tier rather than build it as decided; (3) text options depend on #142 Twilio live and recorded 0108 consent. No new rule/money/mission decided here, so not tier 5. Answer here once the plan is changed; the next approve call starts then (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9745,7 +9763,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1161): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the Traversence team. What is the before-and-after check?\", faq.md#i-m-on-the-tra",
+   "hold": "",
    "design_due": [
     {
      "role": "project-manager",
@@ -9780,7 +9798,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: Where do you see it: which page or record? What should happen instead of what you see now? The ADR manager's check (asked on ticket #1162): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found 0182 (The system runs the work; the PM is in full command and calls sessions for tasks), decisions/0182-the-system-runs-the-work-pm-in-fu",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9811,7 +9829,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1163): Tier 4, it touches Deleting or reshaping major data: the ADR manager checks it (the site found 0085 (Continue with Google; the cr",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10509,7 +10527,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -10540,7 +10558,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10641,7 +10659,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked brand colours, icons (SVG, no emoji), all five states, 1280 and 390. Change: at 390 the alarm cards sit inset i…, design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10707,7 +10725,7 @@
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"No site file and no repository tooling file to scope: #1241 is a Tier 4 review of alarm #1216 (decisions/0180 §4), so queue.py plan would be refused. As answered on questions #21130, #21403 and #21628, it should be routed as a review task (no draft, no scope) by the Project Manager. Who decides: th…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10744,7 +10762,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11623,7 +11641,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
-   "session": "PM task call (2033-261217074313)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2033-261217011152 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -12492,8 +12510,14 @@
    }
   ],
   "untyped": {
-   "count": 314,
+   "count": 315,
    "last_day": [
+    {
+     "record": 28484,
+     "ticket": 43,
+     "kind": "incident",
+     "words": "R6: PM task call (43-261217074705) · task #43 · 2026-12-17 07:48 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 28460,
      "ticket": 1148,
@@ -12607,12 +12631,6 @@
      "ticket": 1031,
      "kind": "incident",
      "words": "R6: PM task call (1031-261217072335) · task #1031 · 2026-12-17 07:25 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 28255,
-     "ticket": 759,
-     "kind": "outcome",
-     "words": "Task call 759-261217071615: failed · 8/8 existing cases pass and the lock, token key and kept ledger row are in the liv…"
     }
    ]
   },
@@ -12642,10 +12660,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13969,
+   "agent": 13985,
    "escalation": 122,
    "substitution": 551,
-   "person": 1197,
+   "person": 1210,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12756,10 +12774,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 660,
+    "agent": 676,
     "escalation": 13,
     "substitution": 9,
-    "person": 559,
+    "person": 572,
     "governance": 15
    }
   ],
@@ -12777,7 +12795,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 140,
+    "person": 144,
     "governance": 22
    },
    {
@@ -12833,12 +12851,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 262,
+    "person": 268,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 935,
+    "agent": 937,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12870,10 +12888,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12269,
+    "agent": 12282,
     "escalation": 54,
     "substitution": 363,
-    "person": 521,
+    "person": 523,
     "governance": 92
    },
    {
@@ -12897,7 +12915,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 32,
+    "person": 33,
     "governance": 8
    },
    {
@@ -12942,7 +12960,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 159,
+    "agent": 160,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13683,7 +13701,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 61,
+    "person": 65,
     "governance": 1
    },
    {
@@ -13728,13 +13746,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 208,
+    "person": 214,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 16,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13752,10 +13770,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 472,
+    "agent": 485,
     "escalation": 2,
     "substitution": 8,
-    "person": 187,
+    "person": 189,
     "governance": 5
    },
    {
@@ -13773,7 +13791,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 15,
+    "person": 16,
     "governance": 0
    },
    {
@@ -13815,7 +13833,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 138,
+    "agent": 139,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
