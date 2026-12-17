@@ -1,9 +1,140 @@
 {
  "release": "723",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T20:34:21.153Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: a rep's visit with photo and Sales record verifies a claim; failures change nothing: claims-visit-721.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 't721_test.listing_claims' doesn't exist in /home/runner/work … #0 /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php(26): PDO->exec() #1 {main}   thrown in /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php on line 26) ((test), tools/listing-tests/claims-visit-721.php, -)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "test",
+   "who": "(test)",
+   "page": "tools/listing-tests/claims-visit-721.php",
+   "size": "-",
+   "what": "a rep's visit with photo and Sales record verifies a claim; failures change nothing: claims-visit-721.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 't721_test.listing_claims' doesn't exist in /home/runner/work … #0 /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php(26): PDO->exec() #1 {main}   thrown in /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php on line 26)",
+   "before": "",
+   "after": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 't721_test.listing_claims' doesn't exist in /home/runner/work … #0 /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php(26): PDO->exec() #1 {main}   thrown in /h",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 1,
+ "done_when": [
+  {
+   "what": "a rep's visit with photo and Sales record verifies a claim; failures change nothing",
+   "test": "tools/listing-tests/claims-visit-721.php",
+   "where": "staging",
+   "ok": false,
+   "why": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 't721_test.listing_claims' doesn't exist in /home/runner/work … #0 /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php(26): PDO->exec() #1 {main}   thrown in /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php on line 26"
+  },
+  {
+   "what": "A signed inbound text with a claim code from the listed number marks the claim Verified on live",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "any other sender lands in the claims queue with sender and code",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "STOP and HELP get their answers",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a rep's visit with photo and Sales record verifies a claim through admin/claims.php",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the claim page shows the Twilio number and not 602-708-3795 once a test text passes on live",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "FAQ entries updated",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a test per path passes",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "a rep's visit with photo and Sales record verifies a claim; failures change nothing: claims-visit-721.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 't721_test.listing_claims' doesn't exist in /home/runner/work … #0 /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php(26): PDO->exec() #1 {main}   thrown in /home/runner/work/traversence/traversence/tools/listing-tests/claims-visit-721.php on line 26) (tools/listing-tests/claims-visit-721.php)"
+ ],
+ "notes": [
+  "executive|/admin/|desktop: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)",
+  "executive|/admin/|phone: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "drift",
+   "who": "executive",
+   "page": "/admin/",
+   "size": "desktop",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may →",
+   "after": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may→",
+   "release": "723",
+   "cause": "on a page this release's changed code doesn't run",
+   "why": "found by the release check (before and after), on a page this release's changed code doesn't run: the audit, a Work-queue fix, never a block"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "drift",
+   "who": "executive",
+   "page": "/admin/",
+   "size": "phone",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may →",
+   "after": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may→",
+   "release": "723",
+   "cause": "on a page this release's changed code doesn't run",
+   "why": "found by the release check (before and after), on a page this release's changed code doesn't run: the audit, a Work-queue fix, never a block"
+  }
+ ],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 155,
- "run": "https://github.com/degraffics/traversence/actions/runs/50148938528",
- "signins_failed": {}
+ "seconds": 398,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50150179757",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/723/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/723/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/723/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/723/faq-php-390-after.jpg"
+  },
+  {
+   "page": "/admin/claims.php",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/723/admin-claims-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/723/admin-claims-php-1280-after.jpg"
+  },
+  {
+   "page": "/admin/claims.php",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/723/admin-claims-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/723/admin-claims-php-390-after.jpg"
+  }
+ ]
 }
