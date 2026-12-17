@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:49:20.277Z",
+ "at": "2026-12-17T11:50:42.847Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1518,7 +1518,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (18-261217115009)",
    "returned": "",
    "help": [],
    "lane": "customer-service-manager",
@@ -1580,7 +1580,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (20-261217115010)",
    "returned": "",
    "help": [],
    "lane": "customer-service-manager",
@@ -3580,7 +3580,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "",
+   "done_when": "/admin/backoffice/orders shows 'Test copy' on an order with proofs and finishes in under 30 s on staging; order-copy-test passes (proofs copied inside S3 by S3::copy, the copy's proof rows and files match the source's)",
    "session": "",
    "returned": "",
    "help": [],
@@ -3589,8 +3589,14 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 171 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -11934,7 +11940,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Decision attached: decisions/0182 (the system runs the work, PM in full command) and 0183 §5 (guard rails); each part shown on live by its own check: r2e = a repeated or watched-condition ticket shows its named event on the Work queue and Releases::take keeps a boolean 'more' (send.py refuses a 'more' the site would drop; test passes N of N); r3 = a change to a ticket kicks the PM and the 5W row is written by one writer (deciding_pm_r3*_db.php pass N of N); r4 = the ticket shows result vs time on its page; r5 = the audit path row lists every step of a Do-to-Done ticket on live; (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why",
-   "session": "Session (session_01CXLi5ix8w5uKcNV1mQs7FT)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12937,10 +12943,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14403,
+   "agent": 14407,
    "escalation": 124,
-   "substitution": 557,
-   "person": 1629,
+   "substitution": 558,
+   "person": 1636,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13051,10 +13057,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1094,
+    "agent": 1098,
     "escalation": 15,
-    "substitution": 15,
-    "person": 991,
+    "substitution": 16,
+    "person": 998,
     "governance": 15
    }
   ],
@@ -13120,7 +13126,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 4,
-    "person": 36,
+    "person": 42,
     "governance": 0
    },
    {
@@ -13128,7 +13134,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 450,
+    "person": 451,
     "governance": 17
    },
    {
@@ -13165,9 +13171,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12596,
+    "agent": 12600,
     "escalation": 55,
-    "substitution": 366,
+    "substitution": 367,
     "person": 609,
     "governance": 92
    },
@@ -14014,7 +14020,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 27,
+    "person": 33,
     "governance": 0
    },
    {
@@ -14023,7 +14029,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 396,
+    "person": 397,
     "governance": 7
    },
    {
@@ -14047,9 +14053,9 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 799,
+    "agent": 803,
     "escalation": 3,
-    "substitution": 11,
+    "substitution": 12,
     "person": 275,
     "governance": 5
    },
@@ -14127,6 +14133,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 164,
+    "at_utc": "2026-12-17T11:40:41Z",
+    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+    "step": "answer",
+    "role": "Customer Service Manager"
+   },
+   {
+    "ticket": 2067,
+    "at_utc": "2026-12-17T11:35:12Z",
+    "who": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2067,
+    "at_utc": "2026-12-17T11:50:08Z",
+    "who": "Builder (session_01CXLi5ix8w5uKcNV1mQs7FT)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 164,
     "at_utc": "2026-12-17T11:40:41Z",
@@ -14291,13 +14318,6 @@
    {
     "ticket": 748,
     "at_utc": "2026-12-16T20:56:11Z",
-    "who": "Session (session_01CXLi5kvAfu2aNwQGUCA7H7)",
-    "step": "result",
-    "role": "Marketing Director"
-   },
-   {
-    "ticket": 747,
-    "at_utc": "2026-12-16T20:56:10Z",
     "who": "Session (session_01CXLi5kvAfu2aNwQGUCA7H7)",
     "step": "result",
     "role": "Marketing Director"
