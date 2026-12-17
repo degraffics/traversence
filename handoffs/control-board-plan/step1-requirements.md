@@ -599,22 +599,22 @@ Jason, 2026-11-21: "many of the answers have already been given so its not seein
 
 ## Incident routes: every page and endpoint (#2109, 2026-12-17)
 
-**Today almost no failure reaches anyone.** The inventory read all 341 pages and endpoints on the live mirror and found 1920 failure modes. Today 5 of them reach an alarm, ticket or Pulse case, plus server errors on search, sign-in and payments, about 73 modes, through the central sensor (`Database.php`'s shutdown hook → `ControlSensor::note`, 3 or more in 5 minutes). Everything else reaches no one: server errors on other paths, and every handled failure (caught, logged, returned as JSON). The full table is `research/ai-results/2109/inventory.md`.
+**Today almost no failure reaches anyone.** The inventory read all 342 pages and endpoints on the live mirror (Sync 19:37 UTC) and found 1928 failure modes. Today 7 of them reach an alarm, ticket or Pulse case, plus server errors on search, sign-in and payments, about 73 modes, through the central sensor (`Database.php`'s shutdown hook → `ControlSensor::note`, 3 or more in 5 minutes). Everything else reaches no one: server errors on other paths, and every handled failure (caught, logged, returned as JSON). The full table is `research/ai-results/2109/inventory.md`.
 
 ### Proposed routes
 
 | route | failure modes | when |
 |---|---|---|
-| ALARM | 300 | live harm to a visitor, member or money; a trip when it stops a flow |
-| TICKET | 796 | a system fault that stays down (one ticket per cause, TicketGuard) |
+| ALARM | 301 | live harm to a visitor, member or money; a trip when it stops a flow |
+| TICKET | 799 | a system fault that stays down (one ticket per cause, TicketGuard) |
 | PULSE | 43 | a step a person must take |
-| stays with the visitor | 780 | expected user errors: bad input, wrong password, not signed in |
+| stays with the visitor | 784 | expected user errors: bad input, wrong password, not signed in |
 
-### Gap list: 1134 failure modes no one hears today, by area
+### Gap list: 1136 failure modes no one hears today, by area
 
 | area | to ALARM | to TICKET | to PULSE | total |
 |---|---|---|---|---|
-| api | 60 | 217 | 8 | 285 |
+| api | 60 | 219 | 8 | 287 |
 | admin | 31 | 218 | 16 | 265 |
 | user | 50 | 163 | 12 | 225 |
 | public top level | 51 | 49 | 2 | 102 |
@@ -643,4 +643,4 @@ Jason, 2026-11-21: "many of the answers have already been given so its not seein
 1. Widen `ControlSensor` and the shutdown hook from the three critical duties to every path, behind TicketGuard's one ticket per cause. This catches every uncaught server error in one change.
 2. Route handled failures: each `catch` that only logs or returns an error calls the route its row proposes. Money and sign-in paths go first.
 3. Readiness pre-flight lines for the "not ready" modes (a missing migration, billing not ready, a service key missing), so they're found before a visitor hits them.
-4. Browser error reporting for client-side failures.
+4. Browser error reporting for client-side failures (`api/client-error.php`, #2125, started).
