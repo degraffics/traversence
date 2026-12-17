@@ -1,112 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (822-261217133045)",
-   "id": 822,
-   "record": {
-    "kind": "end",
-    "body": "answered; ended",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16616,
-   "at": "2026-12-17T13:37:26Z"
-  },
-  {
-   "session": "PM task call (866-261217133046)",
-   "id": 866,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16617,
-   "at": "2026-12-17T13:37:28Z"
-  },
-  {
-   "session": "PM task call (822-261217133045)",
-   "id": 822,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call"
-   },
-   "n": 16618,
-   "at": "2026-12-17T13:37:31Z"
-  },
-  {
-   "session": "PM task call (189-261217133022)",
-   "id": 189,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 189-261217133022: done \u00b7 #189's goal is already set in decisions/0180 \u00a78's note; COO recorded the answer: PM re-takes it and checks it against the Done-when items. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064359301",
-    "role": "PM task call"
-   },
-   "n": 16619,
-   "at": "2026-12-17T13:37:34Z"
-  },
-  {
-   "session": "PM task call (220-261217133026)",
-   "id": 220,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 220-261217133026: done \u00b7 COO answer recorded on #220: re-take as is, no replan or Tier 5; any Gemini pace raise goes as \"Suggest a change to decisions/0163 \u00a711\". (cost $0.11) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064375633",
-    "role": "PM task call"
-   },
-   "n": 16620,
-   "at": "2026-12-17T13:37:36Z"
-  },
-  {
-   "session": "PM task call (90-261217133012)",
-   "id": 90,
-   "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read/ for sandbox purchases",
-    "role": "PM task call"
-   },
-   "n": 16621,
-   "at": "2026-12-17T13:37:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "#752 r2: one triage run beside up to N-1 delivery runs, so pm-run reaches N (3) at once",
-    "why": "Release #682 (#752) is live and byte-checked, but DecidingPm::work() asks triage alone while any ticket is untriaged (new and stale tickets arrive every few minutes), so deliveries wait behind triage: pm-run reached 2 at once, not 3 (13:17-13:31 UTC). Jason, 2026-12-17, #2035 move 16154: maximum productivity, no ticket unattended.",
-    "source": "#752 (r2 of its build; handoffs/752-parallel-pm.md)",
-    "goal": "the revenue goal: 339 open tickets to zero (Jason, #2035 move 16154)",
-    "goal_words": "the revenue goal: 339 open tickets to zero (Jason, #2035 move 16154)",
-    "level": "urgent",
-    "done_when": "pm-run.yml shows 3 runs in progress at once (one triage beside deliveries when both wait); no two runs share a ticket or scope file (releases/pm-locks.json); a triage run never runs beside another triage run; tools/deciding-pm-tests/parallel_752_db.php passes on MariaDB"
-   },
-   "take": true,
-   "n": 16622,
-   "at": "2026-12-17T13:37:40Z"
-  },
-  {
-   "session": "PM task call (90-261217133012)",
-   "id": 90,
-   "record": {
-    "kind": "result",
-    "body": "Unread: live-read/ticket.json shows release 601 Live 2026-12-13 02:22Z, byte-checked, but no sandbox check is written for #90 (VerifyReads CHECKS). dw-admin-market-items-1280/390.txt is the marketplace Items list (0 everywhere), not plan/add-on orders, so a sandbox purchase of QR monthly/yearly and Maps add-on and its order record are not shown. Needs a sandbox check for #90 or a page showing plan orders.",
-    "role": "PM task call"
-   },
-   "n": 16623,
-   "at": "2026-12-17T13:37:45Z"
-  },
-  {
-   "session": "PM task call (200-261217133024)",
-   "id": 200,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 200-261217133024: done \u00b7 COO Tier 4 answer recorded on #200: already set (O2 ruled, trigger disabled, R6/R10 updated), so no re-take, route or replan. The PM verifies the Confirm verdict against that evidence. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064371104",
-    "role": "PM task call"
-   },
-   "n": 16624,
-   "at": "2026-12-17T13:37:47Z"
-  },
-  {
    "session": "PM task call (90-261217133012)",
    "id": 90,
    "record": {
@@ -14336,7 +14230,18 @@
    },
    "n": 17938,
    "at": "2026-12-17T19:37:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 2109,
+   "record": {
+    "kind": "result",
+    "body": "Rework after the verifier's fail (move 17863), in main: (a) inventory.md now covers 341 of 341 live pages/endpoints, 1920 failure modes, full paths. Re-runs on the Batch lane: msgbatch_01ATmYEDZwZwBLtNim4REaNs, msgbatch_01YHY2Sxz3RNPxkwrHyjz9FD, msgbatch_0174mXi5R114PSzUMSxy6UPo; about $0.29 all told. (c) routes and the gap list (1134 modes by area, the build order) appended to handoffs/control-board-plan/step1-requirements.md as 'Incident routes: every page and endpoint (#2109)'. Today: 5 routed plus ~73 via the critical-path sensor. Proposed: ALARM 300, TICKET 796, PULSE 43, stays with the visitor 780. Ready for an independent re-verify.",
+    "role": "Builder"
+   },
+   "n": 17939,
+   "at": "2026-12-17T19:37:50Z"
   }
  ],
- "last_n": 17937
+ "last_n": 17939
 }
