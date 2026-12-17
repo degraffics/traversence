@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:46:29.050Z",
+ "at": "2026-12-17T23:51:49.449Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -4328,7 +4328,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On the live Work queue page every ticket the review replaced reads 'Consolidated into #N' (or is retired with its History kept), the new consolidated tickets each carry goal, Done when, level and owner, and a live read of the queue matches handoffs/queue-review-618/README.md's expect tally; old tickets retire once their new ticket is confirmed done.",
-   "session": "",
+   "session": "PM task call (618-261217234823)",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -4359,7 +4359,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Escalated",
+   "status": "In progress",
    "late": false
   },
   {
@@ -4469,43 +4469,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Next up",
-   "late": false
-  },
-  {
-   "id": 678,
-   "at_utc": "2026-12-10T06:35:46Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after th",
-   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
-   "was": "task",
-   "why": "2026-12-10: #367's verify (367-261210045852) and #667's (667-261210054002) both said the fix is present but the nightly pass hadn't run; both were recorded as failures. Suggest a change to 0182 §2.4: a verify outcome 'not yet observable: waits on <event>' is neither pass nor failure; the verify call runs again after that event (R38: on the event, not a timer).",
-   "source": "",
-   "owner": "system · Project Manager",
-   "release": "678-verify-not-yet-observable.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting — staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 §2.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
-   "done_when": "A verify call can end 'not yet observable: waits on <event>', recorded on its ticket without counting toward the 2-failure escalation; the next verify call starts on that event; tests cover it.",
-   "session": "PM task call (678-261217234545)",
-   "returned": "",
-   "help": [
-    "Help request: task call 678-261213013022 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 3,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T12:45:03Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11728,10 +11691,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17207,
-   "escalation": 228,
+   "agent": 17215,
+   "escalation": 231,
    "substitution": 632,
-   "person": 2699,
+   "person": 2707,
    "governance": 203
   },
   "agent_share": 0.952,
@@ -11842,10 +11805,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3898,
-    "escalation": 119,
+    "agent": 3906,
+    "escalation": 122,
     "substitution": 90,
-    "person": 2061,
+    "person": 2069,
     "governance": 47
    }
   ],
@@ -11919,12 +11882,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 856,
+    "person": 861,
     "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 1021,
+    "agent": 1022,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11956,10 +11919,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14409,
-    "escalation": 154,
+    "agent": 14414,
+    "escalation": 157,
     "substitution": 419,
-    "person": 1035,
+    "person": 1038,
     "governance": 111
    },
    {
@@ -12036,7 +11999,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 588,
+    "agent": 590,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12831,13 +12794,13 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 802,
+    "person": 807,
     "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 102,
+    "agent": 103,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12864,10 +12827,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2612,
-    "escalation": 102,
+    "agent": 2617,
+    "escalation": 105,
     "substitution": 64,
-    "person": 700,
+    "person": 703,
     "governance": 24
    },
    {
@@ -12936,7 +12899,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 567,
+    "agent": 569,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13145,8 +13108,8 @@
   "briefs_being_completed": 3,
   "building": 4,
   "implementation": 1,
-  "confirmation": 71,
+  "confirmation": 70,
   "stuck": 42,
-  "done": 982
+  "done": 983
  }
 }
