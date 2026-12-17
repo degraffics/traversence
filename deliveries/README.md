@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `wq2067-r3a.zip` | 57b6b8e Sync: 2026-12-17 17:30 UTC | pending |  | `app/lib/DecidingPm.php`, `app/lib/ExpectedTime.php`, `app/lib/FlowGuard.php`, `app/lib/GaugeTasks.php`, `app/lib/PmCommand.php` … | #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold; built on Sync: 2026-12-17 17:30 UTC (57b6b8e) Sent through git (releases/inbox). |
 | `expected-time-2067-6.zip` | 57b6b8e Sync: 2026-12-17 17:30 UTC | pending |  | `app/lib/QueueTruth.php` | #2067 r4b-2: the Work queue's late flag reads the expected times; built on Sync: 2026-12-17 17:30 UTC (57b6b8e) Sent through git (releases/inbox). |
 | `ruling-keeps-tree-approval-193.zip` | f613222 Sync: 2026-12-17 17:22 UTC | pending |  | `app/admin/team-console.php`, `app/lib/Releases.php`, `app/lib/TeamRunner.php`, `app/ui/faq/140-how-the-site-works/0095-is-work-already-approved-asked-for-approval-again.md` | a rules change citing a recorded ruling keeps the tree approval (#193); built on Sync: 2026-12-17T17:22:51Z Sent through git (releases/inbox). |
 | `wq-true-735-2.zip` | 1fd3650 Sync: 2026-12-17 15:00 UTC | live | Release #704 (byte-checked by the site, sync 57b6b8e) |  | #735 r2: Done when on the board's Development view (replaces wq-true-735, withdrawn as #699); built on Sync: 2026-12-17 15:00 UTC Sent through git (releases/inbox). |

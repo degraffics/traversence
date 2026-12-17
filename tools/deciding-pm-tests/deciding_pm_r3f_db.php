@@ -92,12 +92,15 @@ SearchIndex::setState($pdo, UsageMeter::HOLD, json_encode(['until' => time() - 1
 DecidingPm::resume($pdo); $p = $pm();
 $ok(count($p) === 4 && $p[3][1]['mode'] === 'triage' && DecidingPm::waiting($pdo) === null, 'capacity back: the drain resumes the waiting run, and the wait ends (' . json_encode($p[3][1] ?? null) . ')');
 
-// ---- (4) the backstop: no run active for BACKSTOP_MINUTES while work waits starts one; a fresh outcome holds it
+// ---- (4) the backstop (#2067 r3: retired for time; the change or the overdue event asks): a fresh outcome holds it
 $triage($c);
 $s = DecidingPm::runState($pdo); $s['out_at'] = time() - 60; $s['at'] = time() - 120; $s['sig'] = 'old'; SearchIndex::setState($pdo, DecidingPm::RUN_STATE, json_encode($s));
 DecidingPm::resume($pdo); $ok(count($pm()) === 4, 'backstop: an outcome a minute ago, so it waits for the event');
 $s['out_at'] = time() - PmCommand::BACKSTOP_MINUTES * 60 - 5; $s['at'] = $s['out_at'] - 60; SearchIndex::setState($pdo, DecidingPm::RUN_STATE, json_encode($s));
-DecidingPm::resume($pdo); $ok(count($pm()) === 5, 'backstop: nothing for ' . PmCommand::BACKSTOP_MINUTES . ' minutes while work waits: a run is asked');
+// #2067 r3 (Jason, move 14102; the blueprint's "Events, not timers"): no time-based kick: the drain asks nothing on time alone; a change
+// (every one kicks, DecidingPm::onChange) or r4's overdue event (ExpectedTime::check) asks the run
+DecidingPm::resume($pdo); $ok(count($pm()) === 4, 'no timer (#2067 r3): nothing for ' . PmCommand::BACKSTOP_MINUTES . ' minutes while work waits asks nothing by itself');
+DecidingPm::kick($pdo, 'a change on #' . $c); $ok(count($pm()) === 5, 'the next change asks the run at once');
 $runs = [['id' => 4993000555, 'status' => 'queued']]; $s = DecidingPm::runState($pdo); $s['at'] = time() - 900; SearchIndex::setState($pdo, DecidingPm::RUN_STATE, json_encode($s));
 DecidingPm::resume($pdo); $ok(count($pm()) === 5, 'backstop: a run is queued on GitHub, nothing asked');
 

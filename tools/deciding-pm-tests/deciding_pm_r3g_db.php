@@ -43,6 +43,8 @@ $triage = fn (int $id, string $v = 'Do — group g, P2, scope ok, done_when ok, 
 $triage($old);
 $pdo->prepare("UPDATE control_gauge_tasks SET goal = 'g', done_when = 'dw' WHERE id = ?")->execute([$old]);
 
+// #2067 r3: turning the PM on (a queue move) is itself a change that kicks it: this test starts from a quiet run state
+$asks = []; SearchIndex::setState($pdo, DecidingPm::RUN_STATE, '{}');
 // ---- (0) a run's job results mid-run are steps; only "PM run <id> ended" is the run's end
 $ok(DecidingPm::kick($pdo, 'first') !== '' && count($pm()) === 1 && $pm()[0][1]['mode'] === 'deliver', 'the Do ticket asks a deliver run');
 $runs = [['id' => 4994000111, 'status' => 'in_progress']];
