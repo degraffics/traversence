@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:25:47.654Z",
+ "at": "2026-12-17T20:29:24.352Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4836,7 +4836,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand tokens, 30px SVG icons, cards edge to edge at 390, no sideways scroll: good. …, a new mockup with the changes the Simplicity Guardian (15) asked for: One screen, clear states, banner only when needed: good. Change: a failure is said three times (banner, State",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5081,8 +5081,8 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Ready",
    "late": false
   },
@@ -5903,7 +5903,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8401,78 +8401,6 @@
    "late": false
   },
   {
-   "id": 1161,
-   "at_utc": "2026-12-11T18:45:11Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Before-and-after check: a page new in its release is compared as new, not as a drop from the fallback page",
-   "what": "Before-and-after check: a page new in its release is compared as new, not as a drop from the fallback page",
-   "was": "task",
-   "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is new, so before the release that address fell back to the System Control Board; the check read cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix: a page the release adds (its release.json or reach.py names it new)",
-   "source": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx), in Create new ticket, 2026-12-03 21:18 UTC · Create new ticket, draft #7",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "Before-and-after check: a page new in its release is compared as new, not as a drop from the fallback page: its check passes on live and stays passing.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1161): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the Traversence team. What is the before-and-after check?\", faq.md#i-m-on-the-tra",
-   "design_due": [
-    {
-     "role": "project-manager",
-     "name": "Project Manager (8)",
-     "ask": "Every specialist passed: approve it (queue.py design 1161 approve)"
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 1162,
-   "at_utc": "2026-12-11T18:45:14Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Incident: Routing: machinery sessions laned and re-laned tickets (~20:47 UTC)",
-   "what": "Incident: Routing: machinery sessions laned and re-laned tickets (~20:47 UTC)",
-   "was": "task",
-   "why": "R0: CEO (session_01CXLi5jAb2rcgMzvKTYjeam) and session manager (session_01CXLi5irGDK6GuZsSqDZTYx), 2026-12-03 ~20:47 UTC: laned and re-laned tickets (moves 669-670, 677-679, 681), which is the PM agent's work (0180:325, R2 routing). Evidence: those moves. What the system learned: machinery sessions never lane or route; ticket 676's acceptance has the PM agent re-route in code (move 686).",
-   "source": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx), in Create new ticket, 2026-12-03 21:20 UTC · Create new ticket, draft #11",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "No session moves, lanes or re-lanes a ticket: the site refuses such moves from a task call or session (0182 §2.5), and ticket 676's acceptance holds, with the PM agent re-routing in code (move 686); queue-moves.json shows no machinery-session lane moves after it.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing in its conversation: Where do you see it: which page or record? What should happen instead of what you see now? The ADR manager's check (asked on ticket #1162): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found 0182 (The system runs the work; the PM is in full command and calls sessions for tasks), decisions/0182-the-system-runs-the-work-pm-in-fu",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 1163,
    "at_utc": "2026-12-11T18:45:15Z",
    "gauge": "area:issues",
@@ -8499,7 +8427,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1163): Tier 4, it touches Deleting or reshaping major data: the ADR manager checks it (the site found 0085 (Continue with Google; the cr",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"the release that carried #408 passes the before-and-after check on live with that page's …\": it names no page, quoted words, test or live-read read the verifier can read; \"the live verdict for the next release adding an admin section lists it as new, not as com…\": it names no page, quoted words, test or live-read read the veri",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10023,8 +9951,8 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Escalated",
    "late": false
   },
@@ -10093,43 +10021,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
-   "id": 2033,
-   "at_utc": "2026-12-16T14:43:51Z",
-   "gauge": "area:scheduler",
-   "build": "",
-   "item": "BatchRun::CAP_USD is a hard-coded 50.0 (sync-app/lib/BatchRun.php:20; 0180's note, Jason 2026-12-03): the site refuses a batch once the month's batch spend passes 50 USD, below the Console's organization limit. Jason raised the Console's monthly spend lim",
-   "what": "BatchRun::CAP_USD is a hard-coded 50.0 (sync-app/lib/BatchRun.php:20; 0180's note, Jason 2026-12-03): the site refuses a batch once the month's batch spend passes 50 USD, below the Console's organization limit. Jason raised the Console's monthly spend limit to 109 USD on 2026-12-16 (80.05 spent, 12.92 paid credit + 15.89 promotional left) and asked 'how do we use the entire promotional credit up?'",
-   "was": "task",
-   "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
-   "source": "",
-   "owner": "system · Project Manager",
-   "release": "batch-limit-2033-r2.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 5,
-   "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
-   "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; a site batch submits past 50 USD of month spend and is refused when batches plus the site's AI (its spend or its 40 USD cap) would pass the Console limit; a Batch spend-limit refusal shows one hold line, not repeated incidents; the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38)",
-   "session": "PM task call (2033-261217201827)",
-   "returned": "",
-   "help": [
-    "Help request: task call 2033-261217011152 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "2026-12-16T14:46:40Z",
-   "expedited_why": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T19:45:20Z",
-   "brief_to": "build",
-   "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Waiting on its verify",
@@ -10499,7 +10390,7 @@
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "session": "",
+   "session": "PM task call (2067-261217202750)",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -11748,39 +11639,6 @@
    "shown_stage": "Planning · design",
    "status": "Next up",
    "late": false
-  },
-  {
-   "id": 2145,
-   "at_utc": "2026-12-17T20:15:15Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a runaway loop of verify calls",
-   "what": "Guard rail: a runaway loop of verify calls",
-   "was": "task",
-   "why": "Tripped on #139: a runaway loop: 6 verify calls on it at confirmation with no stage move (the most is 6: twice its kind's measured 1, and at least guard_loop_calls 6). Only that ticket is paused; nothing else stops (decisions/0183 §5). One ticket for the cause: a later trip of the same kind is said here, never opened again (#2031). Find the cause and resolve it within the ticket's terms (rework, o",
-   "source": "The system: a guard rail (cause:a-runaway-loop-of-verify-calls, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -12381,10 +12239,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16577,
-   "escalation": 192,
+   "agent": 16587,
+   "escalation": 195,
    "substitution": 623,
-   "person": 2473,
+   "person": 2486,
    "governance": 202
   },
   "agent_share": 0.953,
@@ -12495,10 +12353,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3268,
-    "escalation": 83,
+    "agent": 3278,
+    "escalation": 86,
     "substitution": 81,
-    "person": 1835,
+    "person": 1848,
     "governance": 46
    }
   ],
@@ -12572,12 +12430,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 767,
+    "person": 771,
     "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 1003,
+    "agent": 1005,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12609,10 +12467,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14061,
-    "escalation": 118,
+    "agent": 14065,
+    "escalation": 121,
     "substitution": 411,
-    "person": 922,
+    "person": 928,
     "governance": 110
    },
    {
@@ -12620,7 +12478,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 79,
-    "person": 298,
+    "person": 301,
     "governance": 25
    },
    {
@@ -12689,7 +12547,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 466,
+    "agent": 468,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12697,7 +12555,7 @@
    },
    {
     "role": "the queue review (#618)",
-    "agent": 458,
+    "agent": 460,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13484,13 +13342,13 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 713,
+    "person": 717,
     "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 84,
+    "agent": 86,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13517,10 +13375,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2264,
-    "escalation": 66,
+    "agent": 2268,
+    "escalation": 69,
     "substitution": 56,
-    "person": 588,
+    "person": 594,
     "governance": 23
    },
    {
@@ -13529,7 +13387,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 11,
-    "person": 218,
+    "person": 221,
     "governance": 3
    },
    {
@@ -13589,7 +13447,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 445,
+    "agent": 447,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13598,7 +13456,7 @@
    {
     "day": "2026-12-17",
     "role": "the queue review (#618)",
-    "agent": 35,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13794,12 +13652,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 132,
+  "planning": 128,
   "briefs_being_completed": 2,
   "building": 2,
-  "implementation": 4,
-  "confirmation": 124,
+  "implementation": 5,
+  "confirmation": 123,
   "stuck": 41,
-  "done": 998
+  "done": 1000
  }
 }
