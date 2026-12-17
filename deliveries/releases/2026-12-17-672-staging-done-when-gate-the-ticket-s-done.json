@@ -1,0 +1,49 @@
+{
+    "id": 672,
+    "title": "Staging Done-when gate: the ticket's Done when checked on staging before publish",
+    "why": "Releases #665-#668 went live with an empty done_when in their before-and-after verdicts, and their verify then failed on Done-when items staging could have shown (0183 §2 Implement; its 2026-12-12 note item 10). The site now sends the ticket's Done when with each look, and a Done-when miss on staging withdraws the release with the miss as its re-take's brief.",
+    "proposals": "",
+    "zip": "done-when-gate-2067.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/3010-i-m-on-the-traversence-team-does-the-release-check-test-a-t.md": {
+            "sha": "aff9c6be610f245e92a424feefe357fd06029b496efd69dac7e72fb7a0904e30",
+            "size": 935,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "f6e79552e320d9d76cb7efb112c7698e00bc3f8d46cf93fd409a0ed78fdc1210",
+            "size": 138275,
+            "live_was": "94f4cd41ed593e8aa31884e972ff794edaba4618d26fc1be55a61d9f691521a8"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "94fc54b5c73de6d76c513d43f8281d6d6ea2febae63aef18ef48802cb8f31c66",
+            "size": 58501,
+            "live_was": "a6d4a91cdb63fb897ba433c3886bb4afc1166e901db2e5b158f972a290b6dd82"
+        },
+        "app/lib/Releases.php": {
+            "sha": "5ceddf9de5a71da8800c9074613be675348abb6eaa9e605097edc77df12b537c",
+            "size": 214558,
+            "live_was": "70f54d0cc35ab762eb8ce002adda23c1b786371f19a206b3382809c248f0fb08"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T09:56:05+00:00",
+            "by": 0,
+            "msg": "Uploaded done-when-gate-2067.zip: 4 files."
+        }
+    ]
+}
