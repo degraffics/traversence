@@ -6,32 +6,35 @@
     "zip": "wq166-signup-way-on.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 03:30:08",
     "staged_at": "2026-12-17 03:30:10",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 06:15:10",
+    "live_at": "2026-12-17 06:15:10",
     "files": {
         "website/verify-email.php": {
             "sha": "10c20ec5fe555efc1ad31ae799fccc6a60f315e9e8324d86abf155d5e9a12a1a",
             "size": 11001,
-            "live_was": "7817ad0c7041b863526b02194bf444ec9dd61ccda907cb099b37d684595bc468"
+            "live_was": "7817ad0c7041b863526b02194bf444ec9dd61ccda907cb099b37d684595bc468",
+            "existed": true,
+            "old_sha": "7817ad0c7041b863526b02194bf444ec9dd61ccda907cb099b37d684595bc468"
         },
         "app/ui/faq/010-getting-started/0150-what-if-my-confirmation-link-says-it-didn-t-work.md": {
             "sha": "92575f8bba677993849497a846e798db326ed910036182e82393fbbd92484b96",
             "size": 383,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T03:30:11+00:00",
+        "where": "live",
+        "at": "2026-12-17T06:15:13+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,56 @@
             "at": "2026-12-17T03:30:11+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T03:30:13+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T03:33:18+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 03:30 UTC: https://github.com/degraffics/traversence/actions/runs/49968150365."
+        },
+        {
+            "at": "2026-12-17T03:36:15+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (60 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T03:36:16+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #166's build changes what visitors see (new|/verify-email.php|phone), so it waits on staging for the Design reviewer's review and the Chief Operating Officer's Tier 4 review (Jason's ruling, #1014 move 6005)."
+        },
+        {
+            "at": "2026-12-17T03:38:18+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #166's build changes what visitors see (new|/verify-email.php|phone), so it waits on staging for the Chief Operating Officer's Tier 4 review (Jason's ruling, #1014 move 6005)."
+        },
+        {
+            "at": "2026-12-17T03:38:19+00:00",
+            "by": 0,
+            "msg": "Ready to publish: task #166's build changes what visitors see and passed its reviews (the Design reviewer and the Chief Operating Officer); front-end releases wait at Ready to publish for Jason's Publish while the switch's front-end hold is on (#1126)."
+        },
+        {
+            "at": "2026-12-17T06:15:10+00:00",
+            "by": 0,
+            "msg": "The front-end hold is lifted (Jason's Tier 5 \"Lift A\", #1126 move 14752): it goes on from Ready to publish as any release whose reviews passed."
+        },
+        {
+            "at": "2026-12-17T06:15:10+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T06:15:10+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T06:15:13+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
