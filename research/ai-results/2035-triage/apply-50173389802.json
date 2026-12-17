@@ -1,0 +1,53 @@
+{
+ "key": "triage-2035-50173389802",
+ "ticket": 2035,
+ "review_move": 18544,
+ "groups": [
+  {
+   "anchor": 1214,
+   "replaces": [
+    1685
+   ]
+  },
+  {
+   "anchor": 2051,
+   "replaces": [
+    2148
+   ]
+  }
+ ],
+ "done": [],
+ "retire": [],
+ "keep": [
+  1158,
+  1253,
+  2027,
+  2146
+ ],
+ "notes": [
+  {
+   "id": 1158,
+   "note": "PM triage (#2035): Do: commercial.md §4/§6 still use the retired three-tier figures; §1.1, 0108, 0169 set the five tiers. Tier 1-2 doc fix; waits on #124 (Founder's pricing, Jan 1 items) before the figures are final. · group: docs · P3 · scope: ok · Done when: missing: name a checkable read, e.g. 'git grep \"\\$19/\\$79/\\$249\" commercial.md returns nothing' and a totals test · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50173389802"
+  },
+  {
+   "id": 1253,
+   "note": "PM triage (#2035): Do: Split from #1163: one ADR-manager check on queued tickets (R20); COO answered 'replan' on 2026-12-17; still wanted, needs Done when and decision attached. · group: ADR check · P3 · scope: missing: name the files it changes · Done when: missing: a page and words it shows or a committed test that passes · team: the builder, the verifier, the Design reviewer · Undo: queue.py undo-review 2035 triage-2035-50173389802"
+  },
+  {
+   "id": 1685,
+   "note": "PM triage (#2035): Merge into #1214: Same work as #1214: staging_push_tick overruns its time limit (19 overruns); fix it at the cause once, on #1214 (R3, R6). · spot-checked by the COO: agreed (Alarm that staging_push_tick stays down is the same overrun cause as #1214; fixing once at the cause on #1214 is right …) · Undo: queue.py undo-review 2035 triage-2035-50173389802"
+  },
+  {
+   "id": 2027,
+   "note": "PM triage (#2035): Do: queue_drain_tick keeps flapping (12 raises a day) and the Work queue depends on it; still live. Fix the job's cron/lateness at the cause (R6, decisions/0183 §5). · group: scheduler alarms · P2 · scope: ok · Done when: missing: rewrite 'alarm stays cleared 24 h' as a live read: Scheduled tasks shows queue_drain_tick last start inside its cadence; joblate:queue_drain_tick not raised for a day · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50173389802"
+  },
+  {
+   "id": 2146,
+   "note": "PM triage (#2035): Do: kept open. The PM proposed close (Duplicate of #201 (same title; its Tier 5 ask re-approves work already set in decisions/0182 Settled 3, R0 'nothing approved is re-approved'); #201 carries it.), but it is Jason's own request (his words in its why): only Done or a merge into a live ticket closes it · Undo: queue.py undo-review 2035 triage-2035-50173389802"
+  },
+  {
+   "id": 2148,
+   "note": "PM triage (#2035): Merge into #2051: Same work as #2051 (run the 3-way sync after release #611, GitHub 403 on the token); a Decide child of the same task, kept on #2051 (R10). · spot-checked by the COO: agreed (Release #611's record shows the 3-way sync start refused with GitHub 403 and sent to the queue as task #2051; this Deci…) · Undo: queue.py undo-review 2035 triage-2035-50173389802"
+  }
+ ]
+}
