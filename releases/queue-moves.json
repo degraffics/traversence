@@ -10105,6 +10105,17 @@
    "scope": "app/lib/ControlAlarms.php (the late check near 'joblate:': a job the one call runs, Scheduler::byOneCall, is not 'missing' and is judged by Dispatcher's cadence, not its default); app/lib/Scheduler.php (read only unless byOneCall needs a helper); tools/scheduler-tests/joblate-one-call-test.php",
    "n": 15836,
    "at": "2026-12-17T10:57:22Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50036320449, plan 000)",
+   "id": 1236,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 cause named from site-audit/results/alarms.json and jobs.json: takedowns_tick shows line 'missing' (by design since #1200 the one call runs it, syncLines adds no per-job line) yet ControlAlarms.php's late check reads that as 'cron line isn't in cPanel' and judges it against its default cadence, so it flaps each time the Dispatcher's Routine run lands later than default+5 min; written goal, done-when, scope per decisions/0171 \u00a75, \u00a77 and 0183 \u00a79",
+    "role": "project-manager"
+   },
+   "n": 15837,
+   "at": "2026-12-17T10:57:24Z"
   }
  ],
  "last_n": 15824
