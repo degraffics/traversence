@@ -6,57 +6,70 @@
     "zip": "batch-limit-2033-r3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 22:36:07",
     "staged_at": "2026-12-17 22:36:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 22:42:21",
+    "live_at": "2026-12-17 22:42:21",
     "files": {
         "app/ui/faq/030-the-directory-get-local/0890-i-m-on-the-traversence-team-what-limits-claude-s-batch-work.md": {
             "sha": "3ef4c705eb5d0139174c423c47e406481dff66b01f37b048bf2008c7e535b4d8",
             "size": 2104,
-            "live_was": "6de752da68e23e02bcc21d6a537f39a02634b1442dfdaeb81c35c1c91ffe78a6"
+            "live_was": "6de752da68e23e02bcc21d6a537f39a02634b1442dfdaeb81c35c1c91ffe78a6",
+            "existed": true,
+            "old_sha": "6de752da68e23e02bcc21d6a537f39a02634b1442dfdaeb81c35c1c91ffe78a6"
         },
         "app/lib/TeamRunner.php": {
             "sha": "639a135093b1242d84fa8be95942047239341c14bae2e06142069fa9c477d048",
             "size": 279780,
-            "live_was": "953ed69d7c3964da3992e2faba07edd717ac71001d814085fb2b0c1d7c41d42a"
+            "live_was": "953ed69d7c3964da3992e2faba07edd717ac71001d814085fb2b0c1d7c41d42a",
+            "existed": true,
+            "old_sha": "953ed69d7c3964da3992e2faba07edd717ac71001d814085fb2b0c1d7c41d42a"
         },
         "app/lib/BatchFeeder.php": {
             "sha": "81cafaa1af1dd4282d75556a8ce21ced6b6e09863a65b959df9bfaec5f73df48",
             "size": 10028,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/BatchRun.php": {
             "sha": "289ce64365d2d50608f39fc43ba5dacd4e544d1685d178c4febef1bdad2c9b8e",
             "size": 60385,
-            "live_was": "34b568cd41cf3b1a8c65e01a4042ef545a10f13474aaf0156847a43b35c2b654"
+            "live_was": "34b568cd41cf3b1a8c65e01a4042ef545a10f13474aaf0156847a43b35c2b654",
+            "existed": true,
+            "old_sha": "34b568cd41cf3b1a8c65e01a4042ef545a10f13474aaf0156847a43b35c2b654"
         },
         "app/lib/TaskCall.php": {
             "sha": "58f0392a3e919b9e47e2e2301ad926c57b3a580f900f31b2afd773eef5dadf35",
             "size": 290938,
-            "live_was": "90f27dc566d32c60626a9587e6548d8c99d925eec3195f0ea0206817d00a2c8a"
+            "live_was": "90f27dc566d32c60626a9587e6548d8c99d925eec3195f0ea0206817d00a2c8a",
+            "existed": true,
+            "old_sha": "90f27dc566d32c60626a9587e6548d8c99d925eec3195f0ea0206817d00a2c8a"
         },
         "app/lib/DecidingPm.php": {
             "sha": "31a4a23b8690a421833f1e6531c51c804a6310fdf492235e738b9d4bf65aa258",
             "size": 170849,
-            "live_was": "4a916a53c568f4a593daa6bac7afec86842f718c1aabed5741de6830d8a8ee41"
+            "live_was": "4a916a53c568f4a593daa6bac7afec86842f718c1aabed5741de6830d8a8ee41",
+            "existed": true,
+            "old_sha": "4a916a53c568f4a593daa6bac7afec86842f718c1aabed5741de6830d8a8ee41"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "ae080bc22b06b121acdd987e5a3f91683cb89a9f0511d248ab3b42d9a62cc375",
             "size": 66759,
-            "live_was": "c8d2b9fe01500725a1fb045e70a2d9ccc744bb91e0a0d209d316254a041bb968"
+            "live_was": "c8d2b9fe01500725a1fb045e70a2d9ccc744bb91e0a0d209d316254a041bb968",
+            "existed": true,
+            "old_sha": "c8d2b9fe01500725a1fb045e70a2d9ccc744bb91e0a0d209d316254a041bb968"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T22:36:09+00:00",
+        "where": "live",
+        "at": "2026-12-17T22:42:24+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,7 +79,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -106,6 +119,41 @@
             "at": "2026-12-17T22:36:09+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T22:36:11+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T22:40:42+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T22:40:44+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #2033's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #2033 (queue.py record 2033 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #731: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T22:42:21+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0180 note of 2026-12-03 (0 a month Batch ceiling, spend tracked, submits stop at the ceiling) is kept as a setting and a hard stop; the raise to the Console's 109 is Jaso), 2026-12-17 22:42:21 UTC, ticket #2033."
+        },
+        {
+            "at": "2026-12-17T22:42:21+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T22:42:21+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T22:42:24+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
