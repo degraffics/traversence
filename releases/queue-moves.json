@@ -17072,6 +17072,17 @@
    },
    "n": 16848,
    "at": "2026-12-17T13:52:57Z"
+  },
+  {
+   "session": "PM task call (2030-261217134541)",
+   "id": 2030,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (Tier 4) answer: replan by rescope, not a re-take. Set already: the clean ran in full on Jason's ruling (handoffs/queue-cleanup-2030.md, 'The clean ran in full', move 13513; open 1058 to 391, none 'Paused for Proving set'; Undo: queue.py undo-review 2030 clean-2030); the Verifier (move 13979) found release #603 live and the test 31/31, and failed it only on the open count (356, not ~314). That gap is two causes outside this release: (1) new 'Guard rail' tickets (9 open) are born by the cause, which is #2031's (one ticket per cause), and (2) 39 Unstick and 3 privacy-check loop tickets that exempt() keeps while Building/in a release, which #618 and #1126 set and the #2035 triage handles. So #2030's Done when is read as: the clean is live, undoable, and a late ticket shows lateness on itself; the ~314 figure was an estimate taken before those causes, and is measured by #2031 and #2035, not here. No new event to wait on. The PM should re-verify #2030 against that reading (Confirm on the built release), and carry the residual guard-rail retirement on #2031 and the loop-ticket closes on #2035. No Founder ruling is needed (R20; nothing new set).",
+    "role": "PM task call"
+   },
+   "n": 16849,
+   "at": "2026-12-17T13:53:01Z"
   }
  ],
  "last_n": 16842
