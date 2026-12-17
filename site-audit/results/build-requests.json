@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:20:48.128Z",
+ "at": "2026-12-17T08:24:39.209Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -146,16 +146,16 @@
    "at_utc": "2026-12-10T08:26:54Z"
   },
   {
-   "id": 4,
-   "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
+   "id": 3,
+   "what": "No Undo on any alarm's acknowledgement: \"Seen by …, <time>\" as its state line",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T07:45:03Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
-   "id": 6,
-   "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
+   "id": 4,
+   "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T07:45:03Z",
@@ -292,14 +292,6 @@
   {
    "id": 259,
    "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T07:15:03Z",
-   "at_utc": "2026-12-03T20:05:26Z"
-  },
-  {
-   "id": 260,
-   "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T07:15:03Z",
@@ -1187,11 +1179,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
-   "session": "PM task call (3-261217082023)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (3-261217073317) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -1275,16 +1267,16 @@
    "why": "The session manager's spec, 2026-11-23",
    "source": "handoffs/decided-not-live.md, Control board 5",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "ledger-6-2.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -1340,7 +1332,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
-   "session": "",
+   "session": "PM task call (8-261217082057)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -4317,13 +4309,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #260: Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel\nWhy: CEO's order 19:40 (session-manager.md:733-735). Set: the queue moves on its own events (Jason 19:40; R38); only 0179 order 1 (parallel releases) is decided. PM (8) Tier 3 plus the COO's Tier 4. (source: Proposed in decisions/0181 note lines 315-323 (marked NOT in force by #1941, Jason ~20:20 UTC: suggest, not invent); ADR manager's check 2026-12-03 ~20:05)\nGoal: Keep the launch-gate lane from idling when one ticket is blocked, by getting its tier's ruling on parking blocked tickets and planning the next 2-3 in parallel (indirect link to the Launch Checklist, R5; source: Jason's 19:40 UTC 2026-12-03 order, handoffs/session-manager.md:733-735; proposal in decisions/0181 note on the priority rule, marked NOT in force)\nDone when: decisions/0181 §2 carries a dated note, ruled by the Project Manager (8) at Tier 3 and the COO at Tier 4, that adopts or declines parking blocked tickets and planning the next 2-3 in parallel; the ruling is recorded on this ticket.\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock",
-   "session": "",
+   "session": "PM task call (260-261217082338)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"#260 touches no site file (app/, website/, trvgo/) and none of this repository's tooling (tools/, .github/). Its one deliverable is a dated note in decisions/0181 §2 (a decision document), ruled by the Project Manager (Tier 3) and the COO (Tier 4). A plan scope can't name it. Who decides: the Proje…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12701,10 +12693,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14045,
+   "agent": 14055,
    "escalation": 122,
    "substitution": 551,
-   "person": 1253,
+   "person": 1260,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12815,10 +12807,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 736,
+    "agent": 746,
     "escalation": 13,
     "substitution": 9,
-    "person": 615,
+    "person": 622,
     "governance": 15
    }
   ],
@@ -12836,7 +12828,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 146,
+    "person": 148,
     "governance": 22
    },
    {
@@ -12892,7 +12884,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 288,
+    "person": 291,
     "governance": 17
    },
    {
@@ -12929,10 +12921,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12329,
+    "agent": 12337,
     "escalation": 54,
     "substitution": 363,
-    "person": 527,
+    "person": 528,
     "governance": 92
    },
    {
@@ -12956,7 +12948,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 41,
+    "person": 42,
     "governance": 8
    },
    {
@@ -13001,7 +12993,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 168,
+    "agent": 170,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13742,7 +13734,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 67,
+    "person": 69,
     "governance": 1
    },
    {
@@ -13787,7 +13779,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 234,
+    "person": 237,
     "governance": 7
    },
    {
@@ -13811,10 +13803,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 532,
+    "agent": 540,
     "escalation": 2,
     "substitution": 8,
-    "person": 193,
+    "person": 194,
     "governance": 5
    },
    {
@@ -13832,7 +13824,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 24,
+    "person": 25,
     "governance": 0
    },
    {
@@ -13874,7 +13866,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 147,
+    "agent": 149,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
