@@ -1,0 +1,34 @@
+{
+    "id": 727,
+    "title": "A verify asks the Team's test at once (TaskCall::jobWait asks team_vet_tick)",
+    "why": "#2110 r2. Release #722 added team_audit_tick's stand-in team_vet_tick and Dispatcher::askStandIn. TaskCall::jobWait, which #2067 r6b's claim held until now, still asked only the nightly sync's scoped pass for any stand-in. It now asks each stand-in by its name, so a verify whose Done when names team_audit_tick runs the Team's test tickets at once (decisions/0183 §6, move 10369). Its wait and its brief say what each stand-in runs (Dispatcher::STAND_IN_WHAT). The nightly sync's scoped pass is asked as before.",
+    "proposals": "",
+    "zip": "team-vet-standin-2110-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "90f27dc566d32c60626a9587e6548d8c99d925eec3195f0ea0206817d00a2c8a",
+            "size": 290459,
+            "live_was": "ef49ebc1ad580771da1997397aa01abf69b9ea91a32b8681e68124f9aa1746e2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:48:43+00:00",
+            "by": 0,
+            "msg": "Uploaded team-vet-standin-2110-r2.zip: 1 files."
+        }
+    ]
+}
