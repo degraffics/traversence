@@ -6,42 +6,48 @@
     "zip": "wq2061-r1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 02:42:47",
     "staged_at": "2026-12-17 02:42:49",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 02:46:11",
+    "live_at": "2026-12-17 02:46:11",
     "files": {
         "app/admin/control-console.php": {
             "sha": "49f3a84a63a416cc8f52f4b367407320d1f3d1950486f9a2447f0314bdfb2e78",
             "size": 383800,
-            "live_was": "f6844983ddaf43d6f2d4868529aa3d7518991acd3e1fb7fec4b60f25ac9b7823"
+            "live_was": "f6844983ddaf43d6f2d4868529aa3d7518991acd3e1fb7fec4b60f25ac9b7823",
+            "existed": true,
+            "old_sha": "f6844983ddaf43d6f2d4868529aa3d7518991acd3e1fb7fec4b60f25ac9b7823"
         },
         "app/ui/faq/030-the-directory-get-local/2940-i-m-on-the-traversence-team-how-do-we-know-the-project-manag.md": {
             "sha": "12232d21fad39b816337e2060c17cdd9186b1cb8cbf015f986046ab4d0c48fc8",
             "size": 798,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/GaugeTasks.php": {
             "sha": "2f238ad5f0562a8bbd6251dcacfa96bcf72026f76bcfac4d5e94e45bb9c88154",
             "size": 130959,
-            "live_was": "3327956f3d6f1c5fb78496a8268a98a7858d6f26b68741c3347e4a5a70a3c6e6"
+            "live_was": "3327956f3d6f1c5fb78496a8268a98a7858d6f26b68741c3347e4a5a70a3c6e6",
+            "existed": true,
+            "old_sha": "3327956f3d6f1c5fb78496a8268a98a7858d6f26b68741c3347e4a5a70a3c6e6"
         },
         "app/lib/Rescues.php": {
             "sha": "34a026db9d3911b77e04c267656ae47d9e120e03c83b36127df7164f0db9ce46",
             "size": 6874,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T02:42:49+00:00",
+        "where": "live",
+        "at": "2026-12-17T02:46:14+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +57,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +92,36 @@
             "at": "2026-12-17T02:42:49+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T02:42:51+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T02:45:10+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 02:42 UTC: https://github.com/degraffics/traversence/actions/runs/49961585105."
+        },
+        {
+            "at": "2026-12-17T02:46:11+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T02:46:11+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T02:46:11+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T02:46:14+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
