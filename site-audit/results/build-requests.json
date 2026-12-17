@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:00:42.147Z",
+ "at": "2026-12-17T22:08:56.451Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4327,7 +4327,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Ready",
+   "status": "Next up",
    "late": false
   },
   {
@@ -4471,7 +4471,7 @@
    "tier": null,
    "build_brief": "Review ticket: the CIO with the CTO records the Tier 4 verdict on #373 (Queue truth #434) on this ticket; no site change is required unless a condition fails. Files are the ones the review reads. PmCommand::approved,approve: confirm R3a wording says approval never covers a Tier 5 ruling and a Tier 5 ticket needs its own approved row (never inherited from the parent). PmCommand: an Undo for approve (unapprove, beside approve) is the gap if absent: refused when done, withdrawn, Tier 5 or acted on; clears approved_at/approved_by; records 'Approval undone'. ApprovalMatrix ticket.plan row: record column states approve is undoable until Building and that R3a never extends Tier 5. ReleaseKind: state that INSERT/REPLACE are exempt from data_reason (ROW_CHANGING_VERBS UPDATE,DELETE) in the docblock of the row-changing check. Prior Ruling Check cites decisions/0180 §3 and §4 (major-data-mutation territory) and R3a. Verdict on each of the 3 conditions and the 5 checks of run #1968 goes in the record. Test the apply session adds: a unit test for PmCommand::unapprove and approved at Tier 5, and one for the ReleaseKind exemption. Follow-up: none.",
    "done_when": "The Tier 4 review of #373 is recorded on this ticket by the CIO with the CTO, with its Prior Ruling Check citing the ADR and section (0180 §3), and a verdict on each of the 3 conditions and the 5 checks of run #1968.",
-   "session": "PM task call (637-261217220007)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:46 UTC: PM task call (637-261217074317) was silent on it.",
    "help": [
     "Help request: task call 637-261217034006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4488,7 +4488,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -7377,7 +7377,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/release-watch-tests: with 41+ checked live releases a new one is still byte-checked; a byte check records an outcome on each ticket its release names; a first mismatch an hour late asks one more sync, not a ticket. On live after Live: sw:483..sw:515 reach 'checked' (or a named mismatch), and #42 reaches Done (control_log 'Task #42 done').",
-   "session": "PM task call (921-261217220006)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 921-261212000519 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7412,7 +7412,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/queue-dispatch-tests draftcheck tests: '- none' parses to no question; a guessed-API, moved-file or unanswered-mirror check records 'redraft', is redrafted at once and failedChecks stays 0; two real questions still escalate; the redraft after a moved file tells the model the file is carried fresh. On live after Live: no new 'Help request (escalation): … draft checks' whose counted checks are of those kinds.",
-   "session": "PM task call (924-261217220008)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 924-261212000223 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10050,7 +10050,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (2059-261217220009)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -10069,7 +10069,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -11272,7 +11272,7 @@
    "why": "Live Report, live-read run 50137313970 (19:2x UTC): '$39.95 of $40.00 this month (99.9%) · 245 calls in 24 hours'. R36 (no income, no expense); the senior CEO's correction, 2026-12-17 19:40. CFO lane (Tier 4, decisions/0178/0180).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "ai-cap-hold-2144.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -11297,7 +11297,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Next up",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11331,6 +11331,45 @@
    "shown": "planning",
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
+   "late": false
+  },
+  {
+   "id": 2147,
+   "at_utc": "2026-12-17T22:08:27Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 22:00 UTC: capacity is back) ended and the same work waits, unchanged: #1158, #1253. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Escalation done: …\", 0183 ",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2147 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -11782,8 +11821,20 @@
    }
   ],
   "untyped": {
-   "count": 403,
+   "count": 405,
    "last_day": [
+    {
+     "record": 34110,
+     "ticket": 2059,
+     "kind": "outcome",
+     "words": "Task call 2059-261217220009: done · #2059 is already done: release #614 withdrew after its staging check failed, and it…"
+    },
+    {
+     "record": 34099,
+     "ticket": 905,
+     "kind": "incident",
+     "words": "0182: ticket #905 · task #905 · 2026-12-17 22:02 UTC · A fetched batch answer (Dec 17, 19:45 UTC) not applied: no files…"
+    },
     {
      "record": 34080,
      "ticket": 28,
@@ -11891,18 +11942,6 @@
      "ticket": 118,
      "kind": "incident",
      "words": "0182: ticket #118 · task #118 · 2026-12-17 21:00 UTC · No activity for 5 hours at Building (Priority 2: its stall time …"
-    },
-    {
-     "record": 33744,
-     "ticket": 41,
-     "kind": "incident",
-     "words": "R6: PM task call (41-261217084458) · task #41 · 2026-12-17 20:47 UTC · claim held with no sign of work since Dec 17, 08…"
-    },
-    {
-     "record": 33723,
-     "ticket": 2071,
-     "kind": "incident",
-     "words": "0182: ticket #2071 · task #2071 · 2026-12-17 20:45 UTC · No activity for 12.2 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -11934,10 +11973,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16886,
+   "agent": 16907,
    "escalation": 206,
    "substitution": 630,
-   "person": 2576,
+   "person": 2584,
    "governance": 203
   },
   "agent_share": 0.953,
@@ -12048,10 +12087,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3577,
+    "agent": 3598,
     "escalation": 97,
     "substitution": 88,
-    "person": 1938,
+    "person": 1946,
     "governance": 47
    }
   ],
@@ -12125,12 +12164,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 801,
+    "person": 805,
     "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 1013,
+    "agent": 1014,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12162,10 +12201,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14209,
+    "agent": 14229,
     "escalation": 132,
     "substitution": 418,
-    "person": 981,
+    "person": 985,
     "governance": 111
    },
    {
@@ -13037,13 +13076,13 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 747,
+    "person": 751,
     "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 94,
+    "agent": 95,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13070,10 +13109,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2412,
+    "agent": 2432,
     "escalation": 80,
     "substitution": 63,
-    "person": 646,
+    "person": 650,
     "governance": 24
    },
    {
@@ -13347,7 +13386,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 182,
+  "planning": 183,
   "briefs_being_completed": 3,
   "building": 1,
   "implementation": 0,
