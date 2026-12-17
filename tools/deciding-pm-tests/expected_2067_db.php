@@ -90,8 +90,8 @@ $ok(isset($all[$tTri], $all[$tDel], $all[$tCon], $all[$tSes], $all[$tOk], $all[$
 foreach ([$tTri, $tDel, $tCon, $tSes] as $id) $ok($recs($id, ExpectedTime::OVERDUE . '%') === 1 && ExpectedTime::state($all[$id]) === 'late', '#' . $id . ' (' . GaugeTasks::task($pdo, $id)['what'] . '): overdue, recorded once: ' . mb_strimwidth((string) $pdo->query("SELECT body FROM control_ticket_sessions WHERE task_id = $id AND body LIKE 'Overdue (#2067 r4)%'")->fetchColumn(), 0, 160, '…'));
 $ok($recs($tDel, ExpectedTime::OVERDUE . '%' . ExpectedTime::ACTS['retake'] . '%') === 1, 'the delivery under way with no release is re-taken (its record says so: triage.py and DecidingPm::work read it)');
 $ok($recs($tTri, ExpectedTime::OVERDUE . '%' . ExpectedTime::ACTS['triage'] . '%') === 1, 'the untriaged ticket: a triage run asked for it');
-$ok($recs($tSes, ExpectedTime::ESCALATE . 'COO: #' . $tSes . ' is overdue%') === 1 && $all[$tSes]['escalated_at'] !== null, 'the session-held ticket is escalated once to the COO\'s flow lane, by tier');
-$ok($recs($tCon, ExpectedTime::OVERDUE . '%') === 1 && ($recs($tCon, ExpectedTime::ESCALATE . '%') === 1 || $recs($tCon, 'PM verify%') + $recs($tCon, '%verify%') > 1), 'Confirmation with no verify: its verify starts, or (no live release to verify) it is escalated');
+$ok($recs($tSes, ExpectedTime::ESCALATE . '%') === 0 && $recs($tSes, ExpectedTime::OVERDUE . '%' . ExpectedTime::ACTS['later'] . '%') === 1 && $all[$tSes]['escalated_at'] === null, 'paced (r4a-2): the session-held ticket is said overdue and the PM kicked, never escalated on its first overdue');
+$ok($recs($tCon, ExpectedTime::OVERDUE . '%') === 1 && $recs($tCon, ExpectedTime::ESCALATE . '%') === 0, 'Confirmation with no verify: its verify starts, or (no live release to verify) it waits its second span, not escalated now');
 $p = $pm(); $ok(count($p) === 1 && $p[0][1]['mode'] === 'triage', 'the PM kicked once for them all: one run asked (' . json_encode(array_column($p, 1)) . ')');
 foreach ([$tOk, $tFresh] as $id) $ok($recs($id, ExpectedTime::OVERDUE . '%') === 0 && ExpectedTime::state($all[$id]) === 'on time', '#' . $id . ' moved inside its time: not overdue (' . ExpectedTime::words($all[$id]) . ')');
 $ok(ExpectedTime::state($all[$tT5]) === 'none' && $recs($tT5, ExpectedTime::OVERDUE . '%') === 0, 'the Tier 5 brief has no expected time, never overdue: ' . ExpectedTime::words($all[$tT5]));
@@ -101,7 +101,18 @@ $ok((string) $all[$tFresh]['anchor_by'] === 'Builder (pm-run 49990000001, group 
 $runs = [];
 SearchIndex::setState($pdo, DecidingPm::RUN_STATE, json_encode(['at' => time(), 'why' => 'x', 'mode' => 'triage', 'sig' => 'x', 'out_at' => 0]));   // that run is going
 ExpectedTime::check($pdo);
-$ok($recs($tTri, ExpectedTime::OVERDUE . '%') + $recs($tDel, ExpectedTime::OVERDUE . '%') + $recs($tCon, ExpectedTime::OVERDUE . '%') + $recs($tSes, ExpectedTime::OVERDUE . '%') === 4 && count($pm()) === 1 && $recs($tSes, ExpectedTime::ESCALATE . '%') === 1, 'checked again: nothing recorded or asked twice');
+$ok($recs($tTri, ExpectedTime::OVERDUE . '%') + $recs($tDel, ExpectedTime::OVERDUE . '%') + $recs($tCon, ExpectedTime::OVERDUE . '%') + $recs($tSes, ExpectedTime::OVERDUE . '%') === 4 && count($pm()) === 1 && $recs($tSes, ExpectedTime::ESCALATE . '%') === 0, 'checked again: nothing recorded or asked twice');
+
+// paced: a span after its act, still no move: one escalation per check, the highest priority first; the next check takes the next
+$pdo->prepare("UPDATE control_gauge_tasks SET priority = 2 WHERE id = ?")->execute([$tCon]);
+ExpectedTime::check($pdo);
+$pdo->prepare('UPDATE ' . ExpectedTime::TABLE . ' SET acted_at = UTC_TIMESTAMP() - INTERVAL 6 HOUR WHERE task_id IN (?, ?)')->execute([$tSes, $tCon]);
+ExpectedTime::check($pdo);
+$ok($recs($tCon, ExpectedTime::ESCALATE . '%') + $recs($tSes, ExpectedTime::ESCALATE . '%') === 1 && $recs($tCon, ExpectedTime::ESCALATE . 'COO: #' . $tCon . '%') === 1, 'one escalation in this check: the Urgent one first (#' . $tCon . ')');
+ExpectedTime::check($pdo);
+$ok($recs($tSes, ExpectedTime::ESCALATE . 'COO: #' . $tSes . ' is overdue%') === 1 && $recs($tCon, ExpectedTime::ESCALATE . '%') === 1, 'the next check escalates the next (#' . $tSes . '), each once');
+ExpectedTime::check($pdo);
+$ok($recs($tCon, ExpectedTime::ESCALATE . '%') + $recs($tSes, ExpectedTime::ESCALATE . '%') === 2, 'and never again');
 
 // a move clears it: the ticket is on time again with a new expected time from that move
 $deliver($tDel);
