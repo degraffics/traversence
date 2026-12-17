@@ -4,17 +4,6 @@
    "session": "PM task call (3-261217073317)",
    "id": 3,
    "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: deliveries/queue-truth-1b.json's own note says it was withdrawn (the site took it as #472 and never ran it; resent as queue-truth-1c) and #2061 r0 closed it as withdrawn on 2026-12-17, but its status field still reads 'pending' (no release record, so deliveries.py verify never closes it). Precedent: handoffs/design-gate/handoff-2026-12-03.md line 27 and handoffs/queue-overhaul/handoff-186-release.md line 35: a withdrawn release whose delivery record stays pending is passed with send.py --allow-pending <zip name>. So: rebuild wq3-ack-undo on the live copy of app/admin/control-console.php (the stale record never went live, its files are not the live copy) and send with --allow-pending queue-truth-1b.zip; no one need wait. The session manager may separately set that record's status to 'withdrawn' (a record-only fix, deliveries.py verify) so later zips are not blocked; that is not a precondition. R5: already set, Jason ruling 2026-12-10 #628 move 1990 (3). No tier 5.",
-    "role": "PM task call"
-   },
-   "n": 15149,
-   "at": "2026-12-17T07:34:39Z"
-  },
-  {
-   "session": "PM task call (3-261217073317)",
-   "id": 3,
-   "record": {
     "kind": "result",
     "body": "answered: resend with --allow-pending queue-truth-1b.zip",
     "role": "PM task call"
@@ -14660,7 +14649,18 @@
    },
    "n": 16546,
    "at": "2026-12-17T13:34:39Z"
+  },
+  {
+   "session": "PM task call (284-261217133029)",
+   "id": 284,
+   "record": {
+    "kind": "result",
+    "body": "Answered #30368: watch the A1 design review and PM design approval; no re-scope",
+    "role": "PM task call"
+   },
+   "n": 16547,
+   "at": "2026-12-17T13:34:41Z"
   }
  ],
- "last_n": 16542
+ "last_n": 16547
 }
