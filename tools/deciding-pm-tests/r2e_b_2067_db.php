@@ -34,12 +34,15 @@ GaugeTasks::fromGit($pdo, json_encode(['moves' => []]));   // its table (control
 $git = $pdo->prepare('INSERT INTO control_gauge_task_git (n, at, task_id, session, result) VALUES (?, UTC_TIMESTAMP(), ?, ?, ?)');
 $mkDone = function (string $what, string $how) use ($pdo): int { $id = GaugeTasks::add($pdo, 'area:test', $what, 'why', 'src', 'tester', 1);
     $pdo->prepare("UPDATE control_gauge_tasks SET ticket = 'work', cleared_at = UTC_TIMESTAMP(), done_how = ? WHERE id = ?")->execute([$how, $id]); return $id; };
-$a = $mkDone('A clean delivery', 'Done: release #1 is live.'); sleep(1);
-$old = $mkDone('#2061 stand-in: closed early by a part\'s Live', 'Done: release #650 is live.');
+// #735: a rescue counts only on a ticket the deciding PM delivered, after its plan (DecidingPm::measures): each stand-in is the PM's delivery
+require_once "$S/app/lib/QueueDispatch.php"; require_once "$S/app/lib/DecidingPm.php"; QueueDispatch::ensureRecords($pdo);
+$plan = fn (int $id) => $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL 1 HOUR, 'Project Manager (pm-run 1, plan 000)', 'project-manager', 'decision', ?)")->execute([$id, DecidingPm::DELIVER . 'pm-run 1']);
+$a = $mkDone('A clean delivery', 'Done: release #1 is live.'); $plan($a); sleep(1);
+$old = $mkDone('#2061 stand-in: closed early by a part\'s Live', 'Done: release #650 is live.'); $plan($old);
 $n = 100; foreach ([1, 2, 3] as $i) $git->execute([++$n, $old, 'Builder (session_01AbCdEfGhIjKlMn)', 'Move ' . $n . ', task #' . $old . ': recorded.']);
 $s0 = Rescues::streak($pdo);
 $t('before: the early-closed ticket is the last rescued and the streak is 0', $s0['streak'] === 0 && (int) ($s0['last']['id'] ?? 0) === $old, $s0);
-$new = GaugeTasks::add($pdo, 'area:test', '#2067 stand-in: continues #2061', 'why', 'src', 'tester', 1);
+$new = GaugeTasks::add($pdo, 'area:test', '#2067 stand-in: continues #2061', 'why', 'src', 'tester', 1); $plan($new);
 $git->execute([++$n, $new, 'Session (session_01AbCdEfGhIjKlMn)', 'Move ' . $n . ' (Session), task #' . $new . ': made task #' . $new . ' replaces: #' . $old . ' kept (Ticket #' . $old . ' is already done or withdrawn.)']);
 $s1 = Rescues::streak($pdo);
 $t('a replaced ticket (its new move\'s result) is no delivery: the streak reads past it', $s1['streak'] === 1 && $s1['last'] === null, $s1);

@@ -40,9 +40,9 @@ $ok(QueueReview::duePlan($t(['due_on' => '2026-12-05', 'due_by' => 'Jason']), $h
 
 // (a) stage truth
 $pm = ['on' => true, 'wait' => null, 'delivered' => [8 => ['at' => '2026-12-16 19:00:00', 'st' => '', 'line' => ''], 9 => ['at' => '', 'st' => 'failed', 'line' => 'x']]];
-$ev = fn (array $x = []) => $x + ['live' => false, 'lived' => false, 'pm' => $pm];
+$ev = fn (array $x = []) => $x + ['live' => false, 'lived' => false, 'pm' => $pm, 'now' => $now];   // #735: a run's age against now
 $ok(QueueTruth::stageTruth($t(['stage' => 'building']), $ev())['stage'] === 'planning', 'Building with nothing on record: shown in Planning');
-$ok(str_starts_with(QueueTruth::stageTruth($t(['stage' => 'building']), $ev())['why'], 'stage said Building, but no claim'), '… saying why');
+$ok(str_starts_with(QueueTruth::stageTruth($t(['stage' => 'building']), $ev())['why'], 'stage said Building, but nobody is building it: no session\'s claim'), '… saying why');   // #735's words
 $ok(QueueTruth::stageTruth($t(['stage' => 'building', 'session' => 'Builder (session_z)']), $ev())['why'] === '', 'Building with a claim: Building');
 $ok(QueueTruth::stageTruth($t(['id' => 8, 'stage' => 'building']), $ev())['why'] === '', 'Building with the PM\'s delivery run on it: Building');
 $ok(QueueTruth::stageTruth($t(['id' => 9, 'stage' => 'building']), $ev())['stage'] === 'planning', 'a delivery run that ended without a release is no build');
