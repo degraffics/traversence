@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (614-261217174508)",
-   "id": 614,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 614-261217174508: failed \u00b7 Email to the Founder last ran 32 minutes ago, not inside 10; no sent FounderMail message or recorded cause is shown; the fast batch appears to stall (dispatch job stopped at its 34 s limit) (cost $0.16) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50117557858",
-    "role": "PM task call"
-   },
-   "n": 17465,
-   "at": "2026-12-17T17:51:28Z"
-  },
-  {
    "session": "PM task call (139-261217174507)",
    "id": 139,
    "record": {
@@ -13894,7 +13883,15 @@
    },
    "n": 18767,
    "at": "2026-12-17T23:51:14Z"
+  },
+  {
+   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "id": 2067,
+   "stage": "building",
+   "note": "Back to Building for r6h (move 18748, the builder's finding of 23:51). r6g's gate skip ends 'asked', and TaskCall::outcome counts that as a failure on a verify ('ended on a question but recorded none'). r6h fixes it in TaskCall.php: the skip is parked uncounted, and start() refuses a verify while a live-read gap is open, which also covers Corrections::reverify. r6i carries the Batch-lane judging s",
+   "n": 18768,
+   "at": "2026-12-17T23:51:32Z"
   }
  ],
- "last_n": 18765
+ "last_n": 18768
 }
