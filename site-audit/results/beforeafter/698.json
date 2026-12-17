@@ -1,9 +1,103 @@
 {
  "release": "698",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T14:48:51.387Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page (executive, /admin/config/register, desktop)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/register",
+   "size": "desktop",
+   "what": "The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page",
+   "before": "",
+   "after": "\"SES_MODE\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/register",
+   "size": "phone",
+   "what": "The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page",
+   "before": "",
+   "after": "\"SES_MODE\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
+ "done_when": [
+  {
+   "what": "The Service register's Amazon SES card shows SES_MODE and its current mode",
+   "page": "/admin/config/register",
+   "shows": "SES_MODE",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.traversence.com",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "SES_MODE stays mock until Jason switches it live",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page (/admin/config/register, desktop)",
+  "The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page (/admin/config/register, phone)"
+ ],
+ "notes": [
+  "executive|/admin/config/register|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 106,
- "run": "https://github.com/degraffics/traversence/actions/runs/50078452036",
- "signins_failed": {}
+ "seconds": 342,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50079508808",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/register",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/698/admin-config-register-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/698/admin-config-register-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/register",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/698/admin-config-register-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/698/admin-config-register-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/698/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/698/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/698/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/698/faq-php-390-after.jpg"
+  }
+ ]
 }
