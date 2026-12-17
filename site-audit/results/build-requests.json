@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:03:05.110Z",
+ "at": "2026-12-17T13:04:43.191Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4034,7 +4034,7 @@
    "owner": "system · before-and-after check",
    "release": "",
    "ticket": "audit",
-   "stage": "found",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "done_when": "",
@@ -4310,7 +4310,7 @@
    "owner": "system · before-and-after check",
    "release": "",
    "ticket": "audit",
-   "stage": "found",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "done_when": "",
@@ -5824,13 +5824,13 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "t720-credit-tax.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 4,
    "build_brief": "Task #720: Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Arizona TPT is collected and reversed correctly on orders, refunds and credits, and unused credits are tracked for unclaimed-property reporting, protecting Traversence's Arizona tax duty (Launch Checklist F.6; decisions/0178 note 2026-12-02 §2, 0098)\nIn scope: app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/\nDone when: Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources\nDecisions: 0095 QR codes as a paid service, sold through QuickBooks; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance",
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
-   "session": "",
+   "session": "PM task call (720-261217130415)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -9219,7 +9219,7 @@
    "owner": "system · before-and-after check",
    "release": "",
    "ticket": "audit",
-   "stage": "found",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "done_when": "",
@@ -12244,6 +12244,42 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2096,
+   "at_utc": "2026-12-17T13:03:53Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #682 (Parallel PM delivery runs) is stuck at On staging",
+   "what": "Release #682 (Parallel PM delivery runs) is stuck at On staging",
+   "was": "task",
+   "why": "It hasn't moved in 440 minutes and nothing it waits for explains it (the pipeline, its look, a review, a ruling). Its last line: \"Held for its reviews: task #752's build: Held: it touches ticket-tier, so it waits for the Release & QA Engineering Lead's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket \". https://traversence.com/admin/config/releases",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2096 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12819,10 +12855,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14560,
+   "agent": 14569,
    "escalation": 127,
    "substitution": 567,
-   "person": 1868,
+   "person": 1874,
    "governance": 179
   },
   "agent_share": 0.955,
@@ -12933,10 +12969,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1251,
+    "agent": 1260,
     "escalation": 18,
     "substitution": 25,
-    "person": 1230,
+    "person": 1236,
     "governance": 23
    }
   ],
@@ -12954,7 +12990,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 185,
+    "person": 186,
     "governance": 23
    },
    {
@@ -13010,7 +13046,7 @@
     "agent": 0,
     "escalation": 12,
     "substitution": 22,
-    "person": 520,
+    "person": 522,
     "governance": 19
    },
    {
@@ -13047,7 +13083,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12722,
+    "agent": 12726,
     "escalation": 56,
     "substitution": 373,
     "person": 679,
@@ -13098,7 +13134,7 @@
     "agent": 7,
     "escalation": 0,
     "substitution": 2,
-    "person": 36,
+    "person": 39,
     "governance": 0
    },
    {
@@ -13119,7 +13155,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 258,
+    "agent": 263,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13860,7 +13896,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 106,
+    "person": 107,
     "governance": 2
    },
    {
@@ -13905,7 +13941,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 0,
-    "person": 466,
+    "person": 468,
     "governance": 9
    },
    {
@@ -13929,7 +13965,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 925,
+    "agent": 929,
     "escalation": 4,
     "substitution": 18,
     "person": 345,
@@ -13977,7 +14013,7 @@
     "agent": 2,
     "escalation": 0,
     "substitution": 1,
-    "person": 24,
+    "person": 27,
     "governance": 0
    },
    {
@@ -13992,7 +14028,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 237,
+    "agent": 242,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
