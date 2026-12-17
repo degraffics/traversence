@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:49:28.733Z",
+ "at": "2026-12-17T04:53:19.327Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -184,14 +184,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-12-10T08:26:54Z"
-  },
-  {
-   "id": 822,
-   "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-10T08:53:12Z"
   },
   {
    "id": 3,
@@ -528,14 +520,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T04:45:04Z",
    "at_utc": "2026-12-10T08:26:51Z"
-  },
-  {
-   "id": 740,
-   "what": "Release checks before live cover only the release's scope; the audit after live opens tickets",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-17T04:45:04Z",
-   "at_utc": "2026-12-10T08:26:52Z"
   },
   {
    "id": 741,
@@ -4579,9 +4563,9 @@
    "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is a section #218 adds (absent from live manifests.php's 'config' block), so the before look read the fallback Control Board and the check saw cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix in the check (R0): a p",
    "source": "CEO and session manager, 2026-12-03 ~21:40 UTC",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "release-pipeline-280-822-740.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "session": "",
@@ -4595,13 +4579,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 280 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -6626,16 +6604,16 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #196, #348.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "release-pipeline-280-822-740.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 3,
    "build_brief": "Already live: BeforeAfter passes findings a release didn't cause to the audit as tickets (auditTickets), never a block. Gap: Releases::checks() still blocks on things outside the release: pages() always adds / and /faq.php, and errorLogs() reads site-wide logs.\n1. Releases.php::pages: split into own pages (blocking) and the always-asked / and /faq.php (non-blocking); add ownPages($r) for the scope.\n2. Releases.php::errorLogs: only the folders of the release's own files count as blocking; the website/ root and admin/api logs are read but only report.\n3. Releases.php::checks: items for non-scope pages or logs get ok=null with 'audit' detail, collected in a new 'audit' list in the return; first_fail only from scope items. Staging and live alike.\n4. Releases.php::publish: after goLive, run checks live; scope failures pause as now; audit findings go to BeforeAfter::auditTickets and a note naming the release.\n5. BeforeAfter.php::auditTickets: accept findings from checks (page, what, rule, cause, owner), key ba-audit:, ticket text names the release.\n6. BeforeAfter.php::verdict: no change expected beyond reusing auditOf's shape.\nTest (apply session adds tools/release-tests/scope-only.php): a release whose own pages pass but whose / or /faq.php or unrelated log fails goes live (checks ok, ticket opened naming the release); a failure in its own page or file blocks; same finding twice makes one ticket. Follow-up: the GitHub before-and-after look needs no change.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7545,9 +7523,9 @@
    "why": "2026-12-10 08:17 UTC: #22's apply (22-261210081422) applied and tested 18/18; send.py blocked it on queue-review-2 / queue-review-2-2 holding app/lib/GaugeTasks.php; the CEO had to answer the help request at 08:51 to start a fresh call. Suggest a change to 0182 §2.4: a send blocked by a pending release ends 'waiting on release <zip>', not failed; the apply call starts again on that release's Live",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "release-pipeline-280-822-740.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
    "session": "",
@@ -7556,7 +7534,7 @@
     "Help request: task call 822-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12164,7 +12142,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "Builder (session_01CXLi5iBao6s6GKf3Wf2qvN)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12604,7 +12582,7 @@
    }
   ],
   "untyped": {
-   "count": 234,
+   "count": 232,
    "last_day": [
     {
      "record": 27806,
@@ -12754,11 +12732,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13700,
+   "agent": 13705,
    "escalation": 117,
    "substitution": 543,
-   "person": 1076,
-   "governance": 168
+   "person": 1082,
+   "governance": 169
   },
   "agent_share": 0.954,
   "days": [
@@ -12868,11 +12846,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 391,
+    "agent": 396,
     "escalation": 8,
     "substitution": 1,
-    "person": 438,
-    "governance": 12
+    "person": 444,
+    "governance": 13
    }
   ],
   "roles": [
@@ -12890,7 +12868,7 @@
     "escalation": 11,
     "substitution": 24,
     "person": 124,
-    "governance": 21
+    "governance": 22
    },
    {
     "role": "Chief Financial Officer",
@@ -12945,7 +12923,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 223,
+    "person": 225,
     "governance": 17
    },
    {
@@ -12982,10 +12960,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12045,
+    "agent": 12048,
     "escalation": 52,
     "substitution": 356,
-    "person": 476,
+    "person": 477,
     "governance": 90
    },
    {
@@ -12993,7 +12971,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 127,
+    "person": 130,
     "governance": 24
    },
    {
@@ -13046,7 +13024,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 124,
+    "agent": 126,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13788,7 +13766,7 @@
     "escalation": 0,
     "substitution": 0,
     "person": 45,
-    "governance": 0
+    "governance": 1
    },
    {
     "day": "2026-12-17",
@@ -13832,7 +13810,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 169,
+    "person": 171,
     "governance": 7
    },
    {
@@ -13856,10 +13834,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 248,
+    "agent": 251,
     "escalation": 0,
     "substitution": 1,
-    "person": 142,
+    "person": 143,
     "governance": 3
    },
    {
@@ -13868,7 +13846,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 47,
+    "person": 50,
     "governance": 2
    },
    {
@@ -13910,7 +13888,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 103,
+    "agent": 105,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
