@@ -525,6 +525,27 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
           python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || true
+      # #2067 (the CEO, 14:40 UTC; #47's case: m1/m1b/collect-balance/complete-owed couldn't run on an empty database): the live tables'
+      # structure (no rows; config/verify_schema, as a verify's read, r2j) in the test databases a builder's tests use, lv_main and tvh.
+      # Never fatal: without it, tests make their own tables as before.
+      - name: The live schema in the test databases
+        continue-on-error: true
+        env:
+          SITE: https://traversence.com
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          READ: schema
+          OUT: live-read
+        run: |
+          mkdir -p live-read
+          bash tools/page-audit/pw-install.sh >/dev/null 2>&1 || true
+          node tools/page-audit/live-read.mjs || echo "::warning::the live schema wasn't read"
+          if [ ! -s live-read/schema.sql ]; then echo "::warning::no live schema (live-read/schema.json says why); tests that need tables make their own"; exit 0; fi
+          for db in lv_main tvh; do
+            docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
+              && docker exec -i ${{ job.services.mariadb.id }} mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
+              && echo "$db: $(docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
+            [ -s "schema-$db.err" ] && head -5 "schema-$db.err"
+          done
       # capacity again just before the call (a group after the first may meet a hold the read didn't)
       - id: cap
         name: The build step's route now (should use, because)
