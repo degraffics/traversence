@@ -1,0 +1,49 @@
+{
+    "id": 656,
+    "title": "#2067 r2e-b: a verify never held by a help request, money questions to the CFO on any tier, a boolean \"more\" kept, the rescue count carried, the front-end hold'",
+    "why": "#2067 r2e-b (#2061's replacement; the CEO's brief). TaskCall::decide: a help request never blocks a verify (the CEO's guard); an apply still waits on it. TaskCall::answerer: a money question's answer call goes to the CFO on any tier, a Tier 5 or money-flagged ticket too (#43's plan question went to the Tier 4 approver). Releases::take keeps a boolean, numeric or list \"more\" as more parts to come (Releases::moreOf; r2d's \"more\": true was dropped and its Live closed #2061). Rescues::streak: a replaced or consolidated ticket's rescues count on its replacement and its own close is no delivery, so #2061's count carries to #2067 and is never reset (Rescues::replacedBy reads merged_into, the new move's replaces result and the link QueueReview::consolidate now makes for a ticket closed before it was replaced: queue.py consolidate 2061 2067). QueueReview::flowSwitch 'front-off' (Jason's Tier 5 \"Lift A\", #1126 move 14752; the CEO's record, move 14854) publishes, through Releases::autoPublish, every release whose last step is Ready to publish (Releases::publishReady), and the releases tick catches any it missed: release #647 (#166) publishes once this is live. Tests: tools/deciding-pm-tests/r2e_b_2067_db.php 21/21, r2e_2061_db.php 22/22 (3 fail on the live copy). Not visitor-facing (admin machinery only; no FAQ change).",
+    "proposals": "",
+    "zip": "wq2067-r2e-b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "0456a02d7177900a1b7e0e1366d7b2bb36138de4f6f973e63dde3d009606fa2a",
+            "size": 272990,
+            "live_was": "405119df48a813a59f81ff9a53457c7032562741240b1405f8465a3e9de26954"
+        },
+        "app/lib/Rescues.php": {
+            "sha": "e8f421de4834f0426aa8be9951843c488ce199a4a9742b9ce08edc10aa49bb37",
+            "size": 10064,
+            "live_was": "34a026db9d3911b77e04c267656ae47d9e120e03c83b36127df7164f0db9ce46"
+        },
+        "app/lib/Releases.php": {
+            "sha": "7b3cced9ea7effecdc430740365f238ccb5b03c1a3df46b7eba585e614fa6ab1",
+            "size": 213457,
+            "live_was": "364cf1126d856cf2c354302459cd7c7f28fa1268217f8f29e379d79ecaf1f0b9"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "2c53e3b3dea3c57f228e1588444c8d3db42d5bf6c93580798909ebc89ac7db76",
+            "size": 128735,
+            "live_was": "b9b8feee44ced5362298bfebc17820bcdf936d1f95ae3d6b6c215bf4dd1421d6"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T05:20:54+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2067-r2e-b.zip: 4 files."
+        }
+    ]
+}
