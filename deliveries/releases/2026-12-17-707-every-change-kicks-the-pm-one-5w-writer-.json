@@ -1,0 +1,74 @@
+{
+    "id": 707,
+    "title": "Every change kicks the PM, one 5W writer, a runaway path pauses only itself (#2067 r3a)",
+    "why": "The CEO's brief for #2067 r3 (Jason's moves 14096, 14097, 14102; the blueprint 'A ticket, start to finish': Events, not timers; Steps 9, 12, 14). (1) One kick path: every stage move, record, close, withdrawal and batch of queue moves reaches DecidingPm::onChange at once (PmCommand::onEvent, GaugeTasks); the drain's time-based backstop kick is retired, the absence of a change being r4's overdue event; a web request's later changes ride on its first ask, and a second change never asks a second run for the same waiting work. (2) One writer for every record on a ticket: QueueDispatch::insertRecord with fiveW (who: role and session, run or call; where: stage and link; when: seconds into its stage; why: the rule or decision cited; cost on any record); DecidingPm, QueueReview and ExpectedTime no longer insert their own. (3) A runaway path guard (0183 §5): a path that starts more than guard_path_calls (20) calls of one kind within guard_path_minutes (30) trips and pauses only that path, one cause ticket in the COO's lane; today's 13:26 UTC pattern (88 approve calls in 42 minutes after release #688) stops at 21. (4) A release held for its Tier 4 or design review starts that review on the hold whoever holds its ticket (#682 waited 12:43-13:15 while a session held #752); the builder's own review never counting, and (5) a withdrawn release's unchanged re-send checked again (#2090's report-2090-4, release #690), are r3b: Releases.php, held now by #193's PM run's claim.",
+    "proposals": "",
+    "zip": "wq2067-r3a.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0140-what-sets-our-work-in-motion-and-what-stops-a-runaway.md": {
+            "sha": "bb1b7df1e9f13330668424696d8abe0b451d750494f1f920bdbb4939005f5b65",
+            "size": 1165,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "55d62f3897ab3d4b86b79e2a7b42196abc87374a9437e91471ca8ae17d1e7ef0",
+            "size": 144644,
+            "live_was": "413bc8c48b90a02258aaf2fd4b448f1bc749ccd9c30af1b6562633da4c3c149f"
+        },
+        "app/lib/FlowGuard.php": {
+            "sha": "b95a967bc82a7197581eda440db65b5ae41c45142e269efb6ee9d9b99073573e",
+            "size": 50927,
+            "live_was": "bf0e6f259cb8e96c534b00eff74461a78c40648685547569ce8db24156898d67"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "48b5344e3b1e5855dbe646c6ea288f292099df647c186b5a086b88bcd2f964fb",
+            "size": 281887,
+            "live_was": "0275ac784c133fc8d38fa70303d50e2a5096684ded147bdfed36593d9421d7bf"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "50d2a99fed95c01c35c92bb6159ffd1fc60fb8140e373bcd9ff450cd6ce552e6",
+            "size": 152001,
+            "live_was": "34f18c871678dd58c5a52727f7493803c141271dc7451a795624272717a27833"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "c8d2b9fe01500725a1fb045e70a2d9ccc744bb91e0a0d209d316254a041bb968",
+            "size": 66376,
+            "live_was": "4a4d2d25a0dbe17e1c91163c6e8ef8569c8af6c49b606eb8d004dc5bcc245c2b"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "6df44785be16bcb00a518e41508e5144e831a07db94a5a573d4e1b1e92d28cb3",
+            "size": 129515,
+            "live_was": "768a667e38caa5136e6586075a6cfb54c108384ea6326c502342af2d65e1cde6"
+        },
+        "app/lib/ExpectedTime.php": {
+            "sha": "da2d44e9cc237fac1c44a9dad86dcc2af56e5b3c4bce4912427174518c4df47a",
+            "size": 36492,
+            "live_was": "337cfcab76349b52800baea0649133eda21b86f8b65a5b3e7ddbbd549d0199aa"
+        },
+        "app/lib/PmCommand.php": {
+            "sha": "a001fa0d901b3f0150c10d7bc863f995d91b3ea0d124d7fc41dc2c634d6e2410",
+            "size": 30009,
+            "live_was": "6928f6af77585da09516f39f96a9af254cf7319af3e1ff9433702f1ca8a79843"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T17:39:00+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2067-r3a.zip: 9 files."
+        }
+    ]
+}
