@@ -129,3 +129,66 @@ payloads of 10 properties or fewer, keep queue.py's retry, Jason's own requests 
   code can see, and a counted claim is only a route to the verifier.
 - send.py runs the end-to-end chain test for pipeline files; a session needs DB_HOST/DB_DATABASE/DB_USERNAME/DB_PASSWORD set for it
   (a local MariaDB: user tv/tv, database lv_main), or the send is refused before anything is written.
+
+## Claims (Live on main): a claim whose holder's work isn't active is released (Jason's direction, move 14443) — PR #2435
+
+Builder session_01CXLi5i8mNftUWyXhFUMz3d. Tools only (lands on main, no zip).
+- `checkout.py holder()`: a blocking claim's holder is not active when its release is Live and byte-checked (the claim's own `release`, or
+  a zip its session named on the queue that carries the file: `sent_by`, `delivery_state`), withdrawn or replaced, or its PM run ended
+  (`gh_run_state`); active when its release is in flight, its run runs (or can't be read), or a session holds it (it lapses by itself).
+- `take(free=…)` (checkout.py claim and send.py) releases inactive holders first, keeps them in `checkouts.json` "freed" with who/what/why,
+  and `record_freed()` says it on both tickets ("Claim released (#2061, Jason's move 14443): …"). An active holder's refusal names it as a
+  watched condition, and `triage.py delivery()` holds the ticket ("watched: <path> held by …") instead of re-taking it.
+- Claims end at every run end: `pm-run.yml` releases each group's claims after land.py and the run's (`checkout.py release-run <id>`) plus
+  `release-live` in the end job; `pm-task.yml` releases a call's at its end. `release-live` also frees a claim taken with no `--release`.
+- Test: `tools/page-audit/test_claims_2061.py` 13/13. **Proven live:** pm-run 49970395989 released #722's TeamRunner.php claim at 03:49
+  (moves 14585 on #160, 14586 on #722: "its release wq722-pageless.zip is Live and byte-checked") and delivered `code-first-160.zip`.
+
+## r2d (Live): tools-only landing for PM deliveries, and rework — `wq2061-r2d.zip` (release #650), PR #2438
+
+Live 04:02:40 UTC, Sync 2026-12-17 04:04 UTC (d9311fe), both files byte-match. Hand-off point: claims and r2d Live, claims returned, #2061 given back at Building (r2e next).
+
+- Why: pm-run.yml's `CALL` is `pm-<run>-<group>` but `land.py`'s `call_branch` took only `<id>-<12 digits>`, and #89's builder used
+  `pm-task-89`: "Nothing to land" both times, the branches were never pushed, and the work died with the runner (neither branch exists on
+  the remote). Triage then called #81/#89 "delivered". #99's `g99.zip` (release #638) withdrew itself at 02:23 on a contrast finding and
+  sat "delivered": TaskCall's apply rework doesn't run for a PM-delivered ticket.
+- Tools (on main): `land.py` accepts `pm-\d{6,}-\d{3}`, tries `pm-task-<call>` then `pm-task-<ticket>` (env TICKETS), and outputs
+  `line=landed on main with no site release (<sha>, branch …)` (or `not landed on main: …`), which pm-run.yml appends to each ticket's
+  result. `triage.py delivery()`: a tools-only done with no landing, or a release withdrawn by its checks, is re-taken (up to RETAKE_MAX),
+  the findings in its `retake` (the brief: fix that, send `<zip>-2` with `"replaces"`).
+- Site (`wq2061-r2d.zip`): `DecidingPm::onRecord` → `landedOnMain` (TaskCall::landed: the site checks main, records "Landed on main:",
+  GaugeTasks::advance takes it to Confirmation and its verify; else "Landing not counted: …" once); a self-withdrawn release on a
+  PM-delivered ticket kicks the PM (TaskCall's apply rework skipped for it); `work()` counts both as deliver work again (RETAKE_MAX 3);
+  `TaskCall::confirmLanding` reads a PM call id. Test: `tools/deciding-pm-tests/landing_2061_db.php` 18/18; every other deciding-pm DB
+  test as on the live copy; the e2e chain fails the same 9 checks without the zip. `test_land.py` 21/21, `test_triage.py` 22/22.
+- Live cases to watch: #81 and #89 re-taken and landed (their result line carries "landed on main with no site release"), then the
+  "Landed on main" record and their verify; #99 re-taken with the contrast findings and sent as `g99-2.zip` replacing `g99.zip`.
+
+## Next: r2e (repeats), not built — the design
+
+1. **An open, routed question blocks a re-take or re-plan until its answer kicks it.** `triage.py`: `delivery()` already waits on an
+   unanswered question; the plan step doesn't (#43: plan 14434 asked, plan 14454 re-asked "still open", 14478 planned anyway). Add to
+   `do_groups` (the `plans` list) the same check: a ticket whose newest question line after its last plan has no answer line after it is
+   skipped "its question waits for its answer". #43's question did not reach the CFO's lane as an answer call (no `PM task call (43-…)`
+   move follows 14434 or 14454; the routing record itself is site-only): check `DecidingPm::answererOf` for a money question naming
+   "the amount is the Founder's" (it likely went Tier 5 / Founder brief, or the plan run's question wasn't one `questions()` reads).
+2. **Umbrella or dated tickets are a watched condition outside the Do set** (#118; the CEO's hold, move 14480: unhold once this lands).
+   Proposed form (no new table): a decision "Watched condition (#2061): <event> (<when>); exits on <event>", ended by "Watch ended (#2061):
+   …". `DecidingPm::work()` skips a ticket whose newest such record isn't ended; `QueueRead` exports it as `watch` (the 15-line History
+   can drop it); `triage.py do_groups` skips it ("watched: …"). The PM sets it when a delivery's question says the Done when is a dated
+   event or an umbrella (`ticket-result` → `watch`), never a re-take. Then: `queue.py record 118 decision --note "Watched condition
+   (#2061): the Dec 31 go/no-go against 0181's gates; exits on the CEO's go/no-go record"` and `queue.py unhold 118`.
+3. **No re-run without new evidence: escalate once.** Two delivery ends in a row on the same kind (question/refused/failed) with only
+   answers between them → not re-taken; one escalation (a question record by the PM, routed by r2b) per ticket.
+4. **The CEO's other guards:** a max-turns end after the builder named its zip counts as done (`triage.py result`: a zip named in the
+   execution file's text); a help request never blocks a verify (`TaskCall`/`DecidingPm` verify start ignores an open help request);
+   dispatch payloads of 10 properties or fewer (`DecidingPm::ask` / `TaskCall::$sender` payloads: GitHub's repository_dispatch limit);
+   keep `queue.py`'s retry; Jason's own requests (`asked_by` Jason) first in `order_key`.
+
+## What the system learned (claims, r2d)
+
+- A claim taken without `--release` could never be freed by `release-live`, so a builder's claim outlived its Live release by 4 hours and
+  blocked another ticket twice; the claim tool now asks whether the holder's work is still going instead of trusting expiry alone.
+- A branch name nobody checks is lost work: the brief said `pm-task-$CALL`, the lander accepted only task-call ids, and a ticket-named
+  branch was never looked for. The lander now tries every name the brief or a builder uses, and triage counts tools-only work only on main.
+- A rework path gated on another mode's machinery (TaskCall's apply) is silently off when the PM owns the ticket; each owner needs its own.
