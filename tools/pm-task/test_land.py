@@ -187,6 +187,36 @@ class Land(unittest.TestCase):
         self.assertIn('v21.zip', readme); self.assertIn('other.zip', readme)
         self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:notes.md'), 'a')   # only the zip and its record
 
+    def test_sent_with_its_tests_lands_them_in_the_same_commit(self):
+        # #2067 r2h, releases #677/#678: the builder wrote tools/scheduler-tests/critical-lines.php beside the zip and committed
+        # neither; the zip landed alone and the staging look said "no such test in the repo"
+        write(self.seed, 'tools/team-tests/old.php', 'old\n'); commit(self.seed, 'a test'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        sh(self.job, 'git', 'pull', '-q', 'origin', 'main')
+        write(self.job, 'releases/inbox/v21.zip', 'zip')
+        write(self.job, 'deliveries/v21.json', REC % ('v21.zip', '2026-12-10 16:31 UTC'))
+        write(self.job, 'tools/scheduler-tests/critical-lines.php', '<?php exit(0);\n')
+        write(self.job, 'tools/team-tests/old.php', 'changed\n')
+        write(self.job, 'tools/page-audit/stray.py', 'x\n')   # not a test: stays out
+        self.main_moves({'deliveries/other.json': REC % ('other.zip', '2026-12-10 16:40 UTC')})
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line)
+        sha = land.on_main('v21.zip', self.job)
+        files = sh(self.job, 'git', 'show', '--name-only', '--format=', sha).split()
+        self.assertIn('tools/scheduler-tests/critical-lines.php', files); self.assertIn('tools/team-tests/old.php', files)
+        self.assertNotIn('tools/page-audit/stray.py', files)
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:tools/team-tests/old.php'), 'changed')
+
+    def test_sent_with_a_test_main_also_changed_is_refused(self):
+        write(self.seed, 'tools/team-tests/old.php', 'old\n'); commit(self.seed, 'a test'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        sh(self.job, 'git', 'pull', '-q', 'origin', 'main')
+        write(self.job, 'releases/inbox/v21.zip', 'zip')
+        write(self.job, 'tools/team-tests/old.php', 'mine\n')
+        self.main_moves({'tools/team-tests/old.php': 'theirs\n'})
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertFalse(ok); self.assertIn('tools/team-tests/old.php changed on main too', line)
+
     def test_sent_never_committed_and_no_pr_allowed_is_pushed_to_main(self):
         write(self.job, 'releases/inbox/v21.zip', 'zip')
         write(self.job, 'deliveries/v21.json', REC % ('v21.zip', '2026-12-10 16:31 UTC'))

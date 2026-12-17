@@ -11,7 +11,8 @@ because main moved meanwhile, and nothing reached releases/inbox until the CEO m
   zips' delivery records) is kept, the branch's own files are put back on top, and deliveries/README.md is regenerated with
   deliveries.py; a file both changed that isn't generated is a real conflict and is refused, never guessed;
 - a zip send.py wrote that nobody committed (only in the job's working tree) is committed with its delivery record on
-  claude/<zip stem>, made from main, and landed the same way (#1032, help plan G33);
+  claude/<zip stem>, made from main, and landed the same way (#1032, help plan G33), with the new or changed tests under
+  tools/*-tests/ the session left beside it, so the staging look finds the test its Done when names (#2067 r2h);
 - "Landed" only when main's history has releases/inbox/<zip> (the site deletes the zip from the inbox once it takes it, so
   the history, not the folder, is the proof). Otherwise "Refused: <why>". Exit 0 landed, 1 refused.
 
@@ -193,6 +194,29 @@ def branch_with(zipname, cwd):
     return ''
 
 
+TESTS = re.compile(r'tools/[\w-]+-tests/[^\s]+')
+
+
+def sent_tests(cwd, remote='origin'):
+    """#2067 r2h: the tests the session wrote beside the zip, still only in the job's working tree: new or changed files under
+    tools/*-tests/ (git status). -> ([paths], why): why names a test main changed meanwhile too (a real conflict, never guessed).
+    Releases #677 and #678 withdrew on staging with "no such test in the repo": their Done when named critical-lines.php and
+    tree-ruling.php, which their builders wrote but which, uncommitted, died with the runner while commit_sent landed the zip alone."""
+    out, clash = [], []
+    st_out = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--no-renames', '--', 'tools'], cwd=cwd,
+                            capture_output=True, text=True).stdout   # unstripped: a line's first column may be a space
+    for line in st_out.splitlines():
+        st, p = line[:2], line[3:].strip().strip('"')
+        if 'D' in st or not TESTS.fullmatch(p) or not os.path.isfile(os.path.join(cwd, p)):
+            continue
+        if st != '??':   # changed, not new: main's copy must still be the one the session started from
+            mine = git('rev-parse', 'HEAD:' + p, cwd=cwd, check=False)
+            if mine != git('rev-parse', '%s/main:%s' % (remote, p), cwd=cwd, check=False):
+                clash.append(p); continue
+        out.append(p)
+    return out, ('the tests %s changed on main too since the call began' % ', '.join(clash) if clash else '')
+
+
 def commit_sent(zipname, cwd, remote='origin'):
     """#1032 (help plan G33): send.py wrote releases/inbox/<zip> and its delivery record into the job's working tree, but the call
     committed nothing (call 711-261210221708: 'Refused: no open PR and no committed branch carries …'). Commits them on
@@ -205,10 +229,15 @@ def commit_sent(zipname, cwd, remote='origin'):
     rec = 'deliveries/%s.json' % stem
     b = 'claude/' + stem
     git('fetch', '-q', remote, 'main', cwd=cwd)
+    tests, why = sent_tests(cwd, remote)
+    if why:
+        return '', 'the zip send.py wrote (%s%s) was not committed: %s' % (INBOX, zipname, why)
     wt = tempfile.mkdtemp(prefix='land-')
     git('worktree', 'add', '-q', '-B', b, wt, remote + '/main', cwd=cwd)
     try:
-        paths = [INBOX + zipname] + ([rec] if os.path.isfile(os.path.join(cwd, rec)) else [])
+        # #2067 r2h: the release's tests travel in the same commit as its zip, so main has them before the site takes the zip and
+        # the staging look runs them (donewhen.py run_tests); one copy, in main (R2), never read from an unmerged branch
+        paths = [INBOX + zipname] + ([rec] if os.path.isfile(os.path.join(cwd, rec)) else []) + tests
         for p in paths:
             os.makedirs(os.path.dirname(os.path.join(wt, p)), exist_ok=True)
             with open(os.path.join(cwd, p), 'rb') as f, open(os.path.join(wt, p), 'wb') as g:
@@ -220,7 +249,8 @@ def commit_sent(zipname, cwd, remote='origin'):
                 paths.append(README)
         git('add', '--', *paths, cwd=wt)
         git('-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
-            'commit', '-q', '-m', 'Release %s: committed by tools/pm-task/land.py from the zip send.py wrote but nobody committed (#1032, G33)' % zipname, cwd=wt)
+            'commit', '-q', '-m', 'Release %s: committed by tools/pm-task/land.py from the zip send.py wrote but nobody committed (#1032, G33)%s' % (
+                zipname, (', with its tests ' + ', '.join(tests) + ' (#2067 r2h)') if tests else ''), cwd=wt)
     except (RuntimeError, OSError) as e:
         return '', 'the zip send.py wrote (%s%s) could not be committed: %s' % (INBOX, zipname, str(e)[:200])
     finally:

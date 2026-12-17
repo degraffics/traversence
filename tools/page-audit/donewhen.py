@@ -213,6 +213,19 @@ def plan_problem(text, secs=None):
             '#2067 r2f, r2g)' % '; '.join(x[:80] for x in live[:3]))
 
 
+SECRET = re.compile(r'TOKEN|SECRET|PASSWORD|ACCOUNTS|KEY|AUTH|COOKIE|CREDENTIAL', re.I)
+
+
+def test_env(env, app):
+    """Pure (#2067 r2h): a named test's environment. A builder's test is code no person reviewed, so it never sees a secret: every
+    variable whose name reads as one is dropped (CHECK_ACCOUNTS, MIRROR_READ_TOKEN, GH_TOKEN, ACTIONS_RUNTIME_TOKEN…), except the
+    local test database's own (DB_PASSWORD / BENCH_DB_PASS = 'tv', set by beforeafter.yml's tests step, never a live one)."""
+    keep = ('DB_PASSWORD', 'BENCH_DB_PASS')
+    out = {k: v for k, v in env.items() if k in keep or not SECRET.search(k)}
+    out['TV_APP'] = app
+    return out
+
+
 def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
     """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
     if not tests:
@@ -239,7 +252,7 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
             ext = os.path.splitext(f)[1]
             cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=dict(os.environ, TV_APP=os.path.join(root, 'app')))
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=test_env(os.environ, os.path.join(root, 'app')))
                 tail = ' '.join((r.stdout + '\n' + r.stderr).strip().splitlines()[-3:])[-240:]
                 out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (r.returncode, tail)})
             except subprocess.TimeoutExpired:
