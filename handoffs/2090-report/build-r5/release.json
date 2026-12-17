@@ -1,0 +1,31 @@
+{
+ "ticket": 2090,
+ "title": "The Report: Objectives never guess a number without a measure; Building now names each session",
+ "why": "Two faults in the first live read of #692 (queue.py report, 2026-12-17 13:58 UTC): (1) a Founder's direction recorded with no 'Measure:' got a 'Now' number guessed from its words ('3 of 11 of Jason's requests live'); it now says no measure is recorded. (2) Building now's Who read 'Array' for a session's row ({who, id, href}); it now reads its who. app/lib/Report.php only; read only as before.",
+ "changes": [
+  {
+   "what": "Objectives: no guessed number; Building now: each session named",
+   "where": "/admin/config/control?tab=report"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/control",
+   "shows": "Report",
+   "what": "/admin/config/control shows 'Report'",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "test": "tools/report-tests/report-test.php",
+   "what": "report-test passes on the live mirror's copy"
+  },
+  {
+   "test": "tools/report-tests/report-numbers-test.php",
+   "what": "every number equals the records read the same minute (report-numbers-test)"
+  }
+ ],
+ "replaces": [
+  "report-2090-4.zip"
+ ]
+}
