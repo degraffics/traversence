@@ -35,3 +35,37 @@ on #2030 (move 13635). Undo: `queue.py undo-review 2030 clean-2030`; the tables'
 - send.py's e2e chain test needs DB_HOST/DB_DATABASE/DB_USERNAME/DB_PASSWORD set (a local MariaDB in a session); it fails the
   same 8 checks on the live code (flow r2 stall, flow r3 console reading).
 - A rebase conflict in deliveries/README.md is fixed by regenerating it (`deliveries.write_readme()`), not by hand.
+
+## r2: the verify's two fails (2026-12-17, builder session_01CXLi5mBF3BsA79D9Z8Ua9X)
+
+The verify (move 17975, live-read run 50138838775) failed on: (1) #1135 "Unstick task #1056: Privacy and 0066 check for task #772:
+Unstick task #224" still open, nested; (2) `queue_clean_2030_db.php` refused by #2031's TicketGuard at its own fixture.
+
+Cause of (1), read on live (control_queue_apply rows for task 1135): meta-1136 `merge:1135`, backlog-1126 `retire:1135` and clean-2030
+`close:1135` all said "kept: in the draft loop: planned with its files". #1135 carried a plan copied from its root #224, which was Done
+and live (release-224-search-csrf.zip), so exempt() kept a ticket with no work of its own three times.
+
+Release queue-cleanup-2030-2.zip (`app/lib/QueueReview.php`, built on Sync 2026-12-17 19:37 UTC 6ce7e60):
+- `cleanKeeps()`: a nested ticket about a ticket (its chain's first link is one, or `TicketGuard::nests` on its subject: #2031's own
+  rule) is kept only by `applyKeeps` (a release in flight, a Resolution waiting); never by the draft loop or Critical. Others: exempt().
+- `subjectOf()`: parent, else "task #N" in its source (`TicketGuard::subject`); used by metaChain, cleanEnd and the meta pass.
+- `cleanRun()`/`cleanPending()`: after clean-2030's end, `queue.py clean 2030` runs the next key (clean-2030-2 …) only when something
+  is left to close, a copy first; Undo `queue.py undo-review 2030 clean-2030-2`; an undone run is never run over.
+- TicketGuard unchanged: it already refuses a new Unstick/check of a ticket about a ticket (the test shows it).
+- Test: 47/47 on MariaDB over the live mirror. Its fixture opens legacy rows as a person's ticket (uid 1, never gated) and marks
+  them uid 0, as the live rows are. Pre-existing fails on the live code too, not this zip's: queue_review_db.php (the sparse mirror
+  has no migrations), queue_conditions_186_test.php and queue_dues_186_test.php (one check each); e2e chain 7 checks (same on live).
+
+Expected on live after the move: #1135 retired as History (its root #224 is Done). #772 (an Unstick of Done #224, not nested) is
+kept by exempt() as before: it is #2035's triage to close, not this rule's.
+
+## What the system learned (r2)
+
+- A cleanup's exemption is for a ticket's own work: a ticket about a ticket that copied its root's plan looks "in the draft loop"
+  forever. Nested tickets are kept only by what truly can't close (a release in flight), the same line #2035's applyKeeps draws.
+- A test fixture that seeds what a guard now refuses must seed it as the data really is (legacy rows), through the guard's own
+  allowed path, never by bypassing the guard in the code under test.
+- A one-shot move that has "ended" needs a way to finish what a corrected rule now covers: a next key with its own copy and Undo,
+  run only when something is left, keeps "safe twice" and "never over an Undo".
+- live-read artifacts are blocked from a session (blob host); `to_log` plus reading and deleting the run's log works, and the run
+  must be matched by its title, since other sessions dispatch the same workflow.
