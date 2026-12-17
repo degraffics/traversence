@@ -6,47 +6,56 @@
     "zip": "meeting-kit-139.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 10:18:30",
     "staged_at": "2026-12-17 10:18:32",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 10:23:21",
+    "live_at": "2026-12-17 10:23:21",
     "files": {
         "app/ui/faq/080-go-codes-and-short-links/0130-someone-handed-me-a-card-with-a-qr-to-claim-my-business-what.md": {
             "sha": "5ad08cdc14bac6d52e57a2fad4e821fe195c21828307f653ec8b2692a55fe340",
             "size": 512,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/promotions-admin.php": {
             "sha": "5c6f9230e1ce19f95cc6aa204815a8442f04a8204adf4131589de8b946e787b3",
             "size": 10348,
-            "live_was": "13b7e7e88f427a7a2d9a52e6ad24407f9c56dc798031d7c7c3c86a8c33a332a3"
+            "live_was": "13b7e7e88f427a7a2d9a52e6ad24407f9c56dc798031d7c7c3c86a8c33a332a3",
+            "existed": true,
+            "old_sha": "13b7e7e88f427a7a2d9a52e6ad24407f9c56dc798031d7c7c3c86a8c33a332a3"
         },
         "app/lib/Qr.php": {
             "sha": "9b61704fff1af66f583b8b75061379867ee90683ddcec99679405c050ddd368f",
             "size": 19549,
-            "live_was": "c042071140c6eef5c48d0f2c8ee87e02af3f089b29f639cb920abf8ad2bb7380"
+            "live_was": "c042071140c6eef5c48d0f2c8ee87e02af3f089b29f639cb920abf8ad2bb7380",
+            "existed": true,
+            "old_sha": "c042071140c6eef5c48d0f2c8ee87e02af3f089b29f639cb920abf8ad2bb7380"
         },
         "app/lib/Promotions.php": {
             "sha": "c5d0f652c7b60ff18bd7562621413143ea6a90f68bed83a5c05a993daaab5c00",
             "size": 30911,
-            "live_was": "15fe263773464c07487740f7ebbc1267097cb98cfaa95620af418f8a5931a6a7"
+            "live_was": "15fe263773464c07487740f7ebbc1267097cb98cfaa95620af418f8a5931a6a7",
+            "existed": true,
+            "old_sha": "15fe263773464c07487740f7ebbc1267097cb98cfaa95620af418f8a5931a6a7"
         },
         "website/admin/promotions.php": {
             "sha": "ef1656ebf4d72b7d86f1695f546cee4abacf5de4171a1638e0dc66da7a8d9907",
             "size": 12132,
-            "live_was": "b8b7a55dd71041f406156d354d5bb1eb939fcfe05370bbef90e921c3eadc4a2f"
+            "live_was": "b8b7a55dd71041f406156d354d5bb1eb939fcfe05370bbef90e921c3eadc4a2f",
+            "existed": true,
+            "old_sha": "b8b7a55dd71041f406156d354d5bb1eb939fcfe05370bbef90e921c3eadc4a2f"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T10:18:33+00:00",
+        "where": "live",
+        "at": "2026-12-17T10:23:24+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +65,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +105,36 @@
             "at": "2026-12-17T10:18:33+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T10:18:35+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T10:21:37+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 10:18 UTC: https://github.com/degraffics/traversence/actions/runs/50029908808."
+        },
+        {
+            "at": "2026-12-17T10:23:21+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (78 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T10:23:21+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T10:23:21+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T10:23:24+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
