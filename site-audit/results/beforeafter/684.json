@@ -1,9 +1,124 @@
 {
  "release": "684",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T13:00:16.635Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241) ((test), tools/verify-reads-tests/verify_schema.php, -)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "test",
+   "who": "(test)",
+   "page": "tools/verify-reads-tests/verify_schema.php",
+   "size": "-",
+   "what": "the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241)",
+   "before": "",
+   "after": "exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): Database::connection() #2 {main}  ",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "test",
+   "who": "(test)",
+   "page": "tools/verify-reads-tests/verify_reads.php",
+   "size": "-",
+   "what": "VerifyReads' releases and sandbox reads unchanged: verify_reads.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_reads.php(14): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241)",
+   "before": "",
+   "after": "exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_reads.php(14): Database::connection() #2 {main}   ",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "test",
+   "who": "(test)",
+   "page": "tools/verify-reads-tests/verify_unread.php",
+   "size": "-",
+   "what": "verify-unread read, never counted, typed on a failed verify's incident: verify_unread.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_unread.php(22): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241)",
+   "before": "",
+   "after": "exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_unread.php(22): Database::connection() #2 {main}  ",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 3,
+ "done_when": [
+  {
+   "what": "the live tables' structure, paged, every column, no row, loads twice",
+   "test": "tools/verify-reads-tests/verify_schema.php",
+   "where": "staging",
+   "ok": false,
+   "why": "exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241"
+  },
+  {
+   "what": "VerifyReads' releases and sandbox reads unchanged",
+   "test": "tools/verify-reads-tests/verify_reads.php",
+   "where": "staging",
+   "ok": false,
+   "why": "exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_reads.php(14): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241"
+  },
+  {
+   "what": "verify-unread read, never counted, typed on a failed verify's incident",
+   "test": "tools/verify-reads-tests/verify_unread.php",
+   "where": "staging",
+   "ok": false,
+   "why": "exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_unread.php(22): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241"
+  },
+  {
+   "what": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "(2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "(3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "(4) every step records who/what/where/when/why",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "(5) the measures show on the Board",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241) (tools/verify-reads-tests/verify_schema.php)",
+  "VerifyReads' releases and sandbox reads unchanged: verify_reads.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_reads.php(14): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241) (tools/verify-reads-tests/verify_reads.php)",
+  "verify-unread read, never counted, typed on a failed verify's incident: verify_unread.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_unread.php(22): Database::connection() #2 {main}   thrown in /tmp/dw-83cwyhj6/app/lib/Database.php on line 241) (tools/verify-reads-tests/verify_unread.php)"
+ ],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 92,
- "run": "https://github.com/degraffics/traversence/actions/runs/50057319585",
- "signins_failed": {}
+ "seconds": 294,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50058111101",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/684/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/684/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/684/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/684/faq-php-390-after.jpg"
+  }
+ ]
 }
