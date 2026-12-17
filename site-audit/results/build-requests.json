@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T05:30:30.613Z",
+ "at": "2026-12-17T05:35:05.729Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3028,8 +3028,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (118-261217053005)",
-   "returned": "Returned to the queue Dec 17, 05:17 UTC: PM task call (118-261217051502) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 05:32 UTC: PM task call (118-261217053005) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -6481,10 +6481,11 @@
    "stage": "confirmation",
    "tier": 3,
    "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
-   "session": "PM task call (735-261217052842)",
+   "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 735-261211150027 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 735-261211150027 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 735-261217052842 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
    "ready": false,
@@ -6686,39 +6687,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T05:15:06Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 743,
-   "at_utc": "2026-12-10T08:26:53Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "A red pre-flight line opens one Work-queue ticket, updated while open and closed when it passes",
-   "what": "A red pre-flight line opens one Work-queue ticket, updated while open and closed when it passes",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #607, #653.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
-   "release": "alarm-tickets.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 §10 and 0171 §7.",
-   "session": "PM task call (743-261217052842)",
-   "returned": "",
-   "help": [
-    "Help request: task call 743-261211151631 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12613,8 +12581,26 @@
    }
   ],
   "untyped": {
-   "count": 248,
+   "count": 251,
    "last_day": [
+    {
+     "record": 27969,
+     "ticket": 735,
+     "kind": "incident",
+     "words": "0182: PM task call (735-261217052842) · task #735 · 2026-12-17 05:33 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 27968,
+     "ticket": 735,
+     "kind": "outcome",
+     "words": "Task call 735-261217052842: failed · release #632 is live and byte-checked with all three behaviours in the code, but t…"
+    },
+    {
+     "record": 27959,
+     "ticket": 118,
+     "kind": "incident",
+     "words": "R6: PM task call (118-261217053005) · task #118 · 2026-12-17 05:32 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 27952,
      "ticket": 757,
@@ -12716,24 +12702,6 @@
      "ticket": 1114,
      "kind": "incident",
      "words": "0182: ticket #1114 · task #1114 · 2026-12-17 05:00 UTC · No activity for 12 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 27877,
-     "ticket": 905,
-     "kind": "incident",
-     "words": "R6: PM task call (905-261217045829) · task #905 · 2026-12-17 05:00 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 27866,
-     "ticket": 757,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 27848,
-     "ticket": 757,
-     "kind": "incident",
-     "words": "0182: ticket #757 · task #757 · 2026-12-17 04:56 UTC · A fetched batch answer (Dec 17, 04:45 UTC) not applied: no files…"
     }
    ]
   },
@@ -12763,7 +12731,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13755,
+   "agent": 13766,
    "escalation": 120,
    "substitution": 546,
    "person": 1098,
@@ -12877,7 +12845,7 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 446,
+    "agent": 457,
     "escalation": 11,
     "substitution": 4,
     "person": 460,
@@ -12991,7 +12959,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12090,
+    "agent": 12101,
     "escalation": 52,
     "substitution": 359,
     "person": 482,
@@ -13865,7 +13833,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 293,
+    "agent": 304,
     "escalation": 0,
     "substitution": 4,
     "person": 148,
