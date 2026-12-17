@@ -6,32 +6,35 @@
     "zip": "jobs-pace-614.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 14:53:09",
     "staged_at": "2026-12-17 14:53:11",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 14:59:21",
+    "live_at": "2026-12-17 14:59:21",
     "files": {
         "app/lib/Scheduler.php": {
             "sha": "41026ec182ed35b6631cf0211408272ba6642ac213b7358c295c7d1b6abdab51",
             "size": 58745,
-            "live_was": "b4afb760f98516625bc0d2e6a861f3119bcd20e8275e9df582102230dc321933"
+            "live_was": "b4afb760f98516625bc0d2e6a861f3119bcd20e8275e9df582102230dc321933",
+            "existed": true,
+            "old_sha": "b4afb760f98516625bc0d2e6a861f3119bcd20e8275e9df582102230dc321933"
         },
         "app/ui/faq/150-pulse-and-notifications/0020-will-the-founder-s-emails-held-email-and-work-order-reminder.md": {
             "sha": "4c8ac7c3adbe3d2c07633bd8dde9126791eeada79a3d32bc2106cf1abbfd14cc",
             "size": 508,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T14:53:11+00:00",
+        "where": "live",
+        "at": "2026-12-17T14:59:24+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +79,31 @@
             "at": "2026-12-17T14:53:11+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T14:53:13+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T14:59:21+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T14:59:21+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T14:59:21+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T14:59:24+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
