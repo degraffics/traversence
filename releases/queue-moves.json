@@ -10010,6 +10010,17 @@
    },
    "n": 15787,
    "at": "2026-12-17T10:43:46Z"
+  },
+  {
+   "session": "Builder (pm-run 50034001038, group 000)",
+   "id": 107,
+   "record": {
+    "kind": "decision",
+    "body": "PM delivery (#2035) step: route: session, because the code is already on main (tools/page-audit/capacity-test.mjs, test_capacity.mjs; Thresholds indexer_busy_* and Frontier::settings are live in the mirror) but site-audit/results/capacity.json needs one real run on staging, which needs CHECK_ACCOUNTS (staging login) that this run does not have; no workflow runs it yet. Run: CHECK_ACCOUNTS=... node tools/page-audit/capacity-test.mjs, commit capacity.json, and record the gate-4 suggestion (50 at once, median TTFB under 500 ms, no errors; Tier 4 to confirm).",
+    "role": "project-manager"
+   },
+   "n": 15788,
+   "at": "2026-12-17T10:44:13Z"
   }
  ],
  "last_n": 15781
