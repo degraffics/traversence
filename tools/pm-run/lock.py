@@ -202,6 +202,23 @@ def cands_of(groups_dir, plans_dir):
     return out
 
 
+NEXT_MAX = 2   # #2067 r6 (move 17277): the plan candidates after the run's own, in the queue's order, handed to its plan job
+
+
+def spare_next(cands, taken, skipped, most=NEXT_MAX):
+    """#2067 r6 (move 17277; pm-run 50109067020 dropped #2090, taken since the read, and the expedited #2109 waited): the plan job drops a
+    ticket taken since the read, and with no ticket left the run's plan slot went unused. Each plan file the run took now carries the next
+    plan candidates no other run's lock holds (`next`, up to NEXT_MAX, in the queue's order); the job takes the first whose tickets
+    nobody took since (triage.py plan-take). Writes the files; returns how many it handed on."""
+    plans = [(n, g) for k, n, g in cands if k == 'plan']
+    spare = [g for n, g in plans if n not in taken and n not in skipped][:most]
+    mine = [n for n, g in plans if n in taken]
+    for n in mine:
+        g = json.load(open(n)); g['next'] = spare
+        json.dump(g, open(n, 'w'), ensure_ascii=False, indent=1)
+    return len(spare) if mine else 0
+
+
 def renumber(d, pre, keep):
     """The kept group files renamed g000, g001… in order, the others removed; returns the matrix's names."""
     if not d or not os.path.isdir(d):
@@ -237,6 +254,7 @@ def take(a, docs=DOCS, run_state=None):
         (taken, skipped), d = swap(apply, 'PM lock (#752): pm-run %s takes its groups' % a.run, docs=docs)
     else:
         taken, skipped, d = [], {}, {'locks': []}
+    spare_next(cands, taken, skipped)
     gm = renumber(a.groups, 'g', set(taken))
     pm = renumber(a.plans, 'p', set(taken))
     for k, v in outs.items():

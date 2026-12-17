@@ -882,6 +882,13 @@ def is_audit(t):
     return tk == 'audit' or (not tk and str((t or {}).get('stage_key') or (t or {}).get('stage') or '').lower() in ('found', 'diagnosing', 'confirmed'))
 
 
+def at_confirmation(t):
+    """#2067 r6: a ticket at the Work stage Confirmation (its verify decides; never planned or delivered again from the plan step). An Audit
+    ticket there too: a counted claim put #215, #274 and #1121 there (moves 17176, 17408-17410); the site now opens its Work ticket instead.
+    Never an Audit ticket's own "confirmed"."""
+    return str((t or {}).get('stage_key') or (t or {}).get('stage') or '').strip().lower() == 'confirmation'
+
+
 def scoped(t):
     """#2061 r2e: its goal, Done when and scope are written (#1144 was delivered with all three "none written"): the plan step first."""
     return all(str(t.get(k) or '').strip() for k in ('goal', 'done_when', 'in_scope'))
@@ -1160,9 +1167,9 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
                'watched: ' + short(w, 120) if w else
                'a session has it' if (t.get('session') or '').strip() else
+               'at Confirmation' if at_confirmation(t) else   # #2067 r6: before the Audit check (#215, #274, #1121 were planned at Confirmation)
+               (lambda h: 'held: ' + h if h else '')(taken(moves, i, run)) or (   # #2067 r6: a take since the read holds at every stage, not only at Confirmation
                'an Audit ticket: its plan opens its Work ticket' if is_audit(t) else
-               (lambda h: 'held: ' + h if h else '')(taken(moves, i, run)) or
-               'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
                'a watched condition now: ' + short(due, 120) if due else
                'a review record: its reviewer lane' if review_record(t) else
                ('its plan found it already done: its verify decides, never another plan' if any(PLAN + 'already done' in _line(h) for h in t.get('history') or []) else
@@ -1172,7 +1179,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
                'delivered already' if delivered(t) else
                'its question waits for its answer' if open_question(t) and delivery(t)[0] != 'again' else
                '' if v.get('scope') == 'ok' and v.get('done_when') == 'ok' or planned(t) else
-               'its plan step is under way' if planning(t) else 'its scope or Done when is missing: its plan step')
+               'its plan step is under way' if planning(t) else 'its scope or Done when is missing: its plan step'))
         if t and due and why.startswith('a watched condition now'):
             acts.append({'id': i, 'kind': 'decision', 'note': WATCH + '%s; exits on that event\'s record ("%s…" on this ticket), its child tickets carry the builds. '
                          'Outside the Do set until then (#2061 r2e: a Done when that is an event is watched, never delivered).' % (due, WATCH_END)})
@@ -1227,6 +1234,35 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
                        'tier4_exec': next((w.get('tier4_exec') for _, w, _ in g if w.get('tier4_exec')), ''),
                        'tickets': [dict(trimmed(u), verdict=w) for _, w, u in g]})
     return (groups[:most] if most else groups), skipped
+
+
+def plan_take(g, moves, run='', locks=None):
+    """Pure (#2067 r6, move 17277): the plan job's group after the takes since the read. Its tickets a session or another run took are
+    dropped (left: [(id, who)]); with none left, the first of its `next` candidates (lock.py spare_next) with a ticket nobody took is the
+    group instead, so the run's one plan slot is used (pm-run 50109067020 dropped #2090 and planned nothing while the expedited #2109
+    waited). locks: main's releases/pm-locks.json, whose other runs' tickets are held too. Returns (group, left, the next group's name or '')."""
+    held = {int(x) for l in ((locks or {}).get('locks') or []) if str(l.get('run')) != str(run) for x in (l.get('tickets') or [])}
+    left = []
+
+    def keep(grp):
+        out = []
+        for t in grp.get('tickets') or []:
+            i = int(t['id'])
+            w = taken(moves, i, run) or ('locked by pm-run %s' % next(str(l.get('run')) for l in locks['locks'] if i in [int(x) for x in l.get('tickets') or []] and str(l.get('run')) != str(run)) if i in held else '')
+            if w:
+                left.append((i, w))
+            else:
+                out.append(t)
+        return out
+    nxt = list(g.get('next') or [])
+    ts = keep(g)
+    if ts:
+        return dict(g, tickets=ts, next=nxt), left, ''
+    for k, h in enumerate(nxt):
+        ts = keep(h)
+        if ts:
+            return dict(h, tickets=ts, next=nxt[k + 1:]), left, str(h.get('group') or 'ticket %s' % ts[0]['id'])
+    return dict(g, tickets=[], next=[]), left, ''
 
 
 def plan_groups(plans, most=1):
@@ -1609,13 +1645,14 @@ def plan_out_cli(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-out', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'record-acts'])
+    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-out', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'plan-take', 'record-acts'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
     ap.add_argument('--key'); ap.add_argument('--move', type=int, default=0); ap.add_argument('--summary'); ap.add_argument('--index')
     ap.add_argument('--tickets', default=''); ap.add_argument('--urgent', action='store_true'); ap.add_argument('--mode', default='triage')
     ap.add_argument('--plans')
+    ap.add_argument('--locks', default='')   # plan-take: main's releases/pm-locks.json (#2067 r6)
     ap.add_argument('--moves', default=''); ap.add_argument('--run', default=''); ap.add_argument('--as', dest='as_', default='')
     ap.add_argument('--ids', default=''); ap.add_argument('--acts', default='')
     ap.add_argument('--stale-hours', type=float, default=0); ap.add_argument('--now', default='')
@@ -1756,6 +1793,19 @@ def main(argv=None):
         print(deliver_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'group-status':
         print(group_status(a.args)); return 0
+    if a.cmd == 'plan-take':   # #2067 r6: the plan group after the takes since the read, else its next candidate (move 17277)
+        g = json.load(open(a.args[0]))
+        try:
+            locks = json.load(open(a.locks)) if a.locks else None
+        except Exception:
+            locks = None
+        g2, left, took = plan_take(g, load_moves(a.moves) if a.moves else [], a.run, locks)
+        json.dump(g2, open(a.args[0], 'w'), ensure_ascii=False, indent=1)
+        for i, w in left:
+            print('left=%d\t%s' % (i, ' '.join(str(w).split())[:300]))
+        print('took_next=' + took)
+        print('ids=' + ' '.join(str(t['id']) for t in g2['tickets']))
+        return 0
     if a.cmd == 'taken':   # #2061 r2e: exit 1 with who holds it when a session or another run took the ticket since the read
         w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json')), int(a.args[0]), a.run)
         print(w); return 1 if w else 0

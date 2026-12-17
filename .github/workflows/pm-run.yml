@@ -751,13 +751,18 @@ jobs:
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           P=plans/p${{ matrix.p }}.json
           # #2061 r2e: never plan a ticket a session or another run took since the read (pm-run 49969130394 planned #2061, taken at move 14521)
+          # #2067 r6 (move 17277): with none of its tickets left, the run takes the first of its next candidates nobody took (lock.py spare_next),
+          # so its one plan slot is used (pm-run 50109067020 dropped #2090 and planned nothing while the expedited #2109 waited)
           git pull -q --ff-only origin main || true
-          for i in $(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$P'))['tickets']))"); do
-            if ! w=$(python3 tools/pm-run/triage.py taken "$i" --run "${{ github.run_id }}" --moves releases/queue-moves.json); then
-              python3 -c "import json; g=json.load(open('$P')); g['tickets']=[t for t in g['tickets'] if int(t['id']) != $i]; json.dump(g, open('$P','w'), ensure_ascii=False)"
-              python3 tools/page-audit/queue.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e)." || true
-            fi
-          done
+          python3 tools/pm-run/triage.py plan-take "$P" --run "${{ github.run_id }}" --moves releases/queue-moves.json --locks releases/pm-locks.json > take.txt || echo "ids=" > take.txt
+          while IFS=$'\t' read -r i w; do
+            [ -n "$i" ] || continue
+            python3 tools/page-audit/queue.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e)." || true
+          done < <(sed -n 's/^left=//p' take.txt)
+          took=$(sed -n 's/^took_next=//p' take.txt)
+          if [ -n "$took" ]; then
+            python3 tools/page-audit/queue.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} takes its next candidate, \"$took\" (#$(sed -n 's/^ids=//p' take.txt | sed 's/ /, #/g')): its own were taken since the read (#2067 r6)." || true
+          fi
           [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('$P')).get('urgent') else '')")
