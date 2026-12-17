@@ -99,6 +99,15 @@ $ok(count($rep['proposals']) >= 2 && str_contains(implode(' ', $rep['proposals']
 $g = GaugeTasks::report($pdo);
 $ok(isset($g['corrections']['types']) && count($g['corrections']['types']) === count($rep['types']), 'the PM\'s status report (GaugeTasks::report → build-requests.json) carries it');
 
+// 5b. a pattern whose ticket is gone (deleted) is a type with no ticket: one new ticket, the pattern repointed; again: still one
+$gone = (int) $pdo->query("SELECT task_id FROM correction_patterns WHERE etype = 'draft-data-shape'")->fetchColumn();
+$pdo->exec('DELETE FROM control_gauge_tasks WHERE id = ' . $gone);
+$line = Corrections::audit($pdo);
+$np = (int) $pdo->query("SELECT task_id FROM correction_patterns WHERE etype = 'draft-data-shape'")->fetchColumn();
+$ok($np > 0 && $np !== $gone && GaugeTasks::task($pdo, $np) !== null && str_contains($line, 'opened #' . $np), 'a deleted ticket is replaced: one new ticket, the pattern points at it (' . $line . ')');
+Corrections::audit($pdo);
+$ok((int) $pdo->query("SELECT task_id FROM correction_patterns WHERE etype = 'draft-data-shape'")->fetchColumn() === $np, 'the audit again: the same one ticket');
+
 // 7. the job: it runs and records on live, and is watched for lateness
 $src = (string) file_get_contents("$app/scripts/team_audit_tick.php");
 $ok(strpos($src, "Scheduler::run('team_audit_tick')") < strpos($src, 'Staging::here()) {') && !preg_match('/!Staging::here\(\)\)\s*exit/', $src) && str_contains($src, 'Corrections::audit'), 'team_audit_tick records its run first and tallies on live (it exited there before)');
