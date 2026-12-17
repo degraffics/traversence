@@ -1,57 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50115132141, plan 000)",
-   "id": 1121,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): not planned \u2014 #1121 is an audit ticket at confirmation, and open-work, goal and done-when all refuse it, so its Work ticket can't be opened. #528 was resent as #529 and the off-palette #3F6212 is still at website/admin/guide-edit.php:88 (.ge-p.thin). Needs the session manager to open a Work ticket at Planning: goal 'no colour outside the css-theme-brand.md palette on guide-edit pills', scope website/admin/guide-edit.php + tools/palette-tests/palette-3f6212-test.py, Done when 'palette-3f6212-test passes'.",
-    "role": ""
-   },
-   "n": 17389,
-   "at": "2026-12-17T17:36:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50115132141, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50115132141 plan 000 (#215, #274, #1121): done \u00b7 0 planned, 1 asked \u00b7 cost $0.24",
-    "role": ""
-   },
-   "n": 17390,
-   "at": "2026-12-17T17:36:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50115132141)",
-   "id": 2109,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its tools-only delivery ended done but never landed on main, so pm-run 50115132141 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 17391,
-   "at": "2026-12-17T17:37:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50115132141)",
-   "id": 2109,
-   "stage": "building",
-   "n": 17392,
-   "at": "2026-12-17T17:37:15Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50115132141)",
-   "id": 2109,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50115132141 delivers it now, group \"incident-routes\", P3, team: builder, verifier; with #2109. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17393,
-   "at": "2026-12-17T17:37:17Z"
-  },
-  {
    "session": "Builder (pm-run 50115132141, group 000)",
    "id": 2109,
    "record": {
@@ -14330,7 +14279,18 @@
    },
    "n": 18729,
    "at": "2026-12-17T23:36:27Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50184678501)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50184678501 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 18730,
+   "at": "2026-12-17T23:37:19Z"
   }
  ],
- "last_n": 18729
+ "last_n": 18730
 }
