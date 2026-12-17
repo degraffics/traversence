@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T17:02:03.070Z",
+ "at": "2026-12-17T17:05:47.856Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -32,6 +32,14 @@
    "tier": 5,
    "offered_utc": "2026-12-17T16:30:15Z",
    "at_utc": "2026-12-10T08:26:57Z"
+  },
+  {
+   "id": 2090,
+   "what": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-17T12:29:37Z"
   },
   {
    "id": 86,
@@ -712,14 +720,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T17:00:13Z",
    "at_utc": "2026-12-17T13:15:26Z"
-  },
-  {
-   "id": 2120,
-   "what": "Guard rail: a runaway loop of verify calls",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-17T17:00:04Z"
   }
  ],
  "requests": [
@@ -4309,7 +4309,7 @@
    "tier": null,
    "build_brief": "Review ticket: the CIO with the CTO records the Tier 4 verdict on #373 (Queue truth #434) on this ticket; no site change is required unless a condition fails. Files are the ones the review reads. PmCommand::approved,approve: confirm R3a wording says approval never covers a Tier 5 ruling and a Tier 5 ticket needs its own approved row (never inherited from the parent). PmCommand: an Undo for approve (unapprove, beside approve) is the gap if absent: refused when done, withdrawn, Tier 5 or acted on; clears approved_at/approved_by; records 'Approval undone'. ApprovalMatrix ticket.plan row: record column states approve is undoable until Building and that R3a never extends Tier 5. ReleaseKind: state that INSERT/REPLACE are exempt from data_reason (ROW_CHANGING_VERBS UPDATE,DELETE) in the docblock of the row-changing check. Prior Ruling Check cites decisions/0180 §3 and §4 (major-data-mutation territory) and R3a. Verdict on each of the 3 conditions and the 5 checks of run #1968 goes in the record. Test the apply session adds: a unit test for PmCommand::unapprove and approved at Tier 5, and one for the ReleaseKind exemption. Follow-up: none.",
    "done_when": "The Tier 4 review of #373 is recorded on this ticket by the CIO with the CTO, with its Prior Ruling Check citing the ADR and section (0180 §3), and a verdict on each of the 3 conditions and the 5 checks of run #1968.",
-   "session": "PM task call (637-261217170006)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:46 UTC: PM task call (637-261217074317) was silent on it.",
    "help": [
     "Help request: task call 637-261217034006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7089,7 +7089,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/release-watch-tests: with 41+ checked live releases a new one is still byte-checked; a byte check records an outcome on each ticket its release names; a first mismatch an hour late asks one more sync, not a ticket. On live after Live: sw:483..sw:515 reach 'checked' (or a named mismatch), and #42 reaches Done (control_log 'Task #42 done').",
-   "session": "PM task call (921-261217170007)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 921-261212000519 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7793,7 +7793,7 @@
    "tier": 2,
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "done_when": "Each of decisions/0183's Building (#1126) items is live, each by a chain-test case that fails on the old code and passes on the build (§8): [pre-stage] e2e_chain_test.php steps 'flow r1'-'flow r5' pass on the build; [live] r1 Delayed on capacity (#572), r2 backlog and switch (#574), r3 API balance, floor, earmarks, FlowGuard (#577); [live] r4: cost per Done by kind and model, prompt caching with cache_read_input_tokens recorded, Operations' spend, balance, daily trends and spinning to the lanes, priority/stage/condition with each priority x stage's expected time and each condition's entry, exit and expected time, breaches tripping to the COO's lane; [live] r5: PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check, the stale-base refusal, code-only steps continuing when plan usage is out. Replaces the Done when of 2026-12-11 (a running cap and grouped requests), which Jason's ruling of move 10332 replaced.",
-   "session": "PM task call (1126-261217170009)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
@@ -10311,9 +10311,9 @@
    "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "report-2090-6.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
@@ -10323,7 +10323,7 @@
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T12:29:41Z",
    "expedited_why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report … generated from site actual data and available from session or site request'",
@@ -10860,36 +10860,6 @@
    "help": [],
    "lane": "",
    "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2120,
-   "at_utc": "2026-12-17T17:00:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a runaway loop of verify calls",
-   "what": "Guard rail: a runaway loop of verify calls",
-   "was": "task",
-   "why": "Tripped on #139: a runaway loop: 6 verify calls on it at confirmation with no stage move (the most is 6: twice its kind's measured 1, and at least guard_loop_calls 6). Only that ticket is paused; nothing else stops (decisions/0183 §5). One ticket for the cause: a later trip of the same kind is said here, never opened again (#2031). Find the cause and resolve it within the ticket's terms (rework, o",
-   "source": "The system: a guard rail (cause:a-runaway-loop-of-verify-calls, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11525,11 +11495,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15873,
-   "escalation": 153,
+   "agent": 15886,
+   "escalation": 154,
    "substitution": 604,
-   "person": 2061,
-   "governance": 187
+   "person": 2079,
+   "governance": 189
   },
   "agent_share": 0.954,
   "days": [
@@ -11639,11 +11609,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2564,
-    "escalation": 44,
+    "agent": 2577,
+    "escalation": 45,
     "substitution": 62,
-    "person": 1423,
-    "governance": 31
+    "person": 1441,
+    "governance": 33
    }
   ],
   "roles": [
@@ -11660,7 +11630,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 195,
+    "person": 196,
     "governance": 23
    },
    {
@@ -11716,7 +11686,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 612,
+    "person": 618,
     "governance": 20
    },
    {
@@ -11753,18 +11723,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13589,
-    "escalation": 79,
+    "agent": 13601,
+    "escalation": 80,
     "substitution": 398,
-    "person": 723,
-    "governance": 100
+    "person": 727,
+    "governance": 102
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
     "substitution": 74,
-    "person": 266,
+    "person": 270,
     "governance": 25
    },
    {
@@ -11796,7 +11766,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 24,
-    "person": 106,
+    "person": 109,
     "governance": 5
    },
    {
@@ -11833,7 +11803,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 358,
+    "agent": 359,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12574,7 +12544,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 116,
+    "person": 117,
     "governance": 2
    },
    {
@@ -12619,7 +12589,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 558,
+    "person": 564,
     "governance": 10
    },
    {
@@ -12652,11 +12622,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1792,
-    "escalation": 27,
+    "agent": 1804,
+    "escalation": 28,
     "substitution": 43,
-    "person": 389,
-    "governance": 13
+    "person": 393,
+    "governance": 15
    },
    {
     "day": "2026-12-17",
@@ -12664,7 +12634,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 6,
-    "person": 186,
+    "person": 190,
     "governance": 3
    },
    {
@@ -12691,7 +12661,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 4,
-    "person": 59,
+    "person": 62,
     "governance": 2
    },
    {
@@ -12724,7 +12694,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 337,
+    "agent": 338,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
