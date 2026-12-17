@@ -12,6 +12,9 @@ jobs.jsonl: one JSON per line: {"id": "...", "ticket": 123, "model": "claude-hai
 "system": "...", "prompt": "...", "files": ["repo/path", ...]}. Files are read from the repo and attached.
 Every job names its Work-queue ticket ("ticket": its id; tools/page-audit/ticket.py):
 a job without one is refused before anything is sent (Jason, 2026-11-28: "never bypass" the Work queue).
+A job that states its expected answer size ("expect_tokens", or "expect_words" at ~1.5 tokens a word) over its
+max_tokens is refused before anything is sent (#264: #151's first pass hit max_tokens on 11 of 12 answers and was paid
+for twice); one within 80% of it is warned about. A job that states neither is sent as before.
 Rules: public data and repo files only, never members' or owners' private data (decisions/0164); the key comes
 only from BATCH_API_KEY (Jason adds it in the environment's settings; never in the repo or chat).
 
@@ -50,6 +53,18 @@ def call(method, url, body=None):
         sys.exit(f"{e.code}: {e.read().decode()[:500]}")
 
 
+def expected_tokens(j):
+    """The job's stated expected answer size in tokens, or None when it states none."""
+    try:
+        if j.get("expect_tokens") is not None:
+            return int(j["expect_tokens"])
+        if j.get("expect_words") is not None:
+            return int(float(j["expect_words"]) * 1.5)
+    except (TypeError, ValueError):
+        sys.exit(f"Refused (nothing was sent): job {j.get('id', '?')} has a non-numeric expect_tokens/expect_words")
+    return None
+
+
 def build(path):
     """-> (requests, estimate usd, jobs) where jobs = [{id, ticket, model, est}] in file order."""
     reqs, est, jobs = [], 0.0, []
@@ -66,7 +81,14 @@ def build(path):
         text = j["prompt"]
         for f in j.get("files", []):
             text += f"\n\n<file path=\"{f}\">\n{pathlib.Path(f).read_text(errors='replace')}\n</file>"
-        params = {"model": model, "max_tokens": int(j.get("max_tokens", 2000)), "messages": [{"role": "user", "content": text}]}
+        mt = int(j.get("max_tokens", 2000))
+        exp = expected_tokens(j)
+        if exp is not None and exp > mt:
+            sys.exit(f"Refused (nothing was sent): line {n} ({j.get('id', '?')}) expects about {exp} output tokens but max_tokens is {mt}: "
+                     f"it would be cut off and paid for. Raise max_tokens or ask for a shorter answer.")
+        if exp is not None and exp > 0.8 * mt:
+            print(f"WARNING: line {n} ({j.get('id', '?')}) expects about {exp} output tokens, close to max_tokens {mt}.", file=sys.stderr)
+        params = {"model": model, "max_tokens": mt, "messages": [{"role": "user", "content": text}]}
         if j.get("system"):
             params["system"] = j["system"]
         # thinking capped so the output limit goes to the answer (wave 1, 2026-12-02: 4 blank, 10 cut off, all output spent
