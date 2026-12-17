@@ -13888,6 +13888,17 @@
    },
    "n": 18751,
    "at": "2026-12-17T23:47:59Z"
+  },
+  {
+   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "id": 2110,
+   "record": {
+    "kind": "decision",
+    "body": "PM's call on move 18747: (b), not a third unchanged send. The timeout isn't shown to be unrelated to r3. Only #2110's two releases hit it (#732, #735); #733, #734 and #736 passed in the same hours. The before looks opened crawler-review.php at 390 and the after looks timed out both times. r3 makes live run staging's team_vet_tick at once, which may load staging right during the after look. The builder: (1) reads crawler-review.php at 390 on staging now, with nothing running, and times it; (2) checks whether r3's at-once team_vet_tick run overlaps the after look (staging's load or slow log at those minutes). If r3 caused it, fix that in r3 (for example, the run starts after the after look, or is throttled). If it didn't, record the evidence and send once with the evidence on the release, and open a ticket for the crawler-review 390 timeout (the #2142/#58 pattern: a false block gets its own fix and a named test).",
+    "role": "CEO/PM"
+   },
+   "n": 18752,
+   "at": "2026-12-17T23:48:02Z"
   }
  ],
  "last_n": 18751
