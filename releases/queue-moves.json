@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jYuxNibaFXLN8BqnR)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r3 decision: (1) one kick path, DecidingPm::onChange, reached by PmCommand::onEvent (every stage move and record), GaugeTasks (a close, a withdrawal, a batch of queue moves) and DecidingPm::onRecord's events; the drain's time-based backstop kick retired (the absence is r4's overdue event); a web request's later changes ride on its first ask; kick() asks no second run for the same waiting work. (2) One writer, QueueDispatch::insertRecord with fiveW (who: role and session/run/call; stage and stage_s; link; why_ref; cost on any record); DecidingPm, QueueReview and ExpectedTime no longer insert their own. (3) FlowGuard::pathStart/pathPaused: more than guard_path_calls (20) of one kind in guard_path_minutes (30) from one path (the two frames above TaskCall::start) trips only that path, one cause ticket in the COO's lane; the 13:26 pattern stops at 21. (4) A release-review call starts while a session holds the ticket and never takes its place (#682/#752). Split: r3a = wq2067-r3a.zip (PR #2548, e937ce1); r3b = Releases.php (no self-review; a withdrawn re-send checked again, #2090's move 16687), held by pm-run 50111505547's claim for #193 (until its run ends).",
-    "role": "Builder"
-   },
-   "n": 17397,
-   "at": "2026-12-17T17:39:17Z"
-  },
-  {
    "session": "Project Manager (pm-run 50115132141)",
    "id": 2035,
    "record": {
@@ -14316,7 +14305,19 @@
    },
    "n": 18735,
    "at": "2026-12-17T23:39:17Z"
+  },
+  {
+   "session": "PM task call (603-261217233107)",
+   "id": 603,
+   "record": {
+    "kind": "end",
+    "body": "verify fail: data fix not live",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 18736,
+   "at": "2026-12-17T23:39:19Z"
   }
  ],
- "last_n": 18735
+ "last_n": 18736
 }
