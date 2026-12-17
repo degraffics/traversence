@@ -1,95 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (90-261217133012)",
-   "id": 90,
-   "record": {
-    "kind": "end",
-    "body": "ended unread",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 16625,
-   "at": "2026-12-17T13:37:50Z"
-  },
-  {
-   "session": "PM task call (744-261217133039)",
-   "id": 744,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: RE-TAKE #744 for one verify call, no split or rescope. Already set: decisions/0183 \u00a79 (Jason, 2026-12-12, move 10370: cron jobs consolidated into one sequential call; #744 built Dispatcher in measure mode, #1200 finishes the switch-over); releases/help-plan.json G12 (the switch to run, cron lines removed, is a Tier 3/lane decision with Undo via Switches). Evidence on main: Scheduler::JOBS has scheduler_call ('the one cron line... in place of a cron line per job', #1200), Dispatcher::CALL_BUDGET and per-class budget/kill/lock constants exist, and release runs-line-2029 (#2029) reads the one scheduler call because #1200 removed the per-job cPanel lines. So the overdue verify should now be re-taken against the Done-when: (1) Switches shows the dispatcher on run; (2) old cron lines gone; (3) Fast/Routine/Heavy runs recorded; (4) circuit breaker opens a ticket and crashes are recorded. Open gap, said as a question not a verdict: Done-when also needs the run budget and outside-call timeouts as Thresholds settings suggested for Tier 4 on #618; the mirror holds them as code constants (Dispatcher.php CALL_BUDGET, CLASSES) and I found no Thresholds entry. Suggest a change to decisions/0183 \u00a79: if the verify finds no Thresholds entries, the PM files that as a rework item on #744 (a build under R5 G18 link), not a Founder matter. Not tier 5. R29 untouched. Tool note: queue record claim failed twice with 'Main kept moving' before this record.",
-    "role": "PM task call"
-   },
-   "n": 16626,
-   "at": "2026-12-17T13:37:52Z"
-  },
-  {
-   "session": "PM task call (264-261217133027)",
-   "id": 264,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 264-261217133027: done \u00b7 COO answer recorded on #264: replan. The Done when drops \"live in the mirror and byte-checked\" because `tools/` is repo-only and never in the mirror. The ticket now needs only the passing test run (6 of 6) and the merge in main. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064387080",
-    "role": "PM task call"
-   },
-   "n": 16627,
-   "at": "2026-12-17T13:37:55Z"
-  },
-  {
-   "session": "PM task call (284-261217133029)",
-   "id": 284,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 284-261217133029: done \u00b7 COO answer recorded on #284: don't re-take, split or close it. It waits on the Guest advocate's design review (A1), then the Project Manager's design approval (8). (cost $0.11) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064392474",
-    "role": "PM task call"
-   },
-   "n": 16628,
-   "at": "2026-12-17T13:37:57Z"
-  },
-  {
-   "session": "PM task call (637-261217133032)",
-   "id": 637,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 637-261217133032: done \u00b7 COO answered: replan by rescope. The CIO's Tier 4 review (move 15171) confirms the 3 conditions, and run #1968's 5 checks aren't set anywhere, so the PM rescopes the Done-when and closes. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064394887",
-    "role": "PM task call"
-   },
-   "n": 16629,
-   "at": "2026-12-17T13:38:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50065728912)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50065728912 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 16630,
-   "at": "2026-12-17T13:38:01Z"
-  },
-  {
-   "session": "PM task call (628-261217133031)",
-   "id": 628,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 628-261217133031: done \u00b7 replan answer recorded on #628 (move 16544); test fix plus watch on the collect event, no Tier 5 needed (cost $0.15) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064391176",
-    "role": "PM task call"
-   },
-   "n": 16631,
-   "at": "2026-12-17T13:38:04Z"
-  },
-  {
-   "session": "PM task call (280-261217133028)",
-   "id": 280,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 280-261217133028: done \u00b7 #280's fix and tests exist (reach_test 25/25); the COO answer names the event it waits on, the Confirm run where playwright is installed. The decision record may not have landed. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064380261",
-    "role": "PM task call"
-   },
-   "n": 16632,
-   "at": "2026-12-17T13:38:06Z"
-  },
-  {
    "session": "PM task call (744-261217133039)",
    "id": 744,
    "record": {
@@ -14241,7 +14152,18 @@
    },
    "n": 17939,
    "at": "2026-12-17T19:37:50Z"
+  },
+  {
+   "session": "PM task call (2110-261217193016)",
+   "id": 2110,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read for /admin/config/team",
+    "role": "PM task call"
+   },
+   "n": 17940,
+   "at": "2026-12-17T19:38:09Z"
   }
  ],
- "last_n": 17939
+ "last_n": 17940
 }
