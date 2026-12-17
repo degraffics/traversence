@@ -1,0 +1,886 @@
+{
+ "tickets": [
+  {
+   "id": 767,
+   "verdict": "do",
+   "why": "Release #536 (release-767-rings.zip) is Live and byte-checked; ticket waits on its verifier's pass on live, so a close is not carried out. Finish: verify the guides and the $40 cap gauge.",
+   "group": "guides-rings",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 36,
+   "verdict": "do",
+   "why": "On hold, still wanted before domain sales open (.ai, 2 years); money, so Tier 4 review. Kept for the queue to schedule; R5 parks it until a checklist item names it.",
+   "group": "domains",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name the domain, the registrar and a live check that it resolves",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 726,
+   "verdict": "do",
+   "why": "Real money guard (decisions/0133 AI Assist allowance): AiCredits fails open on DB error. #728, its merge target, is no longer open, so #726 is the one kept.",
+   "group": "ai-credits",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 2039,
+   "verdict": "close",
+   "why": "Guard-rail ticket: Jason 2026-12-16 ruled a guard's trip is a state on its ticket, never a new ticket; it states it closes by itself once the balance fits.",
+   "group": "guard"
+  },
+  {
+   "id": 17,
+   "verdict": "do",
+   "why": "M5 several destinations (decisions/0177) is wanted, on hold after launch (0181 §3 D); keep for the queue to schedule.",
+   "group": "destinations",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: define scope and a live check (one order, several ship-tos, one invoice each)",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 790,
+   "verdict": "close",
+   "why": "Unstick ticket: Jason 2026-12-16 ruled a guard's trip is a state on its ticket, never a new ticket; the work stays on #214 (open, Building).",
+   "group": "unstick"
+  },
+  {
+   "id": 1185,
+   "verdict": "close",
+   "why": "Unstick ticket: Jason 2026-12-16 ruled a guard's trip is a state on its ticket, never a new ticket; the work stays on #21 (open, Building).",
+   "group": "unstick"
+  },
+  {
+   "id": 944,
+   "verdict": "close",
+   "why": "Unstick ticket: Jason 2026-12-16 ruled a guard's trip is a state on its ticket, never a new ticket; the work stays on #693 (open, Building).",
+   "group": "unstick"
+  },
+  {
+   "id": 963,
+   "verdict": "merge",
+   "into": 726,
+   "why": "Same work as #726 (AiCredits fails closed on DB error, parallel asks); its Unstick parent #728 is no longer open, so #726 is kept."
+  },
+  {
+   "id": 760,
+   "verdict": "close",
+   "why": "Unstick of #10 (Confirmation): Jason 2026-12-16 a guard's trip is a state on its ticket, never a new ticket; #10 carries the 503 retry work."
+  },
+  {
+   "id": 826,
+   "verdict": "close",
+   "why": "Unstick of #138 (open, Planning): Jason 2026-12-16, a stall is a state on its parent ticket, never a new ticket; #138 carries the weekly ladder report."
+  },
+  {
+   "id": 877,
+   "verdict": "do",
+   "why": "Real: confirms decisions/0162 note 2026-12-10 (release #490) in DbUpdates; Tier 4 review #918 is in flight, so finish it; it unblocks #697.",
+   "group": "migration-runner",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 857,
+   "verdict": "do",
+   "why": "Alarm joblate:ses_setup_tick still firing today (Dec 17); real until it clears (decisions/0171 §5, §7).",
+   "group": "control-alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2028,
+   "verdict": "do",
+   "why": "Alarm joblate:team_tick still firing today (Dec 17 12:20); the runner is late; closes itself when on time (decisions/0171 §5, §7).",
+   "group": "control-alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 32,
+   "verdict": "do",
+   "why": "Parent #104; backups for parts with none; names Launch gate 4 per earlier triage; wanted, not done on live.",
+   "group": "launch-gates",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a Done when checkable on live (which parts get a backup, shown on the Control board)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 94,
+   "verdict": "do",
+   "why": "Brief B1/E1 of launch-plan §4 D.1; 1A towns are the launch area (decisions/0181); still wanted, not done.",
+   "group": "launch-area-data",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 38,
+   "verdict": "do",
+   "why": "Scope doc item; texting needs a decision first; after launch (R5), still wanted.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (journeys and Marketplace feed in Pulse, checkable there)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 100,
+   "verdict": "do",
+   "why": "launch-plan §4 D.4; claim asks for hours (0164 Google rule); wanted, P3.",
+   "group": "launch-area-data",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 35,
+   "verdict": "do",
+   "why": "Free insight, scope doc; wanted after launch (R5); no cost.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (insights page splits people from bots and new from returning)",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 50,
+   "verdict": "do",
+   "why": "decisions/0101 note: later freight booking with outside company; still wanted, after launch.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 101,
+   "verdict": "do",
+   "why": "launch-plan §4 D.5; one starter group per 1A town; who starts them is open, but still wanted.",
+   "group": "launch-area-data",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 33,
+   "verdict": "do",
+   "why": "Scope doc: OSM layer from our Geofabrik copy (R28); after launch, wanted.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (OSM layer shows from our copy only)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 9,
+   "verdict": "do",
+   "why": "Jason 2026-11-24 'Sure' (outside links); changes what visitors see; after launch.",
+   "group": "after-launch-ui",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 215,
+   "verdict": "do",
+   "why": "Release #405 withdrawn, never live (deliveries/releases 2026-12-03-405); the fix still has to be re-sent.",
+   "group": "withdrawn-releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (fixed build live; control page row count not lower)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 274,
+   "verdict": "do",
+   "why": "Release #408 withdrawn, never live (deliveries/releases 2026-12-03-408); fix and re-send still owed.",
+   "group": "withdrawn-releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (identity page cards present after the fixed release)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 898,
+   "verdict": "merge",
+   "into": 900,
+   "why": "Same release #505 withdrawn; #900 (Building) is the further-along ticket for sending its fixed build."
+  },
+  {
+   "id": 902,
+   "verdict": "merge",
+   "into": 900,
+   "why": "#507 is #505's Design calls build sent again; #900 carries sending the fixed build."
+  },
+  {
+   "id": 912,
+   "verdict": "merge",
+   "into": 900,
+   "why": "#514 is the same Design calls release re-sent after #505; #900 carries its fixed build."
+  },
+  {
+   "id": 1121,
+   "verdict": "do",
+   "why": "Release #528 withdrawn, never live (deliveries/releases 2026-12-11-528); colour #3f6212 must be brand palette or fixed.",
+   "group": "withdrawn-releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (fixed release live, no off-palette colour)",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 1190,
+   "verdict": "done",
+   "evidence": "release #545",
+   "why": "Release #545 (release-224-search-csrf.zip) is live since 2026-12-12 02:33 (deliveries/releases/2026-12-11-545)."
+  },
+  {
+   "id": 219,
+   "verdict": "do",
+   "why": "CEO Tier 3 request; named exemptions on release card and digest; after launch (R5), wanted.",
+   "group": "after-launch-ui",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 146,
+   "verdict": "do",
+   "why": "Jason 2026-11-27 'Yes to role queues' (decided-not-live.md); after launch.",
+   "group": "after-launch-ui",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 37,
+   "verdict": "do",
+   "why": "decisions/0174 R5 routes via openrouteservice; waits on its 2 hosts; after launch.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when (a route draws on our map)",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 30,
+   "verdict": "do",
+   "why": "Scope doc; needs a decision first; after launch, still wanted.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when and decision",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 144,
+   "verdict": "do",
+   "why": "launch-plan H.2; 1A prospects and GO Code promos; promos touch money; after launch.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 147,
+   "verdict": "do",
+   "why": "Jason 2026-11-26 Executive channel (decided-not-live.md); after launch.",
+   "group": "after-launch-ui",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 7,
+   "verdict": "do",
+   "why": "Session manager spec 2026-11-23; Find box in System Configuration; after launch (R5).",
+   "group": "after-launch-ui",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 69,
+   "verdict": "do",
+   "why": "R24 / 0058: kit ask/choose boxes need a visible ×; design fix across the kit.",
+   "group": "after-launch-ui",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 5,
+   "verdict": "do",
+   "why": "research/workflow-shapes-2026-11-23.md; read-only audit report; after launch.",
+   "group": "after-launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 92,
+   "verdict": "do",
+   "why": "Gate 3 live harm: Winslow shows a wrong 'no listings' note above 17 stay and 1 see results (site-audit paths J02; R26).",
+   "group": "winslow",
+   "priority": "P2",
+   "scope": "missing: goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 102,
+   "verdict": "do",
+   "why": "repo faq.md must equal live app/ui/faq.md (R16, decisions/0057); held only for R5 goal.",
+   "group": "faq truth",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 956,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #709 is open and carries the work."
+  },
+  {
+   "id": 93,
+   "verdict": "do",
+   "why": "Gate 3: each 1A town needs a guide; searching Winslow, AZ offers none (paths 1a:winslow:guide).",
+   "group": "launch gate 3 towns",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 120,
+   "verdict": "do",
+   "why": "Parked after launch by the CEO's Tier 4 ruling (decisions/0135 note); still wanted for Q1 2027.",
+   "group": "after launch",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: checkable end state on live",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 785,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #191 is open and carries the work."
+  },
+  {
+   "id": 770,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #201 is open (Confirmation) and carries the work."
+  },
+  {
+   "id": 829,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #612 is open and carries the work."
+  },
+  {
+   "id": 812,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #86 is open and carries the work."
+  },
+  {
+   "id": 135,
+   "verdict": "do",
+   "why": "Brief D hosting: ADR manager check says decisions/0163 sets the fallback; brief only if B.6's capacity test fails. Finish the brief, hold until then.",
+   "group": "brief D",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 124,
+   "verdict": "do",
+   "why": "Jason 2026-12-03 pulled this for his pricing rework; stays on hold until he brings it to the CEO (ADR manager check).",
+   "group": "brief D",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 811,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); the receipt-count work is recorded on its own ticket #11."
+  },
+  {
+   "id": 769,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #200 is open (Confirmation) and carries the work."
+  },
+  {
+   "id": 646,
+   "verdict": "close",
+   "why": "Unstick/guard-rail ticket: a trip is a state on its own ticket, never a new ticket (Jason 2026-12-16, move 13497; #2031); #603 and #1165 carry the work."
+  },
+  {
+   "id": 142,
+   "verdict": "do",
+   "why": "Magazine-style maker stories from January (Jason 2026-11-27, privacy line); parked after launch, R5.",
+   "group": "after-launch stories",
+   "priority": "P3",
+   "scope": "missing: goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 122,
+   "verdict": "do",
+   "why": "After launch a person checks the four nearest nations' visitor rules (decisions/0181 Q9, 0058 §26); 0066 high-risk.",
+   "group": "nations rules",
+   "priority": "P3",
+   "scope": "missing: goal",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 686,
+   "verdict": "close",
+   "why": "Unstick/privacy-check chain ticket; #756 is no longer open, and #2030/#2031 retire the chain (Jason 2026-12-16)."
+  },
+  {
+   "id": 143,
+   "verdict": "do",
+   "why": "Native makers only through pilot multipliers, never outreach to a nation (0066); keep held, after launch.",
+   "group": "held-0066",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 98,
+   "verdict": "do",
+   "why": "Nations' boundaries in CO and UT under 0066 (G1); held until CO and UT open.",
+   "group": "held-0066",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 1082,
+   "verdict": "merge",
+   "into": 1135,
+   "why": "Tier 4 review of an Unstick of the real CSRF fix #224; one review lives with #1135."
+  },
+  {
+   "id": 1063,
+   "verdict": "merge",
+   "into": 1135,
+   "why": "Tier 4 review of an Unstick of the real CSRF fix #224; one review lives with #1135."
+  },
+  {
+   "id": 923,
+   "verdict": "close",
+   "why": "Nested Unstick/privacy-check chain ticket from the runaway loop; #2030 cleanup and #2031 prevention retire it (Jason 2026-12-16)."
+  },
+  {
+   "id": 95,
+   "verdict": "do",
+   "why": "1A duplicates and staged finds still open (research/launch-plan §4 D.2; handoffs/duplicates.md).",
+   "group": "held-backlog",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2037,
+   "verdict": "close",
+   "why": "Guard-rail trip on #2030: a state on its ticket, never a new ticket (Jason 2026-12-16); #2030 carries it."
+  },
+  {
+   "id": 2091,
+   "verdict": "close",
+   "why": "Guard-rail trip on a PM run: a state on #2035, never a new ticket (Jason 2026-12-16, move 13497)."
+  },
+  {
+   "id": 1240,
+   "verdict": "close",
+   "why": "Guard-rail trip on #367: a state on #367, never a new ticket (Jason 2026-12-16, move 13497)."
+  },
+  {
+   "id": 1260,
+   "verdict": "close",
+   "why": "Guard-rail trip on #678: a state on #678, never a new ticket (Jason 2026-12-16, move 13497)."
+  },
+  {
+   "id": 105,
+   "verdict": "do",
+   "why": "notify-founder links so Tier 5 briefs and live harm reach Jason with a way forward (R26, CLAUDE.md).",
+   "group": "founder notices",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a live check showing Open it lands on its message",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 68,
+   "verdict": "do",
+   "why": "zipcheck.py doesn't check seed text length against the live column (VARCHAR(400)); a live-data guard.",
+   "group": "queue-guards",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: names a checkable live check",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 918,
+   "verdict": "close",
+   "why": "Tier 4 review of an Unstick (#877) of #697; #697 (Confirmation) has its own review. Unstick chain closed per Jason 2026-12-16."
+  },
+  {
+   "id": 792,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #628, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #628."
+  },
+  {
+   "id": 1069,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #678, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #678."
+  },
+  {
+   "id": 957,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #710, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #710."
+  },
+  {
+   "id": 970,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #735, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #735."
+  },
+  {
+   "id": 972,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #737, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #737."
+  },
+  {
+   "id": 976,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #742, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #742."
+  },
+  {
+   "id": 978,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #750, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #750."
+  },
+  {
+   "id": 1178,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #921, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #921."
+  },
+  {
+   "id": 1179,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #924, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #924."
+  },
+  {
+   "id": 1183,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #996, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #996."
+  },
+  {
+   "id": 1174,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #1117, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #1117."
+  },
+  {
+   "id": 1177,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #372, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #372."
+  },
+  {
+   "id": 939,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #713, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #713."
+  },
+  {
+   "id": 942,
+   "verdict": "close",
+   "why": "Unstick ticket: its stall is a state on #715, never a new ticket (Jason, 2026-12-16 ruling, queue move 13497); the work lives on #715."
+  },
+  {
+   "id": 986,
+   "verdict": "close",
+   "why": "Unstick ticket for alarm #836: a guard's trip or stall is a state on its own ticket, never a new one (Jason, 2026-12-16, move 13497)."
+  },
+  {
+   "id": 991,
+   "verdict": "close",
+   "why": "Unstick ticket for alarm #844: a guard's trip or stall is a state on its own ticket, never a new one (Jason, 2026-12-16, move 13497)."
+  },
+  {
+   "id": 1015,
+   "verdict": "close",
+   "why": "Unstick ticket for alarm #842: a guard's trip or stall is a state on its own ticket, never a new one (Jason, 2026-12-16, move 13497)."
+  },
+  {
+   "id": 950,
+   "verdict": "do",
+   "why": "Unstick for #696 but a CIO Tier 4 review was accepted on it today (run #4178): live work in motion; finish it, not close.",
+   "group": "roster and escalation line",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 1012,
+   "verdict": "do",
+   "why": "Its draft check passed 2026-12-16 23:45 (3 changes in 1 file); work in motion on the queue's level and flag chips, so finish it.",
+   "group": "queue truth",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: checkable on live: the Work queue page shows each ticket's level and flag chips and the filters work at 1280 and 390",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 900,
+   "verdict": "merge",
+   "into": 898,
+   "why": "Same work as #898: Release #505's before-and-after stop (4.26:1 badge contrast); #505 was replaced (deliveries/README.md). #903, the first target, is no longer open."
+  },
+  {
+   "id": 127,
+   "verdict": "close",
+   "why": "Superseded: Jason, 2026-12-03: Order #12 via the 0178 correction flow (carried by #719), M2b paused (#14); ADR manager check 2026-12-16 found it already set."
+  },
+  {
+   "id": 186,
+   "verdict": "do",
+   "why": "Release #627 is live and byte-checked; the verify failed only because live-read had no Work queue page read. Needs that read, then closes.",
+   "group": "queue table",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: a live-read of the Work queue page showing four sections, 1280/390 no sideways scroll, filters, / search and in-row toasts",
+   "team": [
+    "builder",
+    "design",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2058,
+   "verdict": "do",
+   "why": "Colour #b45309 in admin/auto-imports.php is off the brand palette (css-theme-brand.md); an old finding, not caused by a release; still open on live.",
+   "group": "brand colours",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: the audit no longer reports the colour on its page",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2041,
+   "verdict": "do",
+   "why": "Colour #eef5f0 in control-console.php is off the brand palette (css-theme-brand.md); an old finding, not caused by a release; still open on live.",
+   "group": "brand colours",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: the audit no longer reports the colour on its page",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
