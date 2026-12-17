@@ -4,17 +4,6 @@
    "session": "PM task call (735-261217052842)",
    "id": 735,
    "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 14904,
-   "at": "2026-12-17T05:32:30Z"
-  },
-  {
-   "session": "PM task call (735-261217052842)",
-   "id": 735,
-   "record": {
     "kind": "result",
     "body": "Release #632 live 2026-12-17 01:47Z, byte-checked (live-read/ticket.json); code in mirror: GaugeTasks.php:247 (Active needs worker + event inside stall time), PmCommand.php:286-317 (one stall flag per period, collapseFlags), GaugeTasks.php:101 + QueueDispatch.php:103 (Still missing recomputed). Live queue.json: all 5 In progress tickets have a named owner/session; event times not in queue.json and no Active-now text in verify-* so 'event inside stall time' not shown live. pm_flags rows not shown on any live-read page. Tests: no #735-specific test exists under tools/*-tests (grep); stage_truth_test passes; queue_truth_db.php fails 3 checks on bench (migration 2026-12-10_queue_truth.sql absent from mirror path, GITHUB token) - not conclusive. No sandbox check written for #735.",
     "role": "PM task call"
@@ -10959,7 +10948,18 @@
    },
    "n": 15954,
    "at": "2026-12-17T11:32:23Z"
+  },
+  {
+   "session": "PM task call (194-261217113125)",
+   "id": 194,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: move #194 back to Implementation so approval-matrix-3 can be sent; do not split into a new ticket. Rests on: #194's Done when ('every gate reads it; every refusal names who can approve; a test per row') is not yet met while release gates and the agents' runner still lack the matrix, so Confirmation was premature; CLAUDE.md R3a/R6 (one session per ticket's release, a big ticket split into releases that each fit, i.e. releases under the same ticket, not new tickets); a new ticket would first need the ADR manager's check (R3, R20) and adds nothing, since the goal/R5 link is already set (Jason 2026-12-10, #628 move 1990 (3)). Keep the build in handoffs/approval-matrix-3/; claims held until 15:27 UTC, re-claim via checkout.py if lapsed. Part 2 (release gates, agents' runner) follows as the next release on #194. This call does not move the stage (R0, 0182 \u00a72.5): the stage move to Implementation is the Project Manager's on this evidence. No money moved (R29).",
+    "role": "PM task call"
+   },
+   "n": 15955,
+   "at": "2026-12-17T11:32:31Z"
   }
  ],
- "last_n": 15953
+ "last_n": 15955
 }
