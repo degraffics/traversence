@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `auth-throttle-755.zip` | 631c232 Sync: 2026-12-17 04:14 UTC | pending |  | `app/lib/AuthThrottle.php`, `app/lib/GuestInquiries.php`, `app/lib/ListingMessages.php`, `app/lib/Thresholds.php`, `app/lib/staging-tables.php` … | Auth throttle: wrong tries limited per account and address, resend cooldown; built on Sync: 2026-12-17T04:14:01Z Sent through git (releases/inbox). |
 | `guides-rings-99.zip` | 631c232 Sync: 2026-12-17 04:14 UTC | pending |  | `app/admin/manifests.php`, `app/admin/sections.php`, `app/lib/Guides.php`, `app/ui/faq/160-guides/0010-how-do-guides-get-written.md`, `app/ui/faq/160-guides/topic.md` | Per-ring guide counts on admin Guides (E.1); built on Sync: 2026-12-17T04:14:01Z Sent through git (releases/inbox). |
 | `promise-check-81.zip` | a24d021 Sync: 2026-12-17 03:57 UTC | live | Release #651 (byte-checked by the site, sync 631c232) |  | promise check: kinds and messages get verdicts, path checker reads them; built on Sync: 2026-12-17T03:57:39Z Sync: 2026-12-17 03:57 UTC Sent through git (releases/inbox). |
 | `wq2061-r2d.zip` | 42bbd1a Sync: 2026-12-17 03:33 UTC | live | Release #650 (byte-checked by the site, sync d9311fe) |  | #2061 r2d: tools-only landing evidence for PM deliveries, PM rework on a self-withdrawn release; built on Sync: 2026-12-17 03:33 UTC Sent through git (releases/inbox). |
