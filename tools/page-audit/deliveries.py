@@ -87,6 +87,10 @@ def verify(a):
         d = json.load(open(p))
         if d['status'] == 'live':
             continue
+        # a withdrawn zip stays withdrawn until a release record shows it sent live again: queue-truth-1b was closed by hand (#2061 r0,
+        # no release record of its own) and verify reset it to pending (#2067 r2e-b2), so send.py read it in flight and refused #1031, #201
+        if d['status'] == 'withdrawn' and released_live(d.get('zip', '')) is None:
+            continue
         if d.get('replaced_by'):   # a zip rebuilt as another (its files came in on a newer live copy): never pending again
             d['status'] = 'replaced'
             json.dump(d, open(p, 'w'), indent=1)

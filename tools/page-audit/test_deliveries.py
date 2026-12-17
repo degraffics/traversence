@@ -230,6 +230,14 @@ class VerifyWithdrawn(VerifyMigrations):
         self.assertEqual(d['status'], 'live')
         self.assertNotIn('withdrawn_as', d)
 
+    def test_hand_closed_withdrawn_stays_withdrawn(self):
+        # queue-truth-1b (#2067 r2e-d): closed by hand with no release record of its own; verify reset it to pending and
+        # send.py read it as in flight, refusing #1031 and #201
+        self.deliver('qt', {PHP: b'a'})
+        p = os.path.join(self.dir, 'qt.json'); d = json.load(open(p)); d['status'] = 'withdrawn'; json.dump(d, open(p, 'w'))
+        self.verify()
+        self.assertEqual(self.load('qt')['status'], 'withdrawn')
+
     def test_successor_beats_withdrawn(self):
         self.deliver('fx', {PHP: b'a'}, recorded='2024-01-01 01:00 UTC')
         self.deliver('fx-2', {PHP: b'b'}, note='replaces fx.zip', recorded='2024-01-01 02:00 UTC')
