@@ -217,3 +217,30 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
   (`tools/pm-run/run_failure.py`).
 - Tests: `tools/pm-run/test_r2e_2061.py` 7/7 (the live cases), `test_triage.py` 22/22, `tools/deciding-pm-tests/r2e_2061_db.php` 22/22
   on MariaDB; every other deciding-pm, queue-dispatch and queue test as on the live copy.
+
+### r2e on #2067 (#2061's replacement, the CEO's move 14809): sent as `wq2067-r2e-a.zip`, PR #2444 (ebbf27dfe) in main
+
+- Why #2061 closed at 04:05 UTC (the CEO's finding): r2d's release.json had `"more": true`; Releases::take keeps only a string, so
+  moreAfter read '' and advance() took r2d as the last part; its confirmed steps stood in for a verify of the Done when, and the
+  system's own Done had no Undo (unconfirm undoes only the PM's moves). Root fix in r2e-a: GaugeTasks::advance closes a ticket with a
+  Done when only on a passing verify (confirmed steps or a Live never do), `tools/queue-tests/live-never-closes-2067.php` 4/4 (2 fail on
+  the live copy: #2061's close reproduced). send.py refuses a non-string "more" at the cause (`more_refused`).
+- Also in r2e-a/tools: DecidingPm::questions sweeps every open agent question (LIMIT 20 oldest-first could starve the rest: #1144,
+  #1159; check #34 again on live after r2e-a); a zip the deliver job landed on main beats a missing RESULT line (#99, run 49973846330);
+  a plan that found a ticket already done is never planned again (#628).
+- **Next: r2e-b** (blocked at send by `release-pipeline-280-822-740.zip`, a PM run's pending zip with Releases.php and TaskCall.php):
+  once it is Live and synced, rebuild on the live copy: TaskCall::decide (a help request never blocks a verify), TaskCall::answerer
+  (a money question's answer call as the CFO on any tier: without it #43's call goes to the Tier 4 approver, not named the CFO) and
+  Releases::take (a boolean "more" kept). The edits are in r2e's scratch build; `r2e_2061_db.php` covers them (22/22 with both).
+  Then: #118's watched condition on the Dec 31 go/no-go and `queue.py unhold 118` (the CEO's hold, move 14480); #700/#712/#713 watched
+  on their paths.mjs runs; the rescue counter (Rescues::streak) carrying #2061's count to #2067 (consolidated/replaces); a front-end
+  hold at Ready to publish (0183 §14, release #647) raising a Tier 5 brief on Needs Founder by itself.
+
+## What the system learned (r2e)
+
+- A state with no way out but the thing that caused it: the system's own Done (GaugeTasks' $done) had no Undo, and the reopen path
+  needed a record queue.py refuses on a closed ticket, so #2061 needed a replacement ticket (#2067).
+- A flag of the wrong type is silently dropped: `"more": true` read as no more. The sender now refuses what the receiver would drop.
+- "Answered" by an agent that only says "already set" is not new evidence: #118 looped three times on it. Repeats now need new
+  evidence and escalate once.
+- A sweep that takes the oldest N and can't act on them starves everything newer.
