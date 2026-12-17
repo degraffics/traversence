@@ -1,97 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (311-261217122425)",
-   "id": 311,
-   "record": {
-    "kind": "files",
-    "body": "none changed (verify only)",
-    "role": "PM task call"
-   },
-   "n": 16202,
-   "at": "2026-12-17T12:28:31Z"
-  },
-  {
-   "session": "PM task call (311-261217122425)",
-   "id": 311,
-   "record": {
-    "kind": "result",
-    "body": "Release #681 live 2026-12-17T12:22:41Z, byte-checked (live-read/ticket.json); StatusReport.php and scripts/status_report.php are in the mirror; queue.json n=338 = tickets 338 (live-read/queue.json). NOT SHOWN: the Founder mail-log row, the control_log line 'Status report sent: N tickets', and before/after row counts: none of the read pages (verify-control/alarms/scheduler/thresholds/switches, dw-admin-config-releases) show them, and no 'Status report' job appears on the Scheduled tasks page; needs the report's first run (no due time shown).",
-    "role": "PM task call"
-   },
-   "n": 16203,
-   "at": "2026-12-17T12:28:33Z"
-  },
-  {
-   "session": "PM task call (311-261217122425)",
-   "id": 311,
-   "record": {
-    "kind": "end",
-    "body": "verify: not fully shown",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16204,
-   "at": "2026-12-17T12:28:35Z"
-  },
-  {
-   "session": "PM task call (691-261217122703)",
-   "id": 691,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 691-261217122703: done \u00b7 answered #29716 as already set (0164 R8/R17 note: attorney review advisory only; GovInfo key via the environment tools at build time). (cost $0.13) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50052644847",
-    "role": "PM task call"
-   },
-   "n": 16205,
-   "at": "2026-12-17T12:29:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 311,
-   "stage": "confirmation",
-   "note": "Undo of move 16192: #311 back at Confirmation as it was. The Founder (2026-12-17 ~12:35 UTC): 'Reports are different from status checks.' His report spec (move 16188) is not #311's scope; it gets its own ticket.",
-   "n": 16206,
-   "at": "2026-12-17T12:29:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
-    "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
-    "source": "",
-    "goal": "Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader",
-    "goal_words": "Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader",
-    "level": "urgent",
-    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in"
-   },
-   "expedite": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report \u2026 generated from site actual data and available from session or site request'",
-   "n": 16207,
-   "at": "2026-12-17T12:29:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 311,
-   "correct": {
-    "match": "Founder's spec (Jason, 2026-12-17 ~12:30 UTC)",
-    "type": "session-rule",
-    "by": "CEO"
-   },
-   "n": 16208,
-   "at": "2026-12-17T12:29:18Z"
-  },
-  {
-   "session": "PM task call (311-261217122425)",
-   "id": 311,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 311-261217122425: failed \u00b7 release #681 is live and byte-checked, but the mail-log row, the \"Status report sent\" control_log line and the row-count check aren't shown on any page read, and no Status report job appears on Scheduled tasks. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50052179326",
-    "role": "PM task call"
-   },
-   "n": 16209,
-   "at": "2026-12-17T12:29:21Z"
-  },
-  {
    "session": "Project Manager (pm-run 50053102394)",
    "id": 2035,
    "record": {
@@ -15064,7 +14973,18 @@
    },
    "n": 17585,
    "at": "2026-12-17T18:28:28Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50126497261)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50126497261 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 17586,
+   "at": "2026-12-17T18:29:30Z"
   }
  ],
- "last_n": 17585
+ "last_n": 17586
 }
