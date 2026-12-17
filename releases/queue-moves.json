@@ -10049,6 +10049,17 @@
    "scope": "website/api/crawl/landmarks.php, app/lib/Landmarks.php, tools/landmarks-tests/landmarks-alarm-test.php",
    "n": 15813,
    "at": "2026-12-17T10:52:30Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50035436982, plan 000)",
+   "id": 841,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 W9's endpoint is website/api/crawl/landmarks.php (ControlRegister 'crawl/landmarks', task landmarks_bulk) and its photo tick is Landmarks.php:340 (landmark_photos_tick, Automation.php:56). Builder first reads the live alarm's reading and the failing ledger call (/admin/config/ledger?q=crawl/landmarks), then fixes that cause in Landmarks::batch/finish/photo tick; the endpoint's catch (landmarks.php) turns any exception into a 500 that trips wf:W9. No new setting. Cites decisions/0171 \u00a75, \u00a77.",
+    "role": "project-manager"
+   },
+   "n": 15814,
+   "at": "2026-12-17T10:52:32Z"
   }
  ],
  "last_n": 15804
