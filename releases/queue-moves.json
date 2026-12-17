@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 47,
-   "record": {
-    "kind": "answer",
-    "body": "Answer to the builder's question (move 16581): a machinery gap, not this ticket's. A PM delivery run's test database lacks the live orders schema that the design-harness suites need. #2067 r2j already loads the live schema for a verify's tests (VerifyReads, release #689); the same load goes into pm-run's deliver job (recorded on #2067). #47 waits as a watched condition on that fix, then is re-taken. No re-take before it.",
-    "role": "CEO"
-   },
-   "n": 16927,
-   "at": "2026-12-17T13:56:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Gap (#47, move 16581): a PM delivery run's test database has only an empty tv user, no orders schema, so suites needing the design harness (m1, m1b, collect-balance, complete-owed) can't run. Fix in #2067: the deliver job loads the live schema the way r2j's VerifyReads does for verifies (release #689), so builders test against the real tables.",
-    "role": "CEO"
-   },
-   "n": 16928,
-   "at": "2026-12-17T13:56:46Z"
-  },
-  {
-   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "r2k spend: this session's cost $8.76 (310k context); the end record above said 0 by mistake.",
-    "role": ""
-   },
-   "n": 16929,
-   "at": "2026-12-17T13:56:50Z"
-  },
-  {
-   "session": "system \u00b7 failed runs (#2061)",
-   "id": 905,
-   "record": {
-    "kind": "result",
-    "body": "Workflow run failed (#2061 r2e): pm-task #905 approve 905-261217134525 run 50067286131 (attempt 1) ended failure: \"pm-task #905 approve 905-261217134525\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/50067286131",
-    "role": "system \u00b7 failed runs"
-   },
-   "n": 16930,
-   "at": "2026-12-17T13:57:00Z"
-  },
-  {
    "session": "PM task call (139-261217134406)",
    "id": 139,
    "record": {
@@ -12265,7 +12221,18 @@
    },
    "n": 18064,
    "at": "2026-12-17T19:56:31Z"
+  },
+  {
+   "session": "Builder (pm-run 50142979010, group 000)",
+   "id": 2109,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50142979010: already \u00b7 commit 4ab8490a8; file:line step1-requirements.md:600 \u00b7 already done: commit 4ab8490a8 (in origin/main) holds inventory.md (342 of 342, 1928 failure modes, route reasons) and step1-requirements.md:600 holds the routes and gap list \u00b7 cost $0.12 (the builder's call, for the group #2109). https://github.com/degraffics/traversence/actions/runs/50142979010",
+    "role": "Builder"
+   },
+   "n": 18065,
+   "at": "2026-12-17T19:57:03Z"
   }
  ],
- "last_n": 18064
+ "last_n": 18065
 }
