@@ -1,0 +1,89 @@
+{
+ "tickets": [
+  {
+   "id": 848,
+   "verdict": "do",
+   "why": "Alarm still raised (late job joblate:guide_finds_tick); fix is scoped in ControlAlarms (one-call jobs judged by Dispatcher cadence). Design rounds pending; keep open, not a duplicate.",
+   "group": "alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 862,
+   "verdict": "do",
+   "why": "Pre-flight line Supabase still red (13,270 vectors waiting, ~3/hour); gates Start the system (decisions/0163 §10). Escalated, so stays open; still wanted.",
+   "group": "alarms",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2144,
+   "verdict": "do",
+   "why": "Live harm: site AI at $39.95 of $40 (R36, decisions/0178/0180). Urgent, money-touching; needs the CFO's cap and reset record on the ticket.",
+   "group": "ai-cap",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 751,
+   "verdict": "do",
+   "why": "Queue review #618 replaces #78/#435; Done when names goal_check_tick (Scheduler::JOBS) so Confirm can run it. Tier 3 in its lane; no duplicate open. Waits on its approver.",
+   "group": "queue-checks",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 841,
+   "verdict": "do",
+   "why": "Alarm open since Dec 1: /api/crawl/landmarks counts 413 of 435 received. Touches nation land (0066, R33), so Tier 4 review; needs mockup at 1280 and 390 and design approval.",
+   "group": "alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 1191,
+   "verdict": "do",
+   "why": "Release #546 withdrew after Design review; live revert.php differs from fixed build (PM plan 2026-12-17). Builder sends the fixed -2 build with replaces (builder-playbook §3). Waits on that send.",
+   "group": "releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  }
+ ]
+}
