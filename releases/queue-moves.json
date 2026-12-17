@@ -14279,6 +14279,17 @@
    },
    "n": 18558,
    "at": "2026-12-17T22:37:10Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2110,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (r3): already set, cited, nothing new decided. decisions/0183 \u00a76 (move 10369: Confirm runs the job at once) and #2110's stand-in (releases #722, #727): r3 makes the stand-in actually reach staging. decisions/0165 \u00a71: staging runs its own jobs only while that switch is on; kept (off still records 'Not run: \u2026 own jobs are off'). Scheduler::syncStaging (live's cron lines of the moment the switch was pressed) is the cause, read in live code; live runs staging's own copy of team_vet_tick.php from its own folder and .env with a clean environment, as the account's cron runs staging's lines. staging-tables.php:45 (team_settings reaches live at Publish) kept: live reads staging's newer vet:* rows read-only for the Team page and the tally (TeamVet::results), it never writes them. design/table-standard.md \u00a78 (group rows open to their members): r3 adds the kit's 'open' flag (default unchanged); the Team page opens its working layers so each role's Test ticket is in the page text; standby stays folded (piece2-team spec \u00a73). Suggest a change to design/table-standard.md \u00a78: 'a group whose members are the page's subject may open as the page opens'. R17: the cell carries 'Test ticket: \u2026' since a phone's column label is CSS, not page text. Failed roles' tickets: GaugeTasks::add (one per title stands), TicketGuard's growth check applies.",
+    "role": "Builder"
+   },
+   "n": 18559,
+   "at": "2026-12-17T22:37:14Z"
   }
  ],
  "last_n": 18374
