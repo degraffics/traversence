@@ -286,7 +286,12 @@ always moves the queue along"). Agents aren't sessions: the runs are pm-run.yml,
    (staged, withdrawn, Live), a capacity hold lifting, a guard trip or clear. Hook the shared writers (QueueDispatch::record,
    GaugeTasks' stage setter, the condition setter, Releases' state), not each caller. 3f already kicks on a run's outcome, a new ticket,
    Critical, expedite and "Escalation done"; QueueDispatch.php and GaugeTasks.php were held by #735 (#632) during 3f.
-2. **The stopped check (R0)**: an open ticket with no move since its last event, no Tier 5 brief and no watched condition naming the event
+2. **One overdue-expectation check** (Jason, ~00:09 UTC: "Also the absence of an expected change should as well"; it replaces the
+   stopped check below): a ticket whose expected change doesn't come within its expected time (0183's note of 2026-12-12: each stage and
+   condition's expected duration and exit event; FlowGuard's per-kind norms, no fixed caps) is a kick for that ticket: no verify after
+   Live, no outcome after a run, no staging after a send, no review recorded, a watched condition's event overdue. The PM acts (re-route,
+   retry, escalate by tier), recorded as a state on the ticket (guard-as-state, #616), never a new ticket. It runs on the drain's
+   backstop slot (the only timer, R38). It covers the stopped check: **The stopped check (R0)**: an open ticket with no move since its last event, no Tier 5 brief and no watched condition naming the event
    it waits on is a "stopped" fault: the check kicks the PM for it and records it on Operations. The PM never stops on an obstacle: it
    picks a route that clears it (agent, Batch, code, a Tier 3–4 lane, a session help request); the only stop is a Tier 5 Decision Brief.
 3. **A Tier 4 "changes" verdict after Done reopens** the ticket into the PM's order, its steps as the Done-when delta (Undo kept); reopen
