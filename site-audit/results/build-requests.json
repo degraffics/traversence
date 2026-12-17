@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T07:57:44.303Z",
+ "at": "2026-12-17T08:05:46.976Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -156,14 +156,6 @@
   {
    "id": 4,
    "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T07:45:03Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 6,
-   "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T07:45:03Z",
@@ -1291,16 +1283,16 @@
    "why": "The session manager's spec, 2026-11-23",
    "source": "handoffs/decided-not-live.md, Control board 5",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "ledger-6.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4061,10 +4053,10 @@
    "owner": "system · Project Manager",
    "release": "needs-founder-3.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (201-261217080246)",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -4075,23 +4067,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, brand CSS, edge-to-edge cards, no sideways scroll, SVG icons: layout fine. Changes: (1) Site health is drawn only collapsed; draw it expanded (the findings listed under the Release & QA lead's lane) and its empty state. (2) Draw the Decide in-progress state (TvAsk.busy) so the buttons show they are working. (3) Row and brief icons use text glyphs (the ⋯, ✓, !, ▾, ☰); use brand SVG icons per R17."
-    },
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Done-when says one Decide button. The brief view has three buttons (Decide B, Decide A, Back) plus a free-text box, and the list row has Decide plus ⋯. Change: show the recommended option preselected with one Decide button and options chosen by a radio/select; keep Back as a text link; fold the free-text answer under 'Answer in your words'. Also drop the explanatory .ex note from the real page (mockup scaffolding)."
-    },
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Change: (1) jargon for a founder: 'Tier 5 rulings', 'Resolution · Brief', 'Its high-risk territory' -> plain words (e.g. 'Needs your decision', 'Being written', 'What it touches'). (2) Ticket ids #131/#124 in the empty-state sentence: name the titles instead. (3) Uppercase labels at .7rem (~11px) and meta text at .72-.78rem are too small; use at least 12px. (4) Sub-line 'Not shown to you: still missing option b, b: pros...' use plain words: 'Still missing: the second option, its pros and cons, and the cost of waiting'."
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -9089,9 +9065,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
-   "session": "PM task call (1031-261217075430)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:30 UTC: PM task call (1031-261217072825) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1031-261217075430 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
@@ -12516,8 +12494,20 @@
    }
   ],
   "untyped": {
-   "count": 315,
+   "count": 316,
    "last_day": [
+    {
+     "record": 28525,
+     "ticket": 1031,
+     "kind": "incident",
+     "words": "0182: PM task call (1031-261217075430) · task #1031 · 2026-12-17 08:00 UTC · its check failed or it gave no verdict: G3…"
+    },
+    {
+     "record": 28524,
+     "ticket": 1031,
+     "kind": "outcome",
+     "words": "Task call 1031-261217075430: failed · G32 clause is live and holds task-call claims, but sweep.php fails an assertion t…"
+    },
     {
      "record": 28484,
      "ticket": 43,
@@ -12625,18 +12615,6 @@
      "ticket": 259,
      "kind": "incident",
      "words": "0182: ticket #259 · task #259 · 2026-12-17 07:30 UTC · No activity for 14.2 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 28296,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: ticket #372 · task #372 · 2026-12-17 07:30 UTC · No activity for 5.3 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 28273,
-     "ticket": 1031,
-     "kind": "incident",
-     "words": "R6: PM task call (1031-261217072335) · task #1031 · 2026-12-17 07:25 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -12666,10 +12644,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13988,
+   "agent": 14012,
    "escalation": 122,
    "substitution": 551,
-   "person": 1219,
+   "person": 1231,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12780,10 +12758,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 679,
+    "agent": 703,
     "escalation": 13,
     "substitution": 9,
-    "person": 581,
+    "person": 593,
     "governance": 15
    }
   ],
@@ -12801,7 +12779,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 144,
+    "person": 146,
     "governance": 22
    },
    {
@@ -12857,12 +12835,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 271,
+    "person": 276,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 937,
+    "agent": 941,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12894,10 +12872,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12283,
+    "agent": 12300,
     "escalation": 54,
     "substitution": 363,
-    "person": 524,
+    "person": 525,
     "governance": 92
    },
    {
@@ -12905,7 +12883,7 @@
     "agent": 0,
     "escalation": 22,
     "substitution": 68,
-    "person": 137,
+    "person": 140,
     "governance": 24
    },
    {
@@ -12921,7 +12899,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 34,
+    "person": 35,
     "governance": 8
    },
    {
@@ -12966,7 +12944,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 162,
+    "agent": 165,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13707,7 +13685,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 65,
+    "person": 67,
     "governance": 1
    },
    {
@@ -13752,13 +13730,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 217,
+    "person": 222,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 18,
+    "agent": 22,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13776,10 +13754,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 486,
+    "agent": 503,
     "escalation": 2,
     "substitution": 8,
-    "person": 190,
+    "person": 191,
     "governance": 5
    },
    {
@@ -13788,7 +13766,7 @@
     "agent": 0,
     "escalation": 3,
     "substitution": 0,
-    "person": 57,
+    "person": 60,
     "governance": 2
    },
    {
@@ -13797,7 +13775,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 17,
+    "person": 18,
     "governance": 0
    },
    {
@@ -13839,7 +13817,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 141,
+    "agent": 144,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
