@@ -1,46 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49948898732)",
-   "id": 82,
-   "stage": "building",
-   "n": 14181,
-   "at": "2026-12-17T01:22:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49948898732)",
-   "id": 82,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49948898732 delivers it now, group \"path checker\", P2, team: builder, verifier; with #82. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14182,
-   "at": "2026-12-17T01:22:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49948898732, plan 000)",
-   "id": 755,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): no decision sets the numbers. git grep of decisions/ finds no limit for failed sign-ins, current-password checks, guest-code tries or resend cooldown (0105 only names a 'failed sign-in spike' Pulse source; 0014 covers the email gate). Thresholds.php holds tunable numbers but none for these. Needed from the Tier 4 executive (CTO, security): the attempts allowed per account and per address, the lockout/window length, and the resend cooldown, as 'Suggest a change to 0133/0163' defaults for Thresholds::GATES. Once set, the Done when is: after N wrong attempts login, change-password, request-change and listing/api/leave.php refuse with a wait message until the window passes; a resend inside the cooldown is refused; tests prove it; live, synced, byte-checked.",
-    "role": ""
-   },
-   "n": 14183,
-   "at": "2026-12-17T01:22:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49948898732, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49948898732 plan 000 (#755): done \u00b7 0 planned, 1 asked \u00b7 cost $0.12",
-    "role": ""
-   },
-   "n": 14184,
-   "at": "2026-12-17T01:22:51Z"
-  },
-  {
    "session": "Builder (pm-run 49948898732, group 000)",
    "id": 82,
    "record": {
@@ -9277,7 +9237,18 @@
    },
    "n": 15096,
    "at": "2026-12-17T07:22:13Z"
+  },
+  {
+   "session": "Builder (pm-run 49998173240, group 000)",
+   "id": 1031,
+   "record": {
+    "kind": "question",
+    "body": "Built and tested (sweep.php 13 of 13 on MariaDB; the new tests fail on the live copy), but send.py refuses: deliveries/queue-truth-1b.json still says status 'pending' (a withdrawn #472 resend, its note says closed as withdrawn 2026-12-17 but it has no release record, so _withdrawn() never closes it) and it holds app/lib/QueueDispatch.php. Needed: someone with that file's lane sets that record's status to 'withdrawn' (or deliveries.py verify closes it); then this release (/tmp build: QueueDispatch.php one-line WHERE + FAQ file) is sent unchanged.",
+    "role": "Builder"
+   },
+   "n": 15097,
+   "at": "2026-12-17T07:23:15Z"
   }
  ],
- "last_n": 15096
+ "last_n": 15097
 }
