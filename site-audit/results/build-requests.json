@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:18:24.178Z",
+ "at": "2026-12-17T13:25:25.352Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5428,7 +5428,7 @@
    "tier": 4,
    "build_brief": "Task #720: Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Arizona TPT is collected and reversed correctly on orders, refunds and credits, and unused credits are tracked for unclaimed-property reporting, protecting Traversence's Arizona tax duty (Launch Checklist F.6; decisions/0178 note 2026-12-02 §2, 0098)\nIn scope: app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/\nDone when: Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources\nDecisions: 0095 QR codes as a paid service, sold through QuickBooks; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance",
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
-   "session": "",
+   "session": "PM task call (720-261217131935)",
    "returned": "",
    "help": [
     "Help request: task call 720-261217130415 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -6303,38 +6303,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 752,
-   "at_utc": "2026-12-10T08:26:55Z",
-   "gauge": "area:releases",
-   "build": "",
-   "item": "Releases publish in parallel: #372's fixed build live, and FAQ entries merged into faq.md at publish",
-   "what": "Releases publish in parallel: #372's fixed build live, and FAQ entries merged into faq.md at publish",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #159, #206.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
-   "release": "parallel-pm-752.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "Answer to the draft's question: fromUpload keeps the release's old copy: for app/ui/faq.md it writes the live text it sees to releases/<id>/base/app/ui/faq.md beside the sha it already stores as live_was (a few lines in its file loop, 'base' dir made like 'new'); mergeFaq's old copy is that file; no base file (older releases) means the merge falls back to live's text as old (no both-sides edit detection, removed-heading check still runs). Releases.php::mergeFaq (new, beside movedOnLive; helper faqEntries splits by '### ' heading): three-way merge: release-added/edited entries applied onto live, entries live added are kept; RuntimeException naming the heading when the release removes a heading, edits one live removed, or both sides edited it differently (anchors, 0057). movedOnLive and publish's l.1487 check skip app/ui/faq.md (merged, not blocked). goLive: before the old-copy loop, if the release carries faq.md, merge live+base+new into releases/<id>/merged/app/ui/faq.md, copy from that, and set the file's sha to the merged sha so ReleaseWatch::compare matches live bytes. ReleaseKind::faq already keeps every old heading; no change, no faq.md edit. Rebuild of withdrawn #372 (deliveries/releases-parallel.json) is the apply session's build on the live Releases.php. Test the apply session adds: tools/releases-parallel-tests/faq_merge.php (two releases adding different entries merge; same-heading conflict, removed heading and missing base refuse or fall back as said). Follow-up: none.",
-   "done_when": "Up to N (=3) PM delivery runs go at once (pm-run.yml shows 3 in progress after a kick), no two holding one ticket or scope file (releases/pm-locks.json on main, tools/pm-run/lock.py); N falls to 1 by itself on a write collision or two run failures in an hour, recorded on #2035 and #752, and returns after 2 clean hours; release parallel-pm-752.zip (DecidingPm) Live and byte-checked. The earlier faq.md merge is moot: since #2035 r3d each FAQ entry is its own file (checkout.SHARED).",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T12:15:03Z",
-   "brief_to": "build",
-   "fence": "backend",
    "late": false
   },
   {
@@ -9789,10 +9757,11 @@
    "tier": 2,
    "build_brief": "Task #2035: PM rebuilt as one deciding agent: per ticket it reads, plans, calls only the specialists it needs (builder; Design reviewer if visible; Tier 4 if high-risk; verifier) within its own run, clears its own obstacles, sends through the release path; plus a one-week trial on the existing queue measured against sessions\nWhy: Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo\nGoal: A live harm: the Founder's requests are not progressing; the rule-driven PM relay breaks at its hand-offs (Jason, 2026-12-16)\nDone when: The deciding PM is live and has run the one-week trial on the queue; its measures are recorded on Operations beside sessions'; the verdict (PM runs the queue, or agents stop) is recorded on this ticket",
    "done_when": "The deciding PM is live and has run the one-week trial on the queue; its measures are recorded on Operations beside sessions'; the verdict (PM runs the queue, or agents stop) is recorded on this ticket",
-   "session": "PM task call (2035-261217131520)",
+   "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 2035-261217000325 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 2035-261217000325 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 2035-261217131520 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "editorial-director",
    "ready": false,
@@ -10605,42 +10574,6 @@
    "late": false
   },
   {
-   "id": 2098,
-   "at_utc": "2026-12-17T13:15:12Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guide weather and roads stays down",
-   "what": "Alarm: Guide weather and roads stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 17, 12:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5703. Opened by the system; it closes ",
-   "source": "The system: an alarm (dispatch:guide_live_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2098 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 2099,
    "at_utc": "2026-12-17T13:15:26Z",
    "gauge": "area:alarms",
@@ -11094,8 +11027,20 @@
    }
   ],
   "untyped": {
-   "count": 376,
+   "count": 378,
    "last_day": [
+    {
+     "record": 30205,
+     "ticket": 2035,
+     "kind": "incident",
+     "words": "0182: PM task call (2035-261217131520) · task #2035 · 2026-12-17 13:20 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 30204,
+     "ticket": 2035,
+     "kind": "outcome",
+     "words": "Task call 2035-261217131520: failed · the live part is seen, but the one-week trial hasn't run its week (it started ~20…"
+    },
     {
      "record": 30091,
      "ticket": 997,
@@ -11203,18 +11148,6 @@
      "ticket": 311,
      "kind": "incident",
      "words": "0182: PM task call (311-261217122425) · task #311 · 2026-12-17 12:29 UTC · its check failed or it gave no verdict: rele…"
-    },
-    {
-     "record": 29764,
-     "ticket": 311,
-     "kind": "outcome",
-     "words": "Task call 311-261217122425: failed · release #681 is live and byte-checked, but the mail-log row, the \"Status report se…"
-    },
-    {
-     "record": 29671,
-     "ticket": 697,
-     "kind": "incident",
-     "words": "0182: ticket #697 · task #697 · 2026-12-17 12:15 UTC · No activity for 8 hours at Confirmation (Priority 2: its stall t…"
     }
    ]
   },
@@ -11244,11 +11177,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14638,
-   "escalation": 142,
+   "agent": 14653,
+   "escalation": 143,
    "substitution": 598,
-   "person": 1892,
-   "governance": 179
+   "person": 1907,
+   "governance": 184
   },
   "agent_share": 0.952,
   "days": [
@@ -11358,11 +11291,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1329,
-    "escalation": 33,
+    "agent": 1344,
+    "escalation": 34,
     "substitution": 56,
-    "person": 1254,
-    "governance": 23
+    "person": 1269,
+    "governance": 28
    }
   ],
   "roles": [
@@ -11379,7 +11312,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 187,
+    "person": 189,
     "governance": 23
    },
    {
@@ -11433,14 +11366,14 @@
    {
     "role": "Editorial Director",
     "agent": 0,
-    "escalation": 12,
+    "escalation": 13,
     "substitution": 22,
-    "person": 536,
-    "governance": 19
+    "person": 544,
+    "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 968,
+    "agent": 971,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11460,7 +11393,7 @@
     "escalation": 0,
     "substitution": 13,
     "person": 4,
-    "governance": 2
+    "governance": 3
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
@@ -11472,19 +11405,19 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12758,
+    "agent": 12765,
     "escalation": 69,
     "substitution": 394,
-    "person": 679,
-    "governance": 95
+    "person": 680,
+    "governance": 97
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
     "substitution": 74,
-    "person": 251,
-    "governance": 24
+    "person": 253,
+    "governance": 25
    },
    {
     "role": "Sales Director",
@@ -11515,7 +11448,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 95,
+    "person": 97,
     "governance": 5
    },
    {
@@ -11544,7 +11477,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 269,
+    "agent": 274,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12285,7 +12218,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 108,
+    "person": 110,
     "governance": 2
    },
    {
@@ -12328,19 +12261,28 @@
     "day": "2026-12-17",
     "role": "Editorial Director",
     "agent": 0,
-    "escalation": 10,
+    "escalation": 11,
     "substitution": 0,
-    "person": 482,
-    "governance": 9
+    "person": 490,
+    "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 49,
+    "agent": 52,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-17",
+    "role": "Marketing Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 1
    },
    {
     "day": "2026-12-17",
@@ -12354,11 +12296,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 961,
+    "agent": 968,
     "escalation": 17,
     "substitution": 39,
-    "person": 345,
-    "governance": 8
+    "person": 346,
+    "governance": 10
    },
    {
     "day": "2026-12-17",
@@ -12366,8 +12308,8 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 6,
-    "person": 171,
-    "governance": 2
+    "person": 173,
+    "governance": 3
    },
    {
     "day": "2026-12-17",
@@ -12393,7 +12335,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 3,
-    "person": 48,
+    "person": 50,
     "governance": 2
    },
    {
@@ -12417,7 +12359,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 248,
+    "agent": 253,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
