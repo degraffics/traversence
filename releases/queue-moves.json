@@ -12897,6 +12897,17 @@
    },
    "n": 16176,
    "at": "2026-12-17T12:25:27Z"
+  },
+  {
+   "session": "PM task call (691-261217122425)",
+   "id": 691,
+   "record": {
+    "kind": "decision",
+    "body": "the Release & QA Engineering Lead (its lane manager) Tier 3 answer: neither is a Founder ruling; both already set. (1) Attorney sign-off: already set: decisions/0164 R8/R17 (Jason, 2026-11-27: 'an attorney's review is advised, not required to open a region'; replaces 0133's attorney gate). Only the TEAM review of the US, AZ, NM, CO and UT records is the gate; the team reviews each record against the official text (J1 'Mark read'), no attorney name needed. (2) GovInfo key: already set: decisions/0164 'Laws read from their sources' (Jason): 'the hosts, and the key, are asked for at build time through the environment tools, never before'. So the build (the Builder) asks for the api.data.gov key through the environment tools when it builds LawSources.php; that is a routine request, not a Founder decision. eCFR and Federal Register APIs need no key. (3) Jurisdictions::OPENED: 0164 R8/R17 says it 'gives way to the reviewed records, by a release'; 0133 'Built 2026-10-30 (regions)' keeps AZ and NM open only while OPENED stands. So the removal release must ship AFTER, not before, the US/AZ/NM/CO/UT records are team-reviewed (Done when's own order); removing it earlier would close AZ and NM, which is exactly why the PM is right to hold it. Nothing is left for Jason: sequence = build LawSources + key via environment tools, team marks the five records read against official text, then remove OPENED. Ticket stage and routing stay the PM's (R0).",
+    "role": "PM task call"
+   },
+   "n": 16177,
+   "at": "2026-12-17T12:25:37Z"
   }
  ],
  "last_n": 16168
