@@ -1,0 +1,39 @@
+{
+    "id": 686,
+    "title": "The triage's spot-checked close or merge goes through on a Critical or draft-loop ticket (QueueReview::apply)",
+    "why": "Jason, 2026-12-17 ~12:20 UTC (#2035, move 16154): no ticket sits unattended. pm-run 50055751623's apply left 37 executive-spot-checked close verdicts open, mostly guard-rail and Unstick tickets kept as Critical by QueueReview::exempt. The CEO approved the change within its lane at 12:56 UTC (recorded on #2035, move 16316): in apply()'s merge and retire steps a ticket is kept only for a release in flight (Implementation or Confirmation) or a Resolution waiting for Jason (QueueReview::applyKeeps). The pause exemptions (exempt(), exemptRow()) and the done step are unchanged. Undo: each apply's own Undo (queue.py undo-review 2035 <key>). No data changes until the next apply; no migration.",
+    "proposals": "",
+    "zip": "2035-apply-critical.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/3040-i-m-on-the-traversence-team-why-did-a-critical-ticket-close-in-a-triage.md": {
+            "sha": "8c3e4e446e377f7f0c4f619cc6090df8a5aa955edc7843c764a71111cae754b5",
+            "size": 702,
+            "live_was": null
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "768a667e38caa5136e6586075a6cfb54c108384ea6326c502342af2d65e1cde6",
+            "size": 129611,
+            "live_was": "2c53e3b3dea3c57f228e1588444c8d3db42d5bf6c93580798909ebc89ac7db76"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T13:02:23+00:00",
+            "by": 0,
+            "msg": "Uploaded 2035-apply-critical.zip: 2 files."
+        }
+    ]
+}
