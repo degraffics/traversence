@@ -4,60 +4,6 @@
    "session": "Project Manager (pm-run 50108074324)",
    "id": 2035,
    "record": {
-    "kind": "decision",
-    "body": "PM triage run 50108074324 (the deciding PM, Part 1): 13 tickets: 9 do, 0 merge, 1 close, 0 done, 3 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50108074324/ on main; applied as triage-2035-50108074324. Undo: queue.py undo-review 2035 triage-2035-50108074324",
-    "role": ""
-   },
-   "n": 17240,
-   "at": "2026-12-17T17:03:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50108074324)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50108074324.json",
-    "sha1": "6ce294836c5f398e50cd80415f5a5f00cabfea78"
-   },
-   "n": 17241,
-   "at": "2026-12-17T17:03:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50108074324)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50108074324 sent to the site as triage-2035-50108074324: 13 tickets: 9 do, 0 merge, 1 close, 0 done, 3 tier5; the executives agreed with 1 of 1 spot-checked; cost $0.30 (the PM's and the executives' calls). Tier 5 for the CEO: #2117, #2118, #2119. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50108074324",
-    "role": ""
-   },
-   "n": 17242,
-   "at": "2026-12-17T17:03:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2109,
-   "record": {
-    "kind": "decision",
-    "body": "Why it didn't run during the usage hold (14:49\u201317:00 UTC): no pm-run touched #2109 after it opened at 14:47. The plan pool ran out at ~15:00 (pm-runs 50082144872 and 50083129794 failed with is_error and empty modelUsage), and the PM then waited on capacity for every route. #2109's first step, its triage and plan, goes by the agent route (plan pool) even though the work is Batch-lane (API credit, a separate pool), so the two-pool rule (decisions/0183 note 8) wasn't applied. Cause ticketed on #2067. The 17:00 pm-run is now on the queue, and #2109 is expedited, so it goes first.",
-    "role": "CEO"
-   },
-   "n": 17243,
-   "at": "2026-12-17T17:03:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Gap (the two-pool rule, decisions/0183 note 8): when the plan pool is out (15:00\u201317:00 UTC today), the PM waited on capacity for every step, including steps the Batch lane (API credit) could run: triage, plan and analysis-only work such as #2109's incident sweep. Fix: UsageMeter/route picker routes a thinking-only step to Batch when the plan pool is short, and only plan-only steps (a build needing the repo and tools) wait.",
-    "role": "CEO"
-   },
-   "n": 17244,
-   "at": "2026-12-17T17:04:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50108074324)",
-   "id": 2035,
-   "record": {
     "kind": "result",
     "body": "PM run 50108074324 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50108074324",
     "role": ""
@@ -15194,7 +15140,18 @@
    },
    "n": 18662,
    "at": "2026-12-17T23:03:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
+   "id": 2067,
+   "record": {
+    "kind": "start",
+    "body": "Builder started r6e: stage order gate.",
+    "role": ""
+   },
+   "n": 18663,
+   "at": "2026-12-17T23:04:19Z"
   }
  ],
- "last_n": 18661
+ "last_n": 18663
 }
