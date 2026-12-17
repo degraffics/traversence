@@ -38,7 +38,7 @@ TEAM = ('builder', 'design', 'tier4', 'verifier')
 # Release & QA lead's now (TeamRoster::RETIRED_LANES)
 EXEC = {'project-manager': 'COO', 'customer-service-manager': 'COO', 'accounting-manager': 'CFO', 'it-manager': 'CTO',
         'release-qa-lead': 'CTO', 'editorial-director': 'CMO', 'marketing-director': 'CMO', 'sales-director': 'CMO'}
-KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
+KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'ticket', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
                'session', 'release', 'priority', 'level', 'tier', 'due', 'checklist', 'goal', 'done_when', 'in_scope', 'out_scope',
                'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake', 'retake_by',
                'watch', 'escalated', 'expedited')
@@ -623,6 +623,14 @@ def review_record(t):
     return bool(REVIEW_RECORD.search(' '.join(str(t.get(k) or '') for k in ('title', 'what'))))
 
 
+def is_audit(t):
+    """#2067 r2g: an Audit ticket (QueueRead's "ticket", else its stage: GaugeTasks::STAGES['audit'] is found, diagnosing, confirmed). It
+    has no Planning: its work goes on the Work ticket it opens, so it is planned by opening that ticket (queue.py open-work) and never
+    delivered itself. pm-run 50026425210 planned Audit #684 at Found: its goal and Done when were refused, its question left unanswered."""
+    tk = str((t or {}).get('ticket') or '').lower()
+    return tk == 'audit' or (not tk and str((t or {}).get('stage_key') or (t or {}).get('stage') or '').lower() in ('found', 'diagnosing', 'confirmed'))
+
+
 def scoped(t):
     """#2061 r2e: its goal, Done when and scope are written (#1144 was delivered with all three "none written"): the plan step first."""
     return all(str(t.get(k) or '').strip() for k in ('goal', 'done_when', 'in_scope'))
@@ -849,6 +857,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
                'watched: ' + short(w, 120) if w else
                'a session has it' if (t.get('session') or '').strip() else
+               'an Audit ticket: its plan opens its Work ticket' if is_audit(t) else
                (lambda h: 'held: ' + h if h else '')(taken(moves, i, run)) or
                'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
                'a watched condition now: ' + short(due, 120) if due else
@@ -867,7 +876,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         if t and why == 'a review record: its reviewer lane' and REVIEW_NOTE not in ' '.join(_line(h) for h in t.get('history') or []):
             acts.append({'id': i, 'kind': 'question', 'note': REVIEW_NOTE + 'this ticket is a review\'s record, not a build: its Tier 4 review records the verdicts '
                          '(the executive over its lane, with the Prior Ruling Check), never a builder (#637, run 49969130394).'})
-        if why == 'its scope or Done when is missing: its plan step' and plans is not None:
+        if why in ('its scope or Done when is missing: its plan step', 'an Audit ticket: its plan opens its Work ticket') and plans is not None:
             plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
         if why:
             skipped[why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0]] = skipped.get(why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0], 0) + 1
@@ -909,9 +918,10 @@ def plan_groups(plans, most=1):
     for p, qp, i, v, t in plans:
         if i in seen:
             continue
-        g = [(i, v, t)] + [(j, w, u) for _, _, j, w, u in plans if j != i and j not in seen and v.get('group') and (w.get('group') or '') == v.get('group')][:PLAN_MAX - 1]
+        g = [(i, v, t)] + [(j, w, u) for _, _, j, w, u in plans if j != i and j not in seen and v.get('group') and (w.get('group') or '') == v.get('group')
+                           and is_audit(u) == is_audit(t)][:PLAN_MAX - 1]   # #2067 r2g: Audit tickets plan apart (open-work, an agent's step)
         seen.update(x[0] for x in g)
-        groups.append({'group': v.get('group') or 'ticket %d' % i, 'priority': v.get('priority') or 'P3',
+        groups.append({'group': v.get('group') or 'ticket %d' % i, 'priority': v.get('priority') or 'P3', 'audit': is_audit(t),
                        'urgent': any(PRIO.get(w.get('priority'), 3) == 1 or int(u.get('priority') or 4) <= 2 for _, w, u in g),
                        'tickets': [dict(trimmed(u), verdict=w) for _, w, u in g]})
     return groups[:most] if most else groups
@@ -926,15 +936,25 @@ def plan_brief(g, key):
         'the live code it names (traverse-3way-sync/), then write ONLY from what is there: never invent a setting (CLAUDE.md R3).', '', '1. The tickets']
     for t in g['tickets']:
         v = t.get('verdict') or {}
-        L += ['- #%d %s' % (int(t['id']), t.get('title') or ''), '  What: ' + short(t.get('what'), 1200),
+        L += ['- #%d %s' % (int(t['id']), t.get('title') or '') + (' · an AUDIT ticket at %s: open its Work ticket (below), never goal or done-when on it' % (
+                  t.get('stage_key') or t.get('stage') or 'found') if is_audit(t) else ''), '  What: ' + short(t.get('what'), 1200),
               '  Goal now: ' + short(t.get('goal') or 'none written', 300), '  Done when now: ' + short(t.get('done_when') or 'none written', 500),
               '  In scope now: ' + short(t.get('in_scope') or 'not written', 500),
               '  The triage found: scope %s; Done when %s' % (short(v.get('scope'), 200), short(v.get('done_when'), 200))]
     L += ['', '2. For each ticket, the moves (each is one command; --as is set by $QUEUE_AS)',
           '- Its goal, one line: python3 tools/page-audit/queue.py goal <id> "<the outcome, for whom>"',
-          '- Its Done when, checkable on the live site (a page that shows it, a count, a run that passes): python3 tools/page-audit/queue.py done-when <id> "<check>; <check>"',
+          '- Its Done when, ";"-separated clauses (decisions/0183 §2: the staging-checkable items pass before publish; #2067 r2f, r2g): write each',
+          '  clause staging can show as "/admin/<module>/<section> shows \'<words>\'" (the section\'s path from app/admin/manifests.php, or a public',
+          '  path such as "/listing/<slug> shows \'<words>\'"; the words in quotes, as the page prints them) or "<name>-test passes" (a test the',
+          '  builder writes under tools/<area>-tests/); keep live-only clauses (live data, a run on live, an email) as they are. Never a file name',
+          '  for a page ("promotions.php") or words without quotes: #673\'s Done when had both, so nothing of it was checked on staging.',
+          '  python3 tools/page-audit/queue.py done-when <id> "<clause>; <clause>"  (refused when no clause is staging-checkable; only then, with',
+          '  --live-only "<why only live shows it>")',
           '- Its scope (the site files it touches, app/… or website/…; tools/… for this repository\'s own tooling): python3 tools/page-audit/queue.py plan <id> --scope "<paths>"',
           '- All three (goal, Done when, scope) before "planned": a delivery takes only a ticket with all three written (#2061 r2e; #1144 was delivered with none).',
+          '- An AUDIT ticket (Found, Diagnosing, Confirmed) has no Planning: goal and done-when on it are refused. Instead, one command opens its',
+          '  Work ticket at Planning with all three and its plan record, and replaces the Audit ticket (#2067 r2g; #684): python3 tools/page-audit/queue.py',
+          '  open-work <id> --goal "<the outcome>" --done-when "<clause>; <clause>" --scope "<paths>" [--what "<the fix, one line>"]. Nothing else on it.',
           '- Then: python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): planned — <one line: what you wrote, the decision cited>"',
           '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<exactly what is missing and who decides it>"',
           '- FIRST, before writing anything: is it already done on live? Check the live mirror and main. If it is, record (instead of planning it):',

@@ -180,6 +180,39 @@ def problems(text, rel, draws, secs=None, known=None):
             '"tools/…-tests/….php", "what": "…"}), or "done_when_live": "why only live shows it" (#2067; 0183 §2)')
 
 
+NAMED_TEST = re.compile(r"\b([a-z0-9][a-z0-9_-]*[-_]tests?)\b(?:\.(?:php|py|mjs|cjs))?\s+(?:passes|pass|runs green)\b", re.I)
+
+
+def plan_check(text, secs=None):
+    """#2067 r2g (decisions/0183 §2 Implement; #2067 r2f's hand-off, "Next"): the Done when as the plan step writes it, read the way
+    the staging gate will read it. ([staging-checkable clauses], [live-only clauses]). A clause is staging-checkable when it names a
+    page by its path ("/admin/<module>/<section>" or a public path) with the words it shows in quotes, or names a test as
+    "<name>-test passes" (the builder writes that test; send.py and the look then run it). Unlike parse(), a test need not exist yet:
+    at planning it is the builder's to write. #673's "under promotions.php … lists the kit's five parts" was neither: 6 items, all live."""
+    staging, live = [], []
+    for it in parse(text, secs, known={}):
+        c = it['what']
+        if it['checks'] or NAMED_TEST.search(c):
+            staging.append(c)
+        else:
+            live.append(c)
+    return staging, live
+
+
+def plan_problem(text, secs=None):
+    """'' when the Done when has at least one clause the staging gate can check; else why, with the form to write (queue.py's
+    done-when and open-work refuse it unless --live-only says why only live can show it)."""
+    if not (text or '').strip():
+        return ''
+    staging, live = plan_check(text, secs)
+    if staging:
+        return ''
+    return ('nothing in this Done when can be checked on staging before publish (%s). Write each clause staging can show as '
+            '"/admin/<module>/<section> shows \'<words>\'" (or a public path, e.g. "/listing/<slug> shows \'<words>\'") or "<name>-test '
+            'passes", ";"-separated; keep live-only clauses as they are; or pass --live-only "<why only live shows it>" (decisions/0183 §2; '
+            '#2067 r2f, r2g)' % '; '.join(x[:80] for x in live[:3]))
+
+
 def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
     """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
     if not tests:

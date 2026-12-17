@@ -510,7 +510,7 @@ jobs:
             per="$per#$i $ts; "; sts="$sts $ts"
             if [ "$ts" = "partial" ] && [ -n "$rest" ]; then
               dw=$(python3 -c "import json,sys; print(next((t.get('done_when') or '' for t in json.load(open('groups/g${{ matrix.g }}.json'))['tickets'] if int(t['id']) == $i), ''))")
-              python3 tools/page-audit/queue.py done-when "$i" "$(printf '%s\n\nStill to do (a partial delivery, pm-run %s): %s' "$dw" "${{ github.run_id }}" "$rest")" --as "$PM_AS" || true
+              python3 tools/page-audit/queue.py done-when "$i" "$(printf '%s\n\nStill to do (a partial delivery, pm-run %s): %s' "$dw" "${{ github.run_id }}" "$rest")" --as "$PM_AS" --live-only "a partial delivery's rest added to its Done when as planned (#2067 r2g)" || true
             fi
             python3 tools/page-audit/queue.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $ts · $([ "$ts" != "$st" ] && [ -n "$tw" ] && printf '%s · ' "$tw")$line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             # #2061 r2e: an event or umbrella ticket becomes its watched condition (#118), a review record goes to its reviewer lane (#637)
@@ -583,6 +583,8 @@ jobs:
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('$P')).get('urgent') else '')")
           python3 tools/pm-run/triage.py route health.json plan "$code" $urgent | tee r.txt
           r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
+          # #2067 r2g: an Audit ticket's plan opens its Work ticket (queue.py open-work), which the site's scope call (batch) doesn't do
+          if [ "$r" = batch ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$P')).get('audit') else 1)"; then r=agent; because="an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g)"; fi
           ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$P'))['tickets']))")
           [ -n "$ids" ] || r=none   # every ticket was taken since the read: no plan call
           echo "route=$r" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
