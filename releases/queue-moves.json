@@ -1,118 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49963665873, plan 000)",
-   "id": 19,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 49963665873 plans its scope and Done when (with #19).",
-    "role": "project-manager"
-   },
-   "n": 14364,
-   "at": "2026-12-17T03:04:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873)",
-   "id": 153,
-   "stage": "building",
-   "n": 14365,
-   "at": "2026-12-17T03:04:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873)",
-   "id": 153,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49963665873 delivers it now, group \"Pre-flight and scheduler\", P2, team: builder, verifier; with #153. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14366,
-   "at": "2026-12-17T03:04:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873, plan 000)",
-   "id": 19,
-   "goal": "Net 15 / Net 30 credit terms on a client's account, granted by the Founder only, replacing \"invoice later\" and shown on the order",
-   "n": 14367,
-   "at": "2026-12-17T03:05:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873, plan 000)",
-   "id": 19,
-   "done_when": "On live, only the Founder (Tier 5) can grant Net 15 or Net 30 to a client's account; every other role sees it greyed with the reason (Access::can); an order on terms shows its terms and due-by date and vendor/delivery don't wait for payment; the old invoice-later choice is replaced; test: tools/ order-terms test passes",
-   "n": 14368,
-   "at": "2026-12-17T03:05:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873, plan 000)",
-   "id": 19,
-   "scope": "app/lib/ClientOrders.php, app/admin/manifests.php, app/migrations/ (terms on the client account, safe twice), app/ui/faq/ (terms entry)",
-   "n": 14369,
-   "at": "2026-12-17T03:05:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873, plan 000)",
-   "id": 19,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from decisions/0178 \u00a74 (terms granted by Jason only, replace invoice later, due by terms' date, vendor/delivery don't wait) and 0101's Net 15/Net 30 invoice terms; scope paths are named from the decisions, the builder confirms them against live code",
-    "role": "project-manager"
-   },
-   "n": 14370,
-   "at": "2026-12-17T03:05:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49963665873 plan 000 (#19): done \u00b7 1 planned, 0 asked \u00b7 cost $0.10",
-    "role": ""
-   },
-   "n": 14371,
-   "at": "2026-12-17T03:05:11Z"
-  },
-  {
-   "session": "Builder (pm-run 49963665873, group 000)",
-   "id": 153,
-   "release": "pf153.zip",
-   "n": 14372,
-   "at": "2026-12-17T03:06:10Z"
-  },
-  {
-   "session": "Builder (pm-run 49963665873, group 000)",
-   "id": 153,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49963665873: done \u00b7 pf153.zip \u00b7 cost $0.30 (the builder's call, for the group #153). https://github.com/degraffics/traversence/actions/runs/49963665873",
-    "role": "Builder"
-   },
-   "n": 14373,
-   "at": "2026-12-17T03:06:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49963665873 group 000 (#153): done \u00b7 pf153.zip; cost $0.30",
-    "role": "Project Manager"
-   },
-   "n": 14374,
-   "at": "2026-12-17T03:06:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49963665873)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 49963665873 ended (#2035): mode deliver; jobs: read success, triage skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/49963665873",
-    "role": ""
-   },
-   "n": 14375,
-   "at": "2026-12-17T03:07:17Z"
-  },
-  {
    "session": "Project Manager (pm-run 49964960211)",
    "id": 2035,
    "record": {
@@ -11397,7 +11285,18 @@
    },
    "n": 15471,
    "at": "2026-12-17T09:03:11Z"
+  },
+  {
+   "session": "PM task call (728-261217090349)",
+   "id": 728,
+   "record": {
+    "kind": "start",
+    "body": "verify call: checking Done when against live-read and mirror",
+    "role": "PM task call"
+   },
+   "n": 15472,
+   "at": "2026-12-17T09:07:23Z"
   }
  ],
- "last_n": 15459
+ "last_n": 15472
 }
