@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (139-261217144505)",
-   "id": 139,
-   "record": {
-    "kind": "result",
-    "body": "Release 673 live 2026-12-17 10:23Z, byte-checked (5 files). Promotions page (dw-admin-growth-promotions-1280.txt) shows only the 'Open the meeting kit' link; the kit's five rows with pass/fail are at /admin/promotions.php?kit=1&listing=<n>, not read. Mirror has Promotions::kitListing/kitLeave/kitMakeCodes/kitScan/kitGrantTrial. No row's pass/fail seen: unread.",
-    "role": "PM task call"
-   },
-   "n": 17198,
-   "at": "2026-12-17T14:50:35Z"
-  },
-  {
-   "session": "PM task call (139-261217144505)",
-   "id": 139,
-   "record": {
-    "kind": "end",
-    "body": "unread: kit page with listing needed",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17199,
-   "at": "2026-12-17T14:50:37Z"
-  },
-  {
    "session": "Project Manager (pm-run 50080187884)",
    "id": 2035,
    "record": {
@@ -11982,7 +11959,18 @@
    },
    "n": 18318,
    "at": "2026-12-17T20:50:33Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r6c decisions: (1) 'no site files' = the plan (DraftCheck::scopeFor) names no app/, website/ or trvgo/ path, the ticket names no release, no .zip release record and no release.json naming it, and its verifier names no live release; any of those and the release path decides as before. (2) Its verifier's pass is the newer of a verifier session's record and its verify call's 'Task call <call>: done' (#2124 had only the call). (3) Evidence = a commit ('commit <sha>', 'in main (<sha>)', 'Landed on main: <sha>') or PR ('PR #<n>') named on its records that GitHub's compare says main holds (DraftCheck::onMain / new prOnMain; R2's merge-base --is-ancestor); GitHub silent = never guessed, asked on the next event; not in main = said once. (4) Its pre-build sketch step (#2109's step 277) is confirmed as no screen to sketch. (5) A final verdict line counts only at a line start or after a sentence end, 'pass' ending the record, 'fail' with reasons. GaugeTasks::advance's own 'Done: confirmed' path for release-less tickets is left as it is (a counted already-done site change legitimately has no release).",
+    "role": "Builder"
+   },
+   "n": 18319,
+   "at": "2026-12-17T20:50:46Z"
   }
  ],
- "last_n": 18318
+ "last_n": 18319
 }
