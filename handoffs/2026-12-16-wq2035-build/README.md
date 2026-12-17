@@ -280,6 +280,13 @@ always moves the queue along"). Agents aren't sessions: the runs are pm-run.yml,
   r1/r2/r3/r3c/r3d/r3e pass (r3's route words and r3e's "not the PM's" case updated for 3f), dispatch r1 48/48 (the drain first),
   test_triage 18.
 
+**Live**: pm-always-on-2035-r3f.zip, Sync 586cf94 (2026-12-17 00:03 UTC), 7/7 files byte-match the build. PRs #2414 and this
+hand-off's. The first run with no person: pm-run 49938532250 (repository_dispatch, 00:09 UTC).
+
+What the system learned: a run posts its outcome while it still runs, so "is a run going" must leave out the run whose outcome it is
+reading (AuditClock::active's $except), or the chain stops at its own last outcome. A run that finds nothing must still post an
+outcome, or the event chain ends silently. An arrow fn in PHP captures by value: a test's counter read through one never moves.
+
 ## Next (3g): the CEO's additions of 2026-12-16 ~23:41–23:50 UTC (Jason's direction, recorded on #2035), in this order
 1. **Kick on every ticket change** (Jason): every change to a ticket's stage, status, condition or obstacle (set, cleared or changed) calls
    `DecidingPm::kick`: condition records, holds/unholds, answers, a verifier's or reviewer's verdict, a claim freed, a release state change
