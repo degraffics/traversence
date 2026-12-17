@@ -32,8 +32,8 @@ Scheduler::$cpanel = function (string $fn, array $a) use (&$lines, &$calls) {
 $state = fn (string $j) => (string) ($pdo->query("SELECT state FROM job_setup WHERE job = " . $pdo->quote($j))->fetchColumn() ?: '');
 $min = function (string $j, bool $stg = false) use (&$lines) { foreach ($lines as $l) if (str_contains($l['command'], '/' . $j . '.php') && str_contains($l['command'], 'staging.trvgo.us') === $stg) return $l['minute']; return null; };
 
-$lines = [$line(1, 'team_tick', '*/24'), $line(2, 'queue_drain_tick', '*/24'), $line(3, 'team_tick', '*/24', true), $line(4, 'founder_mail_tick', '*/16')];
-$pdo->exec("INSERT INTO job_setup (job, state, at) VALUES ('team_tick', 'added', NOW()), ('queue_drain_tick', 'added', NOW()), ('founder_mail_tick', 'added', NOW())");
+$lines = [$line(1, 'team_tick', '*/24'), $line(2, 'queue_drain_tick', '*/24'), $line(3, 'team_tick', '*/24', true), $line(4, 'sales_tick', '*/16')];
+$pdo->exec("INSERT INTO job_setup (job, state, at) VALUES ('team_tick', 'added', NOW()), ('queue_drain_tick', 'added', NOW()), ('sales_tick', 'added', NOW())");
 
 $t('PACED names the two 5-minute backstops of 0182 Settled 1', array_slice(Scheduler::PACED, 0, 2) === ['team_tick', 'queue_drain_tick'] && Scheduler::JOBS['team_tick'][2] === '5min' && Scheduler::JOBS['queue_drain_tick'][2] === '5min');
 $m = Scheduler::keepPace($pdo, 'team_tick');
@@ -48,7 +48,7 @@ $lines[0]['minute'] = '*/24';   // drifted again (by hand in cPanel, or anything
 $t('the hourly look puts a drifted line back', Scheduler::keepPace($pdo, 'team_tick', true) !== '' && $min('team_tick') === '*/5');
 $calls = [];
 $t('the hourly look on a line at its pace changes nothing', Scheduler::keepPace($pdo, 'team_tick', true) === '' && !in_array('edit_line', $calls, true));
-$t('a job not PACED is never touched', Scheduler::keepPace($pdo, 'founder_mail_tick', true) === '' && $min('founder_mail_tick') === '*/16');
+$t('a job not PACED is never touched', Scheduler::keepPace($pdo, 'sales_tick', true) === '' && $min('sales_tick') === '*/16');
 $pdo->exec("UPDATE job_setup SET state = 'changed' WHERE job = 'queue_drain_tick'");
 $t('a person\'s Change stands', Scheduler::keepPace($pdo, 'queue_drain_tick', true) === '' && $min('queue_drain_tick') === '*/24');
 $pdo->exec("UPDATE job_setup SET state = 'removed' WHERE job = 'queue_drain_tick'");
