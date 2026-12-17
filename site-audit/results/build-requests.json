@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:50:42.847Z",
+ "at": "2026-12-17T11:52:06.822Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -224,6 +224,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T11:30:02Z",
    "at_utc": "2026-12-03T17:16:44Z"
+  },
+  {
+   "id": 259,
+   "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T11:30:02Z",
+   "at_utc": "2026-12-03T20:05:26Z"
   },
   {
    "id": 260,
@@ -4218,13 +4226,13 @@
    "tier": null,
    "build_brief": "Tools-only ticket (no site file). Draft's question (has the CTO tier accepted the six rules?): that is the CTO's decision, recorded on the ticket citing the 0180 line changed or none; the apply carries only accepted rules, each a named constant, and 0180's wording stays the CTO's decision note.\ntools/batch/batch.py::build: refuse a job whose max_tokens exceeds its kind's budget (sized output budgets); refuse a code-writing kind (analysis not code); warn when model is not claude-haiku-5-5 and no haiku_reason is given (Haiku first); refuse a ticket+job id already in the .map.json beside the jobs file (one pass; a same-file guard only, said in the docstring).\ntools/batch/batch.py::submit_moves: state the 48h apply-or-discard deadline in the start record.\ntools/batch/batch.py::fetch_moves: flag results ended over 48h ago as discard in the result record.\nJust in time is not enforceable in code: noted in the docstring. Limits stay named constants until Thresholds can be read from Python.\nTest: new tools/batch/test_batch_rules.py covers each refusal, the Haiku warning, the 48h deadline and discard flag; existing test_batch_*.py must still pass.",
    "done_when": "The CTO's tier has accepted or rejected each of the six batch rules in 0180 (recorded on the ticket, citing the ADR line changed or none); if accepted, 0180's batch section states them and tools/batch/batch.py enforces them (or notes it does not).",
-   "session": "PM task call (259-261217114846)",
+   "session": "",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (259-261216154518) was silent on it.",
    "help": [
     "Help request: task call 259-261217114535 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12370,6 +12378,42 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2087,
+   "at_utc": "2026-12-17T11:50:45Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 11:50 UTC: an answer on #259) ended and the same work waits, unchanged: #2086. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Escalation done: …\", 0183 §7). N",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2087 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12943,10 +12987,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14407,
+   "agent": 14417,
    "escalation": 124,
    "substitution": 558,
-   "person": 1636,
+   "person": 1638,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13057,10 +13101,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1098,
+    "agent": 1108,
     "escalation": 15,
     "substitution": 16,
-    "person": 998,
+    "person": 1000,
     "governance": 15
    }
   ],
@@ -13134,7 +13178,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 451,
+    "person": 453,
     "governance": 17
    },
    {
@@ -13171,7 +13215,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12600,
+    "agent": 12609,
     "escalation": 55,
     "substitution": 367,
     "person": 609,
@@ -13243,7 +13287,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 234,
+    "agent": 235,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14029,7 +14073,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 397,
+    "person": 399,
     "governance": 7
    },
    {
@@ -14053,7 +14097,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 803,
+    "agent": 812,
     "escalation": 3,
     "substitution": 12,
     "person": 275,
@@ -14116,7 +14160,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 213,
+    "agent": 214,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14133,6 +14177,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2067,
+    "at_utc": "2026-12-17T11:50:08Z",
+    "who": "Builder (session_01CXLi5ix8w5uKcNV1mQs7FT)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 164,
     "at_utc": "2026-12-17T11:40:41Z",
