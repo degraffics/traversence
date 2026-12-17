@@ -65,3 +65,27 @@ session or site request." Then: "Reports are different from status checks" (not 
 - The 406 from `/api/stg-csp.php` on the phone board (#683, #690) is open on #58: ModSecurity refused the CSP report,
   so nothing says what was blocked.
 - Most recorded Founder directions carry no "Measure:"; the Report now says so instead of guessing.
+
+## The CEO's verify (move 17865) failed two items: r6 (report-2090-8.zip, built on Sync 2026-12-17 19:37 UTC)
+
+- (2) Stage counts: the Report counted the Work queue table's folds (`tv_cb_wq_sections`: Planning 140, Building 2,
+  Confirmation 120 at 19:20) while the queue's stage records said planning 89, building 96, confirmation 67, hold 40. Now
+  `Report::read` reads the open tickets' stored stage (`control_gauge_tasks.stage`, `kind = 'fix'`, the same rows and key
+  `GaugeTasks::report` exports as build-requests.json's `stage`); `stageCounts()` counts by that key and `stageLabel()`
+  names it with `GaugeTasks::stageName` (On hold, Audit · Found, Resolution · Brief…). In progress and Numbers say the same
+  counts; Open is the sum. Needs Founder is its own line in Numbers ("Waiting on Jason").
+- (4) Objectives: only rulings carrying "Measure:" (not "Measure: none"), each with its measure and Now; the rest counted in
+  "Directions with no measure set: N (… the CEO sets one when recording the direction)" (`Report::MEASURE_OWNER`).
+- Test: `tools/report-tests/report-stages-2090.php` (the exported build-requests.json snapshot, pure; then the 19:17 shape on
+  MariaDB against a direct GROUP BY and `GaugeTasks::report`'s export); report-numbers-test and report-founder-late-2090
+  updated to the new rules. Screenshots (fixture: the 19:37 export's stages): `report-2090-r6-1280.png`, `report-2090-r6-390.png`
+  (no sideways scroll at 390).
+
+## What the system learned (r6)
+
+- The Work queue has two stage readings: the stored stage (`stage`, what the gates and build-requests.json read) and the
+  table's fold (`shown`, `QueueTruth::stageTruth`'s reading of the records: 56 stored Building rows show at Confirmation, 38
+  at Planning). A report quoting "the queue's numbers" must name which one; the Report now uses the stored stage, and the gap
+  between the two is itself a reading worth a check (QueueTruth::odd already names each row's contradiction).
+- A Report section that lists every recorded ruling turns into a log; an objective is a direction with a measure. Recording
+  "Measure:" with each standing direction is what puts it in the Report; the count of those without one is now visible.
