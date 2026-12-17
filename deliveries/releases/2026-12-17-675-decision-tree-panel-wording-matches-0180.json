@@ -6,7 +6,7 @@
     "zip": "b711.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -29,9 +29,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T10:32:47+00:00",
+        "at": "2026-12-17T10:36:07+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -47,9 +47,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "11 problems: Done when: what the ticket asked for: Tree names eight middle managers (V12): \"The eight middle managers\" isn't on the page (new, /admin/config/team, phone) · https://github.com/degraffics/traversence/actions/runs/50032470972"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 11 problems: Done when: what the ticket asked for: Tree names eight middle managers (V12): \"The eight middle managers\" isn't on the page (new, /admin/config/team, phone) · https://github.com/degraffics/traversence/actions/runs/50032470972"
     },
     "log": [
         {
@@ -81,6 +86,21 @@
             "at": "2026-12-17T10:32:47+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T10:32:49+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T10:36:07+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: Tree names eight middle managers (V12): \"The eight middle managers\" isn't on the page (new, /admin/config/team, phone)"
+        },
+        {
+            "at": "2026-12-17T10:36:07+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: Tree names eight middle managers (V12): \"The eight middle managers\" isn't on the page (/admin/config/team, phone); Tree names eight middle managers (V12): \"The eight middle managers\" isn't on the page (/admin/config/team, phone); Tree names eight middle managers (V12): \"The eight middle managers\" isn't on the page (/admin/config/team, phone); Tree names eight mi. Nothing on the live site changed; task #711 goes back to its agent for a fixed build (1 file back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
