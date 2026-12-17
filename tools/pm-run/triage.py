@@ -618,6 +618,8 @@ def scope_held(t, mine=(), docs=None, run_state=None):
 ASKED = re.compile(r'\basked: ')
 ANSWER = re.compile(r'\banswered: |\bQuestion #\d+ answered\b|\bTier \d answer: |\bEscalation done\b', re.I)
 SELF_ANSWER = 'PM delivery (#2035) answer:'          # pm-run's own re-take line, never an answer to a question
+OVERDUE = 'Overdue (#2067 r4): '                  # ExpectedTime::OVERDUE: past its expected time with no move (#2067 r4)
+OVERDUE_RETAKE = 'The PM acts: its delivery is taken again'   # ExpectedTime::ACTS['retake'], as the record says it
 WATCH = 'Watched condition (#2061): '               # DecidingPm::WATCH (the site skips it in work(); QueueRead exports it as "watch")
 WATCH_END = 'Watch ended (#2061): '                 # DecidingPm::WATCH_END
 ESCALATION = 'PM escalation (#2061): '              # the PM's one escalation of a repeat (a question its answerer gets: DecidingPm::questions)
@@ -788,6 +790,11 @@ def delivery(t, held=None):
         m = gone[-1]
         return 'again', ('its release %s (release #%s) was withdrawn by its checks on staging: the rework, sent again as a fixed build '
                          '(a new name, "replaces": ["%s"]); the checks found: %s' % (m.group(1), m.group(2), m.group(1), m.group(3).strip()[:700]))
+    # #2067 r4 (result vs time, Jason's moves 14102 and 14104): the site found its delivery past its expected time with no move and said the
+    # PM re-takes it (ExpectedTime::check's Overdue record, the same rule DecidingPm::work reads): a run that died silently is taken again
+    od = [j for j, h in enumerate(hs) if j > plans[-1] and OVERDUE in h and OVERDUE_RETAKE in h]
+    if od and len(plans) < RETAKE_MAX and not any(i > od[-1] for i, _ in ends):
+        return 'again', 'its delivery is overdue with no move: ' + short(hs[od[-1]].split(OVERDUE, 1)[-1], 300)
     if not ends:
         return 'delivered', 'its delivery is under way'
     i, st = ends[-1]
