@@ -2,108 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 49953545776)",
-   "id": 89,
-   "stage": "building",
-   "n": 14234,
-   "at": "2026-12-17T01:53:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776)",
-   "id": 89,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49953545776 delivers it now, group \"launch paths\", P2, team: builder, tier4, verifier (Tier 4: CFO); with #89. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14235,
-   "at": "2026-12-17T01:53:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776, plan 000)",
-   "id": 905,
-   "goal": "The Project Manager's task calls keep working on their own: a question ends the pass as the next step, a stale apply is redrafted, an unreachable site is retried, and a Founder-briefed ticket gets no build call, so no help request is raised for what the machinery can handle.",
-   "n": 14236,
-   "at": "2026-12-17T01:54:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776, plan 000)",
-   "id": 905,
-   "done_when": "On the live Queue (admin), a scope or collect call that records its question shows the ticket asked with no incident and no help request; a stale apply shows a redraft record and an unreachable verify a retry, each with no help request; a brief_to founder ticket has no apply call started; G17's tickets show no open help requests; php tools/pm-task/task-call-test.php and python3 tools/pm-task/test_outcome.py pass",
-   "n": 14237,
-   "at": "2026-12-17T01:54:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776, plan 000)",
-   "id": 905,
-   "scope": "app/lib/TaskCall.php, app/lib/DraftCheck.php, tools/pm-task/task-call-test.php, tools/pm-task/test_outcome.py",
-   "n": 14238,
-   "at": "2026-12-17T01:54:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776, plan 000)",
-   "id": 905,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (live Queue shows no help request on ask/stale/unreachable, fenced ticket gets no apply; task-call-test.php and test_outcome.py pass) and scope from TaskCall.php (ASK_KINDS, STALE_TYPE, site-unreachable retry) per decisions/0182 \u00a72.4 and help plan G15/G17/G20",
-    "role": "project-manager"
-   },
-   "n": 14239,
-   "at": "2026-12-17T01:54:12Z"
-  },
-  {
-   "session": "PM task call (185-261217014919)",
-   "id": 185,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 185-261217014919: done \u00b7 release #632 is Live and byte-checked and the scope gate is in the mirror; the dispatch toast, the ids-in-git list and eligible tickets reaching Building by themselves are not fully shown. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49953965086",
-    "role": "PM task call"
-   },
-   "n": 14240,
-   "at": "2026-12-17T01:54:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kGn8st51gbYp1rQ9X)",
-   "id": 2035,
-   "stage": "building",
-   "note": "Release 3g-2b (items 1 and 4, deciding-pm-2035-r3g2b.zip): back to Building for its build (its earlier Live release advanced it again).",
-   "n": 14241,
-   "at": "2026-12-17T01:54:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49953545776 plan 000 (#905): done \u00b7 1 planned, 0 asked \u00b7 cost $0.12",
-    "role": ""
-   },
-   "n": 14242,
-   "at": "2026-12-17T01:54:23Z"
-  },
-  {
-   "session": "Builder (pm-run 49953545776, group 000)",
-   "id": 89,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49953545776: refused \u00b7 already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for. \u00b7 cost $0.17 (the builder's call, for the group #89). https://github.com/degraffics/traversence/actions/runs/49953545776",
-    "role": "Builder"
-   },
-   "n": 14243,
-   "at": "2026-12-17T01:54:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49953545776 group 000 (#89): refused \u00b7 already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for.; cost $0.17",
-    "role": "Project Manager"
-   },
-   "n": 14244,
-   "at": "2026-12-17T01:54:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49953545776)",
    "id": 2035,
    "record": {
     "kind": "result",
@@ -10279,7 +10177,18 @@
    },
    "n": 15240,
    "at": "2026-12-17T07:53:50Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50004844087)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50004844087 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 15241,
+   "at": "2026-12-17T07:54:36Z"
   }
  ],
- "last_n": 15240
+ "last_n": 15241
 }
