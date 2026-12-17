@@ -1,61 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1206-261217134538)",
-   "id": 1206,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call for overdue verify verdict",
-    "role": "PM task call"
-   },
-   "n": 16822,
-   "at": "2026-12-17T13:51:55Z"
-  },
-  {
-   "session": "PM task call (998-261217134531)",
-   "id": 998,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: re-take it as a verify (Confirm) for the Project Manager, no replan, split or new event needed. Already set: help plan G29 (releases/help-plan.json, state 'done: PR #2213 ... merged 21:35 UTC'; goal and stage moves 3730-3735 for #921, #924, #925); tools/batch-tests/test_queue_new_goal.py prints OK today (read in this call); batch draft-998 finds queue.py new already writes goal_words, nothing further to build. R5 already set: Jason 2026-12-10, #628 move 1990 (3). Remaining is evidence only: the PM confirms on the Work queue page (/admin/work-queue) that #921, #924, #925 read as live and a new session ticket shows its goal, then moves #998 on that evidence (R0, decisions/0182 \u00a72.5). If any of the three still holds at Planning, the PM raises it as a data move on #921/#924/#925, not a new build.",
-    "role": "PM task call"
-   },
-   "n": 16823,
-   "at": "2026-12-17T13:51:57Z"
-  },
-  {
-   "session": "PM task call (1158-261217134536)",
-   "id": 1158,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call started",
-    "role": "PM task call"
-   },
-   "n": 16824,
-   "at": "2026-12-17T13:51:58Z"
-  },
-  {
-   "session": "PM task call (996-261217134529)",
-   "id": 996,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call starting",
-    "role": "PM task call"
-   },
-   "n": 16825,
-   "at": "2026-12-17T13:52:01Z"
-  },
-  {
-   "session": "PM task call (1070-261217134534)",
-   "id": 1070,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set and already live: replan as covered, close on evidence, build nothing new. Source: release #1136 r15 (handoffs/1136-chain-r15/build/release.json 'what': send.py's words for a held file, incl. \"another session's zip, not live yet\", are typed apply-send-blocked; not counted, no help request, restarts once files are free). Live mirror traverse-3way-sync/sync-app/lib/TaskCall.php: MACHINERY includes 'apply-send-blocked' (l.94); machinery() regex at l.1426 matches \"another session's zip, not live yet\"; outcome() l.2024 returns before the help request when sendBlocks <= MAX_FAILS; test tools/batch-tests/e2e_chain_test.php l.605/625 (#51's zipcheck BLOCK line). This meets #1070's Done-when via its 'or release answers cited' clause. The batch draft (site-draft-1070) would add a duplicate regex and was written against a stale mirror reading (it says 'mirror does not type this wording'); do not apply it. Open point for the Project Manager (not decided here): sendBlocks is capped at MAX_FAILS, so a third consecutive zipcheck wait falls to the normal failure path; whether that cap suits long-held zips is a question for #822/#1136, as 'Suggest a change to decisions/0182 \u00a72.4: let a zipcheck wait on a live-pending zip stay uncounted until that zip is live'. Stage moves stay with the Project Manager (R0); no Founder ruling needed.",
-    "role": "PM task call"
-   },
-   "n": 16826,
-   "at": "2026-12-17T13:52:04Z"
-  },
-  {
    "session": "PM task call (3-261217134338)",
    "id": 3,
    "record": {
@@ -12961,7 +12906,18 @@
    },
    "n": 18022,
    "at": "2026-12-17T19:51:55Z"
+  },
+  {
+   "session": "PM task call (2110-261217194026)",
+   "id": 2110,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2110-261217194026 \u00b7 verify: pass, 1 page(s) read at 1280 and 390, every quoted word on them (2 checks) (run: https://github.com/degraffics/traversence/actions/runs/50141331368). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 18023,
+   "at": "2026-12-17T19:52:06Z"
   }
  ],
- "last_n": 18022
+ "last_n": 18023
 }
