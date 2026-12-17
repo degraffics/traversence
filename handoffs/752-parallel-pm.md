@@ -32,3 +32,21 @@ withdrawn as release #372) is replaced by this build.
   files: the read job's `taken()` check only saw other runs *after* their deliver job recorded, too late for runs asked together.
 - RUN_END needs a 6+ digit run id: a test with short ids never reaches `outcome()`.
 - Throughput before (from main's queue moves, 07–12 UTC): ~8.6 tickets delivered an hour on ~8 deliver runs an hour, one at a time.
+
+## Outcome (2026-12-17 13:41 UTC)
+- Release #682 (parallel-pm-752.zip) Live 13:17 UTC, byte-checked (sync f6f296a); the lock ran on main from 12:38 (`releases/pm-locks.json`).
+  pm-run reached 2 at once (13:25), not 3: triage work pre-empts deliveries in `DecidingPm::work()`.
+- The CEO set the parallel runs back to N=1 (move 16402; the senior CEO's condition: first-time-right ≥70% over 2 hours before N>1).
+  The brief from the senior CEO (12:19 UTC) said ship with N=1; #682 shipped with N=3 as the default. The setting is
+  `queue.py pm 2035 parallel:<n>`.
+- #2102 (#752 r2: one triage run beside up to N-1 deliveries) is parked as written: nothing sent (send.py refused on #2067 r2k's
+  claim on DecidingPm.php; no zip reached the inbox, no claims held). Its code and test are in `handoffs/752-r2-parked.patch`,
+  built on live DecidingPm as of Sync 13:30 UTC; rebase it after r2k → r4 → r3 land.
+- Throughput before: ~8.6 tickets delivered an hour (07–12 UTC). After: not measured. N=3 ran only ~20 minutes, mostly behind triage.
+
+## What the system learned (part 2)
+- A session holding its ticket blocks the Tier 4 review call for its own release: #682 sat held on staging 12:43–13:15, and its
+  release-review call (752-261217131501) started only after `queue.py free 752`. A session's release needs its ticket freed (or
+  the review path has to cover a held ticket) once it's on staging.
+- A setting that changes how much runs at once should ship off (N=1), with a separate recorded move to turn it on.
+- Triage first, else deliver (`work()`) means any parallel delivery setting has almost no effect while new tickets keep arriving.
