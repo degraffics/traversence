@@ -13130,6 +13130,17 @@
    },
    "n": 16198,
    "at": "2026-12-17T12:28:09Z"
+  },
+  {
+   "session": "PM task call (691-261217122703)",
+   "id": 691,
+   "record": {
+    "kind": "decision",
+    "body": "the Release & QA Engineering Lead (its lane manager) Tier 3 answer: already set, and part of the scope step's blocker is not one. (1) Attorney sign-off is NOT required: decisions/0164 'R8/R17: an attorney's review is advised, not required' (Jason, 2026-11-27, 'R8 confirmed') replaces R8's 'an attorney signs' and R17's signed-record gate; 'A region opens on its team-reviewed record. Jurisdictions::OPENED gives way to the reviewed records, by a release.' So the US/AZ/NM/CO/UT records need the team's review (a person's, recorded with name and date), not the attorney's; if Jurisdictions::review() in code still demands the attorney's name for federal/state records, that code is out of step with 0164 and the release must fix it in place (app/lib/Jurisdictions.php is in scope), never fake it. No Tier 4 legal reviewer or Jason sign-off is needed; the team review is a person's read of the drafts the build produces (0164 'A region opens only after its records are reviewed'; decisions/0133 line ~276). (2) The key: 0164 'Laws read from their sources' sets GovInfo (free api.data.gov key), eCFR and Federal Register APIs, states via their official sites, and says the hosts and the key are asked for at build time through the environment tools, never before. So the build step asks for the key through the environment tools (a standing request, not a Founder ruling; nothing below Tier 5 goes to Jason). Federal/eCFR/Federal Register need no key to start building and testing LawSources.php, and the state-site reads need none; build all of it and only the GovInfo read waits on the key (degrade to eCFR and Federal Register meanwhile). (3) Sequence: build LawSources.php to produce draft records, the team reviews US, AZ, NM, CO, UT, and Jurisdictions::OPENED is removed in the same or the following release only once those five show reviewed, so AZ and NM never close. 0164's note leaves 0066 unchanged. R5 link already set (Jason 2026-12-10, #628 move 1990 (3)).",
+    "role": "PM task call"
+   },
+   "n": 16199,
+   "at": "2026-12-17T12:28:14Z"
   }
  ],
  "last_n": 16168
