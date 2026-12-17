@@ -69,6 +69,9 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // job's last run and next due, Thresholds and Switches. 'queue' alone showed #367's verify no alarm or nightly run, and #744's no scheduler.
   // G16: with TICKET (the call's ticket), queue.json and ticket.json carry its releases (state, Live time, byte check) and its sandbox checks
   verify: () => ['/admin/config/control', '/admin/config/alarms', '/admin/config/scheduler?panel=1', '/admin/config/thresholds', '/admin/config/switches'],
+  // schema (#2067, the CEO's ask on r4: #47's m1/m1b couldn't run on an empty test database): only the live tables' structure (no rows),
+  // config/verify_schema as verify's SCHEMA=1 reads it, for pm-run's deliver job's test database; one admin page to be signed in
+  schema: () => ['/admin/config/control'],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
@@ -138,7 +141,7 @@ try {
     writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: out, unread }, null, 1));
     if (pub) await pub.close();
   } else if (READ === 'verify') writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: [], unread: [], note: dwSpec ? 'its Done when names no page' : 'no Done when given to the read' }, null, 1));
-  if (READ === 'verify' && process.env.SCHEMA === '1') {   // #2067 r2j: the live tables' structure (no rows) for the call's test database
+  if ((READ === 'verify' && process.env.SCHEMA === '1') || READ === 'schema') {   // #2067 r2j: the live tables' structure (no rows) for the call's test database
     const sc = await p.evaluate(async () => {
       const out = []; let total = 0, err = '';
       for (let pg = 0; pg < 40; pg++) {
