@@ -1,117 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (752-261217131929)",
-   "id": 752,
-   "record": {
-    "kind": "start",
-    "body": "verify #752 on live-read and the mirror",
-    "role": "PM task call"
-   },
-   "n": 16411,
-   "at": "2026-12-17T13:23:21Z"
-  },
-  {
-   "session": "PM task call (752-261217131929)",
-   "id": 752,
-   "record": {
-    "kind": "result",
-    "body": "Release #682 parallel-pm-752.zip: Live 2026-12-17T13:17:05Z, byte-checked (live-read/ticket.json; Live, byte-checked: 2 files match sync commit f6f296a). Mirror has DecidingPm::parallel/slots/PAR_STATE/setParallel (traverse-3way-sync/sync-app/lib/DecidingPm.php:221-269) and tools/pm-run/lock.py with the collision record. releases/pm-locks.json on main: no live locks; 3 freed lock runs (50054613215, 50056991093, 50058620891) all earlier than Live, none showing two at once. NOT SHOWN: 3 pm-run.yml runs in progress after a kick (needs a kick after Live; Actions not readable here; Scheduled tasks page has no PM-run row); the fall to 1 on collision or two failures in an hour and the return after 2 clean hours (needs such an event and 2 clean hours after Live). pytest missing here so test_lock_752.py was not run.",
-    "role": "PM task call"
-   },
-   "n": 16412,
-   "at": "2026-12-17T13:23:23Z"
-  },
-  {
-   "session": "PM task call (752-261217131929)",
-   "id": 752,
-   "record": {
-    "kind": "end",
-    "body": "checked, nothing changed",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 16413,
-   "at": "2026-12-17T13:23:25Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "Release 686 (2035-apply-critical: QueueReview::applyKeeps, approved by the CEO, move 16316) is live, synced and byte-checked on the mirror. The closes and merges were re-applied as reapply-2035-50055751623 (move 16397; Undo: queue.py undo-review 2035 reapply-2035-50055751623). Burn-down at 13:22 UTC (move 16409): 294 open (was 330); 33 closed, 7 merged; open by verdict: 283 do, 1 close, 3 merge, 6 tier5, 1 none.",
-    "role": ""
-   },
-   "n": 16414,
-   "at": "2026-12-17T13:23:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50063035931)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50063035931 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 16415,
-   "at": "2026-12-17T13:23:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 1160,
-   "record": {
-    "kind": "decision",
-    "body": "Triage's Tier 5 verdict answered by the CEO: not a Founder question. Jason's own words set it (2026-12-03: 'this is a good verification process for us \u2026 we could create verification process for ourselves so no outside system is needed'); his stated direction is the ruling (R20). The biometric and privacy handling is a Tier 4 review in the privacy lane (decisions/0180 \u00a74), recorded on this ticket before build, not a brief to Jason.",
-    "role": "CEO"
-   },
-   "n": 16416,
-   "at": "2026-12-17T13:24:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50063035931)",
-   "id": 618,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php::answer held by session_01CXLi5mAc64zLsuuVHBfTxg for #2067: session_01CXLi5mAc64zLsuuVHBfTxg holds it until 2026-12-17T16:58:28Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 16417,
-   "at": "2026-12-17T13:24:11Z"
-  },
-  {
-   "session": "PM task call (752-261217131929)",
-   "id": 752,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 752-261217131929: done \u00b7 release #682 is Live and byte-checked, with the parallel and fall-back code on the mirror. The 3 runs in progress, the fall to 1 and the return after 2 clean hours are not shown yet. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50062300291",
-    "role": "PM task call"
-   },
-   "n": 16418,
-   "at": "2026-12-17T13:24:13Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 702,
-   "record": {
-    "kind": "decision",
-    "body": "Triage's Tier 5 verdict answered by the CEO: not a Founder question. Recording typed corrections, a daily tally and turning repeats into checks is how the system builds its own knowledge (Jason, 2026-12-03, CLAUDE.md R0) and is already item 9 (#612, Corrections.php live). Merge into #612 rather than brief Jason.",
-    "role": "CEO"
-   },
-   "n": 16419,
-   "at": "2026-12-17T13:24:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 1136,
-   "record": {
-    "kind": "decision",
-    "body": "Triage's Tier 5 verdict answered by the CEO: not a Founder question. #1136's repairs carry Jason's own rulings (2026-12-11, move 7899: 'only Tier 5 reaches him; nothing approved is re-approved'; the expedite flag and his stated directions queued without a press come from his words, CLAUDE.md R0/R20). Already set; no brief.",
-    "role": "CEO"
-   },
-   "n": 16420,
-   "at": "2026-12-17T13:24:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
    "id": 1321,
    "record": {
@@ -15700,7 +15589,18 @@
    },
    "n": 17853,
    "at": "2026-12-17T19:23:18Z"
+  },
+  {
+   "session": "PM task call (139-261217191515)",
+   "id": 139,
+   "record": {
+    "kind": "start",
+    "body": "verify start",
+    "role": "PM task call"
+   },
+   "n": 17854,
+   "at": "2026-12-17T19:24:22Z"
   }
  ],
- "last_n": 17853
+ "last_n": 17854
 }
