@@ -1,0 +1,31 @@
+diff --git a/sync-app/lib/TaskCall.php b/tmp/claude-0/s/836302558879/scratchpad/build/TaskCall.guarded.php
+index cd5e898..25345ea 100644
+--- a/sync-app/lib/TaskCall.php
++++ b/tmp/claude-0/s/836302558879/scratchpad/build/TaskCall.guarded.php
+@@ -668,7 +668,7 @@ final class TaskCall
+             try { $st = $pdo->prepare('SELECT COUNT(*) FROM ' . Database::t('job_runs') . " WHERE job = ? AND finished_at IS NOT NULL AND note NOT LIKE '%tries again%' AND UNIX_TIMESTAMP(started_at) >= ?"); $st->execute([$si, $since]); $ran = (int) $st->fetchColumn() > 0; }
+             catch (Throwable $x) { $ran = false; }
+             if ($ran) { $left = array_values(array_diff($left, [$j])); continue; }
+-            Dispatcher::askScoped($pdo); $stood[$j] = $si;
++            if (method_exists('Dispatcher', 'askStandIn')) Dispatcher::askStandIn($pdo, $si); else Dispatcher::askScoped($pdo); $stood[$j] = $si;   // #2110: the stand-in's own ask
+         }
+         if ($left === []) { try { $pdo->prepare('DELETE FROM site_release_settings WHERE k = ?')->execute(['verifyjob:' . $id]); } catch (Throwable $x) {} return null; }
+         // the scheduler's own jobs (Dispatcher::SELF: scheduler_call, every minute once switched on) are in no class: they run by themselves, never heavy (#1200)
+@@ -683,7 +683,7 @@ final class TaskCall
+         $run = array_values(array_diff($left, $heavy, $self, array_keys($stood))); $mode = Dispatcher::mode($pdo);
+         $why = 'its Done when names ' . implode(', ', $left) . ' (0183\'s note item 6)' . ($run ? ': ' . implode(', ', $run) . ' woken to run at once' . ($mode === 'run' ? ' (the dispatcher\'s next Fast run)' : ' (the dispatcher is in measure mode until #1200\'s switch, so at its next scheduled run)') : '')
+             . ($self ? '; ' . implode(', ', $self) . ' runs by itself every minute once the one scheduler call is on' : '')
+-            . ($stood ? '; ' . implode(', ', array_map(fn ($j) => $j . ' is heavy: its scoped stand-in ' . $stood[$j] . ' (the same pass over a few tables) runs at once' . ($mode === 'run' ? ' (the dispatcher\'s next Fast run)' : ' (its own line, within 5 minutes)') . ', and the night\'s full run stays the audit after Done', array_keys($stood))) : '')
++            . ($stood ? '; ' . implode(', ', array_map(fn ($j) => $j . ' is heavy: its scoped stand-in ' . $stood[$j] . ' (' . (defined('Dispatcher::STAND_IN_WHAT') ? (Dispatcher::STAND_IN_WHAT[$stood[$j]] ?? 'the same code over a few tables') : 'the same pass over a few tables') . ') runs at once' . ($mode === 'run' ? ' (the dispatcher\'s next Fast run)' : ' (its own line, within 5 minutes)') . ', and ' . $j . '\'s own full run in the night window stays the audit after Done', array_keys($stood))) : '')
+             . ($heavy ? '; Delayed on a named event: ' . implode(', ', $heavy) . ' is heavy and runs only at its own time' : '') . '. The verify call starts when each run after Live is recorded.';
+         return [self::WAIT_RUN, $why];
+     }
+@@ -703,7 +703,7 @@ final class TaskCall
+             $r = false;
+             try { $st = $pdo->prepare('SELECT started_at, finished_at, ok, note FROM ' . Database::t('job_runs') . " WHERE job = ? AND finished_at IS NOT NULL AND note NOT LIKE '%tries again%' AND UNIX_TIMESTAMP(started_at) >= ? ORDER BY id DESC LIMIT 1"); $st->execute([$si, $since]); $r = $st->fetch(PDO::FETCH_ASSOC); } catch (Throwable $x) {}
+             if (!$r) continue;
+-            $out[] = 'Scoped run (#372, decisions/0183 §6): ' . $j . ' is heavy (1–5 am Arizona only); its scoped stand-in ' . $si . ' (the same code, StagingSync::passTable, over a few tables) ran after this Confirmation: job_runs ' . $r['started_at'] . ' to ' . $r['finished_at'] . ' (the database\'s clock), ' . ((int) $r['ok'] === 1 ? 'finished ok' : 'stopped') . ', note: "' . mb_substr((string) $r['note'], 0, 255) . '". That run stands for ' . $j . '\'s run in this Done when: judge its "runs clean" and "uses its index" by that run and its note. A run or alarm of ' . $j . ' from before ' . gmdate('Y-m-d H:i', $since + 120) . ' UTC (this Confirmation) is not this Confirmation\'s and never fails it; ' . $j . '\'s full run tonight stays the audit after Done.';
++            $out[] = 'Scoped run (#372, decisions/0183 §6): ' . $j . ' is heavy (1–5 am Arizona only); its scoped stand-in ' . $si . ' (' . (defined('Dispatcher::STAND_IN_WHAT') ? (Dispatcher::STAND_IN_WHAT[$si] ?? 'the same code over a few tables') : 'the same code, StagingSync::passTable, over a few tables') . ') ran after this Confirmation: job_runs ' . $r['started_at'] . ' to ' . $r['finished_at'] . ' (the database\'s clock), ' . ((int) $r['ok'] === 1 ? 'finished ok' : 'stopped') . ', note: "' . mb_substr((string) $r['note'], 0, 255) . '". That run stands for ' . $j . '\'s run in this Done when: judge what it says of ' . $j . ' (runs clean, uses its index, its results) by that run and its note. A run or alarm of ' . $j . ' from before ' . gmdate('Y-m-d H:i', $since + 120) . ' UTC (this Confirmation) is not this Confirmation\'s and never fails it; ' . $j . '\'s full run tonight stays the audit after Done.';
+         }
+         return implode(' ', $out);
+     }

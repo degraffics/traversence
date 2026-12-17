@@ -113,12 +113,13 @@ if (method_exists('TaskCall', 'standInRuns')) {
     $brief = TaskCall::briefFrom($t + ['title' => '#372', 'stage' => 'confirmation', 'stand_in_runs' => $sr], 'verify', null, [], '372-test', 'PM task call (372-test)');
     ok(str_contains($brief, '- Scoped run (#372'), '… the line is in the verify call\'s brief', mb_substr($brief, 0, 200));
     ok(TaskCall::standInRuns($pdo, ['id' => 999374, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s', time() + 3600), 'done_when' => $w372]) === '', '… none when no stand-in run since Confirmation');
-    ok(TaskCall::standInRuns($pdo, $other ?? ['id' => 999373, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s'), 'done_when' => 'The nightly team_audit_tick runs clean']) === '', '… none for a heavy job with no stand-in');
+    ok(TaskCall::standInRuns($pdo, $other ?? ['id' => 999373, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s'), 'done_when' => 'The nightly region_tick runs clean']) === '', '… none for a heavy job with no stand-in');
 }
 $pdo->exec("DELETE FROM site_release_settings WHERE k = 'scopedpass'");
-$other = ['id' => 999373, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s', time() - 60), 'done_when' => 'The nightly team_audit_tick runs clean'];
+// #2110: team_audit_tick has its own stand-in now (team_vet_tick); region_tick is a heavy job with none
+$other = ['id' => 999373, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s', time() - 60), 'done_when' => 'The nightly region_tick runs clean'];
 $wo = TaskCall::jobWait($pdo, $other);
-ok($wo !== null && str_contains($wo[1], 'Delayed on a named event: team_audit_tick') && Dispatcher::scopedAsked($pdo) === null, 'a heavy job with no stand-in is still Delayed on its named event, and asks no scoped pass', $wo);
+ok($wo !== null && str_contains($wo[1], 'Delayed on a named event: region_tick') && Dispatcher::scopedAsked($pdo) === null, 'a heavy job with no stand-in is still Delayed on its named event, and asks no scoped pass', $wo);
 
 foreach (['lv_main', 'sg_main'] as $db) $c->exec("DROP DATABASE IF EXISTS $db");
 echo "\n$n checks, $fails failed\n";
