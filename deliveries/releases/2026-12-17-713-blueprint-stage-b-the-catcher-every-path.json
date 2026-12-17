@@ -6,57 +6,68 @@
     "zip": "blueprint-b-catcher-2125.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 19:24:56",
     "staged_at": "2026-12-17 19:24:58",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 19:30:09",
+    "live_at": "2026-12-17 19:30:09",
     "files": {
         "app/ui/faq/140-how-the-site-works/0170-does-traversence-find-out-when-something-breaks-for-me.md": {
             "sha": "2011b643ab203cc2b24c37b81cf7aa81044cb6a9ca1443b24d72c1c59a95f5e2",
             "size": 597,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/ControlSensor.php": {
             "sha": "1dccb2f80cd74a8700a366b80f0550642363f214f910a575c64c1ebe7915452b",
             "size": 31910,
-            "live_was": "99cdf04ae2cf44603afc6d261c5162a795b7e19f802504293e9c634f7a6cc6ce"
+            "live_was": "99cdf04ae2cf44603afc6d261c5162a795b7e19f802504293e9c634f7a6cc6ce",
+            "existed": true,
+            "old_sha": "99cdf04ae2cf44603afc6d261c5162a795b7e19f802504293e9c634f7a6cc6ce"
         },
         "app/lib/staging-tables.php": {
             "sha": "3b5f0029761c5faaae604cff1ce3321978aeb4c1bba0982f872b9e94ba7616fa",
             "size": 35132,
-            "live_was": "28dc6e8ffc81cd0491375132985058f89776c85b47c601a79baefd21ca25aefa"
+            "live_was": "28dc6e8ffc81cd0491375132985058f89776c85b47c601a79baefd21ca25aefa",
+            "existed": true,
+            "old_sha": "28dc6e8ffc81cd0491375132985058f89776c85b47c601a79baefd21ca25aefa"
         },
         "app/lib/Database.php": {
             "sha": "3b76fcf5cbf05eda05bb81d6b2e0c4262ff06a2e102e17a1237a6eeb4a33cbd9",
             "size": 14369,
-            "live_was": "389d2527406b2f0d517e6196d62454d129e791a28598e97034396d45e6e4c8d8"
+            "live_was": "389d2527406b2f0d517e6196d62454d129e791a28598e97034396d45e6e4c8d8",
+            "existed": true,
+            "old_sha": "389d2527406b2f0d517e6196d62454d129e791a28598e97034396d45e6e4c8d8"
         },
         "app/lib/TicketGuard.php": {
             "sha": "db50cc9bfb21d9f5585b3a90177182e776acee95cb59cbdc947c2c868ef9f41c",
             "size": 17258,
-            "live_was": "1d37c9b17dbe74ebcf2d4d9be656768f2c838fd79c6aa30805159330cb42aab2"
+            "live_was": "1d37c9b17dbe74ebcf2d4d9be656768f2c838fd79c6aa30805159330cb42aab2",
+            "existed": true,
+            "old_sha": "1d37c9b17dbe74ebcf2d4d9be656768f2c838fd79c6aa30805159330cb42aab2"
         },
         "website/js/tv-error-report.js": {
             "sha": "e062cfcf9f10daeffd12a846b79423e50be4e1d3b9c8621023011454db0b086f",
             "size": 1831,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/api/client-error.php": {
             "sha": "de87a68c676d15eb61c8841a5af2b8f2ecc5868b812a1d696d03e928dbc7341d",
             "size": 1513,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T19:24:58+00:00",
+        "where": "live",
+        "at": "2026-12-17T19:30:13+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,7 +77,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -106,6 +117,31 @@
             "at": "2026-12-17T19:24:58+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T19:25:00+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T19:30:09+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T19:30:09+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T19:30:09+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T19:30:13+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
