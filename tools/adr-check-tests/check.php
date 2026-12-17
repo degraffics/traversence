@@ -53,8 +53,8 @@ $t('it names a standing decision: "already set: 0179 (…), decisions/0179-batch
 $t('a decision\'s newest dated note is cited in the answer (R20: read notes to the end)', str_contains($c['line'], 'latest note 2026-12-03: Note (2026-12-03): The IT Manager (11) is retired under V12'));
 $c = $check('Quokka xylophone zebra telescope', 'Something nobody has thought of.');
 $t('nothing set covers it: "open: nothing set covers …", a Suggest a change decided by its tier (R3a)', $c['answer'] === 'open' && str_starts_with($c['line'], 'open: nothing set covers "Quokka xylophone zebra telescope"') && str_contains($c['line'], 'R3a'));
-$faq = AdrCheck::faq("$S/app/ui/faq.md"); $q = null; foreach ($faq as $x) if ($x['q'] === 'I\'m on the Traversence team. Why is a ticket that changes a page held for its design review?') $q = $x;
-$c = $check('Design review hold on ticket changes', 'It should say why.');
+$faq = AdrCheck::faq(); $q = null; foreach ($faq as $x) if ($x['q'] === 'I\'m on the Traversence team. Why is a ticket that changes a page held for its design review?') $q = $x;
+$c = $check('Held design', 'It should say why.');
 $t('one FAQ answer covers it: "already set: \"<question>\", faq.md#<faq.php\'s anchor>"', $q && $c['answer'] === 'set' && str_contains($c['line'], 'faq.md#' . $q['id']) && $q['id'] === 'i-m-on-the-traversence-team-why-is-a-ticket-that-changes-a-p');
 $c = $check('Move tables back to where each table lives', 'As 0110 says.');
 $t('a named decision that is replaced: a real conflict; no AI here, so the ADR manager is asked, saying why', $c['answer'] === 'ask' && str_contains($c['why'], '0110 is replaced by 0165') && str_starts_with($c['line'], 'for the ADR manager: '));
