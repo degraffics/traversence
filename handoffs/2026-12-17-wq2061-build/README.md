@@ -253,6 +253,16 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
   now lets consolidate name a closed ticket, PR #2447). #647 stayed at Ready to publish: `app/scripts/releases_tick.php` exits early
   ("Nothing scheduled or stepping on.") before Releases::tick, so r2e-b2 (`wq2067-r2e-b2.zip`) runs Releases::publishReady every run
   before that exit; r2e_b_2067_db.php now 22/22 (its new check fails on r2e-b alone).
+- r2e-b2 Live as release #657 (06:03 UTC), synced 06:05; #647 (#166) went Live at 06:15 UTC by publishReady. Recorded on #1126.
+
+### Next: r2e-c (the CEO's messages, 05:30 and 05:40 UTC): the PM stalled since 04:58 UTC
+
+- Case: pm-run 49979285494's group was #905, whose send was refused by a builder's TaskCall claim; the spin guard tripped (#2068
+  "Guard rail: a PM run changed nothing"); the claim's release (05:10) didn't change work()'s sig, so the guard keeps the PM stopped.
+- (a) A claim returned (a check-in on files a refused delivery named) counts as progress: it clears spin_sig and kicks the PM (Jason's
+  move 14097: an obstacle change triggers the PM). (b) Before taking a group, the PM skips any ticket whose scope overlaps files a builder
+  or session claims now, as a watched condition on that claim's end (0183 §5: a guard pauses only the offender, never the whole PM).
+  Name #905 and the queue behind it in release.json's why. Then settle #2068 once runs flow, tested on the live case.
 - Not done here (next): #118's watched condition and unhold; #700/#712/#713 watched on their paths.mjs runs; r3–r5.
 
 ## What the system learned (r2e)
