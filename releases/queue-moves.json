@@ -1,47 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 135,
-   "record": {
-    "kind": "decision",
-    "body": "Not a Tier 5 now (ADR manager, handoffs/2035-tier5-briefs.md row 135: 'already set: 0163 (the fallback copy when Bluehost is down); briefed only if B.6's capacity test fails'). It waits as a watched condition on the capacity test (#107): if that test passes, this closes as already set; if it fails, the brief is completed and sent to Jason then.",
-    "role": "CEO"
-   },
-   "n": 16280,
-   "at": "2026-12-17T12:50:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50055751623)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50055751623 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50055751623",
-    "role": ""
-   },
-   "n": 16281,
-   "at": "2026-12-17T12:50:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hMES5sTiuFfcG1SnL)",
-   "id": 735,
-   "take": true,
-   "note": "Jason's 12:50 screenshot: panel not true",
-   "n": 16282,
-   "at": "2026-12-17T12:50:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hMES5sTiuFfcG1SnL)",
-   "id": 735,
-   "record": {
-    "kind": "start",
-    "body": "Builder on Jason's 12:50 screenshot: four untrue numbers on the Work queue panel. Found: (1) the panel's stages come from tv_cb_wq_sections (QueueTruth::stageTruth), the export (GaugeTasks::report) writes the stored stage; stageTruth counts a PM delivery plan with no end, of any age, as Building. (2) Rescues::streak counts every session-named move on every ticket (355 such moves in the 24 h of releases/queue-moves.json), not a session's move on a PM-delivered ticket after its plan (DecidingPm::measures). (3) 'N of N on time' counts tickets with no due date as on time. (4) 'done this week' mixes verified, unverified and consolidated closes. Plan: one computation (the export carries the table's own section per ticket and its counts), Building only with a live worker, the rescue rule as measures, 'no expected time' counted, Done split.",
-    "role": "Builder"
-   },
-   "n": 16283,
-   "at": "2026-12-17T12:50:59Z"
-  },
-  {
    "session": "Builder 2067 r2j",
    "id": 2067,
    "release": "verify-reads-2067.zip",
@@ -15575,7 +15534,18 @@
    },
    "n": 17712,
    "at": "2026-12-17T18:50:44Z"
+  },
+  {
+   "session": "PM task call (139-261217184508)",
+   "id": 139,
+   "record": {
+    "kind": "start",
+    "body": "Verify: reading live-read/ for the meeting kit",
+    "role": "PM task call"
+   },
+   "n": 17713,
+   "at": "2026-12-17T18:51:33Z"
   }
  ],
- "last_n": 17712
+ "last_n": 17713
 }
