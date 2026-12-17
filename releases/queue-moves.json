@@ -12336,6 +12336,17 @@
    },
    "n": 18378,
    "at": "2026-12-17T21:10:08Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
+   "id": 2033,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager's check (r3, item h): already set: the site's batch path reserves at submit, settles at the result and never passes the cap (decisions/0180's note; BatchRun, ai_batches); the API balance and the plan's usage are separate pools (0183 note 8); the promotional credit is spent first (0183 \u00a74.2; ApiBalance::report promo_left); events, not timers (R38); the thinking-only kinds are UsageMeter::BATCH_KINDS (scope, approve; #2032). Decision: the feeder lives in the site (app/lib/BatchFeeder.php), not pm-run: a pm-run step is itself a plan call, so a feeder there spends the pool it spares. pm-run's triage (#2030's classification) follows the site's claude_capacity.batch_first (triage.py batch_first). Nothing new decided; no Suggest-a-change.",
+    "role": ""
+   },
+   "n": 18379,
+   "at": "2026-12-17T21:10:14Z"
   }
  ],
  "last_n": 18374
