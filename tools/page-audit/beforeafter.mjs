@@ -23,7 +23,7 @@
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { createHmac } from 'node:crypto';
-import { ACC, STAGING, CHECK_TOKEN, memberIn, staffIn, checkContext, transient } from './check-kit.mjs';
+import { ACC, SITE, STAGING, CHECK_TOKEN, memberIn, staffIn, checkContext, transient } from './check-kit.mjs';
 import { STANDARDS, pageCheck } from './page-check.mjs';
 import { designWorse } from './design-rules.mjs';   // the design rules, worse only (queue move 25, part b)
 
@@ -125,6 +125,14 @@ export async function extra(p, size) {
     const words = (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40000);
     const totals = [...text.matchAll(/\b\d+\s*[–-]\s*\d+\s+of\s+([\d,]+)/g)].map(m => +m[1].replace(/,/g, ''));
     const cardsN = document.querySelectorAll('.card, .ak-card, .tv-card, article').length, rowsN = document.querySelectorAll('tbody tr').length, pins = document.querySelectorAll('.leaflet-marker-icon, [data-pin]').length;
+    // #58: the rows by table (its section's heading and its column heads, numbers masked; a second alike gets :2), so a drop
+    // can be read table by table against the live witness (liveDrift); they sum to rows
+    const tables = {}; const tkey = new Map(); const tseen = {};
+    for (const tr of document.querySelectorAll('tbody tr')) {
+      const t = tr.closest('table'); if (!tkey.has(t)) { const c = t && t.closest(SEC); const head = t ? clean(t.querySelector('thead') || document.createElement('i')).slice(0, 80) : '';
+        const base = ((c ? secName(c) : '') + '|' + head).replace(/\d+/g, '#'); tkey.set(t, base + ((tseen[base] = (tseen[base] || 0) + 1) > 1 ? ':' + tseen[base] : '')); }
+      tables[tkey.get(t)] = (tables[tkey.get(t)] || 0) + 1;
+    }
     // overlap between controls and cards that aren't one inside the other
     // #748 (2026-12-16, the overlap geometry in run 49886004450's log): a control is measured where it's drawn. A closed
     // flyout's items (the side menu's sections, at x 349 or 259 on every admin page) keep their boxes while an ancestor hides
@@ -183,7 +191,7 @@ export async function extra(p, size) {
     const lines = [...new Set(all.filter(el => el.matches(STRUCT) && !el.closest(STATE) && !el.closest(REC)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 400);
     const dlines = [...new Set(all.filter(el => el.matches(STRUCT) && !el.closest(STATE) && !el.closest(REC) && secOf(el)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 400);   // headings of sections that hold records
     const state = [...new Set(all.filter(el => el.closest(STATE)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 200);   // checked only when the release draws them
-    return { lines, dlines, wideRec, prose, state, controls, regions, totals, cards: cardsN, rows: rowsN, recs: document.querySelectorAll(REC).length, pins, overlap: over, overDiag, clipped, offscreen, primary, heading: heading.replace(/\s+/g, ' ').trim().slice(0, 120), nav, canaries, text: text.slice(0, 20000), words };
+    return { lines, dlines, wideRec, prose, state, controls, regions, totals, cards: cardsN, rows: rowsN, tables, recs: document.querySelectorAll(REC).length, pins, overlap: over, overDiag, clipped, offscreen, primary, heading: heading.replace(/\s+/g, ' ').trim().slice(0, 120), nav, canaries, text: text.slice(0, 20000), words };
   });
   r.landed_signin = SIGNIN.test(new URL(p.url()).pathname);
   if (r.overDiag?.length) console.log('overlap-geometry ' + p.url().replace(/^https?:\/\/[^/]+/, '') + ' ' + size + ' ' + JSON.stringify(r.overDiag));
@@ -242,6 +250,37 @@ export function partsGone(b, bb, f, exp = {}) {
   return Object.keys(b.ba.regions).filter(r => (b.ba.regions[r]?.t || '') && !f.ba.regions[r] && two[r]);
 }
 
+/**
+ * #58 (2026-12-17; run 50149016455): staging's admin pages read live's records (the Work queue follows live's queue within a
+ * minute), so a table can lose rows between the before and after looks because live closed tickets, not because of the
+ * release: #721 was withdrawn on "Fewer rows: 233 before, 209 after" on /admin/config/control while the PM closed tickets.
+ * The two before looks a minute apart can't see drift that happens later. So a view that holds fewer rows, cards or pins
+ * after is looked at on the live site too, right after the advocate's look, as the same account at the same width (the witness: live runs the code
+ * without the release, on the records staging follows). dropsOf names what dropped; liveDrift decides.
+ */
+export function dropsOf(b, bb, f) {
+  if (!b?.ba || !f?.ba || f.error) return [];
+  return ['cards', 'rows', 'pins'].filter(k => (f.ba[k] || 0) < Math.max(b.ba[k] || 0, bb?.ba?.[k] || 0));
+}
+/**
+ * The drop of <kind> from b to f is live's data moving, not the release (true), only when the witness opened the same page on
+ * live and, for every table that lost rows (or for cards and pins, the page), live itself now holds fewer than staging held
+ * before and staging after holds at least what live holds: the release drew every record its source has. A release that
+ * loses records holds fewer than live does and still blocks; so does a drop with no witness, a witness that didn't open or
+ * landed on the sign-in page, or a table live doesn't draw the same way (its heading or column heads differ).
+ */
+export function liveDrift(b, f, kind) {
+  const w = f?.witness;
+  if (!w || w.error || !(w.status > 0 && w.status < 400) || w.landed_signin || !b?.ba || !f?.ba) return false;
+  if (kind !== 'rows') { const n0 = b.ba[kind] || 0, n1 = f.ba[kind] || 0, nw = w[kind] ?? null; return nw !== null && nw < n0 && n1 >= nw; }
+  const t0 = b.ba.tables, t1 = f.ba.tables, tw = w.tables;
+  if (!t0 || !t1 || !tw) return false;
+  if (Object.values(t0).reduce((a, x) => a + x, 0) !== (b.ba.rows || 0)) return false;   // a look whose tables don't add up can't be read table by table
+  const lost = Object.keys(t0).filter(t => (t1[t] || 0) < t0[t]);
+  if (!lost.length) return false;
+  return lost.every(t => (tw[t] || 0) < t0[t] && (t1[t] || 0) >= (tw[t] || 0) && (t in tw || !(t in t1)));
+}
+
 async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before = null, before2 = null) {
   const site = process.env.BA_SITE || STAGING?.site; if (!site) throw new Error('No staging in CHECK_ACCOUNTS and no BA_SITE: nothing to check.');
   const st = process.env.BA_SITE ? null : STAGING; const token = st ? st.token : CHECK_TOKEN;
@@ -295,6 +334,21 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
           const still = partsGone(B1.get(k(f)), B2.get(k(f)), again, exp);
           console.log(`looked again: ${f.who} ${f.url} ${f.size}, gone ${gone.slice(0, 2).join(', ')}: ${again.error ? 'didn\'t open' : still.length ? 'still gone' : 'back'}`);
           done[gi][i] = again.error ? Object.assign(f, { relook: gone.slice(0, 5), relook_error: again.error.split('\n')[0].slice(0, 120) }) : again;
+        }
+        // #58: a view with fewer rows, cards or pins than before is looked at on live too, once the advocate's look is done (liveDrift reads it)
+        const drops = done[gi].filter(f => dropsOf(B1.get(k(f)), B2.get(k(f)), f).length);
+        if (drops.length && !process.env.BA_SITE && ACC) {
+          const wctx = await checkContext(browser, { site: SITE, token: CHECK_TOKEN });
+          try {
+            let signedIn = kind === 'guest' || kind === 'public', why = '';
+            try { if (kind === 'member') await memberIn(wctx, ACC.members[key], SITE, CHECK_TOKEN); if (kind === 'staff') await staffIn(wctx, ACC.staff[key], SITE); signedIn = true; } catch (e) { why = String(e).slice(0, 160); }
+            for (const f of drops) {
+              if (!signedIn) { f.witness = { error: 'couldn\'t sign in on live: ' + why }; continue; }
+              const w = await pageCheck(wctx, f.who, f.url, f.size, { site: SITE, must: () => false, extra });
+              f.witness = { site: SITE, at: new Date().toISOString(), status: w.status, ...(w.error ? { error: w.error.split('\n')[0].slice(0, 160) } : {}), landed_signin: !!w.ba?.landed_signin, rows: w.ba?.rows ?? null, cards: w.ba?.cards ?? null, pins: w.ba?.pins ?? null, tables: w.ba?.tables || null };
+              console.log(`live witness: ${f.who} ${f.url} ${f.size}: rows ${f.witness.rows}, cards ${f.witness.cards} (staging after: ${f.ba?.rows}, ${f.ba?.cards})`);
+            }
+          } finally { await wctx.close(); }
         }
       }
     } finally { await ctx.close(); }
@@ -490,7 +544,8 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // "named by the release", and an entry in the verdict's "named" (the release's card shows them later, move 209). Below the floor,
   // or none left, it still blocks
   const named = [];
-  const fewer = (f, k, n0, n1) => {
+  const fewer = (f, k, n0, n1, b) => {
+    if (liveDrift(b, f, k)) { notes.push(`${key(f)}: fewer ${k} (${n0} before, ${n1} after), live's records moved: live holds ${f.witness[k]} now and staging after shows at least that (#58; live's own look, ${String(f.witness.at || '').slice(11, 16)} UTC); not this change's`); return; }
     const m = fewerNamed(exp.also_changes, f.url, k, n1);
     if (m && m.ok) {
       named.push({ who: f.who, page: f.url, size: f.size, kind: k, before: n0, after: n1, at_least: m.at_least, why: m.why });
@@ -612,7 +667,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     const bc = new Map((b.ba?.controls || []).map(c => [c.n + '→' + c.h, c])); const fc = new Map((f.ba?.controls || []).map(c => [c.n + '→' + c.h, c]));
     for (const [k2, c] of bc) if (!c.d && fc.has(k2) && fc.get(k2).d && !(bb && new Map((bb.ba?.controls || []).map(x => [x.n + '→' + x.h, x])).get(k2)?.d)) block('layout', f, 'A control that worked is greyed now: ' + c.n, 'enabled', 'disabled');
     // 3. missing data
-    for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0) && !moving(x => x.ba?.[k])) fewer(f, k, b.ba[k] || 0, f.ba?.[k] || 0);
+    for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0) && !moving(x => x.ba?.[k])) fewer(f, k, b.ba[k] || 0, f.ba?.[k] || 0, b);
     const t0 = b.ba?.totals || [], t1 = f.ba?.totals || [];
     if (t0.length && Math.max(...t1, 0) < Math.max(...t0) && !moving(x => x.ba?.totals)) block('data', f, `A list holds fewer: ${Math.max(...t0)} before, ${Math.max(...t1, 0)} after`, Math.max(...t0), Math.max(...t1, 0));
     // 4. drift: a page that changed (beyond what moves on its own) that the change doesn't name
