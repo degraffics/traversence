@@ -6,37 +6,42 @@
     "zip": "brief-answer-2067.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 13:55:19",
     "staged_at": "2026-12-17 13:55:20",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:59:22",
+    "live_at": "2026-12-17 13:59:22",
     "files": {
         "app/ui/faq/030-the-directory-get-local/3050-i-m-on-the-traversence-team-can-the-founder-answer-a-decisio.md": {
             "sha": "06914e1e4b162c255ea624081feffed4d646b72837bc3e474fec80dce6a9f78f",
             "size": 845,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/GaugeTasks.php": {
             "sha": "efa9fb9d2f585553e21d1b007a076637c1d7e06b6598992d6c1339b1727e70b0",
             "size": 142214,
-            "live_was": "f6e79552e320d9d76cb7efb112c7698e00bc3f8d46cf93fd409a0ed78fdc1210"
+            "live_was": "f6e79552e320d9d76cb7efb112c7698e00bc3f8d46cf93fd409a0ed78fdc1210",
+            "existed": true,
+            "old_sha": "f6e79552e320d9d76cb7efb112c7698e00bc3f8d46cf93fd409a0ed78fdc1210"
         },
         "app/lib/DecidingPm.php": {
             "sha": "ebde84d24c09624f452799f082792bac08191e867be8e6391214ea14ccf15493",
             "size": 147349,
-            "live_was": "5d896aa95aa1337fe92c3e104381158313b50d39365cc18a2d6c9401c7207a2b"
+            "live_was": "5d896aa95aa1337fe92c3e104381158313b50d39365cc18a2d6c9401c7207a2b",
+            "existed": true,
+            "old_sha": "5d896aa95aa1337fe92c3e104381158313b50d39365cc18a2d6c9401c7207a2b"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T13:55:20+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:59:23+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +86,36 @@
             "at": "2026-12-17T13:55:20+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:55:22+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:58:08+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 13:55 UTC: https://github.com/degraffics/traversence/actions/runs/50069217046."
+        },
+        {
+            "at": "2026-12-17T13:59:22+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T13:59:22+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:59:22+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:59:23+00:00",
+            "by": 0,
+            "msg": "Live: the 3-way sync's run 50069711864 (pending) covers it; the site byte-checks the files once its commit is in."
         }
     ]
 }
