@@ -1,232 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1206-261217134538)",
-   "id": 1206,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1206-261217134538: done \u00b7 COO Tier 4 answer recorded on #1206: replan. The check already exists as `TaskCall::held()` with its test in `task-call-test.php`. The draft's extra checks are parked under R5. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067330964",
-    "role": "PM task call"
-   },
-   "n": 16903,
-   "at": "2026-12-17T13:55:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50068740445, plan 000)",
-   "id": 727,
-   "goal": "Buyers and businesses can trust card and rental payments: each charge has its ledger row, each hold and deposit settles once, and nothing is oversold",
-   "n": 16904,
-   "at": "2026-12-17T13:55:31Z"
-  },
-  {
-   "session": "PM task call (1070-261217134534)",
-   "id": 1070,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1070-261217134534: done \u00b7 COO answer recorded: #1070 is already live via #1136 r15 (`TaskCall::machinery()` and `outcome()` in the mirror). The batch draft should not be applied, and no files were changed. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067320515",
-    "role": "PM task call"
-   },
-   "n": 16905,
-   "at": "2026-12-17T13:55:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50068740445, plan 000)",
-   "id": 727,
-   "done_when": "card-rental-paths-test passes (tools/money-review-tests/card-rental-paths.php, sandbox/mock only, R29 via QuickBooksPay::guardReal()/testHere(): M15 charge and order_ledger row written together, M22 hold booked paid only after capture, M05 repeated deposit refund or capture runs once, M19 last seat or date sold once); oversell-test passes (tools/money-review-tests/oversell.php)",
-   "n": 16906,
-   "at": "2026-12-17T13:55:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50068740445, plan 000)",
-   "id": 727,
-   "scope": "app/lib/ClientOrders.php, app/lib/MarketCheckout.php, app/lib/MarketPay.php, app/lib/KindCheckout.php, website/api/market-pay.php, tools/money-review-tests/card-rental-paths.php",
-   "n": 16907,
-   "at": "2026-12-17T13:55:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50068740445, plan 000)",
-   "id": 727,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (card-rental-paths-test and oversell-test, both existing in tools/money-review-tests/) and scope written from the ticket; cites R29 and decisions/0166",
-    "role": "project-manager"
-   },
-   "n": 16908,
-   "at": "2026-12-17T13:55:42Z"
-  },
-  {
-   "session": "PM task call (1158-261217134536)",
-   "id": 1158,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1158-261217134536: done \u00b7 answered: route to the CFO, since no five-tier target mix is set anywhere and the COO does not set revenue mix. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067326732",
-    "role": "PM task call"
-   },
-   "n": 16909,
-   "at": "2026-12-17T13:55:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50068740445, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50068740445 plan 000 (#727): done \u00b7 1 planned, 0 asked \u00b7 cost $0.10",
-    "role": ""
-   },
-   "n": 16910,
-   "at": "2026-12-17T13:55:46Z"
-  },
-  {
-   "session": "PM task call (1126-261217134535)",
-   "id": 1126,
-   "record": {
-    "kind": "result",
-    "body": "Pre-stage e2e_chain_test run here on the live mirror: 28/36 steps pass; flow r2 and flow r5 pass. The FAILs seen are this job's environment, not shown as the build's: pytest missing for the python-driven cases (flow r1 outcome.py, flow r4 inbox-evidence apply), and the mirror has no migrations/ folder, so flow r3 (a) (api_balance_reading migration) could not run; the 'team lane \u2026 Unknown column name' errors come from the test schema. Live r3 shown: live-read/verify-thresholds-1280.txt has API balance (promo $9.88 to 2026-12-27, purchased $12.92, $14.75 logged since the 2026-12-12 reading), earmarks over balance with CFO-lane ticket, the reserve floor, and FlowGuard 2x. Live r1 (#572) and r2 (#574): their releases are in the live read; chain steps pass here. Not shown: r4's Operations spend/balance/daily trends, per-priority x stage expected times and breach trips to the COO lane (no Operations page in live-read; needs a read of /admin Operations), and r5's PRE-STAGE, BEFORE/AFTER, claims by section, stale-base refusal and out-of-usage code-only steps (no page; flow r5 chain step passes here).",
-    "role": "PM task call"
-   },
-   "n": 16911,
-   "at": "2026-12-17T13:55:47Z"
-  },
-  {
-   "session": "PM task call (1126-261217134535)",
-   "id": 1126,
-   "record": {
-    "kind": "end",
-    "body": "RESULT: unread",
-    "role": "PM task call",
-    "cost_usd": 0.8
-   },
-   "n": 16912,
-   "at": "2026-12-17T13:55:50Z"
-  },
-  {
-   "session": "PM task call (1033-261217134533)",
-   "id": 1033,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1033-261217134533: done \u00b7 COO Tier 4 decision recorded: re-take and apply batch fast-1033-261211013427, then Confirm on its Live event. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067308335",
-    "role": "PM task call"
-   },
-   "n": 16913,
-   "at": "2026-12-17T13:55:53Z"
-  },
-  {
-   "id": 2067,
-   "release": "brief-answer-2067.zip",
-   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
-   "n": 16914,
-   "at": "2026-12-17T13:55:57Z"
-  },
-  {
-   "id": 2067,
-   "record": {
-    "kind": "release",
-    "body": "r2k: brief-answer-2067.zip is release #693, on staging (PR #2522 merged, 6bbe0f9, into main). Built on Sync 13:30 UTC (296b63c). Zip check clean; named test tools/deciding-pm-tests/brief_answer_2067_db.php passes 47/47.",
-    "role": "Builder"
-   },
-   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
-   "n": 16915,
-   "at": "2026-12-17T13:55:57Z"
-  },
-  {
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r2k handed back at staging (CEO: so its reviews and verify start). Tools, test and hand-off are in main (handoffs/2067-r2k-brief-answer.md, with What the system learned). Left: release #693 Live and byte-checked; then #735 rebuilds GaugeTasks.php on it.",
-    "role": "Builder",
-    "cost_usd": 0,
-    "context_k": 190
-   },
-   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
-   "n": 16916,
-   "at": "2026-12-17T13:55:57Z"
-  },
-  {
-   "id": 2067,
-   "free": true,
-   "note": "r2k on staging as release #693: its reviews and verify go on without the builder",
-   "session": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
-   "n": 16917,
-   "at": "2026-12-17T13:55:57Z"
-  },
-  {
-   "session": "PM task call (1382-261217134540)",
-   "id": 1382,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1382-261217134540: done \u00b7 COO answer recorded on #1382: re-take it, scope unchanged, not Tier 5 (the `start` record is missing) (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067335791",
-    "role": "PM task call"
-   },
-   "n": 16918,
-   "at": "2026-12-17T13:56:02Z"
-  },
-  {
-   "session": "PM task call (1199-261217134537)",
-   "id": 1199,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1199-261217134537: done \u00b7 COO answer recorded: re-take #1199 at Confirm, since the 0183 work is already in main; the `end` record failed and was not retried. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067320617",
-    "role": "PM task call"
-   },
-   "n": 16919,
-   "at": "2026-12-17T13:56:04Z"
-  },
-  {
-   "session": "PM task call (2034-261217134545)",
-   "id": 2034,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2034-261217134545: done \u00b7 COO answer recorded on #2034: re-take it for Confirm; it waits on #2032's `finish()` release and the first 10+ job shared-file batch; no tier 5. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067346707",
-    "role": "PM task call"
-   },
-   "n": 16920,
-   "at": "2026-12-17T13:56:07Z"
-  },
-  {
-   "session": "PM task call (998-261217134531)",
-   "id": 998,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 998-261217134531: done \u00b7 Recorded the COO answer on #998: re-take it as a verify (Confirm) for the Project Manager. The fix is merged (G29, PR #2213) and `test_queue_new_goal.py` prints OK. The PM still has to check that #921, #924 and #925 read as live. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067310264",
-    "role": "PM task call"
-   },
-   "n": 16921,
-   "at": "2026-12-17T13:56:10Z"
-  },
-  {
-   "session": "PM task call (2033-261217134544)",
-   "id": 2033,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2033-261217134544: done \u00b7 COO answer recorded on #2033: no replan, it waits on the release going Live and passing its byte-check, then the Project Manager confirms; nothing goes to Jason. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067345693",
-    "role": "PM task call"
-   },
-   "n": 16922,
-   "at": "2026-12-17T13:56:14Z"
-  },
-  {
-   "session": "PM task call (2030-261217134541)",
-   "id": 2030,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2030-261217134541: done \u00b7 COO answer recorded on #2030: rescope to the built release, with the residual open count owned by #2031 and #2035 (cost $0.14) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067341324",
-    "role": "PM task call"
-   },
-   "n": 16923,
-   "at": "2026-12-17T13:56:16Z"
-  },
-  {
-   "session": "PM task call (1010-261217134407)",
-   "id": 1010,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1010-261217134407: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the test passes 4 of 4, but the live thread of a ticket made a minute earlier isn't in live-read/ (no such ticket in queue.json, and no page named in donewhen.json). (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067031928",
-    "role": "PM task call"
-   },
-   "n": 16924,
-   "at": "2026-12-17T13:56:19Z"
-  },
-  {
    "session": "PM task call (2032-261217134543)",
    "id": 2032,
    "record": {
@@ -12484,7 +12258,18 @@
    },
    "n": 18061,
    "at": "2026-12-17T19:55:26Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50142979010)",
+   "id": 2109,
+   "record": {
+    "kind": "answer",
+    "body": "PM delivery (#2035) answer: its tools-only delivery ended done but never landed on main, so pm-run 50142979010 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
+    "role": "project-manager"
+   },
+   "n": 18062,
+   "at": "2026-12-17T19:56:27Z"
   }
  ],
- "last_n": 18061
+ "last_n": 18062
 }
