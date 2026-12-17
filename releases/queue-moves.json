@@ -15438,6 +15438,22 @@
    },
    "n": 16621,
    "at": "2026-12-17T13:37:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "#752 r2: one triage run beside up to N-1 delivery runs, so pm-run reaches N (3) at once",
+    "why": "Release #682 (#752) is live and byte-checked, but DecidingPm::work() asks triage alone while any ticket is untriaged (new and stale tickets arrive every few minutes), so deliveries wait behind triage: pm-run reached 2 at once, not 3 (13:17-13:31 UTC). Jason, 2026-12-17, #2035 move 16154: maximum productivity, no ticket unattended.",
+    "source": "#752 (r2 of its build; handoffs/752-parallel-pm.md)",
+    "goal": "the revenue goal: 339 open tickets to zero (Jason, #2035 move 16154)",
+    "goal_words": "the revenue goal: 339 open tickets to zero (Jason, #2035 move 16154)",
+    "level": "urgent",
+    "done_when": "pm-run.yml shows 3 runs in progress at once (one triage beside deliveries when both wait); no two runs share a ticket or scope file (releases/pm-locks.json); a triage run never runs beside another triage run; tools/deciding-pm-tests/parallel_752_db.php passes on MariaDB"
+   },
+   "take": true,
+   "n": 16622,
+   "at": "2026-12-17T13:37:40Z"
   }
  ],
  "last_n": 16565
