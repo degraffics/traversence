@@ -1,93 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50048868716, plan 000)",
-   "id": 1163,
-   "goal": "The before-and-after check (tools/page-audit/beforeafter.mjs) never withdraws a sound release by comparing a page new in it against a fallback page, so releases like #408 (ticket #218) go live once their checks pass (decisions/0179 notes of 2026-11-28 and 2026-12-11)",
-   "n": 16106,
-   "at": "2026-12-17T12:08:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048868716, plan 000)",
-   "id": 1163,
-   "done_when": "beforeafter-new-page-test passes (a page whose admin section is not in the live manifest, or named in new_pages, is compared as new: its before look is never read as a fallback page, and it raises no drop, data or drift block); the release that carried #408 passes the before-and-after check on live with that page's standards, access, 0066 and errors still read; the live verdict for the next release adding an admin section lists it as new, not as compared against the Control Board",
-   "n": 16107,
-   "at": "2026-12-17T12:08:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048868716, plan 000)",
-   "id": 1163,
-   "scope": "tools/page-audit/beforeafter.mjs, tools/page-audit/reach.py, tools/piece3-tests/new-section.test.mjs",
-   "n": 16108,
-   "at": "2026-12-17T12:08:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048868716, plan 000)",
-   "id": 1163,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (beforeafter-new-page-test names the check; live proof is the verdict listing the page as new, not compared to a fallback) and scope written from decisions/0179 (notes of 2026-11-28, 2026-12-11) and beforeafter.mjs's new_pages path (#280, 4d919b2bb); builder must confirm that path covers #408's case, since new-section.test.mjs would not run here (missing module)",
-    "role": "project-manager"
-   },
-   "n": 16109,
-   "at": "2026-12-17T12:08:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048868716, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50048868716 plan 000 (#1163): done \u00b7 1 planned, 0 asked \u00b7 cost $0.16",
-    "role": ""
-   },
-   "n": 16110,
-   "at": "2026-12-17T12:08:40Z"
-  },
-  {
-   "session": "Builder (pm-run 50048868716, group 000)",
-   "id": 746,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50048868716: already \u00b7 a passing test (passes 60 of 60) \u00b7 already done: #746 shipped as `account-boundary.zip` (#488, live 2026-12-10); `account-boundary.php` passes 60 of 60 and `stray-folders.php` 10 of 10 against the live mirror's `sync-app`. \u00b7 cost $0.11 (the builder's call, for the group #746). https://github.com/degraffics/traversence/actions/runs/50048868716",
-    "role": "Builder"
-   },
-   "n": 16111,
-   "at": "2026-12-17T12:08:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50048868716)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50048868716 group 000 (#746): already (#746 already) \u00b7 already done: #746 shipped as `account-boundary.zip` (#488, live 2026-12-10); `account-boundary.php` passes 60 of 60 and `stray-folders.php` 10 of 10 against the live mirror's `sync-app`.; cost $0.11",
-    "role": "Project Manager"
-   },
-   "n": 16112,
-   "at": "2026-12-17T12:08:44Z"
-  },
-  {
-   "session": "PM task call (264-261217120531)",
-   "id": 264,
-   "record": {
-    "kind": "start",
-    "body": "verify #264: test run, mirror and release check",
-    "role": "PM task call"
-   },
-   "n": 16113,
-   "at": "2026-12-17T12:09:12Z"
-  },
-  {
-   "session": "PM task call (264-261217120531)",
-   "id": 264,
-   "record": {
-    "kind": "result",
-    "body": "Part 1 shown: tools/batch/batch.py (commit ea3f9fffd) refuses a job whose expected output exceeds max_tokens and warns near it; tools/batch/test_batch_maxtokens.py run here: 6 of 6 checks pass. Part 2 not shown: live-read/ticket.json lists no release for #264 and no sandbox check; tools/batch is repo tooling and absent from traverse-3way-sync (find found no tools/batch), so there is nothing to byte-check. Needs a release move naming #264 or the Done when reworded to 'merged in main'.",
-    "role": "PM task call"
-   },
-   "n": 16114,
-   "at": "2026-12-17T12:09:14Z"
-  },
-  {
    "session": "PM task call (264-261217120531)",
    "id": 264,
    "record": {
@@ -15201,7 +15114,18 @@
    },
    "n": 17505,
    "at": "2026-12-17T18:08:18Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50122324704)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50122324704 routes (#2035), mode triage: triage: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (reading tickets and the decisions they cite, one verdict each)",
+    "role": ""
+   },
+   "n": 17506,
+   "at": "2026-12-17T18:09:16Z"
   }
  ],
- "last_n": 17505
+ "last_n": 17506
 }
