@@ -3,14 +3,6 @@
   {
    "session": "PM task call (628-261216154510)",
    "id": 628,
-   "scope": "app/lib/DraftCheck.php, app/lib/GaugeTasks.php, app/lib/TaskCall.php, app/lib/TeamRunner.php",
-   "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
-   "n": 13793,
-   "at": "2026-12-16T15:47:09Z"
-  },
-  {
-   "session": "PM task call (628-261216154510)",
-   "id": 628,
    "record": {
     "kind": "files",
     "body": "app/lib/DraftCheck.php, app/lib/GaugeTasks.php, app/lib/TaskCall.php, app/lib/TeamRunner.php",
@@ -3971,7 +3963,14 @@
    },
    "n": 14192,
    "at": "2026-12-17T01:34:00Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49950743893)",
+   "id": 82,
+   "stage": "building",
+   "n": 14193,
+   "at": "2026-12-17T01:34:02Z"
   }
  ],
- "last_n": 14192
+ "last_n": 14193
 }
