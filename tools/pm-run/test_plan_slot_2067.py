@@ -122,9 +122,16 @@ def _a(**k):
     return argparse.Namespace(**base)
 
 
-def test_queue_py_carries_the_why_of_a_terms_change():
-    m = Q.move_of(_a(cmd='goal', arg='Jason\'s tickets move to live on their own', why='the Plan gate\'s goal named the wrong outcome'))
+def test_queue_py_carries_the_why_of_a_terms_change(tmp_path, monkeypatch):
+    # r6f: its ticket check read the live list in git (#2067 is at Confirmation there); it reads its own list now
+    import ticket
+    os.makedirs(tmp_path / 'site-audit' / 'results')
+    json.dump({'requests': [{'id': 2067, 'what': 'The deciding PM', 'stage': 'planning', 'ticket': 'work'}]},
+              open(tmp_path / 'site-audit' / 'results' / 'build-requests.json', 'w'))
+    monkeypatch.setattr(ticket, 'DOCS', str(tmp_path))
+    monkeypatch.setenv('TICKET_DOCS', str(tmp_path))
+    m = Q.move_of(_a(local=False, cmd='goal', arg='Jason\'s tickets move to live on their own', why='the Plan gate\'s goal named the wrong outcome'))
     assert m['goal'].startswith('Jason') and m['terms_why'] == "the Plan gate's goal named the wrong outcome"
-    m = Q.move_of(_a(cmd='plan', scope='app/lib/GaugeTasks.php', why='widened at Plan: the lock lives in fromGit'))
+    m = Q.move_of(_a(local=False, cmd='plan', scope='app/lib/GaugeTasks.php', why='widened at Plan: the lock lives in fromGit'))
     assert m['terms_why'].startswith('widened') and m['scope'] == 'app/lib/GaugeTasks.php'
-    assert 'terms_why' not in Q.move_of(_a(cmd='goal', arg='x')), 'no why: none sent (the site then refuses a rewrite past Planning)'
+    assert 'terms_why' not in Q.move_of(_a(local=False, cmd='goal', arg='x')), 'no why: none sent (the site then refuses a rewrite past Planning)'

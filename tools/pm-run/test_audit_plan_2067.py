@@ -92,7 +92,7 @@ def test_684_goal_and_done_when_on_the_audit_ticket_name_open_work(docs):
 
 def test_684_open_work_moves(docs):
     a = args(cmd='open-work', id='684', goal="Releases aren't stopped when staging's database is down (#284)",
-             done_when="transient-signin-test passes; the next before-and-after look shows sign-in ok or the #284 note",
+             done_when="transient-signin-test passes",   # r6b: every clause one its verifier can read
              scope='tools/page-audit/check-kit.mjs, tools/page-audit/beforeafter.mjs', adds='tools/piece3-tests/transient-signin.mjs')   # r2j: its release adds it
     w, x = Q.open_work(a)
     n = w['new']
@@ -112,10 +112,13 @@ def test_open_work_refusals(docs):
     assert "isn't one" in str(e.value), 'a Work ticket takes goal, done-when and plan'
     with pytest.raises(SystemExit):
         Q.open_work(args(cmd='open-work', id='684', **dict(ok, scope='check-kit.mjs')))
-    with pytest.raises(SystemExit) as e:
-        Q.open_work(args(cmd='open-work', id='684', **dict(ok, done_when='sign-in works again')))
+    with pytest.raises(SystemExit) as e:   # r6b: a clause its verifier can't read is refused, live-only or not
+        Q.open_work(args(cmd='open-work', id='684', live_only='only a live sign-in shows it', **dict(ok, done_when='sign-in works again')))
+    assert "verifier can't read" in str(e.value)
+    with pytest.raises(SystemExit) as e:   # readable, but nothing the staging gate checks
+        Q.open_work(args(cmd='open-work', id='684', **dict(ok, done_when='the Report shows no red lines on live')))
     assert 'staging' in str(e.value)
-    w, _ = Q.open_work(args(cmd='open-work', id='684', live_only='only a live sign-in shows it', **dict(ok, done_when='sign-in works again')))
+    w, _ = Q.open_work(args(cmd='open-work', id='684', live_only='only a live sign-in shows it', **dict(ok, done_when='the Report shows no red lines on live')))
     assert 'live-only Done when: only a live sign-in shows it' in w['record']['body']
 
 
@@ -130,11 +133,11 @@ def test_673_done_when_has_nothing_for_staging():
 
 def test_673_rewritten_in_the_form_is_checked_on_staging():
     dw = ("/admin/growth/meeting-kit shows 'Enhanced page'; /admin/growth/meeting-kit shows 'Core trial'; "
-          "meeting-kit-test passes; all five rows pass on live")
+          "meeting-kit-test passes; the Report shows no red lines on live")
     staging, live = D.plan_check(dw)
     assert staging == ["/admin/growth/meeting-kit shows 'Enhanced page'", "/admin/growth/meeting-kit shows 'Core trial'",
                        'meeting-kit-test passes']
-    assert live == ['all five rows pass on live'], 'a live-only clause stays as it is'
+    assert live == ['the Report shows no red lines on live'], 'a live-only clause stays as it is'
     assert D.plan_problem(dw) == ''
     # and the gate itself (donewhen.parse) reads the page clauses as staging checks
     assert [c['shows'] for it in D.parse(dw, known={}) for c in it['checks']] == ['Enhanced page', "Core trial"]
@@ -144,13 +147,19 @@ def test_673_rewritten_in_the_form_is_checked_on_staging():
 def test_done_when_command_refuses_the_673_form(docs):
     with pytest.raises(SystemExit) as e:
         Q.move_of(args(cmd='done-when', id='2067', arg=T673_DW))
+    assert "verifier can't read" in str(e.value)   # r6b reads it before the staging gate does, live-only or not
+    with pytest.raises(SystemExit) as e:
+        Q.move_of(args(cmd='done-when', id='2067', arg=T673_DW, live_only='needs live data'))
+    assert "verifier can't read" in str(e.value)
+    with pytest.raises(SystemExit) as e:
+        Q.move_of(args(cmd='done-when', id='2067', arg='the Report shows no red lines on live'))
     assert 'nothing in this Done when can be checked on staging' in str(e.value)
-    m = Q.move_of(args(cmd='done-when', id='2067', arg=T673_DW, live_only='needs live data'))
-    assert m['done_when'] == T673_DW
+    m = Q.move_of(args(cmd='done-when', id='2067', arg='the Report shows no red lines on live', live_only='needs live data'))
+    assert m['done_when'] == 'the Report shows no red lines on live'
     with pytest.raises(SystemExit) as e:   # #2067 r2j: a named test nobody writes is refused; its release names the file it adds
-        Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; all five rows pass on live'))
+        Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; the Report shows no red lines on live'))
     assert 'not in the repo' in str(e.value)
-    m = Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; all five rows pass on live', adds='tools/promotions-tests/meeting-kit.php'))
+    m = Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; the Report shows no red lines on live', adds='tools/promotions-tests/meeting-kit.php'))
     assert m['done_when'].startswith('meeting-kit-test passes')
 
 
