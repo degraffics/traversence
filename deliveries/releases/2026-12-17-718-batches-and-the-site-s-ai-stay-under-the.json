@@ -1,0 +1,64 @@
+{
+    "id": 718,
+    "title": "Batches and the site's AI stay under the Console's 109 USD together: console_month_usd recorded as standing, batch_month_usd 69 (0 to 109, never above it), the ",
+    "why": "The reopen of #2033 (a Tier 4 'changes' verdict after Done), approved by the CFO at move 15172 and failed at verify (moves 17980-17982) because none of it was built. (1) BatchRun::send now refuses a batch when batches this month plus what the site's AI keeps (its month spend or its ai_month_usd, whichever is more) plus the batch would pass Anthropic's Console limit for the key they share (AiClient.php, BatchRun.php), so batches never starve the $40 AI; the check sits with the batch cap check under the same lock, before anything is reserved or sent. (2) batch_month_usd: 0 to 109 USD, default 69 (109 less 40, the CFO's 'equivalently'), and Thresholds::set refuses a value above the Console limit. (3) The Console limit is recorded as its own setting, console_month_usd (109 USD, 0 to 500), standing every month, January 2027 included, until a new Console reading is recorded there; no more 'for December'. A new reading also lifts a batch hold set by the API's usage-limit refusal (as changing batch_month_usd already did). (4) 'the batch's $50' is 'the month's batch limit' in BatchRun.php (the fastDraft comment, its ledger comment and its ticket note), and team-console.php's and TeamRunner.php's spending lines name the month's batch limit under the Console's $109; FAQ 0890 says all this (R16). ApiBalance's batch earmark shows the effective share (BatchRun::limitUsd). (5) is a Suggest a change to decisions/0180's note and 0183 §4.4, recorded on #2033 (move 18048), not applied. Also R17: /admin/config/thresholds scrolled sideways at 390 (to 666px): the task-tier units ('1 Haiku, low effort · 2 Sonnet, low …') sat in a no-wrap value; the value's unit now wraps, the header wraps, and the grid column can't grow past the screen. No data is changed; no migration: nothing stored for console_month_usd reads its default 109, and a stored batch_month_usd keeps its value (the shared check holds batches to 69 while the AI keeps 40). No test moved money (R29): every test uses a fake API.",
+    "proposals": "",
+    "zip": "batch-limit-2033-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/team-console.php": {
+            "sha": "dc9af2a7fd6ddceec3657ccd0db1c9ba827004cbddb1bbacaa5b12a8901b6d19",
+            "size": 13934,
+            "live_was": "96476967c0507769b469121e140d66fff70d69104c610d27ea534c6b8111992b"
+        },
+        "app/admin/sections.php": {
+            "sha": "472e98c728ce8cfb939aba0d19524ee70867543d785a6b1338bef3135f7c874f",
+            "size": 284163,
+            "live_was": "bfdfac5f0c37a7f591268e278333d06e56d15cd0b33c548740566c25bcd23cb7"
+        },
+        "app/ui/faq/030-the-directory-get-local/0890-i-m-on-the-traversence-team-what-limits-claude-s-batch-work.md": {
+            "sha": "6de752da68e23e02bcc21d6a537f39a02634b1442dfdaeb81c35c1c91ffe78a6",
+            "size": 1516,
+            "live_was": "9df410da38902a79354c23bcbb0909bdef1bb9ae2b4123ad47328c084532027d"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "953ed69d7c3964da3992e2faba07edd717ac71001d814085fb2b0c1d7c41d42a",
+            "size": 279310,
+            "live_was": "013bd8c73f6de5489da5e04563e9792c0b8f4a0574e141851341349e92531474"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "716058a8a888d3e90bad167d6389fc41a81aaca1e45b57926efe43e162050f0b",
+            "size": 50287,
+            "live_was": "f04fea7a4e4490b71fea60f2ae9616ac9dfb38033f4d54f9a66880917742b8ee"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "34b568cd41cf3b1a8c65e01a4042ef545a10f13474aaf0156847a43b35c2b654",
+            "size": 59987,
+            "live_was": "d52635a2e2e01564c8728702fc8f4defa0184207de86cc8800546a4053b907a3"
+        },
+        "app/lib/ApiBalance.php": {
+            "sha": "c57e799dc24747a17437763af8a143943c595da8bddd6cd3df2c11674f094482",
+            "size": 10614,
+            "live_was": "a918aef940ecd687d0f8baa227c322d8c5b0000b3f0634617dec163d0c86ea41"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:06:14+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-limit-2033-r2.zip: 7 files."
+        }
+    ]
+}
