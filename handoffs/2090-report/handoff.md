@@ -89,3 +89,15 @@ session or site request." Then: "Reports are different from status checks" (not 
   between the two is itself a reading worth a check (QueueTruth::odd already names each row's contradiction).
 - A Report section that lists every recorded ruling turns into a log; an objective is a direction with a measure. Recording
   "Measure:" with each standing direction is what puts it in the Report; the count of those without one is now visible.
+
+## Where r6 stands (2026-12-17 20:10 UTC)
+
+- Sent twice, withdrawn twice on staging by the same finding, not by its lines: report-2090-8 (#715) and its unchanged resend
+  report-2090-9 (#716, Resend fast path): "Access or privacy (0066 included): An error on a view that worked: 406
+  /api/stg-csp.php (executive, /admin/config/control, desktop)". Every named test and every Done-when check passed on
+  staging. The same 406 withdrew #612, #683, #690 and #699; its fix ticket is #2142 (asked to be taken next, move 18130).
+- Next: once #2142 is live, resend `build-r6/` as report-2090-10.zip with `"replaces": ["report-2090-9.zip"]`. Claims on
+  Report.php and the FAQ entry are held for it.
+- What the system learned: an Access finding blocks on every page whatever its cause, so a board-wide 406 from the CSP
+  report endpoint blocks every release that reaches /admin/config/control; resending doesn't help (the fast path re-checks
+  the same finding). The fix belongs to the endpoint (#2142), not to the release.
