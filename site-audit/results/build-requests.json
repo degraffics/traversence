@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:20:08.952Z",
+ "at": "2026-12-17T22:21:40.255Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -42,12 +42,12 @@
    "at_utc": "2026-12-10T18:24:36Z"
   },
   {
-   "id": 2033,
-   "what": "BatchRun::CAP_USD is a hard-coded 50.0 (sync-app/lib/BatchRun.php:20; 0180's note, Jason 2026-12-03): the site refuses a batch once the month's batch spend passes 50 USD, below the Console's organization limit. Jason raised the Console's monthly spend limit to 109 USD on 2026-12-16 (80.05 spent, 12.92 paid credit + 15.89 promotional left) and asked 'how do we use the entire promotional credit up?'",
-   "owner": "system · Project Manager",
-   "tier": 5,
-   "offered_utc": "2026-12-17T19:45:20Z",
-   "at_utc": "2026-12-16T14:43:51Z"
+   "id": 2067,
+   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T20:45:17Z",
+   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 2067,
@@ -9781,9 +9781,9 @@
    "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "batch-limit-2033-r3.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 5,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
    "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; the newest rows of the ai_batches table show batches sent past 50 USD of month spend, with no submit past the Console limit less the site's AI (its spend or its 40 USD cap); batchrun_run_test passes (a Batch spend-limit refusal sets one hold line, not repeated incidents); batchrun_test passes and the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; batch_feeder_test passes; the newest rows of the ai_batches table show the Batch feeder's submits since the release (drafts of ready Building tickets and Planning tickets' scope calls by the Batch lane), each batch's end followed by the next, while the promotional balance lasts, and #2033 carries one 'Batch first' line, then one hold line when the promotional balance reads $0.00",
@@ -9794,18 +9794,18 @@
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 2033-261217220002 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-16T14:46:40Z",
-   "expedited_why": "Jason, 2026-12-16 ~14:50 UTC, CEO session: 'expedite the batch limit ticket ahead of the cleanup and fix the limit on batch calls immediately'",
+   "expedited_why": "Jason, 2026-12-17 ~22:19 UTC, relayed by the senior CEO session_01CXLi5i9BvotZMgLbweXvpN: plan weekly usage at 64% and runs out before Tuesday's reset; #2033 r3 first, ahead of the other machinery",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on the PM",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11108,7 +11108,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "hold",
    "tier": null,
    "build_brief": "",
    "done_when": "intake-pulse-defect-test.php passes (a Pulse case marked a site defect creates one linked Work ticket, and Done sends the reply); intake-friction-test.php passes (3 reports of the same friction open one ticket); intake-requests-test.php passes (privacy, accessibility, legal and 0066 each open one ticket with a deadline); intake-alarms-test.php passes (security alarm, sending alarm, site down from outside, checklist and review items coming due each open one linked ticket)",
@@ -11123,9 +11123,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on the PM",
+   "shown": "stuck",
+   "shown_stage": "On hold",
+   "status": "On hold",
    "late": false
   },
   {
@@ -11141,7 +11141,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "hold",
    "tier": null,
    "build_brief": "",
    "done_when": "mismatch-faq-test.php passes (for each of the 7: staff-task approval, contact-page reports, advocates' tickets, the CIO review ticket, the simplicity veto, the SMS cap ticket, business owners' support tickets, the FAQ entry is corrected or its route exists, one row each); blueprint-step-test.php passes (each blueprint step skipped holds the ticket); live: each of the 7 is FAQ corrected or route built, shown in the plan record per item",
@@ -11154,17 +11154,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2127 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Waiting on the PM",
+   "shown": "stuck",
+   "shown_stage": "On hold",
+   "status": "On hold",
    "late": false
   },
   {
@@ -11581,6 +11575,28 @@
     "reopened": 0
    },
    {
+    "type": "wrong-stage",
+    "label": "A ticket at the wrong stage",
+    "step": "routing",
+    "role": "project-manager",
+    "total": 4,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "Builder (r3)": 1,
+     "PM delivery (pm-run 50134400417)": 1,
+     "PM task call (verify)": 1,
+     "Releases live → stage (r3)": 1
+    },
+    "logic": "GaugeTasks::move and PmCommand::reconcile",
+    "ticket": {
+     "id": 1209,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1209"
+    },
+    "reopened": 0
+   },
+   {
     "type": "bad-draft",
     "label": "A draft sent back (other)",
     "step": "draft",
@@ -11635,27 +11651,6 @@
      "id": 889,
      "state": "building",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-889"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "wrong-stage",
-    "label": "A ticket at the wrong stage",
-    "step": "routing",
-    "role": "project-manager",
-    "total": 3,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "Builder (r3)": 1,
-     "PM task call (verify)": 1,
-     "Releases live → stage (r3)": 1
-    },
-    "logic": "GaugeTasks::move and PmCommand::reconcile",
-    "ticket": {
-     "id": 1209,
-     "state": "building",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-1209"
     },
     "reopened": 0
    },
@@ -11758,6 +11753,7 @@
    "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
    "the reader, fixed: folded sections opened (#2067 r2j)": 1,
    "Builder (r3)": 1,
+   "PM delivery (pm-run 50134400417)": 1,
    "PM task call (verify)": 1,
    "Releases live → stage (r3)": 1
   },
@@ -11998,10 +11994,10 @@
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "session-rule (4): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
+   "wrong-stage (4): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
-   "wrong-stage (3): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
   ]
  },
@@ -12017,9 +12013,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16964,
-   "escalation": 209,
-   "substitution": 630,
+   "agent": 16965,
+   "escalation": 211,
+   "substitution": 632,
    "person": 2585,
    "governance": 203
   },
@@ -12131,9 +12127,9 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3655,
-    "escalation": 100,
-    "substitution": 88,
+    "agent": 3656,
+    "escalation": 102,
+    "substitution": 90,
     "person": 1947,
     "governance": 47
    }
@@ -12207,7 +12203,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 13,
-    "substitution": 22,
+    "substitution": 23,
     "person": 805,
     "governance": 20
    },
@@ -12245,9 +12241,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14272,
-    "escalation": 135,
-    "substitution": 418,
+    "agent": 14273,
+    "escalation": 137,
+    "substitution": 419,
     "person": 986,
     "governance": 111
    },
@@ -13119,7 +13115,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 0,
+    "substitution": 1,
     "person": 751,
     "governance": 10
    },
@@ -13153,9 +13149,9 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2475,
-    "escalation": 83,
-    "substitution": 63,
+    "agent": 2476,
+    "escalation": 85,
+    "substitution": 64,
     "person": 651,
     "governance": 24
    },
@@ -13251,6 +13247,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2127,
+    "at_utc": "2026-12-17T22:20:34Z",
+    "who": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+    "step": "move:hold",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2126,
+    "at_utc": "2026-12-17T22:20:34Z",
+    "who": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+    "step": "move:hold",
+    "role": "Project Manager"
+   },
    {
     "ticket": 58,
     "at_utc": "2026-12-17T20:57:43Z",
@@ -13411,31 +13421,17 @@
     "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 1121,
-    "at_utc": "2026-12-17T17:34:59Z",
-    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-    "step": "answer",
-    "role": "before-and-after check"
-   },
-   {
-    "ticket": 2109,
-    "at_utc": "2026-12-17T17:22:39Z",
-    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 183,
+  "planning": 181,
   "briefs_being_completed": 4,
   "building": 1,
-  "implementation": 0,
-  "confirmation": 69,
-  "stuck": 40,
+  "implementation": 1,
+  "confirmation": 68,
+  "stuck": 42,
   "done": 971
  }
 }
