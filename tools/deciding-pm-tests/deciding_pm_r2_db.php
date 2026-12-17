@@ -39,7 +39,8 @@ $ok(DecidingPm::delivers($pdo, $a) && TaskCall::pmDelivers($pdo, $a) && !Decidin
 $ok(TaskCall::onLive($pdo, $b) === 'task calls are switched off', 'a ticket not delivered: no verify call while the stage dispatch is off');
 $w = TaskCall::onLive($pdo, $a);
 $ok($w !== 'task calls are switched off', 'a delivered ticket: its Live event reaches the verify step (' . mb_substr($w, 0, 80) . ')');
-$ok(TaskCall::onReviewHold($pdo, ['ticket' => $b, 'rid' => 5, 'due' => ['design' => 'Design reviewer']]) === 'task calls are switched off', 'a held release of a ticket not delivered: no review call');
+// #2035 r3g-2 (item 0, #632): while the deciding PM is on it owns every held release's reviews, delivered or not (was: no review call)
+$ok(TaskCall::onReviewHold($pdo, ['ticket' => $b, 'rid' => 5, 'due' => ['design' => 'Design reviewer']]) !== 'task calls are switched off', 'a held release of a ticket not delivered: its review call is the PM\'s now (r3g-2)');
 $w = TaskCall::onReviewHold($pdo, ['ticket' => $a, 'rid' => 5, 'due' => ['design' => 'Design reviewer']]);
 $ok($w !== 'task calls are switched off', 'a delivered ticket\'s held release: its review call goes on (' . mb_substr($w, 0, 80) . ')');
 SearchIndex::setState($pdo, DecidingPm::STATE, json_encode(['on' => false]));
