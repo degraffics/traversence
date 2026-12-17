@@ -1,92 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 614,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from Scheduler.php:19 (founder_mail_tick, 10min, fast class in Dispatcher.php:51); builder finds why it stopped (cron line, switch, crash) and fixes at the cause",
-    "role": "project-manager"
-   },
-   "n": 17139,
-   "at": "2026-12-17T14:38:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1324,
-   "goal": "Keep notify_release (10min) starting on time so what it does reaches the Founder and the people the job serves; the joblate:notify_release alarm stops flapping.",
-   "n": 17140,
-   "at": "2026-12-17T14:38:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1324,
-   "done_when": "/admin/config/scheduler shows 'Quiet hours: held email'; notify_release_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:notify_release on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
-   "n": 17141,
-   "at": "2026-12-17T14:38:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1324,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/Notify.php, app/scripts/notify_release.php",
-   "n": 17142,
-   "at": "2026-12-17T14:38:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1324,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from Scheduler.php JOBS (notify_release, 10min) and Dispatcher.php CLASS_OF; builder finds why it starts late and fixes at the cause",
-    "role": "project-manager"
-   },
-   "n": 17143,
-   "at": "2026-12-17T14:38:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1382,
-   "goal": "Keep work_orders_tick (hourly) starting on time so what it does reaches the Founder and the people the job serves; the joblate:work_orders_tick alarm stops flapping.",
-   "n": 17144,
-   "at": "2026-12-17T14:38:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1382,
-   "done_when": "/admin/config/scheduler shows 'Work order reminders'; work_orders_tick_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:work_orders_tick on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
-   "n": 17145,
-   "at": "2026-12-17T14:38:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1382,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/WorkOrders.php, app/scripts/work_orders_tick.php",
-   "n": 17146,
-   "at": "2026-12-17T14:38:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 1382,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from Scheduler.php JOBS (work_orders_tick, hourly) and Dispatcher.php CLASS_OF; builder finds why it starts late and fixes at the cause",
-    "role": "project-manager"
-   },
-   "n": 17147,
-   "at": "2026-12-17T14:38:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50077503863, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50077503863 plan 000 (#614, #1324, #1382): done \u00b7 3 planned, 0 asked \u00b7 cost $0.16",
-    "role": ""
-   },
-   "n": 17148,
-   "at": "2026-12-17T14:38:57Z"
-  },
-  {
    "session": "Builder (pm-run 50077503863, group 000)",
    "id": 106,
    "release": "ses-mode-dmarc-106.zip",
@@ -12018,7 +11932,18 @@
    "level": "urgent",
    "n": 18263,
    "at": "2026-12-17T20:38:35Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50151031541)",
+   "id": 82,
+   "record": {
+    "kind": "answer",
+    "body": "PM delivery (#2035) answer: its delivery is overdue with no move: The PM acts: its delivery is taken again (no release came from the last one). its release sent (Build, to PRE-STAGE) expected by 2026-12-17 20:03 UTC (Urgent at Build, 105 min (the measured norm of 85)), set by PM task call (82-261217181522)'s outcome at 2026-12-17 18:18 UTC; no\u2026, so pm-run 50151031541 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
+    "role": "project-manager"
+   },
+   "n": 18264,
+   "at": "2026-12-17T20:38:58Z"
   }
  ],
- "last_n": 18263
+ "last_n": 18264
 }
