@@ -1,0 +1,54 @@
+{
+    "id": 659,
+    "title": "Marketplace card payments and rental holds: each charge matches one order, a hold never lapses, none booked paid before capture",
+    "why": "#723 a rental hold is taken only when its return falls within the 6 days a card holds it, and a held order isn't paid or booked until the return captures it; #725 cancelling a card order expires its Stripe session, a Square retry charges once, a late-paid or unsaved charge is reconciled by the tick; #759 verified already live, its duplicate-charge test case added.",
+    "proposals": "",
+    "zip": "market-card-holds-once.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/KindCheckout.php": {
+            "sha": "ac80c8f082b8927d286ca6082f63cddc34c0c5b49f1e25760927adf87a00036a",
+            "size": 21873,
+            "live_was": "ead8190e9abf8f309693ecda18875773c0ee65c563109ee88698f4b56ffddcbd"
+        },
+        "app/lib/MarketCheckout.php": {
+            "sha": "955ac4d9c317badb9da51f4a5ff9baa533c594c0bd4a9f4b878fe80a63abf790",
+            "size": 71700,
+            "live_was": "34c5585ef73a0ae50a6d3be27017e8e1a66ff608476548928adfeee254069880"
+        },
+        "app/lib/MarketPay.php": {
+            "sha": "6943579b234bd58893e062d03d0c7ffe9b842348f08b8453e9ecdd003938fd1f",
+            "size": 34102,
+            "live_was": "a47663d9c9c99a4301a45a2298df17d96b480249cc47b7512ebfdb441f714161"
+        },
+        "website/api/market-pay.php": {
+            "sha": "9cad7f300a35c3e0fa2ce722890c416b11e8b7950315a5b5d4a07fb1d1a88674",
+            "size": 9085,
+            "live_was": "7830def92223f709a22481dc549a1cdcae8639dfb5f0432058f17291d198359d"
+        },
+        "app/ui/faq/100-buying-and-selling-the-marketplace/0520-why-is-my-rental-deposit-held-or-charged-and-what-if-i-cance.md": {
+            "sha": "413d19096360703341285ea5818a9a8d41e3b6bea267ac757df7f5551eeabd79",
+            "size": 785,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T07:03:53+00:00",
+            "by": 0,
+            "msg": "Uploaded market-card-holds-once.zip: 5 files."
+        }
+    ]
+}
