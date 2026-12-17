@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:10:31.413Z",
+ "at": "2026-12-17T11:14:55.079Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4693,7 +4693,7 @@
    "tier": null,
    "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
-   "session": "PM task call (628-261217110419)",
+   "session": "",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (628-261216154510) was silent on it.",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 628-261217110419 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -7885,38 +7885,6 @@
    "late": false
   },
   {
-   "id": 890,
-   "at_utc": "2026-12-10T13:13:02Z",
-   "gauge": "area:corrections",
-   "build": "",
-   "item": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
-   "what": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
-   "was": "task",
-   "why": "Corrected 2 times (on #612, #628; made by batch draft 1, builder session 1). Points to: DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block). The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only ",
-   "source": "The system: the daily audit's corrections tally (item 9, #612): draft-staging-tables",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Already in live code, no new behaviour: DraftCheck::check (line ~626) collects tables made by each change (tablesIn: CREATE TABLE, Database::t(), backticks; temporary excluded) and refuses the draft unless DraftCheck::classed finds the table quoted in app/lib/staging-tables.php, in a change to it, or matching a FOLLOWS_LIKE regex; tested at tools/batch-tests/draftcheck_test.php:255. The draft's question (LIKE-to-regex via preg_quote) does not apply: classed() matches FOLLOWS_LIKE entries as ready regexes, no LIKE conversion. Draft: change nothing but a doc comment on classed(); apply session adds one test in draftcheck_test.php that a table matching a FOLLOWS_LIKE pattern and one with % or _ in its name are judged right. Follow-up: none.",
-   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "PM task call (890-261217110803)",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T10:45:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 891,
    "at_utc": "2026-12-10T13:13:02Z",
    "gauge": "area:corrections",
@@ -10360,9 +10328,11 @@
    "tier": null,
    "build_brief": "Answer to the draft's question: the SHARED list and clash rules are in tools/page-audit/checkout.py (SHARED={'app/ui/faq.md'}, HOTSPOTS, clashes(), overlap(), withdrawn_release()); held() already skips own-ticket claims and withdrawn/live releases (#1136 r14), so only the rest of clashes() is missing; copy it into PHP, invent nothing. TaskCall::held: also skip a claim whose kind isn't 'change' (Checkouts rows carry kind, functions, release), a path equal to app/ui/faq.md (shared add-only), and a claim whose release is in the ticket's replaces; hold on a claim with named functions only when they overlap the scope's functions (path::fn1,fn2), and on whole-file claims or an empty side as checkout.py overlap() does. TaskCall::start('apply'): pass the scope's path::functions (not bare paths) to held(); when held, wait as now; re-read claims (claims()) just before the send step so a claim taken during the apply is seen once more, and hold the call rather than end blocked. TaskCall::claims: unchanged contract (null = unreadable holds nothing). Corrections.php needs no change: 'apply-send-blocked' already names the rule. Test: the apply session adds tools/pm-task/held-claims-test.php (kind add, faq.md, withdrawn, replaced, function overlap vs. no overlap, whole-file, own-ticket call). Follow-up, not in this release: a lapsed claim's early release, if waits still run long.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "PM task call (1206-261217110804)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 1206-261217110804 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -11485,7 +11455,7 @@
    "build_brief": "",
    "done_when": "Scheduled tasks on live shows queue_drain_tick with its cron line present and its last start inside its cadence; joblate:queue_drain_tick on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
    "session": "",
-   "returned": "Returned to the queue Dec 16, 11:10 UTC: PM task call (2027-261216110839) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12583,7 +12553,7 @@
     "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
     "ticket": {
      "id": 890,
-     "state": "confirmation",
+     "state": "done",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
     },
     "reopened": 0
@@ -12803,8 +12773,20 @@
    }
   ],
   "untyped": {
-   "count": 351,
+   "count": 350,
    "last_day": [
+    {
+     "record": 29367,
+     "ticket": 1206,
+     "kind": "incident",
+     "words": "0182: PM task call (1206-261217110804) · task #1206 · 2026-12-17 11:13 UTC · its check failed or it gave no verdict: no…"
+    },
+    {
+     "record": 29366,
+     "ticket": 1206,
+     "kind": "outcome",
+     "words": "Task call 1206-261217110804: failed · no release or test for #1206 exists yet; the draft's held-claims rule isn't in th…"
+    },
     {
      "record": 29351,
      "ticket": 628,
@@ -12912,18 +12894,6 @@
      "ticket": 107,
      "kind": "outcome",
      "words": "Task call 107-261217100328: done · Answered \"already set\": the capacity run is a read-only staging read, so it needs no…"
-    },
-    {
-     "record": 28985,
-     "ticket": 48,
-     "kind": "incident",
-     "words": "0182: PM task call (48-261217094651) · task #48 · 2026-12-17 09:51 UTC · its check failed or it gave no verdict: Releas…"
-    },
-    {
-     "record": 28984,
-     "ticket": 48,
-     "kind": "outcome",
-     "words": "Task call 48-261217094651: failed · Release #670 is Live and byte-checked, and the mirror has the 390 CSS. The order pa…"
     }
    ]
   },
@@ -12937,7 +12907,7 @@
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "session-rule (3): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 confirmation",
+   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done",
    "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · #1209 building"
   ]
  },
@@ -12953,10 +12923,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14343,
+   "agent": 14348,
    "escalation": 122,
    "substitution": 555,
-   "person": 1554,
+   "person": 1559,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13067,10 +13037,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1034,
+    "agent": 1039,
     "escalation": 13,
     "substitution": 13,
-    "person": 916,
+    "person": 921,
     "governance": 15
    }
   ],
@@ -13144,7 +13114,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 420,
+    "person": 424,
     "governance": 17
    },
    {
@@ -13181,7 +13151,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12546,
+    "agent": 12550,
     "escalation": 54,
     "substitution": 365,
     "person": 597,
@@ -13192,7 +13162,7 @@
     "agent": 0,
     "escalation": 22,
     "substitution": 68,
-    "person": 188,
+    "person": 189,
     "governance": 24
    },
    {
@@ -13253,7 +13223,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 225,
+    "agent": 226,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14039,7 +14009,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 366,
+    "person": 370,
     "governance": 7
    },
    {
@@ -14063,7 +14033,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 749,
+    "agent": 753,
     "escalation": 2,
     "substitution": 10,
     "person": 263,
@@ -14075,7 +14045,7 @@
     "agent": 0,
     "escalation": 3,
     "substitution": 0,
-    "person": 108,
+    "person": 109,
     "governance": 2
    },
    {
@@ -14126,7 +14096,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 204,
+    "agent": 205,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
