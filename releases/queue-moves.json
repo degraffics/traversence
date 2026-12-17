@@ -14007,6 +14007,17 @@
    },
    "n": 17971,
    "at": "2026-12-17T19:43:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jGuJ3ADcJjtRM9o92)",
+   "id": 2110,
+   "record": {
+    "kind": "result",
+    "body": "Verify (strict, each Done when item): (1) /admin/config/team shows no role on standby: pass ('On standby (0)', 'Active only (44)', verify reads 50134199760, 50139102447). (2) 'Passed' under Test ticket for each role made active: fail, not run. team_audit_tick has no run-now path on staging (move 17970), its next run is staging's Heavy window (08:00-12:00 UTC 2026-12-18), and live shows its results only after the next Publish. Live's last read (move 17701): 0 Passed, 1 Not passed, 43 never run. No new read dispatched: nothing has run since. (3) A ticket for each failed role: not checkable until the tests run. (4) Count active / failed / why recorded: partial (44 active / 1 failed / 43 not run, move 17701; final counts wait for the run). Verify: fail \u2014 the test tickets haven't run: team_audit_tick is heavy with no stand-in (Dispatcher::STAND_IN), so it can't be run at once on staging without a Founder press; results reach live at the Publish after the 2026-12-18 night run.",
+    "role": "Verifier (session)"
+   },
+   "n": 17972,
+   "at": "2026-12-17T19:44:00Z"
   }
  ],
  "last_n": 17971
