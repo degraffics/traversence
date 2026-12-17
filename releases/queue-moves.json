@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 49952276683, plan 000)",
-   "id": 757,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now lists the 10 payments-checklist steps with sandbox results, plus marketplace sandbox and Jason-ruled live switch; cites decisions/0181 gate 5, 0135 Step 4a, site-audit/payments-checklist.md",
-    "role": "project-manager"
-   },
-   "n": 14215,
-   "at": "2026-12-17T01:44:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49952276683, plan 000)",
    "id": 2035,
    "record": {
     "kind": "result",
@@ -9754,7 +9743,18 @@
    },
    "n": 15171,
    "at": "2026-12-17T07:44:34Z"
+  },
+  {
+   "session": "PM task call (2033-261217074313)",
+   "id": 2033,
+   "record": {
+    "kind": "decision",
+    "body": "the CFO (a money question: decisions/0180 \u00a74.1) Tier 4 answer: already set in part, decided in part. ADR check: decisions/0180 note of 2026-12-03 and 0183 \u00a74.4 say $50 a month; Jason's 2026-12-16 Console limit of $109 (his stated direction, R20) supersedes the figure; the site's AI (ai_month_usd $40, 0163 \u00a77) and the Batch API share one ANTHROPIC_API_KEY (AiClient.php:351, BatchRun.php:280), so $109 covers both. Approved for the built batch-limit-2033-r2: (1) send() must refuse when batch month + AiClient month spend would pass the Console limit, so batches never starve the $40 AI (equivalently batch_month_usd 69 = 109-40); (2) batch_month_usd max capped at 109 until a new Console reading is recorded; (3) record 109 as the standing Console limit, not 'for December' (the Console, not the site, is the true ceiling; a change is a new Console reading); (4) wording 'the month's batch limit' replaces 'the batch's $50' in BatchRun.php comment and ticket note; plus FAQ per R16. Moving #2033 to building is the Project Manager's (R0), not mine; re-run the delivery after. Item 5: Suggest a change to decisions/0180's note of 2026-12-03 and 0183 \u00a74.4: replace '$50 a month' with 'the month's batch limit, within Jason's Console limit of $109 (2026-12-16) shared with the site's AI $40' \u2014 not applied here, no real money moved (R29), no Tier 5 needed since it follows Jason's stated direction.",
+    "role": "PM task call"
+   },
+   "n": 15172,
+   "at": "2026-12-17T07:44:36Z"
   }
  ],
- "last_n": 15171
+ "last_n": 15172
 }
