@@ -2,59 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 15,
-   "goal": "Staff see who owes what (with aging), take one payment across a client's orders, and apply credits on account, in one Money section of Back-Office",
-   "n": 14329,
-   "at": "2026-12-17T02:44:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 15,
-   "done_when": "/admin/backoffice/money opens with tabs Outstanding, Credits on account, Refunds & credit memos (design \u00a74.4); Outstanding lists each client with money owed: amount, oldest due, aging buckets current/1-30/31-60/61-90/90+, last reminder, and a total that matches the board's Balance due; Take a payment drawer records one payment across ticked open orders oldest first (0177 \u00a74) with a receipt, and each order's Paid/Owed updates, corrections by Cancel the record or Refund, never Undo (0178 note 2026-11-23); Credits on account shows each client's issued, used and 90-day expiry (0098) and Apply to an order writes credit_used with Undo (0178 \u00a73); no keyed cards (0178 \u00a75), tests go through QuickBooksPay::guardReal()/testHere(); the page has no sideways scroll at 390 and 1280; live-read.yml run as the test Executive reads the page",
-   "n": 14330,
-   "at": "2026-12-17T02:44:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 15,
-   "scope": "app/admin/manifests.php, app/lib/Orders.php, app/admin/money-console.php, website/admin/order.php, website/admin/client-order.php, app/ui/faq/",
-   "n": 14331,
-   "at": "2026-12-17T02:44:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 15,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from design \u00a74.4/M3 (research/order-management-design-2026-11-23.md) and decisions/0178 \u00a73, \u00a75 and its 2026-11-23 money-note (Cancel the record, never Undo, which overrides the design's Undo wording); 0177 \u00a74 order of payment",
-    "role": "project-manager"
-   },
-   "n": 14332,
-   "at": "2026-12-17T02:44:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 16,
-   "goal": "Staff place an order in one guided page (client, items, where and tax, payment terms, review and send) and the archived E-Commerce orders page is retired",
-   "n": 14333,
-   "at": "2026-12-17T02:44:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 16,
-   "done_when": "/admin/backoffice/orders/new opens the guided record page with 0129's command strip, no breadcrumbs, five steps Client, Items, Where and tax, Payment terms, Review and send; a finished step folds to one line with Change; every step has Back and a draft is kept; Send the order creates the order and Save as a draft keeps it; pickup asks for no address and a deposit shows cost + 15% (design \u00a74.2); /admin/ecommerce.php orders and its #orders links redirect to /admin/backoffice/orders (design M4; archive.md lists the page); no page links the old E-Commerce breadcrumb; no sideways scroll at 390; live-read.yml run as the test Executive reads the new page",
-   "n": 14334,
-   "at": "2026-12-17T02:44:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
-   "id": 16,
-   "scope": "app/admin/manifests.php, website/admin/client-order.php, website/admin/ecommerce.php, app/lib/Orders.php, archive.md, app/ui/faq/",
-   "n": 14335,
-   "at": "2026-12-17T02:44:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49960837285, plan 000)",
    "id": 16,
    "record": {
     "kind": "decision",
@@ -11133,7 +11080,18 @@
    },
    "n": 15412,
    "at": "2026-12-17T08:43:47Z"
+  },
+  {
+   "session": "Builder (pm-run 50012626834, group 000)",
+   "id": 41,
+   "record": {
+    "kind": "question",
+    "body": "Done when needs website/user/api/notices.php removed (item 6 'To purge'), which is a drop: the zip check blocks it, and CLAUDE.md R3 allows --drops only after the Tier 4 executive's Prior Ruling Check is recorded on this ticket citing the ADR the removal carries out (decisions/0137 line 445 still names it as the Notices off-switch endpoint; handoffs/communications.md:177,225 say nothing calls it). Needed: the Tier 4 executive records that check (or says which ADR supersedes 0137's mention), then re-run with --drops website/user/api/notices.php. Other item-6 entries (S3 bucket, .env leftovers, Default place row, lapsed Store.php claim, merged branches, _moved_* drops, records requests, Commons, 0164 7.1) are Jason's or ops actions and need their own tickets; Visual fixes are already done (#153,#158,#159, Blocks.php:841).",
+    "role": "Builder"
+   },
+   "n": 15413,
+   "at": "2026-12-17T08:44:15Z"
   }
  ],
- "last_n": 15409
+ "last_n": 15413
 }
