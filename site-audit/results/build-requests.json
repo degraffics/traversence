@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:15:33.663Z",
+ "at": "2026-12-17T04:16:55.401Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -13,14 +13,6 @@
    "id": 82,
    "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
    "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 99,
-   "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
-   "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -2635,37 +2627,6 @@
    "late": false
   },
   {
-   "id": 89,
-   "at_utc": "2026-11-28T15:00:08Z",
-   "gauge": "area:gate-new-paths",
-   "build": "",
-   "item": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
-   "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
-   "was": "task",
-   "why": "No test moves real money: sandbox only",
-   "source": "research/launch-plan-jan1-2026-11-26.md §4 C.3 · tools/path-checker-tests/buy-runners.mjs",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
-   "session": "",
-   "returned": "Returned to the queue Dec 17, 04:15 UTC: PM task call (89-261217041052) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T02:45:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 90,
    "at_utc": "2026-11-28T15:00:08Z",
    "gauge": "area:gate-new-paths",
@@ -2854,16 +2815,16 @@
    "why": "Jason, E1 and C7: guides publish themselves at 70, the Editorial lane works drafts under 70 and reads St. Johns first",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 E.1 · decisions/0181 notes (E1, C7) · decisions/0131 note",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "guides-rings-99.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12783,8 +12744,20 @@
    }
   ],
   "untyped": {
-   "count": 206,
+   "count": 208,
    "last_day": [
+    {
+     "record": 27598,
+     "ticket": 89,
+     "kind": "incident",
+     "words": "0182: PM task call (89-261217041052) · task #89 · 2026-12-17 04:15 UTC · its check failed or it gave no verdict: paths …"
+    },
+    {
+     "record": 27597,
+     "ticket": 89,
+     "kind": "outcome",
+     "words": "Task call 89-261217041052: failed · paths exist in `paths.mjs` but no live run is shown, and the batch draft isn't appl…"
+    },
     {
      "record": 27594,
      "ticket": 89,
@@ -12892,18 +12865,6 @@
      "ticket": 366,
      "kind": "incident",
      "words": "R6: PM task call (366-261217034005) · task #366 · 2026-12-17 03:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 27421,
-     "ticket": 957,
-     "kind": "incident",
-     "words": "0182: ticket #957 · task #957 · 2026-12-17 03:45 UTC · A fetched batch answer (Dec 16, 23:45 UTC) not applied: no files…"
-    },
-    {
-     "record": 27420,
-     "ticket": 790,
-     "kind": "incident",
-     "words": "0182: ticket #790 · task #790 · 2026-12-17 03:45 UTC · A fetched batch answer (Dec 16, 23:45 UTC) not applied: no files…"
     }
    ]
   },
@@ -12933,10 +12894,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13594,
+   "agent": 13600,
    "escalation": 117,
    "substitution": 543,
-   "person": 990,
+   "person": 992,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13047,10 +13008,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 285,
+    "agent": 291,
     "escalation": 8,
     "substitution": 1,
-    "person": 352,
+    "person": 354,
     "governance": 10
    }
   ],
@@ -13068,7 +13029,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 113,
+    "person": 114,
     "governance": 21
    },
    {
@@ -13081,7 +13042,15 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 14,
+    "agent": 16,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "role": "Chief Information Officer (accepting system · Chief Information Officer)",
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13116,7 +13085,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 186,
+    "person": 187,
     "governance": 17
    },
    {
@@ -13153,7 +13122,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11994,
+    "agent": 11996,
     "escalation": 52,
     "substitution": 356,
     "person": 458,
@@ -13958,13 +13927,31 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 34,
+    "person": 35,
     "governance": 0
    },
    {
     "day": "2026-12-17",
     "role": "Chief Financial Officer",
     "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-17",
+    "role": "Chief Information Officer",
+    "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-17",
+    "role": "Chief Information Officer (accepting system · Chief Information Officer)",
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13985,7 +13972,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 132,
+    "person": 133,
     "governance": 7
    },
    {
@@ -14009,7 +13996,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 197,
+    "agent": 199,
     "escalation": 0,
     "substitution": 1,
     "person": 124,
