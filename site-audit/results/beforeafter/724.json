@@ -1,9 +1,81 @@
 {
  "release": "724",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T20:33:09.575Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "csp-report-2142 passes: no report-uri; the page's reporter posts a ModSecurity-safe body; cspReport reads it back; every staging page carries it",
+   "test": "tools/staging-tests/csp-report-2142.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "csp-gate passes: /api/stg-csp.php still writes Held only behind the viewing password (#237)",
+   "test": "tools/staging-tests/csp-gate.php",
+   "where": "staging",
+   "ok": true
+  }
+ ],
+ "done_misses": [],
+ "notes": [
+  "executive|/admin/|desktop: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)",
+  "executive|/admin/|phone: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "drift",
+   "who": "executive",
+   "page": "/admin/",
+   "size": "desktop",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may →",
+   "after": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may→",
+   "release": "724",
+   "cause": "on a page this release's changed code doesn't run",
+   "why": "found by the release check (before and after), on a page this release's changed code doesn't run: the audit, a Work-queue fix, never a block"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "drift",
+   "who": "executive",
+   "page": "/admin/",
+   "size": "phone",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may →",
+   "after": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may→",
+   "release": "724",
+   "cause": "on a page this release's changed code doesn't run",
+   "why": "found by the release check (before and after), on a page this release's changed code doesn't run: the audit, a Work-queue fix, never a block"
+  }
+ ],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 120,
- "run": "https://github.com/degraffics/traversence/actions/runs/50148960811",
- "signins_failed": {}
+ "seconds": 310,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50149952709",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/724/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/724/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/724/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/724/faq-php-390-after.jpg"
+  }
+ ]
 }
