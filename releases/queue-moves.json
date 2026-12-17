@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50064669110, group 000)",
-   "id": 47,
-   "record": {
-    "kind": "question",
-    "body": "Cannot reproduce or fix the m1, m1b, collect-balance and complete-owed failures in this run. Those suites need the design harness: MariaDB database tvh with the full orders schema, plus php -S on 127.0.0.1:8790 (handoffs/design-harness/README.md). The harness is not here. Only an empty tv user and lv_main exist. The mirror has no migrations folder to build the schema from, and fix.py needs the live pages served. rulings.php also fails before any check: tools/order-tests/rulings.php:39 reads Mailer::$sent, a stub Mailer the run never gets. Needs a session that has the harness (or a harness image) to run the four suites and fix them. Decided by the PM/session manager.",
-    "role": "Builder"
-   },
-   "n": 16581,
-   "at": "2026-12-17T13:36:07Z"
-  },
-  {
    "session": "PM task call (14-261217133006)",
    "id": 14,
    "record": {
@@ -14616,7 +14605,14 @@
    "scope": "app/admin/control-console.php, app/admin/manifests.php, tools/control-board-tests/control-row-count-test.php",
    "n": 17927,
    "at": "2026-12-17T19:36:07Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50139549480, plan 000)",
+   "id": 2133,
+   "goal": "The company identity page at /admin/config/identity shows all 67 cards again, for the staff who use it",
+   "n": 17928,
+   "at": "2026-12-17T19:36:09Z"
   }
  ],
- "last_n": 17927
+ "last_n": 17928
 }
