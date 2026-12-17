@@ -20,6 +20,7 @@ with open(os.path.join(T, 'site-audit', 'results', 'build-requests.json'), 'w') 
 with open(os.path.join(T, 'releases', 'queue-moves.json'), 'w') as f:
     json.dump({'moves': []}, f)
 os.environ['TICKET_DOCS'] = T
+os.chdir(T)   # --local reads the list from the working directory (queue.py move_of): the fixture's, not the checkout's
 sys.path.insert(0, PA)
 import queue as q  # noqa: E402  (tools/page-audit/queue.py: first on the path)
 import ticket  # noqa: E402
@@ -65,6 +66,32 @@ class BriefMoves(unittest.TestCase):
         for argv in (('take', '124'), ('release', '128', 'x.zip')):
             with self.assertRaises(SystemExit):
                 run(*argv)
+
+    def test_brief_answer_relays_the_founders_words(self):
+        # #2067 r2k (Jason, #201 move 16304): his answer given in a session, relayed: the site applies it through GaugeTasks::answer
+        self.assertEqual(run('brief', '128', 'answer', 'a', '--note', '14 days, as written'),
+                         {'id': 128, 'brief': {'answer': {'ans': 'a', 'words': '14 days, as written'}}})
+        self.assertEqual(run('brief', '128', 'answer', 'O', '--note', 'Neither: 21 days')['brief']['answer'], {'ans': 'o', 'words': 'Neither: 21 days'})
+
+    def test_brief_answer_refusals(self):
+        for argv in (('brief', '128', 'answer', 'a'),                         # no words: his exact words are required
+                     ('brief', '128', 'answer', 'x', '--note', 'yes'),        # a, b or o only
+                     ('brief', '128', 'answer', '--note', 'yes'),             # no answer letter
+                     ('brief', '201', 'answer', 'a', '--note', 'yes'),        # a Work ticket has no brief
+                     ('brief', '124', 'answer', 'a', '--note', 'yes'),        # at Brief, its brief not sent
+                     ('brief', '127', 'answer', 'a', '--note', 'yes'),        # On hold: not waiting for him
+                     ('brief', '999', 'answer', 'a', '--note', 'yes')):       # unknown
+            with self.assertRaises(SystemExit, msg=argv):
+                run(*argv)
+
+    def test_brief_answer_after_a_send_the_list_hasnt_shown(self):
+        # the site's list lags a send by up to its next export: a send move on main for the ticket counts as sent
+        mv = os.path.join(T, 'releases', 'queue-moves.json')
+        json.dump({'moves': [{'n': 1, 'id': 124, 'brief': {'send': True}, 'session': 'x'}]}, open(mv, 'w'))
+        try:
+            self.assertEqual(run('brief', '124', 'answer', 'b', '--note', '30 days')['brief']['answer'], {'ans': 'b', 'words': '30 days'})
+        finally:
+            json.dump({'moves': []}, open(mv, 'w'))
 
     def test_an_unknown_ticket_is_refused(self):
         with self.assertRaises(SystemExit):

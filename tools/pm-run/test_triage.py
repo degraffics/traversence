@@ -435,3 +435,26 @@ def test_a_zip_refused_at_landing_is_retaken_with_why_2067_r2i():
          'tree-ruling-test (tree-ruling-test passes), which is not in the commit being landed')
     st, why = T.delivery({'id': 193, 'history': [P, R]})
     assert st == 'again' and why.startswith('its release was refused at landing') and 'tree-ruling-test' in why
+
+
+def test_a_tier5_ticket_the_founder_answered_is_triaged_again_2067_r2k(capsys):
+    # #2067 r2k (Jason, #201 move 16304): the Decide button and a session relaying his words both leave the site's record on the held
+    # ticket (GaugeTasks::FOUNDER_ANSWERED); its Tier 5 verdict no longer holds it: the next triage decides it again, with his answer
+    V = ['2026-12-17 10:00:00', 'x', 'Task #301 · PM decision: ' + T.VERDICT_LINE + 'Tier 5: how long a refund stays open']
+    A = ['2026-12-17 13:05:00', 'x', 'Task #301 · Jason (relayed by Builder (session_x)) answer: ' + T.FOUNDER_ANSWERED + '302: A: 14 days. The work it held goes back to the Project Manager (#2067 r2k).']
+    qq = {'tickets': [{'id': 301, 'title': 'Refund window', 'history': [V, A]}, {'id': 303, 'title': 'Still waiting', 'history': [V]},
+                      {'id': 304, 'title': 'Answered then decided', 'history': [V, A, ['2026-12-17 13:20:00', 'x', T.VERDICT_LINE + 'Do — 14 days']]},
+                      {'id': 305, 'title': 'Not tier 5', 'history': [V, A]}]}
+    got = T.answered_ids(qq, {301: 'tier5', 303: 'tier5', 304: 'tier5', 305: 'do'})
+    assert set(got) == {301} and got[301].startswith('the Founder answered its Decision Brief') and '14 days' in got[301]
+    with tempfile.TemporaryDirectory() as tmp:
+        qp = os.path.join(tmp, 'queue.json'); json.dump(qq, open(qp, 'w'))
+        rd = os.path.join(tmp, 'done', 'run-1'); os.makedirs(rd)
+        json.dump({'tickets': [{'id': i, 'verdict': 'tier5', 'question': 'q'} for i in (301, 303, 304)] + [{'id': 305, 'verdict': 'do'}]}, open(os.path.join(rd, 'verdicts.json'), 'w'))
+        bd = os.path.join(tmp, 'b')
+        T.main(['batches', qp, '--out', bd, '--done', os.path.join(tmp, 'done')])
+        capsys.readouterr()
+        ts = [t for f in sorted(os.listdir(bd)) if f.startswith('b') for t in json.load(open(os.path.join(bd, f)))['tickets']]
+        assert [t['id'] for t in ts] == [301] and ts[0]['retriage'].startswith('the Founder answered')
+        b = T.brief(os.path.join(bd, 'b000.json'), os.path.join(tmp, 'v.json'))
+        assert 'starts "the Founder answered its Decision Brief"' in b and 'never\n"tier5" on the same question again' in b
