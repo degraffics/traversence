@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T01:46:20.733Z",
+ "at": "2026-12-17T01:48:30.983Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6614,10 +6614,10 @@
    "owner": "system · System Architect",
    "release": "queue-truth-735.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
-   "session": "PM task call (735-261217014501)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 735-261211150027 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10016,7 +10016,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10047,7 +10047,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -12204,7 +12204,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13001,10 +13001,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13366,
+   "agent": 13374,
    "escalation": 114,
    "substitution": 542,
-   "person": 726,
+   "person": 728,
    "governance": 163
   },
   "agent_share": 0.953,
@@ -13115,10 +13115,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 57,
+    "agent": 65,
     "escalation": 5,
     "substitution": 0,
-    "person": 88,
+    "person": 90,
     "governance": 7
    }
   ],
@@ -13184,12 +13184,12 @@
     "agent": 0,
     "escalation": 7,
     "substitution": 22,
-    "person": 85,
+    "person": 87,
     "governance": 15
    },
    {
     "role": "Guard rails",
-    "agent": 921,
+    "agent": 922,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13221,7 +13221,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11828,
+    "agent": 11834,
     "escalation": 52,
     "substitution": 355,
     "person": 365,
@@ -13277,7 +13277,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 39,
+    "agent": 40,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14045,13 +14045,13 @@
     "agent": 0,
     "escalation": 5,
     "substitution": 0,
-    "person": 31,
+    "person": 33,
     "governance": 5
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14069,7 +14069,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 31,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 31,
@@ -14096,7 +14096,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 18,
+    "agent": 19,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
