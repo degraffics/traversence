@@ -1,74 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49997508489)",
-   "id": 998,
-   "stage": "building",
-   "n": 15057,
-   "at": "2026-12-17T07:07:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489)",
-   "id": 998,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49997508489 delivers it now, group \"Queue moves\", P3, team: builder, verifier; with #998, #1010. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 15058,
-   "at": "2026-12-17T07:07:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489)",
-   "id": 1010,
-   "stage": "building",
-   "n": 15059,
-   "at": "2026-12-17T07:07:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489)",
-   "id": 1010,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49997508489 delivers it now, group \"Queue moves\", P3, team: builder, verifier; with #998, #1010. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 15060,
-   "at": "2026-12-17T07:07:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489, plan 000)",
-   "id": 106,
-   "goal": "Real mail can be switched on safely: SES_MODE shown in the Service register, DKIM verified on both domains, DMARC at quarantine, so invites and notices reach inboxes (Launch Checklist B.5, decisions/0181 \u00a7212)",
-   "n": 15061,
-   "at": "2026-12-17T07:07:15Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489, plan 000)",
-   "id": 106,
-   "done_when": "The Service register's Amazon SES card shows SES_MODE and its current mode; tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.traversence.com; one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md); SES_MODE stays mock until Jason switches it live",
-   "n": 15062,
-   "at": "2026-12-17T07:07:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489, plan 000)",
-   "id": 106,
-   "scope": "app/lib/SesMail.php; app/lib/OutsideServices.php; tools/page-audit/mail-dns.sh",
-   "n": 15063,
-   "at": "2026-12-17T07:07:19Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49997508489, plan 000)",
-   "id": 106,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 scope SesMail.php (DMARC const p=none\u2192quarantine per 0181 line 212 / launch plan \u00a74 B.5; DKIM already created by SesMail records), OutsideServices.php (SES card at 'aws' case already lists SES_MODE; show the mode value and DKIM state), mail-dns.sh (check DKIM on both domains); SES_MODE=live stays Jason's call (0181 note)",
-    "role": "project-manager"
-   },
-   "n": 15064,
-   "at": "2026-12-17T07:07:21Z"
-  },
-  {
    "session": "Project Manager (pm-run 49997508489, plan 000)",
    "id": 2035,
    "record": {
@@ -13542,7 +13474,18 @@
    },
    "n": 16357,
    "at": "2026-12-17T13:06:46Z"
+  },
+  {
+   "session": "PM task call (720-261217130415)",
+   "id": 720,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 720-261217130415: done \u00b7 answered as CFO Tier 4: part 3 gets an interim position and the open Arizona sources; sandbox entries stay with a person-attended session; no files changed (cost $0.22) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50059429090",
+    "role": "PM task call"
+   },
+   "n": 16358,
+   "at": "2026-12-17T13:07:22Z"
   }
  ],
- "last_n": 16356
+ "last_n": 16358
 }
