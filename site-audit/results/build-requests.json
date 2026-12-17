@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:38:35.840Z",
+ "at": "2026-12-17T13:40:13.097Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -16,6 +16,22 @@
    "tier": null,
    "offered_utc": "2026-12-17T12:45:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 700,
+   "what": "The path checker signs in, covers the new launch paths and checks every outbound message",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-17T12:45:03Z",
+   "at_utc": "2026-12-10T08:26:39Z"
+  },
+  {
+   "id": 727,
+   "what": "Card and rental money paths safe: ledger written with each charge, holds and deposits settle once, no overselling",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-17T12:45:03Z",
+   "at_utc": "2026-12-10T08:26:48Z"
   },
   {
    "id": 757,
@@ -2143,7 +2159,7 @@
    "tier": null,
    "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
    "done_when": "Each priced item (the QR plan, monthly and yearly, and the Maps add-on) completes a sandbox purchase on the live site as a test account, with no real money moved (R29), and the order shows in the records. Which items sell on Jan 1 is Brief D's (F.3), not this ticket's.",
-   "session": "PM task call (90-261217133012)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -3000,7 +3016,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "on live, an untaken Planning ticket with its goal, Done when and decision is owned by Project Manager (8) within one hour of the drain (queue_drain_tick), shown by its History record on the Work queue; a ready ticket appears in build-requests.json ready_to_run and gets a recorded task call (TaskCall); a ticket the gate refuses stays at Planning with its hold reason shown on its row; no ticket is left untaken at Planning with the gate passing, counted on the Work queue page",
-   "session": "PM task call (151-261217133017)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 151-261217033012 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -3460,7 +3476,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The matrix is approved by Jason once and lives in one code table; every gate reads it; every refusal names who can approve; a test per row proves it",
-   "session": "PM task call (194-261217133023)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -3586,7 +3602,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A Resolution ticket shows in Needs Founder only once GaugeTasks::BRIEF's required fields are filled; Jason sees one brief at a time, recommended option first, one Decide button; sessions can fill a brief through queue.py (a brief move to GaugeTasks::briefEdit) and record at the Brief stage; Site health findings route to the Release & QA Engineering Lead's lane and show to him collapsed under a count; tests prove each",
-   "session": "PM task call (201-261217133025)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -3996,7 +4012,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test in tools/piece3-tests/ covers a section missing from the live manifest read as new, and a real drop still fails.",
-   "session": "PM task call (280-261217133028)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: no page changes. #280's Done when changes only the Piece 3 before-and-after comparison rule and its test in tools/piece3-tests/; /admin/config/identity is only the example read as new (already answered by the Project Manager on #5569, #14123, #14520). Nothing to draw; the Project Manager de…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -4313,7 +4329,7 @@
    "tier": null,
    "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
-   "session": "PM task call (628-261217133031)",
+   "session": "",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (628-261216154510) was silent on it.",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 628-261217110419 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -4447,7 +4463,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A fixed build of #481 sent as a new name (-2) with \"replaces\" passes its Before and after (advocates) check with no sign-in loss for the member test account, and is Live and byte-checked; its release record shows it.",
-   "session": "PM task call (685-261217133033)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #685 sends a fixed build (-2, replaces) of #481 restoring member sign-in; it adds no page, state or UI beyond #481's design, and its words name only a workflow run path (/degraffics/traversence/actions/runs/48502462952), not a site page. Questions #5497, #14142, #14554 already ruled notpage…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -4802,7 +4818,7 @@
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
    "done_when": "A data migration is recorded as applied only after it runs. A test shows an unrun data migration is run, not cleared. #366's Tier 4 review is recorded.",
-   "session": "PM task call (697-261217133034)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 697-261217035810 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4868,7 +4884,7 @@
    "tier": 3,
    "build_brief": "Tools-only (no site file; app/lib/Notify.php is read, not changed). Already live: staff sign-in+two-step (check-kit staffIn, staff-in.mjs), 1A towns (LAUNCH), plan/shop/market-buy runners. Missing: sign-in selector assertion and the promise check (0181 §2).\n1) NEW promise-check.mjs::promiseCheck({ACC,STAGING,hooks,...}): reads Notify.php KINDS keys as text (regex; notice.<kind> from Notices::KINDS), calls hooks.fire(kind) -> [{channel email|push|pulse|notice, link, words, state, target}], opens each link as guest/member/owner; fails on >=400, dashboard fallback, URL not under target, or page lacking state words. Returns [{kind,channel,link,problem}].\n2) paths.mjs::LAUNCH section: assert the sign-in selector; call promiseCheck on staging only with its own time share; findings become path problems (J01 bad link, J02 words vs state), write a 'Promise check' section to paths.md/paths.json, exit non-zero on any finding so the release is blocked. Never runs on live.\n3) Answer to draft question (staging endpoint to fire a kind): none exists today (no api/staging-promise.php; Notify::send(pdo,kind,to,about,words) and comms_route hold the data). Decided: hooks is injected; with no hooks the check reports 'waits for the staging fire endpoint', not a pass. Follow-up ticket (site, own release): a staff-only staging-only endpoint that calls Notify::send to a test account and returns the held email, Pulse row and notice with link/words/target. Not in this scope.\nTest: path-checker-tests/promise.mjs with fake hooks (good link, 404, dashboard fallback, wrong words, no hooks=waits) + README line.",
    "done_when": "The path checker (tools/page-audit/paths.mjs) passes the sign-in selector and the staff two-step (0097); it covers each 1A town, the Shop, plan-buy and Marketplace-buy; each outbound message kind (Notify email, push, Pulse rows, notices) is tested for link landing on its named thing and words matching state, and a failing message blocks its release (0181 promise check).",
-   "session": "PM task call (700-261217133035)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
@@ -4876,7 +4892,7 @@
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because #712 and #713 need 5 green paths.mjs runs in a row on live and in the sandbox (live-site actions are Jason's call; the sandbox needs CHECK_ACCOUNTS staging). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5416,11 +5432,12 @@
    "tier": 4,
    "build_brief": "Task #720: Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Arizona TPT is collected and reversed correctly on orders, refunds and credits, and unused credits are tracked for unclaimed-property reporting, protecting Traversence's Arizona tax duty (Launch Checklist F.6; decisions/0178 note 2026-12-02 §2, 0098)\nIn scope: app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/\nDone when: Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources\nDecisions: 0095 QR codes as a paid service, sold through QuickBooks; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance",
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
-   "session": "PM task call (720-261217131935)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 720-261217130415 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
-    "Help request (escalation): 2 approve calls on this ticket failed since its last resolution, the latest 720-261217131052 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+    "Help request (escalation): 2 approve calls on this ticket failed since its last resolution, the latest 720-261217131052 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4).",
+    "Help request: task call 720-261217131935 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "accounting-manager",
    "ready": false,
@@ -5504,7 +5521,7 @@
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "done_when": "A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.",
-   "session": "PM task call (722-261217133036)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -5672,11 +5689,11 @@
    "tier": 4,
    "build_brief": "Task #727: Card and rental money paths safe: ledger written with each charge, holds and deposits settle once, no overselling\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #322, #324, #326, #409. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Card and rental money paths are safe for buyers and businesses: each charge has its ledger row, each hold and deposit settles once, nothing is oversold\nIn scope: app/lib/ClientOrders.php, app/lib/MarketCheckout.php, app/lib/MarketPay.php, app/lib/KindCheckout.php, website/api/market-pay.php, tools/money-review-tests/card-rental-paths.php\nDone when: sandbox tests on staging (tools/money-review-tests/, mock/sandbox gateways only, no real Stripe, Square or QuickBooks call, R29 via QuickBooksPay::guardReal()/testHere()) show: a card charge and its order_ledger row are written together or not at all (M15); a rental hold is booked paid only after capture (M22); a repeated deposit refund or capture runs once (M05); the last seat or rental date cannot be sold twice (M19, same test as #252); the Finance, Tax & Billing Ops checks pass\nDecisions: 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "sandbox tests on staging (tools/money-review-tests/, mock/sandbox gateways only, no real Stripe, Square or QuickBooks call, R29 via QuickBooksPay::guardReal()/testHere()) show: a card charge and its order_ledger row are written together or not at all (M15); a rental hold is booked paid only after capture (M22); a repeated deposit refund or capture runs once (M05); the last seat or rental date cannot be sold twice (M19, same test as #252); the Finance, Tax & Billing Ops checks pass",
-   "session": "PM task call (727-261217133037)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5986,7 +6003,7 @@
    "tier": 3,
    "build_brief": "Already live: BeforeAfter passes findings a release didn't cause to the audit as tickets (auditTickets), never a block. Gap: Releases::checks() still blocks on things outside the release: pages() always adds / and /faq.php, and errorLogs() reads site-wide logs.\n1. Releases.php::pages: split into own pages (blocking) and the always-asked / and /faq.php (non-blocking); add ownPages($r) for the scope.\n2. Releases.php::errorLogs: only the folders of the release's own files count as blocking; the website/ root and admin/api logs are read but only report.\n3. Releases.php::checks: items for non-scope pages or logs get ok=null with 'audit' detail, collected in a new 'audit' list in the return; first_fail only from scope items. Staging and live alike.\n4. Releases.php::publish: after goLive, run checks live; scope failures pause as now; audit findings go to BeforeAfter::auditTickets and a note naming the release.\n5. BeforeAfter.php::auditTickets: accept findings from checks (page, what, rule, cause, owner), key ba-audit:, ticket text names the release.\n6. BeforeAfter.php::verdict: no change expected beyond reusing auditOf's shape.\nTest (apply session adds tools/release-tests/scope-only.php): a release whose own pages pass but whose / or /faq.php or unrelated log fails goes live (checks ok, ticket opened naming the release); a failure in its own page or file blocks; same finding twice makes one ticket. Follow-up: the GitHub before-and-after look needs no change.",
    "done_when": "A release goes live on scope-only checks, and nothing outside its scope can block it. The full audit runs at once after live, and every finding becomes a ticket naming its release. Tests prove both.",
-   "session": "PM task call (740-261217133038)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 740-261217050247 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6086,7 +6103,7 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "Every scheduled job runs through the dispatcher in fast, routine and heavy classes, each locked, fastest first with ageing. A run budget, outside-call timeouts, a circuit breaker that alarms and opens a ticket, and crash recording are in place. The old cron lines are removed. The budget and timeouts are Thresholds settings, suggested for Tier 4 on #618.",
-   "session": "PM task call (744-261217133039)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 744-261210180614 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6150,7 +6167,7 @@
    "tier": 4,
    "build_brief": "Only pages that should be indexed carry no noindex once the lock lifts; the sitemap lists exactly them; tags (description, canonical, og) on them. Lock stays on (#748's switch). See the plan record.",
    "done_when": "On live: trial and unverified listings, first-look guides, drafts, story-only places, posts and results each print noindex. Guides, journeys and public landmarks are in the sitemap. Each page has one title, one description, one canonical address and Open Graph tags. No page says \"Traversence placeholder page.\" No held name (decisions/0066) is in a title, description, sitemap or structured data. Gate 6's measure passes on live: a guide is indexable and a trial listing is not.",
-   "session": "PM task call (747-261217133040)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 06:15 UTC: Builder (cse_01CXLi5iDSQdNq46Pw21zMB7) was silent on it.",
    "help": [],
    "lane": "marketing-director",
@@ -6378,7 +6395,7 @@
    "tier": 4,
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
    "done_when": "On live, N wrong sign-in passwords for one email, or from one address, get a refused (429) answer with a retry time, and the right password is refused until the lockout ends; N wrong current-password tries on change-password.php are refused the same way, and request-change.php shares that count; wrong guest codes at listing/api/leave.php are refused after N tries, and a resend (ListingMessages::resendConfirm) inside the cooldown is refused with the wait shown; N, the lockout minutes and the cooldown seconds are Thresholds settings read by AuthThrottle (none only in code), the refusals say how to go on (R26); tests prove repeated failures are refused and a success clears the count; a re-check of login.php:14,27-31, change-password.php:24-28, request-change.php:29-34 and leave.php:46,48,57 finds each defect gone; live, synced and byte-checked",
-   "session": "PM task call (755-261217133042)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
    "help": [
     "Help request: task call 755-261217043421 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6446,7 +6463,7 @@
    "tier": 4,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "PM task call (759-261217133043)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -6479,7 +6496,7 @@
    "tier": null,
    "build_brief": "Guides.php::draftTick: the auto pick (today busiest first among auto_tiers [4,5], so the zone, tier 3 geo_hub, is never auto-written) becomes ring order: ring 1 = the Ancient Borderlands geo_hub (tier 3), ring 2 = micro-clusters (tier 4), ring 3 = 1A towns (tier 5); a ring opens only when every place in the one before has a guide (draft_status set or sections written) or is skipped (no coordinates, sole-town, under min_listings); inside a ring still busiest first; the zone skips the min_listings test. Gathering and writing keep the guide_draft_auto gate (AiClient::allow), so spend stays under the $40 cap with no new tool. ContentTemplates.php::placeGuide: auto_tiers default [3,4,5] (tier 3 added), note says the ring order. The saved template overrides the code default, so draftTick also forces tier 3 in while it is unwritten. Tested by the apply session adding tools/guide-tests/test_guide_rings.py (zone first, cluster only once the zone has a guide, towns only after clusters, cap-off writes nothing). Out of scope, follow-up: a ring-progress line in the admin and the launch-area limit (200 mi of Four Corners, 0181 section 3) for ring 3; other tiers stay as the cap allows.",
    "done_when": "Guides exist live for the zone, then the ~13 cluster guides, then 1A's towns, in that order, with the month's AI spend at or under $40 in the AI-cap gauge (decisions/0181 E1)",
-   "session": "PM task call (767-261217133044)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 767-261211153915 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6545,7 +6562,7 @@
    "tier": null,
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
    "done_when": "A send.py refusal only because another pending release holds the same file ends the apply call as 'waiting on release <zip>': not counted toward the 2-failure escalation, no help request; the call starts again on that release's Live event; tests cover both.",
-   "session": "PM task call (822-261217133045)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 822-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -6872,7 +6889,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Each Work queue row shows level, Late, Stalled and special request as chips (not in the status word); Filters has Level and Status values whose counts match the rows; a Stalled count on the toolbar filters in one tap; 1280 and 390 pass the Design reviewer with no sideways scroll; tested in tools/queue-truth-tests; live and synced (release #492 per handoffs/queue-truth-609/README.md).",
-   "session": "PM task call (866-261217133046)",
+   "session": "PM task call (866-261217133957)",
    "returned": "",
    "help": [
     "Help request: task call 866-261217064536 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10650,6 +10667,42 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2103,
+   "at_utc": "2026-12-17T13:39:18Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
+   "what": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
+   "was": "task",
+   "why": "Verify call 90-261217133012 on #90 (https://github.com/degraffics/traversence/actions/runs/50064329750) read the live site twice and still couldn't judge: no sandbox check exists for #90 and /admin/market/items shows only the empty marketplace Items list, not plan or add-on orders, so the live sandbox purchases and their order records aren't shown. (cost $0.10) (limit five_hour allowed, reset. Fix",
+   "source": "TaskCall #2067 r2j",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2103 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -10953,10 +11006,25 @@
     "logic": "TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns",
     "ticket": null,
     "reopened": 0
+   },
+   {
+    "type": "verify-unread",
+    "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
+    "step": "verify",
+    "role": "release-qa-lead",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "TaskCall": 1
+    },
+    "logic": "live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j)",
+    "ticket": null,
+    "reopened": 0
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 129,
+   "TaskCall": 130,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -11075,8 +11143,26 @@
    }
   ],
   "untyped": {
-   "count": 379,
+   "count": 382,
    "last_day": [
+    {
+     "record": 30701,
+     "ticket": 90,
+     "kind": "outcome",
+     "words": "Task call 90-261217133012: failed · the machinery: the live site could not be read for what this ticket's Done when nam…"
+    },
+    {
+     "record": 30688,
+     "ticket": 720,
+     "kind": "incident",
+     "words": "0182: PM task call (720-261217131935) · task #720 · 2026-12-17 13:38 UTC · its check failed or it gave no verdict: no e…"
+    },
+    {
+     "record": 30687,
+     "ticket": 720,
+     "kind": "outcome",
+     "words": "Task call 720-261217131935: failed · no execution file · run: https://github.com/degraffics/traversence/actions/runs/50…"
+    },
     {
      "record": 30667,
      "ticket": 220,
@@ -11178,24 +11264,6 @@
      "ticket": 2031,
      "kind": "incident",
      "words": "0182: ticket #2031 · task #2031 · 2026-12-17 12:30 UTC · No activity for 8 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 29770,
-     "ticket": 153,
-     "kind": "incident",
-     "words": "0182: ticket #153 · task #153 · 2026-12-17 12:30 UTC · No activity for 8.9 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 29769,
-     "ticket": 151,
-     "kind": "incident",
-     "words": "0182: ticket #151 · task #151 · 2026-12-17 12:30 UTC · No activity for 8.9 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 29768,
-     "ticket": 770,
-     "kind": "incident",
-     "words": "0182: ticket #770 · task #770 · 2026-12-17 12:30 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -11225,13 +11293,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14934,
+   "agent": 14960,
    "escalation": 143,
    "substitution": 602,
-   "person": 1934,
+   "person": 1938,
    "governance": 184
   },
-  "agent_share": 0.952,
+  "agent_share": 0.953,
   "days": [
    {
     "day": "2026-12-04",
@@ -11339,10 +11407,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1625,
+    "agent": 1651,
     "escalation": 34,
     "substitution": 60,
-    "person": 1296,
+    "person": 1300,
     "governance": 28
    }
   ],
@@ -11416,7 +11484,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 558,
+    "person": 559,
     "governance": 20
    },
    {
@@ -11453,10 +11521,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12980,
+    "agent": 13004,
     "escalation": 69,
     "substitution": 397,
-    "person": 685,
+    "person": 686,
     "governance": 97
    },
    {
@@ -11496,7 +11564,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 24,
-    "person": 99,
+    "person": 101,
     "governance": 5
    },
    {
@@ -11509,7 +11577,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 6,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12319,7 +12387,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 504,
+    "person": 505,
     "governance": 10
    },
    {
@@ -12352,10 +12420,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1183,
+    "agent": 1207,
     "escalation": 17,
     "substitution": 42,
-    "person": 351,
+    "person": 352,
     "governance": 10
    },
    {
@@ -12391,7 +12459,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 4,
-    "person": 52,
+    "person": 54,
     "governance": 2
    },
    {
@@ -12406,7 +12474,7 @@
    {
     "day": "2026-12-17",
     "role": "failed runs (#2061)",
-    "agent": 6,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
