@@ -1,17 +1,17 @@
 {
     "id": 726,
-    "title": "The Work queue's cleanup, r2: nested tickets about a ticket closed (#1135), kept only by a release in flight; a later move closes what an older rule left, with ",
+    "title": "The Work queue's cleanup, r2: nested tickets about a ticket closed (#1135), kept only by a release in flight; a later move closes what an older rule left, with",
     "why": "The verify of #2030 (2026-12-17 19:44 UTC, move 17975; live-read run 50138838775) failed on two points. (1) #1135 'Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224' stayed open: a nested ticket about a ticket, against the Done when ('no nested Unstick/privacy-check tickets'). Cause, read on live (control_queue_apply rows meta-1136 merge:1135, backlog-1126 retire:1135, clean-2030 close:1135): each cleanup kept it as 'in the draft loop: planned with its files', a plan copied from its root #224, which is Done and live (release-224-search-csrf.zip). Fix at the cause: QueueReview::cleanKeeps: a NESTED ticket about a ticket (its subject is itself one: the chain's first link, or #2031's TicketGuard::nests, the rule that refuses a new one) is kept only by a release truly in flight or a Resolution waiting for Jason (applyKeeps, as #2035 keeps an executive-checked close); the draft loop and Critical never keep it. Any other ticket keeps exempt() as before (an Unstick of a real ticket in the draft loop, like #772, stays). subjectOf: a ticket about a ticket's subject is its parent, else 'task #N' in its source (TicketGuard::subject), so the walk (metaChain, cleanEnd) and the meta pass no longer skip a row with no parent_id. (2) cleanRun: clean-2030 has ended, so a later move (queue.py clean 2030) runs again under the next key (clean-2030-2) only when cleanPending finds something left to close, the tables copied first (decisions/0162), each step in control_queue_apply with its row before; its Undo is queue.py undo-review 2030 clean-2030-2 (undoApply), and an undone run is never run over. The prevention side is #2031's TicketGuard, unchanged: it already refuses a new Unstick or check of a ticket about a ticket (tested here). Test: tools/queue-review-tests/queue_clean_2030_db.php, 47/47 on MariaDB with this zip over the live mirror; its fixture now opens the loop's legacy rows as a person's ticket (TicketGuard never gates a person's act) and marks them system-made, as the live rows are, so it runs on the live code with #2031's guard. No migration, no page drawn.",
     "proposals": "",
     "zip": "queue-cleanup-2030-3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "approved",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
+    "plan_at": "2026-12-17 20:32:26",
     "staged_at": null,
     "vetted_at": null,
     "live_at": null,
@@ -29,6 +29,26 @@
             "at": "2026-12-17T20:27:24+00:00",
             "by": 0,
             "msg": "Uploaded queue-cleanup-2030-3.zip: 1 files."
+        },
+        {
+            "at": "2026-12-17T20:27:26+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/queue-cleanup-2030-3.zip (git 0369090db8)."
+        },
+        {
+            "at": "2026-12-17T20:27:26+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-17T20:27:42+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 20:27 UTC: https://github.com/degraffics/traversence/actions/runs/50150141932."
+        },
+        {
+            "at": "2026-12-17T20:32:26+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
         }
     ]
 }
