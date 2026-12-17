@@ -192,3 +192,28 @@ Live 04:02:40 UTC, Sync 2026-12-17 04:04 UTC (d9311fe), both files byte-match. H
 - A branch name nobody checks is lost work: the brief said `pm-task-$CALL`, the lander accepted only task-call ids, and a ticket-named
   branch was never looked for. The lander now tries every name the brief or a builder uses, and triage counts tools-only work only on main.
 - A rework path gated on another mode's machinery (TaskCall's apply) is silently off when the PM owns the ticket; each owner needs its own.
+
+## r2e: repeats, watched conditions, run 49969130394's defects, the CEO's guards, failed runs — `wq2061-r2e.zip`, PR (tools)
+
+Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and tools on main with it.
+- Repeats (triage.py): an open question that isn't a builder's holds the next plan until an answer (#43: plans 14434, 14454, 14478);
+  two deliveries that ended the same way (question/refused/failed) with no new evidence between (an edit of its words, a plan, a person's
+  or session's answer, "Escalation done"; an agent's "already set" is none) are not re-taken: ONE "PM escalation (#2061): …" question,
+  routed by r2b; never again (QueueRead's `escalated`). #43's money question now reaches the CFO (DecidingPm::MONEY_Q in answererOf,
+  TaskCall::answerer names the CFO even on a Tier 5 ticket); the plan's own Tier 5 approval stays separate.
+- Watched conditions: "Watched condition (#2061): <event>; exits on …" / "Watch ended (#2061): …" (DecidingPm::WATCH, WATCH_END):
+  work() skips it, condition() shows it, its end kicks the PM; QueueRead exports `watch`. triage.py: a Do ticket whose Done when is a
+  go/no-go or N green runs (WATCH_LIKE: #118, #700/#712/#713) or an umbrella with no scope is recorded as one (acts.json, record-acts);
+  a delivery whose builder said "not a buildable release" becomes one (`ticket-result` → watch, its act).
+- Run 49969130394: a ticket taken by a session or another unended run since the read is left alone (`taken`, from main's moves, in
+  do-groups and again in the plan and deliver jobs before any write); each ticket its own verdict (its own question in the run decides;
+  a group line about #366 only is no verdict for #637/#1144); delivery needs goal, Done when and scope written (`scoped`, else the plan
+  step); a review record (#637) goes to its reviewer lane (REVIEW_NOTE question, routed as a Tier 4 ruling), never a builder.
+- The CEO's guards: a max-turns call after send.py sent its zip is done on that evidence (`sent_zip`); a help request never blocks a
+  verify (TaskCall::decide); AuditClock::askGitHub refuses a payload over 10 properties with its keys; queue.py's retry kept (tested);
+  Jason's own requests first (`order_key`, `jason_asked`). The group's #2035 line carries each ticket's verdict (`group-status`).
+- Failed runs: `.github/workflows/run-failures.yml` (workflow_run, every workflow by name; a test checks none is missing) records each
+  failed/timed-out/unstarted run once on the ticket its name carries (pm-task's run-name now "pm-task #<ticket> …") or its lane's ticket
+  (`tools/pm-run/run_failure.py`).
+- Tests: `tools/pm-run/test_r2e_2061.py` 7/7 (the live cases), `test_triage.py` 22/22, `tools/deciding-pm-tests/r2e_2061_db.php` 22/22
+  on MariaDB; every other deciding-pm, queue-dispatch and queue test as on the live copy.
