@@ -1,0 +1,1 @@
+<?php final class TeamRunner { public static $busy=false; public static function blocked($p){return null;} public static function lock($p,$w){return !self::$busy;} public static function unlock($p){} public static function mode($p,$s){return 'act';} }
