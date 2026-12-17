@@ -13338,6 +13338,17 @@
    "done_when": "Up to N (=3) PM delivery runs go at once (pm-run.yml shows 3 in progress after a kick), no two holding one ticket or scope file (releases/pm-locks.json on main, tools/pm-run/lock.py); N falls to 1 by itself on a write collision or two run failures in an hour, recorded on #2035 and #752, and returns after 2 clean hours; release parallel-pm-752.zip (DecidingPm) Live and byte-checked. The earlier faq.md merge is moot: since #2035 r3d each FAQ entry is its own file (checkout.SHARED).",
    "n": 16220,
    "at": "2026-12-17T12:35:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
+   "id": 752,
+   "record": {
+    "kind": "decision",
+    "body": "Plan (#752, Jason's direction 2026-12-17, #2035 move 16154): already set and cited: DecidingPm::kick/ask (one run, 'groups' => '1'), pm-run.yml (concurrency pm-run, deliver max-parallel 1), triage.py scope_held/taken, checkout.py's compare-and-swap claims, Releases::fromGit (inbox zips one at a time under tv_rel_git, StagingPublish in order). Decision: N runs on the site (setting 3), a lock on main by the same compare-and-swap as claims (no shared ticket or scope file), releases keep the existing one-at-a-time staging order (no Releases.php change); the faq.md merge is moot since #2035 r3d (per-file FAQ). Built: PR #2494 merged (c94756d), parallel-pm-752.zip in the inbox. Tests: test_lock_752.py (3 runs racing on git), parallel_752_db.php (MariaDB 35/35); the one-run DB suites pass at N=1.",
+    "role": "Builder"
+   },
+   "n": 16221,
+   "at": "2026-12-17T12:35:35Z"
   }
  ],
  "last_n": 16213
