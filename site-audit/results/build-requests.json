@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:52:06.822Z",
+ "at": "2026-12-17T12:01:49.560Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -88,14 +88,6 @@
    "tier": 4,
    "offered_utc": "2026-12-17T11:30:02Z",
    "at_utc": "2026-12-10T08:26:37Z"
-  },
-  {
-   "id": 711,
-   "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
-   "owner": "system · System Architect",
-   "tier": 1,
-   "offered_utc": "2026-12-17T11:30:02Z",
-   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 712,
@@ -1526,7 +1518,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (18-261217115009)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "customer-service-manager",
@@ -1588,7 +1580,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (20-261217115010)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "customer-service-manager",
@@ -5550,19 +5542,17 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #380, #388.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "b711-2.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 1,
    "build_brief": "app/admin/team-console.php (the panel's words only; all in the one team-console function): (1) Tier 1 and 2 lines: drop 'waits for the Founder's daily batch' — a data_reason change goes to its Tier 4 executive's Prior Ruling Check per 0182 Settled, no daily batch; (2) Tier 3 line: 'The eight middle managers' (0180 V12, 36 roles, no IT Manager lane), PM obtains Tier 3-5 approvals; drop the 'next release (R2)' tense if live; (3) the spending note: replace 'each role may spend $0.00 a month' with the limits-bound wording (spend stays within each role's set limit, $0 until one is set; read TeamRunner::spendLimit per role, not a typed number); (4) 'Always the Founder's': remove 'approving the daily batch' and 'never answer a Tier 3' (PM obtains Tier 3-5 approvals); (5) the 'next step' note under the steps: 'Undo in the daily summary' stays only if the digest exists, else say 'in the digest'. Do NOT edit TeamRunner::STEPS/TERRITORIES/TIER1/TIER5_WORDS or ruleData: STEPS text (e.g. triage 'IT Manager's lane') is fingerprinted, so changing it clears the Founder's approval; list it as a follow-up under a Tier 5 ruling. Test the apply session adds: tools/team-tests/console-words.php renders the panel, asserts none of 'IT Manager', 'daily batch', '$0.00 a month', 'never answer a Tier 3' appear, and asserts TeamRunner::fingerprint() equals the pre-change value.",
    "done_when": "Every line on the decision tree panel (admin team console) matches decisions/0180 V12 (36 roles, no IT Manager, eight middle managers) and decisions/0182's Settled list (limits-bound spend, no daily batch, PM obtains Tier 3-5 approvals); the wording change leaves the tree fingerprint unchanged.",
    "session": "",
    "returned": "",
-   "help": [
-    "Help request: task call 711-261210221708 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11947,7 +11937,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Decision attached: decisions/0182 (the system runs the work, PM in full command) and 0183 §5 (guard rails); each part shown on live by its own check: r2e = a repeated or watched-condition ticket shows its named event on the Work queue and Releases::take keeps a boolean 'more' (send.py refuses a 'more' the site would drop; test passes N of N); r3 = a change to a ticket kicks the PM and the 5W row is written by one writer (deciding_pm_r3*_db.php pass N of N); r4 = the ticket shows result vs time on its page; r5 = the audit path row lists every step of a Do-to-Done ticket on live; (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why",
+   "done_when": "deciding_pm_r2e-test passes (a repeated or watched-condition ticket names its event; Releases::take keeps a boolean 'more' and send.py refuses a 'more' the site would drop; N of N); deciding_pm_r3-test passes (a change to a ticket kicks the PM; the 5W row is written by one writer; N of N); deciding_pm_r4-test passes (the ticket shows result vs time; N of N); deciding_pm_r5-test passes (the audit path; N of N); each part shown on live by its own check after publish (decisions/0182, 0183 §5)",
    "session": "",
    "returned": "",
    "help": [],
@@ -12374,42 +12364,6 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2086 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2087,
-   "at_utc": "2026-12-17T11:50:45Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
-   "was": "task",
-   "why": "The deciding PM's triage run (asked at 11:50 UTC: an answer on #259) ended and the same work waits, unchanged: #2086. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Escalation done: …\", 0183 §7). N",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2087 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12987,10 +12941,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14417,
+   "agent": 14421,
    "escalation": 124,
-   "substitution": 558,
-   "person": 1638,
+   "substitution": 559,
+   "person": 1651,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13101,10 +13055,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1108,
+    "agent": 1112,
     "escalation": 15,
-    "substitution": 16,
-    "person": 1000,
+    "substitution": 17,
+    "person": 1013,
     "governance": 15
    }
   ],
@@ -13178,7 +13132,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 453,
+    "person": 462,
     "governance": 17
    },
    {
@@ -13215,18 +13169,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12609,
+    "agent": 12612,
     "escalation": 55,
     "substitution": 367,
-    "person": 609,
+    "person": 612,
     "governance": 92
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 23,
-    "substitution": 68,
-    "person": 207,
+    "substitution": 69,
+    "person": 208,
     "governance": 24
    },
    {
@@ -13287,7 +13241,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 235,
+    "agent": 236,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14073,7 +14027,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 399,
+    "person": 408,
     "governance": 7
    },
    {
@@ -14097,10 +14051,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 812,
+    "agent": 815,
     "escalation": 3,
     "substitution": 12,
-    "person": 275,
+    "person": 278,
     "governance": 5
    },
    {
@@ -14108,8 +14062,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 4,
-    "substitution": 0,
-    "person": 127,
+    "substitution": 1,
+    "person": 128,
     "governance": 2
    },
    {
@@ -14160,7 +14114,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 214,
+    "agent": 215,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14178,25 +14132,11 @@
   ],
   "substitutions": [
    {
-    "ticket": 2067,
-    "at_utc": "2026-12-17T11:50:08Z",
-    "who": "Builder (session_01CXLi5ix8w5uKcNV1mQs7FT)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 164,
-    "at_utc": "2026-12-17T11:40:41Z",
+    "ticket": 207,
+    "at_utc": "2026-12-17T11:53:53Z",
     "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-    "step": "answer",
-    "role": "Customer Service Manager"
-   },
-   {
-    "ticket": 2067,
-    "at_utc": "2026-12-17T11:35:12Z",
-    "who": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
-    "step": "decision",
-    "role": "Project Manager"
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
    },
    {
     "ticket": 2067,
@@ -14365,13 +14305,6 @@
     "who": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 748,
-    "at_utc": "2026-12-16T20:56:11Z",
-    "who": "Session (session_01CXLi5kvAfu2aNwQGUCA7H7)",
-    "step": "result",
-    "role": "Marketing Director"
    }
   ]
  }
