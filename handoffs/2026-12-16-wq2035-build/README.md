@@ -317,3 +317,39 @@ outcome, or the event chain ends silently. An arrow fn in PHP captures by value:
    (GaugeTasks::auditOpen) fires QueueTruth::onNew's kick (it goes through GaugeTasks::add, so it should); that pm-run's triage and
    deliver read Audit-born tickets (work() and triage.py take ticket type 'work' only: Audit tickets needing a Work decision are not
    read); and which of the audit's stage moves were task calls (dead while pm_task_calls is off).
+
+## Release 3g-1 (built): one PM run at a time; a Tier 4 "changes" verdict after Done reopens
+
+Builder session_01CXLi5hpdDrRwxFW4HGQWBJ, on the CEO's 3g list (items 0 and 3; Jason's moves 14097, 14102, 14104; the CFO's 14094).
+- **Site** (`deciding-pm-2035-r3g1.zip`, release #635, PR #2418): `DecidingPm::RUN_END` ("PM run <id> ended (#2035)") is a run's only
+  end (`outcome()`, the run left out of the active check); a RUN_LINE result (a plan, a group, the read's "nothing to take") is a step:
+  `kick()` with the run still counted as going. `kick()` takes `GET_LOCK('deciding_pm_kick')` (two events at once asked two runs).
+  `T4_CHANGES` on a Done ticket → `reopen()`: Planning, nobody holding it, `REOPENED` Do verdict (work() counts deliveries after it),
+  the verdict's next steps appended to Done when (`changesSteps()`), one reopen per verdict (control_queue_apply act 'reopen');
+  Undo `queue.py pm <id> unconfirm`; a verdict recorded before Live: `queue.py pm <id> reopen` (`reopenLatest()`). `liveVerify()` leaves
+  a ticket moved back to an open stage since its release's Live by anyone but the PM (#2035 was pulled to Confirmation at ~00:38 UTC on
+  3f's release after it was moved back to Building for 3g). FAQ 2900 reworded (the run's end), 2910 new (a "changes" review after Done).
+- **Docs:** pm-run.yml's `end` job (needs all jobs, always()); queue.py `pm <id> reopen`; tests `deciding_pm_r3g_db.php` 28/28,
+  r3f's two outcome lines now followed by end records (38/38), r3e 28, r3c 41, r3 39, r2 22, r1 21, test_triage 18.
+  queue_truth_db's 3 failures are there without this build too (the live copy fails them the same way).
+
+**Live**: release #635 Live 00:56:40 UTC; Sync 5b1790f (2026-12-17 00:58 UTC), 3/3 files byte-match the build. `queue.py pm 2033 reopen`
+sent as move 14143 (the CFO's move 14094's verdict).
+
+What the system learned: a workflow whose jobs each post a result has no single "done" moment unless one job says so: a run's end
+is its own record, never inferred from the last result seen. A deliberate move back to an open stage after a Live is new work; the
+verify backstop must read stage moves since the Live, or it undoes the move on the old release.
+
+## Next (3g-2 onward): what's left of the 3g list
+- **3g-2: items 1 and 4.** Their single hook points are `PmCommand::onEvent` (every record via `QueueDispatch::record`, and every
+  stage move via `GaugeTasks::setStage` → `pmEvent`) and `QueueDispatch::record` itself. All three files are in #735's release #632
+  (`queue-truth-735.zip`), staged since 22:40 UTC and not Live at 01:00 UTC. Its log stops at "Put on staging; its checks passed",
+  and it never got the after look that #634 and #635 got. Build on its live copies once it lands. Item 1: `PmCommand::onEvent` calls
+  `DecidingPm::kick($pdo, $why)` (it already skips when nothing waits or a run is going). Releases' state changes and guard trips
+  already write records. Item 4: `QueueDispatch::record` adds who/what/where/when/why once, with actual times only.
+- **3g-3: item 2, result vs time:** one check on the drain's backstop slot (`DecidingPm::resume` is already called from
+  `QueueDispatch` drain line ~292), recorded as a state on the ticket (guard-as-state). Each step's expected result and time come from
+  0183's note of 2026-12-12 and FlowGuard's per-kind norms.
+- **3g-4: items 5 and 6.** The audit's path is a live read: which of GaugeTasks::auditOpen's stage moves were task calls, dead while
+  pm_task_calls is off. Item 6 puts the flow figures on the Board's "Is it delivering?" view (TV_CB_VIEWS 'deliver' in
+  control-console.php), moved from tv_ops_flow and not copied. Money stays on Costs. Design review at 1280 and 390.
