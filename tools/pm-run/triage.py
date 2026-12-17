@@ -41,7 +41,7 @@ EXEC = {'project-manager': 'COO', 'customer-service-manager': 'COO', 'accounting
 KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'ticket', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
                'session', 'release', 'priority', 'level', 'tier', 'due', 'checklist', 'goal', 'done_when', 'in_scope', 'out_scope',
                'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake', 'retake_by',
-               'replan', 'watch', 'escalated', 'expedited')
+               'replan', 'watch', 'escalated', 'expedited', 'retriage')
 
 
 def lane_of(t):
@@ -72,6 +72,57 @@ def triaged_ids(done_dir):
         except Exception:
             pass
     return ids
+
+
+VERDICT_LINE = 'PM triage (#%d): ' % TICKET   # a verdict's record on its ticket (plan()'s NOTE; DecidingPm::note logs it as its History line)
+STALE_HOURS = 24
+
+
+def _when(s):
+    """A History line's time ('YYYY-MM-DD HH:MM:SS', UTC, as control_log stores it), or None."""
+    import datetime
+    m = re.match(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)', str(s or ''))
+    if not m:
+        return None
+    try:
+        return datetime.datetime.fromisoformat(m.group(1) + 'T' + (m.group(2) + ':00')[:8])
+    except ValueError:
+        return None
+
+
+def stale(t, now, hours=STALE_HOURS):
+    """#2035 (Jason, 2026-12-17, move 16154: "no ticket sits unattended"): '' when a triaged ticket is not stale, else why it is.
+    Stale: its newest verdict is older than `hours` and nothing has moved on it since (no History line after the verdict's own,
+    beyond the apply's minutes). The two runs of 2026-12-16 (49838208633, 49841708566) were applied (moves 13809, 13817), but the
+    site's apply keeps a ticket that is exempt (QueueReview::exempt: a release in flight, Critical, a Resolution waiting, the draft
+    loop), so 56 of their close and merge verdicts left the tickets open with only a note, and --done then skipped them for good.
+    A stale ticket is triaged again from what is true now. The verdict's line gone from the newest 15: stale only if all are old."""
+    import datetime
+    span = datetime.timedelta(hours=hours)
+    lines = [(_when(h[0]), str(h[-1])) for h in (t.get('history') or []) if isinstance(h, (list, tuple)) and h]
+    v = max((x for x, w in lines if x and VERDICT_LINE in w), default=None)
+    if v is None:
+        last = max((x for x, _ in lines if x), default=None)
+        if last is not None and now - last <= span:
+            return ''
+        return 'its verdict is older than %dh and nothing has moved on it since%s' % (hours, (' ' + last.strftime('%Y-%m-%d')) if last else '')
+    if now - v <= span:
+        return ''
+    if any(x and x > v + datetime.timedelta(minutes=15) and VERDICT_LINE not in w for x, w in lines):
+        return ''
+    return 'its verdict of %s UTC was not carried out and nothing has moved on it since' % v.strftime('%Y-%m-%d %H:%M')
+
+
+def stale_ids(q, triaged, now, hours=STALE_HOURS):
+    """{id: why} of the triaged open tickets that are stale (stale())."""
+    out = {}
+    for t in q.get('tickets', []):
+        i = int(t.get('id') or 0)
+        if i > 0 and i in triaged and i != TICKET:
+            w = stale(t, now, hours)
+            if w:
+                out[i] = w
+    return out
 
 
 def make_batches(q, size, most, skip):
@@ -123,6 +174,10 @@ How you decide (cite what is set, invent nothing; CLAUDE.md R3, R20):
   "question" is the decision Jason must make, one line. Nothing below Tier 5 goes to him.
 A ticket a person or a release in flight has (owner a person, a session working it, stage implementation or confirmation) is "do" unless
 it is plainly a duplicate. When unsure between do and close, choose do.
+A ticket with "retriage" had a verdict over 24 h ago (its "PM triage (#2035): …" line in its History) that was not carried out, and nothing
+has moved on it since: decide again from what is true now, not by repeating the old verdict. The site's apply keeps a ticket open that has a
+release in flight (Implementation or Confirmation), is Critical, or is a Resolution waiting for Jason, so a close or merge on such a ticket is
+not carried out: give it "do" (finish or verify it) or "tier5", never close or merge it.
 
 Write {verdicts_path} as JSON, exactly:
 {{"batch": "{os.path.basename(batch_path)}", "tickets": [
@@ -1175,9 +1230,145 @@ def queue_ok(path):
     return True, '%d open tickets, %d release records%s' % (len(ts), len(q.get('releases') or []), ('; not read: ' + '; '.join(map(str, q['errors'][:3]))) if q.get('errors') else '')
 
 
+def now_utc(s=''):
+    import datetime
+    return _when(s) or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+
+
+# ---- the Batch lane for triage (#2035; Jason, 2026-12-17, move 16154: a sweep this size goes by the Batch API, half price, from the
+# API credit, counted, under --max-usd; tools/batch/batch.py). A thinking-only step: no tools, so the ticket's words, the open queue's
+# titles and the decisions' names travel in the prompt, and the executives' spot-check (a session, with git grep) checks what closes.
+BATCH_SYSTEM = ('You are Traversence\'s Project Manager (role 8), the deciding PM of ticket #%d. You answer with the verdicts JSON only, '
+                'in one ```json block, nothing after it.' % TICKET)
+
+
+def batch_prompt(batch_path):
+    b = json.load(open(batch_path))
+    tool_free = brief(batch_path, 'the JSON block of your answer')
+    # the session brief's tool steps don't apply here: say so once, and the words a verdict can cite come in the prompt
+    tool_free = re.sub(r'Every ticket listed above exactly once;.*', 'Every ticket listed above exactly once; "why" at most 300 characters. '
+                       'Answer with the JSON in one ```json block and nothing after it.', tool_free, flags=re.S)
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    decisions = sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(root, 'decisions', '0*.md')))
+    idx = b.get('index')
+    index = json.load(open(idx)) if idx and os.path.exists(idx) else []
+    return (tool_free + '\n\nThis call has no tools (the Batch API): you cannot run git grep. Cite a decision by its file name below and a ticket '
+            'or release by its number from the words given; where you cannot check that something is already set or done, choose do.\n\n'
+            '<decisions>\n' + '\n'.join(decisions) + '\n</decisions>\n\n<open_queue_index>\n' +
+            '\n'.join('#%s %s (%s, %s)' % (x.get('id'), x.get('title'), x.get('lane'), x.get('stage')) for x in index) +
+            '\n</open_queue_index>\n\n<tickets>\n' + json.dumps(b['tickets'], ensure_ascii=False, indent=1) + '\n</tickets>\n')
+
+
+def batch_jobs(bdir, out, model='claude-opus-5-5'):
+    """One Batch API job per batch file (tools/batch/batch.py's jobs.jsonl), each on #2035."""
+    n = 0
+    with open(out, 'w') as f:
+        for p in sorted(glob.glob(os.path.join(bdir, 'b*.json'))):
+            k = len(json.load(open(p))['tickets'])
+            f.write(json.dumps({'id': 'triage-' + os.path.basename(p)[:-5], 'ticket': TICKET, 'model': model, 'effort': 'medium',
+                                'max_tokens': 32000, 'expect_tokens': 220 * k + 2000, 'system': BATCH_SYSTEM, 'prompt': batch_prompt(p)},
+                               ensure_ascii=False) + '\n')
+            n += 1
+    return n
+
+
+def answer_json(text):
+    """The verdicts object in an answer: its last ```json block, else its last {...} that reads."""
+    blocks = re.findall(r'```(?:json)?\s*(\{.*?\})\s*```', text or '', re.S)
+    for c in reversed(blocks):
+        try:
+            return json.loads(c)
+        except ValueError:
+            pass
+    i = (text or '').find('{')
+    while i >= 0:
+        try:
+            return json.loads(text[i:text.rindex('}') + 1])
+        except ValueError:
+            i = text.find('{', i + 1)
+    return None
+
+
+def batch_verdicts(fetch_dir, bdir, out):
+    """batch.py fetch's answers (<job id>.md) to verdicts/b*.json, each checked as the session's are (a batch that fails is left)."""
+    os.makedirs(out, exist_ok=True)
+    r = {'ok': 0, 'bad': 0, 'lines': []}
+    for p in sorted(glob.glob(os.path.join(bdir, 'b*.json'))):
+        name = os.path.basename(p)
+        ap_ = os.path.join(fetch_dir, 'triage-' + name[:-5] + '.md')
+        v = answer_json(open(ap_).read()) if os.path.exists(ap_) else None
+        b = json.load(open(p))
+        if not isinstance(v, dict):
+            r['bad'] += 1; r['lines'].append('%s: no verdicts in the answer' % name); continue
+        v['batch'] = name
+        idx = b.get('index')
+        open_ids = {int(t['id']) for t in json.load(open(idx))} if idx and os.path.exists(idx) else None
+        bad = problems(b, v, open_ids)
+        json.dump(v, open(os.path.join(out, name), 'w'), ensure_ascii=False, indent=1)
+        if bad:
+            r['bad'] += 1; r['lines'].append('%s: %s' % (name, '; '.join(bad[:4])))
+        else:
+            r['ok'] += 1; r['lines'].append('%s: ok, %d verdicts' % (name, len(v['tickets'])))
+    return r
+
+
+# ---- the daily burn-down on #2035 (Jason, 2026-12-17, move 16154: get the open tickets to zero) -------------------------------------
+JASON = re.compile(r'\bjason\b', re.I)
+
+
+def burndown(q, done_dir, prev_path, now, hours=STALE_HOURS):
+    """{'line', 'state'}: today's open count and what left since the last burn-down (prev_path: its state on main), split by how it left:
+    merged, closed or done by a triage apply (the plans' groups, retire and done), else verified Done by the delivery flow; Jason's own
+    requests (asked_by) open and finished; the open ones by their latest verdict (do, tier5, none) and how many are stale."""
+    ts = [t for t in q.get('tickets', []) if int(t.get('id') or 0) > 0 and int(t['id']) != TICKET]
+    ids = {int(t['id']) for t in ts}
+    prev = {}
+    if prev_path and os.path.exists(prev_path):
+        try:
+            prev = json.load(open(prev_path))
+        except ValueError:
+            prev = {}
+    merged, closed, tdone = set(), set(), set()
+    for p in glob.glob(os.path.join(done_dir or '', 'apply-*.json')):
+        try:
+            pl = json.load(open(p))
+        except ValueError:
+            continue
+        for g in pl.get('groups', []):
+            merged |= {int(x) for x in g.get('replaces', []) if int(x) != int(g.get('anchor') or 0)}
+        closed |= {int(d['id']) for d in pl.get('retire', [])}
+        tdone |= {int(d['id']) for d in pl.get('done', [])}
+    was = {int(i) for i in prev.get('open', [])}
+    left = was - ids
+    lm, lc, ltd = left & merged, left & closed - merged, left & tdone - merged - closed
+    lv = left - lm - lc - ltd
+    jason_was = {int(i) for i in prev.get('jason', [])}
+    jason = {int(t['id']) for t in ts if JASON.search(str(t.get('asked_by') or '')) or JASON.search(str(t.get('created_by') or ''))}
+    latest = {}
+    for p in sorted(glob.glob(os.path.join(done_dir or '', 'run-*', 'verdicts.json'))):
+        try:
+            for v in json.load(open(p)).get('tickets', []):
+                latest[int(v['id'])] = v.get('verdict')
+        except (ValueError, KeyError, TypeError):
+            pass
+    by = {}
+    for i in ids:
+        k = latest.get(i) or 'none'
+        by[k] = by.get(k, 0) + 1
+    st = stale_ids(q, set(latest), now, hours)
+    since = (' since %s' % prev['at']) if prev.get('at') else ''
+    line = ('Burn-down (#%d), %s UTC: %d open%s; left%s: %d (%d merged, %d closed, %d done by triage, %d verified Done by delivery); '
+            'Jason\'s own requests: %d open, %d finished%s; open by verdict: %s; stale (verdict over %dh, nothing since): %d.') % (
+        TICKET, now.strftime('%Y-%m-%d %H:%M'), len(ids), (' (was %d)' % len(was)) if prev else '', since, len(left), len(lm), len(lc), len(ltd),
+        len(lv), len(jason), len(jason_was - jason), since, ', '.join('%d %s' % (by[k], k) for k in sorted(by)), int(hours), len(st))
+    return {'line': line, 'state': {'at': now.strftime('%Y-%m-%d %H:%M'), 'open': sorted(ids), 'jason': sorted(jason), 'counts': {
+        'open': len(ids), 'left': len(left), 'merged': len(lm), 'closed': len(lc), 'done_by_triage': len(ltd), 'verified_done': len(lv),
+        'jason_open': len(jason), 'jason_finished': len(jason_was - jason), 'by_verdict': by, 'stale': len(st)}}}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'record-acts'])
+    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'record-acts'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
@@ -1186,11 +1377,18 @@ def main(argv=None):
     ap.add_argument('--plans')
     ap.add_argument('--moves', default=''); ap.add_argument('--run', default=''); ap.add_argument('--as', dest='as_', default='')
     ap.add_argument('--ids', default=''); ap.add_argument('--acts', default='')
+    ap.add_argument('--stale-hours', type=float, default=0); ap.add_argument('--now', default='')
+    ap.add_argument('--model', default='claude-opus-5-5'); ap.add_argument('--history', default='')
     a = ap.parse_args(argv)
     if a.cmd == 'batches':
         q = json.load(open(a.args[0]))
         os.makedirs(a.out, exist_ok=True)
-        bs = make_batches(q, max(4, a.size), a.max, triaged_ids(a.done))
+        skip = triaged_ids(a.done)
+        st = stale_ids(q, skip, now_utc(a.now), a.stale_hours) if a.stale_hours > 0 else {}
+        for t in q.get('tickets', []):
+            if int(t.get('id') or 0) in st:
+                t['retriage'] = st[int(t['id'])]
+        bs = make_batches(q, max(4, a.size), a.max, skip - set(st))
         index = [{'id': t['id'], 'title': t.get('title'), 'lane': lane_of(t), 'stage': t.get('stage') or t.get('stage_key')} for t in q.get('tickets', [])]
         json.dump(index, open(os.path.join(a.out, 'index.json'), 'w'), ensure_ascii=False)
         for n, b in enumerate(bs):
@@ -1198,7 +1396,19 @@ def main(argv=None):
         print('matrix=' + json.dumps(['%03d' % n for n in range(len(bs))]))
         print('n=%d' % len(bs))
         print('tickets=%d' % sum(len(b) for b in bs))
+        print('stale=%d' % sum(1 for b in bs for t in b if t.get('retriage')))
         return 0
+    if a.cmd == 'batch-jobs':
+        n = batch_jobs(a.args[0], a.out, a.model)
+        print('jobs=%d' % n); return 0
+    if a.cmd == 'batch-verdicts':
+        r = batch_verdicts(a.args[0], a.args[1], a.out)
+        print('\n'.join(r['lines'])); print('ok=%d' % r['ok']); print('bad=%d' % r['bad']); return 0
+    if a.cmd == 'burndown':
+        b = burndown(json.load(open(a.args[0])), a.done, a.history, now_utc(a.now), a.stale_hours or STALE_HOURS)
+        if a.out:
+            json.dump(b['state'], open(a.out, 'w'), ensure_ascii=False, indent=1)
+        print('line=' + b['line']); return 0
     if a.cmd == 'brief':
         print(brief(a.args[0], a.args[1])); return 0
     if a.cmd == 'check':
