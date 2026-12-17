@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:49:50.861Z",
+ "at": "2026-12-17T20:59:49.054Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2081,9 +2081,9 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -6327,7 +6327,7 @@
    "tier": 4,
    "build_brief": "Only pages that should be indexed carry no noindex once the lock lifts; the sitemap lists exactly them; tags (description, canonical, og) on them. Lock stays on (#748's switch). See the plan record.",
    "done_when": "On live: trial and unverified listings, first-look guides, drafts, story-only places, posts and results each print noindex. Guides, journeys and public landmarks are in the sitemap. Each page has one title, one description, one canonical address and Open Graph tags. No page says \"Traversence placeholder page.\" No held name (decisions/0066) is in a title, description, sitemap or structured data. Gate 6's measure passes on live: a guide is indexable and a trial listing is not.",
-   "session": "PM task call (747-261217204509)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 06:15 UTC: Builder (cse_01CXLi5iDSQdNq46Pw21zMB7) was silent on it.",
    "help": [],
    "lane": "marketing-director",
@@ -7633,7 +7633,7 @@
    "tier": null,
    "build_brief": "Tooling-only, no site file; lands on main with no site release. tools/page-audit/queue.py::cmd_new/move_of (line ~117): already writes goal_words from --goal (G29); keep it, no further change. releases/help-plan.json G29 (line ~1013): already state 'done: PR #2213'; verify only, change at most its wording. tools/batch-tests/test_queue_new_goal.py: exists, 4 tests, prints OK (run 2026-12-13); the apply session runs it, adds no new test. Follow-up (data only, PM on evidence): #921, #924, #925 get goal moves and leave Planning; #998 then shows its goal on the site.",
    "done_when": "tools/batch-tests/test_queue_new_goal.py passes; #921, #924 and #925 leave Planning on the Work queue page (/admin/work-queue) and read as live; a new session ticket on the live queue shows its goal there",
-   "session": "PM task call (998-261217204504)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:13 UTC: PM task call (998-261217070802) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -7650,7 +7650,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10256,8 +10256,8 @@
    "offered_utc": "2026-12-17T20:45:17Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Delayed",
    "late": false
   },
@@ -10977,7 +10977,7 @@
    "owner": "system · Project Manager",
    "release": "team-vet-standin-2110-r2.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
@@ -10994,9 +10994,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T20:15:20Z",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11674,6 +11674,27 @@
     "reopened": 0
    },
    {
+    "type": "wrong-stage",
+    "label": "A ticket at the wrong stage",
+    "step": "routing",
+    "role": "project-manager",
+    "total": 3,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "Builder (r3)": 1,
+     "PM task call (verify)": 1,
+     "Releases live → stage (r3)": 1
+    },
+    "logic": "GaugeTasks::move and PmCommand::reconcile",
+    "ticket": {
+     "id": 1209,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1209"
+    },
+    "reopened": 0
+   },
+   {
     "type": "draft-staging-tables",
     "label": "A draft makes a table without classing it in staging-tables.php",
     "step": "draft",
@@ -11690,26 +11711,6 @@
      "id": 890,
      "state": "done",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "wrong-stage",
-    "label": "A ticket at the wrong stage",
-    "step": "routing",
-    "role": "project-manager",
-    "total": 2,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "Builder (r3)": 1,
-     "Releases live → stage (r3)": 1
-    },
-    "logic": "GaugeTasks::move and PmCommand::reconcile",
-    "ticket": {
-     "id": 1209,
-     "state": "building",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-1209"
     },
     "reopened": 0
    },
@@ -11792,6 +11793,7 @@
    "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
    "the reader, fixed: folded sections opened (#2067 r2j)": 1,
    "Builder (r3)": 1,
+   "PM task call (verify)": 1,
    "Releases live → stage (r3)": 1
   },
   "drafts_returned_last_day": [],
@@ -12034,8 +12036,8 @@
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "usage-stopped (3): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done",
-   "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · #1209 building"
+   "wrong-stage (3): GaugeTasks::move and PmCommand::reconcile · #1209 building",
+   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
   ]
  },
  "steps": {
@@ -12050,13 +12052,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16669,
-   "escalation": 202,
-   "substitution": 628,
-   "person": 2526,
+   "agent": 16684,
+   "escalation": 205,
+   "substitution": 630,
+   "person": 2537,
    "governance": 202
   },
-  "agent_share": 0.953,
+  "agent_share": 0.952,
   "days": [
    {
     "day": "2026-12-04",
@@ -12164,10 +12166,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3360,
-    "escalation": 93,
-    "substitution": 86,
-    "person": 1888,
+    "agent": 3375,
+    "escalation": 96,
+    "substitution": 88,
+    "person": 1899,
     "governance": 46
    }
   ],
@@ -12241,7 +12243,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 780,
+    "person": 787,
     "governance": 20
    },
    {
@@ -12278,10 +12280,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14109,
-    "escalation": 128,
-    "substitution": 416,
-    "person": 955,
+    "agent": 14123,
+    "escalation": 131,
+    "substitution": 418,
+    "person": 959,
     "governance": 110
    },
    {
@@ -12358,7 +12360,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 483,
+    "agent": 484,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13153,7 +13155,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 726,
+    "person": 733,
     "governance": 10
    },
    {
@@ -13186,10 +13188,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2312,
-    "escalation": 76,
-    "substitution": 61,
-    "person": 620,
+    "agent": 2326,
+    "escalation": 79,
+    "substitution": 63,
+    "person": 624,
     "governance": 23
    },
    {
@@ -13258,7 +13260,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 462,
+    "agent": 463,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13284,6 +13286,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 58,
+    "at_utc": "2026-12-17T20:57:43Z",
+    "who": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 58,
+    "at_utc": "2026-12-17T20:57:41Z",
+    "who": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2142,
     "at_utc": "2026-12-17T20:38:53Z",
@@ -13444,28 +13460,14 @@
     "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2109,
-    "at_utc": "2026-12-17T17:21:27Z",
-    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2090,
-    "at_utc": "2026-12-17T14:04:41Z",
-    "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 180,
+  "planning": 181,
   "briefs_being_completed": 2,
-  "building": 2,
+  "building": 1,
   "implementation": 1,
   "confirmation": 71,
   "stuck": 40,
