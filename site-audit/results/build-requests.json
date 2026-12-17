@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:37:46.777Z",
+ "at": "2026-12-17T08:43:52.934Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -304,14 +304,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T07:15:03Z",
    "at_utc": "2026-12-03T20:25:20Z"
-  },
-  {
-   "id": 273,
-   "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T07:15:03Z",
-   "at_utc": "2026-12-03T20:50:17Z"
   },
   {
    "id": 603,
@@ -1272,9 +1264,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
-   "session": "PM task call (6-261217083446)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 6-261217083446 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
@@ -1453,7 +1447,7 @@
    "owner": "system · System Architect",
    "release": "order-m2b-resume.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "ClientOrders.php::legs (new, beside boardState): leg 1 = first work order out and not received (At the vendor / Ready at <vendor> for us to collect / On its way to us, with carrier and tracking from order_work_orders.delivery/status/carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with order_lines.ship_carrier/tracking. No work order: as before. No migration.\nClientOrders.php::boardState (l.989, Delivery block l.1005-1020): word and sentence come from legs(), not the stage-only reading, so Order #12 (Will Call) no longer says 'Ready for pickup at our shop' before Receive.\nClientOrders.php::deliverables: use legs() for the delivery line where it shows the leg.\nWorkOrders.php::goesTo (new): a shipping work order with no ship-to goes to us (our address), never blank.\nWorkOrders.php::legWords (new): one wording for a work order's leg, shared by legs() and the vendor email.\nWorkOrders.php::moveItems: on Receive, the order's delivery switches from leg 1 to leg 2.\nfaq.md: delivery entry updated from the visitor's view (check faq.php# anchors first).\nMirror not checked out in this call (no traverse-3way-sync present); names taken from the ticket's earlier live check. Apply session adds tools/order-tests/m2b.php: Order #12 reads vendor leg before Receive and client leg after; no-ship-to work order goes to us. Follow-up: client-order.php and tools.php untouched.",
    "session": "",
@@ -4407,16 +4401,16 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #273: Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)\nWhy: Incident follow-up (Jason ~20:50 UTC: 'This was a violation in accuracy'; the CEO read 0180's role table as current and missed G1). R0 system-knowledge fix: an inline marker so no reader takes the table as current. Tier 1 wording; no rule changes (G1 is Jason's Tier 5 ruling of 2026-12-02). (source: 0180 G1 note (2026-12-03); CLAUDE.md R0, R20 (Tiers 1-2 publish alone))\nGoal: Stop a live harm: a reader taking 0180's 32-role appendix as current (the CEO did, 2026-12-03) when V12's 36 roles are the roster of record; R0 system-knowledge fix, Tier 1 wording, no rule change (0180 G1 note, 2026-12-03; R5 live harm)\nDone when: decisions/0180.md's appendix heading 'The 32 roles mapped to today's roster' carries an inline note marking it superseded by G1 (V12) and pointing to the V12 roster map (present at line 194); nothing else in 0180 changes.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (273-261217084349)",
    "returned": "",
    "help": [
     "Help request: task call 273-261211184727 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12547,8 +12541,20 @@
    }
   ],
   "untyped": {
-   "count": 322,
+   "count": 324,
    "last_day": [
+    {
+     "record": 28697,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "0182: PM task call (6-261217083446) · task #6 · 2026-12-17 08:40 UTC · its check failed or it gave no verdict: paid-led…"
+    },
+    {
+     "record": 28696,
+     "ticket": 6,
+     "kind": "outcome",
+     "words": "Task call 6-261217083446: failed · paid-ledger-test fails 5 of 6 on the live mirror, and the Ledger rows on the Modules…"
+    },
     {
      "record": 28664,
      "ticket": 757,
@@ -12656,18 +12662,6 @@
      "ticket": 34,
      "kind": "incident",
      "words": "R6: PM task call (34-261217074314) · task #34 · 2026-12-17 07:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 28391,
-     "ticket": 43,
-     "kind": "incident",
-     "words": "R6: PM task call (43-261217074315) · task #43 · 2026-12-17 07:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 28378,
-     "ticket": 214,
-     "kind": "incident",
-     "words": "0182: ticket #214 · task #214 · 2026-12-17 07:45 UTC · A fetched batch answer (Dec 17, 04:45 UTC) not applied: no files…"
     }
    ]
   },
@@ -12697,10 +12691,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14077,
+   "agent": 14105,
    "escalation": 122,
    "substitution": 551,
-   "person": 1284,
+   "person": 1296,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12811,10 +12805,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 768,
+    "agent": 796,
     "escalation": 13,
     "substitution": 9,
-    "person": 646,
+    "person": 658,
     "governance": 15
    }
   ],
@@ -12832,7 +12826,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 150,
+    "person": 152,
     "governance": 22
    },
    {
@@ -12888,12 +12882,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 300,
+    "person": 306,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 947,
+    "agent": 948,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12925,10 +12919,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12350,
+    "agent": 12373,
     "escalation": 54,
     "substitution": 363,
-    "person": 533,
+    "person": 537,
     "governance": 92
    },
    {
@@ -12997,7 +12991,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 173,
+    "agent": 177,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13738,7 +13732,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 71,
+    "person": 73,
     "governance": 1
    },
    {
@@ -13783,13 +13777,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 246,
+    "person": 252,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 28,
+    "agent": 29,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13807,10 +13801,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 553,
+    "agent": 576,
     "escalation": 2,
     "substitution": 8,
-    "person": 199,
+    "person": 203,
     "governance": 5
    },
    {
@@ -13870,7 +13864,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 152,
+    "agent": 156,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
