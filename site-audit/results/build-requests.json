@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T19:31:46.574Z",
+ "at": "2026-12-17T19:35:45.909Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1306,7 +1306,7 @@
    "tier": null,
    "build_brief": "Release 1 of phase 2: the Thread section, no AI (Ask Claude, Start the build, Gemini read are follow-ups; faq.md entry in a small follow-up ticket, R16). TaskThread.php (new): ensure() creates control_gauge_task_posts, safe twice; post() refuses an empty body; posts()/thread() merge staff posts with GaugeTasks::history(), oldest first; render() returns the section (data-spell box, TvAsk, data-tv-time). GaugeTasks::history gives each row a kind; report adds a thread count. control-console.php::tv_cb_wq_page: Thread section last, after tv_cb_wq_runs, via TaskThread::render. api.php: new action qpost in the existing qhistory in_array list, and qhistory returns the merged thread. admin-control.js: post button via the wqpSend/wqpLoad pattern, redraw the section. Answers: permission key: no new key, reuse the control tool's ControlBoard::can() check already above those actions (no config.workq.thread). The api.php anchors (qhistory list line 239, qhistory block line 256) occur once each in the live mirror. The apply session adds tools/control-board-tests/thread.php (the folder's plain-php style, README line): ensure twice, post/posts order, history merge, empty body refused. No migration file: ensure() creates the table.",
    "done_when": "The transition plan's phase 2 live: tasks worked in their thread through the four stages, each role's queue on the Work queue, cutover by Tue Dec 15, 2026",
-   "session": "PM task call (22-261217193002)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (the Project Manager, from run #2546, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #22: Work queue phase 2\nStage: Confirmation, idle 4 hours. Priority 2. Lane: Project Manager.\nIts gate still needs: every step is confirmed (it moves by itself).\nIts Unstick ticket, task #761, is idle too.\nDecisions attached: 0179, 0180.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: escalated: 2 task calls failed on it (decisions/0182 §2.4))",
@@ -2283,7 +2283,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Both Winslow paths pass with no such note",
-   "session": "PM task call (92-261217193008)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "",
@@ -3153,7 +3153,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged); two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log; tests for Releases::agentGate/autoPublish pass N of N",
-   "session": "PM task call (149-261217193005)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 149-261217143214 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6806,7 +6806,7 @@
    "tier": null,
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
    "done_when": "A send.py refusal only because another pending release holds the same file ends the apply call as 'waiting on release <zip>': not counted toward the 2-failure escalation, no help request; the call starts again on that release's Live event; tests cover both.",
-   "session": "PM task call (822-261217193010)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 822-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -10391,7 +10391,7 @@
    "owner": "system · before-and-after check",
    "release": "",
    "ticket": "audit",
-   "stage": "confirmation",
+   "stage": "confirmed",
    "tier": 2,
    "build_brief": "",
    "done_when": "",
@@ -10406,8 +10406,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Audit · Planning",
+   "shown": "implementation",
+   "shown_stage": "Audit · Confirmed",
    "status": "Queued",
    "late": false
   },
@@ -10529,7 +10529,7 @@
    "owner": "system · System Architect",
    "release": "wq2067-r6.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
@@ -10548,9 +10548,9 @@
    "offered_utc": "2026-12-17T18:15:24Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11752,6 +11752,78 @@
    "shown_stage": "Planning · design",
    "status": "Next up",
    "late": false
+  },
+  {
+   "id": 2141,
+   "at_utc": "2026-12-17T19:33:46Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's deliver run (asked at 19:33 UTC: a change on #92: a outcome record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #138, #169, #171, #189, #214, #218, #260, #265, #603, #667, #688, #689, #690 and 114 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2142,
+   "at_utc": "2026-12-17T19:34:53Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Fix: Release #612 was stopped by the before-and-after check: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)",
+   "what": "Fix: Release #612 was stopped by the before-and-after check: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)",
+   "was": "task",
+   "why": "Opened from Audit #2052 (#2067 r6): A view was worse after it, caused by its own changed lines (decisions/0179 rule 2's four rules): Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraff",
+   "source": "task #2052 (Audit)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2142 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -12350,10 +12422,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16379,
+   "agent": 16397,
    "escalation": 168,
    "substitution": 611,
-   "person": 2364,
+   "person": 2372,
    "governance": 202
   },
   "agent_share": 0.955,
@@ -12464,10 +12536,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3070,
+    "agent": 3088,
     "escalation": 59,
     "substitution": 69,
-    "person": 1726,
+    "person": 1734,
     "governance": 46
    }
   ],
@@ -12541,7 +12613,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 728,
+    "person": 731,
     "governance": 20
    },
    {
@@ -12578,10 +12650,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13929,
+    "agent": 13944,
     "escalation": 94,
     "substitution": 403,
-    "person": 868,
+    "person": 873,
     "governance": 110
    },
    {
@@ -12658,7 +12730,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 435,
+    "agent": 438,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13453,7 +13525,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 674,
+    "person": 677,
     "governance": 10
    },
    {
@@ -13486,10 +13558,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2132,
+    "agent": 2147,
     "escalation": 42,
     "substitution": 48,
-    "person": 534,
+    "person": 539,
     "governance": 23
    },
    {
@@ -13558,7 +13630,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 414,
+    "agent": 417,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13763,11 +13835,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 139,
+  "planning": 140,
   "briefs_being_completed": 2,
   "building": 2,
   "implementation": 1,
-  "confirmation": 119,
+  "confirmation": 120,
   "stuck": 41,
   "done": 997
  }
