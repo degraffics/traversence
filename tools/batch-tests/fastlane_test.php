@@ -6,7 +6,7 @@
 //   - critical(): priority 1 + an open Trip alarm linked → Critical; a Warning, a cleared alarm, priority 2 or no link → not;
 //   - a Critical draft: one Messages API call with the batch job's own params (model, system, prompt, max_tokens); its cost in
 //     ai_jobs as pm_draft (the AI cap); the answer saved where a batch's goes; the same "Batch … ended" result on the ticket;
-//     checked at once (a pass applies at once: the check decides, #628 R2); a $0 ledger row against the batch's $50;
+//     checked at once (a pass applies at once: the check decides, #628 R2); a $0 ledger row against the month's batch limit;
 //   - not Critical → the Messages API too (Jason, 22:40 UTC: "regular API for fast quick work, otherwise batch it"), but past 90% of the
 //     AI cap → the batch; Critical may use the whole cap; the AI cap reached, or pm_draft switched off → the batch instead;
 //   - a call that fails: recorded as an incident on the ticket, the ledger row failed, no retry and no batch in the same run.
@@ -79,7 +79,7 @@ $t('Critical: one Messages API call, no batch', count($calls) === 1 && $batch ==
 $t('… with the batch job\'s own params (model, system, prompt with the file, max_tokens)', ($calls[0]['model'] ?? '') === 'claude-sonnet-5-5' && ($calls[0]['max_tokens'] ?? 0) === 8000 && str_contains((string) ($calls[0]['system'] ?? ''), 'You draft the plan') && str_contains((string) $calls[0]['messages'][0]['content'], 'fingerprint="' . $fp . '"'));
 $j = $pdo->query("SELECT * FROM ai_jobs WHERE kind = 'pm_draft'")->fetch(PDO::FETCH_ASSOC);
 $t('… its cost in ai_jobs as pm_draft (the platform\'s AI cap counts it)', $j && (int) $j['ref_id'] === 701 && (int) $j['cost_micros'] === AiClient::callMicros('claude-sonnet-5-5', 3000, 800) && $j['status'] === 'done', $j);
-$t('… a $0 ledger row against the batch\'s $50, done', $r && $r['status'] === 'done' && (int) $r['cost_micros'] === 0 && str_starts_with((string) $r['batch_id'], 'fast-701-') && $r['name'] === 'site:draft-701' && BatchRun::monthMicros($pdo) === 0, $r);
+$t('… a $0 ledger row against the month\'s batch limit, done', $r && $r['status'] === 'done' && (int) $r['cost_micros'] === 0 && str_starts_with((string) $r['batch_id'], 'fast-701-') && $r['name'] === 'site:draft-701' && BatchRun::monthMicros($pdo) === 0, $r);
 $t('… the answer saved where a batch\'s goes', isset($saved['research/ai-results/site-draft-701/draft-701.md'], $saved['research/ai-results/site-draft-701/cost.json']), array_keys($saved));
 $t('… the same "Batch … ended" result (the apply reads it), naming the fast lane', $rec(701, 'Batch fast-701-% ended.%Output: research/ai-results/site-draft-701/draft-701.md%fast lane%') === 1 && $rec(701, 'Fast draft fast-701-% sent by the site (Critical: priority 1%') === 1);
 $t('… checked at once: a pass, and no review asked (the check decides, #628 R2)', $rec(701, 'Draft check: pass%') === 1 && $rec(701, DraftCheck::REVIEW_ASK . '%') === 0);

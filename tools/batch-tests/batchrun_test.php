@@ -1,7 +1,10 @@
 <?php
 // Ticket #286 (decisions/0182 release 1): BatchRun, the site's own batch path. No database, no network. Run: php tools/batch-tests/batchrun_test.php [mirror sync-app root]
+// (default: the live mirror, ../traverse-3way-sync/sync-app). #2033 r2: checks 2 and 3 follow the live code (a refusal before any request is
+// any code < 0, -2 being ServiceHealth's hold; the lock is read in send(), as fastDraft has its own since #628), and the ledger's migration
+// is read from its build folder here, since migrations run once and never sync.
 declare(strict_types=1);
-$root = ($argv[1] ?? __DIR__ . '/../../sync-app') . '/lib/';
+$root = rtrim($argv[1] ?? __DIR__ . '/../../../traverse-3way-sync/sync-app', '/') . '/lib/';
 $src = file_get_contents($root . 'BatchRun.php');
 $fail = 0; $t = function (bool $ok, string $what) use (&$fail) { echo ($ok ? 'ok   ' : 'FAIL ') . $what . "\n"; if (!$ok) $fail++; };
 require_once $root . 'BatchRun.php';
@@ -35,11 +38,12 @@ $t(str_contains($src, 'QueueDispatch::incident(') && str_contains($src, "'start'
 $t(!preg_match('/\breadonly\b|\benum\s+\w/', $src), 'PHP 8.0 only');
 // the CFO's Tier 4 fixes (#286, move 979): nothing possibly charged leaves the cap; one at a time; no double submit; no orphan; settle once
 $t(!str_contains($src, "AND status <> 'failed'") && str_contains($src, "gmdate('Y-m-01')") && !preg_match('/(?<!gm)date\\(\'Y-m-01\'\\)/', $src), '1, 7: every row counts toward the month, in UTC');
-$t(str_contains($src, '$refused = ($code >= 400 && $code < 500) || $code === -1;') && str_contains($src, "cost_micros = \" . (\$refused ? '0' : 'est_micros')"), '2: only a 4xx books $0; a timeout or 5xx keeps the reserve');
-$t(str_contains($src, "GET_LOCK('tv-batch-cap'") && str_contains($src, "RELEASE_LOCK('tv-batch-cap')") && strpos($src, "GET_LOCK('tv-batch-cap'") < strpos($src, 'self::monthMicros($pdo) / 1e6') && strpos($src, 'self::monthMicros($pdo) / 1e6') < strpos($src, 'INSERT INTO'), '3: the cap check and the reserve are one step under a lock');
+$t(str_contains($src, '$refused = ($code >= 400 && $code < 500) || $code < 0;') && str_contains($src, "cost_micros = \" . (\$refused ? '0' : 'est_micros')"), '2: only a 4xx books $0; a timeout or 5xx keeps the reserve');
+$send = (string) strstr($src, 'private static function send(');
+$t(str_contains($send, "GET_LOCK('tv-batch-cap'") && str_contains($send, "RELEASE_LOCK('tv-batch-cap')") && strpos($send, "GET_LOCK('tv-batch-cap'") < strpos($send, 'self::monthMicros($pdo) / 1e6') && strpos($send, 'self::monthMicros($pdo) / 1e6') < strpos($send, 'self::consoleUsd($pdo)') && strpos($send, 'self::consoleUsd($pdo)') < strpos($send, 'INSERT INTO'), '3: the cap check, the Console-limit check (#2033) and the reserve are one step under a lock');
 $t(str_contains($src, "status IN ('sending', 'sent')") && str_contains($src, 'one batch at a time per file'), '4: a file already out is not sent twice');
 $t(str_contains($src, "status = 'sending' AND created_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE)") && str_contains($src, 'left sending'), '5: an orphan sending row is closed, reserved and said');
 $t(str_contains($src, "WHERE id = ? AND status = 'sent' AND next_at <= UTC_TIMESTAMP()") && str_contains($src, "WHERE id = ? AND status = 'sent'\");") && str_contains($src, 'was already settled'), '6: a tick claims the batch; the result is settled once');
-$mig = file_get_contents(($argv[1] ?? __DIR__ . '/../../sync-app') . '/migrations/2026-12-04_ai_batches.sql');
+$mig = (string) @file_get_contents(__DIR__ . '/../../handoffs/site-batch-286/build/app/migrations/2026-12-04_ai_batches.sql');
 $t(str_contains($mig, 'KEY ticket_file (ticket, jobs_path)') && str_contains($mig, 'CREATE TABLE IF NOT EXISTS') && !str_contains($mig, 'DELIMITER'), 'the ledger: indexed for the duplicate check, add-only, safe twice');
 echo $fail ? "$fail failing\n" : "all passed\n"; exit($fail ? 1 : 0);

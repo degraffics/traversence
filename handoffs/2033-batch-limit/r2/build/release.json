@@ -1,0 +1,28 @@
+{
+  "ticket": 2033,
+  "title": "Batches and the site's AI stay under the Console's 109 USD together: console_month_usd recorded as standing, batch_month_usd 69 (0 to 109, never above it), the $50 wording gone; Thresholds fits a phone",
+  "why": "The reopen of #2033 (a Tier 4 'changes' verdict after Done), approved by the CFO at move 15172 and failed at verify (moves 17980-17982) because none of it was built. (1) BatchRun::send now refuses a batch when batches this month plus what the site's AI keeps (its month spend or its ai_month_usd, whichever is more) plus the batch would pass Anthropic's Console limit for the key they share (AiClient.php, BatchRun.php), so batches never starve the $40 AI; the check sits with the batch cap check under the same lock, before anything is reserved or sent. (2) batch_month_usd: 0 to 109 USD, default 69 (109 less 40, the CFO's 'equivalently'), and Thresholds::set refuses a value above the Console limit. (3) The Console limit is recorded as its own setting, console_month_usd (109 USD, 0 to 500), standing every month, January 2027 included, until a new Console reading is recorded there; no more 'for December'. A new reading also lifts a batch hold set by the API's usage-limit refusal (as changing batch_month_usd already did). (4) 'the batch's $50' is 'the month's batch limit' in BatchRun.php (the fastDraft comment, its ledger comment and its ticket note), and team-console.php's and TeamRunner.php's spending lines name the month's batch limit under the Console's $109; FAQ 0890 says all this (R16). ApiBalance's batch earmark shows the effective share (BatchRun::limitUsd). (5) is a Suggest a change to decisions/0180's note and 0183 §4.4, recorded on #2033 (move 18048), not applied. Also R17: /admin/config/thresholds scrolled sideways at 390 (to 666px): the task-tier units ('1 Haiku, low effort · 2 Sonnet, low …') sat in a no-wrap value; the value's unit now wraps, the header wraps, and the grid column can't grow past the screen. No data is changed; no migration: nothing stored for console_month_usd reads its default 109, and a stored batch_month_usd keeps its value (the shared check holds batches to 69 while the AI keeps 40). No test moved money (R29): every test uses a fake API.",
+  "proposals": [],
+  "switch": "",
+  "changes": [
+    {
+      "what": "Anthropic Console: the account's usage limit a month (console_month_usd, 109 USD, standing) and the Batch API's month (batch_month_usd, 69 USD, 0 to 109)",
+      "where": "https://traversence.com/admin/config/thresholds#gate-console_month_usd"
+    },
+    {
+      "what": "API balance: the Batch API's earmark is its effective share under the Console limit",
+      "where": "https://traversence.com/admin/config/thresholds#api-balance"
+    },
+    {
+      "what": "Thresholds & gates no longer scrolls sideways on a phone",
+      "where": "https://traversence.com/admin/config/thresholds"
+    }
+  ],
+  "checks": {
+    "batchrun-limit": "tools/batch-tests/batchrun_limit_test.php 30 checks, all passed on the build (fatal on the live code: consoleUsd() is new): batch_month_usd 69 and console_month_usd 109 by default; $60 spent still sends; batch $69 with the AI's $40 kept is refused before anything is reserved or called, $68 sends; the AI's spend counts when more than its cap; limitUsd 69, or the batch limit when the Console leaves more; the start note names both limits; the usage-limit hold (one incident, $0, later tries no call, no row) as before; the hold keeps its Console limit and a new reading lifts it; changing batch_month_usd lifts it; Thresholds lists batch_month_usd 69, 0 to 109 and console_month_usd 109 standing, no 'for December'; set() refuses batch above the Console; ApiBalance reads limitUsd; no '$50' wording left.",
+    "batchrun-run": "tools/batch-tests/batchrun_run_test.php 24 checks, all passed on the build and on the live code (its default path is now the live mirror: #286's old build folder has no MIN_TRIES; an ApiBalance stand-in added; its due row carries jobs_path).",
+    "batchrun-static": "tools/batch-tests/batchrun_test.php 25 checks, all passed on the build (check 2 follows the live code's code < 0; check 3 reads the lock inside send(), now with the Console-limit check before the reserve; the ledger migration read from its build folder, migrations never sync). On the live code only check 3 fails (no Console-limit check).",
+    "thresholds-390": "Rendered on a bench (the live mirror with this build over it, MariaDB, as the Founder): /admin/config/thresholds at 390 had scrollWidth 666 on the live code and 390 with the build, no element past the edge, in the bare section and in the real shell with its side menu; 1280 unchanged in layout. Save pressed: batch_month_usd 110 refused (between 0 and 109); console_month_usd 90 saved; batch_month_usd 100 refused (can't pass the Console limit, 90); 80 saved; each in threshold_log.",
+    "unchanged": "fastlane_test.php (1 failing), e2e_chain_test.php (7 failing: flow r3 needs migrations the mirror doesn't carry, and 'critical now'), batchrun_cache_test.php and draftcheck_test.php (all passed): the same results on the live code and on the build."
+  }
+}
