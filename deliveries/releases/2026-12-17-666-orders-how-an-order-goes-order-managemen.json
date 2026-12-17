@@ -1,0 +1,64 @@
+{
+    "id": 666,
+    "title": "Orders: how an order goes (order management M2b), resumed",
+    "why": "decisions/0101's note (2026-11-24; Jason's 2026-12-16 ruling to build it): an order goes in two legs on 0101's existing fields. The Delivery line reads the work order's delivery until Receive (At the vendor, Ready at the vendor for us to collect, On its way to us, Out by courier, Shipping from the vendor to the client), then the item's ship style. A Will Call the vendor has ready is no longer called a pickup at our shop (Order #12). Delivery ⋯ adds Courier booked: add tracking and Change how it goes…; a shipping work order with no ship-to comes to us. Built on the PR #1346 build (handoffs/order-m2b/), re-applied to the live files (the split partials order-files.php and order-shipping.php unchanged).",
+    "proposals": "",
+    "zip": "order-m2b-resume.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "1bb9428337261097ed3f304ce6893f2b48a26a937f44782443db26e2f38e3564",
+            "size": 290884,
+            "live_was": "c91fa867d8e10025d36a5f196f832e86505cd21279a2a73d0a618ed9e748f925"
+        },
+        "app/ui/faq/090-orders-we-prepare-for-you/0620-i-m-on-the-traversence-team-how-do-i-change-how-an-order-goes.md": {
+            "sha": "404bbb23b939ec35da0038e7aeb88f466e4c23c5f2a34a388d34e52649031ddd",
+            "size": 1178,
+            "live_was": null
+        },
+        "app/ui/faq/090-orders-we-prepare-for-you/0610-i-m-on-the-traversence-team-where-does-a-work-order-send-the-goods.md": {
+            "sha": "536f7336b1ccc006e93de5674e063b87d7be8e4772cd1580aecdcd1eaa1f3f0f",
+            "size": 356,
+            "live_was": null
+        },
+        "app/ui/faq/090-orders-we-prepare-for-you/0600-i-m-on-the-traversence-team-what-does-an-order-s-delivery-li.md": {
+            "sha": "cabc7cbfb11efdce8764ea02e57cb60cce455fe2f1fe16cd88ec1101df6e02ca",
+            "size": 874,
+            "live_was": null
+        },
+        "app/lib/WorkOrders.php": {
+            "sha": "e6ff256b357bfd4dc49541a9f1fa46f26cee39367459e2b894241d656bcf51e4",
+            "size": 71897,
+            "live_was": "ed880c2890d54534ef8cc97728fa51fee24dd97cae2ffdff8e2ae6a7a38565a5"
+        },
+        "app/lib/ClientOrders.php": {
+            "sha": "af7f6592bc4f79bdf82129faf16755a809343bfe27ef00038baa0656dfd49923",
+            "size": 255525,
+            "live_was": "b0ef89056dbd4446ecffb571c0aa4f7053752d688fdc777c6c086137fc370e33"
+        },
+        "website/admin/client-order.php": {
+            "sha": "ecd23aaa786230c8f165c0136d0594b1037dc179f2ef4c082332a3208f147a03",
+            "size": 325553,
+            "live_was": "26b950f8be90eca2971342815a9fc70e667cc7e1c3f04b6c3e9e028125e49086"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T08:30:59+00:00",
+            "by": 0,
+            "msg": "Uploaded order-m2b-resume.zip: 7 files."
+        }
+    ]
+}
