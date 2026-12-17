@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:13:04.942Z",
+ "at": "2026-12-17T20:14:42.479Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -50,20 +50,20 @@
    "at_utc": "2026-12-16T14:17:27Z"
   },
   {
-   "id": 2067,
-   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T18:15:24Z",
-   "at_utc": "2026-12-17T04:39:45Z"
-  },
-  {
    "id": 2090,
    "what": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T19:30:19Z",
    "at_utc": "2026-12-17T12:29:37Z"
+  },
+  {
+   "id": 2110,
+   "what": "Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
+   "owner": "system · Project Manager",
+   "tier": 5,
+   "offered_utc": "",
+   "at_utc": "2026-12-17T14:46:39Z"
   },
   {
    "id": 86,
@@ -352,6 +352,14 @@
    "tier": 5,
    "offered_utc": "2026-12-17T19:30:19Z",
    "at_utc": "2026-12-10T08:26:50Z"
+  },
+  {
+   "id": 735,
+   "what": "The Work queue says what is true: Working only with a live worker, holds recomputed, one stall flag per period",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-16T22:00:06Z",
+   "at_utc": "2026-12-10T08:26:51Z"
   },
   {
    "id": 737,
@@ -5684,7 +5692,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Waiting on approval",
+   "status": "In progress",
    "late": false
   },
   {
@@ -5886,7 +5894,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "done_when": "A billing issue on an order becomes one ticket on that order. It asks for its kind's proof (package and label photos, a defect close-up, the item beside the approved proof for print) through the one uploader (R31), keeps it on the order, and takes the delivery date from tracking. The mockup at 1280 and 390 is approved before the build.",
+   "done_when": "/admin/backoffice/orders shows 'Report a problem'; billing-issue-intake-test passes",
    "session": "",
    "returned": "",
    "help": [
@@ -6044,7 +6052,7 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 3,
    "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
    "done_when": "A live read of Active now shows only tickets with a live worker and an event inside their stall time (0182 Settled 1: P1 1h, P2 4h, else 12h). A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, old repeats collapsed. Each is tested.",
@@ -6055,7 +6063,7 @@
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 735-261217052842 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6066,7 +6074,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -10058,8 +10066,8 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Escalated",
    "late": false
   },
@@ -10528,9 +10536,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "wq2067-r6b.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
@@ -10541,7 +10549,7 @@
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10550,9 +10558,9 @@
    "offered_utc": "2026-12-17T18:15:24Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Delayed",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11269,9 +11277,9 @@
    "why": "Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "team-vet-standin-2110.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
@@ -11281,16 +11289,16 @@
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -11723,7 +11731,7 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -11742,7 +11750,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Next up",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12383,13 +12391,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16523,
-   "escalation": 185,
+   "agent": 16527,
+   "escalation": 188,
    "substitution": 620,
-   "person": 2462,
+   "person": 2467,
    "governance": 202
   },
-  "agent_share": 0.954,
+  "agent_share": 0.953,
   "days": [
    {
     "day": "2026-12-04",
@@ -12497,10 +12505,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3214,
-    "escalation": 76,
+    "agent": 3218,
+    "escalation": 79,
     "substitution": 78,
-    "person": 1824,
+    "person": 1829,
     "governance": 46
    }
   ],
@@ -12518,7 +12526,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 201,
+    "person": 204,
     "governance": 23
    },
    {
@@ -12574,7 +12582,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 762,
+    "person": 763,
     "governance": 20
    },
    {
@@ -12611,10 +12619,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14026,
-    "escalation": 111,
+    "agent": 14030,
+    "escalation": 114,
     "substitution": 411,
-    "person": 919,
+    "person": 920,
     "governance": 110
    },
    {
@@ -13441,7 +13449,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 122,
+    "person": 125,
     "governance": 2
    },
    {
@@ -13486,7 +13494,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 708,
+    "person": 709,
     "governance": 10
    },
    {
@@ -13519,10 +13527,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2229,
-    "escalation": 59,
+    "agent": 2233,
+    "escalation": 62,
     "substitution": 56,
-    "person": 585,
+    "person": 586,
     "governance": 23
    },
    {
@@ -13799,8 +13807,8 @@
   "planning": 131,
   "briefs_being_completed": 2,
   "building": 2,
-  "implementation": 3,
-  "confirmation": 126,
+  "implementation": 4,
+  "confirmation": 125,
   "stuck": 41,
   "done": 998
  }
