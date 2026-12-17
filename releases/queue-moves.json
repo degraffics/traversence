@@ -4,17 +4,6 @@
    "session": "PM task call (252-261216183504)",
    "id": 252,
    "record": {
-    "kind": "result",
-    "body": "Zip adds KindCheckout::locked (GET_LOCK per business) around seat/date check and order insert, per-order pay lock, once-only rental return, card ledger row kept via same request_key. No price, charge, refund, payout or ledger rule changed. Before/after faq.php looks pass (57 views). I did not run oversell.php (needs MariaDB); the mirror was not available.",
-    "role": "PM task call"
-   },
-   "n": 13969,
-   "at": "2026-12-16T18:36:57Z"
-  },
-  {
-   "session": "PM task call (252-261216183504)",
-   "id": 252,
-   "record": {
     "kind": "decision",
     "body": "Tier 4 review of release #613: pass \u2014 Prior Ruling Check: decisions/0180 \u00a74 (billing code bug fixes change no price, charge, refund, payout or ledger rule; a rule change would be Tier 5), 0178 (order money policy: refunds/credits/ledger rules unchanged; ledger row kept once per key), R29 (test uses no gateway). Locks only stop double-sale/double-processing; faq.md updated to match. Real money keeps its person's check.",
     "role": "CFO"
@@ -3995,7 +3984,14 @@
    "done_when": "On live, only the Founder (Tier 5) can grant Net 15 or Net 30 to a client's account; every other role sees it greyed with the reason (Access::can); an order on terms shows its terms and due-by date and vendor/delivery don't wait for payment; the old invoice-later choice is replaced; test: tools/ order-terms test passes",
    "n": 14368,
    "at": "2026-12-17T03:05:05Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49963665873, plan 000)",
+   "id": 19,
+   "scope": "app/lib/ClientOrders.php, app/admin/manifests.php, app/migrations/ (terms on the client account, safe twice), app/ui/faq/ (terms entry)",
+   "n": 14369,
+   "at": "2026-12-17T03:05:07Z"
   }
  ],
- "last_n": 14368
+ "last_n": 14369
 }
