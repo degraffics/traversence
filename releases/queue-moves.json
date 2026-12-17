@@ -1,49 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49945618118, plan 000)",
-   "id": 161,
-   "goal": "Visitors and clients read refund, credit and deposit rules in the standard industry layout on the Terms and FAQ, with credits shown as lasting 12 months, so what they may expect is clear and true.",
-   "n": 14147,
-   "at": "2026-12-17T01:02:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49945618118, plan 000)",
-   "id": 161,
-   "done_when": "https://traversence.com/terms.php#fix-credit-refund shows the standard-order section (scope, all sales final, eligibility and time limits, remedies, refunds) with anchors fix-credit-refund, what-is-a-fix, shipping-delays and client-orders still present; the Terms says credits last 12 months and the deposit is non-refundable once the vendor's work order is scheduled for production, with no [confirm with counsel] on it and the 'Last updated' date filled instead of [date of publishing]; faq.php#what-if-something-s-wrong-with-my-order says 12 months, not 90 days; Orders::CREDIT_DAYS (sync-app/lib/Orders.php:134) is 12 months and a newly issued credit shows its expiry date; the order cancel window uses the same production-scheduled moment (0178 \u00a72 amended)",
-   "n": 14148,
-   "at": "2026-12-17T01:02:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49945618118, plan 000)",
-   "id": 161,
-   "scope": "website/terms.php, app/ui/faq/080-go-codes-and-short-links/0030-what-if-something-s-wrong-with-my-order.md, app/lib/Orders.php, app/lib/Pulse.php",
-   "n": 14149,
-   "at": "2026-12-17T01:02:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49945618118, plan 000)",
-   "id": 161,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (terms.php anchors, FAQ entry, 12-month credit in Orders.php, deposit moment) and scope written from 0178 notes of 2026-12-02 and handoffs/terms-refunds/draft.md; note Orders::CREDIT_DAYS=90 and Pulse.php:1307 still say 90 days; the cancel-window code (0178 \u00a72 'vendor accepts') is to be aligned to 'scheduled for production' by the builder, with the ADR amended",
-    "role": "project-manager"
-   },
-   "n": 14150,
-   "at": "2026-12-17T01:02:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49945618118, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49945618118 plan 000 (#161): done \u00b7 1 planned, 0 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 14151,
-   "at": "2026-12-17T01:02:42Z"
-  },
-  {
    "session": "Builder (pm-run 49945618118, group 000)",
    "id": 81,
    "record": {
@@ -9084,7 +9041,18 @@
    },
    "n": 15045,
    "at": "2026-12-17T07:02:32Z"
+  },
+  {
+   "session": "PM task call (1199-261217065853)",
+   "id": 1199,
+   "record": {
+    "kind": "result",
+    "body": "Verify. (1) decisions/0183-the-operating-model.md in main (284 lines; commits 9497405a0, 26b10ce5b on main). (2) Sweep: all 8 rows of 0183's 'What this replaces' table marked in own files: 0179 (l.64, 343), 0180 (l.334), 0181 (l.344), 0182 (l.18, 90, 184), plus playbook and handoffs/2026-12-11-a0-caps file mention 0183. (3) CLAUDE.md R3a, R6, R20 point to 0183. (4) PR merged: commits are in main (local checkout of main; merge-base not run against a PR branch). No release, sandbox check none written (live-read/ticket.json). Not shown: UsageMeter 85% code change (#1126 building).",
+    "role": "PM task call"
+   },
+   "n": 15046,
+   "at": "2026-12-17T07:02:46Z"
   }
  ],
- "last_n": 15045
+ "last_n": 15046
 }
