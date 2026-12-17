@@ -1,0 +1,39 @@
+{
+    "id": 646,
+    "title": "#2061 r2c: verdicts need evidence; a counted 'already done' goes to the verifier",
+    "why": "#2061 r2 item 2 (the CEO's brief; cases #82, #89, #149, #151). DecidingPm: a claim that a ticket is already done (a delivery's 'already' result, the older 'refused · already done:', or the plan step's 'PM plan (#2035): already done —') counts only citing a commit, a file:line on the live mirror, a passing test or a live-read row, with no unproven word ('likely', 'should be', 'not run' …: claimCounts). Counted: the ticket moves to Confirmation (once per claim; Undo: queue.py pm <id> unconfirm) and its verify call starts; only the verifier's pass closes it. Not counted: said on the ticket, which stays where it was. Tools on main with this release (pm-run.yml, triage.py): each ticket's own status from its group's RESULT (ticket-result: already, failed for an unproven claim, partial with the rest added to its Done when); a counted claim is never re-taken; the plan and deliver briefs say the rule and check for already-done first; a triage 'done' verdict saying 'likely' fails its check. Built on wq2061-r2b (DecidingPm.php). Tests: tools/deciding-pm-tests/claims_2061_db.php (17 on MariaDB), questions_2061_db.php (21) and the deciding PM's r3 to r3g2 tests pass; tools/pm-run/test_triage.py (20).",
+    "proposals": "",
+    "zip": "wq2061-r2c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2970-i-m-on-the-traversence-team-when-does-already-done-close-a-ticket.md": {
+            "sha": "5c608fc9ee49c992c04d8b3300b8b65b4697c21c8019d4b6a876543a6f28535e",
+            "size": 836,
+            "live_was": null
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "7f3175125574e5a0d2eb7b51c0de9e4d77c5896521917f4d9e96e6cab6db218f",
+            "size": 113683,
+            "live_was": "7cf041a61cea06c0ef0023d6da85864cb2a9bb858b1c5df8dde1d3da6a7a836d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T03:21:43+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2061-r2c.zip: 2 files."
+        }
+    ]
+}
