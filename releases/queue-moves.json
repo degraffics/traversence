@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hMES5sTiuFfcG1SnL)",
-   "id": 735,
-   "record": {
-    "kind": "decision",
-    "body": "wq-true-735.zip sent (PR #2534 merged into main) on Sync aebd70a, after #2067 r2k, #2090 r5 and #2067 r4/r4b went Live (Jason's order). Waiting for its Live and byte check, then the panel's fold counts against build-requests.json's sections.",
-    "role": "Builder"
-   },
-   "n": 17187,
-   "at": "2026-12-17T14:46:55Z"
-  },
-  {
    "session": "Builder (pm-run 50078704964, group 000)",
    "id": 614,
    "record": {
@@ -11935,7 +11924,18 @@
    },
    "n": 18303,
    "at": "2026-12-17T20:46:48Z"
+  },
+  {
+   "session": "PM task call (759-261217204507)",
+   "id": 759,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: RE-TAKE #759 under the Builder (rule: 0183 \u00a77 routing; Jason 2026-12-10, #628 move 1990 (3): agents process any ticket under their role). ADR check: the code is already live on the mirror: tv-pay-<oid> lock (sync-app/lib/ClientOrders.php:938, 1781, 1839, 2251), token key request_key dedupe (:945, :2275), INSERT IGNORE on order_ledger request_key (Orders.php:79; header line 8). Two things keep the last verify failed: (1) tools/money-review-tests/client-payment-once.php has the same-token case (line 51-53) but no duplicate-webhook case (same card charge key twice leaves one order_ledger row), which the Done when names; (2) the Done when's line refs (:2192, :1735-1744) have drifted: the lock and key now sit at the lines above. Replan, not split: Builder adds the duplicate-webhook case to the test file only (scope as ticketed), runs it on staging (QuickBooks sandbox, R29), and the Done when's refs are re-read at the lines above; if that case fails, the fix is in Orders.php (request_key on the card charge). No Tier 5 matter; real money keeps its person's check (R29). The PM then moves it on the test evidence.",
+    "role": "PM task call"
+   },
+   "n": 18304,
+   "at": "2026-12-17T20:47:04Z"
   }
  ],
- "last_n": 18299
+ "last_n": 18304
 }
