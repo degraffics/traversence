@@ -1,0 +1,36 @@
+{
+ "tickets": [
+  {
+   "id": 2078,
+   "verdict": "tier5",
+   "question": "Do you confirm the ADR manager's drift items D6 to D12 (escalation chain, promise check's block, search gate, add-only as Tier 2, Ops & Policy solutions, wave 4 bundled, Hometown walk) as recorded, or rule otherwise?",
+   "why": "Brief for #164 under decisions/0182 Settled 3: items a session wrote without Jason's words need a Founder ruling (0180 §1)."
+  },
+  {
+   "id": 2079,
+   "verdict": "do",
+   "why": "Real: check-kit.mjs TRANSIENT (line 34) lacks 'Database connection failed', so #284's retry and 'couldn't judge' note miss it; release #481 was stopped by it.",
+   "group": "release check transient failures",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2080,
+   "verdict": "do",
+   "why": "Live job heritage_tick stays down: ran past its 12 s limit (alarm job:heritage_tick; decisions/0171 §5, §7). Cause not recorded as gone; fix the job's runtime.",
+   "group": "job alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
