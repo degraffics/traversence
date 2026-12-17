@@ -97,6 +97,21 @@ jobs:
           BRIEF: ${{ github.event.client_payload.brief }}
         run: |
           python3 tools/page-audit/donewhen.py pages --brief "$BRIEF" --mirror traverse-3way-sync --out dw-pages.json || echo '{"pages": []}' > dw-pages.json
+      # #2067 r5 (decisions/0183's note of 2026-12-17, stage A: "the verifier starts its own live read"): #2090's verify needed the live
+      # Report and #1126's Confirm failed twice as unread, because the verifier's session couldn't start a read (queue.py report: 403) and
+      # a session had to run live-read by hand (run 50079126763). The job, with its own token, dispatches live-read.yml for what the
+      # Done when names (its pages, the Report, the expected times), waits, reads the artifact, records pass/fail/unread on the ticket
+      # with the run's link, and hands it to the verifier as live-read/verifier.json (tools/pm-task/verifier_read.py). Evidence, never
+      # the verdict: only the verifier's "Verify: pass" sets Done.
+      - id: vread
+        name: The verifier's own live read (dispatched, its run linked on the ticket)
+        if: github.event.client_payload.kind == 'verify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRIEF: ${{ github.event.client_payload.brief }}
+        run: |
+          python3 tools/pm-task/verifier_read.py run --dw dw-pages.json --ticket "$TICKET" --call "$CALL" --out live-read --record || echo "::warning::the verifier's own live read didn't finish; the job's read below stands"
+          python3 -c "import json; d=json.load(open('live-read/verifier.json')); v=[r for r in d['reads'] if r['read']=='verify']; print('dw_done=' + ('1' if v and v[0]['status'] != 'unread' else '0'))" >> "$GITHUB_OUTPUT" 2>/dev/null || echo "dw_done=0" >> "$GITHUB_OUTPUT"
       - id: read
         name: A verify call reads the live site first (read-only, as the test Executive)
         if: github.event.client_payload.kind == 'verify'
@@ -106,7 +121,9 @@ jobs:
           READ: ${{ github.event.client_payload.read || 'verify' }}
           TICKET: ${{ github.event.client_payload.ticket }}   # G16: its releases and sandbox checks in live-read/ticket.json
           OUT: live-read
-          DW_PAGES: dw-pages.json   # #2067 r2j: every page its Done when names (admin as the test Executive, public signed out; 1280 and 390)
+          # #2067 r2j: every page its Done when names (admin as the test Executive, public signed out; 1280 and 390); #2067 r5: not again
+          # when the verifier's own read above read them (copied in below), so the site is read once
+          DW_PAGES: ${{ steps.vread.outputs.dw_done == '1' && 'none.json' || 'dw-pages.json' }}
           SCHEMA: '1'               # #2067 r2j: the live tables' structure (no rows) into live-read/schema.sql for the test database
         run: |
           bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
@@ -120,6 +137,9 @@ jobs:
           done
           echo "ok=0" >> "$GITHUB_OUTPUT"
           exit 1
+      - name: The verifier's own read of the Done when's pages, where the verifier looks (#2067 r5)
+        if: always() && github.event.client_payload.kind == 'verify' && steps.vread.outputs.dw_done == '1'
+        run: cp -f live-read/verifier/verify/donewhen.json live-read/verifier/verify/dw-* live-read/ 2>/dev/null || true
       # #2067 r2j (#14's verify: m2b "couldn't run here (no schema in the test database)"): the live tables' structure, read above
       # (config/verify_schema, no rows), in the test databases a named test uses: lv_main, and tvh (the design harness's, tools/order-tests)
       - name: The live schema in the test databases
@@ -141,6 +161,7 @@ jobs:
             ${{ github.event.client_payload.brief }}
             ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files (traverse-3way-sync/sync-app as app/). It is a test database, never the live one.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/donewhen.json (#2067 r2j): every page this ticket''s Done when names, read before you (admin pages as the test Executive, public pages signed out, at 1280 and 390): for each, read true/false (and why), its file in live-read/ (dw-<page>-<width>.txt: the page''s text, then its buttons and links by name, so an icon button''s title such as Undo is there) and whether the Done when''s quoted words are on it. A page the read couldn''t open is never the ticket''s failure: when a part can''t be judged because its page or test couldn''t be read or run here, end RESULT: unread — <the pages by path, comma-separated, and why>, never RESULT: fail; the job reads them again once and asks you again. RESULT: fail is for a part you saw, on a page that was read, that isn''t true. A part that shows only after a form that reads (method get) is read by that form''s address with its query (e.g. /admin/promotions.php?kit=1&listing=<a test listing''s number from the live mirror or queue.json>): name it in RESULT: unread and the re-read opens it; a part that needs a press that changes something (a POST) or a live event that hasn''t happened is said as such. The test databases lv_main and tvh hold the live tables'' structure (live-read/schema.json says how many; no rows): run a test that uses the design harness (tools/order-tests: its seeds name tvh) with DB_DATABASE=tvh.' || '' }}
+            ${{ github.event.client_payload.kind == 'verify' && '- live-read/verifier.json (#2067 r5): the verifier''s own live read, dispatched by this job (live-read.yml): each read (the Done when''s pages, the Report, the expected times) with pass, fail or unread, its line and its run''s link, already recorded on the ticket; its files are in live-read/verifier/<read>/ (the live Report''s text: live-read/verifier/report/report.txt; the expected-time summary: live-read/verifier/expected/queue.json). Judge on them and cite the run''s link in your verdict.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/ticket.json (#628 G16): this ticket''s releases, matched by its release move (release.json''s ticket, the ticket''s own release, a zip named for it; never the title), each with its state, Live time (UTC) and byte-check line; and its sandbox checks (QuickBooksPay::testHere''s sandbox case, read-only, run by the site as the test account: ok true = shown, false = not shown, null = couldn''t run, with what the sandbox showed). queue.json''s tickets carry the same releases. Judge a Done when''s live release and its "Confirmed in the sandbox" on them; when the sandbox says no check is written for the ticket, say that.' || '' }}
           # #1126: the call kind's model (UsageMeter::modelFor, Thresholds task_tier_<kind>: the cheapest model that does the step well); only a known alias is passed
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }}${{ contains(fromJSON('["haiku","sonnet","opus"]'), github.event.client_payload.model) && format(' --model {0}', github.event.client_payload.model) || '' }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
@@ -181,6 +202,7 @@ jobs:
             ${{ github.event.client_payload.brief }}
             - A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv; lv_main and tvh hold the live tables' structure, no rows): a Done when that asks for a test runs it here against the live mirror's files (traverse-3way-sync/sync-app as app/); a design-harness test (tools/order-tests) with DB_DATABASE=tvh.
             - live-read/ticket.json: this ticket's releases (state, Live time UTC, byte check) and sandbox checks. live-read/donewhen.json: every page its Done when names, read true/false, its file (dw-<page>-<width>.txt: text, then buttons and links by name) and whether the quoted words are on it.
+            - live-read/verifier.json (#2067 r5): the verifier's own live read (dispatched live-read.yml runs, each with its link; files in live-read/verifier/<read>/, the Report's text in live-read/verifier/report/report.txt).
             - Second look (#2067 r2j): the first look couldn't judge ("${{ steps.first.outputs.line }}"), so the job read the live site again just now, with the pages it named (${{ steps.first.outputs.pages }}). Judge again from live-read/ as it is now. If a part still can't be judged because its page or test couldn't be read or run, end RESULT: unread — <what and why> (it is then the machinery's, not the ticket's failure); RESULT: fail only for a part you saw that isn't true.
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }}${{ contains(fromJSON('["haiku","sonnet","opus"]'), github.event.client_payload.model) && format(' --model {0}', github.event.client_payload.model) || '' }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
         env:

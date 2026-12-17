@@ -3,6 +3,8 @@
 # kit (tools/page-audit/check-kit.mjs), opens only the named admin pages, presses nothing, and keeps what they show as
 # this run's artifact for one day. Nothing is committed; nothing on the site changes (tools/page-audit/live-read.mjs).
 name: Live read (build)
+# #2067 r5: a verify job finds the run it dispatched by this name (tools/pm-task/verifier_read.py: "Live read <read> <call>")
+run-name: Live read ${{ inputs.read }} ${{ inputs.call }}
 
 on:
   workflow_dispatch:
@@ -28,12 +30,21 @@ on:
         description: "Also print the pages' text in this run's log (deleted by the session once read)"
         type: boolean
         default: false
+      call:
+        description: "#2067 r5: the verify call that dispatched this read (its run is named for it); empty when started by hand"
+        type: string
+        default: ''
+      dw:
+        description: "#2067 r5 (for: verify): the Done when's pages as donewhen.py pages wrote them (JSON: pages, the words each must show)"
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
+# #2067 r5: a verify's own read runs in its call's group, so two verifies never cancel each other's pending read; by hand, one at a time
 concurrency:
-  group: live-read
+  group: ${{ inputs.call != '' && format('live-read-{0}', inputs.call) || 'live-read' }}
   cancel-in-progress: false
 
 jobs:
@@ -79,6 +90,12 @@ jobs:
         if: inputs.read != 'report' && inputs.read != 'expected'
         run: |
           bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
+      - name: The Done when's pages a verify sent (#2067 r5)
+        if: inputs.read == 'verify' && inputs.dw != ''
+        env:
+          DW: ${{ inputs.dw }}   # through the environment, never pasted into the script
+        run: |
+          python3 -c "import json,os; d=json.loads(os.environ['DW']); json.dump({'done_when': str(d.get('done_when') or ''), 'pages': [p for p in d.get('pages') or [] if isinstance(p, dict)]}, open('dw-pages.json', 'w'))" || echo "::warning::the dw input wasn't JSON; only the pages input is read"
       - name: Read the pages (read-only)
         if: inputs.read != 'report' && inputs.read != 'expected'
         env:
@@ -89,6 +106,7 @@ jobs:
           TABLE: ${{ inputs.table }}
           TICKET: ${{ inputs.read == 'verify' && inputs.order_id || '' }}
           EXTRA_PAGES: ${{ inputs.read == 'verify' && inputs.pages || '' }}
+          DW_PAGES: ${{ inputs.read == 'verify' && inputs.dw != '' && 'dw-pages.json' || '' }}
           SCHEMA: ${{ inputs.read == 'verify' && '1' || '' }}
           OUT: live-read
           TO_LOG: ${{ inputs.to_log && '1' || '0' }}

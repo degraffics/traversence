@@ -125,7 +125,7 @@ jobs:
             code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
             [ "$code" = "200" ] && break; echo "::warning::health.php answered HTTP $code"
           done
-          python3 tools/pm-run/triage.py routes health.json "$code" --mode "$MODE" | tee cap.txt
+          python3 tools/pm-run/triage.py routes health.json "$code" --mode "$MODE" --plan-state releases/plan-pool.json | tee cap.txt   # #2067 r5b: the two pools
           if [ "$MODE" = burndown ]; then printf 'ok=1\nwhy=\nline=burndown: route: code, because counting needs no AI call\n' > cap.txt; fi
           ok=$(sed -n 's/^ok=//p' cap.txt); why=$(sed -n 's/^why=//p' cap.txt); line=$(sed -n 's/^line=//p' cap.txt)
           echo "ok=$ok" >> "$GITHUB_OUTPUT"; grep '^route_' cap.txt >> "$GITHUB_OUTPUT" || true
@@ -182,13 +182,16 @@ jobs:
           N_STALE: ${{ steps.b.outputs.stale }}
         run: |
           lane=session; because="a session call per batch (the default lane)"
+          # #2067 r5b (decisions/0183 note 8): triage is thinking only, so while the plan pool is out it takes the Batch lane unasked
+          pout=$(python3 -c "import sys; sys.path.insert(0, 'tools/pm-run'); import triage; o, w = triage.plan_state('releases/plan-pool.json'); print(w if o else '')")
+          if [ -n "$pout" ] && [ "$LANE" != batch ]; then LANE=batch; echo "::notice::$pout: the Batch lane"; fi
           if [ "$LANE" = batch ]; then
             why=$(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import ticket; print(ticket.check(2035, ids_only=True))")
             code=000; [ -z "$K" ] || code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 'https://api.anthropic.com/v1/messages/batches?limit=1' -H "x-api-key: $K" -H 'anthropic-version: 2023-06-01' ${WS:+-H "anthropic-workspace-id: $WS"} || true)
             if [ -z "$K" ]; then because="the Batch lane was asked, but BATCH_API_KEY isn't set for this repository's Actions: a session call per batch instead"
             elif [ "$code" != 200 ]; then because="the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP $code; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead"
             elif [ -n "$why" ]; then because="the Batch lane was asked, but batch.py refuses its ticket ($why): a session call per batch instead"
-            else lane=batch; because="a thinking-only sweep of $N_TICKETS tickets ($N_STALE stale): the Batch API, half price, from the API credit, at most \$$MAX_USD (move 16154)"; fi
+            else lane=batch; because="a thinking-only sweep of $N_TICKETS tickets ($N_STALE stale): the Batch API, half price, from the API credit, at most \$$MAX_USD (move 16154)${pout:+; $pout, a separate pool (decisions/0183 note 8)}"; fi
           fi
           echo "lane=$lane" >> "$GITHUB_OUTPUT"
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -266,8 +269,9 @@ jobs:
       matrix:
         b: ${{ fromJSON(needs.read.outputs.matrix) }}
     permissions:
-      contents: read
+      contents: write          # #2067 r5b: the plan pool's state on main and the route record
       id-token: write
+      actions: write           # #2067 r5b: the batch taken again on the Batch lane (pm-run, lane batch)
     steps:
       - uses: actions/checkout@v6
       - uses: actions/checkout@v6
@@ -288,12 +292,33 @@ jobs:
           { echo 'text<<EOF_BRIEF_2035'; python3 tools/pm-run/triage.py brief batches/b${{ matrix.b }}.json verdicts/b${{ matrix.b }}.json; echo 'EOF_BRIEF_2035'; } >> "$GITHUB_OUTPUT"
       - id: claude
         uses: anthropics/claude-code-action@v1
+        continue-on-error: true   # #2067 r5b: the next step reads why it ended; a batch with no checked verdicts still fails the job below
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: ${{ steps.brief.outputs.text }}
           claude_args: --max-turns 80 --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/pm-run/triage.py:*)"
+      # #2067 r5b (decisions/0183 note 8; pm-runs 50082144872, 50083129794): a call that ended in error having used no model means the
+      # plan pool is out. That is a route, not a failure: the pool's state goes on main (releases/plan-pool.json, read by every run's
+      # routes), "route: batch, because …" on #2035, and the run is asked again on the Batch lane (the API credit, a separate pool).
+      - id: pool
+        name: The plan pool (two pools, decisions/0183 note 8)
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step triage --commit | tee pool.txt
+          out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+          if [ "$out" = 1 ]; then
+            python3 tools/page-audit/queue.py record 2035 decision --note "PM triage run ${{ github.run_id }} batch ${{ matrix.b }}: route: batch, because $because. The run is asked again on the Batch lane (pm-run, mode triage, lane batch)." || true
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/pm-run.yml/dispatches" -f ref=main -f 'inputs[mode]=triage' -f 'inputs[lane]=batch' || echo "::warning::the Batch-lane run wasn't asked; the next run takes the Batch lane from the pool's state"
+            echo "::notice::route: batch, because $because"
+          fi
       - name: The verdicts' check (a batch that fails is left for the next run)
-        if: always()
+        if: always() && steps.pool.outputs.out != '1'
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
@@ -359,8 +384,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      contents: read
+      contents: write          # #2067 r5b: the plan pool's state and the wait record
       id-token: write
+    outputs:
+      waits: ${{ steps.pool.outputs.out }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/checkout@v6
@@ -392,7 +419,23 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: ${{ steps.s.outputs.text }}
           claude_args: --max-turns 50 --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/pm-run/triage.py:*)"
+        continue-on-error: true   # #2067 r5b: the next step reads why it ended
+      # #2067 r5b: the executives' spot-check needs a session's tools (git grep), so with the plan pool out it waits (recorded, not a
+      # failure) and nothing is applied unreviewed: apply needs this job's review (waits != 1)
+      - id: pool
+        name: The plan pool (two pools, decisions/0183 note 8)
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step review --commit | tee pool.txt
+          out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+          [ "$out" != 1 ] || python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode triage, run ${{ github.run_id }} review: route: wait, because $because. Its verdicts are triaged again by the next run." || true
       - name: The review's check
+        if: steps.pool.outputs.out != '1'
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
           REVIEW_N: ${{ steps.s.outputs.n }}
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
@@ -407,7 +450,7 @@ jobs:
           retention-days: 3
   apply:
     needs: [read, triage, triage-batch, review]
-    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result == 'success'
+    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result == 'success' && needs.review.outputs.waits != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -556,7 +599,7 @@ jobs:
           [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${{ matrix.g }}.json')).get('priority') == 'P1' else '')")
-          python3 tools/pm-run/triage.py route health.json build "$code" $urgent | tee r.txt
+          python3 tools/pm-run/triage.py route health.json build "$code" $urgent --plan-state releases/plan-pool.json | tee r.txt
           r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
           { echo "ok=$([ "$r" = agent ] || [ "$r" = session ] && echo 1 || echo 0)"; echo "why=route: $r, because $because"; echo "route=route: $r, because $because"; } >> "$GITHUB_OUTPUT"
       - id: plan
@@ -718,7 +761,7 @@ jobs:
           [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
           urgent=$(python3 -c "import json; print('--urgent' if json.load(open('$P')).get('urgent') else '')")
-          python3 tools/pm-run/triage.py route health.json plan "$code" $urgent | tee r.txt
+          python3 tools/pm-run/triage.py route health.json plan "$code" $urgent --plan-state releases/plan-pool.json | tee r.txt
           r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
           # #2067 r2g: an Audit ticket's plan opens its Work ticket (queue.py open-work), which the site's scope call (batch) doesn't do
           if [ "$r" = batch ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$P')).get('audit') else 1)"; then r=agent; because="an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g)"; fi
@@ -743,12 +786,23 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: ${{ steps.r.outputs.text }}
           claude_args: --max-turns 60 --allowedTools "Read,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/page-audit/queue.py:*)"
+        continue-on-error: true   # #2067 r5b: the next step reads why it ended
       - name: The plan call's result and cost on #2035
         if: always() && steps.claude.outcome != 'skipped' && (steps.r.outputs.route == 'agent' || steps.r.outputs.route == 'session')
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
           IDS: ${{ steps.r.outputs.ids }}
         run: |
+          # #2067 r5b (decisions/0183 note 8): the plan pool out is a route, not a failure: each ticket gets "PM plan (#2035): route: batch,
+          # because …", which the site's scope call takes by the Batch API (DecidingPm::plans), and the pool's state goes on main
+          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step plan --commit | tee pool.txt
+          if [ "$(sed -n 's/^out=//p' pool.txt)" = 1 ]; then
+            because=$(sed -n 's/^because=//p' pool.txt)
+            for i in $IDS; do python3 tools/page-audit/queue.py record "$i" decision --role project-manager --note "PM plan (#2035): route: batch, because $because. pm-run ${{ github.run_id }}'s plan call found the plan pool out; the site's scope call does it by the Batch API (DecidingPm::plans)." || true; done
+            python3 tools/page-audit/queue.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${IDS// /, #}): route: batch, because $because" || true
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+            exit 0
+          fi
           python3 tools/pm-run/triage.py result "$EXEC_FILE" > res.txt || echo "status=failed" > res.txt
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
           cost=$(python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//')
