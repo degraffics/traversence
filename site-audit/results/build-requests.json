@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:00:34.218Z",
+ "at": "2026-12-17T23:02:20.167Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -132,14 +132,6 @@
   {
    "id": 107,
    "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:15:10Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 138,
-   "what": "The weekly ladder report, counts only: visitors, taps per listing, invites, claims, multipliers partnered",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T22:15:10Z",
@@ -2875,9 +2867,9 @@
    "why": "Reported weekly (0181 note)",
    "source": "decisions/0181 note (ladder)",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "138-ladder-report.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
@@ -2887,7 +2879,7 @@
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2896,8 +2888,8 @@
    "offered_utc": "2026-12-17T22:15:10Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "In progress",
    "late": false
   },
@@ -10062,7 +10054,7 @@
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "session": "",
+   "session": "PM task call (2067-261217230105)",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -11825,10 +11817,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17092,
+   "agent": 17096,
    "escalation": 222,
    "substitution": 632,
-   "person": 2645,
+   "person": 2649,
    "governance": 203
   },
   "agent_share": 0.952,
@@ -11939,10 +11931,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3783,
+    "agent": 3787,
     "escalation": 113,
     "substitution": 90,
-    "person": 2007,
+    "person": 2011,
     "governance": 47
    }
   ],
@@ -12016,7 +12008,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 824,
+    "person": 826,
     "governance": 20
    },
    {
@@ -12053,10 +12045,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14356,
+    "agent": 14358,
     "escalation": 148,
     "substitution": 419,
-    "person": 1019,
+    "person": 1021,
     "governance": 111
    },
    {
@@ -12133,7 +12125,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 558,
+    "agent": 560,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12928,7 +12920,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 770,
+    "person": 772,
     "governance": 10
    },
    {
@@ -12961,10 +12953,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2559,
+    "agent": 2561,
     "escalation": 96,
     "substitution": 64,
-    "person": 684,
+    "person": 686,
     "governance": 24
    },
    {
@@ -13033,7 +13025,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 537,
+    "agent": 539,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13240,8 +13232,8 @@
   "needs": 0,
   "planning": 174,
   "briefs_being_completed": 3,
-  "building": 5,
-  "implementation": 1,
+  "building": 4,
+  "implementation": 2,
   "confirmation": 67,
   "stuck": 42,
   "done": 978
