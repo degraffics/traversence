@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50054613215)",
    "id": 691,
-   "stage": "building",
-   "n": 16232,
-   "at": "2026-12-17T12:39:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50054613215)",
-   "id": 691,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50054613215 delivers it now, group \"launch data\", P2, team: builder, verifier; with #691. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -15149,7 +15142,18 @@
    },
    "n": 17628,
    "at": "2026-12-17T18:39:49Z"
+  },
+  {
+   "session": "Builder (pm-run 50127853034, group 000)",
+   "id": 2125,
+   "record": {
+    "kind": "question",
+    "body": "Not built: decisions/0183's note of 2026-12-17 (Jason: 'yes, send it with that order') says no later stage starts while an earlier one is open. This is stage B (the catcher); stage A (#2067) is still open (#2067 moved back to Building at move 17464, r3b and r5 still to send). The PM's triage says 'Starts after the earlier stage closes'. Who decides: the PM, who holds the ticket until stage A (#2067) reaches Done, then re-delivers; or the CEO if Jason's order is to be waived for this stage.",
+    "role": "Builder"
+   },
+   "n": 17629,
+   "at": "2026-12-17T18:40:02Z"
   }
  ],
- "last_n": 17628
+ "last_n": 17629
 }
