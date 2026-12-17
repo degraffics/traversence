@@ -20,6 +20,10 @@ on:
         description: "A table's name (for: meta, its columns and types; for: rows, its newest matching rows; operational tables only)"
         type: string
         default: ''
+      pages:
+        description: "For: verify, the pages a Done when names, comma-separated (/admin/config/register,/listing/x): admin as the test Executive, others signed out, 1280 and 390 (#2067 r2j)"
+        type: string
+        default: ''
       to_log:
         description: "Also print the pages' text in this run's log (deleted by the session once read)"
         type: boolean
@@ -54,6 +58,8 @@ jobs:
           ORDER_ID: ${{ inputs.order_id }}
           TABLE: ${{ inputs.table }}
           TICKET: ${{ inputs.read == 'verify' && inputs.order_id || '' }}
+          EXTRA_PAGES: ${{ inputs.read == 'verify' && inputs.pages || '' }}
+          SCHEMA: ${{ inputs.read == 'verify' && '1' || '' }}
           OUT: live-read
           TO_LOG: ${{ inputs.to_log && '1' || '0' }}
         run: node tools/page-audit/live-read.mjs

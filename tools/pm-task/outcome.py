@@ -66,12 +66,12 @@ def unread(kind, status, line, dw=None):
     return status
 
 
-PAGE = re.compile(r'(?<![\w.])(/(?:admin|business|member|account|listing|trvgo|[a-z][\w-]*)(?:/[\w.\-]+)+/?)')
+PAGE = re.compile(r'(?<![\w.])(/(?:admin|business|member|account|listing|trvgo|[a-z][\w-]*)(?:/[\w.\-]+)+/?(?:\?[\w=&%.-]+)?)')
 
 
 def reread_pages(line, dw=None):
     """Pure (#2067 r2j): the pages a re-read opens: those the look's line names by path and those the read couldn't open."""
-    out = [m.group(1).rstrip('/') for m in PAGE.finditer(line or '') if not m.group(1).startswith(('/tmp', '/home', '/usr'))]
+    out = [m.group(1).rstrip('/.') for m in PAGE.finditer(line or '') if not m.group(1).startswith(('/tmp', '/home', '/usr'))]
     out += [str(u).split(' ')[0] for u in (dw or {}).get('unread') or []]
     return ','.join(dict.fromkeys(p for p in out if p))[:1500]
 
