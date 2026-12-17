@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49866194075)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 49866194075 routes (#2035), mode deliver: build: route: session, because a release built, tested and sent from the repo needs the repo and tools, which only a session has, and a session may start now; plan: route: session, because a session may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 13945,
-   "at": "2026-12-16T18:12:54Z"
-  },
-  {
    "session": "Project Manager (pm-run 49866194075, plan 000)",
    "id": 284,
    "record": {
@@ -3977,7 +3966,18 @@
    "release": "b151.zip",
    "n": 14344,
    "at": "2026-12-17T02:47:44Z"
+  },
+  {
+   "session": "Builder (pm-run 49960837285, group 000)",
+   "id": 151,
+   "record": {
+    "kind": "decision",
+    "body": "Builder: b151.zip adds QueueDispatch::untakenPassing and a drain line. The Work queue page's summary count (admin/control-console.php tv_cb_workqueue) is held by #2061's claim; add QueueDispatch::untakenPassing($pdo) to its summary once that release is live.",
+    "role": "project-manager"
+   },
+   "n": 14345,
+   "at": "2026-12-17T02:47:45Z"
   }
  ],
- "last_n": 14344
+ "last_n": 14345
 }
