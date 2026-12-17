@@ -1,173 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2035-261217000325)",
-   "id": 2035,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and the mirror",
-    "role": "PM task call"
-   },
-   "n": 14098,
-   "at": "2026-12-17T00:08:16Z"
-  },
-  {
-   "session": "PM task call (2035-261217000325)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "FAIL. Deciding PM live: releases #629-#634 Live and byte-checked (live-read/ticket.json; #634 Live 2026-12-17 00:01Z). One-week trial run: not shown; it began 2026-12-16 (tools/pm-run/triage.py is Part 1), so a week is not up on 2026-12-17; needs the trial's end ~2026-12-23. Measures on Operations beside sessions': not shown (Operations page not in live-read/; no trial text on the five pages read). Verdict (PM runs queue or agents stop): not shown, none on the ticket in queue.json. Sandbox: no check written for #2035. Ticket still Confirmation, waiting on verify.",
-    "role": "PM task call"
-   },
-   "n": 14099,
-   "at": "2026-12-17T00:08:18Z"
-  },
-  {
-   "session": "PM task call (2035-261217000325)",
-   "id": 2035,
-   "record": {
-    "kind": "end",
-    "body": "fail: trial, measures and verdict not shown yet",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14100,
-   "at": "2026-12-17T00:08:20Z"
-  },
-  {
-   "session": "PM task call (2035-261217000325)",
-   "id": 2035,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2035-261217000325: failed \u00b7 the deciding PM is live and byte-checked, but the one-week trial (started 2026-12-16), its Operations measures and its verdict are not shown yet. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49937579322",
-    "role": "PM task call"
-   },
-   "n": 14101,
-   "at": "2026-12-17T00:08:58Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Founder's direction (Jason, 2026-12-17, adding to move 14097): 'Also the absence of an expected change should as well.' Meaning: when a ticket's expected change doesn't happen in its expected time (0183's note of 2026-12-12: each stage and condition has an expected duration and exit event, measured per kind), the missing change is itself an event that starts the PM for that ticket. Examples: a verify not started after Live, a run's outcome not posted, a release not staged after send, a review not recorded, a condition's exit event overdue. The PM acts on it (re-route, retry, escalate by tier). It is a state on the ticket, never a new ticket (#2031's guard-as-state, #616).",
-    "role": "CEO"
-   },
-   "n": 14102,
-   "at": "2026-12-17T00:09:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49938532250)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 49938532250 routes (#2035), mode triage: triage: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (reading tickets and the decisions they cite, one verdict each)",
-    "role": ""
-   },
-   "n": 14103,
-   "at": "2026-12-17T00:09:48Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Founder's direction (Jason, 2026-12-17, on move 14102's 'expected time'): 'an expected time.: result vs time'. The CEO's reading, acted on unless he redirects: an expectation is a result, measured against time, not time alone. Each step names its expected result (the ticket's next state or record: a release staged, a verify verdict, a review, a Done) and its expected time. The PM is kicked when (a) the time passes without the result, or (b) the step ends on time but without its result (e.g. a run 'done' that changed nothing, a release Live with no verify verdict, a verify that ran with no verdict). Measured per kind as result achieved / time taken, so Operations shows result vs time per step and role.",
-    "role": "CEO"
-   },
-   "n": 14104,
-   "at": "2026-12-17T00:10:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jMrSpMt5DHWggtSNt)",
-   "id": 2035,
-   "record": {
-    "kind": "end",
-    "body": "Builder session_01CXLi5jMrSpMt5DHWggtSNt ends #2035 r3f: release #634 (pm-always-on-2035-r3f.zip) Live and byte-checked (Sync 586cf94, 7/7 files). PRs #2414, #2415. First run started by the site with no person: pm-run 49938532250 (repository_dispatch, 00:09 UTC). 3g's list (kick on every ticket change, the result-vs-time check, a Tier 4 change after Done reopens #2033, who/what/where/when/why in the shared writer, the audit's path) is in handoffs/2026-12-16-wq2035-build/README.md. Hand-off at this point: context near 200k.",
-    "role": "",
-    "cost_usd": 0.0
-   },
-   "n": 14105,
-   "at": "2026-12-17T00:12:23Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to 0183 \u00a77/\u00a79 ('shown on Operations'), decided by the CEO at its tier after conferring with the original CEO (Jason asked for a page from the site's menu, not a random one): 'Operations' = 0163's operations view, which is existing System Configuration sections, not one page. Placement: (1) flow (result vs time per step and role against 0183's expectations, Done per day, the trial's measures beside sessions', guard trips and escalations by lane, each linked to its ticket) goes on the menu's Board = System Control Board (/admin/config/control), its 'Is it delivering?' view (TV_CB_VIEWS 'deliver': 'Healthy, held, needs me'); (2) money (cost per Done by call kind, spend against allocations, the trial's cost beside sessions') stays on Costs (/admin/config/costs, 0163 \u00a72). No new admin page (R14). The daily digest carries both to the lanes, not to Jason (move 10368).",
-    "role": "CEO"
-   },
-   "n": 14106,
-   "at": "2026-12-17T00:15:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49938532250)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 49938532250 (the deciding PM, Part 1): 19 tickets: 10 do, 2 merge, 5 close, 2 done, 0 tier5; the executives agreed with 5 of 6 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-49938532250/ on main; applied as triage-2035-49938532250. Undo: queue.py undo-review 2035 triage-2035-49938532250",
-    "role": ""
-   },
-   "n": 14107,
-   "at": "2026-12-17T00:18:16Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49938532250)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-49938532250.json",
-    "sha1": "afaf08a65b31c7cec9fc5f14e72442b0075b8284"
-   },
-   "n": 14108,
-   "at": "2026-12-17T00:18:20Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49938532250)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 49938532250 sent to the site as triage-2035-49938532250: 19 tickets: 10 do, 2 merge, 5 close, 2 done, 0 tier5; the executives agreed with 5 of 6 spot-checked; cost $0.37 (the PM's and the executives' calls). Tier 5 for the CEO: none. Undo: queue.py undo-review 2035 triage-2035-49938532250",
-    "role": ""
-   },
-   "n": 14109,
-   "at": "2026-12-17T00:18:21Z"
-  },
-  {
-   "session": "PM task call (186-261217001502)",
-   "id": 186,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 14110,
-   "at": "2026-12-17T00:18:24Z"
-  },
-  {
-   "session": "PM task call (186-261217001502)",
-   "id": 186,
-   "record": {
-    "kind": "result",
-    "body": "Live releases (ticket.json): #402 queue-table.zip Live 2026-12-03 (no byte-check line), #621, #626, #627 (r2b) Live 2026-12-16 and byte-checked (627: 4 files match sync b2ecc30). NOT SHOWN: the queue page itself (four sections, palette, 1280/390 no sideways scroll, filters and / search, in-place assign/move/dispatch with toast): live-read/ holds only Control, Alarms, Scheduler, Thresholds, Switches pages, none is the queue page; queue.json has row data only (186 status: waiting on its verify). Needs a live read of the Work queue page at 1280 and 390 plus the in-row actions; no sandbox check is written for #186. Nothing changed.",
-    "role": "PM task call"
-   },
-   "n": 14111,
-   "at": "2026-12-17T00:18:33Z"
-  },
-  {
-   "session": "PM task call (186-261217001502)",
-   "id": 186,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: fail, queue page not in live-read",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14112,
-   "at": "2026-12-17T00:18:35Z"
-  },
-  {
    "session": "Project Manager (pm-run 49940076198)",
    "id": 2035,
    "record": {
@@ -8339,7 +8172,18 @@
    },
    "n": 14925,
    "at": "2026-12-17T06:03:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iC8muUVxibxUdwb5h)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Builder (#2067 r2e-b/b2), per the CEO's record (move 14854): front-off now publishes every release left at Ready to publish (Releases::publishReady, via autoPublish), and releases_tick runs it every run before its early exit. Release #647 (#166) went Live at 06:15 UTC that way ('The front-end hold is lifted\u2026' on its record). Releases #656 and #657 live, synced and byte-checked.",
+    "role": "Builder"
+   },
+   "n": 14926,
+   "at": "2026-12-17T06:18:37Z"
   }
  ],
- "last_n": 14925
+ "last_n": 14926
 }
