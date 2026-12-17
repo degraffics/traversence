@@ -49,3 +49,10 @@ def test_hold_until_n_closes_is_a_hold_while_n_is_open_and_lifts_when_it_closes(
     assert 7 not in ids and any(k.startswith('a watched condition') or k.startswith('watched') or 'held' in k for k in sk), (ids, sk)
     ids, _ = groups([7], {7: tk(7, h)})
     assert 7 in ids
+
+
+def test_an_empty_or_unreadable_list_fails_closed_with_a_named_reason():
+    for lst in ([], [2125], [7]):
+        why = K.stage_blocker(2126, lst)
+        assert why and ('empty, unreadable' in why or '#2125' in why), (lst, why)
+    assert 'empty, unreadable' in K.stage_blocker(2125, []) and K.stage_blocker(7, []) == '', 'only staged tickets are gated'
