@@ -3,14 +3,6 @@
   {
    "session": "PM task call (259-261216154518)",
    "id": 259,
-   "scope": "tools/batch/batch.py, tools/batch/test_batch_rules.py",
-   "build_brief": "Tools-only ticket (no site file). Draft's question (has the CTO tier accepted the six rules?): that is the CTO's decision, recorded on the ticket citing the 0180 line changed or none; the apply carries only accepted rules, each a named constant, and 0180's wording stays the CTO's decision note.\ntools/batch/batch.py::build: refuse a job whose max_tokens exceeds its kind's budget (sized output budgets); refuse a code-writing kind (analysis not code); warn when model is not claude-haiku-5-5 and no haiku_reason is given (Haiku first); refuse a ticket+job id already in the .map.json beside the jobs file (one pass; a same-file guard only, said in the docstring).\ntools/batch/batch.py::submit_moves: state the 48h apply-or-discard deadline in the start record.\ntools/batch/batch.py::fetch_moves: flag results ended over 48h ago as discard in the result record.\nJust in time is not enforceable in code: noted in the docstring. Limits stay named constants until Thresholds can be read from Python.\nTest: new tools/batch/test_batch_rules.py covers each refusal, the Haiku warning, the 48h deadline and discard flag; existing test_batch_*.py must still pass.",
-   "n": 13789,
-   "at": "2026-12-16T15:47:00Z"
-  },
-  {
-   "session": "PM task call (259-261216154518)",
-   "id": 259,
    "record": {
     "kind": "files",
     "body": "tools/batch/batch.py, tools/batch/test_batch_rules.py",
@@ -3973,7 +3965,18 @@
    "note": "Release 3g-2 (deciding-pm-2035-r3g2.zip, named on it first so its earlier Live release doesn't advance it again): back to Building for its build; 3g-1 (#635) stays Live.",
    "n": 14188,
    "at": "2026-12-17T01:27:16Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49950743893)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 49950743893 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 14189,
+   "at": "2026-12-17T01:27:50Z"
   }
  ],
- "last_n": 14188
+ "last_n": 14189
 }
