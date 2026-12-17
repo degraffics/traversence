@@ -6,47 +6,56 @@
     "zip": "market-card-holds-once.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 07:08:34",
     "staged_at": "2026-12-17 07:08:36",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 07:13:55",
+    "live_at": "2026-12-17 07:13:55",
     "files": {
         "app/lib/KindCheckout.php": {
             "sha": "ac80c8f082b8927d286ca6082f63cddc34c0c5b49f1e25760927adf87a00036a",
             "size": 21873,
-            "live_was": "ead8190e9abf8f309693ecda18875773c0ee65c563109ee88698f4b56ffddcbd"
+            "live_was": "ead8190e9abf8f309693ecda18875773c0ee65c563109ee88698f4b56ffddcbd",
+            "existed": true,
+            "old_sha": "ead8190e9abf8f309693ecda18875773c0ee65c563109ee88698f4b56ffddcbd"
         },
         "app/lib/MarketCheckout.php": {
             "sha": "955ac4d9c317badb9da51f4a5ff9baa533c594c0bd4a9f4b878fe80a63abf790",
             "size": 71700,
-            "live_was": "34c5585ef73a0ae50a6d3be27017e8e1a66ff608476548928adfeee254069880"
+            "live_was": "34c5585ef73a0ae50a6d3be27017e8e1a66ff608476548928adfeee254069880",
+            "existed": true,
+            "old_sha": "34c5585ef73a0ae50a6d3be27017e8e1a66ff608476548928adfeee254069880"
         },
         "app/lib/MarketPay.php": {
             "sha": "6943579b234bd58893e062d03d0c7ffe9b842348f08b8453e9ecdd003938fd1f",
             "size": 34102,
-            "live_was": "a47663d9c9c99a4301a45a2298df17d96b480249cc47b7512ebfdb441f714161"
+            "live_was": "a47663d9c9c99a4301a45a2298df17d96b480249cc47b7512ebfdb441f714161",
+            "existed": true,
+            "old_sha": "a47663d9c9c99a4301a45a2298df17d96b480249cc47b7512ebfdb441f714161"
         },
         "website/api/market-pay.php": {
             "sha": "9cad7f300a35c3e0fa2ce722890c416b11e8b7950315a5b5d4a07fb1d1a88674",
             "size": 9085,
-            "live_was": "7830def92223f709a22481dc549a1cdcae8639dfb5f0432058f17291d198359d"
+            "live_was": "7830def92223f709a22481dc549a1cdcae8639dfb5f0432058f17291d198359d",
+            "existed": true,
+            "old_sha": "7830def92223f709a22481dc549a1cdcae8639dfb5f0432058f17291d198359d"
         },
         "app/ui/faq/100-buying-and-selling-the-marketplace/0520-why-is-my-rental-deposit-held-or-charged-and-what-if-i-cance.md": {
             "sha": "413d19096360703341285ea5818a9a8d41e3b6bea267ac757df7f5551eeabd79",
             "size": 785,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T07:08:36+00:00",
+        "where": "live",
+        "at": "2026-12-17T07:13:58+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +65,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +105,41 @@
             "at": "2026-12-17T07:08:36+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T07:08:38+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T07:11:55+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T07:11:56+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #759's build: Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #759 (queue.py record 759 decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #659: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T07:13:55+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CFO passed it (Prior Ruling Check: 0178 (order money policy: refunds/charges stay a person's check; money never Undo; Marketplace refunds are the business's), 0166 §111 and R29 (guardReal/testHere; no test moves rea), 2026-12-17 07:13:55 UTC, ticket #759."
+        },
+        {
+            "at": "2026-12-17T07:13:55+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T07:13:55+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T07:13:58+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
