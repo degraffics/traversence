@@ -10,7 +10,7 @@ on:
       read:
         description: 'What to read'
         type: choice
-        options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify, report]
+        options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify, report, expected]
         default: orders
       order_id:
         description: "The order's number (for: order), the crawler run's (for: ir0001, default 1290), the search (for: rows), a service's name (for: card), or a ticket (for: verify: its releases and sandbox checks, ticket.json)"
@@ -58,16 +58,29 @@ jobs:
           code=$(curl -sS --max-time 150 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/report.php?format=text' -o live-read/report.txt -w '%{http_code}' || true)
           if [ "$code" != "200" ]; then echo "::error::/api/report.php answered HTTP $code"; head -c 400 live-read/report.txt; exit 1; fi
           echo '=== REPORT BEGIN ==='; cat live-read/report.txt; echo '=== REPORT END ==='
+      # #2067 r4 (the CEO, 13:51 UTC): result vs time read from a session: queue-read.php's `expected` summary (on time, late, none,
+      # escalated, the late tickets oldest first) with the health token, printed between markers and as a notice (counts only, no words)
+      - name: Result vs time (read only)
+        if: inputs.read == 'expected'
+        env:
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+        run: |
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
+          mkdir -p live-read
+          code=$(curl -sS --max-time 150 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/queue-read.php' -o live-read/queue.json -w '%{http_code}' || true)
+          if [ "$code" != "200" ]; then echo "::error::/api/queue-read.php answered HTTP $code"; exit 1; fi
+          python3 -c "import json;d=json.load(open('live-read/queue.json'));e=d.get('expected') or {};e['late_ids']=(e.get('late_ids') or [])[:40];s=json.dumps(e);print('=== EXPECTED BEGIN ===');print(s);print('=== EXPECTED END ===');print('::notice title=Result vs time::'+s)"
       - uses: actions/setup-node@v4
-        if: inputs.read != 'report'
+        if: inputs.read != 'report' && inputs.read != 'expected'
         with:
           node-version: '20'
       - name: Playwright and Chromium
-        if: inputs.read != 'report'
+        if: inputs.read != 'report' && inputs.read != 'expected'
         run: |
           bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
       - name: Read the pages (read-only)
-        if: inputs.read != 'report'
+        if: inputs.read != 'report' && inputs.read != 'expected'
         env:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
