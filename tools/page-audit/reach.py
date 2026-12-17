@@ -191,8 +191,11 @@ def done_when_problems(rel):
     if not isinstance(raw, list) or not raw:
         return '"done_when" is a list of checks: [{"page": "/…", "shows" | "absent" | "selector": "…", "what": "the Done-when line"}]'
     ok = done_when_checks(rel)
-    if len(ok) != len(raw):
-        return '%d of its %d "done_when" checks are malformed: each names a "page" (a path), exactly one of shows, absent or selector, and maybe "size" (desktop, phone, both) and "who" (an advocate\'s account key)' % (len(raw) - len(ok), len(raw))
+    tests = [c for c in raw if isinstance(c, dict) and re.fullmatch(r'tools/[\w-]+-tests/[\w.-]+\.(php|py|mjs|cjs)', str(c.get('test') or '').strip())]   # #2067: a named test
+    if any(not str(c.get('what') or '').strip() for c in tests):
+        return 'each "done_when" check says which Done-when line it checks ("what")'
+    if len(ok) + len(tests) != len(raw):
+        return '%d of its %d "done_when" checks are malformed: each names a "page" (a path), exactly one of shows, absent or selector, and maybe "size" (desktop, phone, both) and "who" (an advocate\'s account key), or a "test" (tools/…-tests/….php)' % (len(raw) - len(ok) - len(tests), len(raw))
     if any(not c['what'] for c in ok):
         return 'each "done_when" check says which Done-when line it checks ("what")'
     return ''
@@ -248,9 +251,16 @@ def for_release(mirror, zpath):
     files = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json']
     rel = json.loads(z.read('release.json')) if 'release.json' in z.namelist() else {}
     dw = done_when_checks(rel)   # the ticket's Done-when checks (queue move 25, part c): their pages are always looked at
+    # #2067: the ticket's own Done when (the site sends it with the dispatch, DONE_WHEN), read into checks as well: its
+    # staging-checkable items pass before publish (0183 §2); its tests run against the mirror with the zip laid over it
+    import donewhen
+    dwt, tests, live = donewhen.checks_for(os.environ.get('DONE_WHEN', ''), rel, donewhen.sections(mirror))
+    have = {(c['page'], c.get('shows', ''), c.get('absent', ''), c.get('selector', '')) for c in dw}
+    dw = (dw + [c for c in dwt if (c['page'], c.get('shows', ''), '', '') not in have])[:20]
     dwp = list(dict.fromkeys(c['page'] for c in dw))
+    dwx = {'done_tests': tests, 'done_live': live, 'done_text': os.environ.get('DONE_WHEN', '')[:2000]}
     if not draws_pages(files):   # backend only (order 2): the access and 0066 look only, and the Done-when checks' pages
-        return list(dict.fromkeys(dwp + ACCESS_PAGES)), {'pages': dwp, 'drawn': dwp, 'shared': [], 'also_changes': [], 'canaries': [], 'files': files, 'backend_only': True, 'access_pages': list(ACCESS_PAGES), 'done_when': dw}
+        return list(dict.fromkeys(dwp + ACCESS_PAGES)), {'pages': dwp, 'drawn': dwp, 'shared': [], 'also_changes': [], 'canaries': [], 'files': files, 'backend_only': True, 'access_pages': list(ACCESS_PAGES), 'done_when': dw, **dwx}
     # the pages this release's own page files render (the CEO's order of 2026-12-03, from Jason, after C's look walked 218
     # views in 33 minutes): only its page files decide where the look goes, never a library or endpoint it also changes, and
     # only the pages within NEAR steps of them; a file nearly every page loads (tv-ask.js, the shell) adds none of its pages
@@ -281,7 +291,7 @@ def for_release(mirror, zpath):
     new_pages = new_sections(mirror, expected, rel)
     pages = list(dict.fromkeys(expected + ACCESS_PAGES))[:CAP]
     drawn = list(dict.fromkeys(expected + [x['page'] for x in also]))
-    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES), 'done_when': dw, 'new_pages': new_pages}
+    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES), 'done_when': dw, 'new_pages': new_pages, **dwx}
 
 # ---- the fence (P3-6; decisions/0179's note "agents work on the backend first", Jason, 2026-11-26) -------------------------
 # Backend: every /admin/ page and its parts, the site's internal code and the workers, where a change reaches no public page

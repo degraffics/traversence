@@ -321,6 +321,12 @@ at 6:00 and 18:00 UTC or on demand (its workflow's Run button), committing the r
   `"done_when": [{"page": "/admin/…", "shows" | "absent" | "selector": "…", "what": "the Done-when line", "size": "both",
   "who": "executive"}]` (`reach.py`'s `done_when_checks`; `send.py` refuses malformed ones and notes a page release without
   any). The look runs them on staging with "nothing got worse" and the design rules (`design-rules.mjs`); one failing blocks.
+  Since #2067 (2026-12-17; 0183 §2) the site sends the ticket's own Done when with each look and `donewhen.py` reads it into
+  checks too: a clause naming a page (a path, or an admin section's label) and quoted words it shows, or a named test under
+  `tools/*-tests/` (run as `php <test> <root>/app` on the live mirror with the zip laid over it). A miss withdraws the release
+  before publish, its miss the re-take's brief; clauses only live shows stay for the verify. `{"test": "tools/…-tests/….php",
+  "what": "…"}` is a check too; `"done_when_live": "why"` skips the parsed page checks; send.py refuses a page release whose
+  ticket's Done when has nothing checkable on staging and neither key.
 - **Staging is live in safe mode** (decisions/0165): every new table names its class in `app/lib/staging-tables.php`
   (zip check R14) and every new outside call asks `StagingGate::hold()` first (R13); tests in `tools/staging-tests/`.
 - **Delivering:** the release's publish writes to the server; the sync updates OneDrive. Since 2026-11-13 only releases change the

@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""The ticket's Done when, read as checks the release check runs on staging BEFORE publish (#2067; decisions/0183 §2
+Implement, and its note of 2026-12-12 item 10: "the staging-checkable Done-when items pass before publish").
+
+Why (2026-12-17): releases #665-#668 (tickets #6, #14, #3, #43) went live with an empty "done_when" in their before-and-after
+verdicts, and their verify then failed on Done-when items staging could have shown. The look checked only what release.json
+named in "done_when", and none of the four named any: the ticket's own Done when never reached the look.
+
+Now the site sends the ticket's Done when with each before-and-after dispatch (BeforeAfter::ask, payload "done_when"), and
+this module reads it into items, one per ";"-separated clause:
+  - staging: the clause names a page (a path such as /admin/config/control, or an admin section by its label, e.g.
+    "Service register", from app/admin/manifests.php) and words it shows (in quotes after shows/says/reads/names/lists, or a
+    capitalised phrase right after "says"), cut at the first "<" placeholder ("Seen by <name>, <time>" -> "Seen by"); or it
+    names a test ("paid-ledger-test passes") found under tools/*-tests/. Each becomes a check the look runs on staging:
+    a miss blocks, so the release withdraws itself with the miss as its re-take's brief (Releases::checkedByAdvocates).
+  - live: anything else ("Live", "calls stop when the month's spend reaches it"): it stays for the verify on live.
+release.json's own "done_when" checks run as well (reach.py's done_when_checks). "done_when_live": "<why>" in release.json
+says the ticket's items can be seen only on live (e.g. they need an action on live data): the parsed page checks are then
+skipped, named tests still run.
+
+A named test runs as `php <test> <root>/app` (python3 / node for .py / .mjs) against the live mirror with the release's zip
+laid over it (run_tests): exit 0 is a pass.
+"""
+import glob, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+
+DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+SHOW = re.compile(r"\b(?:shows?|says|reads?|names?|lists?|displays?|labell?ed|titled|with)\b", re.I)
+QUOTE = re.compile(r"(?<![A-Za-z])'([^']{3,200}?)'(?![A-Za-z])|\"([^\"]{3,200}?)\"|\u2018([^\u2019]{3,200}?)\u2019|\u201c([^\u201d]{3,200}?)\u201d")
+SAYS_CAP = re.compile(r"\b(?:says|reads|shows) ([A-Z][\w$#%-]*(?: [a-z$#%][\w$#%-]*){0,4})")
+PATH = re.compile(r"(?<![\w.])(/(?:admin|business|member|account|api|trvgo|[a-z][\w-]*)(?:/[\w.\-]+)*/?)(?:#[\w-]+)?")
+TEST = re.compile(r"\b([a-z0-9][a-z0-9_-]*[-_]tests?)\b(?:\.(?:php|py|mjs|cjs))?")
+SEC = re.compile(r"^\s*'([a-z0-9_-]+)' => \$[WBC]\('([^']+)'", re.M)
+MOD = re.compile(r"^\s{4}'([a-z0-9_-]+)' => \['sections' => \[", re.M)
+
+
+def sections(mirror):
+    """{label (lower): /admin/<module>/<section>} from the live mirror's app/admin/manifests.php; labels "A (B)" and "X: Y"
+    also answer to B and Y."""
+    out = {}
+    for src in (os.path.join(mirror or '', 'sync-app', 'admin', 'manifests.php'), os.path.join(mirror or '', 'app', 'admin', 'manifests.php')):
+        if not mirror or not os.path.exists(src):
+            continue
+        text = open(src, encoding='utf-8', errors='replace').read()
+        mods = [(m.start(), m.group(1)) for m in MOD.finditer(text)]
+        for m in SEC.finditer(text):
+            mod = [k for at, k in mods if at < m.start()]
+            if not mod:
+                continue
+            path = '/admin/%s/%s' % (mod[-1], m.group(1))
+            label = m.group(2)
+            names = {label}
+            p = re.match(r'^(.*?)\s*\((.+)\)$', label)
+            if p:
+                names |= {p.group(1), p.group(2)}
+            if ':' in label:
+                names.add(label.split(':', 1)[1])
+            for n in names:
+                n = n.strip().lower()
+                if len(n) >= 4:
+                    out.setdefault(n, path)
+        break
+    return out
+
+
+def tests_known(docs=DOCS):
+    """{name: repo path} for every test under tools/*-tests/ (name without extension)."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(docs, 'tools', '*-tests', '*'))):
+        b, ext = os.path.splitext(os.path.basename(f))
+        if ext in ('.php', '.py', '.mjs', '.cjs'):
+            out.setdefault(b, os.path.relpath(f, docs).replace(os.sep, '/'))
+    return out
+
+
+def clauses(text):
+    """The Done when's items: split on ";" outside quotes and brackets."""
+    out, cur, depth, q = [], '', 0, ''
+    for i, ch in enumerate(text or ''):
+        if q:
+            if ch == q and not (q == "'" and i + 1 < len(text) and text[i + 1].isalnum()):   # "it's" inside a quote doesn't close it
+                q = ''
+        elif ch in '"\u201c':
+            q = '"' if ch == '"' else '\u201d'
+        elif ch == "'" and (i == 0 or not text[i - 1].isalnum()):
+            q = "'"
+        elif ch in '([':
+            depth += 1
+        elif ch in ')]':
+            depth = max(0, depth - 1)
+        elif ch == ';' and depth == 0:
+            out.append(cur); cur = ''; continue
+        cur += ch
+    out.append(cur)
+    return [c.strip(' .\n\t') for c in out if c.strip(' .\n\t')]
+
+
+def _words(s):
+    s = s.split('<', 1)[0].strip(' ,.:;\u2026')
+    return s if len(s) >= 3 else ''
+
+
+def parse(text, secs=None, known=None):
+    """The Done when as [{what, kind: 'staging'|'live', checks: [...]}]; checks are reach.py's shape ({page, shows, what}) or
+    {test, what}."""
+    secs = secs or {}
+    known = tests_known() if known is None else known
+    items = []
+    for c in clauses(text):
+        checks = []
+        low = c.lower()
+        for m in TEST.finditer(c):
+            if m.group(1) in known:
+                checks.append({'test': known[m.group(1)], 'what': c[:300]})
+        page = ''
+        pm = PATH.search(c)
+        if pm and not re.match(r'^/\d', pm.group(1)):
+            page = pm.group(1)
+        else:
+            hit = sorted((n for n in secs if re.search(r'(?<![\w-])' + re.escape(n) + r'(?![\w-])', low)), key=len, reverse=True)
+            if hit:
+                page = secs[hit[0]]
+        if page:
+            shows = []
+            sm = SHOW.search(c)
+            if sm:
+                for q in QUOTE.finditer(c, sm.start()):
+                    pre = c[max(0, q.start() - 12):q.start()].lower()
+                    if re.search(r'\b(no|not|without|never)\s*\(?$', pre):
+                        continue   # "no 'free tier' wording": an absence the page as a whole can't prove; release.json says it
+                    w = _words(next(g for g in q.groups() if g))
+                    if w:
+                        shows.append(w)
+            for m in SAYS_CAP.finditer(re.sub(r'\s*\([^()]*\)', ',', c)):   # not inside brackets ("the setting's note says Tier 4 confirms")
+                w = _words(re.split(r' (?:and|or|as|with|in|on|for|to|the|its|when|no|not|at|by)\b', m.group(1))[0])
+                if w and w not in shows:
+                    shows.append(w)
+            for w in shows[:4]:
+                checks.append({'page': page, 'shows': w[:300], 'size': 'both', 'who': '', 'what': c[:300]})
+        items.append({'what': c[:300], 'kind': 'staging' if checks else 'live', 'checks': checks})
+    return items
+
+
+def checks_for(text, rel=None, secs=None, known=None):
+    """The checks the look runs from the ticket's Done when (text) and release.json (rel): (page checks, test checks, live
+    items' words). "done_when_live" in release.json drops the parsed page checks (said why there)."""
+    rel = rel or {}
+    items = parse(text, secs, known)
+    live_only = bool(str(rel.get('done_when_live') or '').strip())
+    pages, tests, live = [], [], []
+    for it in items:
+        mine = [c for c in it['checks'] if 'test' in c or not live_only]
+        for c in mine:
+            (tests if 'test' in c else pages).append(c)
+        if not mine:
+            live.append(it['what'])
+    for c in rel.get('done_when') or []:   # release.json's own tests ({"test": "tools/…-tests/…", "what": …})
+        if isinstance(c, dict) and str(c.get('test') or '').strip():
+            t = str(c['test']).strip()
+            if re.fullmatch(r'tools/[\w-]+-tests/[\w.-]+\.(php|py|mjs|cjs)', t):
+                tests.append({'test': t, 'what': str(c.get('what') or t)[:300]})
+    seen, out_t = set(), []
+    for t in tests:
+        if t['test'] not in seen:
+            seen.add(t['test']); out_t.append(t)
+    return pages[:20], out_t[:10], live[:20]
+
+
+def problems(text, rel, draws, secs=None, known=None):
+    """send.py's check: '' when fine. A release that draws pages, for a ticket whose Done when has no item the look can check
+    on staging, names its own checks ("done_when") or says why only live shows it ("done_when_live")."""
+    if not (text or '').strip() or not draws:
+        return ''
+    if rel.get('done_when') or str(rel.get('done_when_live') or '').strip():
+        return ''
+    p, t, live = checks_for(text, rel, secs, known)
+    if p or t:
+        return ''
+    return ('its ticket\'s Done when names nothing the release check can see on staging (' + '; '.join(live[:3])[:300] + '). Add '
+            '"done_when" checks to release.json ({"page": "/…", "shows": "…", "what": "the Done-when line"} or {"test": '
+            '"tools/…-tests/….php", "what": "…"}), or "done_when_live": "why only live shows it" (#2067; 0183 §2)')
+
+
+def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
+    """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
+    if not tests:
+        return []
+    root = tempfile.mkdtemp(prefix='dw-')
+    try:
+        for src, dst in (('sync-app', 'app'), ('sync-storage', 'website'), ('sync-trvgo', 'trvgo')):
+            s = os.path.join(mirror, src)
+            if os.path.isdir(s):
+                shutil.copytree(s, os.path.join(root, dst), symlinks=True)
+        if zip_path and os.path.exists(zip_path):
+            with zipfile.ZipFile(zip_path) as z:
+                for n in z.namelist():
+                    if n.endswith('/') or n == 'release.json' or n.split('/')[0] not in ('app', 'website', 'trvgo') or '..' in n.split('/'):
+                        continue
+                    d = os.path.join(root, n); os.makedirs(os.path.dirname(d), exist_ok=True)
+                    with open(d, 'wb') as f:
+                        f.write(z.read(n))
+        out = []
+        for t in tests:
+            f = os.path.join(docs, t['test'])
+            if not os.path.exists(f):
+                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'no such test in the repo'}); continue
+            ext = os.path.splitext(f)[1]
+            cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
+            try:
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=dict(os.environ, TV_APP=os.path.join(root, 'app')))
+                tail = ' '.join((r.stdout + '\n' + r.stderr).strip().splitlines()[-3:])[-240:]
+                out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (r.returncode, tail)})
+            except subprocess.TimeoutExpired:
+                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % timeout})
+        return out
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def main(argv):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('cmd', choices=['parse', 'tests'])
+    ap.add_argument('--text', default=os.environ.get('DONE_WHEN', ''))
+    ap.add_argument('--mirror', default='')
+    ap.add_argument('--zip', default='')
+    ap.add_argument('--expected', default='')
+    ap.add_argument('--out', default='')
+    a = ap.parse_args(argv)
+    if a.cmd == 'parse':
+        print(json.dumps(parse(a.text, sections(a.mirror)), indent=1))
+        return 0
+    exp = json.load(open(a.expected)) if a.expected and os.path.exists(a.expected) else {}
+    res = run_tests(exp.get('done_tests') or [], a.mirror, a.zip)
+    json.dump(res, open(a.out, 'w'), indent=1)
+    print('%d named test(s): %d passed' % (len(res), sum(1 for r in res if r['ok'])))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

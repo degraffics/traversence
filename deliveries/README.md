@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `done-when-gate-2067.zip` | 1736f61 Sync: 2026-12-17 09:46 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/GaugeTasks.php`, `app/lib/Releases.php`, `app/ui/faq/030-the-directory-get-local/3010-i-m-on-the-traversence-team-does-the-release-check-test-a-t.md` | #2067 r2f: the ticket's Done when checked on staging before publish (payload done_when, done_misses back to the agent, report carries done_when). built on Sync: 2026-12-17 09:46 UTC Sent through git (releases/inbox). |
 | `stylesheet-built-87.zip` | 1736f61 Sync: 2026-12-17 09:46 UTC | pending |  | `app/lib/OutsideServices.php`, `app/lib/Preflight.php`, `app/lib/StagingGate.php`, `app/lib/service-defs.php`, `app/ui/auth-nav.php` … | Site stylesheet built once with the tailwindcss CLI in place of the Play CDN; built on Sync: 2026-12-17T09:46Z Sent through git (releases/inbox). |
 | `order-page-390-48.zip` | 76ec1b9 Sync: 2026-12-17 09:26 UTC | live | Release #670 (byte-checked by the site, sync 1736f61) |  | Phone CSS for Shipping, files and versions at 390; built on Sync: 2026-12-17T09:26:48Z Sent through git (releases/inbox). |
 | `attach-doc-task-46.zip` | 0717129 Sync: 2026-12-17 09:03 UTC | live | Release #669 (byte-checked by the site, sync 76ec1b9) |  | Attach a document to a task; built on Sync: 2026-12-17T09:03:38Z Sent through git (releases/inbox). |
