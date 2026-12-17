@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:57:53.637Z",
+ "at": "2026-12-17T13:59:59.804Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,6 +40,14 @@
    "tier": 5,
    "offered_utc": "2026-12-17T12:15:03Z",
    "at_utc": "2026-12-10T08:26:57Z"
+  },
+  {
+   "id": 2067,
+   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 86,
@@ -2743,7 +2751,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "PM task call (139-261217134406)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -4369,7 +4377,7 @@
    "tier": null,
    "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting — staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 §2.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
    "done_when": "A verify call can end 'not yet observable: waits on <event>', recorded on its ticket without counting toward the 2-failure escalation; the next verify call starts on that event; tests cover it.",
-   "session": "",
+   "session": "PM task call (678-261217135931)",
    "returned": "",
    "help": [
     "Help request: task call 678-261213013022 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7341,7 +7349,7 @@
    "tier": null,
    "build_brief": "Tooling-only, no site file; lands on main with no site release. tools/page-audit/queue.py::cmd_new/move_of (line ~117): already writes goal_words from --goal (G29); keep it, no further change. releases/help-plan.json G29 (line ~1013): already state 'done: PR #2213'; verify only, change at most its wording. tools/batch-tests/test_queue_new_goal.py: exists, 4 tests, prints OK (run 2026-12-13); the apply session runs it, adds no new test. Follow-up (data only, PM on evidence): #921, #924, #925 get goal moves and leave Planning; #998 then shows its goal on the site.",
    "done_when": "tools/batch-tests/test_queue_new_goal.py passes; #921, #924 and #925 leave Planning on the Work queue page (/admin/work-queue) and read as live; a new session ticket on the live queue shows its goal there",
-   "session": "PM task call (998-261217134531)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:13 UTC: PM task call (998-261217070802) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -7375,7 +7383,7 @@
    "tier": null,
    "build_brief": "Tools-only, no site file; already on main (G30, PR #2215). queue.py (the 'isn't open' refusal, ~line 152-155): a recording by 'PM task call (<id>-<stamp>)' on its own ticket <id> passes though the git list doesn't show it yet; other tickets and sessions stay refused. Test tools/batch-tests/test_queue_new_goal.py (4 tests OK: own-ticket pass, other ticket/session refused). Nothing left to draft.",
    "done_when": "tools/batch-tests/test_queue_new_goal.py: a PM task call's records on its own ticket pass while the list doesn't show it; another ticket or a session is still refused; on live, the Work queue thread of a ticket made a minute earlier shows its first task call's start, result and end, with no \"isn't open\" refusal",
-   "session": "PM task call (1010-261217134407)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:12 UTC: PM task call (1010-261217070803) was silent on it.",
    "help": [
     "Help request: task call 1010-261213013252 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -7547,7 +7555,7 @@
    "tier": null,
    "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
    "done_when": "Re-reviews on #201 and #837 settle within one more round; the brief carries the paragraph",
-   "session": "PM task call (1033-261217134533)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 1033-261213022013 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -8352,7 +8360,7 @@
    "tier": null,
    "build_brief": "Task #1199: Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'\nWhy: Jason, 2026-12-12: 'yes' to writing 0183 with seven additions and running the ADR sweep; rulings on #1126 moves 10329, 10332, 10354-10358 and #1136\nGoal: Live harm: the system runs on conflicting rules; one operating model (decisions/0183) makes every agent and gate follow the same rules (Jason, 2026-12-12; R5, R0; 0183 Context and §1)\nDone when: decisions/0183-the-operating-model.md is in main; every conflicting older rule is marked 'Replaced by 0183 §x' in its own file; CLAUDE.md's R-lines point to 0183; the PR is merged (git merge-base --is-ancestor)\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
    "done_when": "decisions/0183-the-operating-model.md is in main; every conflicting older rule is marked 'Replaced by 0183 §x' in its own file; CLAUDE.md's R-lines point to 0183; the PR is merged (git merge-base --is-ancestor)",
-   "session": "PM task call (1199-261217134537)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:03 UTC: PM task call (1199-261217065853) was silent on it.",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"plan refuses a docs-only scope (decisions/, handoffs/, CLAUDE.md are not app/, website/, trvgo/, tools/, .github/ or workers/ paths). Ticket touches no site file and no tooling. Brief: finish the 0183 sweep in docs (marks in 0179-0182, playbook R6, a0-caps handoff, CLAUDE.md R3a/R6/R20, decisions/i…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
@@ -8754,7 +8762,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (1253-261217134539)",
+   "session": "",
    "returned": "Returned to the queue Dec 16, 15:40 UTC: PM task call (1253-261216153852) was silent on it.",
    "help": [
     "Help request: task call 1253-261216153852 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -9188,7 +9196,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Scheduled tasks on live shows work_orders_tick with its cron line present and its last start inside its cadence; joblate:work_orders_tick on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
-   "session": "PM task call (1382-261217134540)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: Done when is an alarm clearing (work_orders_tick no longer Late, not raised for a day); the Control alarm row (/admin/config/control#cb-alarm-4386) already shows Late and cleared states, so no page a person sees changes (PM answers #22731, #22774 agree); nothing to draw; the Project Manager…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
@@ -9544,7 +9552,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.",
-   "session": "PM task call (2030-261217134541)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2030-261217134541 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -9610,7 +9618,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On live, with the usage hold set, a PM or ADR-check step on a ready ticket is sent by Batch and its answer applied; apply and verify calls show Delayed with the reset time; a Batch spend-limit refusal shows one hold line, not repeated incidents; tested with the hold set on staging.",
-   "session": "PM task call (2032-261217134543)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 04:29 UTC: Session (session_01CXLi5iLst3anfJEs8iHMJS) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -9640,7 +9648,7 @@
    "tier": null,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
    "done_when": "On live, Thresholds shows batch_month_usd 109; a site batch submits past 50 USD of month spend and is refused only at 109; a Batch spend-limit refusal shows one hold line, not repeated incidents; from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38).\n\nReopened 2026-12-17 (a Tier 4 \"changes\" verdict after Done, Session (session_01CXLi5h1PLjLeaqQvZbXBFd)): (1) the site's AI and the Batch API share one ANTHROPIC_API_KEY (AiClient.php:351, BatchRun.php:280), so the Console's $109 covers both; batch_month_usd = 109 lets batches take the whole limit and starve the site's $40 AI, whose refusal isn't held. Set batch_month_usd to the Console limit less ai_month_usd (109 - 40 = 69), or have send() check batch month + AiClient::monthUsd against the Console limit. (2) The range 0-500 is wider than what can be spent: cap its max at the Console limit (109) until a new Console reading is recorded. (3) The Thresholds note says 109 is 'for December' but nothing returns it on 2027-01-01: state the January figure or record the 109 as standing. (4) Words kept true: BatchRun.php:374 and :420-421 still say 'the batch's $50' in a comment and in the ticket note; say 'the month's batch limit'. (5) Suggest a change to decisions/0180's note and 0183 §4.4 (both still say $50 a month): record Jason's 2026-12-16 Console limit there.",
-   "session": "PM task call (2033-261217134544)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2033-261217011152 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -9674,7 +9682,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On live, a batch of 10+ jobs sharing files reports cache_read_input_tokens on every job after the first and a hit rate of at least 80% of its input on its ticket; its cost record shows the cached share; tested on staging with a real batch.",
-   "session": "PM task call (2034-261217134545)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 04:19 UTC: Session (session_01CXLi5iz9Eg3j6ppHUUXqXc) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -9985,9 +9993,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "brief-answer-2067.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
@@ -9997,7 +10005,7 @@
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10700,11 +10708,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 10,
-    "new_since_last_audit": 10,
+    "total": 11,
+    "new_since_last_audit": 11,
     "trend": "new",
     "by": {
-     "TaskCall": 3,
+     "TaskCall": 4,
      "the live read (#2067 r2j)": 7
     },
     "logic": "live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j)",
@@ -10969,7 +10977,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 132,
+   "TaskCall": 133,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11089,8 +11097,14 @@
    }
   ],
   "untyped": {
-   "count": 383,
+   "count": 384,
    "last_day": [
+    {
+     "record": 31237,
+     "ticket": 139,
+     "kind": "outcome",
+     "words": "Task call 139-261217134406: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
     {
      "record": 31224,
      "ticket": 1010,
@@ -11204,19 +11218,13 @@
      "ticket": 720,
      "kind": "incident",
      "words": "0182: PM task call (720-261217131052) · task #720 · 2026-12-17 13:14 UTC · its check failed or it gave no verdict: no a…"
-    },
-    {
-     "record": 30056,
-     "ticket": 720,
-     "kind": "incident",
-     "words": "0182: PM task call (720-261217130415) · task #720 · 2026-12-17 13:07 UTC · its check failed or it gave no verdict: no a…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
-   "verify-unread (10): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (11): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (5): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
@@ -11240,10 +11248,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15297,
+   "agent": 15304,
    "escalation": 146,
    "substitution": 603,
-   "person": 1961,
+   "person": 1962,
    "governance": 186
   },
   "agent_share": 0.953,
@@ -11354,10 +11362,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1988,
+    "agent": 1995,
     "escalation": 37,
     "substitution": 61,
-    "person": 1323,
+    "person": 1324,
     "governance": 30
    }
   ],
@@ -11468,10 +11476,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13268,
+    "agent": 13274,
     "escalation": 72,
     "substitution": 397,
-    "person": 693,
+    "person": 694,
     "governance": 99
    },
    {
@@ -11548,7 +11556,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 291,
+    "agent": 292,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12367,10 +12375,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1471,
+    "agent": 1477,
     "escalation": 20,
     "substitution": 42,
-    "person": 359,
+    "person": 360,
     "governance": 12
    },
    {
@@ -12439,7 +12447,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 270,
+    "agent": 271,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
