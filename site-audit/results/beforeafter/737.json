@@ -1,9 +1,101 @@
 {
  "release": "737",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T23:52:43.742Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (executive, /admin/dashboard/today, desktop)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/dashboard/today",
+   "size": "desktop",
+   "what": "correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page",
+   "before": "",
+   "after": "\"corrections\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/dashboard/today",
+   "size": "phone",
+   "what": "correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page",
+   "before": "",
+   "after": "\"corrections\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
+ "done_when": [
+  {
+   "what": "correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally)",
+   "page": "/admin/dashboard/today",
+   "shows": "corrections",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "Scheduler on the live site shows team_audit_tick with a successful run dated within the last 24 hours (job_runs row, not late)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a type corrected twice has exactly one open 'Make this a check or rule' ticket for its owning role in the Work queue",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the PM's status report (build-requests.json 'corrections') shows the tally, the trend against the previous day and the PM/agent logic each pattern points to",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (/admin/dashboard/today, desktop)",
+  "correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (/admin/dashboard/today, phone)"
+ ],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 102,
- "run": "https://github.com/degraffics/traversence/actions/runs/50185776238",
- "signins_failed": {}
+ "seconds": 366,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50186595099",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/dashboard/today",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/737/admin-dashboard-today-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/737/admin-dashboard-today-1280-after.jpg"
+  },
+  {
+   "page": "/admin/dashboard/today",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/737/admin-dashboard-today-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/737/admin-dashboard-today-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/737/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/737/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/737/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/737/faq-php-390-after.jpg"
+  }
+ ]
 }
