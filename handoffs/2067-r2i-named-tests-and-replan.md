@@ -43,3 +43,18 @@ Ticket #2067 (Builder). Tools only: `tools/page-audit/donewhen.py`, `tools/page-
 ## Next
 - The site's `DecidingPm::work()` still counts self-withdrawn deliveries against its own RETAKE_MAX 3 (mirror `app/lib`); a
   site release that reads `PM replan (#2067)` the same way would keep both sides in step (Suggest a change for #2067's next release).
+
+## Addendum (the CEO's check, 11:49): release #679's withdrawal was the gate's, not the release's
+- Run 50045208264's after look ran `node tools/pulse-tests/one-dialog.cjs <root>/app`; it died in 0.5 s on
+  `Error: Cannot find module 'playwright'` (reproduced here: MODULE_NOT_FOUND). The verdict kept only the trace's last line
+  ("Node.js v20.20.2"), and the release withdrew. The test is also a design-harness test (it takes a base URL, not the app path),
+  so the check could not have run it even with playwright.
+- Fix: `donewhen.cannot_run` reads what the check lacks (a module or package, a browser, a harness URL); such a test is
+  `ok: null`, "could not run in the release check: playwright is not installed where the check runs". `beforeafter.mjs` blocks
+  only on `ok === false`; an unrun test leaves the look incomplete with its why in the note (a person looks), never a withdrawal.
+  A real failure now says its first error line too (`first_error`), not just the runtime.
+- Tests: `test_named_tests_2067.py` (+2: #679's real output; a missing module unrun, an assertion failed);
+  `donewhen-2067.test.mjs` 22 of 22 (+2: #679 unrun and not blocked).
+- Suggest a change to the Planning gate's Done when (for the PM): a "<name>-test passes" clause names a test the release check
+  runs as `<php|python3|node> <test> <app path>` with no browser; a browser test on the harness stays a live or design-review item.
+- What the system learned: a gate must tell "the change failed" from "the gate couldn't run it"; only the first may withdraw.

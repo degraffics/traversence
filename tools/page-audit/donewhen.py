@@ -276,6 +276,31 @@ def test_env(env, app):
     return out
 
 
+CANT_RUN = re.compile(r"Cannot find (?:module|package) '([^']+)'|ERR_MODULE_NOT_FOUND|No module named '?([\w.]+)'?|Could not open input file: (\S+)"
+                      r"|Executable doesn't exist at (\S+)|browserType\.launch|net::ERR_CONNECTION_REFUSED[^\n]*|ECONNREFUSED [\d.:]+"
+                      r"|Cannot navigate to invalid URL|invalid URL")
+ERROR_LINE = re.compile(r'^\s*(?:\w*Error|Fatal error|PHP Fatal error|Uncaught|AssertionError|Traceback)\b.*$', re.M)
+
+
+def cannot_run(text):
+    """Pure (#2067 r2i): what the release check lacks to run a test ('' when it ran): a module or package not installed
+    (playwright, #679's one-dialog.cjs: "Cannot find module 'playwright'", whose last line, "Node.js v20.20.2", was all the
+    verdict said), a browser, or a harness URL the test expects instead of the app path it is given. Such a test is unrun, not
+    failed: the release is never withdrawn for what its check couldn't do."""
+    m = CANT_RUN.search(text or '')
+    if not m:
+        return ''
+    name = next((g for g in m.groups() if g), '')
+    return (m.group(0)[:160] if not name else ('%s is not installed where the check runs' % name if 'module' in m.group(0).lower() or 'package' in m.group(0).lower()
+                                                 else m.group(0)[:160]))
+
+
+def first_error(text):
+    """The first error line of a failed test's output (a trace's last line names only the runtime)."""
+    m = ERROR_LINE.search(text or '')
+    return m.group(0).strip()[:160] if m else ''
+
+
 def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
     """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
     if not tests:
@@ -303,8 +328,14 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
             cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
             try:
                 r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=test_env(os.environ, os.path.join(root, 'app')))
-                tail = ' '.join((r.stdout + '\n' + r.stderr).strip().splitlines()[-3:])[-240:]
-                out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (r.returncode, tail)})
+                text = (r.stdout + '\n' + r.stderr).strip()
+                tail = ' '.join(text.splitlines()[-3:])[-240:]
+                cant = cannot_run(text) if r.returncode else ''
+                if cant:   # #2067 r2i: the check lacks what the test needs: unrun, never a block on the release (#679)
+                    out.append({'test': t['test'], 'what': t['what'], 'ok': None, 'why': 'could not run in the release check: ' + cant}); continue
+                err = first_error(text)
+                out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (
+                    r.returncode, (err + ' … ' if err and err not in tail else '') + tail)})
             except subprocess.TimeoutExpired:
                 out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % timeout})
         return out
@@ -328,7 +359,7 @@ def main(argv):
     exp = json.load(open(a.expected)) if a.expected and os.path.exists(a.expected) else {}
     res = run_tests(exp.get('done_tests') or [], a.mirror, a.zip)
     json.dump(res, open(a.out, 'w'), indent=1)
-    print('%d named test(s): %d passed' % (len(res), sum(1 for r in res if r['ok'])))
+    print('%d named test(s): %d passed, %d could not run here' % (len(res), sum(1 for r in res if r['ok']), sum(1 for r in res if r['ok'] is None)))
     return 0
 
 

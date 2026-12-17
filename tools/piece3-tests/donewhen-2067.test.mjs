@@ -74,6 +74,13 @@ try {
   t('#6: a failed Done-when test blocks the release on staging (rule "done"), its failure in done_misses', r6.verdict === 'block' && r6.blocks.some(x => x.rule === 'done' && x.page === 'tools/x-tests/ledger-test.php') && /5 failed/.test(r6.done_misses.join(' ')), { v: r6.verdict, first: r6.first, m: r6.done_misses });
   const r6b = compare(b6, b6, b6, { pages: ['/admin/config/register'], done_when: [], done_tests: [{ test: 'tools/x-tests/ledger-test.php', what: 'paid-ledger-test passes' }] }, '665');
   t('#6: a named test that didn\'t run leaves the look incomplete (a person looks), never a pass', r6b.verdict === 'incomplete' && r6b.done_when.some(x => x.test && x.ok === null), { v: r6b.verdict, dw: r6b.done_when });
+  // ---- #2067 r2i / release #679: one-dialog.cjs needs playwright (and a harness URL); the check has neither: unrun, never a block
+  writeFileSync(path.join(tmp, 'tools/x-tests/one-dialog.cjs'), "const { chromium } = require('playwright-not-here-2067'); process.exit(0);");
+  const unrun = py(`print(json.dumps(d.run_tests([{'test':'tools/x-tests/one-dialog.cjs','what':'one-dialog.cjs passes'}], ${JSON.stringify(path.join(tmp, 'mirror'))}, '', ${JSON.stringify(tmp)})))`);
+  t('#679: a test the check lacks a module for is unrun (ok null), says which module', unrun[0].ok === null && /playwright-not-here-2067 is not installed/.test(unrun[0].why), unrun);
+  const r679 = compare(b6, b6, b6, { pages: ['/admin/config/register'], done_when: [], done_tests: [{ test: 'tools/x-tests/one-dialog.cjs', what: 'one-dialog.cjs passes' }], test_results: unrun }, '679');
+  t('#679: an unrun test never blocks (no withdrawal): the look is incomplete, a person looks, its why in the note', r679.verdict === 'incomplete' && !r679.blocks.some(x => x.rule === 'done') && r679.done_when.some(x => x.test && x.ok === null), { v: r679.verdict, b: r679.blocks, dw: r679.done_when });
+
   const real = path.join(here, '../../../traverse-3way-sync');
   if (existsSync(path.join(real, 'sync-app/lib/PaidLedger.php'))) {
     const live = py(`print(json.dumps(d.run_tests([{'test':'tools/control-board-tests/paid-ledger-test.php','what':'w'}], ${JSON.stringify(real)}, '')))`);
