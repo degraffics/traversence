@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:29:34.746Z",
+ "at": "2026-12-17T23:31:15.517Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -200,14 +200,6 @@
    "tier": 1,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-04T06:09:44Z"
-  },
-  {
-   "id": 603,
-   "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:15:10Z",
-   "at_utc": "2026-12-09T13:51:33Z"
   },
   {
    "id": 612,
@@ -4231,17 +4223,17 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "#603 build brief. (1) Switch: no file change. pm_task_calls is already in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it, so it lists Off on System Configuration → Switches; the apply session only verifies that (grep + Switches::all). (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql, data only, safe twice, with \"data_reason\": first CREATE TABLE IF NOT EXISTS ai_batches_bak_603 AS SELECT * FROM ai_batches WHERE id BETWEEN 1 AND 22 (the backup and the Undo source; guarded so a second run does not overwrite it); then UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP(), error='' , done_at=NULL WHERE id BETWEEN 1 AND 22 AND status='failed' AND error LIKE '%getaddrinfo() thread failed to start%' AND batch_id<>'' (cost_micros reset to NULL so BatchRun::tick's finish() records the real cost; check the ledger's column defaults in 2026-12-04_ai_batches.sql). BatchRun::tick (lib/BatchRun.php:285) then looks at rows status='sent' AND next_at<=now and fetches answers; no code change. Test the apply session adds: tools/ test that runs the migration twice on a scratch ai_batches (rows 1-22 failed, row 23 other) and asserts rows 1-22 sent/tries 0, the backup holds the originals, other rows untouched, and a second run changes nothing. Follow-up (out of scope): a Switches/Undo entry for the data fix if the Migrations page has none; the real cost on the ticket is recorded by BatchRun::finish after the next look.",
    "done_when": "System Configuration → Switches lists pm_task_calls (TaskCall::SWITCH) set Off, and task calls stop while it is Off; ai_batches rows 1–22 are back to 'sent' (tries 0, next look now, backed up first, with Undo) and the next batch look fetches their answers and records the real cost on the ticket.",
-   "session": "",
+   "session": "PM task call (603-261217233107)",
    "returned": "",
    "help": [
     "Help request: task call 603-261211195139 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4250,9 +4242,9 @@
    "offered_utc": "2026-12-17T22:15:10Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6816,7 +6808,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 17, 10:00 PM UTC · last started Dec 17, 9:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5841. Opened by the system; it cl",
+   "why": "It stays down: open since Dec 17, 23:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 17, 11:15 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5863. Opened by the system;",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9011,7 +9003,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 17, 10:15 PM UTC · last started Dec 17, 9:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5852. Opened by the system; it closes by itsel",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 17, 10:15 PM UTC · last started Dec 17, 9:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5852. Opened by the system; it closes by itsel",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9260,7 +9252,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Mailboxes in Pulse is late (due Dec 17, 11:05 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5862. Opened by the system; it cl",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 17, 11:05 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5862. Opened by the system; it closes ",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9457,7 +9449,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Work queue's drain is late (due Dec 17, 7:50 PM UTC · last started Dec 17, 7:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5824. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 17, 11:20 PM UTC · last started Dec 17, 11:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5865. Opened by the system; i",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9474,7 +9466,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9496,7 +9488,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 11:05 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 36 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11088,6 +11080,45 @@
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
    "late": false
+  },
+  {
+   "id": 2155,
+   "at_utc": "2026-12-17T23:30:44Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Guide weather and roads stays down",
+   "what": "Alarm: Guide weather and roads stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 17, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5851. Opened by the system; it closes ",
+   "source": "The system: an alarm (dispatch:guide_live_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2155 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11540,7 +11571,7 @@
    }
   ],
   "untyped": {
-   "count": 402,
+   "count": 397,
    "last_day": [
     {
      "record": 34585,
@@ -11692,10 +11723,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17158,
+   "agent": 17164,
    "escalation": 228,
    "substitution": 632,
-   "person": 2679,
+   "person": 2683,
    "governance": 203
   },
   "agent_share": 0.952,
@@ -11806,10 +11837,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3849,
+    "agent": 3855,
     "escalation": 119,
     "substitution": 90,
-    "person": 2041,
+    "person": 2045,
     "governance": 47
    }
   ],
@@ -11883,7 +11914,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 843,
+    "person": 844,
     "governance": 20
    },
    {
@@ -11920,10 +11951,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14390,
+    "agent": 14393,
     "escalation": 154,
     "substitution": 419,
-    "person": 1030,
+    "person": 1033,
     "governance": 111
    },
    {
@@ -12000,7 +12031,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 573,
+    "agent": 576,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12795,7 +12826,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 789,
+    "person": 790,
     "governance": 10
    },
    {
@@ -12828,10 +12859,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2593,
+    "agent": 2596,
     "escalation": 102,
     "substitution": 64,
-    "person": 695,
+    "person": 698,
     "governance": 24
    },
    {
@@ -12900,7 +12931,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 552,
+    "agent": 555,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13109,7 +13140,7 @@
   "briefs_being_completed": 3,
   "building": 4,
   "implementation": 1,
-  "confirmation": 69,
+  "confirmation": 70,
   "stuck": 42,
   "done": 982
  }
