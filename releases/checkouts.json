@@ -26,15 +26,20 @@
   {
    "path": "app/lib/TaskCall.php",
    "functions": [
-    "briefFrom"
+    "briefFrom",
+    "machinery"
    ],
    "kind": "change",
    "session": "Builder 2067 r2j",
-   "why": "#2067 \u00b7 #2067 r2j: verify brief: unread, not fail, when live-read is missing",
+   "why": "#2067 \u00b7 #2067 r2j: verify-unread machinery type (CEO: cap at 2 tries, to the verifier lane); a retyped verify failure restarts its verify",
    "since": "2026-12-17T12:10:29Z",
-   "expires": "2026-12-17T16:10:29Z",
+   "expires": "2026-12-17T16:30:17Z",
    "release": "verify-reads-2067.zip",
-   "callers": {}
+   "callers": {
+    "machinery": [
+     "app/lib/FlowGuard.php"
+    ]
+   }
   },
   {
    "path": "app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-does-a-verify-call-read-befo.md",
@@ -46,6 +51,27 @@
    "expires": "2026-12-17T16:13:39Z",
    "release": "verify-reads-2067.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/Corrections.php",
+   "functions": [
+    "TYPES",
+    "typeExisting"
+   ],
+   "kind": "change",
+   "session": "Builder 2067 r2j",
+   "why": "#2067 \u00b7 #2067 r2j: verify-unread machinery type (CEO: cap at 2 tries, to the verifier lane); a retyped verify failure restarts its verify",
+   "since": "2026-12-17T12:30:17Z",
+   "expires": "2026-12-17T16:30:17Z",
+   "release": "verify-reads-2067.zip",
+   "callers": {
+    "typeExisting": [
+     "app/lib/GaugeTasks.php"
+    ],
+    "TYPES": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
   }
  ],
  "lapsed": [
