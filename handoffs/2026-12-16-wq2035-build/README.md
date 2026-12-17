@@ -301,7 +301,8 @@ outcome, or the event chain ends silently. An arrow fn in PHP captures by value:
    backstop slot (the only timer, R38). **Result vs time** (Jason, ~00:10 UTC): each step names its expected result (the ticket's next
    state or record) and its expected time; the kick fires when (a) the time passes without the result, or (b) the step ends without its
    result (a run "done" that changed nothing, Live with no verify verdict, a verify with no verdict, a review call with no record).
-   "Result vs time" is recorded per step kind and role for Operations. It covers the stopped check: **The stopped check (R0)**: an open ticket with no move since its last event, no Tier 5 brief and no watched condition naming the event
+   "Result vs time" is recorded per step kind and role. **Hold on where it's shown** (the CEO, 00:14 UTC): not on /admin/config/costs,
+   and "Operations" is not a page; the CEO confirms which page in the site's menu, and that goes for the PM's measures too. It covers the stopped check: **The stopped check (R0)**: an open ticket with no move since its last event, no Tier 5 brief and no watched condition naming the event
    it waits on is a "stopped" fault: the check kicks the PM for it and records it on Operations. The PM never stops on an obstacle: it
    picks a route that clears it (agent, Batch, code, a Tier 3–4 lane, a session help request); the only stop is a Tier 5 Decision Brief.
 3. **A Tier 4 "changes" verdict after Done reopens** the ticket into the PM's order, its steps as the Done-when delta (Undo kept); reopen
