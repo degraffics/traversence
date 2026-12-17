@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T02:46:44.937Z",
+ "at": "2026-12-17T02:48:19.076Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3576,7 +3576,7 @@
    "why": "Jason, 2026-12-02, through the CEO: agents work from the system first, sessions only support issues. The Project Manager (8) takes and assigns the tickets on the system (98 late, untaken), an agent's output enters the pipeline as a release on its ticket, a session only when its work fails its checks. What else blocks this, beyond AGENTS_API_LIVE, is logged as tickets.",
    "source": "decisions/0179's note of 2026-12-02 (Jason, through the CEO), order 4",
    "owner": "Builder (session_01CXLi5iyhgwNk36Gm58GdYT)",
-   "release": "",
+   "release": "b151.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -6218,7 +6218,7 @@
    "stage": "confirmation",
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
-   "session": "PM task call (722-261217024353)",
+   "session": "PM task call (722-261217024753)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -13094,10 +13094,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13414,
+   "agent": 13419,
    "escalation": 117,
    "substitution": 542,
-   "person": 795,
+   "person": 800,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13208,10 +13208,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 105,
+    "agent": 110,
     "escalation": 8,
     "substitution": 0,
-    "person": 157,
+    "person": 162,
     "governance": 8
    }
   ],
@@ -13277,7 +13277,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 109,
+    "person": 111,
     "governance": 16
    },
    {
@@ -13314,10 +13314,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11859,
+    "agent": 11863,
     "escalation": 52,
     "substitution": 355,
-    "person": 387,
+    "person": 389,
     "governance": 87
    },
    {
@@ -13325,7 +13325,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 95,
+    "person": 96,
     "governance": 24
    },
    {
@@ -13370,7 +13370,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 51,
+    "agent": 52,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14138,7 +14138,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 55,
+    "person": 57,
     "governance": 6
    },
    {
@@ -14162,10 +14162,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 62,
+    "agent": 66,
     "escalation": 0,
     "substitution": 0,
-    "person": 53,
+    "person": 55,
     "governance": 0
    },
    {
@@ -14174,7 +14174,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 15,
+    "person": 16,
     "governance": 2
    },
    {
@@ -14207,7 +14207,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 30,
+    "agent": 31,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
