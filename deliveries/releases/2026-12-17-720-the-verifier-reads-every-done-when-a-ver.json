@@ -6,42 +6,49 @@
     "zip": "wq2067-r6b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 20:18:16",
     "staged_at": "2026-12-17 20:18:20",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 20:25:05",
+    "live_at": "2026-12-17 20:25:05",
     "files": {
         "app/ui/faq/140-how-the-site-works/0190-how-do-you-check-that-a-fix-is-really-finished.md": {
             "sha": "3770c2cf83aea5283c4c753a4f30122ca7ff68bee59c6cd16100cf3081608a2c",
             "size": 693,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/GaugeTasks.php": {
             "sha": "846b61eeb97be39c7d12874df27d10059160c348b3d08b06bcecbdd18779278b",
             "size": 163880,
-            "live_was": "26f78a4578160bc824eec514fade0a1f7ca8d473f676d1f5be36d4cf66778760"
+            "live_was": "26f78a4578160bc824eec514fade0a1f7ca8d473f676d1f5be36d4cf66778760",
+            "existed": true,
+            "old_sha": "26f78a4578160bc824eec514fade0a1f7ca8d473f676d1f5be36d4cf66778760"
         },
         "app/lib/TaskCall.php": {
             "sha": "ef49ebc1ad580771da1997397aa01abf69b9ea91a32b8681e68124f9aa1746e2",
             "size": 290242,
-            "live_was": "48b5344e3b1e5855dbe646c6ea288f292099df647c186b5a086b88bcd2f964fb"
+            "live_was": "48b5344e3b1e5855dbe646c6ea288f292099df647c186b5a086b88bcd2f964fb",
+            "existed": true,
+            "old_sha": "48b5344e3b1e5855dbe646c6ea288f292099df647c186b5a086b88bcd2f964fb"
         },
         "app/lib/DecidingPm.php": {
             "sha": "a795129f23fc634f07d7946a5cfa292f81015cd2cb99a16d44170f3f481c6e57",
             "size": 158179,
-            "live_was": "b3d956f3081317058b26646e75bce708adad039424352e314d29d9856f8bc41b"
+            "live_was": "b3d956f3081317058b26646e75bce708adad039424352e314d29d9856f8bc41b",
+            "existed": true,
+            "old_sha": "b3d956f3081317058b26646e75bce708adad039424352e314d29d9856f8bc41b"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T20:18:20+00:00",
+        "where": "live",
+        "at": "2026-12-17T20:25:10+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +93,36 @@
             "at": "2026-12-17T20:18:20+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T20:18:22+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T20:21:29+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 20:21 UTC: https://github.com/degraffics/traversence/actions/runs/50148960811."
+        },
+        {
+            "at": "2026-12-17T20:25:05+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T20:25:05+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T20:25:05+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T20:25:10+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
