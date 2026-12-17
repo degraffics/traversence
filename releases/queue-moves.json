@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5m35u5b4BsJpp3K77t)",
-   "id": 186,
-   "record": {
-    "kind": "end",
-    "body": "Builder session ends at its handoff point: release #621 live and byte-checked, claims returned, docs side on main (PRs #2381, #2392). Cost is an estimate (context ~190k). What the system learned: a data fix with Undo can run itself on its page's first read (QueueReview::cleanConditions, safe twice) instead of a queue move through GaugeTasks::fromGit, avoiding a hotspot file other builders hold; faq.md in nearly every release makes the in-flight check the main wait (two rebuilds here).",
-    "role": "",
-    "context_k": 190,
-    "cost_usd": 30.0
-   },
-   "n": 14025,
-   "at": "2026-12-16T20:11:01Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
    "id": 186,
    "take": true,
@@ -3994,7 +3981,18 @@
    },
    "n": 14424,
    "at": "2026-12-17T03:22:27Z"
+  },
+  {
+   "session": "PM task call (160-261217032018)",
+   "id": 160,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 160-261217032018: done \u00b7 recorded \"already set\": the CTO/CIO split follows 0180's 2026-12-02 note; the only block is Builder's #722 claim on TeamRunner.php, so re-dispatch after it is released. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966780945",
+    "role": "PM task call"
+   },
+   "n": 14425,
+   "at": "2026-12-17T03:22:32Z"
   }
  ],
- "last_n": 14424
+ "last_n": 14425
 }
