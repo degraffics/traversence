@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iWsA2zzjA9J4Nu5eV)",
-   "id": 2033,
-   "record": {
-    "kind": "result",
-    "body": "Verify: pass (verified so far; the hold's live firing waits on: the Batch API's next usage-limit refusal). Live mirror traverse-3way-sync@6ccd41f: BatchRun::capUsd() reads Thresholds batch_month_usd (Thresholds.php:50, default 109, 0-500 USD), CAP_USD=109.0 only its fallback; send() checks holdLine() first and cap via capUsd() under the lock (BatchRun.php:429,453); ApiBalance earmark reads capUsd (ApiBalance.php:87); a 4xx with 'You have reached your specified API usage limits' sets one hold (batch_usage_hold, until the named reset else 1st of next month) with one incident (hold() true only when new); held() returns null once batch_month_usd differs from the cap stored with the hold, so changing the setting lifts it; TaskCall::batchWhy returns holdLine for PM draft batches (TaskCall.php:1553). Tests: batchrun_limit_test 20/20 ok; batchrun_run_test all passed; batchrun_test FAIL 2, 3 and the migration read (no sync-app/migrations on the mirror): pre-existing, as the hand-off states.",
-    "role": "verifier"
-   },
-   "n": 14088,
-   "at": "2026-12-16T23:33:08Z"
-  },
-  {
    "session": "PM task call (284-261216233002)",
    "id": 284,
    "record": {
@@ -8239,7 +8228,18 @@
    },
    "n": 14906,
    "at": "2026-12-17T05:32:54Z"
+  },
+  {
+   "session": "PM task call (743-261217052842)",
+   "id": 743,
+   "record": {
+    "kind": "start",
+    "body": "verify #743 live",
+    "role": "PM task call"
+   },
+   "n": 14907,
+   "at": "2026-12-17T05:33:10Z"
   }
  ],
- "last_n": 14898
+ "last_n": 14907
 }
