@@ -1,0 +1,49 @@
+{
+    "id": 639,
+    "title": "#2061 r1: the rescue counter on the System Control Board",
+    "why": "#2061 item 1 (Done when (2): 'five consecutive tickets Do to Done with zero session touches, counted automatically (a session move is a rescue and resets the count)'; Jason, 2026-12-17, #2035 move 14228). Every move the site applies from git is kept with who sent it (control_gauge_task_git); GaugeTasks::fromGit now marks each a rescue or not as it applies them (Rescues::mark: a Claude Code session's move on a ticket; a PM run, a task call or the site's code is not, nor a session making a ticket, nor a refused move). The first read marks the whole history. Rescues::streak counts the tickets in a row, newest first, Done on live or on main with no rescue; the System Control Board's Work queue shows it under its reading with the goal of five, the last rescued ticket and the last 24 hours' rescues. Built on wq2061-r0 (GaugeTasks.php). Tests: tools/control-board-tests/rescues-2061.php (20 on MariaDB).",
+    "proposals": "",
+    "zip": "wq2061-r1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/control-console.php": {
+            "sha": "49f3a84a63a416cc8f52f4b367407320d1f3d1950486f9a2447f0314bdfb2e78",
+            "size": 383800,
+            "live_was": "f6844983ddaf43d6f2d4868529aa3d7518991acd3e1fb7fec4b60f25ac9b7823"
+        },
+        "app/ui/faq/030-the-directory-get-local/2940-i-m-on-the-traversence-team-how-do-we-know-the-project-manag.md": {
+            "sha": "12232d21fad39b816337e2060c17cdd9186b1cb8cbf015f986046ab4d0c48fc8",
+            "size": 798,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "2f238ad5f0562a8bbd6251dcacfa96bcf72026f76bcfac4d5e94e45bb9c88154",
+            "size": 130959,
+            "live_was": "3327956f3d6f1c5fb78496a8268a98a7858d6f26b68741c3347e4a5a70a3c6e6"
+        },
+        "app/lib/Rescues.php": {
+            "sha": "34a026db9d3911b77e04c267656ae47d9e120e03c83b36127df7164f0db9ce46",
+            "size": 6874,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T02:36:21+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2061-r1.zip: 4 files."
+        }
+    ]
+}
