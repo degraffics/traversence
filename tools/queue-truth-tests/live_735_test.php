@@ -74,4 +74,7 @@ $g = (string) file_get_contents("$app/lib/GaugeTasks.php"); $h = is_file("$app/.
 $ok(str_contains($g, 'public static function shown(') && str_contains($g, 'tv_cb_wq_sections($pdo)') && str_contains($g, "'sections'"), 'the export\'s folds are the table\'s (tv_cb_wq_sections), with their counts');
 $con = (string) file_get_contents("$app/admin/control-console.php");
 $ok(str_contains($con, 'QueueTruth::records($pdo)') && str_contains($con, 'QueueTruth::closedText(') && !str_contains($con, "' done this week'"), 'the panel reads the records through QueueTruth and says Done apart');
+// (5) the CEO's addition (12:50): "Needs Founder 0" while 7 briefs sat incomplete: counted beside it, and an hour-old one asks the CEO's lane
+$ok(str_contains($con, "\$c['_briefs']") && str_contains($con, 'being completed (in Planning, shown here once complete)') && str_contains($g, 'briefs_being_completed'), 'briefs being completed are counted beside Needs Founder, on the panel and in the export');
+$ok(str_contains($con, "DecidingPm::helpRequest(\$pdo, (int) \$t['id'], 'Decision Brief'") && str_contains($con, '> 3600'), 'an incomplete brief an hour old goes to the CEO\'s lane as one help request');
 echo $f ? "\n$f FAILED\n" : "\nall passed\n"; exit($f ? 1 : 0);
