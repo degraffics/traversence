@@ -1,0 +1,49 @@
+{
+    "id": 701,
+    "title": "Result vs time: paced by class, re-triage first, every late ticket's condition (#2067 r4c)",
+    "why": "The CEO's pace decision (14:43 UTC, with the senior CEO). Jason's own (asked by him, expedited), Critical and Urgent late tickets escalate up to 3 per drain, Jason's own first. Every other late ticket is first triaged again (do, merge, close or re-time) by the triage run on the Batch lane, at most once a day: DecidingPm::work counts it as triage work, and triage.py batches it with its 'retriage'. Only one that stays 'do' and is still late escalates, at 1 per drain. Every late ticket carries its condition: Delayed with what it waits on, or Escalated to whom and due by when (0183's note, table 3). This shows in the export's expected (condition, act; the summary's delayed and silent counts) and in the History line. The Overdue record now leads with its act, so the History line, cut at 300 characters, keeps it (r4a's triage.py re-take read missed it). The expected times are 0183's table 2, the same as the blueprint 'A ticket, start to finish' Time allowed table.",
+    "proposals": "",
+    "zip": "expected-time-2067-4.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0120-what-happens-when-a-fix-takes-longer-than-expected.md": {
+            "sha": "901553f606c42c5e12ccd6808d2d0ea5fa5fb0c931199fa153cd83e77f65f0aa",
+            "size": 942,
+            "live_was": "19ee3ec86626cc36a824ab29fdfb4daadd0e7d8482b6669279bb28c7abde7783"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "34f18c871678dd58c5a52727f7493803c141271dc7451a795624272717a27833",
+            "size": 148069,
+            "live_was": "fda5a4d29878079714c7426e7786df71e1869d7c03d39154405a9cf7481c3865"
+        },
+        "app/lib/QueueRead.php": {
+            "sha": "7359162755e562fc88cbbfeef3b86ac54c9004c6a53c07fcf5379aa1bf3dd37f",
+            "size": 8788,
+            "live_was": "4f37b6fc74af8da9dbde46cb1be65ee54c25a3813ac8a76f2b923b82ca0961eb"
+        },
+        "app/lib/ExpectedTime.php": {
+            "sha": "3371870ef7b10ad47c473c221a6dde087904e9242d14d0dc00dce9db998fc4c6",
+            "size": 36190,
+            "live_was": "de09139f4071ffe76363af7404acad34824eaf7cac75aaacae7e236123a88e83"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T14:50:30+00:00",
+            "by": 0,
+            "msg": "Uploaded expected-time-2067-4.zip: 4 files."
+        }
+    ]
+}
