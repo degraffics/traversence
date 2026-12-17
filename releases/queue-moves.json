@@ -9956,6 +9956,38 @@
    },
    "n": 15783,
    "at": "2026-12-17T10:43:35Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50034001038, plan 000)",
+   "new": {
+    "gauge": "area:audit",
+    "what": "Count staging's 'Database connection failed' as a transient sign-in failure so #284's retry and 'couldn't judge' note apply",
+    "why": "Opened from Audit #684 (at found) by the plan step: Release #481 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
+    "source": "task #684 (Audit)",
+    "goal": "",
+    "goal_words": "Releases aren't stopped by staging's network or database being down while the 'advocate-member' test account signs in: the before-and-after check says 'couldn't judge', not 'can't sign in after' (#284), for the release team",
+    "done_when": "transient-signin-test passes (tools/page-audit/test_transient_signin.mjs: check-kit.mjs TRANSIENT matches 'Database connection failed' and still refuses a real wrong-password answer, N of N); the next before-and-after look on staging shows advocate-member signins 'ok' or the #284 'couldn't reach staging' note, not 'could sign in before and can't after'; live-only: a member sign-in as advocate-member on the live site still opens /dashboard.php after the release",
+    "replaces": [
+     684
+    ]
+   },
+   "goal": "Releases aren't stopped by staging's network or database being down while the 'advocate-member' test account signs in: the before-and-after check says 'couldn't judge', not 'can't sign in after' (#284), for the release team",
+   "done_when": "transient-signin-test passes (tools/page-audit/test_transient_signin.mjs: check-kit.mjs TRANSIENT matches 'Database connection failed' and still refuses a real wrong-password answer, N of N); the next before-and-after look on staging shows advocate-member signins 'ok' or the #284 'couldn't reach staging' note, not 'could sign in before and can't after'; live-only: a member sign-in as advocate-member on the live site still opens /dashboard.php after the release",
+   "scope": "tools/page-audit/check-kit.mjs, tools/page-audit/beforeafter.mjs, tools/page-audit/test_transient_signin.mjs",
+   "record": {
+    "kind": "decision",
+    "role": "project-manager",
+    "body": "PM plan (#2035): planned \u2014 opened from Audit #684 (#2067 r2g: an Audit ticket's work goes on the Work ticket it opens); goal, Done when and scope written."
+   },
+   "n": 15784,
+   "at": "2026-12-17T10:43:38Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50034001038, plan 000)",
+   "id": 684,
+   "withdraw": "its work goes on the Work ticket it opened, \"Count staging's 'Database connection failed' as a transient sign-in failure so #284's retry and 'couldn't judge' note apply\" (#2067 r2g; replaced by it)",
+   "n": 15785,
+   "at": "2026-12-17T10:43:38Z"
   }
  ],
  "last_n": 15781
