@@ -6,32 +6,35 @@
     "zip": "wq2067-r3b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 17:58:45",
     "staged_at": "2026-12-17 17:58:47",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 18:02:35",
+    "live_at": "2026-12-17 18:02:35",
     "files": {
         "app/ui/faq/140-how-the-site-works/0150-is-a-fix-turned-back-by-a-faulty-check-checked-again.md": {
             "sha": "2873a51206c7fac609ae2c7f2ce8d7f68cbe217d54a7dd11d70173f3b7a86e1c",
             "size": 512,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Releases.php": {
             "sha": "5ff9464501b4dcc82b8f02a5162a81be1676d91a54c2556d272965d36e911f2b",
             "size": 222815,
-            "live_was": "6dbcd6e1ec5f7b9cce5875412707370c14d4a495e4adc16b9a451b3be919d2e2"
+            "live_was": "6dbcd6e1ec5f7b9cce5875412707370c14d4a495e4adc16b9a451b3be919d2e2",
+            "existed": true,
+            "old_sha": "6dbcd6e1ec5f7b9cce5875412707370c14d4a495e4adc16b9a451b3be919d2e2"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T17:58:47+00:00",
+        "where": "live",
+        "at": "2026-12-17T18:02:38+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,31 @@
             "at": "2026-12-17T17:58:47+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T17:58:49+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T18:02:35+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T18:02:35+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T18:02:35+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T18:02:38+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
