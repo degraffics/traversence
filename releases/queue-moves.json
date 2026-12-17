@@ -1,91 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50060797997)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50060797997: 1 tickets (0 stale, taken again); route: session, because a session call per batch (the default lane).",
-    "role": ""
-   },
-   "n": 16367,
-   "at": "2026-12-17T13:12:38Z"
-  },
-  {
-   "session": "PM task call (720-261217131052)",
-   "id": 720,
-   "record": {
-    "kind": "decision",
-    "body": "the CFO (a money question: decisions/0180 \u00a74.1) Tier 4 answer (not tier 5; no new rule or money policy). Already set: decisions/0178 note 2026-12-02 \u00a72 (credit reverses TPT like a refund; unused and expired credits tracked as a liability; the CFO confirms dormancy and reporting from Arizona's own sources) and \u00a71 (credits last 12 months). CFO confirmation, from azdor.gov: ADOR ruling UPR 26-001 (31 Jul 2026, on Laws 2026 ch. 224/SB1336, https://azdor.gov/legal-research/rulings/upr26-001) holds that gift certificates/stored-value, de minimis and B2B property stay outside the Arizona Unclaimed Property Act despite the deletion of former A.R.S. 44-301(17)(b). So: reporting now = none required for Traversence's 12-month credits; keep Orders::creditLiability tracked in full in the books and release nothing as income. Fallback if ADOR's position changes or a credit is held to be reportable property: A.R.S. catch-all, 3 years after the owner's last activity (per Reed Smith's reading; not a 12-month matter, so the credit's 12-month life never leaves a reportable gap). Caveat: the ruling is advisory and I read its summary and law-firm analyses, not the PDF text (azdor.gov RULINGS_UPR26-001.pdf); re-check before launch or ask the ADOR Unclaimed Property Unit. Liability in Reports (bookkeeper-console.php) is a read-only total 0178 \u00a72 already sets: widening scope is the Project Manager's call. Sandbox Automated Sales Tax and QuickBooks ids still need a person-attended sandbox login; R29 holds.",
-    "role": "PM task call"
-   },
-   "n": 16368,
-   "at": "2026-12-17T13:12:40Z"
-  },
-  {
-   "session": "PM task call (720-261217131052)",
-   "id": 720,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; dormancy/reporting confirmed from ADOR UPR 26-001, caveat: PDF text not read",
-    "role": "PM task call"
-   },
-   "n": 16369,
-   "at": "2026-12-17T13:12:43Z"
-  },
-  {
-   "session": "PM task call (720-261217131052)",
-   "id": 720,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 16370,
-   "at": "2026-12-17T13:12:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r4 (result vs time): built ExpectedTime (app/lib, new): every open ticket's expected next step and time, set by its last move (stage move or record; this check's own and 'waits' notes are no move), from 0183's note tables 2-3 via FlowMeasures::expected (measured norm, else seed); a plan or call may set its own ('Expected (#2067 r4): <step> by <time> UTC'); a Tier 5 brief waiting on Jason has none. QueueDispatch::drain runs ExpectedTime::check before DecidingPm::resume: past its time with no move -> 'Overdue (#2067 r4): \u2026' once, acted on (triage/deliver run, re-take, verify, or escalated once to the COO/CTO lane via routeQuestion), PM kicked once. QueueRead export carries expected + counts. triage.py re-takes an overdue delivery. Split: r4a = expected-time-2067.zip (sent, PR #2509 ef4e63e in main); r4b = QueueTruth::flags late + DecidingPm::work reading the Overdue re-take, after wq-true-735 (#735, QueueTruth.php), brief-answer-2067 and parallel-pm-752 (DecidingPm.php) are Live. Tests: expected_2067_db.php 36/36 MariaDB (fails on live copy), tools/pm-run 68 passed.",
-    "role": "Builder"
-   },
-   "n": 16371,
-   "at": "2026-12-17T13:13:13Z"
-  },
-  {
-   "session": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
-   "id": 2090,
-   "record": {
-    "kind": "result",
-    "body": "#685 (report-2090-2.zip) withdrew itself on staging: on the phone the Board opened on a view that hid the Report card, so 'Done' and 'In progress' weren't on /admin/config/control. r3 (report-2090-3.zip, built and tested: the card shows on every view) waits for wq-true-735.zip (#735), which also carries app/admin/control-console.php: once it is live and synced, r3 is rebuilt on that copy and sent.",
-    "role": "Builder 2090"
-   },
-   "n": 16372,
-   "at": "2026-12-17T13:13:16Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 2067,
-   "release": "verify-reads-2067-2.zip",
-   "n": 16373,
-   "at": "2026-12-17T13:13:20Z"
-  },
-  {
-   "session": "PM task call (720-261217131052)",
-   "id": 720,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 720-261217131052: done \u00b7 CFO answer recorded on #720. Under ADOR ruling UPR 26-001, Arizona unclaimed-property reporting is not required for these credits. The liability stays tracked in full. I did not read the ruling's PDF, so re-check it before launch. (cost $0.20) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50060675004",
-    "role": "PM task call"
-   },
-   "n": 16374,
-   "at": "2026-12-17T13:13:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
    "id": 124,
    "record": {
@@ -15552,7 +15467,18 @@
    },
    "n": 17796,
    "at": "2026-12-17T19:12:33Z"
+  },
+  {
+   "session": "PM task call (2110-261217190606)",
+   "id": 2110,
+   "record": {
+    "kind": "start",
+    "body": "verify start",
+    "role": "PM task call"
+   },
+   "n": 17797,
+   "at": "2026-12-17T19:13:59Z"
   }
  ],
- "last_n": 17796
+ "last_n": 17797
 }
