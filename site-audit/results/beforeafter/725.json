@@ -1,9 +1,86 @@
 {
  "release": "725",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T20:29:01.886Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "Building, nobody on it, only a record saying Live: Planning; with a live release of its own: Confirmation",
+   "test": "tools/queue-truth-tests/stage_truth_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "#735's live case still passes",
+   "test": "tools/queue-truth-tests/live_735_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "A live read of Active now shows only tickets with a live worker and an event inside their stall time (0182 Settled 1: P1 1h, P2 4h, else 12h). A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, old repeats collapsed. Each i",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [
+  "executive|/admin/|desktop: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)",
+  "executive|/admin/|phone: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "drift",
+   "who": "executive",
+   "page": "/admin/",
+   "size": "desktop",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may →",
+   "after": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may→",
+   "release": "725",
+   "cause": "on a page this release's changed code doesn't run",
+   "why": "found by the release check (before and after), on a page this release's changed code doesn't run: the audit, a Work-queue fix, never a block"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "owner": "it-manager",
+   "rule": "drift",
+   "who": "executive",
+   "page": "/admin/",
+   "size": "phone",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may →",
+   "after": "control: Security Critical Failed sign-in spike: # in the last hourView logs Someone may→",
+   "release": "725",
+   "cause": "on a page this release's changed code doesn't run",
+   "why": "found by the release check (before and after), on a page this release's changed code doesn't run: the audit, a Work-queue fix, never a block"
+  }
+ ],
+ "visitor_changed": [],
  "views": 45,
- "seconds": 150,
- "run": "https://github.com/degraffics/traversence/actions/runs/50148974606",
- "signins_failed": {}
+ "seconds": 314,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50149968236",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/725/home-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/725/home-1280-after.jpg"
+  },
+  {
+   "page": "/",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/725/home-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/725/home-390-after.jpg"
+  }
+ ]
 }
