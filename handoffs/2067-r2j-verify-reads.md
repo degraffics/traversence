@@ -61,3 +61,23 @@ recorded on #2067 (move 16141) for the Project Manager. Claims held until 16:06 
    failure as a machine fault on the ticket and, at Confirmation, starts its verify again (`Corrections::typeExisting` → `reverify` →
    `TaskCall::start`). `verify_unread.php` (9). Not done: the zip is still refused by #2067's Done when (question 16141, unanswered at
    12:40 UTC). The zip in research/ai-results/2067-r2j/ now carries Corrections.php too; its claims run to 16:30 UTC.
+
+## Sent and live; the A list re-verified (2026-12-17 13:30–14:15 UTC)
+- #2067's Done when restored by the CEO (move 16223). New rule (PR, 7314db6): `queue.py done-when` / `open-work` refuse a named test not
+  in the repo unless `--adds` names the file its release adds (`test_dw_tests_exist_2067.py`, 5).
+- Release #684 (verify-reads-2067.zip) withdrew on staging: the gate's test step had no `DB_DATABASE` (fixed in beforeafter.yml, d631aaf;
+  the tests default to the bench's). Release #689 (verify-reads-2067-2.zip): **Live, byte-checked 13:30 UTC**. The schema read: 530 of 530
+  live tables (live-read run 50070192249).
+- A list, typed verify-unread (moves 16672–16678) where the failure was only the reader's: #3, #43, #48, #139, #1010, #685, #14. The site
+  restarted the verifies for #3, #139, #1010, #685 and #14:
+  - **#14: pass**. m2b ran 35 of 35 on `tvh` with the live schema (the case "no schema in the test database").
+  - **#685: pass**.
+  - #3: verify-unread. "Seen by" and Undo were inside folded drawers. The reader now opens `<details>` (PR "the read opens folded
+    sections"). Typed again (move 17039); the PM's own answer call holds #3 for the next nightly pass (#691).
+  - #139: verify-unread twice. The kit's five rows appear only after its GET form with a test listing number; the verify brief now
+    says to name such a page by its address. Still the Release & QA lead's, as designed.
+  - #1010: verify-unread. Its live part needs a new ticket's first task call (a live event). The test passes 4 of 4.
+  - #43, #48: no new verify. Each is held by its own PM call: on #43 the COO answered (Tier 4) "re-take with rescope".
+- The partly failed ones were scored on each ticket as partly the reader's and partly the ticket's, not as machine faults (moves 16679–16683).
+  Their reworks stand: #6 (paid-ledger-test fails 5/6), #8 (its test file missing), #87 (/admin/config/thresholds scrolls sideways at 390),
+  #201 (4 of 35 bench assertions), #866 (page test fails 9 checks).
