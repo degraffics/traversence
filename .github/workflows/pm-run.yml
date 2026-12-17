@@ -49,19 +49,39 @@ on:
       per_lane:
         description: 'Closing verdicts each lane''s executive spot-checks'
         default: '4'
+      lane:
+        description: 'triage: batch (the Batch API, half price, from the API credit) or empty (a session call per batch)'
+        default: ''
+      stale_hours:
+        description: 'triage: a triaged ticket is taken again when its verdict is older than this and nothing has moved on it since (0: never)'
+        default: '24'
+      max_usd:
+        description: 'batch lane: the most this run''s Batch API call may cost (batch.py --max-usd)'
+        default: '10'
+      burndown:
+        description: '1: the burn-down on #2035 from this run''s read (mode burndown: only that)'
+        default: '0'
   repository_dispatch:
     types: [pm-run]
+  # #2035 (Jason, 2026-12-17, move 16154: "no ticket sits unattended"): once a day the PM posts the burn-down on #2035 and triages what is
+  # new or stale (a verdict over 24 h old, nothing moved since) by the Batch lane; the site's own events start every other run (R38)
+  schedule:
+    - cron: '17 5 * * *'
 concurrency:
   group: pm-run
   cancel-in-progress: false
 permissions: {}
 env:
   SIZE: ${{ github.event.inputs.size || github.event.client_payload.size || '30' }}
-  BATCHES: ${{ github.event.inputs.batches || github.event.client_payload.batches || '2' }}
+  BATCHES: ${{ github.event.inputs.batches || github.event.client_payload.batches || (github.event_name == 'schedule' && '0') || '2' }}
   PER_LANE: ${{ github.event.inputs.per_lane || github.event.client_payload.per_lane || '4' }}
   MODE: ${{ github.event.inputs.mode || github.event.client_payload.mode || 'triage' }}
   TICKETS: ${{ github.event.inputs.tickets || github.event.client_payload.tickets || '' }}
   GROUPS: ${{ github.event.inputs.groups || github.event.client_payload.groups || '1' }}
+  LANE: ${{ github.event.inputs.lane || github.event.client_payload.lane || (github.event_name == 'schedule' && 'batch') || '' }}
+  STALE_HOURS: ${{ github.event.inputs.stale_hours || github.event.client_payload.stale_hours || '24' }}
+  MAX_USD: ${{ github.event.inputs.max_usd || github.event.client_payload.max_usd || '10' }}
+  BURNDOWN: ${{ github.event.inputs.burndown || github.event.client_payload.burndown || (github.event_name == 'schedule' && '1') || '0' }}
 jobs:
   read:
     runs-on: ubuntu-latest
@@ -78,6 +98,7 @@ jobs:
       pmatrix: ${{ steps.g.outputs.pmatrix }}
       pn: ${{ steps.g.outputs.pn }}
       route_build: ${{ steps.cap.outputs.route_build }}
+      lane: ${{ steps.lane.outputs.lane }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -102,6 +123,7 @@ jobs:
             [ "$code" = "200" ] && break; echo "::warning::health.php answered HTTP $code"
           done
           python3 tools/pm-run/triage.py routes health.json "$code" --mode "$MODE" | tee cap.txt
+          if [ "$MODE" = burndown ]; then printf 'ok=1\nwhy=\nline=burndown: route: code, because counting needs no AI call\n' > cap.txt; fi
           ok=$(sed -n 's/^ok=//p' cap.txt); why=$(sed -n 's/^why=//p' cap.txt); line=$(sed -n 's/^line=//p' cap.txt)
           echo "ok=$ok" >> "$GITHUB_OUTPUT"; grep '^route_' cap.txt >> "$GITHUB_OUTPUT" || true
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -116,7 +138,7 @@ jobs:
       # read (app/lib/QueueRead.php, live-read-queue.mjs's fields) with the health token, in seconds and with no browser to install
       # (pw-install.sh took ~5 of a run's ~10 minutes). The browser read stays only as the fallback when the direct read fails.
       - name: The open queue, read once (direct JSON; the browser read only if that fails)
-        if: steps.cap.outputs.ok == '1'
+        if: steps.cap.outputs.ok == '1' || env.BURNDOWN == '1' || env.MODE == 'burndown'
         env:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
@@ -142,7 +164,40 @@ jobs:
       - id: b
         name: Batches of like tickets, those not yet triaged
         if: steps.cap.outputs.ok == '1' && env.MODE == 'triage'
-        run: python3 tools/pm-run/triage.py batches live-read/queue.json --out batches --size "$SIZE" --max "$BATCHES" --done research/ai-results/2035-triage >> "$GITHUB_OUTPUT"
+        # a triaged ticket whose verdict is over STALE_HOURS old with nothing moved since is taken again (#2035, move 16154; triage.py stale)
+        run: python3 tools/pm-run/triage.py batches live-read/queue.json --out batches --size "$SIZE" --max "$BATCHES" --done research/ai-results/2035-triage --stale-hours "$STALE_HOURS" | tee -a "$GITHUB_OUTPUT"
+      # #2035 (move 16154): the triage step's lane. Batch (half price, from the API credit, batch.py's ledger and --max-usd) when asked
+      # and the key is there; else a session call per batch, as before. "route: X, because Y" on #2035 (Jason, move 13860)
+      - id: lane
+        name: The triage lane (batch or session), because
+        if: steps.b.outputs.n != '' && steps.b.outputs.n != '0'
+        env:
+          K: ${{ secrets.BATCH_API_KEY }}
+          QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+          N_TICKETS: ${{ steps.b.outputs.tickets }}
+          N_STALE: ${{ steps.b.outputs.stale }}
+        run: |
+          lane=session; because="a session call per batch (the default lane)"
+          if [ "$LANE" = batch ]; then
+            why=$(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import ticket; print(ticket.check(2035, ids_only=True))")
+            if [ -z "$K" ]; then because="the Batch lane was asked, but BATCH_API_KEY isn't set for this repository's Actions: a session call per batch instead"
+            elif [ -n "$why" ]; then because="the Batch lane was asked, but batch.py refuses its ticket ($why): a session call per batch instead"
+            else lane=batch; because="a thinking-only sweep of $N_TICKETS tickets ($N_STALE stale): the Batch API, half price, from the API credit, at most \$$MAX_USD (move 16154)"; fi
+          fi
+          echo "lane=$lane" >> "$GITHUB_OUTPUT"
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/page-audit/queue.py record 2035 decision --note "PM triage run ${{ github.run_id }}: $N_TICKETS tickets ($N_STALE stale, taken again); route: $lane, because $because." || true
+      - name: The burn-down on #2035 (open, closed or merged, verified Done, Jason's own requests)
+        if: env.BURNDOWN == '1' || env.MODE == 'burndown'
+        env:
+          QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+          BD: research/ai-results/2035-triage/burndown.json
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/pm-run/triage.py burndown live-read/queue.json --done research/ai-results/2035-triage --history "$BD" --stale-hours "$STALE_HOURS" --out /tmp/bd.json | tee bd.txt
+          line=$(sed -n 's/^line=//p' bd.txt)
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main; cp /tmp/bd.json "$BD"; git add "$BD"; git commit -q -m "PM burn-down (#2035), run ${{ github.run_id }}" || true; git push -q origin HEAD:main && break; sleep $((i * 3)); done
+          python3 tools/page-audit/queue.py record 2035 result --note "$line ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - id: g
         name: The Do groups ready to deliver
         if: steps.cap.outputs.ok == '1' && env.MODE == 'deliver'
@@ -189,7 +244,7 @@ jobs:
           python3 tools/page-audit/queue.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
   triage:
     needs: read
-    if: needs.read.outputs.n != '0' && needs.read.outputs.n != ''
+    if: needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane != 'batch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -237,8 +292,55 @@ jobs:
           name: verdicts-${{ matrix.b }}
           path: verdicts/
           retention-days: 3
+  # #2035 (move 16154): the Batch lane for triage. One Batch API call for every batch (thinking only: the words travel in the prompt,
+  # triage.py batch-jobs), polled with backoff (an outside API: within its limits, never hammered, R38), its answers checked as the
+  # session's are (triage.py check); a batch that fails is left for the next run. The executives' spot-check stays a session (git grep).
+  triage-batch:
+    needs: read
+    if: needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane == 'batch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write          # batch.py's submit and fetch records on #2035 (queue.py)
+    env:
+      BATCH_API_KEY: ${{ secrets.BATCH_API_KEY }}
+      QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: batches
+          path: batches
+      - name: Submit, wait with backoff, fetch, the verdicts checked
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p verdicts fetched
+          python3 tools/pm-run/triage.py batch-jobs batches --out jobs.jsonl
+          python3 tools/batch/batch.py submit jobs.jsonl --max-usd "$MAX_USD" --defer-records moves.json | tee submit.txt
+          id=$(sed -n 's/^batch \([^:]*\):.*/\1/p' submit.txt); [ -n "$id" ] || exit 1
+          wait=60; st=''
+          for i in $(seq 1 60); do sleep $wait
+            st=$(python3 tools/batch/batch.py status "$id" | awk '{print $1}'); echo "$(date -u +%H:%M) $st"
+            [ "$st" = ended ] && break; [ $wait -lt 300 ] && wait=$((wait * 3 / 2))
+          done
+          if [ "$st" = ended ]; then
+            python3 tools/batch/batch.py fetch "$id" --jobs jobs.jsonl --out fetched --defer-records moves.json || true
+            python3 tools/pm-run/triage.py batch-verdicts fetched batches --out verdicts | tee v.txt
+            python3 -c "import json; print(json.load(open('fetched/cost.json'))['usd'])" > verdicts/batch.cost || true
+          else
+            echo "::warning::batch $id not ended after the wait: its answers are fetched by a later run (batch.py fetch $id)"
+          fi
+          [ -s moves.json ] && python3 tools/page-audit/queue.py batch moves.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdicts-batch
+          path: verdicts/
+          retention-days: 3
   review:
-    needs: [read, triage]
+    needs: [read, triage, triage-batch]
     if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -290,7 +392,7 @@ jobs:
           path: review/
           retention-days: 3
   apply:
-    needs: [read, triage, review]
+    needs: [read, triage, triage-batch, review]
     if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -623,7 +725,7 @@ jobs:
     # at 00:26 UTC while its deliver job ran), so the site read it as the run's end and asked 49941374887 mid-run. Only this record,
     # "PM run <id> ended (#2035)", is the run's end (DecidingPm::RUN_END → outcome()); the jobs' own results are steps, read with the
     # run still counted as going. It runs whatever the jobs did (always()), so the chain never stops silently.
-    needs: [read, triage, review, apply, deliver, plan]
+    needs: [read, triage, triage-batch, review, apply, deliver, plan]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -640,7 +742,7 @@ jobs:
       - name: The run's end on #2035 (the event the site asks the next run on)
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          jobs="read ${{ needs.read.result }}, triage ${{ needs.triage.result }}, review ${{ needs.review.result }}, apply ${{ needs.apply.result }}, deliver ${{ needs.deliver.result }}, plan ${{ needs.plan.result }}"
+          jobs="read ${{ needs.read.result }}, triage ${{ needs.triage.result }}, triage-batch ${{ needs.triage-batch.result }}, review ${{ needs.review.result }}, apply ${{ needs.apply.result }}, deliver ${{ needs.deliver.result }}, plan ${{ needs.plan.result }}"
           # #2061 (Jason's move 14443): claims end at every run end, and with their release's Live and byte check
           python3 tools/page-audit/checkout.py release-run "${{ github.run_id }}" || true
           python3 tools/page-audit/checkout.py release-live || true
