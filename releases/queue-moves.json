@@ -2,56 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 171,
-   "goal": "Staff can make a test copy of an order, proofs included, in under 30 seconds, so test runs don't time out.",
-   "n": 16024,
-   "at": "2026-12-17T11:48:59Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 171,
-   "done_when": "/admin/backoffice/orders shows 'Test copy' on an order with proofs and finishes in under 30 s on staging; order-copy-test passes (proofs copied inside S3 by S3::copy, the copy's proof rows and files match the source's)",
-   "n": 16025,
-   "at": "2026-12-17T11:49:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 171,
-   "scope": "app/lib/ClientOrders.php, app/lib/S3.php, app/lib/Store.php, tools/order-tests/",
-   "n": 16026,
-   "at": "2026-12-17T11:49:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 171,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 scope from live code: ClientOrders::duplicate (lib/ClientOrders.php:187-236) pulls each proof down with Store::local, copy()s it and Store::keep() uploads it again; S3::copy (lib/S3.php:171) already exists, so copy inside S3 per decisions/0099 \u00a7Storage (every order file lives in S3). First step for the builder: time a test copy on staging to confirm it still exceeds 30 s.",
-    "role": "project-manager"
-   },
-   "n": 16027,
-   "at": "2026-12-17T11:49:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 18,
-   "scope": "app/admin/manifests.php, app/admin/sections.php, app/lib/Products.php, app/migrations/, tools/order-tests/",
-   "n": 16028,
-   "at": "2026-12-17T11:49:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 18,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 from research/order-management-design-2026-11-23.md \u00a74.5 and \u00a76 M6 (decisions/0101): Services and Products are two lists of one catalog (Products by kind), Categories a new list, each item has one category. Sections go beside backoffice/products in app/admin/manifests.php:115 (R14); a list's filter button sits under the search at 390.",
-    "role": "project-manager"
-   },
-   "n": 16029,
-   "at": "2026-12-17T11:49:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
    "id": 20,
    "scope": "app/lib/ClientOrders.php, app/lib/Orders.php, app/lib/Notify.php, tools/order-tests/",
    "n": 16030,
@@ -15469,7 +15419,18 @@
    },
    "n": 17454,
    "at": "2026-12-17T17:48:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 2121,
+   "record": {
+    "kind": "decision",
+    "body": "Triage's Tier 5 verdict answered by the CEO: not a Founder question. Jason's 2026-12-09 'fix this then too' is the ruling (R20); #614 shipped as release #700 (Live today). Withdrawn on sight (Jason's ruling of 2026-12-17 ~17:20 on #2067: the CEO's own call).",
+    "role": "CEO"
+   },
+   "n": 17455,
+   "at": "2026-12-17T17:49:12Z"
   }
  ],
- "last_n": 17451
+ "last_n": 17455
 }
