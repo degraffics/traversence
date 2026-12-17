@@ -1,0 +1,35 @@
+<?php
+// #138: the weekly ladder report files once, counts only. Run: DB_DATABASE=tvh php tools/ladder-tests/ladder_report_test.php
+declare(strict_types=1);
+$root = $argv[1] ?? '/tmp/b138';
+require_once $root . '/app/lib/LadderReport.php';
+$pdo = new PDO('mysql:host=127.0.0.1;dbname=tvh;charset=utf8mb4', 'tv', 'tv', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$n = 0; $f = 0; $t = function (string $m, bool $ok) use (&$n, &$f) { $n++; if (!$ok) { $f++; echo "FAIL: $m\n"; } };
+foreach (['ladder_reports', 'ladder_multipliers'] as $x) $pdo->exec("DROP TABLE IF EXISTS $x");
+$pdo->exec('DELETE FROM platform_counts'); $pdo->exec('DELETE FROM listing_actions'); $pdo->exec('DELETE FROM listing_invites'); $pdo->exec('DELETE FROM listing_claims');
+$now = new DateTimeImmutable('2026-12-20 03:13:00', new DateTimeZone('America/Phoenix'));
+$c0 = LadderReport::counts($pdo, '2026-12-13', '2026-12-19');
+$t('empty: all zero', array_sum($c0) === 0);
+$pdo->exec("INSERT INTO platform_counts (day, metric, k, n, visits) VALUES ('2026-12-15','land','/',9,4), ('2026-12-12','land','/',50,50)");
+$pdo->exec("INSERT INTO listing_actions (entity_id, action, day, n) VALUES (1,'call','2026-12-15',2), (1,'website','2026-12-16',1), (2,'directions','2026-12-17',3), (3,'save','2026-12-17',9)");
+$pdo->exec("INSERT INTO listing_invites (listing_id, email, role, created_at) VALUES (1,'a@b.c','owner','2026-12-14 10:00:00'), (2,'d@e.f','owner','2026-12-01 10:00:00')");
+$pdo->exec("INSERT INTO listing_claims (entity_id, user_id, created_at) VALUES (1,5,'2026-12-19 23:59:00')");
+LadderReport::ensure($pdo);
+$pdo->exec("INSERT INTO ladder_multipliers (kind, partnered_at) VALUES ('chamber','2026-12-18 09:00:00')");
+$c = LadderReport::counts($pdo, '2026-12-13', '2026-12-19');
+$t('visitors only in week', $c['visitors'] === 4);
+$t('taps ignore save', $c['taps'] === 6 && $c['listings_tapped'] === 2 && $c['taps_per_listing'] === 3.0);
+$t('invites in week', $c['invites'] === 1);
+$t('claims, last second counted', $c['claims'] === 1);
+$t('multipliers', $c['multipliers_partnered'] === 1);
+$msg = LadderReport::tick($pdo, $now);
+$t('files', str_starts_with($msg, 'Filed'));
+$t('again same week: not filed twice', str_contains(LadderReport::tick($pdo, $now), 'already filed') && (int) $pdo->query('SELECT COUNT(*) FROM ladder_reports')->fetchColumn() === 1);
+$row = $pdo->query('SELECT * FROM ladder_reports')->fetch(PDO::FETCH_ASSOC);
+$t('dated week', $row['week_start'] === '2026-12-13' && $row['week_end'] === '2026-12-19');
+$keys = array_keys(json_decode($row['counts'], true));
+$t('only the named counts', $keys === LadderReport::MEASURES);
+$t('no email in record', !str_contains($row['counts'], '@'));
+$t('next week files', str_starts_with(LadderReport::tick($pdo, $now->modify('+7 days')), 'Filed'));
+$pdo->exec('DROP TABLE ladder_reports');
+echo "$n checks, $f failed\n"; exit($f ? 1 : 0);
