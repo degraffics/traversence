@@ -1,9 +1,58 @@
 {
  "release": "696",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T14:23:11.744Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "tick publishes a passed agent release; the digest carries what went live, releases per day and the median inbox-to-Live time",
+   "test": "tools/release-tests/digest-149-754.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "tests for Releases::agentGate/autoPublish pass N of N",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 85,
- "run": "https://github.com/degraffics/traversence/actions/runs/50072994074",
- "signins_failed": {}
+ "seconds": 308,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50074158575",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/696/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/696/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/696/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/696/faq-php-390-after.jpg"
+  }
+ ]
 }
