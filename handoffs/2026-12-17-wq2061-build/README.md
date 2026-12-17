@@ -236,6 +236,21 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
   on their paths.mjs runs; the rescue counter (Rescues::streak) carrying #2061's count to #2067 (consolidated/replaces); a front-end
   hold at Ready to publish (0183 §14, release #647) raising a Tier 5 brief on Needs Founder by itself.
 
+### r2e-b on #2067: sent as `wq2067-r2e-b.zip` (Builder session_01CXLi5iC8muUVxibxUdwb5h), built on Sync 634b0e0
+
+- TaskCall::decide: a help request never blocks a verify (an apply still waits). TaskCall::answerer: a money question's answer call is
+  the CFO's on any tier (Tier 5 and money-flagged tickets too). Releases::take keeps a boolean, number or list "more" (Releases::moreOf).
+- Rescues::streak: a replaced or consolidated ticket is no delivery and its rescues count on its replacement (Rescues::replacedBy:
+  merged_into, the new move's "replaces:" result, and the link QueueReview::consolidate now makes for a ticket closed before it was
+  replaced). After Live: `queue.py consolidate 2061 2067` makes #2061's link (its new move's result may be cut at 400 characters).
+- In place of the README's "front-end hold raises a Tier 5 brief" (Jason lifted the hold: Tier 5 "Lift A", move 14752; the CEO's record
+  on #1126, move 14854): QueueReview::flowSwitch 'front-off' publishes every release whose last step is Ready to publish through
+  Releases::autoPublish (Releases::publishReady), and the releases tick catches any it missed. Release #647 (#166) should publish on the
+  first tick after this is live.
+- Tests: `tools/deciding-pm-tests/r2e_b_2067_db.php` 21/21 (sync-app + build), `r2e_2061_db.php` 22/22 (3 fail on the live copy); every
+  other deciding-pm and queue test as on the live copy; the e2e chain fails the same 7 checks as the live copy.
+- Not done here (next): #118's watched condition and unhold; #700/#712/#713 watched on their paths.mjs runs; r3–r5.
+
 ## What the system learned (r2e)
 
 - A state with no way out but the thing that caused it: the system's own Done (GaugeTasks' $done) had no Undo, and the reopen path
@@ -244,3 +259,6 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
 - "Answered" by an agent that only says "already set" is not new evidence: #118 looped three times on it. Repeats now need new
   evidence and escalate once.
 - A sweep that takes the oldest N and can't act on them starves everything newer.
+- A replacement ticket made after its original was closed couldn't be linked (consolidate refused a closed ticket), so any measure keyed
+  by ticket (the rescue count) restarted on the new one; a closed ticket can now be linked without being reopened or closed again.
+- A hold lifted by a ruling left what it held where it was: lifting a hold now releases what it held, at once and again on the tick.
