@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (759-261217071155)",
-   "id": 759,
-   "record": {
-    "kind": "start",
-    "body": "CFO Tier 4 review of release #659",
-    "role": "CFO"
-   },
-   "n": 15085,
-   "at": "2026-12-17T07:12:59Z"
-  },
-  {
    "session": "PM task call (998-261217070802)",
    "id": 998,
    "record": {
@@ -13403,7 +13392,18 @@
    },
    "n": 16370,
    "at": "2026-12-17T13:12:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r4 (result vs time): built ExpectedTime (app/lib, new): every open ticket's expected next step and time, set by its last move (stage move or record; this check's own and 'waits' notes are no move), from 0183's note tables 2-3 via FlowMeasures::expected (measured norm, else seed); a plan or call may set its own ('Expected (#2067 r4): <step> by <time> UTC'); a Tier 5 brief waiting on Jason has none. QueueDispatch::drain runs ExpectedTime::check before DecidingPm::resume: past its time with no move -> 'Overdue (#2067 r4): \u2026' once, acted on (triage/deliver run, re-take, verify, or escalated once to the COO/CTO lane via routeQuestion), PM kicked once. QueueRead export carries expected + counts. triage.py re-takes an overdue delivery. Split: r4a = expected-time-2067.zip (sent, PR #2509 ef4e63e in main); r4b = QueueTruth::flags late + DecidingPm::work reading the Overdue re-take, after wq-true-735 (#735, QueueTruth.php), brief-answer-2067 and parallel-pm-752 (DecidingPm.php) are Live. Tests: expected_2067_db.php 36/36 MariaDB (fails on live copy), tools/pm-run 68 passed.",
+    "role": "Builder"
+   },
+   "n": 16371,
+   "at": "2026-12-17T13:13:13Z"
   }
  ],
- "last_n": 16367
+ "last_n": 16371
 }
