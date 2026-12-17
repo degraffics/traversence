@@ -27,7 +27,13 @@ Ticket #2067 (Builder). Release zip `releases/inbox/done-when-gate-2067.zip`, PR
 - A Done when that names nothing checkable ("Order #12 reads right") is caught at send, where the builder knows which page
   and words prove it.
 
-## Open
-- Confirm: the next release's `site-audit/results/beforeafter/<N>.json` lists `done_when` results (needs this zip live and
-  a release naming a ticket with a Done when).
-- `pipeline.php` 2 failures (the two-hour late ticket) predate this change (same on the unchanged mirror).
+## Confirmed
+- Release #672 Live, byte-checked (2026-12-17, "Delivery done-when-gate-2067: live (release #672, byte-checked)").
+- The next release, #673, ran its after look with its ticket's Done when: `site-audit/results/beforeafter/673.json` lists 6
+  `done_when` items with their results (all `where: live`, since none named a page path with quoted words or a test, so
+  all stay for the verify). `build-requests.json` now carries `done_when` on all 337 open tickets.
+- `pipeline.php`'s 2 failures (the two-hour late ticket) predate this change (same on the unchanged mirror).
+
+## Next (Suggest a change to the Planning gate's Done when, for the Project Manager)
+- #673's Done when named its page as "promotions.php" and its words without quotes, so nothing was checked on staging. A
+  Done when written as "/admin/<module>/<section> shows '<words>'" or "<name>-test passes" is checked before publish.
