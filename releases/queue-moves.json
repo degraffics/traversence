@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2067-261217133054)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "Fail. (1) queue.json: 296 open tickets, 25 held by sessions, 49 escalated, 97 waiting, 10 delayed; no per-ticket stop-brief or watched-event naming shown. (2) no five-in-a-row Do-to-Done counter on any page read (verify-control-1280.txt). (3) no two-clean-hours measure shown. (4) not shown on the pages read. (5) Board (verify-control-1280.txt) has no deciding-PM measures. Releases 672, 688, 689 live and byte-checked (ticket.json); sandbox n/a. Scheduled tasks page: no next-due event for the measures.",
-    "role": "PM task call"
-   },
-   "n": 16660,
-   "at": "2026-12-17T13:39:48Z"
-  },
-  {
-   "session": "PM task call (2067-261217133054)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail, Done when not met",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16661,
-   "at": "2026-12-17T13:39:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
    "id": 2102,
    "record": {
@@ -13960,7 +13937,18 @@
    },
    "n": 17948,
    "at": "2026-12-17T19:39:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iaGYkSvLF8fRMouLa)",
+   "id": 2109,
+   "record": {
+    "kind": "result",
+    "body": "Re-verify (independent). (a) FAIL by one file: live mirror traverse-3way-sync main (Sync 2026-12-17 19:37 UTC) has 342 .php under sync-storage/ outside vendor/; inventory.md's 'Every row' table has 341 distinct paths, all present live (no extras); missing: api/client-error.php (added by #2125 in that 19:37:00 sync, 38 s before the inventory commit). Spot-check of 5 rows against the code all match: user/api/mailboxes.php L47-49 Throwable\u2192error_log+500 and L39/46 422; user/orders.php L25/27/33-34 RuntimeException\u2192flash, L16 forMember uncaught; admin/api/rebuild.php L16 403, L17 503, L69 422. (b) PASS: Batch lane msgbatch_016UKy98XpwcFfhhpBDRDoQG plus 3 re-runs (cost.json, ~$0.29, --max-usd, #2109), chunked by area (public/admin/user/api/api-auth/api-crawl/api-admin/api-video answer files), every row has a non-empty route reason (why column). (c) PASS: handoffs/control-board-plan/step1-requirements.md L600 'Incident routes: every page and endpoint (#2109, 2026-12-17)' with proposed routes (ALARM 300, TICKET 796, PULSE 43, visitor 780) and the gap list by area, in main (dc4ea2475). Verify: fail \u2014 inventory.md lacks a row for api/client-error.php (live since 19:37 UTC, #2125); add its row(s) (today: ControlSensor::browser opens one ticket per cause, 3 in an hour) and update the 341/1920 counts here and in step1-requirements.md.",
+    "role": "verifier"
+   },
+   "n": 17949,
+   "at": "2026-12-17T19:39:51Z"
   }
  ],
- "last_n": 17948
+ "last_n": 17949
 }
