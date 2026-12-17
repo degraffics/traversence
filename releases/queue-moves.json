@@ -1,147 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 43,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 49966840624 plans its scope and Done when (with #43, #728).",
-    "role": "project-manager"
-   },
-   "n": 14422,
-   "at": "2026-12-17T03:22:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 728,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 49966840624 plans its scope and Done when (with #43, #728).",
-    "role": "project-manager"
-   },
-   "n": 14423,
-   "at": "2026-12-17T03:22:24Z"
-  },
-  {
-   "session": "PM task call (755-261217032016)",
-   "id": 755,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 755-261217032016: done \u00b7 Decision recorded on #755 as a Tier 4 CTO answer: not already set, so the plan proceeds on these defaults. They are 5 wrong tries per account, 20 per address, a 15-minute window and lockout, 5 guest-code tries, and a 60-second resend cooldown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966775014",
-    "role": "PM task call"
-   },
-   "n": 14424,
-   "at": "2026-12-17T03:22:27Z"
-  },
-  {
-   "session": "PM task call (160-261217032018)",
-   "id": 160,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 160-261217032018: done \u00b7 recorded \"already set\": the CTO/CIO split follows 0180's 2026-12-02 note; the only block is Builder's #722 claim on TeamRunner.php, so re-dispatch after it is released. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966780945",
-    "role": "PM task call"
-   },
-   "n": 14425,
-   "at": "2026-12-17T03:22:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624)",
-   "id": 166,
-   "stage": "building",
-   "n": 14426,
-   "at": "2026-12-17T03:22:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624)",
-   "id": 166,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49966840624 delivers it now, group \"signup\", P2, team: builder, design, tier4, verifier (Tier 4: COO); with #166, #1159. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14427,
-   "at": "2026-12-17T03:22:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624)",
-   "id": 1159,
-   "stage": "building",
-   "n": 14428,
-   "at": "2026-12-17T03:22:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624)",
-   "id": 1159,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49966840624 delivers it now, group \"signup\", P2, team: builder, design, tier4, verifier (Tier 4: COO); with #166, #1159. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14429,
-   "at": "2026-12-17T03:22:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 728,
-   "goal": "AI spend stays inside its caps and credits for members and the site: a database error or parallel asks never let an ask through that the credits or backstop would refuse.",
-   "n": 14430,
-   "at": "2026-12-17T03:22:59Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 728,
-   "done_when": "Tests in tools/ show a simulated database error makes the AI credit count (M09) and the spend backstop (M10) refuse the ask; a parallel-asks test shows N simultaneous asks never take more credits than remain (M11); #255 (M25) has a ticket note confirming co-owner cover as intended, or a change so cover is not multiplied across co-owners",
-   "n": 14431,
-   "at": "2026-12-17T03:23:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 728,
-   "scope": "app/lib/AiCredits.php, app/lib/AiClient.php, app/lib/AiAssist.php, app/lib/ItemWriter.php, tools/money-review-tests/",
-   "n": 14432,
-   "at": "2026-12-17T03:23:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 728,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (fail-closed on DB error M09/M10, parallel-ask test M11, M25 confirmed on #255 or un-multiplied) and scope incl. a test folder; cites R36 (money line) and 0163 \u00a77 AI cap",
-    "role": "project-manager"
-   },
-   "n": 14433,
-   "at": "2026-12-17T03:23:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 43,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): #43 can't get a Done when from the decisions. 0163 \u00a711 sets Gemini as free tier only, no billing linked; 0180 (Jason 2026-11-26) says Google AI is a paid subscription held by a person and 'the amount is the Founder's to set'; 0164 \u00a70.8 note (2026-12-10) allows staff text to the paid key only for named essential jobs. Missing: (1) the prepaid balance amount that becomes Gemini's cap, and (2) the revenue that covers it under R36 (no income, no expense). The Founder (Tier 5, via the CEO) decides both; once named, Done when = register, cap and Ledger show 'Paid tier' and that balance.",
-    "role": "project-manager"
-   },
-   "n": 14434,
-   "at": "2026-12-17T03:23:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 43,
-   "goal": "Gemini shown in the Service register as Paid tier, with its cap the prepaid balance, so the team sees what it can spend.",
-   "n": 14435,
-   "at": "2026-12-17T03:23:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49966840624 plan 000 (#43, #728): done \u00b7 1 planned, 1 asked \u00b7 cost $0.18",
-    "role": ""
-   },
-   "n": 14436,
-   "at": "2026-12-17T03:23:11Z"
-  },
-  {
    "session": "Builder (pm-run 49966840624, group 000)",
    "id": 166,
    "release": "wq166-signup-way-on.zip",
@@ -11027,7 +10886,18 @@
    },
    "n": 15490,
    "at": "2026-12-17T09:22:17Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50019567707, plan 000)",
+   "id": 614,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50019567707 plans its scope and Done when (with #614, #1323, #1324).",
+    "role": "project-manager"
+   },
+   "n": 15491,
+   "at": "2026-12-17T09:23:12Z"
   }
  ],
- "last_n": 15490
+ "last_n": 15491
 }
