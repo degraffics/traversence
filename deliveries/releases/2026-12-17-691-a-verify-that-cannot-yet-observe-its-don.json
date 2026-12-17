@@ -1,0 +1,44 @@
+{
+    "id": 691,
+    "title": "A verify that cannot yet observe its Done when waits on its event, not a failure",
+    "why": "#367 and #667 were recorded as failed verify calls though the fix was present, pushing them toward the 2-failure escalation (0182 §2.4); a verify can now end not yet observable: waits on <event>, is not counted, and starts again when that event happens (the nightly full pass).",
+    "proposals": "",
+    "zip": "678-verify-not-yet-observable.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0130-does-the-site-wait-when-a-change-cant-be-checked-yet.md": {
+            "sha": "697ac82046c292acaff673e8a0123670a3138018d484867ef90c463975d0feac",
+            "size": 393,
+            "live_was": null
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "0275ac784c133fc8d38fa70303d50e2a5096684ded147bdfed36593d9421d7bf",
+            "size": 280639,
+            "live_was": "a706d970104ab9c0e3106d200b803ddbbdef79ac83ec66820af4e7e3729ee0d6"
+        },
+        "app/scripts/staging_night_tick.php": {
+            "sha": "04bcf8b1ee82b6e26103395d0de445d01a610355766f9e47da82ff1ccc0dd672",
+            "size": 2967,
+            "live_was": "6484a1742a1dab7686080bacbdbdc2e5aa5f167c0545c394f1149e3e15f1f83f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T13:45:36+00:00",
+            "by": 0,
+            "msg": "Uploaded 678-verify-not-yet-observable.zip: 3 files."
+        }
+    ]
+}
