@@ -1,0 +1,24 @@
+{
+ "tickets": [
+  {
+   "id": 2142,
+   "verdict": "do",
+   "why": "Real: release #612 withdrew itself on a 406 from /api/stg-csp.php (ModSecurity refusing the CSP report; handoffs/2090-report/handoff.md notes it open on #58). Fix and resend; parent #2052 is the Audit.",
+   "group": "Release #612 stg-csp 406",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: on staging, /admin/config/control?tab=development as executive (1280 and 390) loads with no 406 on /api/stg-csp.php and the before-and-after check passes",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 2143,
+   "verdict": "close",
+   "why": "Guard-rail ticket: a guard's trip is a state on its ticket, never a new ticket (Jason, 2026-12-16; 0183 §5). Cause is this triage run itself, which is now taking #2142; the same work is kept on #2142."
+  }
+ ]
+}
