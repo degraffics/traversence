@@ -1,0 +1,86 @@
+{
+    "id": 682,
+    "title": "Parallel PM delivery runs",
+    "why": "Jason, 2026-12-17 (#2035 move 16154): 339 open tickets, get to zero with maximum productivity. The deciding PM asks up to N delivery runs at once (N=3 to start), each on tickets and scope files no other run holds; N drops to 1 by itself on a write collision or two run failures in an hour (#752).",
+    "proposals": "",
+    "zip": "parallel-pm-752.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "staged",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-17 12:39:57",
+    "staged_at": "2026-12-17 12:39:59",
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0110-are-several-fixes-worked-on-at-once.md": {
+            "sha": "172d84f3aba089814f660247dc21a8830bf28b73c3df7e8d9e60bbd3030c0e23",
+            "size": 586,
+            "live_was": null
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "5d896aa95aa1337fe92c3e104381158313b50d39365cc18a2d6c9401c7207a2b",
+            "size": 142509,
+            "live_was": "3af9e404a2c61a9473f914e1c4f2cda63ef36762fbd710b9691ff83ce9d7a0fb"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-17T12:39:59+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-17T12:35:27+00:00",
+            "by": 0,
+            "msg": "Uploaded parallel-pm-752.zip: 2 files."
+        },
+        {
+            "at": "2026-12-17T12:35:28+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/parallel-pm-752.zip (git a311b8cd16)."
+        },
+        {
+            "at": "2026-12-17T12:35:29+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-17T12:36:43+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 12:35 UTC: https://github.com/degraffics/traversence/actions/runs/50054173587."
+        },
+        {
+            "at": "2026-12-17T12:39:57+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-17T12:39:59+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
+        }
+    ]
+}

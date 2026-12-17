@@ -350,6 +350,7 @@ def test_env(env, app):
 
 
 CANT_RUN = re.compile(r"Cannot find (?:module|package) '([^']+)'|ERR_MODULE_NOT_FOUND|No module named '?([\w.]+)'?|Could not open input file: (\S+)"
+                      r"|SQLSTATE\[HY000\] \[2002\][^\n]{0,80}|SQLSTATE\[HY000\] \[1045\] Access denied[^\n]{0,60}"   # #2067 r2j: no test database where it runs (send.py on a builder's machine)
                       r"|Executable doesn't exist at (\S+)|browserType\.launch|net::ERR_CONNECTION_REFUSED[^\n]*|ECONNREFUSED [\d.:]+"
                       r"|Cannot navigate to invalid URL|invalid URL")
 ERROR_LINE = re.compile(r'^\s*(?:\w*Error|Fatal error|PHP Fatal error|Uncaught|AssertionError|Traceback)\b.*$', re.M)

@@ -67,8 +67,11 @@ on:
   # new or stale (a verdict over 24 h old, nothing moved since) by the Batch lane; the site's own events start every other run (R38)
   schedule:
     - cron: '17 5 * * *'
+# #752 (Jason, 2026-12-17, #2035 move 16154): delivery runs go up to N at once (the site's DecidingPm::slots asks them, N=3 to start), each
+# its own concurrency group; a triage run stays one at a time. No two runs take one ticket or one scope file: tools/pm-run/lock.py's lock
+# on main (releases/pm-locks.json), taken in the read job and freed in the end job.
 concurrency:
-  group: pm-run
+  group: ${{ (github.event.inputs.mode || github.event.client_payload.mode || 'triage') == 'deliver' && format('pm-run-deliver-{0}', github.run_id) || 'pm-run' }}
   cancel-in-progress: false
 permissions: {}
 env:
@@ -203,8 +206,14 @@ jobs:
         if: steps.cap.outputs.ok == '1' && env.MODE == 'deliver'
         env:
           GH_TOKEN: ${{ github.token }}   # #2067 r2e-c: a claim's holder run read on GitHub (checkout.holder); unreadable, an ended run's claim held 6 tickets (run 49994301902)
-        # #2061 r2e: main's moves say who took a ticket since the read (a session, another run); acts.json: the PM's one-time moves
-        run: python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --plans plans --max "$GROUPS" --tickets "$TICKETS" --moves releases/queue-moves.json --run "${{ github.run_id }}" --acts acts.json | tee -a "$GITHUB_OUTPUT"
+          QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+        # #2061 r2e: main's moves say who took a ticket since the read (a session, another run); acts.json: the PM's one-time moves.
+        # #752: several candidates in the queue's order, then the lock takes the first $GROUPS no other live run holds (a ticket or a scope
+        # file), by compare-and-swap on main: two runs racing for one ticket can't both win; the loser takes the next candidate
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --plans plans --max "$(( ${GROUPS:-1} * 6 ))" --tickets "$TICKETS" --moves releases/queue-moves.json --run "${{ github.run_id }}" --acts acts.json > dg.txt
+          python3 tools/pm-run/lock.py take dg.txt --groups groups --plans plans --want "${GROUPS:-1}" --run "${{ github.run_id }}" | tee -a "$GITHUB_OUTPUT"
       - name: The PM's one-time moves (watched conditions, review routes, one escalation of a repeat), #2061 r2e
         if: steps.g.outputs.acts != '' && steps.g.outputs.acts != '0'
         env:
@@ -237,10 +246,11 @@ jobs:
         if: always() && (failure() || (steps.cap.outputs.ok == '1' && ((env.MODE == 'triage' && (steps.b.outputs.n == '' || steps.b.outputs.n == '0')) || (env.MODE == 'deliver' && (steps.g.outputs.n == '' || steps.g.outputs.n == '0') && (steps.g.outputs.pn == '' || steps.g.outputs.pn == '0')))))
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
           SKIPPED: ${{ steps.g.outputs.skipped }}
+          LOCK_SKIPPED: ${{ steps.g.outputs.lock_skipped }}
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           word=$([ "$MODE" = deliver ] && echo delivery || echo triage)
-          if [ "${{ job.status }}" = "failure" ]; then what="its read failed before any ticket was taken (see the run's log)"; else what="nothing ready to take ($( [ "$MODE" = deliver ] && echo "no Do group is ready to deliver or plan: $SKIPPED" || echo "every open ticket has its verdict"))"; fi
+          if [ "${{ job.status }}" = "failure" ]; then what="its read failed before any ticket was taken (see the run's log)"; else what="nothing ready to take ($( [ "$MODE" = deliver ] && echo "no Do group is ready to deliver or plan: $SKIPPED$( [ -n "$LOCK_SKIPPED" ] && [ "${LOCK_SKIPPED%%:*}" != 0 ] && echo "; held by the other runs' locks (#752): $LOCK_SKIPPED")" || echo "every open ticket has its verdict"))"; fi
           python3 tools/page-audit/queue.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
   triage:
     needs: read
@@ -746,5 +756,7 @@ jobs:
           # #2061 (Jason's move 14443): claims end at every run end, and with their release's Live and byte check
           python3 tools/page-audit/checkout.py release-run "${{ github.run_id }}" || true
           python3 tools/page-audit/checkout.py release-live || true
+          # #752: the run's lock on its tickets and files ends with it (an ended run's lock also frees by itself at the next take)
+          python3 tools/pm-run/lock.py free --run "${{ github.run_id }}" || true
           python3 tools/page-audit/queue.py record 2035 result --note "PM run ${{ github.run_id }} ended (#2035): mode $MODE; jobs: $jobs. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true

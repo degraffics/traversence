@@ -187,6 +187,20 @@ def guard(a, name, plan, z):
     miss = donewhen.missing_tests(dwt, plan, tree_tests(DOCS))
     if miss:
         sys.exit('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + donewhen.missing_why(miss).replace('in the commit being landed', 'in this working tree') + '.')
+    # #2067 r2j (the senior CEO, 2026-12-17: "send.py refuses a zip whose ticket's named tests fail locally, so red work never reaches
+    # staging; the staging gate stays as backstop"): the named tests run here as the staging look runs them (donewhen.run_tests: the live
+    # mirror with this zip laid over it, no secret in their environment); one that fails refuses the send, one that can't run here is said
+    _p, named, _l = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
+    if named and not os.path.isdir(os.path.join(a.mirror, 'sync-app', 'lib')):
+        print('Named tests not run here: the mirror has no sync-app/lib (the staging look runs them).')
+    elif named:
+        ran = donewhen.run_tests(named, a.mirror, z.filename, docs=DOCS)
+        for r in ran:
+            print('Named test %s: %s' % (r['test'], 'passes' if r['ok'] else ('could not run here (%s): the staging look runs it' % r['why'] if r['ok'] is None else 'FAILS: ' + r['why'])))
+        bad = [r for r in ran if r['ok'] is False]
+        if bad:
+            sys.exit('Refused at PRE-STAGE (nothing was claimed, nothing sent): its named tests fail here as the staging look would run them: '
+                     + '; '.join('%s (%s)' % (r['test'], r['why'][:200]) for r in bad)[:900] + '. Fix the build (or the test) and send again (#2067 r2j).')
     if dwt:
         p_, t_, l_ = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
         print('Done when on staging: ' + ('; '.join([c['page'] + ' shows "' + c['shows'] + '"' for c in p_] + [t['test'] + ' passes' for t in t_]) or 'none')

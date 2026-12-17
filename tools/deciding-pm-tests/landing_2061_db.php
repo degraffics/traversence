@@ -41,6 +41,7 @@ TaskCall::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = $p;
 $pdo->exec("ALTER TABLE control_gauge_tasks AUTO_INCREMENT = 2035"); $mk('The PM rebuilt as one deciding agent');
 Switches::set($pdo, 'pm_task_calls', 'on', 0, false, 'on', 7);
 GaugeTasks::fromGit($pdo, json_encode(['moves' => [['n' => 1, 'session' => 'Builder (session_test)', 'id' => 2035, 'deciding_pm' => 'on']]]));
+if (defined('DecidingPm::PAR_STATE')) SearchIndex::setState($pdo, DecidingPm::PAR_STATE, '{"n":1}');   // #752: these are the one-run cases (N=1, the fallback); parallel_752_db.php covers N > 1
 $ok(DecidingPm::on($pdo), 'setup: the deciding PM is on');
 
 $b = 'Builder (pm-run 49945618118, group 000)'; $pm = 'Project Manager (pm-run 49945618118)';

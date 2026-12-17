@@ -37,6 +37,7 @@ $old = $mk('A ticket from before the PM was on');
 $pdo->prepare("UPDATE control_gauge_tasks SET session = '' WHERE id = ?")->execute([$old]);   // its scope call (the stage dispatch was on) is out of this test
 $ok(count($pm()) === 0, 'nothing asked while the deciding PM is off (' . count($asks) . ' asks)');
 GaugeTasks::fromGit($pdo, json_encode(['moves' => [['n' => 1, 'session' => 'Builder (session_test)', 'id' => 2035, 'deciding_pm' => 'on']]]));
+if (defined('DecidingPm::PAR_STATE')) SearchIndex::setState($pdo, DecidingPm::PAR_STATE, '{"n":1}');   // #752: these are the one-run cases (N=1, the fallback); parallel_752_db.php covers N > 1
 $ok(DecidingPm::on($pdo) && !TaskCall::on($pdo), 'the deciding PM is on, the stage dispatch off');
 $triage = fn (int $id, string $v = 'Do — group g, P2, scope ok, done_when ok, team: builder, verifier') => DecidingPm::note($pdo, $id, 'Project Manager (pm-run 1)', DecidingPm::NOTE . $v);
 $triage($old);
