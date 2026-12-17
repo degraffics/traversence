@@ -257,6 +257,16 @@ class ToolsOnly(unittest.TestCase):
         self.assertIn('outside tools/, .github/ and workers/', line); self.assertIn('app/lib/X.php', line); self.assertIn('notes.md', line)
         self.assertEqual(gh.opened, []); self.assertFalse(land.in_main(tip, self.job))
 
+    def test_a_pm_run_call_and_a_ticket_branch_land(self):
+        # #2061 r2d: pm-run.yml's CALL is pm-<run>-<group>; #89's builder used pm-task-89: both are found and landed
+        for call, branch in (('pm-49945618118-000', 'pm-task-pm-49945618118-000'), ('pm-49954902034-000', 'pm-task-89')):
+            sh(self.job, 'git', 'checkout', '-q', 'main') if branch == 'pm-task-89' else None
+            sh(self.job, 'git', 'checkout', '-q', '-b', branch)
+            write(self.job, 'tools/pm-task/%s.py' % branch.replace('-', '_'), 'print(1)\n'); commit(self.job, branch)
+            tip = sh(self.job, 'git', 'rev-parse', 'HEAD')
+            b = next(b for b in land.call_branches(call, '89') if land.land_branch(call, self.gh(), self.job, branch=b)[2])
+            self.assertEqual(b, branch); self.assertTrue(land.in_main(tip, self.job))
+
     def test_no_branch_is_not_found(self):
         ok, line, found = land.land_branch(self.CALL, self.gh(), self.job)
         self.assertFalse(ok); self.assertFalse(found)
@@ -273,6 +283,13 @@ class ToolsOnly(unittest.TestCase):
     def test_pure(self):
         self.assertEqual(land.call_branch('1032-261211160000'), 'pm-task-1032-261211160000')
         self.assertEqual(land.call_branch('main'), '')
+        # #2061 r2d: a PM run group's call id, and pm-task-<ticket> for each ticket (#81's pm-task-pm-49945618118-000, #89's pm-task-89)
+        self.assertEqual(land.call_branch('pm-49945618118-000'), 'pm-task-pm-49945618118-000')
+        self.assertEqual(land.call_branch('pm-1-000'), '')
+        self.assertEqual(land.call_branches('pm-49954902034-000', '89 151'), ['pm-task-pm-49954902034-000', 'pm-task-89', 'pm-task-151'])
+        self.assertEqual(land.call_branches('', '89'), ['pm-task-89'])
+        self.assertEqual(land.landed_line('pm-task-89', 'pm-task-89 is in main (4c87ddec5aa, PR #9)'), 'landed on main with no site release (4c87ddec5aa, branch pm-task-89)')
+        self.assertEqual(land.landed_line('b', 'no commit'), '')
         self.assertEqual(land.outside(['tools/a.py', '.github/workflows/x.yml', 'toolsx/a', 'website/a.php']), ['toolsx/a', 'website/a.php'])
 
 

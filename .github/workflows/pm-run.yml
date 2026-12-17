@@ -434,6 +434,8 @@ jobs:
       - id: land
         name: Land the release on main
         if: always() && steps.claude.outcome != 'skipped'
+        env:
+          TICKETS: ${{ steps.plan.outputs.ids }}   # #2061 r2d: a builder's pm-task-<ticket> branch is found too (#89)
         run: python3 tools/pm-task/land.py --from-call || true
       - name: The group's claims end with its run (#2061, Jason's move 14443)
         if: always()
@@ -449,6 +451,9 @@ jobs:
           fi
           python3 tools/pm-run/triage.py result "${{ steps.claude.outputs.execution_file }}" > res.txt || echo "status=failed" > res.txt
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
+          # #2061 r2d: a tools-only branch the job landed (or couldn't) is said on each ticket: "landed on main with no site release (<sha>, …)"
+          # is the site's cue to check main and record the Landed on main evidence (DecidingPm), "not landed on main" re-takes it (triage)
+          landed="${{ steps.land.outputs.line }}"; [ -z "$landed" ] || line="$line · $landed"
           cost=$(python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//')
           for i in $ids; do
             # #2061 r2c: each ticket's own status: a claim of already done counts only with its evidence (the site sends it to the verifier),

@@ -351,3 +351,29 @@ def test_verdicts_need_evidence_2061():
     # the briefs say the rule
     g = {'group': 'g', 'priority': 'P2', 'team': ['builder', 'verifier'], 'tickets': [{'id': 82, 'title': 't', 'verdict': {}}]}
     assert 'no claim' in T.deliver_brief(g, '1') and 'partial:' in T.deliver_brief(g, '1') and 'already done —' in T.plan_brief(g, '1')
+
+
+def test_tools_only_done_counts_only_once_landed_2061_r2d():
+    """#2061 r2d: #81 and #89 ended "done" on a branch land.py never found; they are delivered again until main holds the work."""
+    P = 'Task #89 · PM decision: PM delivery (#2035): pm-run 49954902034 delivers it now'
+    r89 = 'Task #89 · B result: PM delivery run 49954902034: done · tools-only: branch pm-task-89 (4c87ddec5), no zip · cost $0.13'
+    r81 = 'Task #81 · B result: PM delivery run 49945618118: done · branch pm-task-pm-49945618118-000 (tools-only: paths.mjs) · cost $0.41'
+    assert T.delivery({'id': 89, 'history': [P, r89]}) == ('again', 'its tools-only delivery ended done but never landed on main')
+    assert T.delivery({'id': 81, 'history': [P, r81]})[0] == 'again'
+    ok = r89 + ' · landed on main with no site release (4c87ddec5aa, branch pm-task-89)'
+    assert T.delivery({'id': 89, 'history': [P, ok]}) == ('delivered', 'its delivery ended done')
+    assert T.delivery({'id': 89, 'history': [P, r89 + ' · not landed on main: PR #9 does not merge']})[0] == 'again'
+    assert T.delivery({'id': 9, 'history': [P, 'Task #9 · B result: PM delivery run 5: done · x.zip']})[0] == 'delivered'
+    assert T.delivery({'id': 89, 'history': [P, r89, P, r89, P, r89]})[0] == 'delivered', 'after 3 deliveries the PM asks'
+
+
+def test_a_self_withdrawn_pm_release_is_retaken_with_its_findings_2061_r2d():
+    """#2061 r2d: #99's g99.zip (release #638) withdrew itself on its contrast finding and sat "delivered"."""
+    P = 'Task #99 · PM decision: PM delivery (#2035): pm-run 49956065218 delivers it now'
+    R = 'Task #99 · B result: PM delivery run 49956065218: done · g99.zip · cost $0.31'
+    W = ('Task #99 · system decision: Release withdrawn: its release g99.zip (release #638) was withdrawn: Withdrawn by itself: its checks on '
+         'staging failed (Release check (before and after): Text contrast 4.5:1: 3.67:1 #b45309 on #e4dcc5). Back at Building.')
+    st, why = T.delivery({'id': 99, 'history': [P, R, W]})
+    assert st == 'again' and 'g99.zip (release #638) was withdrawn by its checks' in why and '#b45309' in why and '"replaces": ["g99.zip"]' in why
+    assert T.delivery({'id': 99, 'history': [P, R, W, P]}) == ('delivered', 'its delivery is under way'), 'the re-take is the new delivery'
+    assert T.delivery({'id': 99, 'history': [P, R]})[0] == 'delivered'
