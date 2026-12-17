@@ -6,6 +6,7 @@
 //   php tools/verify-reads-tests/verify_schema.php <app folder>
 $app = rtrim($argv[1] ?? '', '/');
 putenv('TV_TEST=1'); putenv('STAGING=0');
+if (!getenv('DB_DATABASE')) putenv('DB_DATABASE=lv_main'); foreach (['DB_HOST' => '127.0.0.1', 'DB_USERNAME' => 'tv', 'DB_PASSWORD' => 'tv'] as $k => $v) if (!getenv($k)) putenv("$k=$v");   // #2067 r2j: the bench's defaults (release #684's gate had no DB_DATABASE)
 require_once $app . '/lib/Database.php'; require_once $app . '/lib/VerifyReads.php';
 $pdo = Database::connection();
 $fails = 0; $n = 0;

@@ -7,6 +7,7 @@
 //   php tools/verify-reads-tests/verify_unread.php <app folder>
 $app = rtrim($argv[1] ?? '', '/');
 putenv('TV_TEST=1'); putenv('STAGING=0');
+if (!getenv('DB_DATABASE')) putenv('DB_DATABASE=lv_main'); foreach (['DB_HOST' => '127.0.0.1', 'DB_USERNAME' => 'tv', 'DB_PASSWORD' => 'tv'] as $k => $v) if (!getenv($k)) putenv("$k=$v");   // #2067 r2j: the bench's defaults (release #684's gate had no DB_DATABASE)
 require_once $app . '/lib/Database.php'; require_once $app . '/lib/TaskCall.php'; require_once $app . '/lib/Corrections.php'; require_once $app . '/lib/GaugeTasks.php';
 $fails = 0; $n = 0;
 function ok(bool $c, string $what): void { global $fails, $n; $n++; echo ($c ? '  ok  ' : 'FAIL  ') . $what . "\n"; if (!$c) $fails++; }
