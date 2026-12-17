@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (628-261216154510)",
-   "id": 628,
-   "record": {
-    "kind": "start",
-    "body": "collect: naming files for plan step",
-    "role": "PM task call"
-   },
-   "n": 13783,
-   "at": "2026-12-16T15:46:46Z"
-  },
-  {
    "session": "PM task call (2031-261216154509)",
    "id": 2031,
    "scope": "app/lib/GaugeTasks.php::add,openFor,auditOpen, app/lib/FlowGuard.php::trip,sweep, app/lib/TeamRunner.php::accept, app/lib/BeforeAfter.php, app/lib/Releases.php, app/lib/Thresholds.php, app/lib/SystemTickets.php::onAlarm, app/lib/ReleaseWatch.php",
@@ -3970,7 +3959,18 @@
    },
    "n": 14182,
    "at": "2026-12-17T01:22:26Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49948898732, plan 000)",
+   "id": 755,
+   "record": {
+    "kind": "question",
+    "body": "PM plan (#2035): no decision sets the numbers. git grep of decisions/ finds no limit for failed sign-ins, current-password checks, guest-code tries or resend cooldown (0105 only names a 'failed sign-in spike' Pulse source; 0014 covers the email gate). Thresholds.php holds tunable numbers but none for these. Needed from the Tier 4 executive (CTO, security): the attempts allowed per account and per address, the lockout/window length, and the resend cooldown, as 'Suggest a change to 0133/0163' defaults for Thresholds::GATES. Once set, the Done when is: after N wrong attempts login, change-password, request-change and listing/api/leave.php refuse with a wait message until the window passes; a resend inside the cooldown is refused; tests prove it; live, synced, byte-checked.",
+    "role": ""
+   },
+   "n": 14183,
+   "at": "2026-12-17T01:22:45Z"
   }
  ],
- "last_n": 14182
+ "last_n": 14183
 }
