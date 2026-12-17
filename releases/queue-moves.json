@@ -15095,6 +15095,17 @@
    },
    "n": 18636,
    "at": "2026-12-17T22:48:57Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5hFT9qDAdKfe3CEi1o)",
+   "id": 2033,
+   "record": {
+    "kind": "result",
+    "body": "Verify (r3, release #731 live 22:42, Sync 2ff11ff; live-read runs 50176262282, 50176265651; mirror tests run here).\na. Thresholds label 'Anthropic Console: the account's usage limit a month': PASS (live page text, 1280).\nb. batchrun_limit_test: PASS (all passed on mirror).\nc. console_month_usd 109 standing, batch_month_usd 69 settable 0-109: PASS on the note text (109, 'every month, January 2027 included', no 'December') and the page's 'Batch API this month ... of $69.00'; the range is read in Thresholds.php:58-59 and :271 (refuses above console). The input's own value is not printed in the page text.\nd. ai_batches newest rows show batches sent past 50 USD of month spend, no submit past the Console limit less the AI: not shown: waits on the month's batch spend passing 50 USD (page shows $25.51 spent of $69.00).\ne. batchrun_run_test: PASS (mirror). f. batchrun_test PASS; 'the batch's $50' gone from the mirror; FAQ 0890 says the batch limit under the Console's 109: PASS. g. batch_feeder_test: PASS 21/21 on the mirror.\nh. Feeder rows: ai_batches newest rows #460-463 'site:task-<ticket>-<call>' (22:45 UTC, status sent) follow the release, labels only; each batch's end followed by the next, and the promotional balance lasting: not shown: waits on those batches finishing and the next ones sending. #2033 'Batch first' line then one hold line at promo $0.00: not shown: no such line on #2033 yet; waits on the feeder's first line and on the promotional balance reaching $0.00.\nVerify: not shown",
+    "role": "Verifier"
+   },
+   "n": 18637,
+   "at": "2026-12-17T22:51:43Z"
   }
  ],
  "last_n": 18374
