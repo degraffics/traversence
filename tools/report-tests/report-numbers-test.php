@@ -36,6 +36,13 @@ $ok(str_contains($pt, 'Jason\'s own requests open: 1') && str_contains($pt, '  #
 $ok(str_contains($pt, 'Named under Needs attention: 1 past expected time, 0 failed verifies, 0 withdrawn releases, 1 waiting on Jason.'), 'the other exceptions named once, under Needs attention');
 $ok(str_contains($ph, 'href="/admin/config/control?tab=development#wq-planning"') && str_contains($ph, '<table class="rp-tb">') && substr_count($ph, '<tr>') === 11 && !preg_match('/[\x02\x04\x05]/', $pt . $ph), 'the page: each stage links to its section on the Work queue; Building now a table; no marks left in text or page');
 
+// #692's live read: a direction with no "Measure:" got a number guessed from its words; a row's session ({who, id, href}) read "Array"
+$pin2 = $pin; $pin2['rulings'] = [['id' => 201, 'at' => time() - 60, 'body' => "Founder's direction (Jason, 2026-12-17 ~13:00 UTC): 'I want to see the briefs from the queue.'"]];
+$pin2['sections']['building'][0]['sess'] = ['who' => 'Session', 'id' => 'session_01X', 'href' => 'https://claude.ai/code/session_01X'];
+$pt2 = Report::text(Report::compose($pin2));
+$ok(str_contains($pt2, "Measure: none recorded with it\n    Now: no measure recorded with it, so nothing to read yet") && !str_contains($pt2, 'of Jason\'s requests live\nFounder'), 'Objectives: no measure recorded, no number guessed from the direction\'s words (#692)');
+$ok(str_contains($pt2, '  Session · #1 · ') && !str_contains($pt2, 'Array'), 'Building now: a session row\'s {who, id, href} reads as its who, never "Array" (#692)');
+
 // ---- MariaDB: the live tables, a known set of records ------------------------------------------------------------------------
 $pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';charset=utf8mb4', getenv('DB_USERNAME') ?: 't', getenv('DB_PASSWORD') ?: 't', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $pdo->exec('DROP DATABASE IF EXISTS qa_test_rep2090'); $pdo->exec('CREATE DATABASE qa_test_rep2090 CHARACTER SET utf8mb4'); $pdo->exec('USE qa_test_rep2090');
