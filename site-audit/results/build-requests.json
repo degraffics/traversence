@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T21:15:54.223Z",
+ "at": "2026-12-17T21:17:37.395Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3337,7 +3337,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Next up",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -3557,7 +3557,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Next up",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -4524,42 +4524,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Ready",
-   "late": false
-  },
-  {
-   "id": 685,
-   "at_utc": "2026-12-10T08:19:03Z",
-   "gauge": "area:releases",
-   "build": "",
-   "item": "Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdrew itself: send its fixed build",
-   "what": "Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdrew itself: send its fixed build",
-   "was": "task",
-   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 12 problems: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/48502462952). Nothing on the live si Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
-   "source": "the release watch (#200)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "A fixed build of #481 sent as a new name (-2) with \"replaces\" passes its Before and after (advocates) check with no sign-in loss for the member test account, and is Live and byte-checked; its release record shows it.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #685 sends a fixed build (-2, replaces) of #481 restoring member sign-in; it adds no page, state or UI beyond #481's design, and its words name only a workflow run path (/degraffics/traversence/actions/runs/48502462952), not a site page. Questions #5497, #14142, #14554 already ruled notpage…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
-    "Help request: task call 685-261217100637 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "done",
-   "shown_stage": "Confirmation",
-   "status": "Done, not verified",
    "late": false
   },
   {
@@ -11370,7 +11334,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Next up",
+   "status": "Delayed",
    "late": false
   }
  ],
@@ -11523,6 +11487,21 @@
     "reopened": 0
    },
    {
+    "type": "usage-stopped",
+    "label": "A task call Claude's usage or rate limit stopped mid-call",
+    "step": "dispatch",
+    "role": "project-manager",
+    "total": 4,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "TaskCall": 4
+    },
+    "logic": "TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
     "type": "bad-draft",
     "label": "A draft sent back (other)",
     "step": "draft",
@@ -11578,21 +11557,6 @@
      "state": "building",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-889"
     },
-    "reopened": 0
-   },
-   {
-    "type": "usage-stopped",
-    "label": "A task call Claude's usage or rate limit stopped mid-call",
-    "step": "dispatch",
-    "role": "project-manager",
-    "total": 3,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "TaskCall": 3
-    },
-    "logic": "TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns",
-    "ticket": null,
     "reopened": 0
    },
    {
@@ -11698,7 +11662,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 153,
+   "TaskCall": 154,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11825,6 +11789,12 @@
    "count": 396,
    "last_day": [
     {
+     "record": 33929,
+     "ticket": 755,
+     "kind": "outcome",
+     "words": "Task call 755-261217211507: failed · the machinery: usage-stopped (Claude's usage or rate limit stopped the session bef…"
+    },
+    {
      "record": 33862,
      "ticket": 2067,
      "kind": "outcome",
@@ -11937,12 +11907,6 @@
      "ticket": 2067,
      "kind": "incident",
      "words": "0182: ticket #2067 · task #2067 · 2026-12-17 19:53 UTC · A fetched batch answer (Dec 17, 19:45 UTC) not applied: no fil…"
-    },
-    {
-     "record": 33283,
-     "ticket": 2067,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): tools/page-audit/send.py was not given, so its refusal of a \"more\" the …"
     }
    ]
   },
@@ -11954,10 +11918,10 @@
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "session-rule (4): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
+   "usage-stopped (4): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
-   "usage-stopped (3): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
    "wrong-stage (3): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
   ]
@@ -11974,10 +11938,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16767,
+   "agent": 16771,
    "escalation": 206,
    "substitution": 630,
-   "person": 2558,
+   "person": 2575,
    "governance": 203
   },
   "agent_share": 0.953,
@@ -12088,10 +12052,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3458,
+    "agent": 3462,
     "escalation": 97,
     "substitution": 88,
-    "person": 1920,
+    "person": 1937,
     "governance": 47
    }
   ],
@@ -12165,7 +12129,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 797,
+    "person": 800,
     "governance": 20
    },
    {
@@ -12202,10 +12166,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14153,
+    "agent": 14157,
     "escalation": 132,
     "substitution": 418,
-    "person": 970,
+    "person": 981,
     "governance": 111
    },
    {
@@ -12213,7 +12177,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 80,
-    "person": 309,
+    "person": 312,
     "governance": 25
    },
    {
@@ -13077,7 +13041,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 743,
+    "person": 746,
     "governance": 10
    },
    {
@@ -13110,10 +13074,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2356,
+    "agent": 2360,
     "escalation": 80,
     "substitution": 63,
-    "person": 635,
+    "person": 646,
     "governance": 24
    },
    {
@@ -13122,7 +13086,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 12,
-    "person": 229,
+    "person": 232,
     "governance": 3
    },
    {
@@ -13393,6 +13357,6 @@
   "implementation": 0,
   "confirmation": 69,
   "stuck": 40,
-  "done": 990
+  "done": 977
  }
 }
