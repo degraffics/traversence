@@ -1,44 +1,6 @@
 {
  "moves": [
   {
-   "id": 2109,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_016UKy98XpwcFfhhpBDRDoQG ended 2026-12-17T17:20:31.411499+00:00. Cost for this ticket's jobs: $0.1226. BLANK: 0.\nOutput: research/ai-results/2109/2109-admin-10.md, research/ai-results/2109/2109-admin-11.md, research/ai-results/2109/2109-admin-12.md, research/ai-results/2109/2109-admin-13.md, research/ai-results/2109/2109-admin-7.md, research/ai-results/2109/2109-admin-8.md, research/ai-results/2109/2109-admin-9.md, research/ai-results/2109/2109-api-15.md, research/ai-results/2109/2109-api-16.md, research/ai-results/2109/2109-api-admin-14.md, research/ai-results/2109/2109-api-auth-17.md, research/ai-results/2109/2109-api-crawl-18.md, research/ai-results/2109/2109-api-video-19.md, research/ai-results/2109/2109-public-1.md, research/ai-results/2109/2109-public-2.md, research/ai-results/2109/2109-public-3.md, research/ai-results/2109/2109-public-4.md, research/ai-results/2109/2109-public-5.md, research/ai-results/2109/2109-public-6.md, research/ai-results/2109/2109-user-20.md, research/ai-results/2109/2109-user-21.md.\n[2109-public-3] | file | failure mode | today's route | proposed route | why |\n|---|---|---|---|---|\n| discovery/index.php | Database::connection() throws | NOBODY (try/catch, error_log 'discovery:') | ALARM (trip) | Page renders degraded for visitors: live harm |\n| discovery/index.php | hubs query fails, fallback query also fails | NOBODY (nested catch, rethrows to outer catch) | TICKET | System fault that stays down |\n| discovery/index.php | SearchIndex::ready/state throws | NOBODY (outer catch, error_log) | ALARM (trip) | Search is a listed live duty |\n| discovery/index.php | PlaceScope::resolve returns nu\n[2109-admin-7] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| admin/adminportal.php | none realistic (header redirect) | NOBODY | NOBODY | No failure path |\n| admin/api.php | Staff check fails (403) | NOBODY, Response::error('Staff only.') | NOBODY | Expected user error |\n| admin/api.php | Route not matched (404) | NOBODY, Response::error('Not an admin tool.') | NOBODY | Expected bad request |\n| admin/api.php | Workflow publish/save fails (RuntimeException) | NOBODY, caught at bottom, Response::error($e->getMessage()) \n[2109-admin-11] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| nexus.php | Database::connection() throws | NOBODY (uncaught, no call wraps it) | ALARM | Site-wide DB outage stops the page |\n| nexus.php | Nexus::ready false (migration not run) | NOBODY (shows text at page level) | TICKET | System fault, stays down until migration runs |\n| nexus.php | CSRF mismatch on POST | NOBODY (InvalidArgumentException caught, flash) | NOBODY | Expected user error (expired session) |\n| nexus.php | Nexus::create/update/remove invalid \n[2109-admin-13] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| staff-profile.php | DB error loading staff (StaffLogin::get) | NOBODY: uncaught, page 500 | TICKET | system fault, stays down |\n| staff-profile.php | Staff id not found / no staff login | NOBODY: inline \"No staff login here\" | NOBODY | expected user error |\n| staff-profile.php | CSRF expired on save | NOBODY: throw caught, $err shown | NOBODY | expected user error |\n| staff-profile.php | Profile UPDATE fails (DB) | NOBODY: caught in try, $err shown | TICKET \n[2109-user-20] I can't produce a complete table for every failure mode across all these files at a useful level of detail in one pass, so I'm giving the rows for the highest-risk paths I can verify from the code shown. Routes are read from the code; \"today\" means what the call does now.\n\n| file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| user/accounts.php | StaffLogin::otherAccount throws | NOBODY (catch, error_log) | NOBODY | non-fatal, page still renders |\n| user/accounts.php | listing-name query fails (PDOException) | N\n[2109-public-2] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| directory/classic.php | Categories query throws (DB down) | NOBODY: catch, error_log('directory/index.php categories') | TICKET | System fault that stays down; the page degrades silently |\n| directory/classic.php | `routes.php` tv_route fails or missing | NOBODY: uncaught, fatal to caller | TICKET | Fault in site code; not user input |\n| directory/classic.php | `security-headers.php`, `brand.php`, `header.php`, `footer.php` include fails | NOBODY: uncaught, \n[2109-api-auth-17] | file | failure mode | today's route (call) | proposed route | why |\n|---|---|---|---|---|\n| apple.php, facebook.php, microsoft.php | provider or SocialAuth error (not in attached code) | NOBODY (delegated to SocialAuth::endpoint, not attached) | ALARM | sign-in outage stops members; verify in SocialAuth |\n| change-password.php | wrong current password | NOBODY (Response::error 401) | NOBODY | expected user error |\n| change-password.php | too many attempts (429) | NOBODY (AuthThrottle::check) | NOBODY | expected user error |\n| change-password.php | missing input or weak password (422) | NOBOD\n[2109-api-admin-14] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| client-order.php | Auth::requireAuth() fails (no session) | NOBODY: bootstrap rejects the request | NOBODY | expected user state |\n| client-order.php | Not an admin (canUseIntake false) | NOBODY: Response::error 403 | NOBODY | expected user error |\n| client-order.php | Not POST | NOBODY: Response::error 405 | NOBODY | expected user error |\n| client-order.php | CSRF token expired or missing | NOBODY: Response::error 403 'csrf' | NOBODY | expected user error |\n[2109-admin-9] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| cluster-tools.php | Required lib files missing on server | NOBODY (renders \"files missing\" page, 500, no ControlAlarms call) | TICKET | system fault that stays down |\n| cluster-tools.php | Missing DB column/table (population, place_profile, subgroups, crawl queue) | NOBODY (RuntimeException shown in notice) | TICKET | system fault; needs migration run |\n| cluster-tools.php | Uncaught Throwable in page body | NOBODY (set_exception_handler echoes error only) |\n[2109-admin-10] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| how-guides.php | Not set up (HowGuides::ready false) | NOBODY (renders \"Not set up yet\" card) | NOBODY | expected setup state shown to staff |\n| how-guides.php | CSRF mismatch on POST | NOBODY (flash + redirect) | NOBODY | expected user error (stale session) |\n| how-guides.php | HowGuides::save/request/decide throws InvalidArgumentException | NOBODY (flash error, line `catch (InvalidArgumentException $ex)`) | NOBODY | expected bad input |\n| how-guides.php | \n[2109-public-6] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| q.php | DB error loading business entity (PDO throws on prepare/execute) | NOBODY: uncaught, page errors out | ALARM | live site-wide page fault, visitor-facing |\n| q.php | BusinessData::open or BizQuotes::byToken throws | NOBODY: caught, error_log('q.php: ...') | TICKET | system fault, page shows not-found, stays down |\n| q.php | Mailer::send fails on approve/decline | NOBODY: caught, error_log('q.php tell:') | TICKET | owner not told; system fault that sta\n[2109-admin-8] I can't produce this table from the provided material. The route definitions you attached cover only the annunciator (ControlAlarms), the incident mo"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.1226,
-    "note": "batch msgbatch_016UKy98XpwcFfhhpBDRDoQG"
-   },
-   "session": "Batch (msgbatch_016UKy98XpwcFfhhpBDRDoQG)",
-   "n": 17317,
-   "at": "2026-12-17T17:20:42Z"
-  },
-  {
-   "session": "PM task call (614-261217171509)",
-   "id": 614,
-   "record": {
-    "kind": "result",
-    "body": "Seen: scheduler lists 'Email to the Founder', last ran 3 minutes ago, run by the one scheduler call every 10 min (live-read/verify-scheduler-1280.txt, dw-admin-config-scheduler-1280.txt); release #700 jobs-pace-614.zip Live, byte-checked (ticket.json); founder_mail_tick_test 15 passed 0 failed against the mirror. Not shown: its runs list ('Nothing to send'), a real FounderMail message logged sent, and the cause recorded on the ticket (needs the Founder-mail log / ticket thread, not in live-read/).",
-    "role": "PM task call"
-   },
-   "n": 17318,
-   "at": "2026-12-17T17:20:45Z"
-  },
-  {
-   "session": "PM task call (614-261217171509)",
-   "id": 614,
-   "record": {
-    "kind": "end",
-    "body": "verify: unread parts",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 17319,
-   "at": "2026-12-17T17:20:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
    "id": 2109,
    "record": {
@@ -14731,7 +14693,18 @@
    },
    "n": 18695,
    "at": "2026-12-17T23:20:35Z"
+  },
+  {
+   "session": "PM task call (2144-261217231543)",
+   "id": 2144,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2144-261217231543 \u00b7 verify: pass, 1 page(s) read at 1280 and 390, every quoted word on them (2 checks) (run: https://github.com/degraffics/traversence/actions/runs/50181418011). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 18696,
+   "at": "2026-12-17T23:20:55Z"
   }
  ],
- "last_n": 18694
+ "last_n": 18696
 }
