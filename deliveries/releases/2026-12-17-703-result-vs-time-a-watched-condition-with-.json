@@ -6,27 +6,29 @@
     "zip": "expected-time-2067-5.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 17:16:43",
     "staged_at": "2026-12-17 17:16:45",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 17:21:11",
+    "live_at": "2026-12-17 17:21:11",
     "files": {
         "app/lib/ExpectedTime.php": {
             "sha": "337cfcab76349b52800baea0649133eda21b86f8b65a5b3e7ddbbd549d0199aa",
             "size": 36622,
-            "live_was": "3371870ef7b10ad47c473c221a6dde087904e9242d14d0dc00dce9db998fc4c6"
+            "live_was": "3371870ef7b10ad47c473c221a6dde087904e9242d14d0dc00dce9db998fc4c6",
+            "existed": true,
+            "old_sha": "3371870ef7b10ad47c473c221a6dde087904e9242d14d0dc00dce9db998fc4c6"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T17:16:45+00:00",
+        "where": "live",
+        "at": "2026-12-17T17:21:15+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,7 +38,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -71,6 +73,36 @@
             "at": "2026-12-17T17:16:45+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T17:16:47+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T17:19:53+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 17:16 UTC: https://github.com/degraffics/traversence/actions/runs/50111684643."
+        },
+        {
+            "at": "2026-12-17T17:21:11+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T17:21:11+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T17:21:11+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T17:21:14+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
