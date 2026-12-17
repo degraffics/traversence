@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T02:48:19.076Z",
+ "at": "2026-12-17T02:56:47.991Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6218,9 +6218,11 @@
    "stage": "confirmation",
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
-   "session": "PM task call (722-261217024753)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 3,
@@ -12410,13 +12412,13 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "wq2061-r2a.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "",
-   "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
-   "returned": "",
+   "session": "Builder (session_01CXLi5kNCKFPzUS7ktx7zmh)",
+   "returned": "Returned to the queue Dec 17, 02:49 UTC: Builder (session_01CXLi5mHsPUzcdarjQA4yA8) was silent on it.",
    "help": [
     "Help request: task call 2061-261217022314 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -12450,35 +12452,6 @@
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2063,
-   "at_utc": "2026-12-17T02:37:23Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
-   "was": "task",
-   "why": "The deciding PM's deliver run (asked at 02:37 UTC: a step of pm-run 49958911161) ended and the same work waits, unchanged: #3, #4, #6, #8, #14, #15, #16, #19, #21, #28, #41, #43, #46, #48, #85, #86, #87, #106, #107, #137 and 177 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
@@ -12944,8 +12917,26 @@
    }
   ],
   "untyped": {
-   "count": 176,
+   "count": 179,
    "last_day": [
+    {
+     "record": 27131,
+     "ticket": 722,
+     "kind": "incident",
+     "words": "0182: PM task call (722-261217024753) · task #722 · 2026-12-17 02:53 UTC · its check failed or it gave no verdict: The …"
+    },
+    {
+     "record": 27130,
+     "ticket": 722,
+     "kind": "outcome",
+     "words": "Task call 722-261217024753: failed · The code is live (release #640, byte-checked), but no test proves each case, and n…"
+    },
+    {
+     "record": 27123,
+     "ticket": 2061,
+     "kind": "incident",
+     "words": "R6: Builder (session_01CXLi5mHsPUzcdarjQA4yA8) · task #2061 · 2026-12-17 02:49 UTC · claim held after the session ended…"
+    },
     {
      "record": 27100,
      "ticket": 214,
@@ -13047,24 +13038,6 @@
      "ticket": 1010,
      "kind": "incident",
      "words": "0182: ticket #1010 · task #1010 · 2026-12-17 00:15 UTC · No activity for 7.8 hours at Building (Priority 2: its stall t…"
-    },
-    {
-     "record": 26833,
-     "ticket": 998,
-     "kind": "incident",
-     "words": "0182: ticket #998 · task #998 · 2026-12-17 00:15 UTC · No activity for 7.8 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 26832,
-     "ticket": 997,
-     "kind": "incident",
-     "words": "0182: ticket #997 · task #997 · 2026-12-17 00:15 UTC · No activity for 7.8 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 26831,
-     "ticket": 367,
-     "kind": "incident",
-     "words": "0182: ticket #367 · task #367 · 2026-12-17 00:15 UTC · No activity for 7.8 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -13094,10 +13067,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13419,
+   "agent": 13423,
    "escalation": 117,
    "substitution": 542,
-   "person": 800,
+   "person": 802,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13208,10 +13181,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 110,
+    "agent": 114,
     "escalation": 8,
     "substitution": 0,
-    "person": 162,
+    "person": 164,
     "governance": 8
    }
   ],
@@ -13277,7 +13250,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 111,
+    "person": 113,
     "governance": 16
    },
    {
@@ -13314,7 +13287,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11863,
+    "agent": 11866,
     "escalation": 52,
     "substitution": 355,
     "person": 389,
@@ -13370,7 +13343,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 52,
+    "agent": 53,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14138,7 +14111,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 57,
+    "person": 59,
     "governance": 6
    },
    {
@@ -14162,7 +14135,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 66,
+    "agent": 69,
     "escalation": 0,
     "substitution": 0,
     "person": 55,
@@ -14207,7 +14180,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 31,
+    "agent": 32,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
