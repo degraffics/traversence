@@ -6176,6 +6176,17 @@
    "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/Mailboxes.php, app/scripts/mail_sync.php",
    "n": 14685,
    "at": "2026-12-17T04:11:38Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49973246901, plan 000)",
+   "id": 1510,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'mail_sync' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
+    "role": "project-manager"
+   },
+   "n": 14686,
+   "at": "2026-12-17T04:11:40Z"
   }
  ],
  "last_n": 14636
