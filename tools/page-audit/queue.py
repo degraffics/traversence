@@ -50,6 +50,11 @@ No release per move. New work is a ticket first.
                                                                         # decision, why_you, boundary, a_text, a_pros, a_cons, b_text, b_pros,
                                                                         # b_cons, recommend (a|b), delay_impact, cost
     python3 tools/page-audit/queue.py brief   <id> send                 # sent to the Founder: refused until every required field is filled
+    python3 tools/page-audit/queue.py brief   <id> answer a|b|o --note "<the Founder's exact words>"
+                                                                        # #2067 r2k: his answer given in a session, relayed: the site applies
+                                                                        # it through the Decide button's own GaugeTasks::answer (decided, its
+                                                                        # precedent ticket, the held work back to the PM), as "Jason (relayed
+                                                                        # by <session>)"; refused unless a Resolution waits with its brief sent
     python3 tools/page-audit/queue.py hold    <id> --note "why"         # parked (On hold), not withdrawn: never in Needs Founder, never dispatched
     python3 tools/page-audit/queue.py unhold  <id> [--note "why"]       # back to the stage it was parked from
     python3 tools/page-audit/queue.py plan    <id> --scope "app/lib/X.php, website/y.php" [--brief "…"]
@@ -290,10 +295,13 @@ def move_of(a):
     elif a.cmd == 'brief':
         if a.arg == 'send':
             m['brief'] = {'send': True}
+        elif a.arg == 'answer':   # #2067 r2k: the Founder's answer, relayed by the session he gave it in
+            m['brief'] = {'answer': brief_answer(a, m.get('id'), os.getcwd() if a.local else None)}
         elif a.arg in BRIEF and (a.note or '').strip():
             m['brief'] = {'fields': {a.arg: a.note[:4000]}}
         else:
-            raise SystemExit('A brief move is brief <id> <field> --note "…" (fields: %s), or brief <id> send.' % ', '.join(BRIEF))
+            raise SystemExit('A brief move is brief <id> <field> --note "…" (fields: %s), brief <id> send, or brief <id> answer a|b|o '
+                             '--note "<the Founder\'s exact words>".' % ', '.join(BRIEF))
         a.note = ''
     elif a.cmd == 'plan':   # its scope and build brief (CEO move 1190): what DraftCheck needs to draft it
         if a.scope is None and a.brief is None:
@@ -405,6 +413,40 @@ def dw_check(text, live_only=None, adds=None, docs=None):
     why = donewhen.plan_problem(text)
     if why:
         raise SystemExit('Refused: ' + why + '.')
+
+
+def brief_answer(a, tid, docs=None):
+    """#2067 r2k (Jason, 2026-12-17, #201 move 16304: "Even if I answer here in the session the ticket would still function the same
+    from either place"): the Founder's answer to a sent brief, relayed by the session he answered in. The site applies it through the
+    same GaugeTasks::answer as the Decide button (answerRelayed: who "Jason (relayed by <session>)", his words quoted), so the stage,
+    precedent ticket, History and the PM's pickup are the button's. Refused here unless it names a, b or o with his exact words and
+    the site's list shows a Resolution waiting for the Founder (its brief sent); the site checks again when it applies it."""
+    import ticket as ticket_rule
+    ans = (getattr(a, 'arg2', None) or '').strip().lower()
+    words = (a.note or '').strip()
+    if ans not in ('a', 'b', 'o'):
+        raise SystemExit('brief <id> answer a|b|o --note "<the Founder\'s exact words>": a is option A, b option B, o his own words.')
+    if not words:
+        raise SystemExit('Quote the Founder\'s exact words with --note: a relayed answer carries them (they become the precedent).')
+    docs = docs or ticket_rule.DOCS
+    r = ticket_rule.listed(docs).get(int(tid or 0)) if tid else None
+    if not r:
+        raise SystemExit('Refused: #%s isn\'t on the site\'s list as a Resolution waiting for the Founder (its brief sent); '
+                         'name its number (#%s).' % (tid or a.what, '<id>'))
+    if r.get('ticket') != 'resolution':
+        raise SystemExit('Refused: #%s is a %s ticket: only a Resolution (a Founder ruling\'s brief) takes his answer.' % (tid, r.get('ticket') or 'work'))
+    if r.get('stage') == 'brief' and not brief_sent(int(tid), docs):
+        raise SystemExit('Refused: #%s\'s brief isn\'t sent yet (at Brief): send it first (brief %s send), then record his answer.' % (tid, tid))
+    if r.get('stage') not in ('brief', 'waiting'):
+        raise SystemExit('Refused: #%s is at %s, not waiting for the Founder: a correction after it is decided is his own, on the page.' % (tid, r.get('stage') or 'no stage'))
+    return {'ans': ans, 'words': words[:4000]}
+
+
+def brief_sent(tid, docs=None):
+    """A "brief <id> send" move on main for the ticket (the site's list can lag the send by up to its next export)."""
+    import ticket as ticket_rule
+    d = ticket_rule._load(docs or ticket_rule.DOCS, REL) or {}
+    return any(isinstance(m, dict) and m.get('id') == tid and isinstance(m.get('brief'), dict) and m['brief'].get('send') for m in d.get('moves', []))
 
 
 def open_work(a, docs=None):
@@ -624,6 +666,7 @@ def main(argv=None):
     p.add_argument('--ref', action='append')
     p.add_argument('id', nargs='?')
     p.add_argument('arg', nargs='?')
+    p.add_argument('arg2', nargs='?', help='brief <id> answer a|b|o: the Founder\'s answer (#2067 r2k)')
     for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link', '--scope'):
         p.add_argument(f)
     p.add_argument('--priority', choices=LEVELS)

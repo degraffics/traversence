@@ -134,6 +134,27 @@ def stale_ids(q, triaged, now, hours=STALE_HOURS):
     return out
 
 
+FOUNDER_ANSWERED = 'The Founder answered its Decision Brief, task #'   # GaugeTasks::FOUNDER_ANSWERED / DecidingPm::FOUNDER_ANSWERED (#2067 r2k)
+
+
+def answered_ids(q, latest):
+    """#2067 r2k (Jason, 2026-12-17, #201 move 16304: "I address the brief and the ticket moves on"): {id: why} of the open tickets whose
+    latest verdict is tier5 and whose Decision Brief the Founder has since answered (the site's record on the held ticket, from the Decide
+    button or a session relaying his words: one GaugeTasks::answer). Each is triaged again with his answer, on that event (the site's
+    DecidingPm::work() counts it as triage work), never left waiting on a ruling already given."""
+    out = {}
+    for t in q.get('tickets', []):
+        i = int(t.get('id') or 0)
+        if i <= 0 or i == TICKET or latest.get(i) != 'tier5':
+            continue
+        hs = [str(h[-1] if isinstance(h, (list, tuple)) else h) for h in (t.get('history') or []) if h]
+        v = max((k for k, h in enumerate(hs) if VERDICT_LINE in h), default=-1)
+        a = max((k for k, h in enumerate(hs) if FOUNDER_ANSWERED in h), default=-1)
+        if a > v:
+            out[i] = 'the Founder answered its Decision Brief since its Tier 5 verdict: ' + short(hs[a].split(FOUNDER_ANSWERED, 1)[-1], 500)
+    return out
+
+
 def latest_verdicts(done_dir):
     """{id: its latest verdict} over the committed runs (oldest run first)."""
     out = {}
@@ -199,6 +220,9 @@ A ticket with "retriage" had a verdict over 24 h ago (its "PM triage (#2035): â€
 has moved on it since: decide again from what is true now, not by repeating the old verdict. The site's apply keeps a ticket open that has a
 release in flight (Implementation or Confirmation), is Critical, or is a Resolution waiting for Jason, so a close or merge on such a ticket is
 not carried out: give it "do" (finish or verify it) or "tier5", never close or merge it.
+A ticket whose "retriage" starts "the Founder answered its Decision Brief" had a Tier 5 verdict and the Founder has ruled (#2067 r2k): his
+answer is the ruling, quoted there. Decide again carrying it out (do, with the scope his answer sets, or close if he said not to), never
+"tier5" on the same question again.
 
 Write {verdicts_path} as JSON, exactly:
 {{"batch": "{os.path.basename(batch_path)}", "tickets": [
@@ -1433,6 +1457,7 @@ def main(argv=None):
         os.makedirs(a.out, exist_ok=True)
         skip = triaged_ids(a.done)
         st = stale_ids(q, {i: v for i, v in latest_verdicts(a.done).items() if i in skip}, now_utc(a.now), a.stale_hours) if a.stale_hours > 0 else {}
+        st.update(answered_ids(q, {i: v for i, v in latest_verdicts(a.done).items() if i in skip}))   # #2067 r2k: released by the Founder's answer
         for t in q.get('tickets', []):
             if int(t.get('id') or 0) in st:
                 t['retriage'] = st[int(t['id'])]
