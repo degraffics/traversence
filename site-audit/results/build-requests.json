@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T14:25:17.713Z",
+ "at": "2026-12-17T14:27:48.650Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2926,7 +2926,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged); two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log; tests for Releases::agentGate/autoPublish pass N of N",
-   "session": "",
+   "session": "PM task call (149-261217142606)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -10343,7 +10343,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "PM task call (2090-261217141639)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10585,6 +10585,42 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2107,
+   "at_utc": "2026-12-17T14:27:18Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
+   "what": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
+   "was": "task",
+   "why": "Verify call 2090-261217141639 on #2090 (https://github.com/degraffics/traversence/actions/runs/50073522370) read the live site twice and still couldn't judge: part 3's live text comparison couldn't be run here (the live read can't be started from this job); parts 1, 2 and 4 are shown true. (cost $0.18) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) · run: https://github.com/degraffics/tra.",
+   "source": "TaskCall #2067 r2j",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2107 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -10619,11 +10655,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 14,
-    "new_since_last_audit": 14,
+    "total": 15,
+    "new_since_last_audit": 15,
     "trend": "new",
     "by": {
-     "TaskCall": 5,
+     "TaskCall": 6,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -10909,7 +10945,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 134,
+   "TaskCall": 135,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11031,8 +11067,14 @@
    }
   ],
   "untyped": {
-   "count": 389,
+   "count": 390,
    "last_day": [
+    {
+     "record": 31538,
+     "ticket": 2090,
+     "kind": "outcome",
+     "words": "Task call 2090-261217141639: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
     {
      "record": 31496,
      "ticket": 1010,
@@ -11146,18 +11188,12 @@
      "ticket": 220,
      "kind": "incident",
      "words": "0182: PM task call (220-261217133026) · task #220 · 2026-12-17 13:38 UTC · its check failed or it gave no verdict: no a…"
-    },
-    {
-     "record": 30615,
-     "ticket": 14,
-     "kind": "incident",
-     "words": "0182: PM task call (14-261217133006) · task #14 · 2026-12-17 13:36 UTC · its check failed or it gave no verdict: no ans…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (14): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (15): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (5): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
@@ -11182,10 +11218,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15483,
+   "agent": 15488,
    "escalation": 148,
    "substitution": 604,
-   "person": 1989,
+   "person": 1996,
    "governance": 186
   },
   "agent_share": 0.954,
@@ -11296,10 +11332,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2174,
+    "agent": 2179,
     "escalation": 39,
     "substitution": 62,
-    "person": 1351,
+    "person": 1358,
     "governance": 30
    }
   ],
@@ -11365,7 +11401,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 5,
-    "person": 45,
+    "person": 47,
     "governance": 0
    },
    {
@@ -11373,7 +11409,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 578,
+    "person": 579,
     "governance": 20
    },
    {
@@ -11410,10 +11446,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13407,
+    "agent": 13411,
     "escalation": 74,
     "substitution": 398,
-    "person": 704,
+    "person": 705,
     "governance": 99
    },
    {
@@ -11453,7 +11489,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 24,
-    "person": 103,
+    "person": 106,
     "governance": 5
    },
    {
@@ -11490,7 +11526,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 305,
+    "agent": 306,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12267,7 +12303,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 2,
-    "person": 36,
+    "person": 38,
     "governance": 0
    },
    {
@@ -12276,7 +12312,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 524,
+    "person": 525,
     "governance": 10
    },
    {
@@ -12309,10 +12345,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1610,
+    "agent": 1614,
     "escalation": 22,
     "substitution": 43,
-    "person": 370,
+    "person": 371,
     "governance": 12
    },
    {
@@ -12348,7 +12384,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 4,
-    "person": 56,
+    "person": 59,
     "governance": 2
    },
    {
@@ -12381,7 +12417,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 284,
+    "agent": 285,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
