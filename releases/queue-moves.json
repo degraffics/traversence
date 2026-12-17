@@ -4,17 +4,6 @@
    "session": "PM task call (2032-261217134543)",
    "id": 2032,
    "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: do not re-take, replan or close; name the event it waits on. Checked: release #607 (batch-lane-2032.zip) is Live 16:26 UTC 2026-12-16, byte-checked (deliveries log; commit 6bca37f89), and the Verifier's result (queue-moves.json, 2032, 2026-12-16 18:59) found the lane on the live mirror (UsageMeter::BATCH_KINDS, TaskCall viaBatch/BATCH_LANE/batchLost, QueueDispatch::lostCalls) and e2e_chain_test 'flow 2032' passing; the one open piece is the Done when's real hold: it 'waits on: a real usage hold'. So its Confirm waits on the event 'UsageMeter::hold is next set on live and a PM/ADR-check step is sent by Batch and applied, apply/verify Delayed with the reset time' (a watched condition, decisions/0183 \u00a77), not on a timer; the Project Manager confirms on that evidence. R5 link already set: Jason's ruling of 2026-12-10, #628 move 1990 (3), agents process any ticket under their role. Real money keeps its person's check (R29); Batch spend stays inside the $50 a month (decisions/0180, 0183 \u00a74.4).",
-    "role": "PM task call"
-   },
-   "n": 16858,
-   "at": "2026-12-17T13:53:26Z"
-  },
-  {
-   "session": "PM task call (2032-261217134543)",
-   "id": 2032,
-   "record": {
     "kind": "result",
     "body": "Answer recorded: name the event (next real usage hold); no files changed.",
     "role": "PM task call"
@@ -12707,7 +12696,18 @@
    },
    "n": 18036,
    "at": "2026-12-17T19:53:26Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50142979010)",
+   "id": 1209,
+   "record": {
+    "kind": "decision",
+    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
+    "role": "project-manager"
+   },
+   "n": 18037,
+   "at": "2026-12-17T19:53:28Z"
   }
  ],
- "last_n": 18035
+ "last_n": 18037
 }
