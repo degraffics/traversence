@@ -142,6 +142,16 @@ class Land(unittest.TestCase):
         ok, line = land.land('v21.zip', gh, self.job)
         self.assertTrue(ok, line); self.assertEqual(gh.opened, ['claude/task-21'])
 
+    def test_committed_before_a_workflow_change_on_main_is_pushed_on_mains_tip(self):
+        # #2067: the zip's branch carries main's older pm-run.yml; pushed as it is, GitHub refuses the App
+        ToolsOnly.app_origin(self)
+        self.branch()
+        self.main_moves({'.github/workflows/pm-run.yml': 'v: 2\n'})
+        gh = FakeGH(self.origin, '')
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line); self.assertEqual(gh.opened, ['claude/task-21'])
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:.github/workflows/pm-run.yml'), 'v: 2')
+
     def test_actions_may_not_open_prs_so_it_is_pushed_to_main(self):
         # #1136 r5, call 51-261211215001: "GitHub Actions is not permitted to create or approve pull requests"; main moved meanwhile
         self.branch(); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
@@ -279,6 +289,53 @@ class ToolsOnly(unittest.TestCase):
         write(self.seed, 'tools/pm-task/x.py', 'print(2)\n'); commit(self.seed, 'main moves'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
         ok, line, found = land.land_branch(self.CALL, self.gh(), self.job)
         self.assertFalse(ok); self.assertIn('does not merge with main', line); self.assertFalse(land.in_main(tip, self.job))
+
+    # #2067: GitHub refuses the App a ref whose workflow files differ from main's ("refusing to allow a GitHub App to create or update
+    # workflow ... without `workflows` permission"): pm-run 49994301902's #201 branch was made before main changed pm-run.yml
+    APP_HOOK = ('#!/bin/sh\nwhile read old new ref; do\n  [ "$ref" = refs/heads/main ] && continue\n'
+                '  [ -n "$(git diff --name-only refs/heads/main $new -- .github/workflows)" ] || continue\n'
+                '  echo "refusing to allow a GitHub App to create or update workflow \\`.github/workflows/pm-run.yml\\` without \\`workflows\\` permission" >&2; exit 1\n'
+                'done\n')
+
+    def app_origin(self):
+        write(self.seed, '.github/workflows/pm-run.yml', 'v: 1\n'); commit(self.seed, 'wf v1'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        sh(self.job, 'git', 'pull', '-q', 'origin', 'main')
+        hook = os.path.join(self.origin, 'hooks', 'pre-receive')
+        with open(hook, 'w') as f:
+            f.write(ToolsOnly.APP_HOOK)
+        os.chmod(hook, 0o755)
+
+    def test_a_workflow_changed_on_main_mid_run_lands_on_mains_tip(self):
+        self.app_origin()
+        self.work({'tools/pm-task/x.py': 'print(1)\n'})
+        write(self.seed, '.github/workflows/pm-run.yml', 'v: 2\n'); commit(self.seed, 'wf v2 mid-run'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        # the old way (the branch pushed as it is) is refused exactly as on GitHub
+        p = subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:refs/heads/probe'], cwd=self.job, capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0); self.assertIn('refusing to allow a GitHub App', p.stderr)
+        gh = self.gh()
+        ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        self.assertTrue(ok, line); self.assertTrue(found)
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:tools/pm-task/x.py'), 'print(1)')
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:.github/workflows/pm-run.yml'), 'v: 2')   # main's, never put back
+        sha = land.landed_line('pm-task-' + self.CALL, line).split('(')[1].split(',')[0]
+        self.assertTrue(land.in_main(sha, self.job))
+
+    def test_a_workflow_changed_on_main_with_no_pr_merges_directly(self):
+        self.app_origin()
+        self.work({'tools/pm-task/x.py': 'print(1)\n'})
+        write(self.seed, '.github/workflows/pm-run.yml', 'v: 2\n'); commit(self.seed, 'wf v2 mid-run'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        gh = self.gh(); gh.open_pr = lambda *a: (False, {'message': 'GitHub Actions is not permitted to create or approve pull requests.'})
+        ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        self.assertTrue(ok, line); self.assertIn('merged directly', line)
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:.github/workflows/pm-run.yml'), 'v: 2')
+
+    def test_the_branchs_own_workflow_change_is_refused_with_why(self):
+        self.app_origin()
+        tip = self.work({'tools/pm-task/x.py': 'print(1)\n', '.github/workflows/pm-run.yml': 'v: mine\n'})
+        gh = self.gh()
+        ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        self.assertFalse(ok); self.assertTrue(found); self.assertIn('may not push a workflow file', line); self.assertNotIn('`', line)
+        self.assertEqual(gh.opened, []); self.assertFalse(land.in_main(tip, self.job))
 
     def test_pure(self):
         self.assertEqual(land.call_branch('1032-261211160000'), 'pm-task-1032-261211160000')
