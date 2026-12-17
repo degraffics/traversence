@@ -6,7 +6,7 @@
     "zip": "queue-cleanup-2030-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -24,9 +24,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T20:16:59+00:00",
+        "at": "2026-12-17T20:21:23+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -42,9 +42,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "2 problems: Done when: what the ticket asked for: no ticket says 'Paused for Proving set' while releases/proving-set.json is empty: \"Paused for Proving set\" isn't on the page (executive, /admin/config/releases, desktop) · https://github.com/degraffics/traversence/actions/runs/50148115441"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 2 problems: Done when: what the ticket asked for: no ticket says 'Paused for Proving set' while releases/proving-set.json is empty: \"Paused for Proving set\" isn't on the page (executive, /admin/config/releases, desktop) · https://github.com/degraffics/traversence/actions/runs/50148115441"
     },
     "log": [
         {
@@ -71,6 +76,26 @@
             "at": "2026-12-17T20:16:59+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T20:17:01+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T20:18:16+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 20:17 UTC: https://github.com/degraffics/traversence/actions/runs/50148115441."
+        },
+        {
+            "at": "2026-12-17T20:21:23+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: no ticket says 'Paused for Proving set' while releases/proving-set.json is empty: \"Paused for Proving set\" isn't on the page (executive, /admin/config/releases, desktop)"
+        },
+        {
+            "at": "2026-12-17T20:21:23+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: no ticket says 'Paused for Proving set' while releases/proving-set.json is empty: \"Paused for Proving set\" isn't on the page (/admin/config/releases, desktop); no ticket says 'Paused for Proving set' while releases/proving-set.json is empty: \"Paused for Proving set\" isn't on the page (/admin/config/releases, phone) (the report: https://github.com/degraffics/trav. Nothing on the live site changed; task #2030 goes back to its agent for a fixed build (1 file back to live's copy on staging)."
         }
     ]
 }
