@@ -15038,6 +15038,17 @@
    },
    "n": 17523,
    "at": "2026-12-17T18:16:28Z"
+  },
+  {
+   "session": "PM task call (2090-261217181505)",
+   "id": 2090,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: re-take verify, don't replan or split. Already set: #2090's build is live (release #692/#695/#702, byte-checked; handoffs/2090-report/handoff.md 'How it ended'); report-test, report-numbers-test, report-founder-late-2090 and test_queue_report.py pass; Done when (1) is read on live (live-read dw-admin-config-control-1280). The only gap is evidence for (2)-(4): the Report body loads lazily so the page read lacks it, and queue.py report gets 403 from a session. The event it waits on: a .github/workflows/live-read.yml run with read=report (curls /api/report.php?format=text with the audit token, prints between REPORT BEGIN/END, no browser; workflow line 47-60), whose text is compared with queue.py report and the live records the same minute. The Project Manager dispatches that run, then re-takes verify against its artifact, not the page read. No new rule or money involved (R29 n/a); the R5 link is set by Jason 2026-12-10, #628 move 1990 (3). Nothing for Tier 5.",
+    "role": "PM task call"
+   },
+   "n": 17524,
+   "at": "2026-12-17T18:16:31Z"
   }
  ],
  "last_n": 17517
