@@ -1,78 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50000528318, plan 000)",
-   "id": 1031,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50000528318 plans its scope and Done when (with #1031).",
-    "role": "project-manager"
-   },
-   "n": 15113,
-   "at": "2026-12-17T07:27:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318)",
-   "id": 3,
-   "stage": "building",
-   "n": 15114,
-   "at": "2026-12-17T07:27:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318)",
-   "id": 3,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50000528318 delivers it now, group \"Alarms\", P3, team: builder, design, verifier; with #3. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 15115,
-   "at": "2026-12-17T07:27:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318, plan 000)",
-   "id": 1031,
-   "goal": "Agents complete their own tickets without false failures: a PM task call's claim stays held until its outcome record, so a gate or design move written after the call's own 'end' is applied and no second call or session starts on the same ticket (Jason's ruling of 2026-12-10, moves 1990, 4235; help plan G32; decisions/0182 \u00a72.2, \u00a72.5)",
-   "n": 15116,
-   "at": "2026-12-17T07:27:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318, plan 000)",
-   "id": 1031,
-   "done_when": "Live read of the Work queue: no ticket whose session is 'PM task call (\u2026)' is returned by QueueDispatch::sweep before its outcome record, and a goal, Done when or design move written after that call's own 'end' shows as applied (control_gauge_task_git result 'Saved', not refused); tools/queue-dispatch-tests/sweep.php passes on MariaDB (N of N), showing a PM task call's claim kept until TaskCall::outcome clears it, a never-posting call still returned by silent(), and an ordinary session that ends and keeps its claim still returned",
-   "n": 15117,
-   "at": "2026-12-17T07:27:46Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318, plan 000)",
-   "id": 1031,
-   "scope": "app/lib/QueueDispatch.php, tools/queue-dispatch-tests/sweep.php",
-   "n": 15118,
-   "at": "2026-12-17T07:27:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318, plan 000)",
-   "id": 1031,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (live read plus sweep.php) and scope written from help-plan G32 and QueueDispatch::sweep (its 'ended' rule, live mirror QueueDispatch.php ~504, has no exclusion for 'PM task call (' sessions); decisions/0182 \u00a72.2, \u00a72.5",
-    "role": "project-manager"
-   },
-   "n": 15119,
-   "at": "2026-12-17T07:27:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50000528318 plan 000 (#1031): done \u00b7 1 planned, 0 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 15120,
-   "at": "2026-12-17T07:27:52Z"
-  },
-  {
    "session": "Builder (pm-run 50000528318, group 000)",
    "id": 3,
    "record": {
@@ -13793,7 +13721,18 @@
    },
    "n": 16435,
    "at": "2026-12-17T13:26:47Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50063882688)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50063882688 routes (#2035), mode triage: triage: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (reading tickets and the decisions they cite, one verdict each)",
+    "role": ""
+   },
+   "n": 16436,
+   "at": "2026-12-17T13:28:26Z"
   }
  ],
- "last_n": 16434
+ "last_n": 16436
 }
