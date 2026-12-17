@@ -3,13 +3,6 @@
   {
    "session": "Builder (session_01CXLi5iDSQdNq46Pw21zMB7)",
    "id": 747,
-   "stage": "planning",
-   "n": 13935,
-   "at": "2026-12-16T18:10:39Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iDSQdNq46Pw21zMB7)",
-   "id": 747,
    "record": {
     "kind": "decision",
     "body": "Plan, ADR check first (R3, R3a). Already set: 0181 \u00a74 (lock covers every tv_page_start page; held after the lift: trial and unverified listings, first-look guides, drafts, story-only places; 0034, 0070, 0071, 0147); R33/0066 (nation's land: public-source content is story only, so held too); commercial.md 72-73 (LocalBusiness JSON-LD: already on listing/view.php:331, kept); faq.md 'Can search engines find Traversence?' already says exactly this (R16: no FAQ change; the lock wording is #748's). Draft-747 corrected on live code: tv_robots_meta() is left as it is (#748 owns search-lock.php); listings index when unclaimed or verified, not on trial (Claims::onTrial), not suppressed, not confidential (ListingSafety); place guides (hub/index.php) when the guide is live, written, not first look, not wholly taken down, not a preview, computed before tv_page_start; landmarks when visible and off a nation's land (story branch stays held); journeys when published and not mature; how-to and resource guides when published/live; recreation places when shown; the sitemap's own static pages and live SitePages opt in. One release: page-shell's tv_page_start prints noindex while the lock holds (tv_robots_meta) or when the page doesn't say index=true, a real default description, canonical and og tags from 'canonical'; tv_app_start passes them; sitemap.php lists only what pages index (listings filtered, live guides, landmarks, journeys, how-to and resource guides), unchanged while locked. Visible output unchanged (head tags only), so no Design review.",
@@ -3973,7 +3966,14 @@
    "done_when": "/admin/backoffice/orders/new opens the guided record page with 0129's command strip, no breadcrumbs, five steps Client, Items, Where and tax, Payment terms, Review and send; a finished step folds to one line with Change; every step has Back and a draft is kept; Send the order creates the order and Save as a draft keeps it; pickup asks for no address and a deposit shows cost + 15% (design \u00a74.2); /admin/ecommerce.php orders and its #orders links redirect to /admin/backoffice/orders (design M4; archive.md lists the page); no page links the old E-Commerce breadcrumb; no sideways scroll at 390; live-read.yml run as the test Executive reads the new page",
    "n": 14334,
    "at": "2026-12-17T02:44:11Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49960837285, plan 000)",
+   "id": 16,
+   "scope": "app/admin/manifests.php, website/admin/client-order.php, website/admin/ecommerce.php, app/lib/Orders.php, archive.md, app/ui/faq/",
+   "n": 14335,
+   "at": "2026-12-17T02:44:13Z"
   }
  ],
- "last_n": 14334
+ "last_n": 14335
 }
