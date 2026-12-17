@@ -11579,6 +11579,17 @@
    },
    "n": 16038,
    "at": "2026-12-17T11:49:50Z"
+  },
+  {
+   "session": "PM task call (259-261217114846)",
+   "id": 259,
+   "record": {
+    "kind": "decision",
+    "body": "the CTO (the executive the question names) Tier 4 answer: ADR check: the six rules are only SUGGESTED (handoffs/session-manager.md 2026-12-03 ~19:54 entry, marked suggested-not-in-force in its ~20:04 entry; Jason's R3 ruling ~20:20); decisions/0180 batch note (~line 413-421, 'Batched, not real time') sets Batch API use, reservation against the cap, StagingGate::hold(); 0180 note ~line 306 (Jason 2026-12-03 ruling A) sets $50/month, estimate first, ticket named, real cost recorded, stop at ceiling. None of the six raises spend or sets money policy; each tightens use inside that ceiling, so it is the CTO's to decide (0179; 0180 \u00a71), no Tier 5. ACCEPT all six as engineering guardrails: (1) just in time: accept as policy (job only for a ticket being planned now); not enforceable in code, batch.py states it in its docstring. (2) analysis not code: accept; batch.py refuses jobs whose kind is in CODE_KINDS. (3) Haiku first: accept; a non-Haiku job without a haiku_reason gets a warning, not a refusal. (4) one pass: accept; batch.py refuses a ticket+job id already in the .map.json (same-file guard only, said so). (5) sized output budgets: accept; max_tokens over the per-kind BUDGET is refused (values are named constants the CTO tier may adjust). (6) applied or discarded within 48 h: accept; start record states it, fetch flags older results as discard. 0180 line changed: add these six, as a dated note, to the end of the batch paragraph after line ~421 ('...with the AI items release'), stating 0180's $50/month ceiling still governs and the rules are constants in tools/batch/batch.py; no existing 0180 line is altered. Build may proceed per the batch draft research/ai-results/site-draft-259-r2/draft-259.md (tools/batch/batch.py, tools/batch/test_batch_rules.py). Money keeps its person's check (R29).",
+    "role": "PM task call"
+   },
+   "n": 16039,
+   "at": "2026-12-17T11:50:06Z"
   }
  ],
  "last_n": 15969
