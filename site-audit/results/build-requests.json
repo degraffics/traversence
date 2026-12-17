@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T10:25:45.704Z",
+ "at": "2026-12-17T10:28:46.896Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -98,14 +98,6 @@
    "at_utc": "2026-12-10T08:26:37Z"
   },
   {
-   "id": 711,
-   "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
-   "owner": "system · System Architect",
-   "tier": 1,
-   "offered_utc": "2026-12-17T10:15:02Z",
-   "at_utc": "2026-12-10T08:26:42Z"
-  },
-  {
    "id": 712,
    "what": "Every core path passes on live as guest and member at 390px, 5 runs in a row",
    "owner": "system · System Architect",
@@ -189,6 +181,14 @@
    "id": 85,
    "what": "Contrast and focus (C.6)",
    "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-17T10:15:02Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 107,
+   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T10:15:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -1384,7 +1384,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (12-261217102715)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -2920,13 +2920,13 @@
    "tier": null,
    "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
    "done_when": "A capacity run on staging (50 visitors at once, read-only, signed out, key pages) is recorded in site-audit/results/capacity.json with median and p95 TTFB, errors and the date; target (a suggestion to 0181 gate 4, Tier 4 to confirm): median TTFB under 500 ms with no errors; the Frontier busy-hours pacing (indexer_busy_* in Thresholds.php) shows in the W0 run during the test window",
-   "session": "PM task call (107-261217102352)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the capacity run itself needs the staging address and viewing password (CHECK_ACCOUNTS), which a build session lacks; capacity-test.mjs is built and tested (test_capacity.mjs) on branch pm-task-107, W0 busy pacing already exists (Frontier::settings, indexer_busy_*), so capacity.json only needs one run of 'node tools/page-audit/capacity-test.mjs' with staging in CHECK_ACCOUNTS. A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -3194,11 +3194,11 @@
    "owner": "system · Project Manager",
    "release": "meeting-kit-139.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "",
+   "session": "PM task call (139-261217102637)",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -3209,38 +3209,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked at 1280 and 390: brand CSS, no sideways scroll, cards edge to edge, SVG icons, no dialogs, strip OK. Changes: (1) Part 2 shows only Empty; draw the draft-exists state with Preview (the Done-when names Preview). (2) Part 1 shows only Ready; draw not-live/failed-check state. (3) Part 3 needs the empty state (no codes yet) and a failure state; part 4 needs the Ready state (link opens, QR printable, with a print/download action). (4) Show how the multiplier's yes is recorded (link part 1's button to part 5's greyed state, and show part 5 after yes). (5) Grant picker: show the busy and after-grant confirmation state."
-    },
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words: (1) member copy 'Core adds more for your listing' is vague; name two or three concrete things Core includes. (2) Staff 'Undo' vs member 'End my trial' should use one verb for ending a trial. (3) The orange 'Change:' labels at .7rem white on #C85A17 are low contrast; fine for a mockup only, never ship them. Headings, status pills and reading level are otherwise plain and good."
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/139/139-261210232718-1280.png design/mockups/139/139-261210232718-390.png design/mockups/139/139-261210232718.html) for the page as a visitor signed out sees it; record it: queue.py design 139 review --role advocate-guest --verdict pass|changes"
-    },
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Member advocate's changes: Member view: (1) the 'trial ended' card is a dead end (R26): add a 'See what Core includes' / choose Core button and Ask our team. (2) Say what the member keeps or loses when the trial ends (the Free plan). (3) Show a heads-up state before the end date (e.g. 'ends in 7 days'). The granted and no-trial states are clear and say no card is charged."
-    },
-    {
-     "role": "advocate-business-owner",
-     "name": "Business owner advocate",
-     "ask": "Review the mockup (design/mockups/139/139-261210232718-1280.png design/mockups/139/139-261210232718-390.png design/mockups/139/139-261210232718.html) for the page as a business owner sees it; record it: queue.py design 139 review --role advocate-business-owner --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/139/139-261210232718-1280.png design/mockups/139/139-261210232718-390.png design/mockups/139/139-261210232718.html) for the admin page as staff see it; record it: queue.py design 139 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -5650,9 +5619,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #380, #388.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "b711.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 1,
    "build_brief": "app/admin/team-console.php (the panel's words only; all in the one team-console function): (1) Tier 1 and 2 lines: drop 'waits for the Founder's daily batch' — a data_reason change goes to its Tier 4 executive's Prior Ruling Check per 0182 Settled, no daily batch; (2) Tier 3 line: 'The eight middle managers' (0180 V12, 36 roles, no IT Manager lane), PM obtains Tier 3-5 approvals; drop the 'next release (R2)' tense if live; (3) the spending note: replace 'each role may spend $0.00 a month' with the limits-bound wording (spend stays within each role's set limit, $0 until one is set; read TeamRunner::spendLimit per role, not a typed number); (4) 'Always the Founder's': remove 'approving the daily batch' and 'never answer a Tier 3' (PM obtains Tier 3-5 approvals); (5) the 'next step' note under the steps: 'Undo in the daily summary' stays only if the digest exists, else say 'in the digest'. Do NOT edit TeamRunner::STEPS/TERRITORIES/TIER1/TIER5_WORDS or ruleData: STEPS text (e.g. triage 'IT Manager's lane') is fingerprinted, so changing it clears the Founder's approval; list it as a follow-up under a Tier 5 ruling. Test the apply session adds: tools/team-tests/console-words.php renders the panel, asserts none of 'IT Manager', 'daily batch', '$0.00 a month', 'never answer a Tier 3' appear, and asserts TeamRunner::fingerprint() equals the pre-change value.",
    "done_when": "Every line on the decision tree panel (admin team console) matches decisions/0180 V12 (36 roles, no IT Manager, eight middle managers) and decisions/0182's Settled list (limits-bound spend, no daily batch, PM obtains Tier 3-5 approvals); the wording change leaves the tree fingerprint unchanged.",
@@ -5662,7 +5631,7 @@
     "Help request: task call 711-261210221708 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7554,7 +7523,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "done_when": "on live, the Control board shows no open alarm for Guides on demand (job) and none raised for it in the next 24 hours; the job's last runs in its job line (admin/job-line) all read finished",
    "session": "",
    "returned": "",
    "help": [
@@ -12923,10 +12892,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14263,
+   "agent": 14273,
    "escalation": 122,
    "substitution": 553,
-   "person": 1450,
+   "person": 1460,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13037,10 +13006,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 954,
+    "agent": 964,
     "escalation": 13,
     "substitution": 11,
-    "person": 812,
+    "person": 822,
     "governance": 15
    }
   ],
@@ -13114,7 +13083,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 368,
+    "person": 373,
     "governance": 17
    },
    {
@@ -13151,10 +13120,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12490,
+    "agent": 12497,
     "escalation": 54,
     "substitution": 364,
-    "person": 579,
+    "person": 583,
     "governance": 92
    },
    {
@@ -13194,7 +13163,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 20,
-    "person": 62,
+    "person": 63,
     "governance": 3
    },
    {
@@ -13223,7 +13192,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 204,
+    "agent": 207,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14009,7 +13978,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 314,
+    "person": 319,
     "governance": 7
    },
    {
@@ -14033,10 +14002,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 693,
+    "agent": 700,
     "escalation": 2,
     "substitution": 9,
-    "person": 245,
+    "person": 249,
     "governance": 5
    },
    {
@@ -14072,7 +14041,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 15,
+    "person": 16,
     "governance": 0
    },
    {
@@ -14096,7 +14065,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 183,
+    "agent": 186,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
