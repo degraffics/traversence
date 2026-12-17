@@ -56,7 +56,13 @@ Release queue-cleanup-2030-2.zip (`app/lib/QueueReview.php`, built on Sync 2026-
   them uid 0, as the live rows are. Pre-existing fails on the live code too, not this zip's: queue_review_db.php (the sparse mirror
   has no migrations), queue_conditions_186_test.php and queue_dues_186_test.php (one check each); e2e chain 7 checks (same on live).
 
-Expected on live after the move: #1135 retired as History (its root #224 is Done). #772 (an Unstick of Done #224, not nested) is
+**Live:** release #726 (queue-cleanup-2030-3.zip, PR #2578; #719, the -2 zip, withdrew itself on an inverted Done-when page check)
+live 2026-12-17 20:36 UTC; Sync 20:39 UTC 08284f1, QueueReview.php byte-matches (sha256 7ca39459…). The move (`queue.py clean 2030`,
+move 18255) ran clean-2030-2: before open 299 (guard 0, Unstick 7, privacy 1, proving 0); copy 20261217-203648-c096e8; #1135 retired
+20:36:48 UTC ("#1056 went into #224. #224 is closed"); #767 (a release in flight), #772, #877 (draft loop, not nested), #950, #1012,
+#1070 kept. Undo: `queue.py undo-review 2030 clean-2030-2`.
+
+Before the move it was expected: #1135 retired as History (its root #224 is Done). #772 (an Unstick of Done #224, not nested) is
 kept by exempt() as before: it is #2035's triage to close, not this rule's.
 
 ## What the system learned (r2)
