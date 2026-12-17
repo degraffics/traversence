@@ -3,27 +3,6 @@
   {
    "session": "Project Manager (pm-run 50118456770)",
    "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50118456770.json",
-    "sha1": "6182f1787ef8e0baefedc028ce1ad69f27f2e207"
-   },
-   "n": 17470,
-   "at": "2026-12-17T17:53:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50118456770)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50118456770 sent to the site as triage-2035-50118456770: 4 tickets: 4 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked; cost $0.12 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50118456770",
-    "role": ""
-   },
-   "n": 17471,
-   "at": "2026-12-17T17:53:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50118456770)",
-   "id": 2035,
    "record": {
     "kind": "result",
     "body": "PM run 50118456770 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50118456770",
@@ -13889,7 +13868,18 @@
    },
    "n": 18772,
    "at": "2026-12-17T23:53:25Z"
+  },
+  {
+   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "Why verifies can't read (the verify-unread causes, from #139, #199, #2110 and #2144): (1) the live read only loads a page's text as the test Executive. It can't type input (#139's kit rows need a test listing number) and can't open collapsed sections (#2110's per-role 'Passed'). (2) Done-when items name records on the ticket's own thread (#2144's CFO cap record, #199's Editor review), and the live read never fetches the thread, though /api/queue-read.php serves it (r6g's gate.py reads it). r6j, after r6h: live-read.mjs also saves the ticket's thread for every verify, and takes per-page steps (a query value such as listing=<test listing>, and open-all-details) from the Done when. The planning check refuses a Done-when clause the live read can't reach. Named tests for each part.",
+    "role": "CEO/PM"
+   },
+   "n": 18773,
+   "at": "2026-12-17T23:53:40Z"
   }
  ],
- "last_n": 18772
+ "last_n": 18773
 }
