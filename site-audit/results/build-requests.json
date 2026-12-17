@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T18:47:26.147Z",
+ "at": "2026-12-17T18:51:45.382Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2172,7 +2172,7 @@
    "tier": null,
    "build_brief": "Swap the Play CDN for one built stylesheet website/css/tv-tailwind.css (new; built by tailwindcss CLI v3 from the config in page-shell.php: fontFamily serif/display/sans, content = app/ui and website php/js; committed minified, no CDN call). page-shell.php: replace the CDN script and tailwind.config block with a <link rel=stylesheet href=/css/tv-tailwind.css?v=filemtime>. auth-nav.php::tv_nav_head: same link (keep $loadTailwind flag, now loads the sheet). index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php: same swap (keep the early background paint in the first two). csp.php: drop https://cdn.tailwindcss.com from script-src (line 63); StagingGate.php: same in its script-src (line 314) and its 'tailwind' allow row. OutsideServices.php (rows at 188, 288, 365, case 937) and Preflight.php (line 105 styles check, case 1144): retire the tailwind service, probe the sheet at /css/tv-tailwind.css instead. Test the apply session adds: tools/ test that no site file references cdn.tailwindcss.com and the sheet exists, defines the font-serif/display/sans tokens and the classes the pages use; then Design reviewer at 1280 and 390 per page kind. Follow-up: Automation.php 'tailwind' label, privacy.php/faq.md wording and the CLI build step in CI are left to a later part.",
    "done_when": "Every page kind passes the Design reviewer at 1280 and 390 on the built sheet",
-   "session": "PM task call (87-261217184506)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 87-261217100640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -2448,7 +2448,7 @@
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "done_when": "Count of guides per ring on live (zone tier 3, cluster tier 4, 1A towns tier 5) from place_guides joined to Guides::tree, shown on the admin Guides page (admin/resource-guides.php): each ring's published count equals its places with coordinates and at least min_listings listings (the zone exempt), and a later ring only has guides once the one before is written or skipped; every 1A town guide scores 70 or more (the 'Guides publish themselves' threshold, AiClient guide_publish) and is live, self-published at 70 or worked to 70 by the Editorial Director's lane; the month's AI spend stays at or under the $40 cap",
-   "session": "PM task call (99-261217184501)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 99-261217043122 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -3188,7 +3188,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "on live, an untaken Planning ticket with its goal, Done when and decision is owned by Project Manager (8) within one hour of the drain (queue_drain_tick), shown by its History record on the Work queue; a ready ticket appears in build-requests.json ready_to_run and gets a recorded task call (TaskCall); a ticket the gate refuses stays at Planning with its hold reason shown on its row; no ticket is left untaken at Planning with the gate passing, counted on the Work queue page",
-   "session": "PM task call (151-261217184504)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 151-261217033012 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -3694,7 +3694,7 @@
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.",
-   "session": "PM task call (200-261217184503)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 200-261213025310 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -11178,7 +11178,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "parallel_752_db-test passes (tools/deciding-pm-tests/parallel_752_db.php on MariaDB: one triage beside N-1 deliveries, never two triage runs); pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait; no two runs share a ticket or scope file in releases/pm-locks.json",
-   "session": "PM task call (2102-261217184429)",
+   "session": "PM task call (2102-261217184940)",
    "returned": "Returned to the queue Dec 17, 13:41 UTC: Session (session_01CXLi5hfbEhoRNRrVujkcAd) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -11293,7 +11293,7 @@
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 5: a Founder ruling first (decisions/0180 §3)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11519,7 +11519,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "catcher-chain-test.php passes; readiness-line-test.php passes; browser-error-test.php passes; research/ai-results/2109/inventory.md's NOBODY count re-run falls to the expected-user-error rows",
-   "session": "PM task call (2125-261217184500)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11527,7 +11527,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11538,7 +11538,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -11558,7 +11558,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "intake-pulse-defect-test.php passes (a Pulse case marked a site defect creates one linked Work ticket, and Done sends the reply); intake-friction-test.php passes (3 reports of the same friction open one ticket); intake-requests-test.php passes (privacy, accessibility, legal and 0066 each open one ticket with a deadline); intake-alarms-test.php passes (security alarm, sending alarm, site down from outside, checklist and review items coming due each open one linked ticket)",
-   "session": "PM task call (2126-261217184502)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11566,12 +11566,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -11591,7 +11591,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "mismatch-faq-test.php passes (for each of the 7: staff-task approval, contact-page reports, advocates' tickets, the CIO review ticket, the simplicity veto, the SMS cap ticket, business owners' support tickets, the FAQ entry is corrected or its route exists, one row each); blueprint-step-test.php passes (each blueprint step skipped holds the ticket); live: each of the 7 is FAQ corrected or route built, shown in the plan record per item",
-   "session": "PM task call (2127-261217184502)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -11599,7 +11599,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11610,7 +11610,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -11797,14 +11797,14 @@
    "late": false
   },
   {
-   "id": 2135,
-   "at_utc": "2026-12-17T18:46:16Z",
+   "id": 2136,
+   "at_utc": "2026-12-17T18:51:08Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: a PM run changed nothing (#2035)",
    "what": "Guard rail: a PM run changed nothing (#2035)",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 18:46 UTC: a change on #87: a start record) ended and the same work waits, unchanged: #187, #1014. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Escalation d",
+   "why": "The deciding PM's deliver run (asked at 18:51 UTC: a change on #2110: a decision record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #169, #171, #188, #189, #191, #214, #218, #260, #265, #603, #618, #667, #688 and 115 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on",
    "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11821,12 +11821,45 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2137,
+   "at_utc": "2026-12-17T18:51:17Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Project Manager's test ticket fails: its gate step doesn't apply to the test ticket as made (TeamVet, test #415)",
+   "what": "Project Manager's test ticket fails: its gate step doesn't apply to the test ticket as made (TeamVet, test #415)",
+   "was": "task",
+   "why": "Found on #2110 (team_settings vet:project-manager, read from live 2026-12-17). Cause from the code: TeamVet makes the test ticket's Done when 'its result is on the role's page'; 'page' matches EditorialDirector::SCREEN, so DesignGate asks for a mockup and GaugeTasks::gate isn't empty, so TeamRunner::applies('gate') is false. Fix carried in #2110's release.",
+   "source": "Session (Project Manager · collect), in Create new ticket, 2026-12-17 18:51 UTC · Create new ticket, draft #21",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "The Project Manager's Test ticket line on /admin/config/team reads Passed after team_audit_tick runs on staging",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2135 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2137 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12280,8 +12313,14 @@
    }
   ],
   "untyped": {
-   "count": 368,
+   "count": 369,
    "last_day": [
+    {
+     "record": 32822,
+     "ticket": 2102,
+     "kind": "outcome",
+     "words": "Task call 2102-261217184429: failed · not yet observable: waits on a pm-run where a triage run and deliveries both wait…"
+    },
     {
      "record": 32769,
      "ticket": 905,
@@ -12395,12 +12434,6 @@
      "ticket": 153,
      "kind": "incident",
      "words": "R6: PM task call (153-261217033013) · task #153 · 2026-12-17 15:45 UTC · claim held with no sign of work since Dec 17, …"
-    },
-    {
-     "record": 31835,
-     "ticket": 19,
-     "kind": "incident",
-     "words": "0182: ticket #19 · task #19 · 2026-12-17 15:30 UTC · No activity for 12.4 hours at Building (Priority 4: its stall time…"
     }
    ]
   },
@@ -12432,10 +12465,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16209,
-   "escalation": 162,
+   "agent": 16223,
+   "escalation": 163,
    "substitution": 608,
-   "person": 2279,
+   "person": 2288,
    "governance": 200
   },
   "agent_share": 0.955,
@@ -12546,17 +12579,17 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2900,
-    "escalation": 53,
+    "agent": 2914,
+    "escalation": 54,
     "substitution": 66,
-    "person": 1641,
+    "person": 1650,
     "governance": 44
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12623,7 +12656,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 699,
+    "person": 704,
     "governance": 20
    },
    {
@@ -12660,10 +12693,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13807,
-    "escalation": 88,
+    "agent": 13819,
+    "escalation": 89,
     "substitution": 401,
-    "person": 818,
+    "person": 822,
     "governance": 109
    },
    {
@@ -12740,7 +12773,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 416,
+    "agent": 417,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13477,6 +13510,15 @@
    },
    {
     "day": "2026-12-17",
+    "role": "ADR check",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-17",
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 0,
@@ -13526,7 +13568,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 645,
+    "person": 650,
     "governance": 10
    },
    {
@@ -13559,10 +13601,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2010,
-    "escalation": 36,
+    "agent": 2022,
+    "escalation": 37,
     "substitution": 46,
-    "person": 484,
+    "person": 488,
     "governance": 22
    },
    {
@@ -13631,7 +13673,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 395,
+    "agent": 396,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13836,7 +13878,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 142,
+  "planning": 144,
   "briefs_being_completed": 3,
   "building": 2,
   "implementation": 0,
