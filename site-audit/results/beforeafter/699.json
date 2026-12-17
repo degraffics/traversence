@@ -1,9 +1,156 @@
 {
  "release": "699",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T14:56:34.478Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control, desktop)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "desktop",
+   "what": "An error on a view that worked: 406 /api/stg-csp.php",
+   "before": "",
+   "after": "406 /api/stg-csp.php",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "desktop",
+   "what": "the Work queue panel says verified Done apart: \"verified Done this week\" isn't on the page",
+   "before": "",
+   "after": "\"verified Done this week\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "desktop",
+   "what": "the rescue line counts the PM's deliveries: \"of its deliveries in a row\" isn't on the page",
+   "before": "",
+   "after": "\"of its deliveries in a row\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "phone",
+   "what": "the Work queue panel says verified Done apart: \"verified Done this week\" isn't on the page",
+   "before": "",
+   "after": "\"verified Done this week\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "phone",
+   "what": "the rescue line counts the PM's deliveries: \"of its deliveries in a row\" isn't on the page",
+   "before": "",
+   "after": "\"of its deliveries in a row\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 5,
+ "done_when": [
+  {
+   "what": "the Work queue panel says verified Done apart",
+   "page": "/admin/config/control",
+   "shows": "verified Done this week",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "the rescue line counts the PM's deliveries",
+   "page": "/admin/config/control",
+   "shows": "of its deliveries in a row",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "each of Jason's four numbers on the 12:48 live case, before and after",
+   "test": "tools/queue-truth-tests/live_735_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "stage truth: Building only with a live worker",
+   "test": "tools/queue-truth-tests/stage_truth_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "rescues: a session's move on a PM delivery after its plan",
+   "test": "tools/control-board-tests/rescues-2061.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "A live read of Active now shows only tickets with a live worker and an event inside their stall time (0182 Settled 1: P1 1h, P2 4h, else 12h). A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, old repeats collapsed. Each i",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "the Work queue panel says verified Done apart: \"verified Done this week\" isn't on the page (/admin/config/control, desktop)",
+  "the rescue line counts the PM's deliveries: \"of its deliveries in a row\" isn't on the page (/admin/config/control, desktop)",
+  "the Work queue panel says verified Done apart: \"verified Done this week\" isn't on the page (/admin/config/control, phone)",
+  "the rescue line counts the PM's deliveries: \"of its deliveries in a row\" isn't on the page (/admin/config/control, phone)"
+ ],
+ "notes": [
+  "executive|/admin/config/control|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 89,
- "run": "https://github.com/degraffics/traversence/actions/runs/50079826047",
- "signins_failed": {}
+ "seconds": 313,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50081129119",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/control",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/699/admin-config-control-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/699/admin-config-control-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/control",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/699/admin-config-control-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/699/admin-config-control-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/699/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/699/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/699/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/699/faq-php-390-after.jpg"
+  }
+ ]
 }
