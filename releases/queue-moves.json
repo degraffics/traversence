@@ -1,100 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 149,
-   "goal": "Releases the check has passed go live without anyone moving them, and several can sit on staging at once and publish in order, so the team's releases reach live fast (0179's order 1).",
-   "n": 14999,
-   "at": "2026-12-17T06:51:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 149,
-   "done_when": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged); two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log; tests for Releases::agentGate/autoPublish pass N of N",
-   "n": 15000,
-   "at": "2026-12-17T06:51:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 149,
-   "scope": "app/lib/Releases.php; app/lib/StagingPublish.php; app/lib/BeforeAfter.php; tools/page-audit/beforeafter.mjs",
-   "n": 15001,
-   "at": "2026-12-17T06:51:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 149,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from decisions/0179 (note of 2026-12-02, order 1: releases in parallel, published in order; passed verdict acted on at once) and Releases.php agentGate/autoPublish/movedOnLive; the earlier delivery found #351/#353's fault fixed, so the build verifies parallel staging and order, not a rebuild.",
-    "role": "project-manager"
-   },
-   "n": 15002,
-   "at": "2026-12-17T06:51:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 58,
-   "scope": "tools/page-audit/beforeafter.mjs; tools/page-audit/reach.py; app/lib/BeforeAfter.php; app/lib/Releases.php",
-   "n": 15003,
-   "at": "2026-12-17T06:51:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 58,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (a week's count of false blocks on live, the triage's gap) and scope written from decisions/0165 (staging holds still during looks) and 0179 (reach, cause not page, never weakened: access and 0066); #280 carried the code fix, this ticket measures it holds.",
-    "role": "project-manager"
-   },
-   "n": 15004,
-   "at": "2026-12-17T06:51:14Z"
-  },
-  {
-   "session": "Builder (pm-run 49995187893, group 000)",
-   "id": 997,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49995187893: failed \u00b7 no claim: it says \"not run\": an unproven claim counts as no claim \u00b7 already done: commit 7a7b4c0ab in main puts pw-install.sh in all five workflows (beforeafter.yml:99, live-read.yml:48, pm-task.yml:101, search-probe.yml:44, site-checks.yml:94 and :217), no `--with-deps` remains, and the script passes `bash -n`. A live read on main was not run. \u00b7 cost $0.10 (the builder's call, for the group #997). https://github.com/degraffics/traversence/actions/runs/49995187893",
-    "role": "Builder"
-   },
-   "n": 15005,
-   "at": "2026-12-17T06:51:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 58,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): #58 is on hold, so its goal and Done when were refused (scope was written). Who decides: the Project Manager or its holder must unhold it (or withdraw it as covered by #280 and 0179's cause-not-page rule). Proposed goal: the release check blocks only what a release itself made worse. Proposed Done when: over a week on live, 0 releases withdrawn for a finding with no cause in the release's own changed lines; access and 0066 blocks still fire.",
-    "role": ""
-   },
-   "n": 15006,
-   "at": "2026-12-17T06:51:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49995187893 plan 000 (#149, #58): done \u00b7 1 planned, 1 asked \u00b7 cost $0.20",
-    "role": ""
-   },
-   "n": 15007,
-   "at": "2026-12-17T06:51:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995187893)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49995187893 group 000 (#997): failed (#997 failed) \u00b7 already done: commit 7a7b4c0ab in main puts pw-install.sh in all five workflows (beforeafter.yml:99, live-read.yml:48, pm-task.yml:101, search-probe.yml:44, site-checks.yml:94 and :217), no `--with-deps` remains, and the script passes `bash -n`. A live read on main was not run.; cost $0.10",
-    "role": "Project Manager"
-   },
-   "n": 15008,
-   "at": "2026-12-17T06:51:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5jpsuSEaGEMEhoZeaQ)",
    "id": 2067,
    "take": true,
@@ -13341,7 +13247,14 @@
    },
    "n": 16283,
    "at": "2026-12-17T12:50:59Z"
+  },
+  {
+   "session": "Builder 2067 r2j",
+   "id": 2067,
+   "release": "verify-reads-2067.zip",
+   "n": 16284,
+   "at": "2026-12-17T12:51:37Z"
   }
  ],
- "last_n": 16279
+ "last_n": 16284
 }
