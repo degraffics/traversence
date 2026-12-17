@@ -1,0 +1,61 @@
+{
+ "ticket": 2090,
+ "title": "The standard Report (r3): the Board's Report card on every view, Jason's In progress layout",
+ "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' (1) app/lib/Report.php builds the Report from the live records only, five fixed sections in order; (2) the System Control Board's rail has a Report view (/admin/config/control?tab=report) that loads it in place; (3) /api/report.php (HEALTH_TOKEN) gives the same text to a session's `queue.py report`; (4) an FAQ entry. Read only: nothing changes. Not #311's Status report. r2 (after #683 withdrew itself on staging: its view loaded in a frame, and its ?sreport=1 page read as a board with fewer cards): the Report view is fetched into the page (no frame); the Board shows a Report card with its five parts; In progress follows Jason's steer of 2026-12-17 (recorded on #2090): one line per stage with its count and flow since the last report, each linking to that stage on the Work queue; Building now, sessions and agent runs in one table of about 10 rows; by name only the exceptions; everything else counted. r3 (after #685 withdrew itself: on the phone the Board opened on a view that hid the Report card, so 'Done' and 'In progress' weren't on the page): the card shows on every view of the Board.",
+ "changes": [
+  {
+   "what": "The Board shows a Report card: Objectives, Done, In progress, Needs attention, Numbers, each opening the Report view",
+   "where": "/admin/config/control"
+  },
+  {
+   "what": "In progress: a line per stage with its flow, linked to the Work queue; Building now in one table",
+   "where": "/admin/config/control?tab=report"
+  },
+  {
+   "what": "The same Report as text for sessions (HEALTH_TOKEN)",
+   "where": "/api/report.php?format=text"
+  },
+  {
+   "what": "FAQ: I'm on the Traversence team: what is the Report?",
+   "where": "/faq.php"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/control",
+   "shows": "Report",
+   "what": "/admin/config/control shows 'Report'",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "page": "/admin/config/control",
+   "shows": "Objectives",
+   "what": "/admin/config/control shows 'Objectives'",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "page": "/admin/config/control",
+   "shows": "Needs attention",
+   "what": "/admin/config/control shows 'Needs attention'",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "page": "/admin/config/control",
+   "shows": "Numbers",
+   "what": "/admin/config/control shows 'Numbers'",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "test": "tools/report-tests/report-test.php",
+   "what": "report-test passes on the live mirror's copy"
+  },
+  {
+   "test": "tools/report-tests/report-numbers-test.php",
+   "what": "every number equals the records read the same minute (report-numbers-test)"
+  }
+ ]
+}
