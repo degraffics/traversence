@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50011995357)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50011995357 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 15376,
-   "at": "2026-12-17T08:38:29Z"
-  },
-  {
    "session": "PM task call (6-261217083446)",
    "id": 6,
    "record": {
@@ -18803,7 +18792,14 @@
    "scope": "app/lib/FounderMail.php, app/scripts/founder_mail_tick.php, app/lib/Scheduler.php",
    "n": 17137,
    "at": "2026-12-17T14:38:24Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50077503863, plan 000)",
+   "id": 614,
+   "done_when": "/admin/config/scheduler shows 'Email to the Founder'; founder_mail_tick_test passes; live: its cron line is present at 10min (not */16) and it last ran inside 10 minutes; live: its runs list every check, 'Nothing to send' when quiet; live: one real FounderMail message is logged sent to the Founder after the fix; live: the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
+   "n": 17138,
+   "at": "2026-12-17T14:38:33Z"
   }
  ],
- "last_n": 17127
+ "last_n": 17138
 }
