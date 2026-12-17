@@ -4,40 +4,6 @@
    "session": "PM task call (740-261217050247)",
    "id": 740,
    "record": {
-    "kind": "files",
-    "body": "none changed (verify only)",
-    "role": "PM task call"
-   },
-   "n": 14874,
-   "at": "2026-12-17T05:07:09Z"
-  },
-  {
-   "session": "PM task call (740-261217050247)",
-   "id": 740,
-   "record": {
-    "kind": "result",
-    "body": "Part 1 (scope-only checks): release #654 live 2026-12-17 04:59:53Z, byte-checked vs sync d818fdd (live-read/ticket.json); mirror sync-app/lib/Releases.php:1394 scopeFatals() splits fatal log lines, outside-scope ones go to BeforeAfter::auditTickets and never block (ran scopeFatals in isolation on the mirror: outside-file line -> out, own-file and no-file lines stay in). Part 2 (full audit after live, ticket per finding naming release): BeforeAfter::auditTickets (mirror sync-app/lib/BeforeAfter.php:262) opens one ticket each with 'release check on release #N'; no live audit ticket for #654 seen - not shown on live-read (needs a release with outside findings). Part 3 (tests prove both): not shown - tools/release-tests/scope-only.php does not exist in main, no sandbox check written for #740.",
-    "role": "PM task call"
-   },
-   "n": 14875,
-   "at": "2026-12-17T05:07:11Z"
-  },
-  {
-   "session": "PM task call (740-261217050247)",
-   "id": 740,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: partial; tests file missing",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 14876,
-   "at": "2026-12-17T05:07:12Z"
-  },
-  {
-   "session": "PM task call (740-261217050247)",
-   "id": 740,
-   "record": {
     "kind": "outcome",
     "body": "Task call 740-261217050247: failed \u00b7 scope-only code is live in release #654, but the audit-ticket path wasn't seen live and `tools/release-tests/scope-only.php` doesn't exist. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49980444723",
     "role": "PM task call"
@@ -10317,7 +10283,18 @@
    },
    "n": 15866,
    "at": "2026-12-17T11:06:54Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50038137299, plan 000)",
+   "id": 890,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): already done \u2014 DraftCheck::RULES 'R14 staging' and the unclassed-table check (traverse-3way-sync/sync-app/lib/DraftCheck.php:95, :626-635) return the draft to questions/stale; ran php tools/batch-tests/draftcheck_test.php against the live mirror's lib: 157 passed, 1 failed (an unrelated assertion on 'no draft with no site file'); the #890 asserts (tools/batch-tests/draftcheck_test.php:254-262: unclassed table \u2192 questions, register in scope \u2192 stale) all passed; Corrections type draft-staging-tables names it (Corrections.php:50).",
+    "role": "project-manager"
+   },
+   "n": 15867,
+   "at": "2026-12-17T11:07:34Z"
   }
  ],
- "last_n": 15865
+ "last_n": 15867
 }
