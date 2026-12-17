@@ -1,0 +1,27 @@
+{
+ "key": "triage-2035-50155532250",
+ "ticket": 2035,
+ "review_move": 18342,
+ "groups": [],
+ "done": [],
+ "retire": [],
+ "keep": [
+  1214,
+  1219,
+  1236
+ ],
+ "notes": [
+  {
+   "id": 1214,
+   "note": "PM triage (#2035): Do: Real: staging_push_tick keeps overrunning its 45 s limit and was set aside by the dispatcher (#608); staging must mirror live for BEFORE checks (decisions/0165 §3, 0183 §2). Release path, R5. · group: staging sync · P2 · scope: ok · Done when: ok · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50155532250"
+  },
+  {
+   "id": 1219,
+   "note": "PM triage (#2035): Do: kept open. The PM proposed merge into #2130 (Same cause as #2130: jobs the one scheduler call runs are alarmed as late/missing (decisions/0171 §5, #744); one fix clears both.); the COO disagreed on the spot-check: Different fault: #1219 is the Fast lane late/down since Dec 12 (escalated, root for 7 merged alarms); #2130 is the scheduler call slow (178 s vs 56). Merging buries the root; earlier run kept #1219 a… · Undo: queue.py undo-review 2035 triage-2035-50155532250"
+  },
+  {
+   "id": 1236,
+   "note": "PM triage (#2035): Do: Real: a job run by the one scheduler call is judged by its own cron default and flaps. Fix is scoped to ControlAlarms.php (decisions/0171 §5, #744 dispatcher). Keeps its own alarm test. · group: scheduler alarms · P3 · scope: ok · Done when: ok · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50155532250"
+  }
+ ]
+}
