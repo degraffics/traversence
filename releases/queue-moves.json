@@ -1,216 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (628-261217133031)",
-   "id": 628,
-   "record": {
-    "kind": "end",
-    "body": "answered #30378: replan (test fix + watch the collect event)",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16545,
-   "at": "2026-12-17T13:34:37Z"
-  },
-  {
-   "session": "PM task call (284-261217133029)",
-   "id": 284,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: do not re-take, split or close #284; name the event it waits on (decisions/0183 \u00a77; Jason's rulings on #2035, moves 14102/14104). It is a live-harm ticket (raw JSON on a staging admin URL; test accounts can't sign in on staging), so it stays at its place in the queue and its scope is unchanged. It waits on two recorded events: (1) the Guest advocate's design review (A1) of the reason page that replaces JSON on a failed admin link, checked at 1280 and 390 (R7: anything people see goes to the Design reviewer first; R17), then (2) the Project Manager's design approval (8). When both are recorded on the ticket the PM re-takes it for build; the overdue time is a watched condition on those two records, not a reason to change scope. Already set: R5 link, Jason 2026-12-10 #628 move 1990 (3) (agents take any ticket under their role). Nothing here needs a Founder ruling and no decision is changed; no money involved (R29). The Done when stands unchanged.",
-    "role": "PM task call"
-   },
-   "n": 16546,
-   "at": "2026-12-17T13:34:39Z"
-  },
-  {
-   "session": "PM task call (284-261217133029)",
-   "id": 284,
-   "record": {
-    "kind": "result",
-    "body": "Answered #30368: watch the A1 design review and PM design approval; no re-scope",
-    "role": "PM task call"
-   },
-   "n": 16547,
-   "at": "2026-12-17T13:34:41Z"
-  },
-  {
-   "session": "PM task call (367-261217133030)",
-   "id": 367,
-   "record": {
-    "kind": "result",
-    "body": "Answer recorded: watch next nightly full pass / alarm 2061; fix and test already in live mirror",
-    "role": "PM task call"
-   },
-   "n": 16548,
-   "at": "2026-12-17T13:34:44Z"
-  },
-  {
-   "session": "PM task call (367-261217133030)",
-   "id": 367,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 16549,
-   "at": "2026-12-17T13:34:45Z"
-  },
-  {
-   "session": "PM task call (685-261217133033)",
-   "id": 685,
-   "record": {
-    "kind": "start",
-    "body": "COO answer for overdue question #30386",
-    "role": "PM task call"
-   },
-   "n": 16550,
-   "at": "2026-12-17T13:34:48Z"
-  },
-  {
-   "session": "PM task call (284-261217133029)",
-   "id": 284,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16551,
-   "at": "2026-12-17T13:34:51Z"
-  },
-  {
-   "session": "PM task call (697-261217133034)",
-   "id": 697,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call for #30390",
-    "role": "PM task call"
-   },
-   "n": 16552,
-   "at": "2026-12-17T13:34:52Z"
-  },
-  {
-   "session": "system \u00b7 failed runs (#2061)",
-   "id": 43,
-   "record": {
-    "kind": "result",
-    "body": "Workflow run failed (#2061 r2e): pm-task #43 approve 43-261217133008 run 50064317006 (attempt 1) ended failure: \"pm-task #43 approve 43-261217133008\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/50064317006",
-    "role": "system \u00b7 failed runs"
-   },
-   "n": 16553,
-   "at": "2026-12-17T13:34:54Z"
-  },
-  {
-   "session": "PM task call (367-261217133030)",
-   "id": 367,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: name the event it waits on (a watched condition); no re-take or replan. ADR check: no decision governs this fix beyond R11/R34 and 0183 \u00a77; R5 link already set (Jason 2026-12-10, #628 move 1990 (3)). Live mirror sync-app/lib/StagingSync.php already carries the fix (CONVERT USING utf8mb4 COLLATE utf8mb4_unicode_ci at ~l.614-620; ensure() converts the four stg/pub tables at ~l.70-80); tools/staging-tests/collation.php exists as the mixed-collation check. Draft site-draft-367-r3 is superseded by live code. Waits on: next nightly staging full pass running clean and alarm 2061 clearing; PM confirms on that evidence; if it fails again PM replans on the new error. Nothing for Tier 5.",
-    "role": "PM task call"
-   },
-   "n": 16554,
-   "at": "2026-12-17T13:34:58Z"
-  },
-  {
-   "session": "PM task call (685-261217133033)",
-   "id": 685,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: replan by rescope, not a re-take: the fixed build is delivered. Release #482 (queue-review-2-2.zip, the -2 resend of #481) is Live since 2026-12-10 08:25:50Z with checks passed (deliveries/releases/2026-12-10-482-*.json; live mirror sync-app/lib/QueueReview.php apply/undoApply, TeamRunner.php skips 'review'). The one gap the last verify named, the 'Before and after (advocates)' member sign-in result, rests on a superseded rule: decisions/0179 note of 2026-11-28 (amends rule 2) takes the advocates out of the release path (a release's check is only the narrowed regression check; advocates never block a release and run as an independent scheduled audit, findings becoming tickets); 0180's note of 2026-11-28 repeats it. So #685's Done when is met by: -2 sent as a new name, Live, release-record checks passed, byte-checked by ReleaseWatch (R10). Member sign-in on live is the independent advocate audit's; any loss it finds is a new ticket, not this one. PM: re-verify against that Done when and confirm; no further call is needed. R29 untouched; no Tier 5 matter.",
-    "role": "PM task call"
-   },
-   "n": 16555,
-   "at": "2026-12-17T13:35:00Z"
-  },
-  {
-   "session": "PM task call (685-261217133033)",
-   "id": 685,
-   "record": {
-    "kind": "end",
-    "body": "answered: rescoped to 0179 note 2026-11-28; #482 delivers it",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16556,
-   "at": "2026-12-17T13:35:02Z"
-  },
-  {
-   "session": "PM task call (201-261217133025)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: re-take it, with the cause named, not a wait. Already set: the R5 link (Jason 2026-12-10, #628 move 1990 (3)). Evidence (move 15294): release #662 needs-founder-3 Live and byte-checked; GaugeTasks.php:618-622 keeps incomplete briefs out of Needs Founder, so the live harm is closed. The Confirm verdict failed (move 15295) only on 4 stale bench board-section assertions (needs.php:77-81), 1 stale fixture in test_queue_brief.py (test_records_at_brief_waiting_and_hold vs queue.py's open-stage rule), and the live Needs Founder / Site health views not shown. Founder direction at move 16304 (one answer path, two doors; #2067 r2k) also touches the Decide path. Route: the Builder updates those two stale tests to the current board sections and queue.py rule (test files only, no behaviour change); the Project Manager then re-takes the verify at Confirm, with the verifier showing the live Needs Founder view (one brief, recommended first, one Decide), the Site health folded count in the Release and QA lane, and the r2k session-answer door. No split or close; nothing is Tier 5; money untouched (R29).",
-    "role": "PM task call"
-   },
-   "n": 16557,
-   "at": "2026-12-17T13:35:04Z"
-  },
-  {
-   "session": "PM task call (280-261217133028)",
-   "id": 280,
-   "record": {
-    "kind": "result",
-    "body": "reach_test.py 25/25 pass; new-section.test.mjs not run here (playwright missing)",
-    "role": "PM task call"
-   },
-   "n": 16558,
-   "at": "2026-12-17T13:35:06Z"
-  },
-  {
-   "session": "PM task call (280-261217133028)",
-   "id": 280,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 16559,
-   "at": "2026-12-17T13:35:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50064669110)",
-   "id": 47,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery is overdue with no move: its release sent (Build, to PRE-STAGE) expected by 2026-12-17 03:23 UTC (Urgent at Build, 147.3 min (the measured norm of 75)), set by Builder (pm-run 49941374887, group 000)'s result at 2026-12-17 00:55 UTC; no move since. The PM acts: its delivery is taken again (no release ca\u2026, so pm-run 50064669110 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 16560,
-   "at": "2026-12-17T13:35:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50064669110)",
-   "id": 47,
-   "stage": "building",
-   "n": 16561,
-   "at": "2026-12-17T13:35:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50064669110)",
-   "id": 47,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50064669110 delivers it now, group \"Orders\", P2, team: builder, verifier; with #47. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 16562,
-   "at": "2026-12-17T13:35:14Z"
-  },
-  {
-   "session": "PM task call (697-261217133034)",
-   "id": 697,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: re-take it, no replan or split. Already set: Jason's ruling of 2026-12-10 (#628 move 1990 (3)): agents process any ticket under their role, no queue filter limits it; R5 link is the goal's own (live data left wrong by a skipped data migration), allowed indirect. The scope (DbUpdates autoRun/all/ranAlready/clear, DbCopies writesData/seedsData, sections.php) is one release that fits a session (R6), and batch msgbatch_012EJL4noc6qdHMmLg4x2dXe (record #4756) already holds its plan and diff in research/ai-results/site-draft-697/draft-697.md. Next: the Project Manager re-dispatches it (QueueDispatch) to a builder to apply that draft with tools/migration-tests/test_697.php (an unrun data migration is run, not cleared), as one release (R10), with its expected time reset. Overdue is a missed estimate, not a block: it waits on no outside event. #366's Tier 4 review (migrations are a high-risk area, R5/0179) is mine to record on the ticket when the release's checks pass; it is not yet recorded, and I do not claim it here. No Founder ruling needed, no money (R29).",
-    "role": "PM task call"
-   },
-   "n": 16563,
-   "at": "2026-12-17T13:35:19Z"
-  },
-  {
    "session": "PM task call (194-261217133023)",
    "id": 194,
    "record": {
@@ -14962,7 +14752,18 @@
    },
    "n": 17921,
    "at": "2026-12-17T19:34:37Z"
+  },
+  {
+   "session": "PM task call (2110-261217193016)",
+   "id": 2110,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2110-261217193016 \u00b7 verify: pass, 1 page(s) read at 1280 and 390, every quoted word on them (2 checks) (run: https://github.com/degraffics/traversence/actions/runs/50139102447). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 17922,
+   "at": "2026-12-17T19:35:21Z"
   }
  ],
- "last_n": 17921
+ "last_n": 17922
 }
