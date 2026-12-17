@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:00:33.462Z",
+ "at": "2026-12-17T11:08:46.433Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -56,14 +56,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T10:15:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 628,
-   "what": "The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and build brief (build_brief), through queue.py, so a session or the PM can write them; (2) the PM answers",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T10:15:02Z",
-   "at_utc": "2026-12-09T20:35:09Z"
   },
   {
    "id": 678,
@@ -610,14 +602,6 @@
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
-   "id": 890,
-   "what": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T10:45:02Z",
-   "at_utc": "2026-12-10T13:13:02Z"
-  },
-  {
    "id": 891,
    "what": "Make this a check or rule: A task call couldn't read the live mirror",
    "owner": "system · Project Manager",
@@ -920,14 +904,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T11:00:04Z",
    "at_utc": "2026-12-11T22:45:26Z"
-  },
-  {
-   "id": 1206,
-   "what": "Make this a check or rule: An apply blocked at send (its files held by another release)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T11:00:04Z",
-   "at_utc": "2026-12-12T13:13:02Z"
   },
   {
    "id": 1207,
@@ -3607,11 +3583,11 @@
    "owner": "UI/UX manager (session_01CXLi5iFFo2GAJHGaCpbpQK)",
    "release": "listing-open-now-170.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "a listing page with known hours shows the same Open · Closes / Closed · Opens line as its directory card; a listing without hours shows 'Hours not known', never a guess; checked on live at 1280 and 390",
-   "session": "",
+   "session": "PM task call (170-261217110441)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -3620,13 +3596,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 170 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -4749,15 +4719,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
-   "session": "",
+   "session": "PM task call (628-261217110419)",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (628-261216154510) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7955,15 +7925,15 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Already in live code, no new behaviour: DraftCheck::check (line ~626) collects tables made by each change (tablesIn: CREATE TABLE, Database::t(), backticks; temporary excluded) and refuses the draft unless DraftCheck::classed finds the table quoted in app/lib/staging-tables.php, in a change to it, or matching a FOLLOWS_LIKE regex; tested at tools/batch-tests/draftcheck_test.php:255. The draft's question (LIKE-to-regex via preg_quote) does not apply: classed() matches FOLLOWS_LIKE entries as ready regexes, no LIKE conversion. Draft: change nothing but a doc comment on classed(); apply session adds one test in draftcheck_test.php that a table matching a FOLLOWS_LIKE pattern and one with % or _ in its name are judged right. Follow-up: none.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "",
+   "session": "PM task call (890-261217110803)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10414,15 +10384,15 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Answer to the draft's question: the SHARED list and clash rules are in tools/page-audit/checkout.py (SHARED={'app/ui/faq.md'}, HOTSPOTS, clashes(), overlap(), withdrawn_release()); held() already skips own-ticket claims and withdrawn/live releases (#1136 r14), so only the rest of clashes() is missing; copy it into PHP, invent nothing. TaskCall::held: also skip a claim whose kind isn't 'change' (Checkouts rows carry kind, functions, release), a path equal to app/ui/faq.md (shared add-only), and a claim whose release is in the ticket's replaces; hold on a claim with named functions only when they overlap the scope's functions (path::fn1,fn2), and on whole-file claims or an empty side as checkout.py overlap() does. TaskCall::start('apply'): pass the scope's path::functions (not bare paths) to held(); when held, wait as now; re-read claims (claims()) just before the send step so a claim taken during the apply is seen once more, and hold the call rather than end blocked. TaskCall::claims: unchanged contract (null = unreadable holds nothing). Corrections.php needs no change: 'apply-send-blocked' already names the rule. Test: the apply session adds tools/pm-task/held-claims-test.php (kind add, faq.md, withdrawn, replaced, function overlap vs. no overlap, whole-file, own-ticket call). Follow-up, not in this release: a lapsed claim's early release, if waits still run long.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "",
+   "session": "PM task call (1206-261217110804)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10449,7 +10419,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Already set: call-lost is stopped by QueueDispatch::lostCalls + TaskCall::onLost (#1136, order 11); the 70 corrections predate or outrun it. This ticket closes the gap, not a new rule.\nQueueDispatch::lostCalls: confirm it runs on every sweep and event (R38), and that a call that never started (no start record) is lost at its kind's minutes + CADENCE_MIN, not only one that started and went silent.\nTaskCall::onLost: keep one retry; a second lost call in a row opens one help request; the call stays the machinery's (not counted against the ticket); no retry loop (0182 §2.4).\nCorrections.php (call-lost entry): name this ticket and its test as the stopping rule, so a later call-lost correction reopens #1207 and is not re-ticketed as new.\nTest (added by the apply session, tools/): a call with no outcome past its limit is marked call-lost once, retried once, and a second becomes one help request; a call that never started is covered.\nFollow-up (not in this release): cause of runs never starting (Actions dispatch or report-job failures).",
-   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
+   "done_when": "pipeline-repairs-lost-call-test passes (tools/pipeline-repairs-tests/lost-call.php: a call with no outcome past its kind's minutes plus QueueDispatch::CADENCE_MIN is marked call-lost, not counted against the ticket, its kind restarted once, a second in a row goes to a help request); /admin/queue/corrections shows 'A task call came back with no outcome'",
    "session": "",
    "returned": "",
    "help": [],
@@ -10481,7 +10451,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tools-only ticket (no site file). The rule already exists: check-kit.mjs reaching() retries staffIn 3x; pm-task.yml 'read' step retries the job 3x (0/60/180 s); outcome.py MACHINERY_SITE types the miss 'site-unreachable' (not counted, verify called again; test question-verdict.php G15). The error still recurs, so the gap is a persistent outage outlasting ~4 min and the live read's failure text not naming the cause.\n- tools/page-audit/live-read.mjs: on a final unreachable sign-in, exit 3 (not 1) with a one-line cause (bot check 409 humans_ / refused / timeout) before the ::error::; exit 2 stays the reader-empty code.\n- tools/pm-task/outcome.py (main 'read'): map READ_OK=3 to MACHINERY_SITE with the cause appended, so TaskCall::machinery still reads 'site-unreachable'; keep MACHINERY_SITE's leading words unchanged.\n- Test: apply session adds cases to tools/pm-task/test_outcome.py (READ_OK 0/2/3 map to site, reader, site+cause lines) and keeps G15 green.\n- Follow-up, not in scope: lengthening the 0/60/180 s waits in .github/workflows/pm-task.yml (needs Tier 4 review of its draft); a Thresholds setting for them.",
-   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
+   "done_when": "site-unreachable-retry-test passes (tools/pm-task/test_outcome.py: a live read that can't reach the site is retried 3 times with waits, posts the site-unreachable machinery type and doesn't count as a failure; TaskCall::outcome calls the verify again up to TaskCall::MAX_FAILS)",
    "session": "",
    "returned": "",
    "help": [],
@@ -12402,6 +12372,42 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2081,
+   "at_utc": "2026-12-17T11:08:13Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #677 (Founder mail and daily report keep their schedule) withdrew itself: send its fixed build",
+   "what": "Release #677 (Founder mail and daily report keep their schedule) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its Done when isn't met on staging: a drifted or missing founder_mail_tick/daily_report cron line is put back at its pace (6 of 6): critical-lines.php fails (no such test in the repo) (tools/scheduler-tests/critical-lines.php) (the report: https://github.com/degraffics/traversen Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2081 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12465,7 +12471,7 @@
     "logic": "TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts",
     "ticket": {
      "id": 1206,
-     "state": "building",
+     "state": "confirmation",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1206"
     },
     "reopened": 0
@@ -12605,7 +12611,7 @@
     "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
     "ticket": {
      "id": 890,
-     "state": "building",
+     "state": "confirmation",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
     },
     "reopened": 0
@@ -12825,7 +12831,7 @@
    }
   ],
   "untyped": {
-   "count": 356,
+   "count": 349,
    "last_day": [
     {
      "record": 29295,
@@ -12952,14 +12958,14 @@
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
-   "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 building",
+   "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (5): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "session-rule (3): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 building",
+   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 confirmation",
    "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · #1209 building"
   ]
  },
@@ -12975,10 +12981,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14314,
+   "agent": 14335,
    "escalation": 122,
    "substitution": 555,
-   "person": 1531,
+   "person": 1551,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13089,10 +13095,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1005,
+    "agent": 1026,
     "escalation": 13,
     "substitution": 13,
-    "person": 893,
+    "person": 913,
     "governance": 15
    }
   ],
@@ -13166,7 +13172,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 409,
+    "person": 417,
     "governance": 17
    },
    {
@@ -13203,10 +13209,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12531,
+    "agent": 12542,
     "escalation": 54,
     "substitution": 365,
-    "person": 593,
+    "person": 597,
     "governance": 92
    },
    {
@@ -13214,7 +13220,7 @@
     "agent": 0,
     "escalation": 22,
     "substitution": 68,
-    "person": 180,
+    "person": 188,
     "governance": 24
    },
    {
@@ -13275,7 +13281,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 214,
+    "agent": 224,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14061,7 +14067,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 355,
+    "person": 363,
     "governance": 7
    },
    {
@@ -14085,10 +14091,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 734,
+    "agent": 745,
     "escalation": 2,
     "substitution": 10,
-    "person": 259,
+    "person": 263,
     "governance": 5
    },
    {
@@ -14097,7 +14103,7 @@
     "agent": 0,
     "escalation": 3,
     "substitution": 0,
-    "person": 100,
+    "person": 108,
     "governance": 2
    },
    {
@@ -14148,7 +14154,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 193,
+    "agent": 203,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
