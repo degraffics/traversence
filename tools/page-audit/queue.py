@@ -161,6 +161,9 @@ def move_of(a):
         own = re.fullmatch(r'PM task call \((\d+)-\d+\)', who(a))
         if why and own and int(own.group(1)) == m.get('id') and "isn't open on the Work queue" in why:
             why = ''
+        # #2067 r2e-b: consolidate links a ticket closed before it was replaced (QueueReview::consolidate; its rescues count on the new one)
+        if why and a.cmd == 'consolidate' and "isn't open on the Work queue" in why:
+            why = ''
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
             raise SystemExit('Refused: ' + why)
     if a.cmd == 'take':
