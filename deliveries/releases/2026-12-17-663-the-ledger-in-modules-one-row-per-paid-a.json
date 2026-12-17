@@ -6,7 +6,7 @@
     "zip": "ledger-6.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -39,9 +39,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T08:09:28+00:00",
+        "at": "2026-12-17T08:14:40+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -57,9 +57,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "1 problem: Access or privacy (0066 included): Doesn't open now: 500 (executive, /admin/, phone) · https://github.com/degraffics/traversence/actions/runs/50007271408"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 1 problem: Access or privacy (0066 included): Doesn't open now: 500 (executive, /admin/, phone) · https://github.com/degraffics/traversence/actions/runs/50007271408"
     },
     "log": [
         {
@@ -91,6 +96,21 @@
             "at": "2026-12-17T08:09:28+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T08:09:30+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T08:14:40+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Access or privacy (0066 included): Doesn't open now: 500 (executive, /admin/, phone)"
+        },
+        {
+            "at": "2026-12-17T08:14:40+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 1 problem: Access or privacy (0066 included): Doesn't open now: 500 (executive, /admin/, phone) · https://github.com/degraffics/traversence/actions/runs/50007271408). Nothing on the live site changed; the session that built it sends a fixed build (1 file back to live's copy on staging; 3 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
