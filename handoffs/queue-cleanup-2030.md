@@ -67,5 +67,8 @@ kept by exempt() as before: it is #2035's triage to close, not this rule's.
   allowed path, never by bypassing the guard in the code under test.
 - A one-shot move that has "ended" needs a way to finish what a corrected rule now covers: a next key with its own copy and Undo,
   run only when something is left, keeps "safe twice" and "never over an Undo".
+- donewhen.parse reads "no ticket says 'X'" as words a page must show (its negation test looks only at the 12 characters before the
+  quote), so queue-cleanup-2030-2.zip (release #719) was withdrawn on staging for the inverse of its clause. Resent as
+  queue-cleanup-2030-3.zip with `done_when_live` and the named test as its staging check; the parser's negation is for its owner (#2067).
 - live-read artifacts are blocked from a session (blob host); `to_log` plus reading and deleting the run's log works, and the run
   must be matched by its title, since other sessions dispatch the same workflow.
