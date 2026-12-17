@@ -33,16 +33,35 @@ expected()); the design in `handoffs/2026-12-16-wq2035-build/README.md` "Next (3
 - Tests: `tools/deciding-pm-tests/expected_2067_db.php` 36/36 on MariaDB (stops at its first check on the live copy);
   `tools/pm-run/test_overdue_2067.py` 7; tools/pm-run 68 passed; every deciding-pm, queue and queue-dispatch test as on the live copy.
 
-## r4b (built, waiting on the files' other releases): the queue's late flag and the PM's work
+## r4a-2 (Live, live harm): escalations paced — `expected-time-2067-2.zip`, release #694 (Live 14:08 UTC), PR #2523
 
-Two small edits, applied to the newest live copies once those are Live (tested on the live copy with r4a over it):
-- `QueueTruth::context` loads `ExpectedTime::all` into `QueueTruth::$expected`; `flags()` sets `late` to `ExpectedTime::words()` when
-  past its expected time (a due date someone set still comes first, move 13476). GaugeTasks::queue (the panel, its "N late" and the
-  on-time gauge, ControlGauges) carries it with no change of its own.
-- `DecidingPm::work`'s `redo` reads `Overdue (#2067 r4): %The PM acts: its delivery is taken again%` like a self-withdrawal, so the kick
-  finds the re-take (r4a's kick finds triage and deliver work; a re-take alone waits for the next run's triage.py).
-- Waits on: `wq-true-735.zip` (#735, QueueTruth.php) and `brief-answer-2067.zip` (r2k, DecidingPm::work, GaugeTasks.php) Live;
-  `parallel-pm-752.zip` is Live (release #682). Test: `tools/deciding-pm-tests/expected_2067b_db.php` 11/11 with r4b (4 fail without).
+r4a's first overdue pass escalated every "escalate"-kind ticket at once: 88 pm-task answer calls (approve) 13:26-14:08 UTC against 19 runs
+in the 86 minutes before (the CEO's live read, 13:51). Now: no escalation on a first overdue (said, the PM kicked: act `later`); escalation
+only a span later with still no move, at most `ExpectedTime::ESC_PER_CHECK` (1) per drain, highest priority and longest overdue first;
+re-routes share that budget. After 14:09: 0 approve calls. Test `expected_2067_db.php` 39/39 (4 fail on #688's copy).
+
+## Reading it live: `live-read.yml` READ=expected (PR #2524)
+
+queue-read.php's `expected` summary, printed between markers and as a "Result vs time" notice on the run (readable from a session through
+the check-run annotations API: run -> check_suite_id -> check-runs -> annotations; artifacts and logs are out of a session's network).
+14:09 UTC: 296 open, 222 on time, 74 late, 32 escalated; 14:19 the same; 14:40: 212 on time, 84 late, 15 escalated.
+
+## r4b (Live): an overdue re-take is work for the PM — `expected-time-2067-3.zip`, release #697, PR #2530
+
+`DecidingPm::work`'s `redo` reads `Overdue (#2067 r4): %The PM acts: its delivery is taken again%` (the same rule as triage.py), so the
+kick finds it. Test `expected_2067b_db.php` 7/7 (2 fail without); every other deciding-pm test as on the live copy.
+
+## r4b-2 (built, waits on #735's `wq-true-735.zip` Live): the queue's late flag
+
+`QueueTruth::context` loads `ExpectedTime::all` into `QueueTruth::$expected`; `flags()` sets `late` to `ExpectedTime::words()` when past
+its expected time (a due date someone set still first, move 13476); GaugeTasks::queue carries it to the panel and the on-time gauge.
+Test `expected_2067c_db.php` (in main; fails until it ships). #735's own on-time count reads ExpectedTime::state already (its message).
+
+## Open: the late count isn't falling yet
+
+The check now sees every stall; only PM runs (one at a time, or #752's parallel runs) and paced escalations clear them, so the backlog
+(84 late at 14:40) drains at about one escalation per drain. The pace is the COO's and CFO's call (ESC_PER_CHECK, parallel runs), reported
+to the CEO, not changed here.
 
 ## What the system learned
 
@@ -53,5 +72,7 @@ Two small edits, applied to the newest live copies once those are Live (tested o
   are no move, so "said once a day" refusals can't hide a stall.
 - An escalation asked by a writer the answer path doesn't recognise is never routed (`TaskCall::openAsked` reads only task calls,
   sessions and pm-runs): the first test run showed "question is not open on it". Escalations are asked in the PM run's form.
+- A check that turns a backlog into events turns it into calls: the first pass over 296 tickets escalated every one it could, and each
+  escalation was an answer call. Anything that acts per ticket on a sweep needs a pace from the start, sized to what the lanes can take.
 - Three releases held the files this needed (QueueTruth.php by #735, DecidingPm.php and GaugeTasks.php by r2k and #752): the release
   was split so the part on free files went at once, and the rest waits on those claims' ends, never built on a copy that isn't live.
