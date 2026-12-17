@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T18:51:45.382Z",
+ "at": "2026-12-17T18:58:15.918Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,14 +40,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T18:45:10Z",
    "at_utc": "2026-12-10T18:24:36Z"
-  },
-  {
-   "id": 2067,
-   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T18:15:24Z",
-   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 86,
@@ -7990,7 +7982,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1,",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -9596,7 +9588,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10531,19 +10523,19 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "audit-path-2067.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
+   "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why\n\nStill to do (a partial delivery, pm-run 50130972670): r5 the audit path; r2e-b, r3 and expected tests already pass on the mirror; still open: five consecutive tickets Do to Done with zero session touches, and two clean hours on live",
    "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10552,9 +10544,9 @@
    "offered_utc": "2026-12-17T18:15:24Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Delayed",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10808,7 +10800,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10847,7 +10839,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10886,7 +10878,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11178,7 +11170,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "parallel_752_db-test passes (tools/deciding-pm-tests/parallel_752_db.php on MariaDB: one triage beside N-1 deliveries, never two triage runs); pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait; no two runs share a ticket or scope file in releases/pm-locks.json",
-   "session": "PM task call (2102-261217184940)",
+   "session": "PM task call (2102-261217185522)",
    "returned": "Returned to the queue Dec 17, 13:41 UTC: Session (session_01CXLi5hfbEhoRNRrVujkcAd) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -11743,7 +11735,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11782,7 +11774,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12313,8 +12305,14 @@
    }
   ],
   "untyped": {
-   "count": 369,
+   "count": 370,
    "last_day": [
+    {
+     "record": 32857,
+     "ticket": 2102,
+     "kind": "outcome",
+     "words": "Task call 2102-261217184940: failed · not yet observable: waits on the next pm-run kick with triage and deliveries both…"
+    },
     {
      "record": 32822,
      "ticket": 2102,
@@ -12428,12 +12426,6 @@
      "ticket": 21,
      "kind": "incident",
      "words": "0182: ticket #21 · task #21 · 2026-12-17 15:45 UTC · No activity for 12.5 hours at Building (Priority 4: its stall time…"
-    },
-    {
-     "record": 31857,
-     "ticket": 153,
-     "kind": "incident",
-     "words": "R6: PM task call (153-261217033013) · task #153 · 2026-12-17 15:45 UTC · claim held with no sign of work since Dec 17, …"
     }
    ]
   },
@@ -12465,10 +12457,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16223,
+   "agent": 16234,
    "escalation": 163,
    "substitution": 608,
-   "person": 2288,
+   "person": 2306,
    "governance": 200
   },
   "agent_share": 0.955,
@@ -12579,10 +12571,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2914,
+    "agent": 2925,
     "escalation": 54,
     "substitution": 66,
-    "person": 1650,
+    "person": 1668,
     "governance": 44
    }
   ],
@@ -12600,7 +12592,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 199,
+    "person": 200,
     "governance": 23
    },
    {
@@ -12656,12 +12648,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 704,
+    "person": 707,
     "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 992,
+    "agent": 996,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12693,10 +12685,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13819,
+    "agent": 13826,
     "escalation": 89,
     "substitution": 401,
-    "person": 822,
+    "person": 836,
     "governance": 109
    },
    {
@@ -13523,7 +13515,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 120,
+    "person": 121,
     "governance": 2
    },
    {
@@ -13568,13 +13560,13 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 650,
+    "person": 653,
     "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 73,
+    "agent": 77,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13601,10 +13593,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2022,
+    "agent": 2029,
     "escalation": 37,
     "substitution": 46,
-    "person": 488,
+    "person": 502,
     "governance": 22
    },
    {
@@ -13881,8 +13873,8 @@
   "planning": 144,
   "briefs_being_completed": 3,
   "building": 2,
-  "implementation": 0,
-  "confirmation": 119,
+  "implementation": 1,
+  "confirmation": 118,
   "stuck": 40,
   "done": 994
  }
