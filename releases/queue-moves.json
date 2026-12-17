@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2034-261217134545)",
-   "id": 2034,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 16881,
-   "at": "2026-12-17T13:54:24Z"
-  },
-  {
    "session": "PM task call (1010-261217134407)",
    "id": 1010,
    "record": {
@@ -12582,7 +12570,18 @@
    },
    "n": 18048,
    "at": "2026-12-17T19:54:23Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gktChW7eYsFnNsyX5)",
+   "id": 2033,
+   "record": {
+    "kind": "decision",
+    "body": "Build choices, each from the CFO's approval (move 15172): (1) BatchRun::send refuses when batches this month + the site's AI (its month spend or its ai_month_usd kept for it, whichever is more, so batches never starve the $40) + this batch would pass the Console limit; the Console limit is recorded as Thresholds console_month_usd (109 USD default, standing every month, January 2027 included, changed only by a new Console reading), so it is a setting with history, not a constant; (2) batch_month_usd range 0-109 and never above console_month_usd, default 69 (=109-40, the CFO's 'equivalently'); (3) the notes say 109 is the standing Console limit, not 'for December'; a new Console reading recorded in console_month_usd also lifts a usage-limit hold; (4) 'the batch's $50' becomes 'the month's batch limit' in BatchRun.php (:374, :420, :421), team-console.php and TeamRunner.php's agent text; FAQ 0890 updated (R16). ApiBalance's batch earmark shows the effective limit (BatchRun::limitUsd). Plus R17: /admin/config/thresholds at 390.",
+    "role": ""
+   },
+   "n": 18049,
+   "at": "2026-12-17T19:54:25Z"
   }
  ],
- "last_n": 18048
+ "last_n": 18049
 }
