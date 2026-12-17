@@ -6,37 +6,42 @@
     "zip": "deciding-pm-2035-r3g1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 00:53:49",
     "staged_at": "2026-12-17 00:53:51",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 00:56:40",
+    "live_at": "2026-12-17 00:56:40",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2910-i-m-on-the-traversence-team-what-happens-when-a-review-asks.md": {
             "sha": "cd962378e91af9e3ff031b78da4b12278bb828bdc9601880b9ca9481a007fac7",
             "size": 751,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq/030-the-directory-get-local/2900-i-m-on-the-traversence-team-what-starts-the-project-manager.md": {
             "sha": "993f974a1cf19696363a1fc080b5216bb4307ef877c960622f286bd518da065c",
             "size": 1521,
-            "live_was": "04135ceb4c551f35732cdbcbae812b3b6c9fb66effc912656cd1fbc20000b8e5"
+            "live_was": "04135ceb4c551f35732cdbcbae812b3b6c9fb66effc912656cd1fbc20000b8e5",
+            "existed": true,
+            "old_sha": "04135ceb4c551f35732cdbcbae812b3b6c9fb66effc912656cd1fbc20000b8e5"
         },
         "app/lib/DecidingPm.php": {
             "sha": "c6a9caf63eb05d2b2de0bd45b974f5c76ba28b430e0d677de67e443a17ca7fc2",
             "size": 93686,
-            "live_was": "f58766fb8f53de2a089ed2e2a118d5c4502363e0a27ce53e95d00c1e9bcab59e"
+            "live_was": "f58766fb8f53de2a089ed2e2a118d5c4502363e0a27ce53e95d00c1e9bcab59e",
+            "existed": true,
+            "old_sha": "f58766fb8f53de2a089ed2e2a118d5c4502363e0a27ce53e95d00c1e9bcab59e"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T00:53:51+00:00",
+        "where": "live",
+        "at": "2026-12-17T00:56:43+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,31 @@
             "at": "2026-12-17T00:53:51+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T00:53:54+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T00:56:40+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T00:56:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T00:56:40+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T00:56:43+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
