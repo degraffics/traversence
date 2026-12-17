@@ -4,85 +4,6 @@
    "session": "PM task call (628-261217110419)",
    "id": 628,
    "record": {
-    "kind": "result",
-    "body": "FAIL. Mirror: sync-app/lib/DraftCheck.php has setPlan/mayPlan/askCollect (5 hits) and queue.py has 'plan' (--scope/--brief). planstep_test.php against the mirror: 41 passed, 4 failed (scope naming only workers/x.py was accepted not refused; same scope again recorded a second 'Plan set' not 'unchanged'; collect-the-named-files step; DB errors 'batch_id'/'name' column missing in the test schema). live-read/queue.json lists only #372 among #370/#372/#373/#374 (Confirmation, open); no 'Plan set' record shown for #370, #373, #374 and none visible in live-read for #372; control board text shows no 'plan names no file' ask. Not shown: Plan set records on #370/#373/#374 (need the PM collect call after the next draftBatch run).",
-    "role": "PM task call"
-   },
-   "n": 15879,
-   "at": "2026-12-17T11:08:35Z"
-  },
-  {
-   "session": "PM task call (170-261217110441)",
-   "id": 170,
-   "record": {
-    "kind": "start",
-    "body": "verify: checking live result of Open now line on listing page",
-    "role": "PM task call"
-   },
-   "n": 15880,
-   "at": "2026-12-17T11:08:36Z"
-  },
-  {
-   "session": "PM task call (628-261217110419)",
-   "id": 628,
-   "record": {
-    "kind": "end",
-    "body": "verify failed; nothing changed",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 15881,
-   "at": "2026-12-17T11:08:39Z"
-  },
-  {
-   "session": "PM task call (170-261217110441)",
-   "id": 170,
-   "record": {
-    "kind": "result",
-    "body": "Release #676 live 2026-12-17 11:01Z, byte-checked 3 files (live-read/ticket.json). Mirror sync-storage/listing/view.php:509-510 uses Hours::line (same as card, api/search_listings.php) and shows 'Hours not known' when empty. Not shown: rendered listing page at 1280/390 (live-read only reads admin pages; no sandbox check for #170).",
-    "role": "PM task call"
-   },
-   "n": 15882,
-   "at": "2026-12-17T11:08:43Z"
-  },
-  {
-   "session": "PM task call (170-261217110441)",
-   "id": 170,
-   "record": {
-    "kind": "end",
-    "body": "verify done",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 15883,
-   "at": "2026-12-17T11:08:45Z"
-  },
-  {
-   "session": "Builder (pm-run 50038137299, group 000)",
-   "id": 187,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50038137299: failed \u00b7 no claim for #187: it cites no commit, file:line on the live mirror, passing test or live-read row \u00b7 #187 already done: `traverse-3way-sync/sync-app/lib/AdrCheck.php` on the live mirror (`adr-check.zip`, live on the 2026-12-03 14:34 UTC sync); `tools/adr-check-tests/check.php` run against that live mirror with MariaDB at 127.0.0.1, 24 of 24 passed (the test fix is commit e4a61cf27 on branch pm-tas\u2026 \u00b7 landed on main with no site release (e4a61cf279111b8924f41e1b1f2eda6223f651df, branch pm-task-pm-50038137299-000) \u00b7 cost $0.37 (the builder's call, for the group #187). https://github.com/degraffics/traversence/actions/runs/50038137299",
-    "role": "Builder"
-   },
-   "n": 15884,
-   "at": "2026-12-17T11:08:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50038137299 group 000 (#187): failed (#187 failed) \u00b7 #187 already done: `traverse-3way-sync/sync-app/lib/AdrCheck.php` on the live mirror (`adr-check.zip`, live on the 2026-12-03 14:34 UTC sync); `tools/adr-check-tests/check.php` run against that live mirror with MariaDB at 127.0.0.1, 24 of 24 passed (the test fix is commit e4a61cf27 on branch pm-tas\u2026 \u00b7 landed on main with no site release (e4a61cf279111b8924f41e1b1f2eda6223f651df, branch pm-task-pm-50038137299-000); cost $0.37",
-    "role": "Project Manager"
-   },
-   "n": 15885,
-   "at": "2026-12-17T11:08:59Z"
-  },
-  {
-   "session": "PM task call (628-261217110419)",
-   "id": 628,
-   "record": {
     "kind": "outcome",
     "body": "Task call 628-261217110419: failed \u00b7 setPlan, mayPlan, askCollect and the queue.py plan move are live, but planstep_test passes 41 and fails 4, and no \"Plan set\" record shows on #370, #372, #373 or #374. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T12:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50038035125",
     "role": "PM task call"
@@ -14911,7 +14832,18 @@
    },
    "n": 17258,
    "at": "2026-12-17T17:08:24Z"
+  },
+  {
+   "session": "PM task call (153-261217170002)",
+   "id": 153,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 153-261217170002: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): The nightly run is shown finishing every night, but the Nov 29 stall cause and the Continue/Cancel control aren't in live-read/. The run log in dw-admin-config-preflight-1280.txt lists Dec 2\u201317 runs as Finished. The Dec 17 run took 30 s, and the Nov 29 run reads \"Finished (continued 1 time after it (cost $0.13) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50108037409",
+    "role": "PM task call"
+   },
+   "n": 17259,
+   "at": "2026-12-17T17:09:14Z"
   }
  ],
- "last_n": 17255
+ "last_n": 17259
 }
