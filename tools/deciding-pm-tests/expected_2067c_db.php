@@ -51,7 +51,7 @@ $deliver = fn (int $id) => QueueDispatch::record($pdo, $id, $RUN, 'decision', De
 
 
 
-$tDel = $mk('Overdue: its delivery under way, no release'); $do($tDel); $deliver($tDel);
+$tDel = $mk('Overdue: its delivery under way, no release (Urgent: re-taken, r4c)', ['priority' => 2]); $do($tDel); $deliver($tDel);
 $tOk = $mk('On time: delivered an hour ago'); $do($tOk); $deliver($tOk);
 foreach ([$tDel => 3, $tOk => 1] as $id => $h) $back($id, $h);
 ExpectedTime::check($pdo);

@@ -113,6 +113,24 @@ def stale(t, now, hours=STALE_HOURS):
     return 'its verdict of %s UTC was not carried out and nothing has moved on it since' % v.strftime('%Y-%m-%d %H:%M')
 
 
+def overdue_retriage_ids(q):
+    """#2067 r4c (the CEO's pace, 14:43 UTC): {id: why} of the tickets the site's overdue check sent back to triage: an Overdue record
+    whose act is "it is triaged again first" after the ticket's newest verdict line. Decided again from what is true now: do, merge, close
+    or re-time (a dated event it rightly waits on, as a watched condition)."""
+    out = {}
+    for t in q.get('tickets', []):
+        i = int(t.get('id') or 0)
+        if i <= 0 or i == TICKET:
+            continue
+        hs = [str(h[-1] if isinstance(h, (list, tuple)) else h) for h in (t.get('history') or [])]
+        o = max((j for j, h in enumerate(hs) if OVERDUE in h and OVERDUE_RETRIAGE in h), default=-1)
+        v = max((j for j, h in enumerate(hs) if VERDICT_LINE in h), default=-1)
+        # the History is oldest first (QueueRead::ticket reverses control_log's newest 15): a larger index is newer
+        if o >= 0 and o > v:
+            out[i] = 'past its expected time with no move (#2067 r4c): decide again from what is true now: do, merge, close, or re-time it'
+    return out
+
+
 def stale_ids(q, triaged, now, hours=STALE_HOURS):
     """{id: why} of the triaged open tickets that are stale (stale()). triaged: the ids, or {id: latest verdict}. A ticket still open
     whose latest verdict closes it (merge, close, done) and is older than `hours` is stale whatever moved since: the apply kept it
@@ -223,6 +241,9 @@ not carried out: give it "do" (finish or verify it) or "tier5", never close or m
 A ticket whose "retriage" starts "the Founder answered its Decision Brief" had a Tier 5 verdict and the Founder has ruled (#2067 r2k): his
 answer is the ruling, quoted there. Decide again carrying it out (do, with the scope his answer sets, or close if he said not to), never
 "tier5" on the same question again.
+A ticket whose "retriage" says it is past its expected time with no move (#2067 r4c) is decided again the same way: do (it is still
+wanted as it stands), merge, close (its reason), or re-time: do, with "why" naming the dated event it rightly waits on ("waits on <event>,
+<YYYY-MM-DD>"). Its verdict is its new move: its next expected time starts from it.
 
 Write {verdicts_path} as JSON, exactly:
 {{"batch": "{os.path.basename(batch_path)}", "tickets": [
@@ -669,6 +690,7 @@ ANSWER = re.compile(r'\banswered: |\bQuestion #\d+ answered\b|\bTier \d answer: 
 SELF_ANSWER = 'PM delivery (#2035) answer:'          # pm-run's own re-take line, never an answer to a question
 OVERDUE = 'Overdue (#2067 r4): '                  # ExpectedTime::OVERDUE: past its expected time with no move (#2067 r4)
 OVERDUE_RETAKE = 'The PM acts: its delivery is taken again'   # ExpectedTime::ACTS['retake'], as the record says it
+OVERDUE_RETRIAGE = 'The PM acts: it is triaged again first'    # ExpectedTime::ACTS['retriage'] (#2067 r4c)
 WATCH = 'Watched condition (#2061): '               # DecidingPm::WATCH (the site skips it in work(); QueueRead exports it as "watch")
 WATCH_END = 'Watch ended (#2061): '                 # DecidingPm::WATCH_END
 ESCALATION = 'PM escalation (#2061): '              # the PM's one escalation of a repeat (a question its answerer gets: DecidingPm::questions)
@@ -1458,6 +1480,7 @@ def main(argv=None):
         skip = triaged_ids(a.done)
         st = stale_ids(q, {i: v for i, v in latest_verdicts(a.done).items() if i in skip}, now_utc(a.now), a.stale_hours) if a.stale_hours > 0 else {}
         st.update(answered_ids(q, {i: v for i, v in latest_verdicts(a.done).items() if i in skip}))   # #2067 r2k: released by the Founder's answer
+        st.update({i: w for i, w in overdue_retriage_ids(q).items() if i not in st})   # #2067 r4c: the overdue check's re-triage
         for t in q.get('tickets', []):
             if int(t.get('id') or 0) in st:
                 t['retriage'] = st[int(t['id'])]
