@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50068740445)",
-   "id": 1123,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50068740445 delivers it now, group \"release pipeline\", P2, team: builder, verifier; with #149, #754, #1123. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 16897,
-   "at": "2026-12-17T13:55:09Z"
-  },
-  {
-   "session": "PM task call (3-261217134338)",
-   "id": 3,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 3-261217134338: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the acknowledged alarms' \"Seen by\" and Undo are in closed drawers on the live page, so the read can't show them. The mirror's code has all three parts. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50066936272",
-    "role": "PM task call"
-   },
-   "n": 16898,
-   "at": "2026-12-17T13:55:12Z"
-  },
-  {
-   "session": "PM task call (924-261217134527)",
-   "id": 924,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 924-261217134527: done \u00b7 answered as the COO: already set; #924 is built and live, so there is no re-take, split or close. It waits on its Confirm verify verdict, which the Project Manager runs next. (cost $0.17) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50067290260",
-    "role": "PM task call"
-   },
-   "n": 16899,
-   "at": "2026-12-17T13:55:15Z"
-  },
-  {
    "session": "PM task call (759-261217134523)",
    "id": 759,
    "record": {
@@ -12514,7 +12481,14 @@
    "goal": "No call goes past the site's $40 AI cap in a month, and verifies and PM work run on their own pools, so the cap never blocks them (for the team and the CFO)",
    "n": 18057,
    "at": "2026-12-17T19:55:08Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50142979010, plan 000)",
+   "id": 2144,
+   "done_when": "/admin/config/ai shows 'What the site spends on AI, feature by feature'; ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line); ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit); the cap and its reset date are recorded on this ticket by the CFO",
+   "n": 18058,
+   "at": "2026-12-17T19:55:17Z"
   }
  ],
- "last_n": 18057
+ "last_n": 18058
 }
