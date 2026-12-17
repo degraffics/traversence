@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49856624207)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run waits for capacity (#2035): mode deliver, run 49856624207: the site gave no claude_capacity (health.php), so the run cannot check capacity. The site starts it again on the event that frees capacity (DecidingPm::resume).",
-    "role": ""
-   },
-   "n": 13871,
-   "at": "2026-12-16T17:17:45Z"
-  },
-  {
    "session": "Builder (session_01CXLi5h92xuQr6ZNh1oyPSn)",
    "id": 2035,
    "record": {
@@ -3964,7 +3953,14 @@
    },
    "n": 14270,
    "at": "2026-12-17T02:11:20Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49956065218, plan 000)",
+   "id": 1031,
+   "done_when": "On the live Work queue, no ticket held by a 'PM task call (\u2026)' session is returned by QueueDispatch::sweep before its outcome record, and a gate or design move written after the call's own 'end' is applied, not refused; tools/queue-dispatch-tests/sweep.php passes on MariaDB showing a PM task call's claim kept until TaskCall::outcome clears it, a never-posting call still returned by silent(), and an ordinary session that ends and keeps its claim still returned",
+   "n": 14271,
+   "at": "2026-12-17T02:11:57Z"
   }
  ],
- "last_n": 14270
+ "last_n": 14271
 }
