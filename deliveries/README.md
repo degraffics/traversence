@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `report-2090-11.zip` | 08284f1 Sync: 2026-12-17 20:39 UTC | pending |  | `app/lib/Report.php`, `app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-is-the-report.md` | #2090 r6 resent after #2142 and #58 (the CEO, 20:57 UTC); built on Sync: 2026-12-17 20:39 UTC Sent through git (releases/inbox). |
 | `wq2067-r6c.zip` | 08284f1 Sync: 2026-12-17 20:39 UTC | pending |  | `app/lib/DecidingPm.php`, `app/lib/DraftCheck.php`, `app/ui/faq/140-how-the-site-works/0190-how-do-you-check-that-a-fix-is-really-finished.md` | #2067 r6c: a docs or tools ticket closes on its verifier's pass citing its change in main; verifyVerdict reads the verifier's closing line. Built on Sync: 2026-12-17 20:39 UTC Sent through git (releases/inbox). |
 | `team-vet-standin-2110-r2.zip` | 08284f1 Sync: 2026-12-17 20:39 UTC | pending |  | `app/lib/TaskCall.php` | #2110 r2: jobWait asks a stand-in by its name (askStandIn), built on Sync: 2026-12-17 20:39 UTC Sent through git (releases/inbox). |
 | `queue-cleanup-2030-3.zip` | 6913136 Sync: 2026-12-17 20:17 UTC | live | dfebe17 Sync: 2026-12-17 20:37 UTC |  | #2030 r2 resend of queue-cleanup-2030-2.zip (withdrawn by an inverted Done-when page check), built on Sync 2026-12-17 20:17 UTC (6913136) Sent through git (releases/inbox). |
