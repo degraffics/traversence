@@ -2,126 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 1189,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 #548 withdrew on new colours (#0078a8 #333333 #dddddd on /directory/); the resend, release #570 (deliveries/releases/2026-12-12-570-scheduled-jobs-*.json), is state live, live_at 2026-12-12 09:27:21, live checks ok; #573 later changed Access.php again",
-    "role": "project-manager"
-   },
-   "n": 14791,
-   "at": "2026-12-17T04:37:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 1204,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 #578 withdrew on 'Migrations ran on staging' (ai_jobs absent in degraff1_stg); the resend, release #580 (deliveries/releases/2026-12-12-580-cost-and-flow-*.json), is state live, live_at 2026-12-12 13:20:23, live checks ok; mirror FlowMeasures.php matches its sha",
-    "role": "project-manager"
-   },
-   "n": 14792,
-   "at": "2026-12-17T04:37:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 2052,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 #612 withdrew on the 406 /api/stg-csp.php; the resend, release #616 (deliveries/releases/2026-12-16-616-the-deciding-pm-release-3b-*.json), is state live, live_at 2026-12-16 19:03:49, checks ok on live; mirror sync-app/lib/TicketGuard.php exists and GaugeTasks.php line 80 carries it",
-    "role": "project-manager"
-   },
-   "n": 14793,
-   "at": "2026-12-17T04:37:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 207,
-   "goal": "Staff using a Pulse case opened under its row get one dialog, not two, when a tool opens in the side panel (launch gate 1 path 'Decide a report')",
-   "n": 14794,
-   "at": "2026-12-17T04:37:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 207,
-   "done_when": "release live and byte-checked: traverse-3way-sync/sync-app/ui/pulse-ui.php open() makes the in-place case a region and home() makes it a dialog in the drawer; tools/pulse-tests/one-dialog.cjs passes 12 of 12 at 1280 and 390; the before-and-after check on /admin/dashboard/stream (executive, desktop) passes, its list count the same before and after",
-   "n": 14795,
-   "at": "2026-12-17T04:37:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 207,
-   "scope": "app/ui/pulse-ui.php; tools/pulse-tests/one-dialog.cjs",
-   "n": 14796,
-   "at": "2026-12-17T04:37:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 207,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 #373 withdrew on 'a list holds fewer: 152 before, 151 after' on /admin/dashboard/stream, but its only change was two lines in open()/home() of pulse-ui.php (handoffs/pulse-one-dialog/README.md), which touch no data, so the builder rebuilds on the live copy, runs one-dialog.cjs, and states the cause of the count (a live row moving between the two looks) before resending; live pulse-ui.php:619 still has role=dialog aria-modal, so not done",
-    "role": "project-manager"
-   },
-   "n": 14797,
-   "at": "2026-12-17T04:37:42Z"
-  },
-  {
-   "session": "Builder (pm-run 49976790651, group 000)",
-   "id": 904,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49976790651: already \u00b7 file:line TaskCall.php:889; a passing test (passes 34 of 34) \u00b7 #904 already done: TaskCall.php:889,923,2204 on the live mirror, and tools/queue-tests/design-calls.php passes 34 of 34. #1030 already done: design-calls.php line 88 (a `changes` review leaves 0 failures and starts the next mockup) passes. #1033 already done: TaskCall.php:1889-1891, and tools/queue\u2026 \u00b7 cost $0.23 (the builder's call, for the group #904, #1030, #1033). https://github.com/degraffics/traversence/actions/runs/49976790651",
-    "role": "Builder"
-   },
-   "n": 14798,
-   "at": "2026-12-17T04:37:45Z"
-  },
-  {
-   "session": "Builder (pm-run 49976790651, group 000)",
-   "id": 1030,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49976790651: already \u00b7 file:line design-calls.php line 88 \u00b7 #904 already done: TaskCall.php:889,923,2204 on the live mirror, and tools/queue-tests/design-calls.php passes 34 of 34. #1030 already done: design-calls.php line 88 (a `changes` review leaves 0 failures and starts the next mockup) passes. #1033 already done: TaskCall.php:1889-1891, and tools/queue\u2026 \u00b7 cost $0.23 (the builder's call, for the group #904, #1030, #1033). https://github.com/degraffics/traversence/actions/runs/49976790651",
-    "role": "Builder"
-   },
-   "n": 14799,
-   "at": "2026-12-17T04:37:46Z"
-  },
-  {
-   "session": "Builder (pm-run 49976790651, group 000)",
-   "id": 1033,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49976790651: already \u00b7 file:line TaskCall.php:1889 \u00b7 #904 already done: TaskCall.php:889,923,2204 on the live mirror, and tools/queue-tests/design-calls.php passes 34 of 34. #1030 already done: design-calls.php line 88 (a `changes` review leaves 0 failures and starts the next mockup) passes. #1033 already done: TaskCall.php:1889-1891, and tools/queue\u2026 \u00b7 cost $0.23 (the builder's call, for the group #904, #1030, #1033). https://github.com/degraffics/traversence/actions/runs/49976790651",
-    "role": "Builder"
-   },
-   "n": 14800,
-   "at": "2026-12-17T04:37:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49976790651 group 000 (#904, #1030, #1033): refused \u00b7 #904 already done: TaskCall.php:889,923,2204 on the live mirror, and tools/queue-tests/design-calls.php passes 34 of 34. #1030 already done: design-calls.php line 88 (a `changes` review leaves 0 failures and starts the next mockup) passes. #1033 already done: TaskCall.php:1889-1891, and tools/queue\u2026; cost $0.23",
-    "role": "Project Manager"
-   },
-   "n": 14801,
-   "at": "2026-12-17T04:37:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
-   "id": 2060,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 release #632 (deliveries/releases/2026-12-16-632-the-work-queue-says-what-is-true-working.json) is state live, live_at 2026-12-17 01:47:48, live checks ok (3 of 3); on the mirror traverse-3way-sync/sync-app/lib/PmCommand.php and the FAQ file 2890 match its shas byte for byte; QueueDispatch.php and GaugeTasks.php differ only because later live releases #639 and #641 replaced them (mirror shas 2f238ad5, 3752951c)",
-    "role": "project-manager"
-   },
-   "n": 14802,
-   "at": "2026-12-17T04:37:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976790651, plan 000)",
    "id": 2035,
    "record": {
     "kind": "result",
@@ -10061,7 +9941,18 @@
    },
    "n": 15758,
    "at": "2026-12-17T10:37:12Z"
+  },
+  {
+   "session": "PM task call (187-261217103655)",
+   "id": 187,
+   "record": {
+    "kind": "start",
+    "body": "start: ADR check for #187",
+    "role": "PM task call"
+   },
+   "n": 15759,
+   "at": "2026-12-17T10:37:54Z"
   }
  ],
- "last_n": 15758
+ "last_n": 15759
 }
