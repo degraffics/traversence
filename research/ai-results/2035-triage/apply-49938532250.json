@@ -1,0 +1,135 @@
+{
+ "key": "triage-2035-49938532250",
+ "ticket": 2035,
+ "review_move": 14107,
+ "groups": [
+  {
+   "anchor": 2051,
+   "replaces": [
+    2053,
+    2057
+   ]
+  }
+ ],
+ "done": [
+  {
+   "id": 2046,
+   "evidence": "release #616"
+  },
+  {
+   "id": 2047,
+   "evidence": "release #616"
+  }
+ ],
+ "retire": [
+  {
+   "id": 2043,
+   "why": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2044,
+   "why": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2045,
+   "why": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2054,
+   "why": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2055,
+   "why": "PM triage (#2035): Close: Privacy/0066 meta-ticket spawned by #2031; Jason 2026-12-16: a ticket must not spawn tickets that clog the queue (#1136 ends such meta-tickets)."
+  }
+ ],
+ "keep": [
+  2039,
+  2040,
+  2041,
+  2048,
+  2050,
+  2052,
+  2058,
+  2059,
+  2060
+ ],
+ "notes": [
+  {
+   "id": 2039,
+   "note": "PM triage (#2035): Do: kept open. The PM proposed close (A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md).); the CFO disagreed on the spot-check: A money guard has no subject ticket: FlowGuard::money opens one cause ticket and closes it itself when allocations fit the balance (0183 §5). Not the 'trip is a state on its ticket' case; closing by … · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2040,
+   "note": "PM triage (#2035): Do: Scheduled job batch_tick ran past its 11 s limit twice and the scheduler set it aside (#608); fix the cause. · group: scheduled jobs · P3 · scope: ok · Done when: missing: batch_tick finishes within its limit on live, no longer set aside · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2041,
+   "note": "PM triage (#2035): Do: Colour #eef5f0 in control-console.php off the brand palette (css-theme-brand.md); old finding, not caused by a release. · group: brand colours · P3 · scope: ok · Done when: missing: the audit no longer reports the colour on /admin/config/control?tab=development · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2043,
+   "note": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md). · spot-checked by the COO: agreed (Same as #2045: lateness on #2034 is a state and record on that ticket since release #616 (live 19:03 UTC, 8/8 files byt…) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2044,
+   "note": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md). · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2045,
+   "note": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md). · spot-checked by the COO: agreed (A ticket past its Plan time is a condition on #2027 itself; release #616 (TicketGuard, FlowGuard) records it there and …) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2046,
+   "note": "PM triage (#2035): Done: release #616: Same withdrawn release #610 as #2047; its work is live as release #616. · spot-checked by the COO: agreed (Release #610's withdrawal (before-and-after look read the queue mid-load, fixed in design-rules.mjs); its content went …) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2047,
+   "note": "PM triage (#2035): Done: release #616: Release #610's content (3b: a guard's trip is a state on its ticket) went live as release #616 (19:03 UTC). · spot-checked by the CTO: agreed (#610 withdrew itself; its content (3b guard-as-state) went live as #616 at 19:03 UTC, Sync 19:07, 8/8 lib files byte-ma…) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2048,
+   "note": "PM triage (#2035): Do: Pre-flight line Library of Congress times out (15 s); decisions/0163 §10 needs pre-flight passing before Start the system. · group: scheduled jobs · P3 · scope: ok · Done when: ok · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2050,
+   "note": "PM triage (#2035): Do: Launch Checklist F.7 legal texts true and complete; follow-up of #113 from Tier 4 privacy review; outside-services registry names the processors. · group: legal texts · P2 · scope: ok · Done when: ok · team: the builder, the verifier, the Design reviewer, the COO (Tier 4) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2051,
+   "note": "PM triage (#2035): Do: Release #611 and #613/#616 syncs refused: GITHUB_SYNC_TOKEN lacks Actions read/write on traverse-3way-sync (R10, #200). Fix the token once; start the sync (R10). · group: 3-way sync token · P2 · scope: ok · Done when: missing: checkable: a release's Live event starts the sync and the site byte-checks it with no 403 · team: the builder, the verifier, the CTO (Tier 4) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2052,
+   "note": "PM triage (#2035): Do: Release #612 withdrew on the before-and-after check: 406 on /api/stg-csp.php in the executive's development tab; fix and resend (builder-playbook §3). · group: withdrawn releases · P3 · scope: ok · Done when: missing: the resent release passes the before-and-after check with no 406 and is live · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2053,
+   "note": "PM triage (#2035): Merge into #2051: Same cause as #2051: GITHUB_SYNC_TOKEN 403 on the 3-way sync. · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2054,
+   "note": "PM triage (#2035): Close: A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md). · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2055,
+   "note": "PM triage (#2035): Close: Privacy/0066 meta-ticket spawned by #2031; Jason 2026-12-16: a ticket must not spawn tickets that clog the queue (#1136 ends such meta-tickets). · spot-checked by the COO: agreed (A privacy/0066 check ticket spawned by #2031, a ticket about a ticket. Jason's 2026-12-16 ruling and TicketGuard's no-n…) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2057,
+   "note": "PM triage (#2035): Merge into #2051: Same cause as #2051: GITHUB_SYNC_TOKEN 403 on the 3-way sync. · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2058,
+   "note": "PM triage (#2035): Do: Colour #b45309 in admin/auto-imports.php off the brand palette (css-theme-brand.md); old finding, not caused by a release. · group: brand colours · P3 · scope: ok · Done when: missing: the audit no longer reports the colour on /admin/config/branding · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2059,
+   "note": "PM triage (#2035): Do: Release #614 (legal texts for launch, #113, F.7) withdrew on staging: /privacy.php fewer rows 8 vs 7; needs a fixed -2 build per builder-playbook §3. · group: legal texts · P2 · scope: ok · Done when: missing: the fixed legal texts live at /privacy.php, /terms with the before-and-after check passing · team: the builder, the verifier, the Design reviewer, the COO (Tier 4) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  },
+  {
+   "id": 2060,
+   "note": "PM triage (#2035): Do: Release #632 held 453 min at staging for the Tier 4 review and Prior Ruling Check on #735 (0180 §4); release in flight, get that review recorded. · group: withdrawn releases · P3 · scope: ok · Done when: missing: release #632 live and synced · team: the builder, the verifier, the COO (Tier 4) · Undo: queue.py undo-review 2035 triage-2035-49938532250"
+  }
+ ]
+}

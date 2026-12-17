@@ -1,0 +1,8 @@
+{"reviews":[
+{"id":2039,"executive":"CFO","agree":false,"why":"A money guard has no subject ticket: FlowGuard::money opens one cause ticket and closes it itself when allocations fit the balance (0183 §5). Not the 'trip is a state on its ticket' case; closing by hand hides a live money condition. Keep open."},
+{"id":2045,"executive":"COO","agree":true,"why":"A ticket past its Plan time is a condition on #2027 itself; release #616 (TicketGuard, FlowGuard) records it there and no longer opens a separate guard ticket. This one is a stale duplicate of that pattern."},
+{"id":2043,"executive":"COO","agree":true,"why":"Same as #2045: lateness on #2034 is a state and record on that ticket since release #616 (live 19:03 UTC, 8/8 files byte-match); a separate guard ticket is the clog Jason ruled against."},
+{"id":2055,"executive":"COO","agree":true,"why":"A privacy/0066 check ticket spawned by #2031, a ticket about a ticket. Jason's 2026-12-16 ruling and TicketGuard's no-nesting rule end these; #2031's own ticket carries the check."},
+{"id":2046,"executive":"COO","agree":true,"why":"Release #610's withdrawal (before-and-after look read the queue mid-load, fixed in design-rules.mjs); its content went live as #616 after a fresh before look passed. Nothing left to do."},
+{"id":2047,"executive":"CTO","agree":true,"why":"#610 withdrew itself; its content (3b guard-as-state) went live as #616 at 19:03 UTC, Sync 19:07, 8/8 lib files byte-match per the handoff and deliveries log. The withdrawal ticket is resolved."}
+]}

@@ -1,0 +1,185 @@
+{
+ "tickets": [
+  {
+   "id": 2039,
+   "verdict": "close",
+   "why": "A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2045,
+   "verdict": "close",
+   "why": "A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2054,
+   "verdict": "close",
+   "why": "A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2044,
+   "verdict": "close",
+   "why": "A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2043,
+   "verdict": "close",
+   "why": "A guard's trip is a state on its ticket, never a new ticket (Jason 2026-12-16; shipped in release #616, handoffs/2026-12-16-wq2035-build/README.md)."
+  },
+  {
+   "id": 2055,
+   "verdict": "close",
+   "why": "Privacy/0066 meta-ticket spawned by #2031; Jason 2026-12-16: a ticket must not spawn tickets that clog the queue (#1136 ends such meta-tickets)."
+  },
+  {
+   "id": 2047,
+   "verdict": "done",
+   "evidence": "release #616",
+   "why": "Release #610's content (3b: a guard's trip is a state on its ticket) went live as release #616 (19:03 UTC)."
+  },
+  {
+   "id": 2046,
+   "verdict": "done",
+   "evidence": "release #616",
+   "why": "Same withdrawn release #610 as #2047; its work is live as release #616."
+  },
+  {
+   "id": 2051,
+   "verdict": "do",
+   "why": "Release #611 and #613/#616 syncs refused: GITHUB_SYNC_TOKEN lacks Actions read/write on traverse-3way-sync (R10, #200). Fix the token once; start the sync (R10).",
+   "group": "3-way sync token",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: checkable: a release's Live event starts the sync and the site byte-checks it with no 403",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 2053,
+   "verdict": "merge",
+   "into": 2051,
+   "why": "Same cause as #2051: GITHUB_SYNC_TOKEN 403 on the 3-way sync."
+  },
+  {
+   "id": 2057,
+   "verdict": "merge",
+   "into": 2051,
+   "why": "Same cause as #2051: GITHUB_SYNC_TOKEN 403 on the 3-way sync."
+  },
+  {
+   "id": 2050,
+   "verdict": "do",
+   "why": "Launch Checklist F.7 legal texts true and complete; follow-up of #113 from Tier 4 privacy review; outside-services registry names the processors.",
+   "group": "legal texts",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 2059,
+   "verdict": "do",
+   "why": "Release #614 (legal texts for launch, #113, F.7) withdrew on staging: /privacy.php fewer rows 8 vs 7; needs a fixed -2 build per builder-playbook §3.",
+   "group": "legal texts",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: the fixed legal texts live at /privacy.php, /terms with the before-and-after check passing",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 2052,
+   "verdict": "do",
+   "why": "Release #612 withdrew on the before-and-after check: 406 on /api/stg-csp.php in the executive's development tab; fix and resend (builder-playbook §3).",
+   "group": "withdrawn releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: the resent release passes the before-and-after check with no 406 and is live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2060,
+   "verdict": "do",
+   "why": "Release #632 held 453 min at staging for the Tier 4 review and Prior Ruling Check on #735 (0180 §4); release in flight, get that review recorded.",
+   "group": "withdrawn releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: release #632 live and synced",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "COO"
+  },
+  {
+   "id": 2040,
+   "verdict": "do",
+   "why": "Scheduled job batch_tick ran past its 11 s limit twice and the scheduler set it aside (#608); fix the cause.",
+   "group": "scheduled jobs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: batch_tick finishes within its limit on live, no longer set aside",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2048,
+   "verdict": "do",
+   "why": "Pre-flight line Library of Congress times out (15 s); decisions/0163 §10 needs pre-flight passing before Start the system.",
+   "group": "scheduled jobs",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2041,
+   "verdict": "do",
+   "why": "Colour #eef5f0 in control-console.php off the brand palette (css-theme-brand.md); old finding, not caused by a release.",
+   "group": "brand colours",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: the audit no longer reports the colour on /admin/config/control?tab=development",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2058,
+   "verdict": "do",
+   "why": "Colour #b45309 in admin/auto-imports.php off the brand palette (css-theme-brand.md); old finding, not caused by a release.",
+   "group": "brand colours",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: the audit no longer reports the colour on /admin/config/branding",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
