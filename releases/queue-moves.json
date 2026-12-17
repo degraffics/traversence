@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 49866194075, plan 000)",
    "id": 284,
-   "scope": "website/admin/api.php, website/js/admin-releases.js, app/lib/Releases.php, tools/page-audit/check-kit.mjs, tools/page-audit/beforeafter.mjs, .github/workflows/beforeafter.yml, tools/release-tests/nav-fail.php",
-   "n": 13955,
-   "at": "2026-12-16T18:19:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49866194075, plan 000)",
-   "id": 284,
    "record": {
     "kind": "decision",
     "body": "PM plan (#2035): planned \u2014 scope and Done when written from handoffs/session-jobs/nav-json-fix.md and decisions/0165 (staging is live in safe mode); Releases::pages() fix is live (release #285), the ak_nav_fail hardening (0 hits in live api.php) and the staff sign-in retry/overlap remain",
@@ -3992,7 +3985,18 @@
    },
    "n": 14354,
    "at": "2026-12-17T02:52:01Z"
+  },
+  {
+   "session": "PM task call (722-261217024753)",
+   "id": 722,
+   "record": {
+    "kind": "result",
+    "body": "Live: release #640 wq722-pageless.zip live 2026-12-17 02:46Z, byte-checked (live-read/ticket.json); mirror sync-app/lib/ReleaseKind.php::pageless and Releases.php (pagelessWhy, passPageless, straightOn path) hold the code: app/admin, app/ui, website/trvgo, non-reach-mapped app files and high-risk territory (ReleaseKind::territory) keep their look; additive migrations/workers go straight on. NOT shown: 'a test proves each case' - no test for #722 in tools/release-tests (only nav-fail, pages-not-endpoints, record) nor anywhere in git (grep pageless/pagelessWhy hits only the two mirror files); the release carried 3 files, no test. Also not shown: a real backend-only release publishing with no browser look (no later release on queue.json cites it). Sandbox: no check written for #722.",
+    "role": "PM task call"
+   },
+   "n": 14355,
+   "at": "2026-12-17T02:52:20Z"
   }
  ],
- "last_n": 14354
+ "last_n": 14355
 }
