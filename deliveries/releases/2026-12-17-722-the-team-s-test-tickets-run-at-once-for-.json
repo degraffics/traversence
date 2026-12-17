@@ -1,0 +1,54 @@
+{
+    "id": 722,
+    "title": "The Team's test tickets run at once for a verify (team_audit_tick's stand-in, team_vet_tick)",
+    "why": "#2110's verify waited for staging's Heavy window (08:00-12:00 UTC) because team_audit_tick is heavy and had no scoped stand-in (move 17970). The CEO's ruling: never wait for a timer (decisions/0183 §6, move 10369: Confirm runs the job at once). New job team_vet_tick runs TeamVet::runAll only (each active role's test ticket not yet passed, on the staging copy, 30 s a run until none is left). Dispatcher::STAND_IN gives it to team_audit_tick, and live passes a verify's ask to staging's database and records staging's tally as its run, which the verify counts. The findings audit and the corrections' tally stay in the nightly team_audit_tick. The results (team_settings vet:*) still reach live at the next Publish (staging-tables.php: records).",
+    "proposals": "",
+    "zip": "team-vet-standin-2110-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/0950-i-m-on-the-traversence-team-how-is-a-team-role-tested-before.md": {
+            "sha": "a129ee3c82a80282fa7287a1cc2e4583527eba3a468a594717de1aea16a64c39",
+            "size": 1190,
+            "live_was": "aa4eddc97bdc1f3085fb651ec70764d855fa4264f3765648d0c5ed62623930fb"
+        },
+        "app/scripts/team_vet_tick.php": {
+            "sha": "0431b462081b9d84f6a9f44acf5ea992e4a844dd8fe573b93141f5eeef72aa41",
+            "size": 2225,
+            "live_was": null
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "8d06d9346fbba77edfade412043263970a250833016cdc82ce211e5f56f51e2b",
+            "size": 59517,
+            "live_was": "66da6f374f2bb6940e8145d0ec62210b26b14debd31117ccea7799ed47676145"
+        },
+        "app/lib/Dispatcher.php": {
+            "sha": "ca491bcb0440fb1aa85d25ca04b8834ef778ed2d8bde7f0da3db898bef34f73f",
+            "size": 43054,
+            "live_was": "8625c259f060cfbcbdb30d9642e379f4cb152ae8bd0d6a3803fc5881ef5444ea"
+        },
+        "app/lib/TeamVet.php": {
+            "sha": "6f9bc17e1e1d27096b7af7e579e783c485f4464688662ae1c3b3459104d4bd57",
+            "size": 22589,
+            "live_was": "d1c1775adbadf7ce27e70aa208f34c79c0fd62f9b3623b9f82ce0fc118e38aa4"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:20:00+00:00",
+            "by": 0,
+            "msg": "Uploaded team-vet-standin-2110-2.zip: 5 files."
+        }
+    ]
+}
