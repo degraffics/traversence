@@ -8183,6 +8183,17 @@
    },
    "n": 14935,
    "at": "2026-12-17T06:30:44Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5k7MbkSyR1LYgzReBc)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r2e-c design: DecidingPm::work() reads the change claims in force (checkouts.json, the site's paths) and leaves out a Do ticket whose scope (or refused delivery's named file) another holder claims, said in work()['held']; a delivery send.py refused on a claim is work again once that claim ends (as triage.py's delivery() 'again'), so the signature changes. DecidingPm::claimsChanged (queue-pull.php: queue-ping on a check-in push, a run's end, every 10 min) compares the claims with the last read: a returned claim a refused delivery named clears spin_sig and sig, settles the spin guard's cause ticket with its why, and kicks the PM. triage.py do_groups skips a ticket whose scope an active holder claims (scope_held, one 'PM hold (#2067)' note per holder) and takes the next group. Cites 0183 \u00a75 and Jason's move 14097.",
+    "role": "Builder"
+   },
+   "n": 14936,
+   "at": "2026-12-17T06:30:46Z"
   }
  ],
  "last_n": 14935
