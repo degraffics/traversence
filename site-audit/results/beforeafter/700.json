@@ -1,9 +1,80 @@
 {
  "release": "700",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T14:58:06.138Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "founder_mail_tick_test passes",
+   "test": "tools/scheduler-tests/founder_mail_tick_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "notify_release line corrected and put back (15 of 15)",
+   "test": "tools/scheduler-tests/notify_release_late_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "work_orders_tick line corrected and put back (15 of 15)",
+   "test": "tools/scheduler-tests/work_orders_tick_late_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "/admin/config/scheduler shows 'Email to the Founder'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "live: its cron line is present at 10min (not */16) and it last ran inside 10 minutes",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "live: its runs list every check, 'Nothing to send' when quiet",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "live: one real FounderMail message is logged sent to the Founder after the fix",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "live: the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 82,
- "run": "https://github.com/degraffics/traversence/actions/runs/50080089453",
- "signins_failed": {}
+ "seconds": 298,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50081144545",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/700/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/700/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/700/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/700/faq-php-390-after.jpg"
+  }
+ ]
 }
