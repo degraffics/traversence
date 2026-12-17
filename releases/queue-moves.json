@@ -15013,6 +15013,17 @@
    },
    "n": 17242,
    "at": "2026-12-17T17:03:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 2109,
+   "record": {
+    "kind": "decision",
+    "body": "Why it didn't run during the usage hold (14:49\u201317:00 UTC): no pm-run touched #2109 after it opened at 14:47. The plan pool ran out at ~15:00 (pm-runs 50082144872 and 50083129794 failed with is_error and empty modelUsage), and the PM then waited on capacity for every route. #2109's first step, its triage and plan, goes by the agent route (plan pool) even though the work is Batch-lane (API credit, a separate pool), so the two-pool rule (decisions/0183 note 8) wasn't applied. Cause ticketed on #2067. The 17:00 pm-run is now on the queue, and #2109 is expedited, so it goes first.",
+    "role": "CEO"
+   },
+   "n": 17243,
+   "at": "2026-12-17T17:03:53Z"
   }
  ],
  "last_n": 17240
