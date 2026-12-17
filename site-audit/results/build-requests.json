@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:45:46.331Z",
+ "at": "2026-12-17T12:47:27.135Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -368,6 +368,14 @@
    "tier": 5,
    "offered_utc": "2026-12-17T12:15:03Z",
    "at_utc": "2026-12-10T08:26:50Z"
+  },
+  {
+   "id": 735,
+   "what": "The Work queue says what is true: Working only with a live worker, holds recomputed, one stall flag per period",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-16T22:00:06Z",
+   "at_utc": "2026-12-10T08:26:51Z"
   },
   {
    "id": 737,
@@ -6278,9 +6286,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #368, #375, #377, #381, #386, #387, #458.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "queue-truth-735.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 3,
    "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
    "done_when": "A live read of Active now shows only tickets with a live worker and an event inside their stall time (0182 Settled 1: P1 1h, P2 4h, else 12h). A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, old repeats collapsed. Each is tested.",
@@ -6291,7 +6299,7 @@
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 735-261217052842 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12985,10 +12993,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14526,
-   "escalation": 125,
+   "agent": 14536,
+   "escalation": 126,
    "substitution": 563,
-   "person": 1740,
+   "person": 1741,
    "governance": 176
   },
   "agent_share": 0.955,
@@ -13099,10 +13107,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1217,
-    "escalation": 16,
+    "agent": 1227,
+    "escalation": 17,
     "substitution": 21,
-    "person": 1102,
+    "person": 1103,
     "governance": 20
    }
   ],
@@ -13176,7 +13184,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 22,
-    "person": 503,
+    "person": 504,
     "governance": 18
    },
    {
@@ -13205,7 +13213,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13213,8 +13221,8 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12697,
-    "escalation": 55,
+    "agent": 12706,
+    "escalation": 56,
     "substitution": 370,
     "person": 633,
     "governance": 94
@@ -14071,7 +14079,7 @@
     "agent": 0,
     "escalation": 9,
     "substitution": 0,
-    "person": 449,
+    "person": 450,
     "governance": 8
    },
    {
@@ -14086,7 +14094,7 @@
    {
     "day": "2026-12-17",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14095,8 +14103,8 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 900,
-    "escalation": 3,
+    "agent": 909,
+    "escalation": 4,
     "substitution": 15,
     "person": 299,
     "governance": 7
