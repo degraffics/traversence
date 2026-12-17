@@ -2,52 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1324,
-   "done_when": "Scheduled tasks on live shows notify_release with its cron line present and its last start inside its cadence; joblate:notify_release on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
-   "n": 14676,
-   "at": "2026-12-17T04:11:19Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1324,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/Notify.php, app/scripts/notify_release.php",
-   "n": 14677,
-   "at": "2026-12-17T04:11:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1324,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'notify_release' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
-    "role": "project-manager"
-   },
-   "n": 14678,
-   "at": "2026-12-17T04:11:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1382,
-   "goal": "Keep work_orders_tick (hourly) on time so vendors are chased before a must-have time (client-order fulfilment). Alarm 'joblate:work_orders_tick' (Work order reminders) keeps flapping; for the Founder and the people the job serves.",
-   "n": 14679,
-   "at": "2026-12-17T04:11:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1382,
-   "done_when": "Scheduled tasks on live shows work_orders_tick with its cron line present and its last start inside its cadence; joblate:work_orders_tick on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
-   "n": 14680,
-   "at": "2026-12-17T04:11:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1382,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/WorkOrders.php, app/scripts/work_orders_tick.php",
-   "n": 14681,
-   "at": "2026-12-17T04:11:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
    "id": 1382,
    "record": {
     "kind": "decision",
@@ -10201,7 +10155,18 @@
    },
    "n": 15659,
    "at": "2026-12-17T10:11:19Z"
+  },
+  {
+   "session": "PM task call (910-261217100638)",
+   "id": 910,
+   "record": {
+    "kind": "start",
+    "body": "verify call: reading live-read/ticket.json",
+    "role": "PM task call"
+   },
+   "n": 15660,
+   "at": "2026-12-17T10:11:32Z"
   }
  ],
- "last_n": 15659
+ "last_n": 15660
 }
