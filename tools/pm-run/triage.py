@@ -697,6 +697,9 @@ ESCALATION = 'PM escalation (#2061): '              # the PM's one escalation of
 REVIEW_NOTE = 'PM review route (#2061): '           # a review-record ticket sent to its reviewer lane (a question naming its Tier 4 role)
 NEW_EVIDENCE = re.compile(r' edited: |\bbrief edited\b|\bEscalation done\b|Watch ended \(#2061\)|PM plan \(#2035\): planned\b|\bgoal: |\bdone[ _]when: |\bscope: ', re.I)
 AGENT = re.compile(r'\(pm-run \d+|PM task call|\bsystem\b|the deciding PM')
+# #2067 r4c (the CEO, 14:48 UTC: #124 and #135 re-asked at 14:27 after the CEO answered both at 13:13): an answer that says the ticket is
+# not to be planned (a hold on the Founder's word, a watched condition on another ticket's result) is a watched condition, never re-asked
+HOLD_ANSWER = re.compile(r"\b(?:don'?t|do not|never) (?:plan|ask)\b|\bnothing to plan\b|\bwatched condition\b|\bhold (?:stands|on (?:his|Jason'?s|the Founder'?s) word)\b|\bon hold by (?:Jason|the Founder)\b", re.I)
 # a Done when that is an event, not a build (#118: "go/no-go passed Thu Dec 31"; #700, #712, #713: "5 green paths.mjs runs")
 WATCH_LIKE = re.compile(r'\bgo/no-go\b[^.;]{0,90}|\b(?:\d+|two|three|four|five|six|seven|ten) (?:green|consecutive|clean|passing|successful) [\w./ -]{0,40}?runs?\b[^.;]{0,60}', re.I)
 UMBRELLA = re.compile(r'\b(?:umbrella|parent goal|company goal|launch goal)\b', re.I)
@@ -723,6 +726,17 @@ def open_question(t):
     if any(ANSWER.search(h) and SELF_ANSWER not in h for h in hs[qs[-1] + 1:]):
         return ''
     return hs[qs[-1]].split(' asked: ', 1)[-1].strip()[:300]
+
+
+def answered_hold(t):
+    """#2067 r4c: the words of the newest person's or session's answer that says the ticket waits (not planned, a hold on the Founder's word, a
+    watched condition), when no plan or edit came after it ('' when none). #124: "don't plan it and don't ask again ... a hold on his word";
+    #135: "don't plan it ... a watched condition on the capacity test (#107)"."""
+    hs = [_line(h) for h in (t.get('history') or [])]
+    ans = [i for i, h in enumerate(hs) if ANSWER.search(h) and SELF_ANSWER not in h and not AGENT.search(_who(h)) and HOLD_ANSWER.search(h)]
+    if not ans or any(NEW_EVIDENCE.search(h) or WATCH_END in h for h in hs[ans[-1] + 1:]):
+        return ''
+    return hs[ans[-1]].split('answered: ', 1)[-1].strip()
 
 
 def plan_question(t):
@@ -1054,6 +1068,11 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
     for i, v in vs.items():
         t = live.get(i)
         w = watch_of(t) if t else ''
+        held_by = '' if not t or w else answered_hold(t)
+        if held_by:   # #2067 r4c: recorded once as its watched condition (the site's work() and ExpectedTime read it), never planned or asked again
+            w = held_by
+            acts.append({'id': i, 'kind': 'decision', 'note': WATCH + '%s; exits on that answer\'s event ("%s…" on this ticket). Set from the answer on '
+                         'this ticket, so it is never planned or asked again until then (#2067 r4c).' % (short(held_by, 300), WATCH_END)})
         due = '' if not t or w else watch_due(t)
         plans_n = sum(1 for h in (t or {}).get('history') or [] if PLAN + 'planned' in _line(h))
         unscoped = bool(t) and not scoped(t) and not str(t.get('release') or '').strip()

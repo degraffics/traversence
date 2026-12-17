@@ -77,3 +77,39 @@ def test_r4c_batches_carry_the_retriage(tmp_path):
     T.main(['batches', str(p), '--out', str(out), '--done', str(done)])
     b = json.load(open(out / 'b000.json'))
     assert [x['id'] for x in b['tickets']] == [7] and 're-time' in b['tickets'][0]['retriage']
+
+
+# #2067 r4c (the CEO, 14:48 UTC): #124 and #135 were asked again at 14:27 after the CEO's answers of 13:13 said not to plan them
+A124 = ('Task #124 · Session (session_01CXLi5hHQFMD1MvbchdbjAU) answered: Answer to the PM\'s plan question (move 16295): don\'t plan it and '
+        'don\'t ask again. Jason put #124 on hold himself (2026-12-03 ~16:05 UTC: reworking plan sales; he brings it to the CEO when ready).')
+A135 = ('Task #135 · Session (session_01CXLi5hHQFMD1MvbchdbjAU) answered: Answer to the PM\'s plan question (move 16296): don\'t plan it. '
+        'Already recorded (move 16280): #135 is a watched condition on the capacity test (#107, B.6).')
+Q = 'Task #124 · Project Manager (pm-run 50070000000, plan 000) asked: PM plan (#2035): not planned — a Founder (Tier 5) ruling'
+
+
+def _dt(i, *ls):
+    return {'id': i, 'title': 'T%d' % i, 'stage': 'Planning', 'goal': '', 'done_when': '', 'history': [['2026-12-17 13:00:00', 'x', l] for l in ls]}
+
+
+def test_r4c_an_answer_that_says_not_to_plan_is_a_watched_condition():
+    assert T.answered_hold(_dt(124, Q, A124)).startswith("Answer to the PM's plan question (move 16295): don't plan it")
+    assert T.answered_hold(_dt(135, Q, A135)).startswith("Answer to the PM's plan question (move 16296)")
+    assert T.answered_hold(_dt(1, Q, 'Task #1 · Session (s) answered: yes, plan it with the CFO\'s amount')) == ''
+    assert T.answered_hold(_dt(124, Q, A124, 'Task #124 · Session (s) edited: goal: sell the core plans')) == '', 'new evidence after it'
+
+
+def test_r4c_do_groups_records_it_once_and_never_plans_it(tmp_path):
+    import json
+    done = tmp_path / 'done'; (done / 'run-1').mkdir(parents=True)
+    (done / 'run-1' / 'verdicts.json').write_text(json.dumps({'tickets': [{'id': 124, 'verdict': 'do', 'scope': 'missing', 'done_when': 'missing', 'priority': 'P3'},
+                                                          {'id': 135, 'verdict': 'do', 'scope': 'missing', 'done_when': 'missing', 'priority': 'P3'}]}))
+    q = {'tickets': [_dt(124, Q, A124), _dt(135, Q, A135)]}
+    plans, acts = [], []
+    T.do_groups(q, str(done), plans=plans, acts=acts)
+    assert plans == [], plans
+    assert sorted(a['id'] for a in acts) == [124, 135] and all(a['note'].startswith(T.WATCH) for a in acts)
+    # once recorded, the next read has its watch: no second record
+    q2 = {'tickets': [dict(_dt(124, Q, A124), watch=acts[0]['note'][len(T.WATCH):])]}
+    acts2 = []
+    T.do_groups(q2, str(done), plans=[], acts=acts2)
+    assert acts2 == []
