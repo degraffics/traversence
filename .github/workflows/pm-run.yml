@@ -112,14 +112,26 @@ jobs:
           else
             python3 tools/page-audit/queue.py record 2035 decision --note "PM run ${{ github.run_id }} routes (#2035), mode $MODE: $line" || true
           fi
-      - name: The open queue, read once as the test Executive (read-only)
+      # #2061 r2a (the CEO's brief, item 6): the queue is read once, directly: /api/queue-read.php answers the same export as the browser
+      # read (app/lib/QueueRead.php, live-read-queue.mjs's fields) with the health token, in seconds and with no browser to install
+      # (pw-install.sh took ~5 of a run's ~10 minutes). The browser read stays only as the fallback when the direct read fails.
+      - name: The open queue, read once (direct JSON; the browser read only if that fails)
         if: steps.cap.outputs.ok == '1'
         env:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
           READ: queue-review
           OUT: live-read
         run: |
+          mkdir -p live-read
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
+          for wait in 0 20; do sleep $wait
+            code=$(curl -sS --max-time 150 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" "$SITE/api/queue-read.php" -o live-read/queue.json -w '%{http_code}' || true)
+            if [ "$code" = "200" ] && python3 tools/pm-run/triage.py queue-ok live-read/queue.json; then echo "::notice::queue read directly (queue-read.php)"; exit 0; fi
+            echo "::warning::queue-read.php answered HTTP $code; trying again"
+          done
+          echo "::warning::the direct queue read failed: the browser read instead"
           bash tools/page-audit/pw-install.sh
           for wait in 0 60 180; do
             sleep $wait

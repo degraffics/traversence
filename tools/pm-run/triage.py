@@ -22,6 +22,7 @@ ticket), with ONE Undo: queue.py undo-review 2035 <key>.
     triage.py do-groups <queue.json> --done DIR --out DIR [--max 1] [--tickets 12,34]   # matrix=[…], n=<groups>: the Do tickets to deliver
     triage.py deliver-brief <group.json> --key <run id>                           # the builder's brief for one group
     triage.py result <execution_file>                                             # status=done|question|refused|failed, line=…
+    triage.py queue-ok <queue.json>                                               # #2061 r2a: exit 0 when the direct read (queue-read.php) is a usable export
 
 Pure files in, files out: no network, no queue move. The workflow does the moves (queue.py).
 """
@@ -627,9 +628,29 @@ def result(path):
     return st, short(line.strip().splitlines()[0], 300)
 
 
+def queue_ok(path):
+    """#2061 r2a: the direct queue read (/api/queue-read.php) is used only when it is the export the browser read makes: ok true, at
+    least one ticket, each with its id, stage and words (what, done_when, history), so batches and do-groups read it unchanged."""
+    try:
+        with open(path, encoding='utf-8') as fh:
+            q = json.load(fh)
+    except (OSError, ValueError) as e:
+        return False, 'not JSON (%s)' % str(e)[:80]
+    if not isinstance(q, dict) or q.get('ok') is not True:
+        return False, 'the site said: %s' % (((q or {}).get('error') or {}).get('message') if isinstance(q, dict) and isinstance(q.get('error'), dict) else 'not ok')
+    ts = q.get('tickets')
+    if not isinstance(ts, list) or not ts or q.get('n') != len(ts):
+        return False, 'no tickets (n=%s)' % q.get('n')
+    need = ('id', 'stage_key', 'title', 'what', 'done_when', 'history', 'releases')
+    bad = [str(t.get('id', '?')) for t in ts if not isinstance(t, dict) or any(k not in t for k in need)]
+    if bad:
+        return False, 'tickets without the export\'s fields: #' + ', #'.join(bad[:5])
+    return True, '%d open tickets, %d release records%s' % (len(ts), len(q.get('releases') or []), ('; not read: ' + '; '.join(map(str, q['errors'][:3]))) if q.get('errors') else '')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief'])
+    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
@@ -742,6 +763,9 @@ def main(argv=None):
         print(plan_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'deliver-brief':
         print(deliver_brief(json.load(open(a.args[0])), a.key or '')); return 0
+    if a.cmd == 'queue-ok':
+        ok, why = queue_ok(a.args[0])
+        print(('queue read: ' if ok else 'queue read unusable: ') + why); return 0 if ok else 1
     if a.cmd == 'result':
         st, line = result(a.args[0])
         print('status=' + st); print('line=' + line.replace('\n', ' ')); return 0

@@ -305,3 +305,20 @@ def test_do_groups_take_a_delivery_without_a_release_again():
         g7 = [t for g in gs for t in g['tickets'] if t['id'] == 7]
         assert g7 and 'held files' in g7[0]['retake'] and 'delivered already' not in skipped
         assert T.retake_by({'history': [['t', 'Builder (pm-run 49863476884, group 000)', 'Task #199 · Builder (pm-run 49863476884, group 000) result: PM delivery run 49863476884: question · x']]}) == ['Builder (pm-run 49863476884, group 000)']
+
+
+def test_queue_ok_direct_read(tmp_path):
+    # #2061 r2a: the direct read is used only when it is the browser read's export; anything else falls back to the browser
+    good = {'ok': True, 'n': 1, 'errors': [], 'releases': [], 'tickets': [{'id': 7, 'stage_key': 'building', 'title': 't', 'what': 't',
+                                                                    'done_when': 'd', 'history': [], 'releases': []}]}
+    p = tmp_path / 'q.json'
+    p.write_text(json.dumps(good)); assert T.queue_ok(str(p))[0] and T.main(['queue-ok', str(p)]) == 0
+    p.write_text(json.dumps({'ok': False, 'error': {'code': 'not_allowed', 'message': 'Not allowed.'}})); ok, why = T.queue_ok(str(p))
+    assert not ok and 'Not allowed' in why and T.main(['queue-ok', str(p)]) == 1
+    p.write_text(json.dumps(dict(good, n=0, tickets=[]))); assert not T.queue_ok(str(p))[0]
+    bad = json.loads(json.dumps(good)); del bad['tickets'][0]['done_when']; p.write_text(json.dumps(bad)); assert '#7' in T.queue_ok(str(p))[1]
+    p.write_text('<html>'); assert not T.queue_ok(str(p))[0]
+    # the export goes through batches and do-groups unchanged
+    q = json.loads(json.dumps(good)); q['tickets'][0].update(section='building', lane='it-manager', area='Records')
+    p.write_text(json.dumps(q)); assert T.main(['batches', str(p), '--out', str(tmp_path / 'b'), '--size', '30']) == 0
+    assert json.load(open(str(tmp_path / 'b' / 'b000.json')))['tickets'][0]['id'] == 7
