@@ -1,0 +1,34 @@
+{
+    "id": 706,
+    "title": "Result vs time on the Work queue: late when past its expected time (#2067 r4b-2)",
+    "why": "The last part of #2067 r4 (the CEO's brief, item 3): the Work queue panel's late flag, its 'N late' count and the on-time gauge read each ticket's expected time (ExpectedTime). A ticket with no due date set is late when it's past its expected time with no move, and its step, time and condition are named. A due date someone set stays the measure (Jason, move 13476). Built on #735's wq-true-735-2 (release #704), whose timeCounts already read ExpectedTime::state.",
+    "proposals": "",
+    "zip": "expected-time-2067-6.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/QueueTruth.php": {
+            "sha": "9dae021b9a9743be1e533a95b4ec45c14c25c33a1662f15a4786602df729c352",
+            "size": 52291,
+            "live_was": "e09afa6d8cf1bca15d30c0d7bb78483619b68912144683e9c4d42e1270547839"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T17:35:14+00:00",
+            "by": 0,
+            "msg": "Uploaded expected-time-2067-6.zip: 1 files."
+        }
+    ]
+}
