@@ -39,3 +39,29 @@ session or site request." Then: "Reports are different from status checks" (not 
 - Open: the Report's Objectives are only as complete as the recorded rulings. Older rulings recorded in other words
   ("Jason, 2026-12-16: …") aren't matched; recording each standing direction as "Founder's direction (Jason, date): '…'
   Measure: …" keeps it in the Report.
+
+## How it ended (2026-12-17 14:15 UTC)
+
+- Live: release #692 (report-2090-5.zip, 13:58 UTC) and #695 (report-2090-6.zip, 14:14 UTC), byte-checked by
+  `deliveries.py verify` against Sync 14:15 UTC; claims released. #683, #685, #690 withdrew themselves on staging and
+  report-2090-4.zip was never staged (the site matched it to #690).
+- Done when (3) and (4) read on live: `queue.py report` returned the Report (`live-report-2026-12-17-1358.txt`);
+  Objectives come from the recorded rulings.
+- After Jason's steer (recorded on #2090 by the CEO): In progress is one line per stage with its flow since the last
+  report, each linking to the Work queue (`#wq-<stage>` opens that section); "Building now" is one table of sessions and
+  agent runs (10 rows); only the exceptions are named; the rest is counted.
+
+## What the system learned (from the release's withdrawals)
+
+- The Done-when gate read an admin page's quoted words as every test account (`donewhen.py parse`, who ''), so non-staff
+  sign-in pages "missed" words the Executive's page showed. Fixed (PR #2514) with a chain-test case, gate r16 (PR #2517).
+  Before deciding a withdrawal is your page's fault, read `site-audit/results/beforeafter/<id>.json`'s blocks by `who`
+  and the after screenshot.
+- A re-send whose zip is byte-identical to a withdrawn release is silently deduplicated by the site ("already release
+  #N"). Change release.json (e.g. "replaces") so it's a new release; recorded on #2067 with two fixes to choose from.
+- A zip never staged stays "pending" for the zip check: name it in the next release.json's "replaces".
+- A page lazily framed on the board (data-cb-lazy) showed as a different page to the look (`?sreport=1`: "fewer cards").
+  Draw a view in place (fetch into the page), and never name a query variant of a board page as a Done-when check.
+- The 406 from `/api/stg-csp.php` on the phone board (#683, #690) is open on #58: ModSecurity refused the CSP report,
+  so nothing says what was blocked.
+- Most recorded Founder directions carry no "Measure:"; the Report now says so instead of guessing.
