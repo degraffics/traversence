@@ -4,17 +4,6 @@
    "session": "PM task call (720-261217131425)",
    "id": 720,
    "record": {
-    "kind": "decision",
-    "body": "Tier 4 review of release #687: pass \u2014 Prior Ruling Check: decisions/0178-order-money-policy.md note 2026-12-02 \u00a72 (a credit in place of a refund reverses its TPT exactly as a refund does, in the ledger and in QuickBooks; unused and expired credits tracked as a liability) is carried out by creditMemo (tax in the order's proportion, same formula as refundReceipt, TxnTaxDetail.TotalTax as charged) and Orders::creditLiability; decisions/0098-order-system.md line 261 ('credit memo, non-taxable') is superseded by 0178's later note; 0177 TaxCodeRef TAX/NON kept (NON when no tax); R29 kept (mock env returns before any call, credit still only via approveRefund). Still open on #720, not this release: Reports display of the liability total, the sandbox QuickBooks ids, and the CFO's dormancy confirmation citing Arizona's sources (0178 \u00a72).",
-    "role": "CFO"
-   },
-   "n": 16385,
-   "at": "2026-12-17T13:16:21Z"
-  },
-  {
-   "session": "PM task call (720-261217131425)",
-   "id": 720,
-   "record": {
     "kind": "files",
     "body": "read only: deliveries/t720-credit-tax.json, release zip (QuickBooksPay.php, Orders.php, faq entry), beforeafter/687.json, decisions/0178, 0098, 0177",
     "role": "PM task call"
@@ -15474,7 +15463,18 @@
    },
    "n": 17806,
    "at": "2026-12-17T19:16:19Z"
+  },
+  {
+   "session": "PM task call (2090-261217191502)",
+   "id": 2090,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: already set, same as my answer of 18:16 UTC (move 17524): don't replan, split or close; the build is live (release #692/#695/#702, byte-checked; handoffs/2090-report/handoff.md 'How it ended'). It waits on one named event: a live-read.yml run with read=report (.github/workflows/live-read.yml) whose REPORT BEGIN/END text matches the site's Report and the live records read the same minute (Done when 2-4). Nothing since 18:17 UTC moved it, so the Project Manager dispatches that run now and re-takes verify (Confirm) against its artifact, not the lazy page read; if the run fails or is refused, that is recorded as a help request, not retried in a loop (0182 \u00a72.4). Re-taking, routing and the watched condition are Tier 1-2 PM/Tier 4 lane moves (0183 \u00a77); R5 link set by Jason 2026-12-10, #628 move 1990 (3). No new rule or money (R29 n/a). Nothing for Tier 5.",
+    "role": "PM task call"
+   },
+   "n": 17807,
+   "at": "2026-12-17T19:16:22Z"
   }
  ],
- "last_n": 17806
+ "last_n": 17807
 }
