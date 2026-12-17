@@ -13973,6 +13973,21 @@
    },
    "n": 18784,
    "at": "2026-12-17T23:56:28Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "new": {
+    "gauge": "area:crawler",
+    "what": "Admin \u2192 Crawler \u2192 Review (/admin/crawler-review.php) takes about 40 s to open, so the release check times out on it at 390",
+    "why": "Live read 50186616565 (23:51 UTC, test Executive): /admin/crawler-review.php took ~40 s at 1280 (23:51:03\u219223:51:43) and ~44 s at 390 (\u219223:52:27), while every other admin page in the same run opened in 5\u201311 s. The release check's page.goto limit is 45 s, so on staging (slower) it times out at 390: it withdrew #2110 r3 twice (#732, #735; after looks 50178529591, 50184445281), though r3 loads nothing",
+    "source": "#2110 r3 (CEO/PM move 18752)",
+    "goal": "",
+    "type": "issue",
+    "words": "Live read 50186616565 (23:51 UTC, test Executive): /admin/crawler-review.php took ~40 s at 1280 (23:51:03\u219223:51:43) and ~44 s at 390 (\u219223:52:27), while every other admin page in the same run opened in 5\u201311 s. The release check's page.goto limit is 45 s, so on staging (slower) it times out at 390: it withdrew #2110 r3 twice (#732, #735; after looks 50178529591, 50184445281), though r3 loads nothing that page loads (it is in r3's reach only through reach.py's name match on admin-kit.js). A false block on any release that reaches it, until the page is fast. The #2142/#58 pattern: its own fix and a named test.",
+    "refs": []
+   },
+   "n": 18785,
+   "at": "2026-12-17T23:56:36Z"
   }
  ],
  "last_n": 18781
