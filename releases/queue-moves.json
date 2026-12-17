@@ -1,78 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49941374887)",
-   "id": 47,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended failed with no release, so pm-run 49941374887 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 14132,
-   "at": "2026-12-17T00:52:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887)",
-   "id": 47,
-   "stage": "building",
-   "n": 14133,
-   "at": "2026-12-17T00:52:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887)",
-   "id": 47,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49941374887 delivers it now, group \"Orders\", P2, team: builder, verifier; with #47. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14134,
-   "at": "2026-12-17T00:52:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887, plan 000)",
-   "id": 151,
-   "goal": "The Project Manager (8) agent takes every untaken Work-queue ticket and assigns it on the system, so tickets move without a session picking them up (Jason, 2026-12-02; decisions/0179 order 4)",
-   "n": 14135,
-   "at": "2026-12-17T00:52:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887, plan 000)",
-   "id": 151,
-   "done_when": "on live, an untaken Planning ticket with its goal, Done when and decision is owned by Project Manager (8) within one hour of the drain (queue_drain_tick), shown by its History record on the Work queue; a ready ticket appears in build-requests.json ready_to_run and gets a recorded task call (TaskCall); a ticket the gate refuses stays at Planning with its hold reason shown on its row; no ticket is left untaken at Planning with the gate passing, counted on the Work queue page",
-   "n": 14136,
-   "at": "2026-12-17T00:52:56Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887, plan 000)",
-   "id": 151,
-   "scope": "app/lib/QueueDispatch.php, app/lib/DecidingPm.php, app/lib/TeamRunner.php, app/lib/PmCommand.php",
-   "n": 14137,
-   "at": "2026-12-17T00:52:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887, plan 000)",
-   "id": 151,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when (a live check on the Work queue: untaken ready tickets owned by the PM, ready_to_run, recorded task calls, hold reasons) and scope from decisions/0179 order 4, 0180 and 0182 \u00a72 and the live QueueDispatch/DecidingPm code; nothing new set",
-    "role": "project-manager"
-   },
-   "n": 14138,
-   "at": "2026-12-17T00:53:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49941374887, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49941374887 plan 000 (#151): done \u00b7 1 planned, 0 asked \u00b7 cost $0.14",
-    "role": ""
-   },
-   "n": 14139,
-   "at": "2026-12-17T00:53:04Z"
-  },
-  {
    "session": "Builder (pm-run 49941374887, group 000)",
    "id": 47,
    "record": {
@@ -8879,7 +8807,18 @@
    },
    "n": 15010,
    "at": "2026-12-17T06:52:28Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49995724139)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 49995724139 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 15011,
+   "at": "2026-12-17T06:53:14Z"
   }
  ],
- "last_n": 15010
+ "last_n": 15011
 }
