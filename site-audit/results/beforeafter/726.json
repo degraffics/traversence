@@ -1,9 +1,53 @@
 {
  "release": "726",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T20:35:17.078Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "the cleanup closes nested tickets about a ticket (#1135's chain), keeps only a release in flight, runs clean-2030-2 for what is left with its Undo; a late ticket opens no ticket and TicketGuard refuses a nested one",
+   "test": "tools/queue-review-tests/queue_clean_2030_db.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a slow ticket shows its lateness as a condition on itself",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "no ticket says 'Paused for Proving set' while releases/proving-set.json is empty",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the open count is the real queue (~314) with each closure recorded and undoable",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 45,
- "seconds": 66,
- "run": "https://github.com/degraffics/traversence/actions/runs/50150141932",
- "signins_failed": {}
+ "seconds": 242,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50151135773",
+ "phase": "after-done",
+ "screens": []
 }
