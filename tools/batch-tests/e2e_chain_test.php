@@ -1232,6 +1232,29 @@ if (method_exists('TaskCall', 'onBatchAnswer')) {
     $clearHold(); TaskCall::$docs = null; $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE session LIKE 'PM task call (%'");
 }
 
+// ---------------------------------------------------------------- gate r16: an admin page's Done-when clause is read as the Executive (#2090)
+// #683, #685 and #690 (report-2090*.zip) withdrew themselves though the Executive's 390 screenshot showed every word: donewhen.py parse gave the
+// ticket clause's page checks who '' and beforeafter.mjs doneFor ran them for every account, so 11 non-staff sign-in pages "missed" Done and
+// In progress (690.json). The clause and the page text are #690's own.
+{
+    $clause = "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) /listing/x shows 'Open now'";
+    $pa = escapeshellarg(dirname(__DIR__) . '/page-audit');
+    $o = []; exec('cd ' . $pa . ' && python3 -c ' . escapeshellarg('import json,sys,donewhen; print(json.dumps([c for it in donewhen.parse(sys.argv[1], {}, {}) for c in it["checks"]]))') . ' ' . escapeshellarg($clause) . ' 2>&1', $o, $rc);
+    $cs = json_decode(implode("\n", $o), true) ?: [];
+    $adm = array_values(array_filter($cs, fn ($c) => ($c['page'] ?? '') === '/admin/config/control'));
+    $pub = array_values(array_filter($cs, fn ($c) => ($c['page'] ?? '') === '/listing/x'));
+    $t('gate r16', 'the gate reads an admin page\'s Done-when words as the Executive, a public page\'s as everyone (#2090: #683, #685, #690)',
+        $rc === 0 && count($adm) === 4 && !array_filter($adm, fn ($c) => ($c['who'] ?? '') !== 'executive') && count($pub) === 1 && ($pub[0]['who'] ?? 'x') === '', implode("\n", array_slice($o, -3)));
+    // the look's own filter (beforeafter.mjs doneFor) on those checks: a member's read of the admin page runs none of them; the Executive's runs all,
+    // and #690's page text (the Report card's heading) has each word
+    $js = 'const {doneFor}=await import(process.env.BA);const c=JSON.parse(process.env.CS);const t="report: objectives · done · in progress · needs attention · numbers";'
+        . 'console.log(JSON.stringify({member:doneFor(c,"/admin/config/control","phone","member").length,exec:doneFor(c,"/admin/config/control","phone","executive").map(([x])=>t.includes(x.shows.toLowerCase()))}))';
+    $o2 = []; exec('cd ' . $pa . ' && BA=' . escapeshellarg(dirname(__DIR__) . '/page-audit/beforeafter.mjs') . ' CS=' . escapeshellarg(json_encode($adm)) . ' node --input-type=module -e ' . escapeshellarg($js) . ' 2>&1', $o2, $rc2);   // its path not in argv: beforeafter.mjs runs its main when argv[1] is itself
+    $r2 = json_decode((string) end($o2), true);
+    if ($rc2 !== 0 && preg_match('/Cannot find (?:package|module) .playwright/', implode(' ', $o2))) echo "  (gate r16: beforeafter.mjs not loadable here without Playwright; its filter's half not run)\n";
+    else $t('gate r16', '… and the look runs none of them for a member, all of them for the Executive, each word on #690\'s page', $rc2 === 0 && ($r2['member'] ?? -1) === 0 && ($r2['exec'] ?? []) === [true, true, true, true], implode("\n", array_slice($o2, -3)));
+}
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);
