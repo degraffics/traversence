@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:07:37.866Z",
+ "at": "2026-12-17T13:11:05.426Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5822,9 +5822,11 @@
    "tier": 4,
    "build_brief": "Task #720: Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Arizona TPT is collected and reversed correctly on orders, refunds and credits, and unused credits are tracked for unclaimed-property reporting, protecting Traversence's Arizona tax duty (Launch Checklist F.6; decisions/0178 note 2026-12-02 §2, 0098)\nIn scope: app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/\nDone when: Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources\nDecisions: 0095 QR codes as a paid service, sold through QuickBooks; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance",
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
-   "session": "PM task call (720-261217130415)",
+   "session": "PM task call (720-261217131052)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 720-261217130415 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -12178,36 +12180,6 @@
    "late": false
   },
   {
-   "id": 2094,
-   "at_utc": "2026-12-17T13:00:20Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: the AI allocations are over the API balance",
-   "what": "Guard rail: the AI allocations are over the API balance",
-   "was": "task",
-   "why": "The API balance is $22.84 (promotional $9.92, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $14.71 logged since; its floor $2.00. Set aside this month: $86.29 (The site's own AI this month (Thresholds ai_month_usd): $0.32 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $85.97 left of $109.00), more than the $20.84 above the floor: the balance is spent by priori",
-   "source": "The system: a guard rail (guard:m:over, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The balance is above its floor and the allocations fit it; this ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "accounting-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 2095,
    "at_utc": "2026-12-17T13:02:29Z",
    "gauge": "area:releases",
@@ -12238,14 +12210,14 @@
    "late": false
   },
   {
-   "id": 2096,
-   "at_utc": "2026-12-17T13:03:53Z",
+   "id": 2097,
+   "at_utc": "2026-12-17T13:10:36Z",
    "gauge": "area:releases",
    "build": "",
-   "item": "Release #682 (Parallel PM delivery runs) is stuck at On staging",
-   "what": "Release #682 (Parallel PM delivery runs) is stuck at On staging",
+   "item": "Release #685 (The standard Report (r2): Jason's layout for In progress, drawn in place, the Bo) withdrew itself: send its fixed build",
+   "what": "Release #685 (The standard Report (r2): Jason's layout for In progress, drawn in place, the Bo) withdrew itself: send its fixed build",
    "was": "task",
-   "why": "It hasn't moved in 440 minutes and nothing it waits for explains it (the pipeline, its look, a review, a ruling). Its last line: \"Held for its reviews: task #752's build: Held: it touches ticket-tier, so it waits for the Release & QA Engineering Lead's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket \". https://traversence.com/admin/config/releases",
+   "why": "Withdrawn by itself: its Done when isn't met on staging: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy): \"Done\" isn't on the page (/admin/config/control, phone); (1) /admin Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
    "source": "the release watch (#200)",
    "owner": "a staff member",
    "release": "",
@@ -12267,7 +12239,7 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2096 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2097 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12697,8 +12669,14 @@
    }
   ],
   "untyped": {
-   "count": 372,
+   "count": 373,
    "last_day": [
+    {
+     "record": 30056,
+     "ticket": 720,
+     "kind": "incident",
+     "words": "0182: PM task call (720-261217130415) · task #720 · 2026-12-17 13:07 UTC · its check failed or it gave no verdict: no a…"
+    },
     {
      "record": 29963,
      "ticket": 118,
@@ -12812,12 +12790,6 @@
      "ticket": 716,
      "kind": "incident",
      "words": "0182: ticket #716 · task #716 · 2026-12-17 12:15 UTC · No activity for 13.5 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 29642,
-     "ticket": 264,
-     "kind": "incident",
-     "words": "0182: PM task call (264-261217120531) · task #264 · 2026-12-17 12:10 UTC · its check failed or it gave no verdict: the …"
     }
    ]
   },
@@ -12847,10 +12819,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14572,
+   "agent": 14578,
    "escalation": 128,
-   "substitution": 567,
-   "person": 1877,
+   "substitution": 568,
+   "person": 1882,
    "governance": 179
   },
   "agent_share": 0.954,
@@ -12961,10 +12933,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1263,
+    "agent": 1269,
     "escalation": 19,
-    "substitution": 25,
-    "person": 1239,
+    "substitution": 26,
+    "person": 1244,
     "governance": 23
    }
   ],
@@ -12982,7 +12954,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 186,
+    "person": 187,
     "governance": 23
    },
    {
@@ -13038,12 +13010,12 @@
     "agent": 0,
     "escalation": 12,
     "substitution": 22,
-    "person": 525,
+    "person": 527,
     "governance": 19
    },
    {
     "role": "Guard rails",
-    "agent": 966,
+    "agent": 968,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13075,9 +13047,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12728,
+    "agent": 12732,
     "escalation": 57,
-    "substitution": 373,
+    "substitution": 374,
     "person": 679,
     "governance": 95
    },
@@ -13086,7 +13058,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 71,
-    "person": 248,
+    "person": 250,
     "governance": 24
    },
    {
@@ -13888,7 +13860,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 107,
+    "person": 108,
     "governance": 2
    },
    {
@@ -13933,13 +13905,13 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 0,
-    "person": 471,
+    "person": 473,
     "governance": 9
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 47,
+    "agent": 49,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13957,9 +13929,9 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 931,
+    "agent": 935,
     "escalation": 5,
-    "substitution": 18,
+    "substitution": 19,
     "person": 345,
     "governance": 8
    },
@@ -13969,7 +13941,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 3,
-    "person": 168,
+    "person": 170,
     "governance": 2
    },
    {
@@ -14046,6 +14018,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2067,
+    "at_utc": "2026-12-17T13:09:26Z",
+    "who": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1193,
     "at_utc": "2026-12-17T13:00:39Z",
@@ -14212,13 +14191,6 @@
     "at_utc": "2026-12-17T05:09:53Z",
     "who": "Builder (session_01CXLi5iBao6s6GKf3Wf2qvN)",
     "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 118,
-    "at_utc": "2026-12-17T03:31:54Z",
-    "who": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-    "step": "move:hold",
     "role": "Project Manager"
    }
   ]
