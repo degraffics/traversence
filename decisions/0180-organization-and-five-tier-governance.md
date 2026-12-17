@@ -350,7 +350,7 @@ check one another. As CEO you must see these and ensure our team, systems, and p
 upon our vision and mission"; recorded as Operations & Policy (16), under CLAUDE.md's "His stated direction is the
 ruling"). Conflict cited: every executive hat sat in one session, so a Tier 4 signed as one executive went unchecked (W15,
 2026-11-27, signed as CTO alone). Solution, acted on: every review carries the checks already set, each citing its
-source: the CTO's (data, routes) by the CMO's mission duty (appendix row 7; spec §5 #5) and the Privacy & 0066 Guard (25);
+source: the CIO's (data) and the CTO's (routes) by the CMO's mission duty (appendix row 7; spec §5 #5) and the Privacy & 0066 Guard (25);
 any spend or budget by the CFO (4) and Accounting (10) (§4.1; the project-budget note); screens by the Simplicity
 Guardian (15) and the Editorial Director (12), who hold the veto; releases by the advocates A1–A12 (before-and-after);
 executives who disagree raise a deadlock to Tier 5 (§3). The checking executive's review runs as a separate, fresh agent
