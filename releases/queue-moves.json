@@ -12001,6 +12001,19 @@
    },
    "n": 18233,
    "at": "2026-12-17T20:31:47Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jd5zBZ87wHrrQ4iF4)",
+   "id": 2090,
+   "record": {
+    "kind": "incident",
+    "body": "R7: report-2090-10 (#721), the CEO's single resend, passed the stg-csp check this time but was withdrawn on another finding: 'Missing data or a broken flow: Fewer rows: 233 before, 209 after (executive, /admin/config/control, phone)'. Evidence: https://github.com/degraffics/traversence/actions/runs/50149016455 and site-audit/results/beforeafter/721.json; before look 20:17 UTC, after look 20:26 UTC. Not these lines: the check counts 'tbody tr', and the Report's only table body is Building now, at most 10 rows from the same records as before; this change leaves it as it was. The other 24 rows are the board's Work queue tables, which change as the PM moves and closes tickets in the 9 minutes between the looks (staging reads live data: #58, false blocks from staging's live data). Stopping as the CEO decided (one try); waiting for the CEO's word.",
+    "role": "builder",
+    "etype": "apply-send-blocked",
+    "eby": "release check (before and after)"
+   },
+   "n": 18234,
+   "at": "2026-12-17T20:31:49Z"
   }
  ],
  "last_n": 18233
