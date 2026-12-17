@@ -16540,6 +16540,17 @@
    },
    "n": 16800,
    "at": "2026-12-17T13:50:55Z"
+  },
+  {
+   "session": "PM task call (1031-261217134532)",
+   "id": 1031,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: already set for the link and the lane (Jason's ruling 2026-12-10, #628 move 1990 (3); help plan G18; decisions/0182 \u00a72.2, \u00a72.5; R20 Tier 3-4 resolve in their lane). Replan, not tier 5: the code half is done and live (release #661 live 2026-12-17 07:50Z; QueueDispatch.php sweep carries the G32 clause keeping a PM task call's claim until its 'outcome'; queue.json shows #153 and #1031 held, not returned; moves 15254, 15260). What is left is only the test half of the Done when: tools/queue-dispatch-tests/sweep.php fails the assertion 'an ended session's claim is returned with an end record and an R6 incident' (it expects \"= 'end' ORDER BY t.id\" adjacent, which the G32 clause now splits) and lacks the three G32 cases (task call's claim kept until TaskCall::outcome clears it; a never-posting call still returned by silent(); an ordinary ended session keeping its claim still returned). Re-take it: route to a Builder agent run (R3: extend in place, fix the test at its cause, not the clause), scope unchanged (app/lib/QueueDispatch.php, tools/queue-dispatch-tests/sweep.php, tools/queue-tests/), release one zip, then the Project Manager verifies N of N on MariaDB and the live read at Confirm. No new rule, no money (R29). The overdue verdict was a failed verify, not a stall: the ticket should return from Confirm to building on that evidence, which only the Project Manager moves (R0).",
+    "role": "PM task call"
+   },
+   "n": 16801,
+   "at": "2026-12-17T13:51:00Z"
   }
  ],
  "last_n": 16788
