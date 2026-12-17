@@ -1,17 +1,17 @@
 {
     "id": 718,
-    "title": "Batches and the site's AI stay under the Console's 109 USD together: console_month_usd recorded as standing, batch_month_usd 69 (0 to 109, never above it), the ",
+    "title": "Batches and the site's AI stay under the Console's 109 USD together: console_month_usd recorded as standing, batch_month_usd 69 (0 to 109, never above it), the",
     "why": "The reopen of #2033 (a Tier 4 'changes' verdict after Done), approved by the CFO at move 15172 and failed at verify (moves 17980-17982) because none of it was built. (1) BatchRun::send now refuses a batch when batches this month plus what the site's AI keeps (its month spend or its ai_month_usd, whichever is more) plus the batch would pass Anthropic's Console limit for the key they share (AiClient.php, BatchRun.php), so batches never starve the $40 AI; the check sits with the batch cap check under the same lock, before anything is reserved or sent. (2) batch_month_usd: 0 to 109 USD, default 69 (109 less 40, the CFO's 'equivalently'), and Thresholds::set refuses a value above the Console limit. (3) The Console limit is recorded as its own setting, console_month_usd (109 USD, 0 to 500), standing every month, January 2027 included, until a new Console reading is recorded there; no more 'for December'. A new reading also lifts a batch hold set by the API's usage-limit refusal (as changing batch_month_usd already did). (4) 'the batch's $50' is 'the month's batch limit' in BatchRun.php (the fastDraft comment, its ledger comment and its ticket note), and team-console.php's and TeamRunner.php's spending lines name the month's batch limit under the Console's $109; FAQ 0890 says all this (R16). ApiBalance's batch earmark shows the effective share (BatchRun::limitUsd). (5) is a Suggest a change to decisions/0180's note and 0183 §4.4, recorded on #2033 (move 18048), not applied. Also R17: /admin/config/thresholds scrolled sideways at 390 (to 666px): the task-tier units ('1 Haiku, low effort · 2 Sonnet, low …') sat in a no-wrap value; the value's unit now wraps, the header wraps, and the grid column can't grow past the screen. No data is changed; no migration: nothing stored for console_month_usd reads its default 109, and a stored batch_month_usd keeps its value (the shared check holds batches to 69 while the AI keeps 40). No test moved money (R29): every test uses a fake API.",
     "proposals": "",
     "zip": "batch-limit-2033-r2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "approved",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
+    "plan_at": "2026-12-17 20:11:25",
     "staged_at": null,
     "vetted_at": null,
     "live_at": null,
@@ -59,6 +59,26 @@
             "at": "2026-12-17T20:06:14+00:00",
             "by": 0,
             "msg": "Uploaded batch-limit-2033-r2.zip: 7 files."
+        },
+        {
+            "at": "2026-12-17T20:06:16+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/batch-limit-2033-r2.zip (git b14ee2fb64)."
+        },
+        {
+            "at": "2026-12-17T20:06:16+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-17T20:09:15+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 20:06 UTC: https://github.com/degraffics/traversence/actions/runs/50145971134."
+        },
+        {
+            "at": "2026-12-17T20:11:25+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
         }
     ]
 }
