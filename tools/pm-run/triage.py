@@ -1097,6 +1097,7 @@ def plan_brief(g, key):
           '  path such as "/listing/<slug> shows \'<words>\'"; the words in quotes, as the page prints them) or "<name>-test passes" (a test the',
           '  builder writes under tools/<area>-tests/); keep live-only clauses (live data, a run on live, an email) as they are. Never a file name',
           '  for a page ("promotions.php") or words without quotes: #673\'s Done when had both, so nothing of it was checked on staging.',
+          '  (a test a Done when names must exist in the repo, or be named with --adds "tools/<area>-tests/<file>" as a file its release adds; #2067 r2j)',
           '  python3 tools/page-audit/queue.py done-when <id> "<clause>; <clause>"  (refused when no clause is staging-checkable; only then, with',
           '  --live-only "<why only live shows it>")',
           '- Its scope (the site files it touches, app/… or website/…; tools/… for this repository\'s own tooling): python3 tools/page-audit/queue.py plan <id> --scope "<paths>"',

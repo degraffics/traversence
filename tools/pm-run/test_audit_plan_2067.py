@@ -93,7 +93,7 @@ def test_684_goal_and_done_when_on_the_audit_ticket_name_open_work(docs):
 def test_684_open_work_moves(docs):
     a = args(cmd='open-work', id='684', goal="Releases aren't stopped when staging's database is down (#284)",
              done_when="transient-signin-test passes; the next before-and-after look shows sign-in ok or the #284 note",
-             scope='tools/page-audit/check-kit.mjs, tools/page-audit/beforeafter.mjs')
+             scope='tools/page-audit/check-kit.mjs, tools/page-audit/beforeafter.mjs', adds='tools/piece3-tests/transient-signin.mjs')   # r2j: its release adds it
     w, x = Q.open_work(a)
     n = w['new']
     assert n['what'] == 'Fix: ' + T684_WHAT, 'the title GaugeTasks::auditConfirm gives the Work ticket an Audit ticket opens'
@@ -147,7 +147,10 @@ def test_done_when_command_refuses_the_673_form(docs):
     assert 'nothing in this Done when can be checked on staging' in str(e.value)
     m = Q.move_of(args(cmd='done-when', id='2067', arg=T673_DW, live_only='needs live data'))
     assert m['done_when'] == T673_DW
-    m = Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; all five rows pass on live'))
+    with pytest.raises(SystemExit) as e:   # #2067 r2j: a named test nobody writes is refused; its release names the file it adds
+        Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; all five rows pass on live'))
+    assert 'not in the repo' in str(e.value)
+    m = Q.move_of(args(cmd='done-when', id='2067', arg='meeting-kit-test passes; all five rows pass on live', adds='tools/promotions-tests/meeting-kit.php'))
     assert m['done_when'].startswith('meeting-kit-test passes')
 
 
