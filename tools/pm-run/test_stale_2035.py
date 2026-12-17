@@ -94,3 +94,20 @@ def test_batch_workspace_header(monkeypatch):
     assert 'anthropic-workspace-id' not in batch.headers()
     monkeypatch.setenv('BATCH_WORKSPACE_ID', 'wrkspc_1')
     assert batch.headers()['anthropic-workspace-id'] == 'wrkspc_1'
+
+
+def test_jasons_request_never_closed_and_critical_closes_listed():
+    with tempfile.TemporaryDirectory() as tmp:
+        bd = os.path.join(tmp, 'b'); vd = os.path.join(tmp, 'v'); os.makedirs(bd); os.makedirs(vd)
+        ts = [tk(1, [], asked_by='Jason'), tk(2, [], level='critical'), tk(3, [], why='Jason, 2026-12-12: "make it so"'), tk(4, []), tk(5, [], created_by='Jason')]
+        json.dump([{'id': t['id']} for t in ts], open(os.path.join(bd, 'index.json'), 'w'))
+        json.dump({'lane': 'it-manager', 'index': os.path.join(bd, 'index.json'), 'tickets': ts}, open(os.path.join(bd, 'b000.json'), 'w'))
+        json.dump({'tickets': [{'id': 1, 'verdict': 'close', 'why': 'obsolete'}, {'id': 2, 'verdict': 'close', 'why': 'already set: 0183'},
+                               {'id': 3, 'verdict': 'close', 'why': 'x'}, {'id': 4, 'verdict': 'do', 'why': 'y', 'team': ['builder', 'verifier']},
+                               {'id': 5, 'verdict': 'merge', 'into': 4, 'why': 'same work'}]}, open(os.path.join(vd, 'b000.json'), 'w'))
+        p, s = T.plan(bd, vd, {}, 'k-1', 1)
+        assert [d['id'] for d in p['retire']] == [2]                      # Jason's asked (#1) and quoted (#3) closes stay open
+        assert 1 in p['keep'] and 3 in p['keep'] and p['groups'] == [{'anchor': 4, 'replaces': [5]}]   # a merge of his into a live ticket goes
+        n1 = [n['note'] for n in p['notes'] if n['id'] == 1][0]
+        assert "Jason's own request (asked by Jason)" in n1 and 'Undo' in n1
+        assert s['critical_closed'] == [{'id': 2, 'verdict': 'close', 'into': None, 'why': 'already set: 0183'}]
