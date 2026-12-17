@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:10:15.850Z",
+ "at": "2026-12-17T04:12:33.640Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -12,14 +12,6 @@
   {
    "id": 82,
    "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T02:45:02Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 89,
-   "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T02:45:02Z",
@@ -2496,7 +2488,7 @@
    "owner": "system · System Architect",
    "release": "promise-check-81.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
    "session": "",
@@ -2655,14 +2647,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
-   "session": "",
+   "session": "PM task call (89-261217041052)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12910,10 +12902,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13581,
+   "agent": 13586,
    "escalation": 117,
    "substitution": 543,
-   "person": 954,
+   "person": 980,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13024,10 +13016,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 272,
+    "agent": 277,
     "escalation": 8,
     "substitution": 1,
-    "person": 316,
+    "person": 342,
     "governance": 10
    }
   ],
@@ -13093,7 +13085,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 181,
+    "person": 183,
     "governance": 17
    },
    {
@@ -13130,10 +13122,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11986,
+    "agent": 11989,
     "escalation": 52,
     "substitution": 356,
-    "person": 430,
+    "person": 454,
     "governance": 88
    },
    {
@@ -13194,7 +13186,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 87,
+    "agent": 89,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13962,7 +13954,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 127,
+    "person": 129,
     "governance": 7
    },
    {
@@ -13986,10 +13978,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 189,
+    "agent": 192,
     "escalation": 0,
     "substitution": 1,
-    "person": 96,
+    "person": 120,
     "governance": 1
    },
    {
@@ -14040,7 +14032,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 66,
+    "agent": 68,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
