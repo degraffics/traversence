@@ -1,67 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1510,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/Mailboxes.php, app/scripts/mail_sync.php",
-   "n": 14685,
-   "at": "2026-12-17T04:11:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1510,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'mail_sync' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
-    "role": "project-manager"
-   },
-   "n": 14686,
-   "at": "2026-12-17T04:11:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 2027,
-   "goal": "Keep queue_drain_tick on time so the Work queue drains and tickets are dispatched (decisions/0182 \u00a72). Alarm 'joblate:queue_drain_tick' (The Work queue's drain) keeps flapping; for the Founder and the people the job serves.",
-   "n": 14687,
-   "at": "2026-12-17T04:11:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 2027,
-   "done_when": "Scheduled tasks on live shows queue_drain_tick with its cron line present and its last start inside its cadence; joblate:queue_drain_tick on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
-   "n": 14688,
-   "at": "2026-12-17T04:11:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 2027,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/QueueDispatch.php, app/scripts/queue_drain_tick.php",
-   "n": 14689,
-   "at": "2026-12-17T04:11:46Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 2027,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'queue_drain_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
-    "role": "project-manager"
-   },
-   "n": 14690,
-   "at": "2026-12-17T04:11:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49973246901 plan 000 (#614, #1290, #1323, #1324, #1382, #1510, #2027): done \u00b7 7 planned, 0 asked \u00b7 cost $0.19",
-    "role": ""
-   },
-   "n": 14691,
-   "at": "2026-12-17T04:11:53Z"
-  },
-  {
    "session": "Project Manager (pm-run 49973246901)",
    "id": 2035,
    "record": {
@@ -10159,7 +10098,18 @@
    },
    "n": 15662,
    "at": "2026-12-17T10:11:38Z"
+  },
+  {
+   "session": "Builder (pm-run 50027259221, group 000)",
+   "id": 139,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50027259221: done \u00b7 meeting-kit-139.zip (send.py sent it; the call ended at its max turns before its RESULT line) \u00b7 cost $1.15 (the builder's call, for the group #139). https://github.com/degraffics/traversence/actions/runs/50027259221",
+    "role": "Builder"
+   },
+   "n": 15663,
+   "at": "2026-12-17T10:12:06Z"
   }
  ],
- "last_n": 15662
+ "last_n": 15663
 }
