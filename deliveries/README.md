@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `wq2067-r2e-c.zip` | 8056531 Sync: 2026-12-17 06:17 UTC | pending |  | `app/lib/DecidingPm.php`, `website/api/queue-pull.php` | #2067 r2e-c: claims as obstacles, never a stop; built on Sync: 8056531 (2026-12-17 06:17 UTC) Sent through git (releases/inbox). |
 | `wq2067-r2e-b2.zip` | e36c2d8 Sync: 2026-12-17 05:28 UTC | live | Release #657 (byte-checked by the site, sync 3833a2b) |  | #2067 r2e-b2, built on Sync e36c2d8 (2026-12-17 05:28 UTC) Sent through git (releases/inbox). |
 | `wq2067-r2e-b.zip` | 634b0e0 Sync: 2026-12-17 05:07 UTC | live | Release #656 (byte-checked by the site, sync e36c2d8) |  | #2067 r2e-b, built on Sync 634b0e0 (2026-12-17 05:07 UTC) Sent through git (releases/inbox). |
 | `wq2067-r2e-a.zip` | b9830db Sync: 2026-12-17 04:34 UTC | live | Release #655 (byte-checked by the site, sync 634b0e0) |  | #2067 r2e-a: a Live never closes a ticket (only a passing verify), watched conditions, money questions to the CFO, every open question swept, dispatch payloads capped; TaskCall and Releases follow in r2e-b; built on Sync: 2026-12-17 04:34 UTC Sent through git (releases/inbox). |
