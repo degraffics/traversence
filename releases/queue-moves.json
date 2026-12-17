@@ -9952,6 +9952,17 @@
    },
    "n": 15760,
    "at": "2026-12-17T10:38:04Z"
+  },
+  {
+   "session": "PM task call (187-261217103655)",
+   "id": 187,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: the design is decided and built, so #187 is buildable/verifiable, not blocked on design. Call path: code index first (decision register + decisions' own words from GitHub, FAQ, rules), the site's AI only for a real conflict, within TicketIntake's own feature/day limit and the monthly AI cap (R36), AI answers reused for same words+sources; ADR manager session only for Tier 4-5/undecided. Cited sources: decisions register, decisions' text, faq.md anchors, rules. Intake trigger: TicketIntake::plan (the one intake path both ways in) runs AdrCheck::run; AdrCheck::record writes it on the ticket once queued. Source: sync-app/lib/AdrCheck.php header (Jason, 2026-12-03, R3 overhaul, ticket #187); sync-app/lib/TicketIntake.php lines 372, 542; tools/adr-check-tests/check.php. The builder's 'design first' question (move 15751) is answered by this; remaining work is the PM verifying the Done when (record within a minute, cap counted) against live, not a new decision. R5 link: already set, Jason 2026-12-10, #628 move 1990 (3).",
+    "role": "PM task call"
+   },
+   "n": 15761,
+   "at": "2026-12-17T10:38:07Z"
   }
  ],
  "last_n": 15760
