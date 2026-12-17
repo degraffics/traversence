@@ -4,17 +4,6 @@
    "session": "PM task call (691-261217124502)",
    "id": 691,
    "record": {
-    "kind": "start",
-    "body": "ADR check for #29811",
-    "role": "PM task call"
-   },
-   "n": 16253,
-   "at": "2026-12-17T12:46:08Z"
-  },
-  {
-   "session": "PM task call (691-261217124502)",
-   "id": 691,
-   "record": {
     "kind": "decision",
     "body": "the Release & QA Engineering Lead (its lane manager) Tier 3 answer: already set, no Founder ruling needed. (1) Key: decisions/0164 'Laws read from their sources' (Jason's ruling) sets GovInfo (free api.data.gov key), eCFR and Federal Register APIs, state official sites read as J1's Mark read does, and 'the hosts, and the key, are asked for at build time through the environment tools': so the build asks for GOVINFO_API_KEY then, via the outside-services registry; it is no new decision. (2) Review: Jurisdictions::review() (live mirror sync-app/lib/Jurisdictions.php:166) requires laws present and, for federal/state records, an attorney's name and date; it is a person's act, so no agent marks any record reviewed (R0, R20). OPENED=['AZ','NM'] (line 36, used by regionOpen line 101) must stay until all five are reviewed, else AZ and NM close live. Approved build order within 0164: LawSources and law_sources_tick as a read-only fetcher filling laws as drafts once the key exists (R3: extend in place; R38: cached, rate-limited, backed off); then the named attorney reviews US, AZ, NM, CO, UT; then a final release removes OPENED. Who the attorney is is not set in any decision I found: the ticket thread asks the Project Manager to name the existing reviewer (J1 sign-off), not a Tier 5 matter.",
     "role": "PM task call"
@@ -15354,7 +15343,19 @@
    },
    "n": 17668,
    "at": "2026-12-17T18:46:07Z"
+  },
+  {
+   "session": "PM task call (87-261217184506)",
+   "id": 87,
+   "record": {
+    "kind": "end",
+    "body": "COO answer recorded",
+    "role": "PM task call",
+    "cost_usd": 0.2
+   },
+   "n": 17669,
+   "at": "2026-12-17T18:46:09Z"
   }
  ],
- "last_n": 17663
+ "last_n": 17669
 }
