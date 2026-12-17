@@ -114,14 +114,35 @@ def stale(t, now, hours=STALE_HOURS):
 
 
 def stale_ids(q, triaged, now, hours=STALE_HOURS):
-    """{id: why} of the triaged open tickets that are stale (stale())."""
+    """{id: why} of the triaged open tickets that are stale (stale()). triaged: the ids, or {id: latest verdict}. A ticket still open
+    whose latest verdict closes it (merge, close, done) and is older than `hours` is stale whatever moved since: the apply kept it
+    (pm-run 50053521885's read: 39 close and 17 merge verdicts on open tickets, most with site lines after them)."""
+    import datetime
     out = {}
+    verdict = triaged if isinstance(triaged, dict) else {}
     for t in q.get('tickets', []):
         i = int(t.get('id') or 0)
         if i > 0 and i in triaged and i != TICKET:
             w = stale(t, now, hours)
+            if not w and verdict.get(i) in CLOSING:
+                v = max((x for x, s in ((_when(h[0]), str(h[-1])) for h in (t.get('history') or []) if isinstance(h, (list, tuple)) and h)
+                         if x and VERDICT_LINE in s), default=None)
+                if v is None or now - v > datetime.timedelta(hours=hours):
+                    w = 'its %s verdict was not carried out: the ticket is still open' % verdict[i]
             if w:
                 out[i] = w
+    return out
+
+
+def latest_verdicts(done_dir):
+    """{id: its latest verdict} over the committed runs (oldest run first)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(done_dir or '', 'run-*', 'verdicts.json'))):
+        try:
+            for v in json.load(open(p)).get('tickets', []):
+                out[int(v['id'])] = v.get('verdict')
+        except (ValueError, KeyError, TypeError):
+            pass
     return out
 
 
@@ -1345,18 +1366,12 @@ def burndown(q, done_dir, prev_path, now, hours=STALE_HOURS):
     lv = left - lm - lc - ltd
     jason_was = {int(i) for i in prev.get('jason', [])}
     jason = {int(t['id']) for t in ts if JASON.search(str(t.get('asked_by') or '')) or JASON.search(str(t.get('created_by') or ''))}
-    latest = {}
-    for p in sorted(glob.glob(os.path.join(done_dir or '', 'run-*', 'verdicts.json'))):
-        try:
-            for v in json.load(open(p)).get('tickets', []):
-                latest[int(v['id'])] = v.get('verdict')
-        except (ValueError, KeyError, TypeError):
-            pass
+    latest = latest_verdicts(done_dir)
     by = {}
     for i in ids:
         k = latest.get(i) or 'none'
         by[k] = by.get(k, 0) + 1
-    st = stale_ids(q, set(latest), now, hours)
+    st = stale_ids(q, latest, now, hours)
     since = (' since %s' % prev['at']) if prev.get('at') else ''
     line = ('Burn-down (#%d), %s UTC: %d open%s; left%s: %d (%d merged, %d closed, %d done by triage, %d verified Done by delivery); '
             'Jason\'s own requests: %d open, %d finished%s; open by verdict: %s; stale (verdict over %dh, nothing since): %d.') % (
@@ -1385,7 +1400,7 @@ def main(argv=None):
         q = json.load(open(a.args[0]))
         os.makedirs(a.out, exist_ok=True)
         skip = triaged_ids(a.done)
-        st = stale_ids(q, skip, now_utc(a.now), a.stale_hours) if a.stale_hours > 0 else {}
+        st = stale_ids(q, {i: v for i, v in latest_verdicts(a.done).items() if i in skip}, now_utc(a.now), a.stale_hours) if a.stale_hours > 0 else {}
         for t in q.get('tickets', []):
             if int(t.get('id') or 0) in st:
                 t['retriage'] = st[int(t['id'])]
