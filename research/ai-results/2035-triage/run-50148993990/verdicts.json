@@ -1,0 +1,33 @@
+{
+ "tickets": [
+  {
+   "id": 2145,
+   "verdict": "close",
+   "why": "Guard-rail trip on #139: a trip is a state on that ticket, never a new ticket (Jason, 2026-12-16; decisions/0183 §5, #2031). The cause belongs on #139."
+  },
+  {
+   "id": 1162,
+   "verdict": "close",
+   "why": "Already set: machinery sessions never lane or route (decisions/0182 line 92, 2026-12-03 ruling; CLAUDE.md R0); the PM re-routes in code (move 686). Incident's lesson is recorded."
+  },
+  {
+   "id": 1161,
+   "verdict": "merge",
+   "into": 1163,
+   "why": "Same work as #1163: compare a page new in its release as new, not as a drop from the fallback page (beforeafter.mjs new_pages). #1163 has the checkable Done when."
+  },
+  {
+   "id": 1163,
+   "verdict": "do",
+   "why": "False withdrawal of release #408 by beforeafter.mjs; fix wanted: pages new in a release compared as new. Code has new_pages handling (beforeafter.mjs:563); verify on live that the next new admin section lists as new.",
+   "group": "before-and-after check",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
