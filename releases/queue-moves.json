@@ -12011,6 +12011,17 @@
    },
    "n": 18187,
    "at": "2026-12-17T20:19:32Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
+   "id": 2142,
+   "record": {
+    "kind": "decision",
+    "body": "Fix at the cause, staging only: StagingGate::csp() drops report-uri (the same blocking otherwise); Staging::cspReporter() is put first in <head> of every staging page by the ribbon (top of <body> when the part has no head; a card page's nonce kept) and posts each blocked address once per page as JSON with every string tvb64:-wrapped; StagingGate::cspReport() reads it back (the browser's format still read); stg-csp.php reads through it after Staging::viewing() (#237 kept). Named test tools/staging-tests/csp-report-2142.php: 9 of 11 fail on the old code, 16 of 16 pass on the fix; csp-gate.php (9) and unit.php (65) still pass. Not verified by me (Step 11 is the audit team's). Note for the auditors: card pages' own policy (app/ui/csp.php) still uses report-uri to /api/csp-report.php, which may meet the same 406 on live; not in this ticket's scope.",
+    "role": ""
+   },
+   "n": 18188,
+   "at": "2026-12-17T20:19:35Z"
   }
  ],
  "last_n": 18186
