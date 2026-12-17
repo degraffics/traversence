@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:18:14.835Z",
+ "at": "2026-12-17T20:19:36.775Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2600,7 +2600,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Every Founder email's Open it lands on its message or its ticket, never a dead end",
-   "session": "PM task call (105-261217201509)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "",
@@ -4460,7 +4460,7 @@
    "tier": null,
    "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
-   "session": "PM task call (628-261217201511)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 628-261217110419 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -5520,41 +5520,6 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Waiting on approval",
-   "late": false
-  },
-  {
-   "id": 718,
-   "at_utc": "2026-12-10T08:26:43Z",
-   "gauge": "area:admin",
-   "build": "",
-   "item": "Admin links that open staging, downloads, reports or docs show a page with a way forward when they fail, never raw JSON",
-   "what": "Admin links that open staging, downloads, reports or docs show a page with a way forward when they fail, never raw JSON",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #285.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "",
-   "done_when": "Failed enter, download, report and doc links show a page (or TvAsk notice) with the reason, Try again, Back and Ask our team, never raw JSON; tools/release-tests/nav-fail.php passes against the live mirror's admin/api.php.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 718-261211010024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "done",
-   "shown_stage": "Confirmation",
-   "status": "Done, not verified",
    "late": false
   },
   {
@@ -7118,7 +7083,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Each Work queue row shows level, Late, Stalled and special request as chips (not in the status word); Filters has Level and Status values whose counts match the rows; a Stalled count on the toolbar filters in one tap; 1280 and 390 pass the Design reviewer with no sideways scroll; tested in tools/queue-truth-tests; live and synced (release #492 per handoffs/queue-truth-609/README.md).",
-   "session": "PM task call (866-261217201502)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 866-261217064536 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10150,7 +10115,7 @@
    "tier": 5,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
    "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; a site batch submits past 50 USD of month spend and is refused when batches plus the site's AI (its spend or its 40 USD cap) would pass the Console limit; a Batch spend-limit refusal shows one hold line, not repeated incidents; the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38)",
-   "session": "Builder (session_01CXLi5gktChW7eYsFnNsyX5)",
+   "session": "PM task call (2033-261217201827)",
    "returned": "",
    "help": [
     "Help request: task call 2033-261217011152 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -12416,10 +12381,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16568,
-   "escalation": 189,
+   "agent": 16572,
+   "escalation": 191,
    "substitution": 620,
-   "person": 2467,
+   "person": 2468,
    "governance": 202
   },
   "agent_share": 0.953,
@@ -12530,10 +12495,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3259,
-    "escalation": 80,
+    "agent": 3263,
+    "escalation": 82,
     "substitution": 78,
-    "person": 1829,
+    "person": 1830,
     "governance": 46
    }
   ],
@@ -12644,10 +12609,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14054,
-    "escalation": 115,
+    "agent": 14057,
+    "escalation": 117,
     "substitution": 411,
-    "person": 920,
+    "person": 921,
     "governance": 110
    },
    {
@@ -12724,7 +12689,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 464,
+    "agent": 465,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13552,10 +13517,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2257,
-    "escalation": 63,
+    "agent": 2260,
+    "escalation": 65,
     "substitution": 56,
-    "person": 586,
+    "person": 587,
     "governance": 23
    },
    {
@@ -13624,7 +13589,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 443,
+    "agent": 444,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
