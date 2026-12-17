@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:05:42.007Z",
+ "at": "2026-12-17T04:10:15.850Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3638,9 +3638,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (160-261217040248)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 03:42 UTC: PM task call (160-261217034002) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 160-261217040248 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
@@ -12336,41 +12338,6 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
-  },
-  {
-   "id": 2066,
-   "at_utc": "2026-12-17T03:59:40Z",
-   "gauge": "area:releases",
-   "build": "",
-   "item": "Release #647 (Sign-up always ends with a way on) is stuck at Vetted",
-   "what": "Release #647 (Sign-up always ends with a way on) is stuck at Vetted",
-   "was": "task",
-   "why": "It hasn't moved in 441 minutes and nothing it waits for explains it (the pipeline, its look, a review, a ruling). Its last line: \"Ready to publish: task #166's build changes what visitors see and passed its reviews (the Design reviewer and the Chief Operating Officer); front-end releases wait at Ready to publish for Jason's Publ\". https://traversence.com/admin/config/releases",
-   "source": "the release watch (#200)",
-   "owner": "a staff member",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2066 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
   }
  ],
  "corrections": {
@@ -12793,8 +12760,20 @@
    }
   ],
   "untyped": {
-   "count": 198,
+   "count": 200,
    "last_day": [
+    {
+     "record": 27538,
+     "ticket": 160,
+     "kind": "incident",
+     "words": "0182: PM task call (160-261217040248) · task #160 · 2026-12-17 04:08 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 27537,
+     "ticket": 160,
+     "kind": "outcome",
+     "words": "Task call 160-261217040248: failed · release 649 is Live and byte-checked, but the paid-API rung is still off (AGENTS_A…"
+    },
     {
      "record": 27525,
      "ticket": 2061,
@@ -12902,18 +12881,6 @@
      "ticket": 2061,
      "kind": "incident",
      "words": "R6: Builder (session_01CXLi5kNCKFPzUS7ktx7zmh) · task #2061 · 2026-12-17 03:36 UTC · claim held after the session ended…"
-    },
-    {
-     "record": 27349,
-     "ticket": 161,
-     "kind": "incident",
-     "words": "0182: PM task call (161-261217033043) · task #161 · 2026-12-17 03:36 UTC · its check failed or it gave no verdict: ever…"
-    },
-    {
-     "record": 27348,
-     "ticket": 161,
-     "kind": "outcome",
-     "words": "Task call 161-261217033043: failed · everything shows except the cancel window, which still uses \"work order sent to ve…"
     }
    ]
   },
@@ -12943,10 +12910,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13578,
+   "agent": 13581,
    "escalation": 117,
    "substitution": 543,
-   "person": 949,
+   "person": 954,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13057,10 +13024,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 269,
+    "agent": 272,
     "escalation": 8,
     "substitution": 1,
-    "person": 311,
+    "person": 316,
     "governance": 10
    }
   ],
@@ -13126,7 +13093,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 177,
+    "person": 181,
     "governance": 17
    },
    {
@@ -13163,7 +13130,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11984,
+    "agent": 11986,
     "escalation": 52,
     "substitution": 356,
     "person": 430,
@@ -13174,7 +13141,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 108,
+    "person": 109,
     "governance": 24
    },
    {
@@ -13227,7 +13194,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 86,
+    "agent": 87,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13995,7 +13962,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 123,
+    "person": 127,
     "governance": 7
    },
    {
@@ -14019,7 +13986,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 187,
+    "agent": 189,
     "escalation": 0,
     "substitution": 1,
     "person": 96,
@@ -14031,7 +13998,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 28,
+    "person": 29,
     "governance": 2
    },
    {
@@ -14073,7 +14040,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 65,
+    "agent": 66,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
