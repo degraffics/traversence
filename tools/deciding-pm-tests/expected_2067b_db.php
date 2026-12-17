@@ -1,5 +1,5 @@
 <?php
-// tools/deciding-pm-tests/expected_2067b_db.php — #2067 r4b, result vs time on the Work queue and in the PM's work, on a real MariaDB: the live app with this build's files over it.
+// tools/deciding-pm-tests/expected_2067b_db.php — #2067 r4b, result vs time in the PM's work (the queue's late flag: expected_2067c_db.php), on a real MariaDB: the live app with this build's files over it.
 //   php expected_2067_db.php <app folder: the live sync-app with the build's app/ copied over it>   (DB_HOST, DB_USERNAME, DB_PASSWORD)
 // Jason's rulings on #2035 (move 14102: "the absence of an expected change also triggers the PM"; move 14104: "result vs time") and his
 // direction of 2026-12-17 (move 16154: no ticket sits unattended). Every open ticket carries an expected time for its next step, set by the
@@ -70,16 +70,6 @@ ExpectedTime::check($pdo);
 $ok($recs($tDel, ExpectedTime::OVERDUE . '%') === 1 && ExpectedTime::state(ExpectedTime::all($pdo)[$tDel]) === 'on time', 'and on time again, with a new expected time');
 $pdo->prepare('UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 3 HOUR WHERE task_id = ?')->execute([$tDel]);
 ExpectedTime::check($pdo);
-
-QueueTruth::context($pdo);
-$fl = QueueTruth::flags(GaugeTasks::task($pdo, $tDel), time(), time());
-$ok(str_starts_with($fl['late'], 'expected ' . ExpectedTime::STEP['building'] . ' by '), 'the queue\'s late flag names the step and its expected time: ' . $fl['late']);
-$ok(QueueTruth::flags(GaugeTasks::task($pdo, $tOk), time(), time())['late'] === '', 'an on-time ticket is not late');
-$pdo->prepare("UPDATE control_gauge_tasks SET due_on = CURDATE() - INTERVAL 2 DAY, due_by = 'the CFO', due_why = 'the month close' WHERE id = ?")->execute([$tDel]);
-$fl = QueueTruth::flags(GaugeTasks::task($pdo, $tDel), time(), time());
-$ok(!QueueTruth::dueSet(GaugeTasks::task($pdo, $tDel)) || str_starts_with($fl['late'], 'was due '), 'a due date someone set comes first: ' . $fl['late']);
-$q = array_column(GaugeTasks::queue($pdo), null, 'id');
-$ok(($q[$tDel]['flags']['late'] ?? '') !== '' && ($q[$tOk]['flags']['late'] ?? '') === '', 'GaugeTasks::queue (the panel and the on-time gauge) carries it');
 
 echo $f ? "FAILED $f of $n\n" : "all $n passed\n";
 exit($f ? 1 : 0);
