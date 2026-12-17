@@ -343,6 +343,20 @@ def short(s, n=300):
     return s if len(s) <= n else s[:n - 1] + '…'
 
 
+def jasons(t):
+    """Why a ticket is Jason's own request ('' when not): he asked for it or made it, it is expedited on his direction, or its why
+    quotes him."""
+    if JASON.search(str(t.get('asked_by') or '')):
+        return 'asked by Jason'
+    if JASON.search(str(t.get('created_by') or '')):
+        return 'made by Jason'
+    if str(t.get('expedited') or '').strip() and JASON.search(str(t.get('expedited'))):
+        return 'expedited on his direction'
+    if re.search(r'\bJason\b[^.]{0,40}(said|asked|wrote|ruled|direction|:)|\bJason,? 20\d\d-', str(t.get('why') or '')):
+        return 'his words in its why'
+    return ''
+
+
 def plan(bdir, vdir, review, key, move, open_ids=None):
     vs = all_verdicts(bdir, vdir)
     rv = {int(x['id']): x for x in (review or {}).get('reviews', [])}
@@ -356,6 +370,13 @@ def plan(bdir, vdir, review, key, move, open_ids=None):
             final[i] = 'do'
             notes.append({'id': i, 'note': NOTE + 'Do: kept open. The PM proposed %s%s (%s); the %s disagreed on the spot-check: %s%s' % (
                 v, (' into #%s' % x.get('into')) if v == 'merge' else '', short(x.get('why'), 200), r.get('executive') or exec_of(lane_of(t)), short(r.get('why'), 200), undo)})
+            continue
+        # #2035 (the senior CEO's guard, 2026-12-17): none of Jason's own requests is closed by a triage unless it is Done or merged
+        # into a live ticket: a close on one stays open as Do, with the reason
+        if v == 'close' and jasons(t):
+            final[i] = 'do'
+            notes.append({'id': i, 'note': NOTE + 'Do: kept open. The PM proposed close (%s), but it is Jason\'s own request (%s): only Done '
+                          'or a merge into a live ticket closes it%s' % (short(x.get('why'), 200), jasons(t), undo)})
             continue
         final[i] = v
     # a merge whose target isn't kept open by this plan (closed here, or not an open ticket) stays open as Do
@@ -403,6 +424,10 @@ def plan(bdir, vdir, review, key, move, open_ids=None):
     summary = {'key': key, 'tickets': len(vs), 'counts': counts,
                'spot_check': {'sampled': len(sampled), 'agreed': sum(1 for i in sampled if rv[i].get('agree') is True)},
                'tier5': [{'id': i, 'question': vs[i][0].get('question')} for i in sorted(vs) if final[i] == 'tier5'],
+               # the senior CEO's guard: every Critical ticket a triage closes or merges is listed with its reason (in the run's result
+               # on #2035, the digest's source), each reopened by the apply's one Undo
+               'critical_closed': [{'id': i, 'verdict': final[i], 'into': vs[i][0].get('into'), 'why': short(vs[i][0].get('why') or vs[i][0].get('evidence'), 200)}
+                                   for i in sorted(vs) if final[i] in CLOSING and str(vs[i][1].get('level') or '') == 'critical'],
                'by_lane': {}}
     for i, (x, t) in vs.items():
         summary['by_lane'].setdefault(lane_of(t), {k: 0 for k in VERDICTS})[final[i]] += 1

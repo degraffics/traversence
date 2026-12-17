@@ -465,7 +465,7 @@ jobs:
           git commit -q -m "PM triage run ${{ github.run_id }} (#2035): $line"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 3)); done
           python3 tools/page-audit/queue.py apply-review 2035 "research/ai-results/2035-triage/apply-${{ github.run_id }}.json"
-          python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }} sent to the site as $KEY: $line; cost \$$cost (the PM's and the executives' calls). Tier 5 for the CEO: $(python3 -c "import json; print(', '.join('#%d' % t['id'] for t in json.load(open('$RUN/summary.json'))['tier5']) or 'none')"). Undo: queue.py undo-review 2035 $KEY"
+          python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }} sent to the site as $KEY: $line; cost \$$cost (the PM's and the executives' calls). Tier 5 for the CEO: $(python3 -c "import json; print(', '.join('#%d' % t['id'] for t in json.load(open('$RUN/summary.json'))['tier5']) or 'none')"). Critical closed: $(python3 -c "import json; print('; '.join('#%d %s%s: %s' % (t['id'], t['verdict'], (' into #%s' % t['into']) if t.get('into') else '', t['why']) for t in json.load(open('$RUN/summary.json')).get('critical_closed', [])) or 'none')"). Undo: queue.py undo-review 2035 $KEY"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || echo "::warning::queue-ping not asked; its 10-minute run applies the moves"
   deliver:
     # Part 2: one group a job, one after another (one release at a time, R10; max-parallel 1)
