@@ -185,6 +185,9 @@ jobs:
           # #2067 r5b (decisions/0183 note 8): triage is thinking only, so while the plan pool is out it takes the Batch lane unasked
           pout=$(python3 -c "import sys; sys.path.insert(0, 'tools/pm-run'); import triage; o, w = triage.plan_state('releases/plan-pool.json'); print(w if o else '')")
           if [ -n "$pout" ] && [ "$LANE" != batch ]; then LANE=batch; echo "::notice::$pout: the Batch lane"; fi
+          # #2033 r3 (item h): while the site says batch first (the promotional balance lasts), triage (#2030's classification) takes the Batch lane, sparing the plan
+          bfirst=$(python3 -c "import sys; sys.path.insert(0, 'tools/pm-run'); import triage; print(triage.batch_first_of('health.json'))")
+          if [ -n "$bfirst" ] && [ "$LANE" != batch ]; then LANE=batch; pout="${pout:-the site says batch first: $bfirst}"; echo "::notice::batch first: $bfirst"; fi
           if [ "$LANE" = batch ]; then
             why=$(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import ticket; print(ticket.check(2035, ids_only=True))")
             code=000; [ -z "$K" ] || code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 'https://api.anthropic.com/v1/messages/batches?limit=1' -H "x-api-key: $K" -H 'anthropic-version: 2023-06-01' ${WS:+-H "anthropic-workspace-id: $WS"} || true)

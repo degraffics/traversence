@@ -625,7 +625,26 @@ def route(health, step, urgent=False, plan=None):
     An older site, or no answer, is a wait with that reason: the run never spends past a check it couldn't read (#2032).
     #2067 r5b: plan = (out, why) from the plan pool's state; while it is out, two_pools() moves a batchable step to 'batch'."""
     r, why = _site_route(health, step, urgent)
-    return two_pools(r, why, step, plan)
+    r, why = two_pools(r, why, step, plan)
+    return batch_first(r, why, step, health)
+
+
+def batch_first(r, why, step, health):
+    """Pure (#2033 r3, Done when item h): while the site says batch_first (health.php claude_capacity: the promotional balance lasts,
+    BatchFeeder::capacity), a thinking-only step on a plan-drawn route goes to the Batch lane first, sparing the plan pool; else as is."""
+    c = (health or {}).get('claude_capacity')
+    if r not in PLAN_DRAWN or step not in BATCHABLE or not isinstance(c, dict) or c.get('batch_first') is not True:
+        return r, why
+    return 'batch', '%s is thinking only and the site says batch first (%s), so it runs on the Batch lane (#2033 item h)' % (step, c.get('batch_first_why') or 'the promotional balance lasts')
+
+
+def batch_first_of(path):
+    """The site's batch-first line from a saved health.json ('' when it isn't on or can't be read): pm-run.yml's triage lane reads it."""
+    try:
+        c = json.load(open(path)).get('claude_capacity') or {}
+    except Exception:
+        return ''
+    return str(c.get('batch_first_why') or 'batch first') if c.get('batch_first') is True else ''
 
 
 def _site_route(health, step, urgent=False):
