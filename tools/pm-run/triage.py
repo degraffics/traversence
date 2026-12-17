@@ -459,6 +459,10 @@ def _line(h):
     return str(h[-1] if isinstance(h, list) else h)
 
 
+WITHDRAWN = re.compile(r'Release withdrawn: its release (\S+) \(release #(\d+)\) was withdrawn: Withdrawn by itself: its checks on staging failed(.*?)(?:\.? Back at Building|$)', re.S)
+NOT_LANDED = re.compile(r'\bnot landed on main\b', re.I)
+TOOLS_DONE = re.compile(r'\btools-only\b|\bbranch pm-task-', re.I)
+LANDED_OR_ZIP = re.compile(r'\blanded on main with no site release \([0-9a-f]{7,40}|\.zip\b', re.I)
 HELD_FILE = re.compile(r'\b(?:is|still|remains?) (?:still )?(?:under a (?:whole-file )?change claim|claimed|held)\b', re.I)
 SITE_PATH = re.compile(r'\b(?:app|website|trvgo|tools|workers|\.github)/[\w./-]+\.[a-z]{2,4}\b')
 
@@ -495,9 +499,20 @@ def delivery(t, held=None):
     if (str(t.get('release') or '')).strip() or re.search(r'implement|confirm', str(t.get('stage_key') or t.get('stage') or ''), re.I):
         return 'delivered', 'its release is named'
     ends = [(i, m.group(1)) for i, h in enumerate(hs) if i > plans[-1] for m in [DELIVERY_END.search(h)] if m]
+    # #2061 r2d (rework): a PM release its checks on staging withdrew comes back at once as a re-take with the findings as its brief, and is
+    # sent again as a fixed build (#99: g99.zip, release #638, withdrew itself at 02:23 on its contrast finding and sat delivered)
+    gone = [m for h in hs[plans[-1]:] for m in [WITHDRAWN.search(h)] if m]
+    if gone and len(plans) < RETAKE_MAX:
+        m = gone[-1]
+        return 'again', ('its release %s (release #%s) was withdrawn by its checks on staging: the rework, sent again as a fixed build '
+                         '(a new name, "replaces": ["%s"]); the checks found: %s' % (m.group(1), m.group(2), m.group(1), m.group(3).strip()[:700]))
     if not ends:
         return 'delivered', 'its delivery is under way'
     i, st = ends[-1]
+    if st == 'done' and len(plans) < RETAKE_MAX and (NOT_LANDED.search(hs[i]) or (TOOLS_DONE.search(hs[i]) and not LANDED_OR_ZIP.search(hs[i]))):
+        # #2061 r2d: a tools-only "done" counts only once on main (land.py; the site records Landed on main): #81's and #89's branches
+        # were never found ("Nothing to land") and their work died with the runner, while triage called them delivered
+        return 'again', 'its tools-only delivery ended done but never landed on main'
     if st == 'done':
         return 'delivered', 'its delivery ended done'
     if st == 'already':   # #2061 r2c: a counted claim goes to the verifier (DecidingPm::alreadyDone), never re-taken (#82, #89)
@@ -695,6 +710,7 @@ def deliver_brief(g, key):
           '- Test the happy path, the failures and the recovery (php -l every PHP file; the area\'s tools/*-tests where they exist; a test database is running: MariaDB at 127.0.0.1, user tv, password tv).',
           '- release.json: {"ticket": %d, "team_ticket": %d, "title": …, "why": …}; the zip holds real paths (app/…, website/…) and an FAQ entry for what changed, as its own file under app/ui/faq/<topic>/ (tools/page-audit/faq_split.py new gives its path; never wait on another release for it).' % (lead, lead),
           '- Send: python3 tools/page-audit/send.py <zip> --mirror traverse-3way-sync --team-ticket %d --note "<what>; built on Sync: <the mirror\'s last Sync commit time>". Then name it on the ticket: python3 tools/page-audit/queue.py release %d <zip name> --as "$QUEUE_AS". The job lands it on main (land.py).' % (lead, lead),
+          '- A re-take whose release was withdrawn by its checks (its "retake" says what they found): fix exactly that, and send it again under a new name (<zip>-2) with "replaces": ["<the withdrawn zip>"] in release.json; nothing else changes.',
           '- A tools-only change (this repository only, no site file): no zip and no send.py; commit it on the branch pm-task-$CALL (git checkout -b pm-task-$CALL && git add <paths> && git commit) and stop; never push to main or merge: the job lands it (land.py).',
           '- Never: a live-site action, a real payment, a file outside its claims, a drop (the zip check blocks drops).',
           '', '4. When you cannot',

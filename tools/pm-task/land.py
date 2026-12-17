@@ -41,7 +41,9 @@ def backoff(i):
     return min(2 ** (i + 1), 15) + (os.getpid() % 10) / 10.0
 WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
 TOOLING = ('tools/', '.github/', 'workers/')   # (#1136 r4: workers/ too) what a tools-only call's branch may change (DraftCheck::TOOLING)
-CALL = re.compile(r'\d{1,9}-\d{12}')
+# a task call's id (pm-task.yml: <ticket>-<12 digits>) or a PM run group's (pm-run.yml: pm-<run id>-<group>): #2061 r2d, #81's branch
+# pm-task-pm-49945618118-000 was never found ("Nothing to land") because only the first was accepted, so the work died with its runner
+CALL = re.compile(r'\d{1,9}-\d{12}|pm-\d{6,}-\d{3}')
 
 
 def git(*a, cwd=None, check=True):
@@ -293,6 +295,20 @@ def call_branch(call):
     return 'pm-task-' + call if CALL.fullmatch(call or '') else ''
 
 
+def call_branches(call, tickets=''):
+    """Pure: the branches a call's tools-only work may be on: pm-task-<call>, then pm-task-<ticket> for each of its tickets (#2061 r2d:
+    #89's builder committed on pm-task-89), each once."""
+    out = [call_branch(call)] + ['pm-task-%d' % int(t) for t in re.findall(r'\d{1,9}', str(tickets or ''))]
+    return [b for b in dict.fromkeys(out) if b]
+
+
+def landed_line(b, line):
+    """Pure: the words pm-run.yml puts on each ticket's result for a landed branch; the site's DecidingPm reads the commit from them
+    (DraftCheck::LANDED: "landed on main with no site release (<sha>") and records the Landed on main evidence once main holds it."""
+    m = re.search(r'\(([0-9a-f]{7,40})\b', line or '')
+    return 'landed on main with no site release (%s, branch %s)' % (m.group(1), b) if m else ''
+
+
 def in_main(sha, cwd, remote='origin'):
     """main holds this commit (R2: git merge-base --is-ancestor)."""
     git('fetch', '-q', remote, 'main', cwd=cwd)
@@ -304,9 +320,9 @@ def outside(paths):
     return sorted(p for p in paths if not p.startswith(TOOLING))
 
 
-def land_branch(call, gh, cwd='.', remote='origin'):
+def land_branch(call, gh, cwd='.', remote='origin', branch=None):
     """A tools-only call's branch, landed on main. -> (landed, line, found): found False when the call left no such branch."""
-    b = call_branch(call)
+    b = branch or call_branch(call)
     if not b:
         return False, 'no call id (%r)' % call, False
     local = subprocess.run(['git', 'rev-parse', '-q', '--verify', 'refs/heads/' + b], cwd=cwd, capture_output=True, text=True)
@@ -410,16 +426,22 @@ def main(argv=None):
         z = call_zip(main_moves('.'), os.environ.get('AS', ''))
         if not z:
             # #1136: a tools-only call names no zip; its branch pm-task-<call> is landed instead, when there is one
-            try:
-                ok, line, found = land_branch(os.environ.get('CALL', ''), GH(a.repo))
-            except (RuntimeError, subprocess.CalledProcessError) as e:
-                ok, line, found = False, str(e)[:300], True
+            # #2061 r2d: a PM run group's call (pm-<run>-<group>) too, and pm-task-<ticket> for each of its tickets (env TICKETS)
+            call = os.environ.get('CALL', ''); bs = call_branches(call, os.environ.get('TICKETS', ''))
+            ok, line, found, b = False, '', False, ''
+            for b in bs:
+                try:
+                    ok, line, found = land_branch(call, GH(a.repo), branch=b)
+                except (RuntimeError, subprocess.CalledProcessError) as e:
+                    ok, line, found = False, str(e)[:300], True
+                if found:
+                    break
             if not found:
-                print('Nothing to land: this call named no zip on its ticket and left no branch %s.' % (call_branch(os.environ.get('CALL', '')) or 'pm-task-<call>'))
-                out(zip='', landed='', why='no zip named on the ticket')
+                print('Nothing to land: this call named no zip on its ticket and left no branch %s.' % (' or '.join(bs) or 'pm-task-<call>'))
+                out(zip='', landed='', why='no zip named on the ticket', branch='', line='')
                 return 0
             print(('Landed: ' if ok else 'Refused: ') + line)
-            out(zip='', landed='yes' if ok else '', why=line)
+            out(zip='', landed='yes' if ok else '', why=line, branch=b, line=landed_line(b, line) if ok else 'not landed on main: ' + line)
             return 0 if ok else 1
     try:
         ok, line = land(z, GH(a.repo))
