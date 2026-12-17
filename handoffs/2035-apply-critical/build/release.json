@@ -1,0 +1,14 @@
+{
+ "ticket": 2035,
+ "title": "The triage's spot-checked close or merge goes through on a Critical or draft-loop ticket (QueueReview::apply)",
+ "why": "Jason, 2026-12-17 ~12:20 UTC (#2035, move 16154): no ticket sits unattended. pm-run 50055751623's apply left 37 executive-spot-checked close verdicts open, mostly guard-rail and Unstick tickets kept as Critical by QueueReview::exempt. The CEO approved the change within its lane at 12:56 UTC (recorded on #2035, move 16316): in apply()'s merge and retire steps a ticket is kept only for a release in flight (Implementation or Confirmation) or a Resolution waiting for Jason (QueueReview::applyKeeps). The pause exemptions (exempt(), exemptRow()) and the done step are unchanged. Undo: each apply's own Undo (queue.py undo-review 2035 <key>). No data changes until the next apply; no migration.",
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {"what": "A triage's spot-checked close or merge closes a Critical or draft-loop ticket; a release in flight and a Resolution waiting for Jason stay open", "where": "https://traversence.com/admin/config/control#cb-wq"},
+  {"what": "FAQ: I'm on the Traversence team: why did a Critical ticket close in a triage?", "where": "https://traversence.com/faq.php"}
+ ],
+ "done_when": [
+  {"test": "tools/queue-review-tests/apply_keeps_2035_test.php", "what": "apply-keeps-2035-test passes on the live mirror's copy"}
+ ]
+}
