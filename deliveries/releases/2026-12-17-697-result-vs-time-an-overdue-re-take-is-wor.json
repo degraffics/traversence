@@ -1,0 +1,34 @@
+{
+    "id": 697,
+    "title": "Result vs time: an overdue re-take is work for the PM (#2067 r4b)",
+    "why": "ExpectedTime's overdue check re-takes a delivery that went past its expected time with no move; triage.py already reads that record as 'again', but DecidingPm::work didn't, so the PM's kick found no work for it and the re-take waited for some other run. work()'s redo now reads the same record (one rule in both lists, as r2e-c learned).",
+    "proposals": "",
+    "zip": "expected-time-2067-3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DecidingPm.php": {
+            "sha": "fda5a4d29878079714c7426e7786df71e1869d7c03d39154405a9cf7481c3865",
+            "size": 147429,
+            "live_was": "ebde84d24c09624f452799f082792bac08191e867be8e6391214ea14ccf15493"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T14:21:41+00:00",
+            "by": 0,
+            "msg": "Uploaded expected-time-2067-3.zip: 1 files."
+        }
+    ]
+}
