@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `b711-2.zip` | 158d0e4 Sync: 2026-12-17 11:03 UTC | pending |  | `app/admin/team-console.php`, `app/ui/faq/140-how-the-site-works/0100-who-approves-changes-to-the-site.md` | Decision tree wording to 0180 V12/0182, Done when read as the executive; built on Sync: 2026-12-17T11:03:36Z Sent through git (releases/inbox). |
 | `pulse-one-dialog-2.zip` | 158d0e4 Sync: 2026-12-17 11:03 UTC | pending |  | `app/ui/faq/150-pulse-and-notifications/0020-why-does-a-pulse-case-opened-under-its-row-show-only-one-pop.md`, `app/ui/pulse-ui.php` | #207 retake of #373: in-place Pulse case a region, drawer a dialog; built on Sync: 2026-12-17 11:03 UTC Sent through git (releases/inbox). |
 | `build193.zip` | 158d0e4 Sync: 2026-12-17 11:03 UTC | pending |  | `app/admin/team-console.php`, `app/lib/Releases.php`, `app/lib/TeamRunner.php`, `app/ui/faq/010-getting-started/0160-is-the-site-s-team-ever-asked-to-approve-the-same-thing-twic.md` | ruling carries the tree approval; built on Sync: 2026-12-17T11:03:36Z Sent through git (releases/inbox). |
 | `founder-mail-pace-614.zip` | 2632b4f Sync: 2026-12-17 10:25 UTC | pending |  | `app/lib/Scheduler.php`, `app/ui/faq/150-pulse-and-notifications/0020-will-the-founder-s-emails-and-the-daily-report-arrive-on-tim.md` | Founder mail and daily report held at their cron pace, put back when missing; built on Sync: 2026-12-17 10:25 UTC Sent through git (releases/inbox). |
