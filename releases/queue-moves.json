@@ -1,69 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 311,
-   "record": {
-    "kind": "decision",
-    "body": "Founder's spec (Jason, 2026-12-17 ~12:30 UTC): 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Scope added to #311: one StatusReport built from live records only, with fixed sections in this order: (1) Objectives and current expectations (Jason's standing directions and rulings in force, with each one's measure and due); (2) Done (verified Done since the last report and today: verify passed, with release #); (3) In progress (by stage, each ticket's next step and expected time); (4) Needs attention (stuck past expected time, failed verifies, withdrawn releases, unanswered questions, Tier 5 briefs, run failures); (5) Numbers: open count by stage, closed/merged, verified Done, first-time-right %, Jason's own requests live, the burn-down to zero. Available on request: from a session (queue.py report / a live-read 'report') and on the site (Control Board, in the existing manifests, R14), and as the email #311 already names.",
-    "role": "CEO"
-   },
-   "n": 16188,
-   "at": "2026-12-17T12:27:17Z"
-  },
-  {
-   "session": "Builder (pm-run 50052242610, group 000)",
-   "id": 259,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50052242610: watch \u00b7 its Done when is an event or an umbrella, not a build: Not a buildable release yet: #259's Done when needs the CTO tier (Tier 3/4, owning lane of batch practice) to accept or reject each of the six batch rules (just in time; analysis not code; Haiku first; one pass; sized output budgets; appli\u2026 \u00b7 #259 needs the CTO tier to accept or reject each of the six batch rules, citing the 0180 line changed or none. The enforcement work follows that ruling. \u00b7 cost $0.16 (the builder's call, for the group #259). https://github.com/degraffics/traversence/actions/runs/50052242610",
-    "role": "Builder"
-   },
-   "n": 16189,
-   "at": "2026-12-17T12:27:19Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50052242610)",
-   "id": 259,
-   "record": {
-    "kind": "decision",
-    "body": "Watched condition (#2061): the event or child tickets its Done when names; exits on that event's record (\"Watch ended (#2061): \u2026\" on this ticket), its child tickets carry the builds. Set by pm-run 50052242610: its builder found it no build (its Done when is an event or an umbrella, not a build: Not a buildable release yet: #259's Done when needs the CTO tier (Tier 3/4, owning lane of batch practice) to accept or reject each of the six b\u2026).",
-    "role": "project-manager"
-   },
-   "n": 16190,
-   "at": "2026-12-17T12:27:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50052242610)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50052242610 group 000 (#259): watch (#259 watch) \u00b7 #259 needs the CTO tier to accept or reject each of the six batch rules, citing the 0180 line changed or none. The enforcement work follows that ruling.; cost $0.16",
-    "role": "Project Manager"
-   },
-   "n": 16191,
-   "at": "2026-12-17T12:27:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 311,
-   "stage": "building",
-   "note": "Back to Building: nothing of #311 is built (no app/lib/StatusReport.php on the live mirror); the Founder's spec of 2026-12-17 (move 16188) is its work now.",
-   "n": 16192,
-   "at": "2026-12-17T12:27:27Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r2j: the pages to read come from the ticket's Done when (donewhen.py pages, the call's brief), not a fixed list; a look that couldn't judge is 'unread', re-read once, then the machinery's (site-unreachable words: re-called, not counted); the test database gets the live schema from a new read-only admin tool (config/verify_schema), the one record of it since migrations are cleared.",
-    "role": "Builder"
-   },
-   "n": 16193,
-   "at": "2026-12-17T12:27:36Z"
-  },
-  {
    "session": "Builder 2067 r2j",
    "id": 2067,
    "record": {
@@ -15151,7 +15088,14 @@
    },
    "n": 17579,
    "at": "2026-12-17T18:27:13Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50125283207)",
+   "id": 106,
+   "done_when": "The Service register's Amazon SES card shows SES_MODE and its current mode; tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.traversence.com; one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md); SES_MODE stays mock until Jason switches it live\n\nStill to do (a partial delivery, pm-run 50077503863): DKIM tokens for mail-dns.sh and running applyDns to publish the quarantine records on live still need to happen\n\nStill to do (a partial delivery, pm-run 50125283207): DKIM tokens for mail-dns.sh and running applyDns to publish the quarantine records on live still need to happen",
+   "n": 17580,
+   "at": "2026-12-17T18:27:37Z"
   }
  ],
- "last_n": 17579
+ "last_n": 17580
 }
