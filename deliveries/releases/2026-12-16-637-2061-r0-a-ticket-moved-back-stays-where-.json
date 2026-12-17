@@ -1,0 +1,39 @@
+{
+    "id": 637,
+    "title": "#2061 r0: a ticket moved back stays where its current work is",
+    "why": "#2061 item 0 (the CEO's brief; Jason, 2026-12-17, #2035 move 14228: 'Fix this so I can count on the PM'): #2035 could take no more releases. A session moved it back to Building with a reason for its next release (moves 14169, 14229, 14241), but its earlier release r3g2 stayed named and live, so every read of the queue (GaugeTasks::advance) took it straight back to Confirmation, and checkout.py claim and queue.py release refused it ('at confirmation'). #2033 (reopened) the same. Now GaugeTasks::move clears the earlier release on a move back to Planning or Building (as onVerifyFailed already did, #1136 r14), and advance never moves a ticket on by a release that went live before the ticket was moved back (a claim's pickup can still name it), saying so on the ticket once. Tests: tools/queue-tests/queue-moved-back-2061.php (22 on MariaDB; 11 fail on the live copy), queue-advance and the deciding PM's r1-r3g2 DB tests pass.",
+    "proposals": "",
+    "zip": "wq2061-r0.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2930-i-m-on-the-traversence-team-does-a-ticket-moved-back-go-forw.md": {
+            "sha": "7d8b6faabf776cebdfe23606abbad2e0985a392aaca39bdb884b776cf226f9f6",
+            "size": 759,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "3327956f3d6f1c5fb78496a8268a98a7858d6f26b68741c3347e4a5a70a3c6e6",
+            "size": 130667,
+            "live_was": "8be2bd088d7b3542adb515eb963542dbb2cd0f3adaa7eb0dbc70c565482ca0bb"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T02:13:25+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2061-r0.zip: 2 files."
+        }
+    ]
+}
