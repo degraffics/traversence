@@ -1,9 +1,75 @@
 {
  "release": "730",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T22:15:48.388Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "/admin/config/ai shows 'What the site spends on AI, feature by feature'",
+   "page": "/admin/config/ai",
+   "shows": "What the site spends on AI, feature by feature",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line)",
+   "test": "tools/money-review-tests/ai-cap-hold-test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit)",
+   "test": "tools/money-review-tests/ai-cap-pools-test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "the cap and its reset date are recorded on this ticket by the CFO",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 103,
- "run": "https://github.com/degraffics/traversence/actions/runs/50169218254",
- "signins_failed": {}
+ "seconds": 346,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50170261552",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/ai",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/730/admin-config-ai-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/730/admin-config-ai-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/ai",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/730/admin-config-ai-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/730/admin-config-ai-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/730/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/730/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/730/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/730/faq-php-390-after.jpg"
+  }
+ ]
 }
