@@ -6,42 +6,49 @@
     "zip": "deciding-pm-2035-r3g2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 01:36:32",
     "staged_at": "2026-12-17 01:36:33",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 01:39:53",
+    "live_at": "2026-12-17 01:39:53",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2920-i-m-on-the-traversence-team-what-happens-to-a-release-held-o.md": {
             "sha": "a85b8a36222d6d75a289e52a6ceb065de9f7732995884cd86028af8cd54d3504",
             "size": 1067,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/TaskCall.php": {
             "sha": "0fd8a1d3bc5d49b7e0e853cf3b1f8ea75ad542ddfca6156e8aedf70351b86f96",
             "size": 268634,
-            "live_was": "62cf7e13024d9c9c86689be9acacb8484bcf25a910b3710f4b6aededd69f98f0"
+            "live_was": "62cf7e13024d9c9c86689be9acacb8484bcf25a910b3710f4b6aededd69f98f0",
+            "existed": true,
+            "old_sha": "62cf7e13024d9c9c86689be9acacb8484bcf25a910b3710f4b6aededd69f98f0"
         },
         "app/lib/DecidingPm.php": {
             "sha": "44450ffb941041b4e6adb86331eb532ab3b05c4e506869709d6b0ace47a5b877",
             "size": 96500,
-            "live_was": "c6a9caf63eb05d2b2de0bd45b974f5c76ba28b430e0d677de67e443a17ca7fc2"
+            "live_was": "c6a9caf63eb05d2b2de0bd45b974f5c76ba28b430e0d677de67e443a17ca7fc2",
+            "existed": true,
+            "old_sha": "c6a9caf63eb05d2b2de0bd45b974f5c76ba28b430e0d677de67e443a17ca7fc2"
         },
         "app/lib/Releases.php": {
             "sha": "581a236934761127b7689fc1cde94b1c906dee6fe1f4062ebe43facd7224aea9",
             "size": 206033,
-            "live_was": "4faab1032cef057b19449edc3b966433423aae21ca4e6479258354b7c518d996"
+            "live_was": "4faab1032cef057b19449edc3b966433423aae21ca4e6479258354b7c518d996",
+            "existed": true,
+            "old_sha": "4faab1032cef057b19449edc3b966433423aae21ca4e6479258354b7c518d996"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T01:36:34+00:00",
+        "where": "live",
+        "at": "2026-12-17T01:39:57+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,31 @@
             "at": "2026-12-17T01:36:34+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T01:36:35+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T01:39:53+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T01:39:53+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T01:39:53+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T01:39:57+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
