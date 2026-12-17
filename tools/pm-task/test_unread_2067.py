@@ -44,7 +44,8 @@ def test_reread_pages():
 
 def test_final_unread_is_the_machinerys_site_unreachable():
     st, line = o.final('success', 'unread', 'x')
-    assert st == 'failed' and re.search(r"\blive site could not be read\b", line)   # TaskCall::machinery -> site-unreachable: re-called, not counted
+    assert st == 'failed' and re.search(r"\bverify-unread\b", line)   # TaskCall::machinery -> verify-unread (checked first): the Release & QA lead, no third try
+    assert re.search(r"\blive site could not be read\b", line)   # a site without that type: site-unreachable, re-called, not counted
 
 
 def _read(env_extra, result):
