@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:08:46.433Z",
+ "at": "2026-12-17T11:10:31.413Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3571,36 +3571,6 @@
    "late": false
   },
   {
-   "id": 170,
-   "at_utc": "2026-12-02T14:43:08Z",
-   "gauge": "area:gate-paths",
-   "build": "",
-   "item": "Listing page: the same Open now line as its card (with C.8)",
-   "what": "Listing page: the same Open now line as its card (with C.8)",
-   "was": "task",
-   "why": "listing/view.php:500 prints hours as raw lines (Mo,Tu,We,Th,Fr,Sa,Su 10:30am-9:00pm) with no open or closed line, while its card says Open, Closes 9 PM. Add Hours::status (or C.8's OpenNow once live) above the lines, in the listing's own zone, so one fact reads the same on every surface.",
-   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 5",
-   "owner": "UI/UX manager (session_01CXLi5iFFo2GAJHGaCpbpQK)",
-   "release": "listing-open-now-170.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "a listing page with known hours shows the same Open · Closes / Closed · Opens line as its directory card; a listing without hours shows 'Hours not known', never a guess; checked on live at 1280 and 390",
-   "session": "PM task call (170-261217110441)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 171,
    "at_utc": "2026-12-02T14:43:08Z",
    "gauge": "area:gate-paths",
@@ -4725,7 +4695,9 @@
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
    "session": "PM task call (628-261217110419)",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (628-261216154510) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 628-261217110419 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
@@ -12831,8 +12803,20 @@
    }
   ],
   "untyped": {
-   "count": 349,
+   "count": 351,
    "last_day": [
+    {
+     "record": 29351,
+     "ticket": 628,
+     "kind": "incident",
+     "words": "0182: PM task call (628-261217110419) · task #628 · 2026-12-17 11:09 UTC · its check failed or it gave no verdict: setP…"
+    },
+    {
+     "record": 29350,
+     "ticket": 628,
+     "kind": "outcome",
+     "words": "Task call 628-261217110419: failed · setPlan, mayPlan, askCollect and the queue.py plan move are live, but planstep_tes…"
+    },
     {
      "record": 29295,
      "ticket": 700,
@@ -12940,18 +12924,6 @@
      "ticket": 48,
      "kind": "outcome",
      "words": "Task call 48-261217094651: failed · Release #670 is Live and byte-checked, and the mirror has the 390 CSS. The order pa…"
-    },
-    {
-     "record": 28958,
-     "ticket": 748,
-     "kind": "incident",
-     "words": "0182: ticket #748 · task #748 · 2026-12-17 09:45 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
-    },
-    {
-     "record": 28950,
-     "ticket": 160,
-     "kind": "incident",
-     "words": "0182: ticket #160 · task #160 · 2026-12-17 09:45 UTC · No activity for 5.6 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -12981,10 +12953,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14335,
+   "agent": 14343,
    "escalation": 122,
    "substitution": 555,
-   "person": 1551,
+   "person": 1554,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13095,10 +13067,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1026,
+    "agent": 1034,
     "escalation": 13,
     "substitution": 13,
-    "person": 913,
+    "person": 916,
     "governance": 15
    }
   ],
@@ -13172,12 +13144,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 417,
+    "person": 420,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 958,
+    "agent": 961,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13209,7 +13181,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12542,
+    "agent": 12546,
     "escalation": 54,
     "substitution": 365,
     "person": 597,
@@ -13281,7 +13253,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 224,
+    "agent": 225,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14067,13 +14039,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 363,
+    "person": 366,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 39,
+    "agent": 42,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14091,7 +14063,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 745,
+    "agent": 749,
     "escalation": 2,
     "substitution": 10,
     "person": 263,
@@ -14154,7 +14126,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 203,
+    "agent": 204,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
