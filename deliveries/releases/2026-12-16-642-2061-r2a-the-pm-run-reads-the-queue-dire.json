@@ -1,0 +1,44 @@
+{
+    "id": 642,
+    "title": "#2061 r2a: the PM run reads the queue directly (no browser)",
+    "why": "#2061 r2 item 6 (the CEO's brief: 'a direct, token-authenticated JSON queue read with no browser (pw-install.sh takes ~5 of a run's ~10 min), read once at run start'). website/api/queue-read.php (locked by HEALTH_TOKEN as health.php is) answers the queue export the PM run's browser read made (live-read.mjs READ=queue-review), field for field, from app/lib/QueueRead.php: the table's rows by section (tv_cb_wq_sections), each ticket's row, its newest 15 History lines and its releases (VerifyReads::releases). pm-run.yml (on main) reads it once at run start and falls back to the browser read only when it fails (triage.py queue-ok). Tests: tools/queue-tests/queue-read-2061.php (14 on MariaDB, and the endpoint answered 401 without the token, 200 with it, under php -S), tools/pm-run/test_triage.py (19).",
+    "proposals": "",
+    "zip": "wq2061-r2a.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2950-i-m-on-the-traversence-team-how-does-the-project-manager-read.md": {
+            "sha": "19f33b937fd84915d42d29b08e4977a5f047f1a127c5ea81efbfbf72be488a01",
+            "size": 630,
+            "live_was": null
+        },
+        "app/lib/QueueRead.php": {
+            "sha": "adc916e026faedcfb0b0c9ab1f064d446344a71795f2270bc31a079598d9b94f",
+            "size": 7113,
+            "live_was": null
+        },
+        "website/api/queue-read.php": {
+            "sha": "719ce4f6ae112f3c2fe21c15a115d8bf5ce86b08030386e1a72ca7b0ae42aae6",
+            "size": 2673,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T02:57:10+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2061-r2a.zip: 3 files."
+        }
+    ]
+}
