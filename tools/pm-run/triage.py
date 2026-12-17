@@ -27,7 +27,7 @@ ticket), with ONE Undo: queue.py undo-review 2035 <key>.
 
 Pure files in, files out: no network, no queue move. The workflow does the moves (queue.py).
 """
-import argparse, glob, json, os, random, re, sys
+import argparse, datetime, glob, json, os, random, re, sys
 
 TICKET = 2035
 NOTE = 'PM triage (#2035): '
@@ -544,10 +544,91 @@ PLAN_MAX = 8   # Do tickets one plan call takes: one group's words and decisions
 STEPS = {'triage': ('triage',), 'deliver': ('build', 'plan')}   # the run steps a mode starts with (the reviews and verify are the site's)
 
 
-def route(health, step, urgent=False):
+# #2067 r5b, the two-pool rule (decisions/0183 note 8: "the API balance and the plan's usage are separate pools: one running short
+# delays only the calls that draw on it"; the gap recorded on #2067 move 17244). 2026-12-17 14:49-17:00 UTC the plan (subscription)
+# pool was out and the site didn't know (capacityWhy said free): every step was routed to a plan call and failed with an empty
+# modelUsage (pm-runs 50082144872, 50083129794). The run's own call is the signal: a call that ended in error having used no model
+# marks the plan pool out (releases/plan-pool.json, until its reset or an hour; a call that used a model clears it). While it is out,
+# a step the Batch lane can run (thinking only) goes there (tools/batch, the API credit), and only a step that needs a builder's
+# tools waits.
+BATCHABLE = ('triage', 'plan', 'scope', 'analysis')   # thinking-only steps: their words travel in the prompt (batch_jobs, DecidingPm::plans)
+PLAN_DRAWN = ('agent', 'session')                    # routes that draw on the plan pool; code, api and batch don't
+PLAN_STATE = 'releases/plan-pool.json'
+PLAN_OUT_MINUTES = 60   # ASSUMPTION: with no reset time in the call's rate-limit status, the pool is taken as out for an hour (a call that
+                        # uses a model clears it sooner); measured on the next plan-out from its resetsAt when the call carries one
+
+
+def plan_out_of(data):
+    """Pure: (out, why, resets ISO or '') from a claude-code-action execution file: out when its result is an error and it used no
+    model (empty modelUsage: the 14:49 pattern), or its rate-limit status was rejected, or its words say a usage limit stopped it.
+    A result that used a model is (False, 'used', ''): the plan pool answered."""
+    msgs = data if isinstance(data, list) else [data]
+    res = next((m for m in reversed(msgs) if isinstance(m, dict) and m.get('type') == 'result'), None)
+    resets = ''
+    rejected = False
+    for m in msgs:
+        info = m.get('rate_limit_info') if isinstance(m, dict) and m.get('type') == 'rate_limit_event' else None
+        if isinstance(info, dict) and str(info.get('status')) == 'rejected':
+            rejected = True
+            r = info.get('resetsAt', info.get('resets_at'))
+            if isinstance(r, (int, float)) and r > 0:
+                resets = datetime.datetime.fromtimestamp(r / 1000 if r > 1e11 else r, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    if res is None:
+        return (True, 'its plan call was refused (rate limit rejected)', resets) if rejected else (False, 'no result', '')
+    used = res.get('modelUsage') or res.get('model_usage') or {}
+    words = str(res.get('result') or '')
+    if rejected:
+        return True, 'its plan call was refused (rate limit rejected)', resets
+    if re.search(r"usage limit (?:reached|hit)|hit your (?:usage |weekly |session )?limit|(?:usage|rate) limit (?:reached|exceeded)", words, re.I):
+        return True, 'its plan call said a usage limit stopped it', resets
+    if res.get('is_error') and not used:
+        return True, 'its plan call ended in error having used no model (empty modelUsage)', resets
+    return (False, 'used', '') if used else (False, 'no model usage read', '')
+
+
+def plan_pool(state, now=None):
+    """Pure: (out, why) from releases/plan-pool.json's state, out while now is before its `until`."""
+    if not isinstance(state, dict) or not state.get('out'):
+        return False, ''
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        until = datetime.datetime.strptime(str(state.get('until')), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return False, ''
+    if now >= until:
+        return False, ''
+    return True, 'the plan pool is out since %s UTC (%s; run %s), until %s UTC or a call that uses a model' % (
+        str(state.get('since', ''))[11:16], state.get('why', ''), state.get('run', ''), str(state.get('until'))[11:16])
+
+
+def plan_state(path, now=None):
+    """(out, why) from the state file on disk (missing or unreadable: the pool is taken as in)."""
+    try:
+        return plan_pool(json.load(open(path)), now)
+    except Exception:
+        return False, ''
+
+
+def two_pools(r, why, step, plan):
+    """Pure: the site's route for a step, with the two-pool rule laid over it. plan = (out, why) from plan_pool."""
+    out, pwhy = plan or (False, '')
+    if not out or r not in PLAN_DRAWN:
+        return r, why
+    if step in BATCHABLE:
+        return 'batch', '%s; %s is thinking only, so it runs on the Batch lane (tools/batch, the API credit), a separate pool (decisions/0183 note 8)' % (pwhy, step)
+    return 'wait', '%s; %s needs a builder\'s tools, so only it waits for the plan pool (decisions/0183 note 8)' % (pwhy, step)
+
+
+def route(health, step, urgent=False, plan=None):
     """Pure (#2035 r3; Jason, move 13860: "a should use, because route"): (route, because) for a run step from health.php's
     claude_capacity.routes, which the site computes (DecidingPm::route: what the step needs, its urgency, what is free now).
-    An older site, or no answer, is a wait with that reason: the run never spends past a check it couldn't read (#2032)."""
+    An older site, or no answer, is a wait with that reason: the run never spends past a check it couldn't read (#2032).
+    #2067 r5b: plan = (out, why) from the plan pool's state; while it is out, two_pools() moves a batchable step to 'batch'."""
+    r, why = _site_route(health, step, urgent)
+    return two_pools(r, why, step, plan)
+
+
+def _site_route(health, step, urgent=False):
     c = (health or {}).get('claude_capacity')
     if not isinstance(c, dict):
         return 'wait', 'the site gave no claude_capacity (health.php: %s), so the run cannot check what is free' % ((health or {}).get('_http') or 'no answer')
@@ -559,9 +640,9 @@ def route(health, step, urgent=False):
     return r['route'], str(r.get('because') or '')
 
 
-def routes(health, mode):
+def routes(health, mode, plan=None):
     """The routes of the mode's first steps: ({step: (route, because)}, ok) where ok means at least one step can go now."""
-    rs = {st: route(health, st) for st in STEPS.get(mode, ('triage',))}
+    rs = {st: route(health, st, plan=plan) for st in STEPS.get(mode, ('triage',))}
     return rs, any(r != 'wait' for r, _ in rs.values())
 
 
@@ -1479,9 +1560,56 @@ def burndown(q, done_dir, prev_path, now, hours=STALE_HOURS):
         'jason_open': len(jason), 'jason_finished': len(jason_was - jason), 'by_verdict': by, 'stale': len(st)}}}
 
 
+def plan_out_state(data, run, step, now=None, prev=None):
+    """Pure: (state or None when unchanged, out, why) from one plan call's execution file: out -> the new state; a call that used a
+    model while the state says out -> cleared ({'out': False, ...}); else None."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    out, why, resets = plan_out_of(data)
+    stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    if out:
+        until = resets if resets and resets > stamp else (now + datetime.timedelta(minutes=PLAN_OUT_MINUTES)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        return {'out': True, 'since': stamp, 'until': until, 'why': why, 'run': str(run), 'step': step,
+                'source': 'tools/pm-run/triage.py plan-out (#2067 r5b; decisions/0183 note 8)'}, True, why
+    if why == 'used' and isinstance(prev, dict) and prev.get('out'):
+        return {'out': False, 'since': stamp, 'why': 'run %s %s used a model: the plan pool answers again' % (run, step), 'run': str(run), 'step': step,
+                'source': 'tools/pm-run/triage.py plan-out (#2067 r5b)'}, False, 'used'
+    return None, False, why
+
+
+def plan_out_cli(a):
+    try:
+        data = json.load(open(a.args[0]))
+    except Exception:
+        data = []
+    path = a.plan_state or PLAN_STATE
+    try:
+        prev = json.load(open(path))
+    except Exception:
+        prev = None
+    st, out, why = plan_out_state(data, a.run, a.step, prev=prev)
+    if st is not None and a.commit:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
+        import checkout
+        old_rel, old_norm = checkout.REL, checkout.norm
+        checkout.REL, checkout.norm = PLAN_STATE, (lambda d: d if isinstance(d, dict) else {})
+        try:
+            checkout.commit_to_main(lambda d: (d.clear(), d.update(st), True)[-1], 'Plan pool (#2067 r5b): %s (run %s, %s)' % ('out' if out else 'answers again', a.run, a.step))
+        finally:
+            checkout.REL, checkout.norm = old_rel, old_norm
+    elif st is not None:
+        json.dump(st, open(path, 'w'), indent=1)
+    print('out=%d' % out)
+    if out:
+        r, because = two_pools('agent', '', a.step, plan_pool(st))
+        print('route=' + r); print('because=' + because.replace('\n', ' ')[:500])
+    else:
+        print('route='); print('because=' + why)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'record-acts'])
+    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-out', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'record-acts'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
@@ -1492,6 +1620,8 @@ def main(argv=None):
     ap.add_argument('--ids', default=''); ap.add_argument('--acts', default='')
     ap.add_argument('--stale-hours', type=float, default=0); ap.add_argument('--now', default='')
     ap.add_argument('--model', default='claude-opus-5-5'); ap.add_argument('--history', default='')
+    ap.add_argument('--plan-state', default='')   # #2067 r5b: releases/plan-pool.json
+    ap.add_argument('--step', default='triage'); ap.add_argument('--commit', action='store_true')
     a = ap.parse_args(argv)
     if a.cmd == 'batches':
         q = json.load(open(a.args[0]))
@@ -1607,16 +1737,19 @@ def main(argv=None):
         code = a.args[2] if a.cmd == 'route' and len(a.args) > 2 else a.args[1] if a.cmd == 'routes' and len(a.args) > 1 else ''
         if code:   # the HTTP status curl wrote, said in the reason when there is no answer
             h['_http'] = 'no answer within the time limit (curl 000)' if code in ('000', '0') else 'HTTP ' + code
+        pool = plan_state(a.plan_state) if a.plan_state else None
         if a.cmd == 'route':
-            r, why = route(h, a.args[1], a.urgent)
+            r, why = route(h, a.args[1], a.urgent, plan=pool)
             print('route=' + r); print('because=' + why.replace('\n', ' ')[:500]); return 0
-        rs, ok = routes(h, a.mode)
+        rs, ok = routes(h, a.mode, plan=pool)
         print('ok=%d' % ok)
         print('why=' + '; '.join('%s: %s' % (st, why) for st, (r, why) in rs.items() if r == 'wait').replace('\n', ' ')[:600])
         print('line=' + '; '.join('%s: route: %s, because %s' % (st, r, why) for st, (r, why) in rs.items()).replace('\n', ' ')[:1500])
         for st, (r, why) in rs.items():
             print('route_%s=%s' % (st, r))
         return 0
+    if a.cmd == 'plan-out':   # #2067 r5b: a plan call's execution file -> the plan pool's state (out=1|0, route, because)
+        return plan_out_cli(a)
     if a.cmd == 'plan-brief':
         print(plan_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'deliver-brief':
