@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T02:22:50.440Z",
+ "at": "2026-12-17T02:24:04.440Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -29,6 +29,14 @@
    "id": 89,
    "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
    "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T01:15:03Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 99,
+   "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
+   "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-17T01:15:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -2880,9 +2888,9 @@
    "why": "Jason, E1 and C7: guides publish themselves at 70, the Editorial lane works drafts under 70 and reads St. Johns first",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 E.1 · decisions/0181 notes (E1, C7) · decisions/0131 note",
    "owner": "system · Project Manager",
-   "release": "g99.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "session": "",
@@ -2891,7 +2899,7 @@
     "Help request: task call 99-261211151002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12412,15 +12420,44 @@
    "owner": "system · Project Manager",
    "release": "wq2061-r0.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
+   "session": "PM task call (2061-261217022314)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
    "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2062,
+   "at_utc": "2026-12-17T02:23:11Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "/admin/resource-guides.php: Colours from the brand palette (css-theme-brand.md): new colours #7a5a00, #7a6348, #fff4cc",
+   "what": "/admin/resource-guides.php: Colours from the brand palette (css-theme-brand.md): new colours #7a5a00, #7a6348, #fff4cc",
+   "was": "task",
+   "why": "Found by the release check on release #638, which didn't cause it (older, or caused elsewhere: #7a5a00 is in sync-storage/admin/helper.php on the live site already; #7a6348 is in sync-storage/admin/helper.php on the live site already; #fff4cc is in sync-storage/admin/helper.php on the live site already; none of it in the lines this release changes), so it never blocked that release. Fix it at its ",
+   "source": "the daily audit (ba-audit:8de0cf54613e852e)",
+   "owner": "system · release check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -12999,10 +13036,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13392,
+   "agent": 13399,
    "escalation": 116,
    "substitution": 542,
-   "person": 767,
+   "person": 770,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13113,10 +13150,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 83,
+    "agent": 90,
     "escalation": 7,
     "substitution": 0,
-    "person": 129,
+    "person": 132,
     "governance": 8
    }
   ],
@@ -13182,7 +13219,7 @@
     "agent": 0,
     "escalation": 9,
     "substitution": 22,
-    "person": 100,
+    "person": 103,
     "governance": 16
    },
    {
@@ -13219,7 +13256,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11844,
+    "agent": 11847,
     "escalation": 52,
     "substitution": 355,
     "person": 386,
@@ -13259,7 +13296,7 @@
    },
    {
     "role": "before-and-after check",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 1,
     "person": 14,
@@ -13275,7 +13312,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 47,
+    "agent": 50,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14043,7 +14080,7 @@
     "agent": 0,
     "escalation": 7,
     "substitution": 0,
-    "person": 46,
+    "person": 49,
     "governance": 6
    },
    {
@@ -14067,7 +14104,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 47,
+    "agent": 50,
     "escalation": 0,
     "substitution": 0,
     "person": 52,
@@ -14094,7 +14131,7 @@
    {
     "day": "2026-12-17",
     "role": "before-and-after check",
-    "agent": 0,
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
@@ -14103,7 +14140,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 26,
+    "agent": 29,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
