@@ -1,73 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (6-261217133003)",
-   "id": 6,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call for #30260",
-    "role": "PM task call"
-   },
-   "n": 16453,
-   "at": "2026-12-17T13:31:26Z"
-  },
-  {
-   "session": "PM task call (160-261217133019)",
-   "id": 160,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call",
-    "role": "PM task call"
-   },
-   "n": 16454,
-   "at": "2026-12-17T13:31:28Z"
-  },
-  {
-   "session": "PM task call (10-261217133005)",
-   "id": 10,
-   "record": {
-    "kind": "start",
-    "body": "COO answer to overdue #10 question",
-    "role": "PM task call"
-   },
-   "n": 16455,
-   "at": "2026-12-17T13:31:29Z"
-  },
-  {
-   "session": "PM task call (118-261217133014)",
-   "id": 118,
-   "record": {
-    "kind": "start",
-    "body": "COO answering #30307",
-    "role": "PM task call"
-   },
-   "n": 16456,
-   "at": "2026-12-17T13:31:31Z"
-  },
-  {
-   "session": "PM task call (43-261217133008)",
-   "id": 43,
-   "record": {
-    "kind": "end",
-    "body": "answered: re-take with rescope (wording, Ledger dollars, live read)",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 16457,
-   "at": "2026-12-17T13:31:32Z"
-  },
-  {
-   "session": "PM task call (48-261217133009)",
-   "id": 48,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call: ADR check on overdue #48",
-    "role": "PM task call"
-   },
-   "n": 16458,
-   "at": "2026-12-17T13:31:34Z"
-  },
-  {
    "session": "PM task call (89-261217133011)",
    "id": 89,
    "record": {
@@ -15773,7 +15706,18 @@
    },
    "n": 17901,
    "at": "2026-12-17T19:31:25Z"
+  },
+  {
+   "session": "PM task call (149-261217193005)",
+   "id": 149,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: do not re-take #149 now; name the event it waits on (a watched condition), per 0183 \u00a77 and #2035 moves 14102/14104. Basis: release #696 went Live 2026-12-17 14:24Z, byte-checked; digest-149-754.php 10/10 (tick publishes a passed agent release); staged list is oldest first (Releases.php:1281). Done-when's week-long measure cannot be observed earlier, so the repeated verify calls (n 17107, 17126) failing 'not yet observable' are expected, not a defect. WATCH: re-verify once, on or after 2026-12-24 14:24Z (a week after #696 Live): every release whose after-look verdict passed read Live within 10 min, none left at staged (releases log). OPEN GAP, rescope: the 'file that moved on live is rebased or refused loudly' part is not live (Releases::builtOn() absent from the mirror sync-app/lib; piece3-tests/parallel.php stops at 1 ok). The PM should split it into a follow-up release ticket (scope app/lib/Releases.php, StagingPublish.php) under 0179 order 1; it is already-set work (0179 order 1 parallel releases, 0183 \u00a77), not a new rule, so no Tier 5. R5: already set, Jason 2026-12-10 #628 move 1990 (3). Not asked: no new decision needed from Jason.",
+    "role": "PM task call"
+   },
+   "n": 17902,
+   "at": "2026-12-17T19:31:35Z"
   }
  ],
- "last_n": 17901
+ "last_n": 17902
 }
