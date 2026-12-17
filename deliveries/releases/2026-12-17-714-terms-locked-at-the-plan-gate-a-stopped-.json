@@ -6,57 +6,70 @@
     "zip": "wq2067-r6.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 19:31:26",
     "staged_at": "2026-12-17 19:31:31",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 19:34:52",
+    "live_at": "2026-12-17 19:34:52",
     "files": {
         "app/ui/faq/140-how-the-site-works/0180-can-a-fix-s-goal-change-once-the-work-has-started.md": {
             "sha": "fcbb2c8d270df01e568ffd40b2c43b529124e3d730ac814c8d255e3ce6c9d8a6",
             "size": 650,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/GaugeTasks.php": {
             "sha": "26f78a4578160bc824eec514fade0a1f7ca8d473f676d1f5be36d4cf66778760",
             "size": 154539,
-            "live_was": "55d62f3897ab3d4b86b79e2a7b42196abc87374a9437e91471ca8ae17d1e7ef0"
+            "live_was": "55d62f3897ab3d4b86b79e2a7b42196abc87374a9437e91471ca8ae17d1e7ef0",
+            "existed": true,
+            "old_sha": "55d62f3897ab3d4b86b79e2a7b42196abc87374a9437e91471ca8ae17d1e7ef0"
         },
         "app/lib/DecidingPm.php": {
             "sha": "b3d956f3081317058b26646e75bce708adad039424352e314d29d9856f8bc41b",
             "size": 156536,
-            "live_was": "20cfd77300fa0fc936504c422be97f7e65cac85cb24aadef14d0059b65245cc5"
+            "live_was": "20cfd77300fa0fc936504c422be97f7e65cac85cb24aadef14d0059b65245cc5",
+            "existed": true,
+            "old_sha": "20cfd77300fa0fc936504c422be97f7e65cac85cb24aadef14d0059b65245cc5"
         },
         "app/lib/UsageMeter.php": {
             "sha": "94900bca4585071a8c4d756ea55c5c7a1fe2fe3e70e1ecf6cf08fb3651afee58",
             "size": 23945,
-            "live_was": "875c9687982bd2661db19dcd6ab7b30f06513cb291b95df7bbee635614f84b36"
+            "live_was": "875c9687982bd2661db19dcd6ab7b30f06513cb291b95df7bbee635614f84b36",
+            "existed": true,
+            "old_sha": "875c9687982bd2661db19dcd6ab7b30f06513cb291b95df7bbee635614f84b36"
         },
         "app/lib/Releases.php": {
             "sha": "7d1e81130181a038987a16ba814d95f73d6e1cb55931cfb30d8e35343036619c",
             "size": 222996,
-            "live_was": "5ff9464501b4dcc82b8f02a5162a81be1676d91a54c2556d272965d36e911f2b"
+            "live_was": "5ff9464501b4dcc82b8f02a5162a81be1676d91a54c2556d272965d36e911f2b",
+            "existed": true,
+            "old_sha": "5ff9464501b4dcc82b8f02a5162a81be1676d91a54c2556d272965d36e911f2b"
         },
         "app/lib/QueueReview.php": {
             "sha": "353a3b0d7eb221c04272c2469fa9247365d21816201d48623191d123fef51693",
             "size": 130914,
-            "live_was": "6df44785be16bcb00a518e41508e5144e831a07db94a5a573d4e1b1e92d28cb3"
+            "live_was": "6df44785be16bcb00a518e41508e5144e831a07db94a5a573d4e1b1e92d28cb3",
+            "existed": true,
+            "old_sha": "6df44785be16bcb00a518e41508e5144e831a07db94a5a573d4e1b1e92d28cb3"
         },
         "website/api/queue-pull.php": {
             "sha": "ca4054e33b8225da156c02a062cbad1d71175ef2b893055142ee34c470643622",
             "size": 2851,
-            "live_was": "cb0239134cf9386b4557825862a7c9234c4a810398cb9539b1b5536187d579c4"
+            "live_was": "cb0239134cf9386b4557825862a7c9234c4a810398cb9539b1b5536187d579c4",
+            "existed": true,
+            "old_sha": "cb0239134cf9386b4557825862a7c9234c4a810398cb9539b1b5536187d579c4"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T19:31:31+00:00",
+        "where": "live",
+        "at": "2026-12-17T19:34:55+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,7 +79,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -106,6 +119,31 @@
             "at": "2026-12-17T19:31:31+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T19:31:34+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T19:34:52+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T19:34:52+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T19:34:52+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T19:34:55+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
