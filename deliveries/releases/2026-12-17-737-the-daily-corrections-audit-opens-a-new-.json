@@ -6,7 +6,7 @@
     "zip": "corrections-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -29,9 +29,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T23:48:53+00:00",
+        "at": "2026-12-17T23:52:52+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -47,9 +47,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "2 problems: Done when: what the ticket asked for: correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (executive, /admin/dashboard/today, desktop) · https://github.com/degraffics/traversence/actions/runs/50186595099"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 2 problems: Done when: what the ticket asked for: correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (executive, /admin/dashboard/today, desktop) · https://github.com/degraffics/traversence/actions/runs/50186595099"
     },
     "log": [
         {
@@ -81,6 +86,21 @@
             "at": "2026-12-17T23:48:53+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T23:48:54+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T23:52:52+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (executive, /admin/dashboard/today, desktop)"
+        },
+        {
+            "at": "2026-12-17T23:52:52+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and build-requests.json 'corrections' shows today's tally): \"corrections\" isn't on the page (/admin/dashboard/today, desktop); correction_tallies on live holds a row for today by error type and role/step (check: live-read of the Scheduler page and. Nothing on the live site changed; task #612 goes back to its agent for a fixed build (1 file back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
