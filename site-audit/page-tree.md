@@ -1,6 +1,6 @@
 # Page tree
 
-Decision 0145 §1a. Generated from the live mirror on 2026-12-17 07:15 UTC (`b8ea34b`). Checked against the
+Decision 0145 §1a. Generated from the live mirror on 2026-12-17 19:01 UTC (`18b28b0`). Checked against the
 register `site-audit/pages.md` (it replaced `routes.md`, P6). Columns: does the page load the session and the shell, does it draw the account bar, is it in
 `pages.md` / `archive.md`, and which decisions name its file.
 
@@ -42,7 +42,7 @@ register `site-audit/pages.md` (it replaced `routes.md`, P6). Columns: does the 
 | `/admin/order.php` | `website/admin/order.php` | redirect | yes | yes |  |
 | `/admin/people.php` | `website/admin/people.php` | yes | yes | yes |  |
 | `/admin/products.php` | `website/admin/products.php` | redirect | yes | yes |  |
-| `/admin/promotions.php` | `website/admin/promotions.php` | redirect | yes | yes |  |
+| `/admin/promotions.php` | `website/admin/promotions.php` | yes | yes | yes |  |
 | `/admin/quickbooks.php` | `website/admin/quickbooks.php` | yes | yes | yes | 0096 |
 | `/admin/rebuild.php` | `website/admin/rebuild.php` | yes | yes | yes |  |
 | `/admin/recreation.php` | `website/admin/recreation.php` | redirect | yes | yes |  |
