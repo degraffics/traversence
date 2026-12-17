@@ -6,42 +6,49 @@
     "zip": "queue-truth-735.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-16 22:40:14",
     "staged_at": "2026-12-16 22:40:16",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 01:47:48",
+    "live_at": "2026-12-17 01:47:48",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2890-i-m-on-the-traversence-team-what-does-working-mean-in-the-work.md": {
             "sha": "ed5d72a1563743a2e0fc6a18c5c80476beb2f4b92c47eaeba39d4d86f293b93d",
             "size": 817,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/PmCommand.php": {
             "sha": "6928f6af77585da09516f39f96a9af254cf7319af3e1ff9433702f1ca8a79843",
             "size": 29576,
-            "live_was": "d59ee86517f1304b9091b43ecff48912333a0751d953c3ef834dd91e883f0133"
+            "live_was": "d59ee86517f1304b9091b43ecff48912333a0751d953c3ef834dd91e883f0133",
+            "existed": true,
+            "old_sha": "d59ee86517f1304b9091b43ecff48912333a0751d953c3ef834dd91e883f0133"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "aa61b28c236b7e483b4151e67c78c4c59e00f9f643cd971cb22e1df5e1d3caf1",
             "size": 58706,
-            "live_was": "7a61615cf547a5fdd0d0a31f6a62f307e087453a7f90b1df7c1550114107c7ab"
+            "live_was": "7a61615cf547a5fdd0d0a31f6a62f307e087453a7f90b1df7c1550114107c7ab",
+            "existed": true,
+            "old_sha": "7a61615cf547a5fdd0d0a31f6a62f307e087453a7f90b1df7c1550114107c7ab"
         },
         "app/lib/GaugeTasks.php": {
             "sha": "8be2bd088d7b3542adb515eb963542dbb2cd0f3adaa7eb0dbc70c565482ca0bb",
             "size": 125757,
-            "live_was": "1dba5130af7fb47a241889475f6f9bb15045ee89d5948bd0d468b6a97cda9b4d"
+            "live_was": "1dba5130af7fb47a241889475f6f9bb15045ee89d5948bd0d468b6a97cda9b4d",
+            "existed": true,
+            "old_sha": "1dba5130af7fb47a241889475f6f9bb15045ee89d5948bd0d468b6a97cda9b4d"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-16T22:40:16+00:00",
+        "where": "live",
+        "at": "2026-12-17T01:47:51+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,41 @@
             "at": "2026-12-16T22:40:16+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-16T22:40:18+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-16T22:43:15+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-16T22:43:15+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #735's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #735 (queue.py record 735 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #632: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T01:47:48+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0182 Settled 1 (stall P1 1h, P2 4h, else 12h) and Settled 7 (PM reconciles against reality); the diff gates Working on a worker AND an event inside the stall time, reread), 2026-12-17 01:47:48 UTC, ticket #735."
+        },
+        {
+            "at": "2026-12-17T01:47:48+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T01:47:48+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T01:47:51+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
