@@ -447,7 +447,15 @@ jobs:
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
           cost=$(python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//')
           for i in $ids; do
-            python3 tools/page-audit/queue.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $st · $line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            # #2061 r2c: each ticket's own status: a claim of already done counts only with its evidence (the site sends it to the verifier),
+            # "likely" or an unproven claim is no claim (failed: delivered again), a partial delivery stays open with the rest in its Done when
+            python3 tools/pm-run/triage.py ticket-result "$st" "$line" "$i" > tr.txt || echo "status=$st" > tr.txt
+            ts=$(sed -n 's/^status=//p' tr.txt); tw=$(sed -n 's/^why=//p' tr.txt); rest=$(sed -n 's/^rest=//p' tr.txt)
+            if [ "$ts" = "partial" ] && [ -n "$rest" ]; then
+              dw=$(python3 -c "import json,sys; print(next((t.get('done_when') or '' for t in json.load(open('groups/g${{ matrix.g }}.json'))['tickets'] if int(t['id']) == $i), ''))")
+              python3 tools/page-audit/queue.py done-when "$i" "$(printf '%s\n\nStill to do (a partial delivery, pm-run %s): %s' "$dw" "${{ github.run_id }}" "$rest")" --as "$PM_AS" || true
+            fi
+            python3 tools/page-audit/queue.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $ts · $([ "$ts" != "$st" ] && [ -n "$tw" ] && printf '%s · ' "$tw")$line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           done
           python3 tools/page-audit/queue.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${{ matrix.g }} (#${ids// /, #}): $st · $line; cost \$$cost"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
