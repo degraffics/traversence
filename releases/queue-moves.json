@@ -13927,6 +13927,17 @@
    },
    "n": 18526,
    "at": "2026-12-17T22:31:26Z"
+  },
+  {
+   "session": "PM task call (822-261217223008)",
+   "id": 822,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: re-take it and route it to its build lane as the test-only follow-up; do not re-take the build or close it. Already set (my 19:32 UTC answer stands, queue-moves.json n 17914): the build is Live (release #654, live 2026-12-17 04:59 UTC; TaskCall::outcome 'waiting on release <zip>', blockedZip, onReleaseLive, ReleaseWatch::onLive), per decisions/0182 s2.4 and R38. Gap, re-checked now: tools/pm-task/task-call-test.php still has no 'waiting on release' or onReleaseLive case, and no release for it is in releases/inbox/, so the Done-when's 'tests cover both' is unmet and Confirm cannot pass. Route: the PM takes a Builder release that adds two cases to tools/pm-task/task-call-test.php (outcome() ends as waiting, not counted toward the 2-failure escalation, no help request; onReleaseLive restarts the call), using the batch draft research/ai-results/site-draft-822-r5/draft-822.md as its base. The watched condition is that release's Live, then the PM confirms on tests + Live + byte-check. Overdue is explained: nothing was built since 19:32. R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Nothing is tier 5.",
+    "role": "PM task call"
+   },
+   "n": 18527,
+   "at": "2026-12-17T22:31:30Z"
   }
  ],
  "last_n": 18374
