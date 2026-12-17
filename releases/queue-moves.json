@@ -4,27 +4,6 @@
    "session": "Project Manager (pm-run 50015071981)",
    "id": 2035,
    "record": {
-    "kind": "decision",
-    "body": "PM triage run 50015071981 (the deciding PM, Part 1): 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50015071981/ on main; applied as triage-2035-50015071981. Undo: queue.py undo-review 2035 triage-2035-50015071981",
-    "role": ""
-   },
-   "n": 15459,
-   "at": "2026-12-17T08:59:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50015071981)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50015071981.json",
-    "sha1": "e88bc4c448894ec9de23adfe910c8fbd5c695a33"
-   },
-   "n": 15460,
-   "at": "2026-12-17T08:59:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50015071981)",
-   "id": 2035,
-   "record": {
     "kind": "result",
     "body": "PM triage run 50015071981 sent to the site as triage-2035-50015071981: 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 1 spot-checked; cost $0.22 (the PM's and the executives' calls). Tier 5 for the CEO: none. Undo: queue.py undo-review 2035 triage-2035-50015071981",
     "role": ""
@@ -18698,7 +18677,18 @@
    },
    "n": 17212,
    "at": "2026-12-17T14:59:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r4c Live (release #701, 14:59 UTC; PR #2536), the CEO's pace decision of 14:43: first class (Jason's own: asked_by Jason/Founder or expedited; Critical; Urgent) escalates up to ExpectedTime::ESC_FIRST_PER_CHECK = 3 per drain, Jason's own first; all others are re-triaged first (act 'retriage', at most once per 24 h: DecidingPm::work counts it as triage work, triage.py batches it with 'retriage': do, merge, close or re-time) and only one still 'do' and late escalates, 1 per drain. Every late ticket carries its condition (control_ticket_expected.cond): 'Delayed: waiting on \u2026' or 'Escalated to <role> at HH:MM UTC, due by <time> (0183 table 3)'; queue-read expected gives condition and act per ticket and delayed/silent counts. The Overdue record now leads with its act (the 300-char History line had cut it: r4a's triage.py re-take read missed it). Expected times = 0183 table 2 = the blueprint's Time allowed table. Also (CEO 14:40 item 2): pm-run deliver loads the live schema into lv_main and tvh (live-read READ=schema; PR #2537). Tests: expected_2067_db.php 52/52, expected_2067b_db.php 7/7, tools/pm-run 73.",
+    "role": "Builder"
+   },
+   "n": 17213,
+   "at": "2026-12-17T14:59:52Z"
   }
  ],
- "last_n": 17207
+ "last_n": 17213
 }
