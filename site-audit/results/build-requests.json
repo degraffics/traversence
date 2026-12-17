@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T03:22:40.879Z",
+ "at": "2026-12-17T03:24:01.499Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1080,6 +1080,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T00:15:04Z",
    "at_utc": "2026-12-11T15:20:23Z"
+  },
+  {
+   "id": 1159,
+   "what": "Sign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-11T18:45:07Z"
   },
   {
    "id": 1165,
@@ -10066,25 +10074,27 @@
    "was": "task",
    "why": "Jason, 2026-12-03, with a screenshot: 'make a note of this. It is a good way to set up an account from the jump.' Builds on 0014, 0108 Messaging (text consent, STOP/HELP), 0070/#128 Twilio, 0100. Logged per R5, not built; follows #142 (Twilio). Note and screenshot: research/ideas/2026-12-03-signup-preferences.md",
    "source": "CEO (session_01CXLi5i5URiuVRjywTd62A5), in Create new ticket, 2026-12-03 17:47 UTC · Create new ticket, draft #3",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #1159: Sign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)\nWhy: Jason, 2026-12-03, with a screenshot: 'make a note of this. It is a good way to set up an account from the jump.' Builds on 0014, 0108 Messaging (text consent, STOP/HELP), 0070/#128 Twilio, 0100. Logged per R5, not built; follows #142 (Twilio). Note and screenshot: research/ideas/2026-12-03-signup-preferences.md (source: CEO (session_01CXLi5i5URiuVRjywTd62A5), in Create new ticket, 2026-12-03 17:47 UTC · Create new ticket, draft #3)\nGoal: A new member sets, at sign-up, how they get their sign-in code (email or text) and how we reach them (email, text or both), so the account is set up from the jump (Jason, 2026-12-03; research/ideas/2026-12-03-signup-preferences.md; builds on 0014, 0108, 0070/#128, 0100).\nIn scope: In scope:\nSign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Privacy: the ADR manager checks it (the site found 0108 (Sales & Growth: the merchant funnel, AI Assist credits, OCR, promotions, plans and onboarding), decisions/0108-sales-and-growth.md).\nSomeone to have it (Take it) once it is queued.\nThe launch gate it serves, a live harm, the revenue goal or the money it protects (0181 §2, R5): otherwise it is logged, not built.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nEvery page it changes checked at 1280 and 390 with no sideways scroll (R7, R17).\nIts FAQ entry, from a visitor's view (R16).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Privacy beyond what this names: its own ticket, with its review (0180 §4).\nDone when: Sign-up's last step offers sign-in code by email or text and contact by email only, text only, or both, each explained; the choices are saved to the account and used for the next sign-in code and notices; text options only appear once the person has consented to texts (0108: recorded consent, STOP/HELP).\nDecisions: 0014 Registration Flow — Email-Verification Gate Before Any Session; 0062 Identities: one record per thing, every fact with its sources, verification by consent; 0070 Claiming a listing: a quick way in, a text to finish, an admin when needed; 0100 Staff logins, separate from member accounts; 0108 Sales & Growth: the merchant funnel, AI Assist credits, OCR, promotions, plans and onboarding\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "session": "",
    "returned": "",
    "help": [
     "Help request: the Chief Operating Officer (the executive over its lane)'s Tier 4 review asks changes before Building: Prior Ruling Check: research/ideas/2026-12-03-signup-preferences.md (Jason's idea, status 'logged (R5), not built', a follow-on once Twilio #142 is live); decisions/0014 (registration), 0108 (SMS consent, STOP/HELP, quiet hours), 0070/#128, 0100 (staff 2FA only; a member's 2FA is not set), 0172 (text only with that sender's consent); decisions/0181 §2 + 2026-12-03 note and CLAUDE.md R5: no Launch Checklist item, live harm, revenue goal or money named, so it is logged, not built. Changes needed: (1) name the checklist item/harm/revenue it ticks, or keep it logged; (2) a member's sign-in-code channel (member 2FA) is not set: file it as 'Suggest a change to 0100' for its tier rather than build it as decided; (3) text options depend on #142 Twilio live and recorded 0108 consent. No new rule/money/mission decided here, so not tier 5. Answer here once the plan is changed; the next approve call starts then (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -13038,10 +13048,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13460,
+   "agent": 13465,
    "escalation": 117,
    "substitution": 542,
-   "person": 845,
+   "person": 853,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13152,10 +13162,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 151,
+    "agent": 156,
     "escalation": 8,
     "substitution": 0,
-    "person": 207,
+    "person": 215,
     "governance": 8
    }
   ],
@@ -13173,7 +13183,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 102,
+    "person": 106,
     "governance": 21
    },
    {
@@ -13221,12 +13231,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 136,
+    "person": 137,
     "governance": 16
    },
    {
     "role": "Guard rails",
-    "agent": 924,
+    "agent": 925,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13258,10 +13268,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11894,
+    "agent": 11898,
     "escalation": 52,
     "substitution": 355,
-    "person": 394,
+    "person": 397,
     "governance": 87
    },
    {
@@ -14055,7 +14065,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 23,
+    "person": 27,
     "governance": 0
    },
    {
@@ -14082,13 +14092,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 82,
+    "person": 83,
     "governance": 6
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14106,10 +14116,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 97,
+    "agent": 101,
     "escalation": 0,
     "substitution": 0,
-    "person": 60,
+    "person": 63,
     "governance": 0
    },
    {
