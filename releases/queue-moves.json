@@ -11459,6 +11459,17 @@
    "scope": "app/lib/ClientOrders.php, app/lib/S3.php, app/lib/Store.php, tools/order-tests/",
    "n": 16026,
    "at": "2026-12-17T11:49:03Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50045422076, plan 000)",
+   "id": 171,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 scope from live code: ClientOrders::duplicate (lib/ClientOrders.php:187-236) pulls each proof down with Store::local, copy()s it and Store::keep() uploads it again; S3::copy (lib/S3.php:171) already exists, so copy inside S3 per decisions/0099 \u00a7Storage (every order file lives in S3). First step for the builder: time a test copy on staging to confirm it still exceeds 30 s.",
+    "role": "project-manager"
+   },
+   "n": 16027,
+   "at": "2026-12-17T11:49:06Z"
   }
  ],
  "last_n": 15969
