@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:05:46.976Z",
+ "at": "2026-12-17T08:11:48.343Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -156,14 +156,6 @@
   {
    "id": 4,
    "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T07:45:03Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 8,
-   "what": "Request a fix's follow-through: its check runs when the fix goes live, one notice",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T07:45:03Z",
@@ -1343,16 +1335,16 @@
    "why": "kit-buttons part d, still to build (2026-11-23)",
    "source": "handoffs/decided-not-live.md, Control board 7",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "fix-follow.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12644,10 +12636,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14012,
+   "agent": 14014,
    "escalation": 122,
    "substitution": 551,
-   "person": 1231,
+   "person": 1239,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12758,10 +12750,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 703,
+    "agent": 705,
     "escalation": 13,
     "substitution": 9,
-    "person": 593,
+    "person": 601,
     "governance": 15
    }
   ],
@@ -12835,7 +12827,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 276,
+    "person": 280,
     "governance": 17
    },
    {
@@ -12872,7 +12864,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12300,
+    "agent": 12301,
     "escalation": 54,
     "substitution": 363,
     "person": 525,
@@ -12899,7 +12891,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 35,
+    "person": 39,
     "governance": 8
    },
    {
@@ -12944,7 +12936,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 165,
+    "agent": 166,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13730,7 +13722,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 222,
+    "person": 226,
     "governance": 7
    },
    {
@@ -13754,7 +13746,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 503,
+    "agent": 504,
     "escalation": 2,
     "substitution": 8,
     "person": 191,
@@ -13775,7 +13767,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 18,
+    "person": 22,
     "governance": 0
    },
    {
@@ -13817,7 +13809,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 144,
+    "agent": 145,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
