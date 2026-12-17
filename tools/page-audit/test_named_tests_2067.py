@@ -16,6 +16,13 @@ FILES = {'tools/scheduler-tests/critical-lines.php', 'tools/team-tests/tree-ruli
 
 
 class Pure(unittest.TestCase):
+    def test_admin_page_clause_read_as_executive(self):
+        # #2090: an admin page's words are the Executive's to see; every other account's sign-in page isn't a miss
+        items = donewhen.parse("(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done'; /listing/x shows 'Open now'", {}, {})
+        whos = {(c['page'], c['shows']): c['who'] for it in items for c in it['checks']}
+        self.assertEqual(whos[('/admin/config/control', 'Done')], 'executive')
+        self.assertEqual(whos[('/listing/x', 'Open now')], '')
+
     def test_named_from_the_done_when_and_release_json(self):
         dw = "/admin/config/scheduler shows 'founder_mail_tick'; critical-lines-test passes; tools/team-tests/tree-ruling.php passes"
         got = donewhen.named_tests(dw, {'done_when': [{'test': 'tools/x-tests/y.php'}, {'page': '/a', 'shows': 'b'}]})
