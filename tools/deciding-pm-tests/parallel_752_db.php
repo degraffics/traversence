@@ -68,28 +68,36 @@ $ok(DecidingPm::kick($pdo, 'listed') === '' && count($pm()) === 4, 'listed: stil
 $listed([4990003, 4990004]);
 $ok(DecidingPm::kick($pdo, 'one slot free') !== '' && count($pm()) === 5, 'a slot frees: one more run');
 
-// ---- (3) triage stays one run at a time
+// ---- (3) r2: one triage run (never two) beside the deliveries; triage no longer holds every delivery behind it
+$endTri = fn (int $run) => QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run ' . $run . ')', 'result', 'PM run ' . $run . ' ended (#2035): mode triage; jobs: read success, triage success, review success, apply success, deliver skipped, plan skipped. https://github.com/x/actions/runs/' . $run, 'project-manager');
 $listed([4990003, 4990004, 4990005]); $age(DecidingPm::ASK_GRACE_S + 5);
 $new = $mk('A new ticket, not triaged', ['session' => '']); $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'planning' WHERE id = ?")->execute([$new]);
-$ok(DecidingPm::work($pdo)['mode'] === 'triage', 'an untriaged ticket: the work is triage');
-$ok(DecidingPm::kick($pdo, 'triage while deliveries go') === '' && count($pm()) === 5, 'triage waits while any run goes (one at a time, as before)');
-$listed([]); $age(DecidingPm::RUN_MAX_MINUTES * 60);
-$ok(DecidingPm::kick($pdo, 'all ended') !== '' && count($pm()) === 6 && $pm()[5][1]['mode'] === 'triage', 'all runs ended: one triage run');
-$triage($new); $pdo->prepare("UPDATE control_gauge_tasks SET goal = 'g', done_when = 'dw' WHERE id = ?")->execute([$new]);
-$listed([4990006]);
-$ok(DecidingPm::kick($pdo, 'the triage run goes') === '' && count($pm()) === 6, 'while the triage run goes nothing else is asked (the last ask was triage)');
-$listed([]); $end(4990006);
-$ok(count($pm()) === 9, 'the triage run\'s end: deliveries go 3 at once again');
+$w = DecidingPm::work($pdo);
+$ok($w['mode'] === 'triage' && $w['tri'] === [$new] && count($w['del']) === 5, 'an untriaged ticket: work says triage, with the 5 Do tickets beside it');
+$ok(DecidingPm::kick($pdo, 'triage while 3 deliveries go') === '' && count($pm()) === 5, '3 runs going (N=3): no room, nothing asked');
+$listed([4990004, 4990005]); $age(DecidingPm::ASK_GRACE_S + 5);
+$ok(DecidingPm::kick($pdo, 'a slot frees') !== '' && count($pm()) === 6 && $pm()[5][1]['mode'] === 'triage', 'a slot frees: the triage run takes it (before r2 it waited for every delivery to end)');
+$ok($recs($t2035, DecidingPm::ASKED . 'mode triage (#752: one triage run beside the deliveries, 2 going, up to 3)%') === 1, 'said on #2035');
+$new2 = $mk('Another new ticket', ['session' => '']); $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'planning' WHERE id = ?")->execute([$new2]);
+$listed([4990005, 4990006]); $age(DecidingPm::ASK_GRACE_S + 5);   // a delivery ended; the triage run (4990006) goes
+$ok(DecidingPm::kick($pdo, 'a slot frees while triage goes') !== '' && count($pm()) === 7 && $pm()[6][1]['mode'] === 'deliver', 'triage goes: the free slot is a delivery, never a second triage run');
+$ok(DecidingPm::triageGoing(DecidingPm::runState($pdo)), 'the triage run\'s place is still held after a deliver ask');
+$triage($new); $triage($new2); $pdo->prepare("UPDATE control_gauge_tasks SET goal = 'g', done_when = 'dw' WHERE id IN (?, ?)")->execute([$new, $new2]);
+$listed([4990005, 4990006, 4990007]); $age(DecidingPm::ASK_GRACE_S + 5);
+$endTri(4990006);
+$ok(!DecidingPm::triageGoing(DecidingPm::runState($pdo)), 'the triage run\'s end frees its place');
+$ok(count($pm()) === 8 && $pm()[7][1]['mode'] === 'deliver', 'and its end asks a delivery for the slot it leaves (the new tickets triaged: Do)');
+$ok(DecidingPm::triageGoing(['mode' => 'triage', 'at' => time() - 60, 'out_at' => 0]) && !DecidingPm::triageGoing(['mode' => 'triage', 'at' => time() - 60, 'out_at' => time()]), 'a state from before r2 reads its triage ask too');
 
 // ---- (4) a write collision: N falls to 1 by itself, recorded, and comes back after 2 clean hours
 $listed([4990007, 4990008, 4990009]); $age(DecidingPm::RUN_MAX_MINUTES * 60);
 QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 4990008)', 'decision', DecidingPm::COLLISION . 'pm-run 4990008 found two live locks sharing work: pm-run 4990007 and pm-run 4990008 share app/lib/A.php.', 'project-manager');
 $ok(DecidingPm::slots($pdo) === 1 && DecidingPm::parallel($pdo)['n'] === 3, 'a collision: N in force is 1, the setting kept at 3');
 $ok($recs($t2035, DecidingPm::PAR . '%fall from 3 to 1 by themselves: a write collision%') === 1 && $recs($t752, DecidingPm::PAR . '%fall from 3 to 1%') === 1, 'recorded on #2035 and on #752');
-$listed([4990007]);
-$ok(DecidingPm::kick($pdo, 'one run going, N=1') === '' && count($pm()) === 9, 'at N=1 one run going means nothing is asked');
+$listed([4990007]); $c = count($pm());
+$ok(DecidingPm::kick($pdo, 'one run going, N=1') === '' && count($pm()) === $c, 'at N=1 one run going means nothing is asked');
 $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP(), 'Project Manager (pm-run 4990007)', 'project-manager', 'decision', ?)")->execute([$do[4], DecidingPm::DELIVER . 'pm-run 4990007 delivers it now']);   // the runs moved work (else the spinning guard holds, as it should)
-$listed([]); $ok(DecidingPm::kick($pdo, 'none going, N=1') !== '' && count($pm()) === 10, 'none going: one run (N=1)');
+$listed([]); $ok(DecidingPm::kick($pdo, 'none going, N=1') !== '' && count($pm()) === $c + 1, 'none going: one run (N=1)');
 QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 4990010)', 'decision', DecidingPm::COLLISION . 'again', 'project-manager');
 $ok($recs($t2035, DecidingPm::PAR . '%fall from%') === 1, 'a second collision while down: not said again (its clean hours restart)');
 $ok(DecidingPm::restore($pdo) === '' && DecidingPm::slots($pdo) === 1, 'within 2 hours: still 1');
