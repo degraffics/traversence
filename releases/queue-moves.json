@@ -7252,6 +7252,25 @@
    },
    "n": 14808,
    "at": "2026-12-17T04:39:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
+    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
+    "source": "",
+    "goal": "Live harm: Jason's work only moves while the PM moves it; it must move every ticket to live on its own, Tier 5 the only stop",
+    "goal_words": "Live harm: Jason's work only moves while the PM moves it; it must move every ticket to live on its own, Tier 5 the only stop",
+    "level": "urgent",
+    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
+    "replaces": [
+     2061
+    ]
+   },
+   "expedite": "Jason, 2026-12-17 ~01:50 UTC (#2035 move 14228): 'Fix this so I can count on the PM'",
+   "n": 14809,
+   "at": "2026-12-17T04:39:37Z"
   }
  ],
  "last_n": 14749
