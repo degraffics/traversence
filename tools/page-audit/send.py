@@ -123,6 +123,20 @@ def migration_db_problem(sql, moved):
     return ''
 
 
+def ticket_done_when(ticket):
+    """The ticket's Done when from the site's list in git (build-requests.json's "done_when", #2067); '' when it has none."""
+    try:
+        import ticket as tk
+        d = tk._load(tk.DOCS, tk.LIST) or {}
+        n = int(str(ticket).lstrip('#'))
+        for r in d.get('requests', []) or []:
+            if int(r.get('id') or 0) == n:
+                return str(r.get('done_when') or '')
+    except (ImportError, TypeError, ValueError):
+        pass
+    return ''
+
+
 def guard(a, name, plan, z):
     stem = name[:-4]
     if os.path.exists(os.path.join(DOCS, 'deliveries', stem + '.json')):
@@ -151,6 +165,18 @@ def guard(a, name, plan, z):
     if not plan.get('done_when') and reach.draws_pages([n for n in z.namelist() if not n.endswith('/') and n != 'release.json']):
         print('Note: this release draws pages and its release.json names no "done_when" checks: its look checks only that '
               'nothing got worse, not that it does what the ticket asked (queue move 25, part c).')
+    # #2067 (0183 §2): the ticket's Done when, as the site's list carries it, read into what the look checks on staging; a
+    # release that draws pages for a ticket whose Done when names nothing checkable there names its own checks or says why
+    import donewhen
+    dwt = ticket_done_when(plan.get('ticket'))
+    draws = reach.draws_pages([n for n in z.namelist() if not n.endswith('/') and n != 'release.json'])
+    why = donewhen.problems(dwt, plan, draws, donewhen.sections(a.mirror))
+    if why:
+        sys.exit('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + why + '.')
+    if dwt:
+        p_, t_, l_ = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
+        print('Done when on staging: ' + ('; '.join([c['page'] + ' shows "' + c['shows'] + '"' for c in p_] + [t['test'] + ' passes' for t in t_]) or 'none')
+              + (' · left for the verify on live: ' + '; '.join(l_)[:300] if l_ else ''))
     removes = plan.get('removes') or []
     moved = moved_tables(a.mirror) if any(p.startswith('app/migrations/') for p in z.namelist()) else set()
     for p in z.namelist():

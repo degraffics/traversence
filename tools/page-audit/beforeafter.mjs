@@ -654,7 +654,13 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     if (d.i < 0 || d.i >= dw.length) continue; doneRead[d.i]++;
     if (!d.ok) { doneOk[d.i] = false; block('done', f, `${dw[d.i].what || 'Done when'}: ${d.why}`, '', d.why); }
   }
-  const doneUnread = dw.map((c, i) => doneRead[i] ? '' : `${c.what || c.page} (${c.page}${c.who ? ', ' + c.who : ''}${c.size && c.size !== 'both' ? ', ' + c.size : ''})`).filter(Boolean);
+  // #2067 (0183 §2, the 2026-12-12 note's item 10): the ticket's named tests, run against the live mirror with the zip laid over it
+  // (donewhen.py tests); a failed one blocks as a Done-when miss, so the release withdraws itself with the miss as its re-take's brief
+  const dTests = Array.isArray(exp.test_results) ? exp.test_results : [];
+  for (const t of dTests) if (!t.ok) block('done', { advocate: 'test', who: '(test)', url: t.test, size: '-' }, `${t.what || 'Done when'}: ${t.test.split('/').pop()} fails (${t.why || 'not passed'})`, '', t.why || '');
+  const testsUnrun = (exp.done_tests || []).filter(t => !dTests.some(r => r.test === t.test)).map(t => t.test);
+  if (testsUnrun.length) notes.unshift('Done-when tests not run: ' + testsUnrun.slice(0, 3).join('; ') + ': a person looks before it goes on');
+  const doneUnread = [...dw.map((c, i) => doneRead[i] ? '' : `${c.what || c.page} (${c.page}${c.who ? ', ' + c.who : ''}${c.size && c.size !== 'both' ? ', ' + c.size : ''})`).filter(Boolean), ...testsUnrun];
   if (doneUnread.length) notes.unshift('Done-when checks not read (no view of the after look opened their page as their account): ' + doneUnread.slice(0, 3).join('; ') + ': a person looks before it goes on');
   // one block per rule, page and size is enough to read (the rest are counted)
   const all = []; const seen = new Set(); for (const x of blocks) { const k = [x.rule, x.who, x.page, x.size, x.what].join('|'); if (!seen.has(k)) { seen.add(k); all.push(x); } }
@@ -691,7 +697,10 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   return { release: String(release), at: new Date().toISOString(), verdict: uniq.length ? 'block' : (incomplete ? 'incomplete' : 'pass'),
     first: uniq[0] ? `${uniq[0].rule_name}: ${uniq[0].what} (${uniq[0].who}, ${uniq[0].page}, ${uniq[0].size})` : '',
     blocks: uniq.slice(0, 50), blocks_total: uniq.length,
-    done_when: dw.map((c, i) => ({ what: c.what, page: c.page, ok: doneRead[i] ? doneOk[i] : null })), notes: notes.slice(0, 30), named: named.slice(0, 20), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), visitor_changed: [...visitor, ...a.results.filter(f => kindOf(f.url) !== 'admin' && expected.has(f.url) && !visCompared.has(key(f)) && !visitor.has(key(f))).map(f => key(f) + ' (not compared)')].slice(0, 20), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
+    done_when: [...dw.map((c, i) => ({ what: c.what, page: c.page, ...(c.shows ? { shows: c.shows } : {}), where: 'staging', ok: doneRead[i] ? doneOk[i] : null })),
+      ...(exp.done_tests || []).map(t => { const r = dTests.find(x => x.test === t.test); return { what: t.what, test: t.test, where: 'staging', ok: r ? !!r.ok : null, ...(r && !r.ok ? { why: r.why } : {}) }; }),
+      ...(exp.done_live || []).map(w => ({ what: w, where: 'live', ok: null }))],
+    done_misses: [...uniq.filter(x => x.rule === 'done').map(x => `${x.what} (${x.page}${x.size && x.size !== '-' ? ', ' + x.size : ''})`)].slice(0, 10), notes: notes.slice(0, 30), named: named.slice(0, 20), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), visitor_changed: [...visitor, ...a.results.filter(f => kindOf(f.url) !== 'admin' && expected.has(f.url) && !visCompared.has(key(f)) && !visitor.has(key(f))).map(f => key(f) + ' (not compared)')].slice(0, 20), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
 }
 
 // ---- command line ----------------------------------------------------------------------------------------------------
@@ -716,6 +725,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const rd = f => JSON.parse(readFileSync(f, 'utf8'));
     const exp = arg('expected') ? rd(arg('expected')) : {};
     if (arg('mirror')) exp.olderFn = liveSource(arg('mirror'));   // the live source, to tell what is older from what the release adds (#1123)
+    if (arg('tests')) { try { exp.test_results = rd(arg('tests')); } catch (x) { exp.test_results = []; } }   // #2067: donewhen.py tests' results
     if (arg('held')) { try { exp.held = rd(arg('held')); } catch (x) { exp.held = { error: 'held.json unreadable' }; } }
     exp.skips = priorSkips(arg('verdicts', 'site-audit/results/beforeafter'), arg('release'));   // the CTO's Tier 4: no page unchecked forever
     exp.missed = priorMissed(arg('verdicts', 'site-audit/results/beforeafter'), arg('release'));   // a page's own layout faults that come and go (#325)
