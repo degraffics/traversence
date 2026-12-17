@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:23:28.943Z",
+ "at": "2026-12-17T12:28:36.516Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -50,6 +50,14 @@
    "at_utc": "2026-12-10T18:24:36Z"
   },
   {
+   "id": 2035,
+   "what": "PM rebuilt as one deciding agent: per ticket it reads, plans, calls only the specialists it needs (builder; Design reviewer if visible; Tier 4 if high-risk; verifier) within its own run, clears its own obstacles, sends through the release path; plus a one-week trial on the existing queue measured against sessions",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-16T15:18:09Z"
+  },
+  {
    "id": 86,
    "what": "Get Local's filter at around 10,000 rows (C.7)",
    "owner": "system · Project Manager",
@@ -70,14 +78,6 @@
    "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-17T11:30:02Z",
-   "at_utc": "2026-12-10T08:26:36Z"
-  },
-  {
-   "id": 691,
-   "what": "Laws read from their official sources, so Colorado and Utah open on team-reviewed records",
-   "owner": "system · System Architect",
-   "tier": 3,
    "offered_utc": "2026-12-17T11:30:02Z",
    "at_utc": "2026-12-10T08:26:36Z"
   },
@@ -4196,9 +4196,7 @@
    "done_when": "The CTO's tier has accepted or rejected each of the six batch rules in 0180 (recorded on the ticket, citing the ADR line changed or none); if accepted, 0180's batch section states them and tools/batch/batch.py enforces them (or notes it does not).",
    "session": "",
    "returned": "Returned to the queue Dec 16, 15:47 UTC: PM task call (259-261216154518) was silent on it.",
-   "help": [
-    "Help request: task call 259-261217114535 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 4,
@@ -4419,13 +4417,13 @@
    "why": "I want a status report for expected work queue output",
    "source": "Jason DeGraff, in Create new ticket, 2026-12-04 06:05 UTC · Create new ticket, draft #14",
    "owner": "system · System Architect",
-   "release": "2026-12-17-311-status-report.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 1,
    "build_brief": "Task #311: Status report\nWhy: I want a status report for expected work queue output (source: Jason DeGraff, in Create new ticket, 2026-12-04 06:05 UTC · Create new ticket, draft #14)\nGoal: The Founder gets an emailed, read-only Status report showing how every open Work queue ticket is being handled, drawn from the queue's own records\nIn scope: app/lib/StatusReport.php, app/scripts/status_report.php, app/ui/faq/status-report.md, tools/status-report-tests/test_status_report.py\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nRead only: nothing on the site changes; totals only where it is about people (0145 §1).\nDone when: Live: the Founder's mail log (Mailer::log row) shows one Status report sent to the Founder only; its ticket count equals QueueRead::export()['n'] read on live (website/api/queue-read.php) the same minute, each row carrying id, section, stage, role, status and next from its own record; a control_log line 'Status report sent: N tickets' exists; a before-and-after count of rows in the queue tables and releases is unchanged (no site changes made)\nDecisions: 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Live: the Founder's mail log (Mailer::log row) shows one Status report sent to the Founder only; its ticket count equals QueueRead::export()['n'] read on live (website/api/queue-read.php) the same minute, each row carrying id, section, stage, role, status and next from its own record; a control_log line 'Status report sent: N tickets' exists; a before-and-after count of rows in the queue tables and releases is unchanged (no site changes made)",
-   "session": "",
+   "session": "PM task call (311-261217122425)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5013,13 +5011,13 @@
    "tier": 3,
    "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
    "done_when": "Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).",
-   "session": "",
+   "session": "PM task call (691-261217122703)",
    "returned": "",
    "help": [
     "Help request: task call 691-261213013024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11529,12 +11527,12 @@
    "was": "task",
    "why": "Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo",
    "source": "",
-   "owner": "system · Project Manager",
-   "release": "deciding-pm-2035-r3g2.zip",
+   "owner": "system · System Architect",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #2035: PM rebuilt as one deciding agent: per ticket it reads, plans, calls only the specialists it needs (builder; Design reviewer if visible; Tier 4 if high-risk; verifier) within its own run, clears its own obstacles, sends through the release path; plus a one-week trial on the existing queue measured against sessions\nWhy: Jason, 2026-12-16: 'yes, rebuild the PM as one deciding agent'; trial: the PM cleans the existing queue (do/merge/close/Tier 5, executives spot-check, Undo) and moves the work via the team; measured on triage accuracy, Done on live with passing verify, cost per Done vs sessions, zero rescues, time to Done; pass = PM runs the queue, fail = stop agents and stay with sessions. Sessions deliver the Fo\nGoal: A live harm: the Founder's requests are not progressing; the rule-driven PM relay breaks at its hand-offs (Jason, 2026-12-16)\nDone when: The deciding PM is live and has run the one-week trial on the queue; its measures are recorded on Operations beside sessions'; the verdict (PM runs the queue, or agents stop) is recorded on this ticket",
    "done_when": "The deciding PM is live and has run the one-week trial on the queue; its measures are recorded on Operations beside sessions'; the verdict (PM runs the queue, or agents stop) is recorded on this ticket",
    "session": "",
    "returned": "",
@@ -11542,13 +11540,15 @@
     "Help request: task call 2035-261217000325 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "editorial-director",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12314,6 +12314,36 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2089,
+   "at_utc": "2026-12-17T12:28:21Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's deliver run (asked at 12:24 UTC: the outcome of pm-run 50051545528) ended and the same work waits, unchanged: #4, #15, #16, #19, #85, #86, #137, #138, #169, #171, #188, #189, #191, #214, #218, #260, #265, #603, #612, #618 and 106 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12887,11 +12917,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14471,
-   "escalation": 124,
-   "substitution": 559,
-   "person": 1704,
-   "governance": 174
+   "agent": 14488,
+   "escalation": 125,
+   "substitution": 560,
+   "person": 1718,
+   "governance": 175
   },
   "agent_share": 0.955,
   "days": [
@@ -13001,11 +13031,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1162,
-    "escalation": 15,
-    "substitution": 17,
-    "person": 1066,
-    "governance": 18
+    "agent": 1179,
+    "escalation": 16,
+    "substitution": 18,
+    "person": 1080,
+    "governance": 19
    }
   ],
   "roles": [
@@ -13076,14 +13106,14 @@
    {
     "role": "Editorial Director",
     "agent": 0,
-    "escalation": 10,
+    "escalation": 11,
     "substitution": 22,
-    "person": 482,
+    "person": 488,
     "governance": 18
    },
    {
     "role": "Guard rails",
-    "agent": 964,
+    "agent": 965,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13115,18 +13145,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12650,
+    "agent": 12664,
     "escalation": 55,
-    "substitution": 367,
-    "person": 627,
-    "governance": 92
+    "substitution": 368,
+    "person": 629,
+    "governance": 93
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 23,
     "substitution": 69,
-    "person": 226,
+    "person": 232,
     "governance": 24
    },
    {
@@ -13187,7 +13217,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 246,
+    "agent": 248,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13971,15 +14001,15 @@
     "day": "2026-12-17",
     "role": "Editorial Director",
     "agent": 0,
-    "escalation": 8,
+    "escalation": 9,
     "substitution": 0,
-    "person": 428,
+    "person": 434,
     "governance": 8
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 45,
+    "agent": 46,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13997,11 +14027,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 853,
+    "agent": 867,
     "escalation": 3,
-    "substitution": 12,
-    "person": 293,
-    "governance": 5
+    "substitution": 13,
+    "person": 295,
+    "governance": 6
    },
    {
     "day": "2026-12-17",
@@ -14009,7 +14039,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 1,
-    "person": 146,
+    "person": 152,
     "governance": 2
    },
    {
@@ -14060,7 +14090,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 225,
+    "agent": 227,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14077,6 +14107,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 311,
+    "at_utc": "2026-12-17T12:27:44Z",
+    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
    {
     "ticket": 207,
     "at_utc": "2026-12-17T11:53:53Z",
@@ -14241,13 +14278,6 @@
    {
     "ticket": 186,
     "at_utc": "2026-12-16T21:13:49Z",
-    "who": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 186,
-    "at_utc": "2026-12-16T21:03:39Z",
     "who": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
     "step": "result",
     "role": "Project Manager"
