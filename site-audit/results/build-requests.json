@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T17:30:45.306Z",
+ "at": "2026-12-17T17:33:02.328Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3331,7 +3331,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -6157,11 +6157,11 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
    "done_when": "A live read of Active now shows only tickets with a live worker and an event inside their stall time (0182 Settled 1: P1 1h, P2 4h, else 12h). A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, old repeats collapsed. Each is tested.",
-   "session": "Session (session_01CXLi5hMES5sTiuFfcG1SnL)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 735-261211150027 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -6177,9 +6177,9 @@
    "offered_utc": "2026-12-16T22:00:06Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11445,7 +11445,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Next up",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -11464,7 +11464,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The Team page (/admin/config/team) shows no role on standby; each role made active has a test ticket result recorded (TeamVet, on staging); each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
+   "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
    "session": "",
    "returned": "",
    "help": [],
@@ -12121,8 +12121,14 @@
    }
   ],
   "untyped": {
-   "count": 359,
+   "count": 360,
    "last_day": [
+    {
+     "record": 32278,
+     "ticket": 2109,
+     "kind": "incident",
+     "words": "0182: ticket #2109 · task #2109 · 2026-12-17 17:30 UTC · A fetched batch answer (Dec 17, 17:20 UTC) not applied: no fil…"
+    },
     {
      "record": 32253,
      "ticket": 139,
@@ -12236,12 +12242,6 @@
      "ticket": 139,
      "kind": "outcome",
      "words": "Task call 139-261217140021: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 31471,
-     "ticket": 2090,
-     "kind": "incident",
-     "words": "0182: PM task call (2090-261217140308) · task #2090 · 2026-12-17 14:09 UTC · its check failed or it gave no verdict: re…"
     }
    ]
   },
@@ -12273,10 +12273,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15945,
+   "agent": 15947,
    "escalation": 158,
    "substitution": 606,
-   "person": 2123,
+   "person": 2130,
    "governance": 196
   },
   "agent_share": 0.954,
@@ -12387,10 +12387,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2636,
+    "agent": 2638,
     "escalation": 49,
     "substitution": 64,
-    "person": 1485,
+    "person": 1492,
     "governance": 40
    }
   ],
@@ -12464,7 +12464,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 632,
+    "person": 634,
     "governance": 20
    },
    {
@@ -12504,7 +12504,7 @@
     "agent": 13638,
     "escalation": 84,
     "substitution": 400,
-    "person": 748,
+    "person": 753,
     "governance": 106
    },
    {
@@ -12581,7 +12581,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 371,
+    "agent": 373,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13367,7 +13367,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 578,
+    "person": 580,
     "governance": 10
    },
    {
@@ -13403,7 +13403,7 @@
     "agent": 1841,
     "escalation": 32,
     "substitution": 45,
-    "person": 414,
+    "person": 419,
     "governance": 19
    },
    {
@@ -13472,7 +13472,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 350,
+    "agent": 352,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13679,9 +13679,9 @@
   "needs": 0,
   "planning": 140,
   "briefs_being_completed": 3,
-  "building": 5,
+  "building": 4,
   "implementation": 0,
-  "confirmation": 115,
+  "confirmation": 116,
   "stuck": 40,
   "done": 989
  }
