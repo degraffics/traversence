@@ -6,37 +6,42 @@
     "zip": "t720-credit-tax.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 13:10:32",
     "staged_at": "2026-12-17 13:10:34",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:16:27",
+    "live_at": "2026-12-17 13:16:27",
     "files": {
         "app/ui/faq/090-orders-we-prepare-for-you/0640-does-a-credit-take-back-the-sales-tax.md": {
             "sha": "463a6fa857df81d29e59e5cf4ca5068e848d33b82cdb8537bc4d57862d88f3b5",
             "size": 385,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Orders.php": {
             "sha": "d13d5509c139360b6e7beebc9af2b8c5e7e18de1555d5f23867a231fd9862aa8",
             "size": 66586,
-            "live_was": "b1f4cb67409f4d5e71dbad137c608984a3068fa155031f4a2de1762fa5c2581c"
+            "live_was": "b1f4cb67409f4d5e71dbad137c608984a3068fa155031f4a2de1762fa5c2581c",
+            "existed": true,
+            "old_sha": "b1f4cb67409f4d5e71dbad137c608984a3068fa155031f4a2de1762fa5c2581c"
         },
         "app/lib/QuickBooksPay.php": {
             "sha": "c4f773da0de4d0235f1e5f54b5db37c24c00836e1f13f1f66cbf0654e9ece27e",
             "size": 88837,
-            "live_was": "36ec8ebb5fa58d96a73c5d1979c0bccaa94fcc2bcbe388f32dc8a57113566ef3"
+            "live_was": "36ec8ebb5fa58d96a73c5d1979c0bccaa94fcc2bcbe388f32dc8a57113566ef3",
+            "existed": true,
+            "old_sha": "36ec8ebb5fa58d96a73c5d1979c0bccaa94fcc2bcbe388f32dc8a57113566ef3"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T13:10:34+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:16:30+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,41 @@
             "at": "2026-12-17T13:10:34+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:10:36+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:14:25+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T13:14:26+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #720's build: Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #720 (queue.py record 720 decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #687: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T13:16:27+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CFO passed it (Prior Ruling Check: decisions/0178-order-money-policy.md note 2026-12-02 §2 (a credit in place of a refund reverses its TPT exactly as a refund does, in the ledger and in QuickBooks; unused and expire), 2026-12-17 13:16:27 UTC, ticket #720."
+        },
+        {
+            "at": "2026-12-17T13:16:27+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:16:27+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:16:30+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
