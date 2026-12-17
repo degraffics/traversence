@@ -1,54 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
-   "id": 752,
-   "done_when": "Up to N (=3) PM delivery runs go at once (pm-run.yml shows 3 in progress after a kick), no two holding one ticket or scope file (releases/pm-locks.json on main, tools/pm-run/lock.py); N falls to 1 by itself on a write collision or two run failures in an hour, recorded on #2035 and #752, and returns after 2 clean hours; release parallel-pm-752.zip (DecidingPm) Live and byte-checked. The earlier faq.md merge is moot: since #2035 r3d each FAQ entry is its own file (checkout.SHARED).",
-   "n": 16220,
-   "at": "2026-12-17T12:35:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
-   "id": 752,
-   "record": {
-    "kind": "decision",
-    "body": "Plan (#752, Jason's direction 2026-12-17, #2035 move 16154): already set and cited: DecidingPm::kick/ask (one run, 'groups' => '1'), pm-run.yml (concurrency pm-run, deliver max-parallel 1), triage.py scope_held/taken, checkout.py's compare-and-swap claims, Releases::fromGit (inbox zips one at a time under tv_rel_git, StagingPublish in order). Decision: N runs on the site (setting 3), a lock on main by the same compare-and-swap as claims (no shared ticket or scope file), releases keep the existing one-at-a-time staging order (no Releases.php change); the faq.md merge is moot since #2035 r3d (per-file FAQ). Built: PR #2494 merged (c94756d), parallel-pm-752.zip in the inbox. Tests: test_lock_752.py (3 runs racing on git), parallel_752_db.php (MariaDB 35/35); the one-run DB suites pass at N=1.",
-    "role": "Builder"
-   },
-   "n": 16221,
-   "at": "2026-12-17T12:35:35Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r2j, the senior CEO's additions (PR #2495 5a5ae97): send.py runs named tests and refuses on a failure; unread capped at 2 tries, posted verify-unread; the site zip adds TaskCall::onVerifyUnread (Release & QA lead) and Corrections verify-unread, whose typing restarts a verify at Confirmation. The A-list re-verify waits for that zip, which #2067's Done when still refuses (question 16141). Hand-off updated.",
-    "role": "Builder"
-   },
-   "n": 16222,
-   "at": "2026-12-17T12:36:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2067,
-   "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
-   "note": "Restored #2067's Done when as opened (move 14809, from #2061: the Founder's 'proven, functional and reliable'). pm-run 50046986049 rewrote it at 11:58 UTC naming four tests that don't exist (r2e, r3, r4, r5), blocking r2j's site zip at send.py (move 16141).",
-   "n": 16223,
-   "at": "2026-12-17T12:36:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50053521885)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50053521885: no batch's verdicts passed their check, so nothing applied; the next run takes them (cost $0.00). https://github.com/degraffics/traversence/actions/runs/50053521885",
-    "role": ""
-   },
-   "n": 16224,
-   "at": "2026-12-17T12:36:47Z"
-  },
-  {
    "session": "Project Manager (pm-run 50053521885)",
    "id": 2035,
    "record": {
@@ -15099,7 +15051,18 @@
    },
    "n": 17610,
    "at": "2026-12-17T18:35:13Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50127853034)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50127853034 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 17611,
+   "at": "2026-12-17T18:37:01Z"
   }
  ],
- "last_n": 17610
+ "last_n": 17611
 }
