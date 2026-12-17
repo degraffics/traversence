@@ -103,4 +103,14 @@ ok(str_contains(TaskCall::helpWords(2, 'c', 'failed'), TaskCall::DONE . ': <what
 $s0 = TaskCall::state(new StubPDO(['answer' => ['id' => 55, 'body' => $body], 'calls' => 0, 'fails_since' => 0, 'fails' => 0, 'help' => 0, 'records' => []]), 923);
 ok(TaskCall::decide($s0, true, 'session', 'apply') === '' && TaskCall::decide($s0, true, 'session', 'verify') === '', 'after a resolution (no failures counted, no help open): apply and verify start again');
 
+// #905 (help plan G17, G15, G20): a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call
+ok(TaskCall::endsOnQuestion('apply', 'asked') && TaskCall::endsOnQuestion('verify', 'asked') && TaskCall::endsOnQuestion('approve', 'asked'), 'question: any kind ending "asked" ends on its question');
+ok(TaskCall::endsOnQuestion('scope', 'failed') && TaskCall::endsOnQuestion('collect', 'failed') && !TaskCall::endsOnQuestion('apply', 'failed') && !TaskCall::endsOnQuestion('verify', 'timeout'), 'question: an older brief\'s fail counts only for the kinds that ask');
+ok(TaskCall::parseOutcome('Task call 905-261217: asked · which item?') === ['905-261217', 'asked', 'which item?'], 'question: the outcome parses as asked');
+ok(TaskCall::machinery('the machinery: the live site could not be read by the job\'s live read (3 tries over about 4 minutes); no session was called') === 'site-unreachable', 'unreachable: the verify\'s site miss is the machinery\'s (retried)');
+ok(TaskCall::fenceWhy('apply', 'a build reached a public page') !== '' && str_contains(TaskCall::fenceWhy('apply', 'x'), 'Founder'), 'fence: a Founder-held ticket gets no apply call');
+ok(TaskCall::fenceWhy('apply', null) === '' && TaskCall::fenceWhy('verify', 'x') === '', 'fence: an unfenced ticket, and a verify, start');
+ok(TaskCall::draftAside('the draft\'s check was stale, not a pass') && !TaskCall::draftAside('the draft was unchecked'), 'stale: a draft its check refused is set aside');
+ok(DraftCheck::staleAtApply('Refused (stale): fingerprint mismatch') && !DraftCheck::staleAtApply('php -l failed'), 'stale: only a stale fingerprint is redrafted');
+
 echo $fail ? "$fail failed\n" : "all passed\n"; exit($fail ? 1 : 0);
