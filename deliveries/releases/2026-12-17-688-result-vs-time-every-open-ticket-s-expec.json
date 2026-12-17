@@ -6,42 +6,48 @@
     "zip": "expected-time-2067.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 13:18:05",
     "staged_at": "2026-12-17 13:18:07",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:26:16",
+    "live_at": "2026-12-17 13:26:16",
     "files": {
         "app/ui/faq/140-how-the-site-works/0120-what-happens-when-a-fix-takes-longer-than-expected.md": {
             "sha": "19ee3ec86626cc36a824ab29fdfb4daadd0e7d8482b6669279bb28c7abde7783",
             "size": 631,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/QueueDispatch.php": {
             "sha": "4a4d2d25a0dbe17e1c91163c6e8ef8569c8af6c49b606eb8d004dc5bcc245c2b",
             "size": 60601,
-            "live_was": "56c8bbb516e4ce09dbc4bc464303876874ef87e603b20c14d16468bf00728190"
+            "live_was": "56c8bbb516e4ce09dbc4bc464303876874ef87e603b20c14d16468bf00728190",
+            "existed": true,
+            "old_sha": "56c8bbb516e4ce09dbc4bc464303876874ef87e603b20c14d16468bf00728190"
         },
         "app/lib/QueueRead.php": {
             "sha": "4f37b6fc74af8da9dbde46cb1be65ee54c25a3813ac8a76f2b923b82ca0961eb",
             "size": 8665,
-            "live_was": "47a8552cbcc5af1eacfc57ab8ff750d7b5cea4b818ce89bfebb8a531cb32a56b"
+            "live_was": "47a8552cbcc5af1eacfc57ab8ff750d7b5cea4b818ce89bfebb8a531cb32a56b",
+            "existed": true,
+            "old_sha": "47a8552cbcc5af1eacfc57ab8ff750d7b5cea4b818ce89bfebb8a531cb32a56b"
         },
         "app/lib/ExpectedTime.php": {
             "sha": "847d5c9fff2c814605ed9b41143f3f917e0d1e7c5694bb28933e8662d66cf046",
             "size": 28352,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T13:18:07+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:26:20+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +57,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +97,31 @@
             "at": "2026-12-17T13:18:07+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:18:09+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:26:16+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T13:26:16+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:26:16+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:26:20+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
