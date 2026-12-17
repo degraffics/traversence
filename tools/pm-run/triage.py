@@ -489,6 +489,48 @@ def claim_watch(text, mine=(), docs=None, run_state=None):
     return ''
 
 
+# ---- #2067 r2e-c: a ticket whose scope another holder claims waits on that claim's end; the next group goes (0183 §5: a guard pauses
+# only the offender). pm-run 49979285494 took #905 while session …Bao6 held TaskCall::decide; send.py refused it and the whole PM stopped.
+SCOPE_PATH = re.compile(r'(?<![\w/.-])(?:sync-app|sync-storage|sync-trvgo|app|website|trvgo|workers|tools|\.github)/[\w./-]+\.[a-z]{2,4}\b')
+HELD_NOTE = 'PM hold (#2067): '                    # the run's one note on a held ticket, per holder (a record, never a WATCH: it ends by itself)
+
+
+def site_path(p):
+    """Pure: a mirror path as the site's ("sync-app/lib/X.php" -> "app/lib/X.php"; DecidingPm::sitePath)."""
+    p = str(p or '').strip().lstrip('/')
+    for a, b in (('sync-app/', 'app/'), ('sync-storage/', 'website/'), ('sync-trvgo/', 'trvgo/')):
+        if p.startswith(a):
+            return b + p[len(a):]
+    return p
+
+
+def scope_held(t, mine=(), docs=None, run_state=None):
+    """#2067 r2e-c: the first file of the ticket's scope another ticket's holder claims for a change with its work active, said as
+    "<file> held by <holder> for #N: <why active>", else ''. Its own claims (its ticket, its earlier runs: freed at the re-take) and a
+    holder whose work isn't active (checkout.holder: its run ended, its release Live) hold nothing (the claim frees them)."""
+    files = {site_path(p) for p in SCOPE_PATH.findall(str(t.get('in_scope') or ''))}
+    if not files:
+        return ''
+    docs = docs or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    sys.path.insert(0, os.path.join(docs, 'tools', 'page-audit'))
+    try:
+        import checkout
+        d = checkout.norm(json.load(open(os.path.join(docs, 'releases', 'checkouts.json'))))
+    except Exception:
+        return ''
+    for c in checkout.active(d):
+        if c.get('kind') != 'change' or site_path(c.get('path')) not in files or c.get('session') in mine:
+            continue
+        if checkout.claim_ticket(c) == str(int(t.get('id') or 0)):
+            continue
+        live, why = checkout.holder(c, docs, run_state)
+        if live:
+            tk = checkout.claim_ticket(c)
+            fn = ('::' + ','.join(c['functions'])) if c.get('functions') else ''
+            return '%s%s held by %s%s: %s' % (site_path(c['path']), fn, c['session'], ' for #' + tk if tk else '', why)
+    return ''
+
+
 # ---- #2061 r2e: repeats, watched conditions, held tickets, each ticket's own verdict --------------------------------------------------
 ASKED = re.compile(r'\basked: ')
 ANSWER = re.compile(r'\banswered: |\bQuestion #\d+ answered\b|\bTier \d answer: |\bEscalation done\b', re.I)
@@ -788,7 +830,7 @@ def order_key(r):
     return (j, 0, int(o), 0, r[2]) if isinstance(o, int) or (isinstance(o, str) and o.isdigit()) else (j, 1, r[0], r[1], r[2])
 
 
-def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None, run=''):
+def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None, run='', held=None):
     """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
     Ready: still open in the queue, its goal, Done when and scope written (#2061 r2e: the plan step writes them first), no session or
     other run holding it, not delivered already, not at Confirmation, no question of its own waiting, not a watched condition and not a
@@ -829,6 +871,14 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
             plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
         if why:
             skipped[why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0]] = skipped.get(why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0], 0) + 1
+            continue
+        h = held(t, retake_by(t)) if held else ''
+        if h:   # #2067 r2e-c: its files are another holder's now: it waits on that claim's end, outside this run; the next group goes
+            skipped['held'] = skipped.get('held', 0) + 1
+            who = h.split(' held by ', 1)[-1].split(':', 1)[0]
+            if acts is not None and not any(HELD_NOTE in _line(x) and who in _line(x) for x in t.get('history') or []):
+                acts.append({'id': i, 'kind': 'decision', 'note': HELD_NOTE + 'not taken now: %s. It waits on that claim\'s end (its return kicks the PM) '
+                             'and the next group goes; nothing else stops (decisions/0183 §5).' % short(h, 300)})
             continue
         st, again = delivery(t)
         if st == 'escalate':
@@ -1093,7 +1143,7 @@ def main(argv=None):
         only = {int(x) for x in re.findall(r'\d+', a.tickets)} or None
         ps = [] if a.plans else None
         acts = []
-        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves) if a.moves else None, a.run)
+        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves) if a.moves else None, a.run, held=scope_held)
         if a.acts:   # #2061 r2e: the PM's one-time moves (watched conditions, review routes, one escalation), recorded by the read job
             json.dump(acts, open(a.acts, 'w'), ensure_ascii=False, indent=1)
             print('acts=%d' % len(acts))
