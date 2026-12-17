@@ -13864,6 +13864,17 @@
    },
    "n": 18520,
    "at": "2026-12-17T22:30:45Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5jMBGPSmnbvp8vccq1)",
+   "id": 2090,
+   "record": {
+    "kind": "result",
+    "body": "Verifier's live read of #2090 (release #729, report-2090-11.zip, live 21:11:45 UTC), 2026-12-17 22:18-22:31 UTC. Code: the live mirror (Sync 22:17 UTC) holds app/lib/Report.php sha256 605e61fe\u2026 and the FAQ entry 42081a5a\u2026, byte-equal to #729's files.\n(1) Pass. Live read verify as the test Executive (https://github.com/degraffics/traversence/actions/runs/50171366456, again https://github.com/degraffics/traversence/actions/runs/50172366731): /admin/config/control HTTP 200 at 1280 and 390, no sideways scroll, shows the card \"Report: Objectives \u00b7 Done \u00b7 In progress \u00b7 Needs attention \u00b7 Numbers\" with the five section buttons and \"Copy The Report, as text\"; /admin/config/control?tab=report and ?sreport=1 read at 1280 and 390. report-test on a copy of the live mirror's sync-app (MariaDB): all passed.\n(2) Pass. The Report's stage counts equal the queue's own export at the nearest time, twice: Report 22:18 UTC (https://github.com/degraffics/traversence/actions/runs/50171277455) = build-requests.json at 22:18:23Z (commit b7b5578e2): planning 84, building 94, confirmation 63, hold 40, found 7, brief 4, no stage 1, open 293 each. Report 22:24 UTC (https://github.com/degraffics/traversence/actions/runs/50172370564) = export 22:21:40Z (a14c9d710): planning 82, building 94, implementation 1, confirmation 62, hold 42, found 7, brief 4, no stage 1, open 293 each. In progress and Numbers say the same counts. report-numbers-test, report-stages-2090 (15), report-founder-late-2090 (9) and report-csp-2090 (6) all pass on the live mirror's copy.\n(3) Pass. python3 tools/page-audit/queue.py report (one command) returned the Report at 22:30 UTC (https://github.com/degraffics/traversence/actions/runs/50173360976): the same five sections, Open 292 by stage. /api/report.php's text and the Board's view both draw Report::build (sync-storage/api/report.php:25, sync-app/admin/control-console.php:2434); report-test's \"the session's text: the same sections in the same order\" passes; test_queue_report.py 2 passed.\n(4) Pass. Objectives on live lists one direction, the Founder's direction of 2026-12-17 ~12:20 UTC on #2035 (the 'decision' record from queue move by session_01CXLi5hHQFMD1MvbchdbjAU, carrying \"Measure: open tickets to zero; \u2026\"), with its Measure and \"Now: 293 open (not falling) \u00b7 86 past expected time\"; the rest is one line, \"Directions with no measure set: 32 (\u2026 the CEO sets one when recording the direction)\". Read from control_ticket_sessions decision records (Report.php:122, 265-278), not typed in.\nVerify: pass",
+    "role": "verifier"
+   },
+   "n": 18521,
+   "at": "2026-12-17T22:30:47Z"
   }
  ],
  "last_n": 18374
