@@ -1,49 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49976195204, plan 000)",
-   "id": 188,
-   "goal": "No money or Bookkeeper release goes live without its Tier 4 executive's recorded review, so the CFO and Accounting Manager see money changes first (decisions/0180 \u00a74)",
-   "n": 14768,
-   "at": "2026-12-17T04:33:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976195204, plan 000)",
-   "id": 188,
-   "done_when": "A release touching app/lib/Bookkeeper.php, app/admin/bookkeeper-console.php or a money file shows Held on the Releases page, naming the CFO or Accounting Manager and the ticket, until their pass decision is recorded on its Work ticket; tools/money-review-tests/tier4.php passes with every case ok (held without the record, held on a non-executive's pass, held on a hold, publishes after the executive's pass); a live-read of the Releases page shows a money release held with no Tier 4 record",
-   "n": 14769,
-   "at": "2026-12-17T04:34:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976195204, plan 000)",
-   "id": 188,
-   "scope": "app/lib/Releases.php, tools/money-review-tests/tier4.php",
-   "n": 14770,
-   "at": "2026-12-17T04:34:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976195204, plan 000)",
-   "id": 188,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (adds the live check that a money release is held without the record) and scope written from decisions/0180 \u00a73-\u00a74 and Releases::tier4Gate (live mirror Releases.php:1934, Bookkeeper case :1941, TIER4_EXEC :1841)",
-    "role": "project-manager"
-   },
-   "n": 14771,
-   "at": "2026-12-17T04:34:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49976195204, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49976195204 plan 000 (#188): done \u00b7 1 planned, 0 asked \u00b7 cost $0.14",
-    "role": ""
-   },
-   "n": 14772,
-   "at": "2026-12-17T04:34:06Z"
-  },
-  {
    "session": "Project Manager (pm-run 49976195204)",
    "id": 2035,
    "record": {
@@ -10087,7 +10044,18 @@
    },
    "n": 15738,
    "at": "2026-12-17T10:33:35Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50032661143)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50032661143 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 15739,
+   "at": "2026-12-17T10:34:34Z"
   }
  ],
- "last_n": 15738
+ "last_n": 15739
 }
