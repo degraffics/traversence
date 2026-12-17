@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5i7AdHcaWkcjawFdV3)",
-   "id": 113,
-   "record": {
-    "kind": "decision",
-    "body": "Both reviews passed (design 13929, Tier 4 13933). legal-texts-113.zip passes the zip check except one block: #2035's guard-as-state-2035-r3b2.zip (pending, on staging) carries app/ui/faq.md. Waiting for it to go live and sync, then faq.md is rebuilt on the live copy (my two entries re-applied) and the release sent.",
-    "role": ""
-   },
-   "n": 13940,
-   "at": "2026-12-16T18:11:23Z"
-  },
-  {
    "session": "Builder (pm-run 49863476884, group 000)",
    "id": 199,
    "record": {
@@ -3980,7 +3969,18 @@
    },
    "n": 14339,
    "at": "2026-12-17T02:45:38Z"
+  },
+  {
+   "session": "PM task call (722-261217024353)",
+   "id": 722,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 review of release #640: pass \u2014 Prior Ruling Check: decisions/0179 note of 2026-12-02 'fix the release bottleneck', order 2 (backend-only releases skip the browser look; money, security, private data, access and 0066 never skipped); decisions/0180 \u00a74 (high-risk territories). The change keeps both: ReleaseKind::pageless refuses app/admin, app/ui, app/storage, website/, trvgo/ and any file not in the reach map (unknown = keeps its look), then re-runs territory(), so high-risk files keep their full check; passPageless needs staging checks_ok. Note for Done when: no pageless test found under tools/ yet; the ticket still owes one per case.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 14340,
+   "at": "2026-12-17T02:45:40Z"
   }
  ],
- "last_n": 14339
+ "last_n": 14340
 }
