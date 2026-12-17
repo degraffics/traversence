@@ -1,0 +1,34 @@
+{
+    "id": 703,
+    "title": "Result vs time: a watched condition with no date waits, never escalated (#2067 r4c-2)",
+    "why": "The CEO's case (14:48 UTC): #124 (on hold by Jason's own word) and #135 (watched on #107's capacity test) were asked again at 14:27 after the CEO answered both. The plan step now records such an answer as the ticket's watched condition (triage.py, PR #2539, in main); here a watched condition that names no date gets no expected time of its own: it shows 'no expected time: Delayed, waits on its watched event: …' and is never overdue, escalated or re-asked. One that names a date still expects its event by that date.",
+    "proposals": "",
+    "zip": "expected-time-2067-5.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ExpectedTime.php": {
+            "sha": "337cfcab76349b52800baea0649133eda21b86f8b65a5b3e7ddbbd549d0199aa",
+            "size": 36622,
+            "live_was": "3371870ef7b10ad47c473c221a6dde087904e9242d14d0dc00dce9db998fc4c6"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T17:12:44+00:00",
+            "by": 0,
+            "msg": "Uploaded expected-time-2067-5.zip: 1 files."
+        }
+    ]
+}
