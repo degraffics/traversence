@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iDSQdNq46Pw21zMB7)",
-   "id": 747,
-   "record": {
-    "kind": "end",
-    "body": "Release #611 (search-index-747.zip) live and byte-checked (Sync 2026-12-16 18:48 UTC, ae927bc); on main at 244a66b (PR #2375). Lock unchanged: every page still noindex, sitemap empty. Once #748 lifts it: public listings (unclaimed/verified, not trial, not suppressed, not confidential), live written guides, shown landmarks off a nation's land, recreation places, published non-mature journeys, published how-to and live resource guides, live builder pages and our public pages are indexable with canonical and og tags; everything else keeps noindex; the sitemap lists exactly them (Plans dropped: sign-in only). faq.php's opt-in is in #748's public-lock-748.zip. Tests: tools/search-index-tests/test_747.sh, 74/74 (27 fail on the old live copy). What the system learned: page-shell printed noindex unconditionally, so a lock-only lift would have indexed nothing; the sitemap listed unverified and trial listings and guide-less hubs; plans.php redirects signed-out visitors and was in the sitemap. Cost is an estimate.",
-    "role": "Builder",
-    "context_k": 100000,
-    "cost_usd": 6.0
-   },
-   "n": 13982,
-   "at": "2026-12-16T18:51:40Z"
-  },
-  {
    "session": "PM task call (252-261216184855)",
    "id": 252,
    "record": {
@@ -3988,7 +3975,14 @@
    "goal": "Bills use the vendor's own QuickBooks default category first, for the finance team posting vendor bills",
    "n": 14381,
    "at": "2026-12-17T03:09:33Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49964960211, plan 000)",
+   "id": 21,
+   "done_when": "/admin/tools config/sandbox_check vendor-default-category (GETs only, QuickBooksPay::testHere + withEnv('sandbox')) passes against a real sandbox Vendor read and its result is recorded on the ticket; /admin/tools config/verify_releases lists the release Live and byte-identical; a sandbox vendor bill posts with the vendor's own category before 'Vendor bills post to'",
+   "n": 14382,
+   "at": "2026-12-17T03:09:34Z"
   }
  ],
- "last_n": 14381
+ "last_n": 14382
 }
