@@ -22,6 +22,7 @@ ticket), with ONE Undo: queue.py undo-review 2035 <key>.
     triage.py do-groups <queue.json> --done DIR --out DIR [--max 1] [--tickets 12,34]   # matrix=[…], n=<groups>: the Do tickets to deliver
     triage.py deliver-brief <group.json> --key <run id>                           # the builder's brief for one group
     triage.py result <execution_file>                                             # status=done|question|refused|failed, line=…
+    triage.py ticket-result <status> <line> <id>                                  # #2061 r2c: status=… why=… (and rest=… for a partial) for one ticket
     triage.py queue-ok <queue.json>                                               # #2061 r2a: exit 0 when the direct read (queue-read.php) is a usable export
 
 Pure files in, files out: no network, no queue move. The workflow does the moves (queue.py).
@@ -160,6 +161,8 @@ def problems(batch, v, open_ids=None):
                 bad.append('#%d: merge into #%d, which is not an open ticket' % (i, into))
         if verdict == 'done' and not re.search(r'release #\d+', str(x.get('evidence') or ''), re.I):
             bad.append('#%d: done cites its release ("release #N") in evidence' % i)
+        elif verdict == 'done' and UNPROVEN.search(str(x.get('evidence') or '') + ' ' + str(x.get('why') or '')):
+            bad.append('#%d: done says "%s": an unproven claim is no claim (#2061 r2c)' % (i, UNPROVEN.search(str(x.get('evidence') or '') + ' ' + str(x.get('why') or '')).group(0)))
         if verdict == 'tier5' and not str(x.get('question') or '').strip():
             bad.append('#%d: tier5 says the question' % i)
         if verdict == 'do':
@@ -442,7 +445,11 @@ def do_verdicts(done_dir):
     return {i: v for i, v in out.items() if v.get('verdict') == 'do'}
 
 
-DELIVERY_END = re.compile(r'PM delivery run \d+: (done|question|refused|failed)\b')   # pm-run.yml's result record on each ticket
+DELIVERY_END = re.compile(r'PM delivery run \d+: (done|question|refused|failed|already|partial)\b')   # pm-run.yml's result record on each ticket
+# #2061 r2c (the CEO's brief, item 2): verdicts need evidence. "Already done" or "fixed" counts only citing a commit, a file:line on the live
+# mirror, a passing test or a live-read row; "likely" or any unproven word is no claim (DecidingPm::claimCounts, the same words on the site).
+UNPROVEN = re.compile(r'\b(?:likely|probably|presumably|possibly|should (?:now )?(?:be|work|pass)|seems?|appears?|may (?:be|have|already)|might|I think|believed?|assum(?:e|ed|ing)|not (?:re)?(?:built|run|tested|verified|checked)|only (?:syntax-)?checked|unverified)\b', re.I)
+ALREADY = re.compile(r'\balready (?:done|built|true|live|fixed|in place)\b|\bwas already\b', re.I)
 # a question that is the machinery's, not a person's: send.py stopped on files another release holds (#199, run 49863476884)
 SEND_HELD = re.compile(r'send\.py (?:blocks|blocked|refus)|unlanded zip|\b(?:held|claimed) by (?:another|a pending)|its files (?:are )?held|\bis (?:claimed|held) for #?\d+ by\b|blocked by a claim', re.I)
 RETAKE_MAX = 3   # deliveries of one ticket that ended without a release before it stays with the PM's question
@@ -468,11 +475,67 @@ def delivery(t):
     i, st = ends[-1]
     if st == 'done':
         return 'delivered', 'its delivery ended done'
+    if st == 'already':   # #2061 r2c: a counted claim goes to the verifier (DecidingPm::alreadyDone), never re-taken (#82, #89)
+        return 'delivered', 'its builder found it already done, with evidence: the verifier proves it on live'
     if len(plans) >= RETAKE_MAX:
         return 'delivered', 'delivered %d times without a release: the PM asks' % len(plans)
     if st == 'question' and not SEND_HELD.search(hs[i]) and not any(re.search(r'\banswer(?:ed)?: ', h) for h in hs[i + 1:]):
         return 'delivered', 'its question waits for its answer'
     return 'again', 'its delivery ended %s with no release%s' % (st, ' (send.py stopped on held files)' if SEND_HELD.search(hs[i]) else '')
+
+
+def evidence(s):
+    """#2061 r2c: the evidence a claim cites, '' when none (DecidingPm::evidence)."""
+    s = str(s or ''); o = []
+    m = re.findall(r'(?<![\w/.-])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}(?![\w-])', s)
+    if m:
+        o.append('commit ' + ', '.join(list(dict.fromkeys(m))[:3]))
+    m = re.findall(r'[\w./-]+\.(?:php|js|mjs|cjs|py|yml|yaml|json|md|css|sql|sh|html)(?::|#L| line )\d+', s)
+    if m:
+        o.append('file:line ' + ', '.join(list(dict.fromkeys(m))[:3]))
+    m = re.search(r'\b(?:\d+\s*(?:/|of)\s*\d+\s*(?:checks?\s*)?(?:pass(?:es|ed)?|ok)|pass(?:es|ed)\s*\(?\d+\s*(?:/|of)\s*\d+|(?:all|every) \d+ (?:checks? )?pass(?:es|ed)?|tests? pass(?:es|ed))\b', s, re.I)
+    if m:
+        o.append('a passing test (%s)' % m.group(0))
+    m = re.search(r'\b(?:live[- ]read(?: row)?|release #\d+ (?:is )?Live|byte[- ]check(?:ed)?|the live mirror shows)\b', s, re.I)
+    if m:
+        o.append('a live read (%s)' % m.group(0))
+    return '; '.join(o)
+
+
+def claim_counts(s):
+    """#2061 r2c: (counted, why) for a claim of done: only with evidence and no unproven word."""
+    m = UNPROVEN.search(str(s or ''))
+    if m:
+        return False, 'it says "%s": an unproven claim counts as no claim' % m.group(0)
+    e = evidence(s)
+    return (True, e) if e else (False, 'it cites no commit, file:line on the live mirror, passing test or live-read row')
+
+
+def ticket_result(st, line, tid):
+    """#2061 r2c: one ticket's status from its group's RESULT (status, line): 'already' (a claim of already done with its evidence: the
+    site sends it to the verifier), 'partial' (a step: it stays open, the rest added to its Done when), 'failed' for a claim that isn't
+    counted (no claim: delivered again as usual), else the status as it was. A group's line that speaks of this ticket alone ("#149 was not
+    rebuilt, only recorded as likely fixed") decides for it."""
+    line = str(line or ''); own = ''
+    m = re.search(r'#%d\b([^#]{0,200})' % int(tid), line)
+    if m:
+        own = m.group(1)
+    said = own if own and (ALREADY.search(own) or UNPROVEN.search(own) or re.search(r'\bfixed\b', own, re.I)) else ''
+    if said:
+        ok, why = claim_counts(said)
+        return ('already', why) if ok and (ALREADY.search(said) or re.search(r'\bfixed\b', said, re.I)) else ('failed', 'no claim for #%d: %s' % (int(tid), why))
+    if st == 'refused' and ALREADY.search(line):
+        ok, why = claim_counts(line)
+        return ('already', why) if ok else ('failed', 'no claim: ' + why)
+    if st == 'done' and re.search(r'\bpartial(?:ly)?\b', line, re.I):
+        return 'partial', 'a partial delivery: the rest is added to its Done when'
+    return st, ''
+
+
+def rest_of(line):
+    """#2061 r2c: what a partial delivery left ("b151.zip (partial: the Work queue page's count is still to add)" -> the words after partial)."""
+    m = re.search(r'\bpartial(?:ly)?\b[:;,—-]*\s*(.+?)\)?\s*$', str(line or ''), re.I)
+    return (m.group(1).strip() if m else str(line or '').strip())[:600]
 
 
 def delivered(t):
@@ -568,7 +631,11 @@ def plan_brief(g, key):
           '- Its scope (the site files it touches, app/… or website/…; tools/… for this repository\'s own tooling): python3 tools/page-audit/queue.py plan <id> --scope "<paths>"',
           '- Then: python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): planned — <one line: what you wrote, the decision cited>"',
           '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<exactly what is missing and who decides it>"',
-          '- Already done on live, or no longer wanted: record PM plan (#2035): planned — <the evidence>, and say so; the next triage closes it.',
+          '- FIRST, before writing anything: is it already done on live? Check the live mirror and main. If it is, record (instead of planning it):',
+          '  python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): already done — <the evidence>"',
+          '  The evidence is a commit, a file:line on the live mirror (traverse-3way-sync/…:N), a passing test you ran (its name and N of N), or a',
+          '  live-read row. "Likely", "should", "appears" or anything you did not check is no claim and is not counted (#2061). The site sends a',
+          '  counted claim to the verifier, who proves it on live before the ticket closes. No longer wanted: say so in its plan record.',
           '', 'End with exactly one last line: RESULT: done — <n> planned, <m> asked | RESULT: refused — <why>.']
     return '\n'.join(L)
 
@@ -602,7 +669,8 @@ def deliver_brief(g, key):
           '', '4. When you cannot',
           '- A real gap (a decision not set, a key, money): record one question on the ticket (python3 tools/page-audit/queue.py record %d question --as "$QUEUE_AS" --note "<exactly what is missing and who decides it>") and end with RESULT: question — <it>.' % lead,
           '- A step no agent run can do (it needs a person-attended session: a login, a device, a judgment no decision covers): record it once (python3 tools/page-audit/queue.py record %d decision --role project-manager --as "$QUEUE_AS" --note "PM delivery (#2035) step: route: session, because <why>.") and end with RESULT: question — <it>. The site opens one help request on the ticket (Waiting on a session, the CEO\'s lane), never a new ticket (#2035 r3f).' % lead,
-          '- Already true on live: say where (the release or file) and end with RESULT: refused — already done: <evidence>.',
+          '- Already true on live: end with RESULT: refused — already done: <evidence>, where the evidence is a commit, a file:line on the live mirror, a passing test you ran (its name and N of N) or a live-read row. "Likely", "should", "appears" or anything you did not run is no claim and is not counted (#2061): the ticket is delivered again. A counted claim goes to the verifier, who proves it on live before the ticket closes. In a group, say each ticket\'s own claim as "#N already done: <evidence>".',
+          '- Part of it only: say "partial: <what is left>" in the RESULT line; the ticket stays open with the rest added to its Done when.',
           '', 'End with exactly one last line: RESULT: done — <zip name> | RESULT: question — <the question> | RESULT: refused — <why>.']
     return '\n'.join(L)
 
@@ -650,7 +718,7 @@ def queue_ok(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok'])
+    ap.add_argument('cmd', choices=['batches', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-brief', 'queue-ok', 'ticket-result'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
@@ -763,6 +831,12 @@ def main(argv=None):
         print(plan_brief(json.load(open(a.args[0])), a.key or '')); return 0
     if a.cmd == 'deliver-brief':
         print(deliver_brief(json.load(open(a.args[0])), a.key or '')); return 0
+    if a.cmd == 'ticket-result':
+        st, why = ticket_result(a.args[0], a.args[1], int(a.args[2]))
+        print('status=' + st); print('why=' + why.replace('\n', ' '))
+        if st == 'partial':
+            print('rest=' + rest_of(a.args[1]).replace('\n', ' '))
+        return 0
     if a.cmd == 'queue-ok':
         ok, why = queue_ok(a.args[0])
         print(('queue read: ' if ok else 'queue read unusable: ') + why); return 0 if ok else 1

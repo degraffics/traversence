@@ -322,3 +322,32 @@ def test_queue_ok_direct_read(tmp_path):
     q = json.loads(json.dumps(good)); q['tickets'][0].update(section='building', lane='it-manager', area='Records')
     p.write_text(json.dumps(q)); assert T.main(['batches', str(p), '--out', str(tmp_path / 'b'), '--size', '30']) == 0
     assert json.load(open(str(tmp_path / 'b' / 'b000.json')))['tickets'][0]['id'] == 7
+
+
+def test_verdicts_need_evidence_2061():
+    # #2061 r2c, the cases: #82 (refused "already done" with a passing test), #89 (refused with no evidence, then re-taken), #149 ("likely
+    # fixed" inside a group's done), #151 ("partial")
+    st, why = T.ticket_result('refused', 'already done: the sign-in selector and the staff two-step retry are already in `tools/page-audit/paths.mjs` and `check-kit.mjs`, and `tools/path-checker-tests/staff-in.mjs` passes (4 of 4); only a live run record can confirm it', 82)
+    assert st == 'already' and '4 of 4' in why
+    st, why = T.ticket_result('refused', 'already done: `tools/page-audit/paths.mjs` already has the paths this ticket asks for.', 89)
+    assert st == 'failed' and 'no claim' in why
+    line149 = 'wq722-pageless.zip (#722 built and sent; #280 was already built in 4d919b2bb; #149 was not rebuilt, only recorded as likely fixed)'
+    assert T.ticket_result('done', line149, 149)[0] == 'failed' and 'no claim for #149' in T.ticket_result('done', line149, 149)[1]
+    assert T.ticket_result('done', line149, 280) == ('already', 'commit 4d919b2bb')
+    assert T.ticket_result('done', line149, 722) == ('done', '')
+    st, why = T.ticket_result('done', "b151.zip (partial: the Work queue page's count is still to add)", 151)
+    assert st == 'partial' and T.rest_of("b151.zip (partial: the Work queue page's count is still to add)") == "the Work queue page's count is still to add"
+    assert T.ticket_result('refused', 'already done: it should be fixed by release #640 Live', 7)[0] == 'failed'   # "should be": unproven
+    assert T.ticket_result('refused', 'already done: app/lib/X.php:120 sets it (the live mirror shows it)', 7)[0] == 'already'
+    assert T.ticket_result('refused', 'out of scope', 7) == ('refused', '')
+    # a counted claim is delivered (the verifier's), never re-taken; an unproven one is taken again
+    h = lambda end: {'id': 82, 'stage_key': 'building', 'history': [['t', 'pm', 'Task #82 · PM delivery (#2035): pm-run 1 delivers it now'], ['t', 'b', 'Task #82 · ' + end]]}
+    assert T.delivery(h('PM delivery run 1: already · a passing test (4 of 4) · already done …'))[0] == 'delivered'
+    assert T.delivery(h('PM delivery run 1: failed · no claim: it cites no commit … · already done …'))[0] == 'again'
+    # a triage "done" verdict that says "likely" is refused by its check
+    b = {'tickets': [{'id': 5}]}
+    assert any('unproven' in p for p in T.problems(b, {'tickets': [{'id': 5, 'verdict': 'done', 'why': 'likely fixed', 'evidence': 'release #600'}]}))
+    assert not T.problems(b, {'tickets': [{'id': 5, 'verdict': 'done', 'why': 'live', 'evidence': 'release #600 Live'}]})
+    # the briefs say the rule
+    g = {'group': 'g', 'priority': 'P2', 'team': ['builder', 'verifier'], 'tickets': [{'id': 82, 'title': 't', 'verdict': {}}]}
+    assert 'no claim' in T.deliver_brief(g, '1') and 'partial:' in T.deliver_brief(g, '1') and 'already done —' in T.plan_brief(g, '1')
