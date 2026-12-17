@@ -1,49 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50009913683, plan 000)",
-   "id": 3,
-   "goal": "Staff who acknowledge an alarm see 'Seen by <name>, <time>' as its state line with an Undo, on every alarm kind (whole-workflow trips included), so a mistaken acknowledgement can be taken back (decisions/0171 \u00a77, R23)",
-   "n": 15353,
-   "at": "2026-12-17T08:27:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50009913683, plan 000)",
-   "id": 3,
-   "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "n": 15354,
-   "at": "2026-12-17T08:27:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50009913683, plan 000)",
-   "id": 3,
-   "scope": "app/admin/control-console.php app/admin/module-cards.php app/lib/Pulse.php app/lib/ControlAlarms.php website/admin/api.php",
-   "n": 15355,
-   "at": "2026-12-17T08:27:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50009913683, plan 000)",
-   "id": 3,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written; gap found on the live mirror: control-console.php:678 drops the Undo button when ControlAlarms::wholeWorkflowTrip($a) (ack'd), while api.php:232-235 unack and ControlAlarms::unack (line 727) already work for any id; build = show Undo for whole-workflow trips too and put 'Seen by <name>, <time>' (as ControlAlarms.php:1012) in the state line; decisions/0171 \u00a77, R23",
-    "role": "project-manager"
-   },
-   "n": 15356,
-   "at": "2026-12-17T08:27:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50009913683, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50009913683 plan 000 (#3): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
-    "role": ""
-   },
-   "n": 15357,
-   "at": "2026-12-17T08:27:47Z"
-  },
-  {
    "session": "Builder (pm-run 50009913683, group 000)",
    "id": 14,
    "release": "order-m2b-resume.zip",
@@ -18595,7 +18552,18 @@
    },
    "n": 17097,
    "at": "2026-12-17T14:27:37Z"
+  },
+  {
+   "session": "PM task call (727-261217142348)",
+   "id": 727,
+   "record": {
+    "kind": "start",
+    "body": "verify: run card-rental-paths and oversell tests against live mirror",
+    "role": "PM task call"
+   },
+   "n": 17098,
+   "at": "2026-12-17T14:28:38Z"
   }
  ],
- "last_n": 17095
+ "last_n": 17098
 }
