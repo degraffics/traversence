@@ -4,17 +4,6 @@
    "session": "PM task call (1126-261217134535)",
    "id": 1126,
    "record": {
-    "kind": "start",
-    "body": "verify call",
-    "role": "PM task call"
-   },
-   "n": 16935,
-   "at": "2026-12-17T13:59:17Z"
-  },
-  {
-   "session": "PM task call (1126-261217134535)",
-   "id": 1126,
-   "record": {
     "kind": "result",
     "body": "RESULT: unread. live-read/ has the Control Board, Alarms, Scheduled tasks, Thresholds and Switches pages (verify-*), plus the dw-* pages for decisions, market items and local claims. None of these is Operations (r4: spend, balance, daily trends, expected times, breach trips) or an r5 live behaviour page, so those parts are not shown. The chain test 'flow r1'-'flow r5' and the flow r3 migration case could not run here: the mirror has no migrations/ folder (traverse-3way-sync/sync-app/migrations missing). Seen: prompt caching code exists in the mirror (sync-app/lib/AiClient.php, BatchRun.php reference cache_read_input_tokens); ticket.json lists releases 589-594 live and byte-checked (guard-rail work), none of them the r1-r5 items.",
     "role": "PM task call"
@@ -12298,7 +12287,18 @@
    },
    "n": 18075,
    "at": "2026-12-17T19:59:17Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50144341469)",
+   "id": 842,
+   "record": {
+    "kind": "decision",
+    "body": "PM hold (#2067): not taken now: app/lib/Thresholds.php held by session_01CXLi5gktChW7eYsFnNsyX5 for #2033: session_01CXLi5gktChW7eYsFnNsyX5 holds it until 2026-12-17T23:54:12Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
+    "role": "project-manager"
+   },
+   "n": 18076,
+   "at": "2026-12-17T19:59:19Z"
   }
  ],
- "last_n": 18068
+ "last_n": 18076
 }
