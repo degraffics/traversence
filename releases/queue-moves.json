@@ -1,40 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (637-261217133032)",
-   "id": 637,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 16542,
-   "at": "2026-12-17T13:34:32Z"
-  },
-  {
-   "session": "PM task call (194-261217133023)",
-   "id": 194,
-   "record": {
-    "kind": "result",
-    "body": "answered #30342: waits on approval-matrix-3 Live; no replan",
-    "role": "PM task call"
-   },
-   "n": 16543,
-   "at": "2026-12-17T13:34:33Z"
-  },
-  {
-   "session": "PM task call (628-261217133031)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: replan (rescope), do not close or re-take as-is. Already set: the R5 link question (Jason 2026-12-10, #628 move 1990 (3): agents process any ticket under their role; no queue filter limits it). ADR check: the plan step is built and live (sync-app/lib/DraftCheck.php setPlan/mayPlan/askCollect; queue.py plan --scope/--brief; decisions/0182 \u00a72.1-2.2). The earlier verify (call 628-261217110419, moves 15879/15881) failed only on (a) planstep_test.php, whose 4 failing checks expect workers/x.py to be refused, while a later ruling (#1136, tools-only plan; tools/pipeline-repairs-tests/tools-only.php, see the comment at planstep_test.php:78) accepts tools/ and .github/ files as a tools-only plan, and test-schema 'batch_id'/'name' columns are missing; and (b) the 'Plan set' records on #370/#372/#373/#374, which appear only after the next DraftCheck draftBatch run and the PM's collect call (askCollect), not yet seen. Replan: Done when is narrowed to (1) planstep_test.php updated to #1136's rule and its test schema, passing; (2) 'Plan set: \u2026' on #370, #372, #373, #374 after the collect call; the code already delivered is not rebuilt. It waits on the event 'next DraftCheck draftBatch run and its collect task call' (a watched condition); the Project Manager re-takes it for the test fix (tools/batch-tests/ only) and moves its stage on evidence (R0). Nothing here needs a Founder ruling; no money involved (R29).",
-    "role": "PM task call"
-   },
-   "n": 16544,
-   "at": "2026-12-17T13:34:35Z"
-  },
-  {
    "session": "PM task call (628-261217133031)",
    "id": 628,
    "record": {
@@ -14985,7 +14951,18 @@
    "session": "Batch (msgbatch_0174mXi5R114PSzUMSxy6UPo)",
    "n": 17920,
    "at": "2026-12-17T19:34:32Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50139549480)",
+   "id": 2126,
+   "record": {
+    "kind": "decision",
+    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php held by session_01CXLi5hv68DDaGbRKDsFjF6 for #2067: its release wq2067-r6.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
+    "role": "project-manager"
+   },
+   "n": 17921,
+   "at": "2026-12-17T19:34:37Z"
   }
  ],
- "last_n": 17920
+ "last_n": 17921
 }
