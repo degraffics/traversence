@@ -1,35 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50051545528, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50051545528 plan 000 (#1193): done \u00b7 0 planned, 1 asked \u00b7 cost $0.12",
-    "role": ""
-   },
-   "n": 16168,
-   "at": "2026-12-17T12:22:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50051545528)",
-   "id": 691,
-   "stage": "building",
-   "n": 16169,
-   "at": "2026-12-17T12:23:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50051545528)",
-   "id": 691,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50051545528 delivers it now, group \"launch data\", P2, team: builder, verifier; with #691. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 16170,
-   "at": "2026-12-17T12:23:06Z"
-  },
-  {
    "session": "Builder (pm-run 50051545528, group 000)",
    "id": 691,
    "record": {
@@ -15160,7 +15131,18 @@
    },
    "n": 17560,
    "at": "2026-12-17T18:22:36Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50125283207)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50125283207 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 17561,
+   "at": "2026-12-17T18:23:32Z"
   }
  ],
- "last_n": 17560
+ "last_n": 17561
 }
