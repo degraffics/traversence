@@ -2,50 +2,6 @@
  "moves": [
   {
    "session": "Builder 2067 r2j",
-   "id": 43,
-   "correct": {
-    "match": "Operations usage and Ledger pages weren't read",
-    "type": "verify-unread",
-    "by": "the live read (#2067 r2j)"
-   },
-   "n": 16673,
-   "at": "2026-12-17T13:43:38Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 48,
-   "correct": {
-    "match": "was not rendered or read in live-read",
-    "type": "verify-unread",
-    "by": "the live read (#2067 r2j)"
-   },
-   "n": 16674,
-   "at": "2026-12-17T13:43:40Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 139,
-   "correct": {
-    "match": "the kit page was not in the live read",
-    "type": "verify-unread",
-    "by": "the live read (#2067 r2j)"
-   },
-   "n": 16675,
-   "at": "2026-12-17T13:43:43Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 1010,
-   "correct": {
-    "match": "isn't shown in live-read/, so the Done when's live part is unconfirmed",
-    "type": "verify-unread",
-    "by": "the live read (#2067 r2j)"
-   },
-   "n": 16676,
-   "at": "2026-12-17T13:43:46Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
    "id": 685,
    "correct": {
     "match": "the advocates member sign-in check, the \"replaces\" link and a byte-check line are not shown",
@@ -14051,7 +14007,18 @@
    "note": "r6b (blueprint stage A, 0183 note 2026-12-17): the next release on #2067's plan, verifier-readable Done when at the Plan gate, event waits, re-take verify answers",
    "n": 17969,
    "at": "2026-12-17T19:43:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jGuJ3ADcJjtRM9o92)",
+   "id": 2110,
+   "record": {
+    "kind": "decision",
+    "body": "No run-now path for team_audit_tick on staging (read in traverse-3way-sync 6ce7e60). (1) Scheduler (app/lib/Scheduler.php) and its page (sections.php, config/scheduler) only add, change or remove cron lines: no Run now. (2) Dispatcher::wake() returns for heavy jobs (Dispatcher.php:164), and team_audit_tick is heavy (CLASS_OF, line 62). (3) 0183 note 6's run-at-once path, TaskCall::jobWait, runs a heavy job only through a scoped stand-in, and Dispatcher::STAND_IN (line 79) has only staging_night_tick => staging_scope_tick; team_audit_tick has none, so jobWait records it 'Delayed on a named event'. (4) Staging's token APIs (staging-updates.php: migrations; stg-probe.php: read only) run no job. (5) The only presses are on staging's /admin/config/team (Run a test ticket per role; Run the audit now runs TeamRunner::audit, not TeamVet::runAll), which need the Founder level (tools.php:2485). So the job can't be run now without a Founder press or a release. Its next run: staging's Heavy window, 1-5 am Arizona (08:00-12:00 UTC 2026-12-18). Its results (team_settings vet:*) are written on staging and reach live only at the next Publish (team_audit_tick.php: 'staging's queue rows are carried to live at Publish'); live-read reads live only. Suggest a change to 0183 note 6's machinery: Dispatcher::STAND_IN gets team_audit_tick => a routine stand-in (e.g. team_vet_tick running TeamVet::runAll only), so a Confirm runs it at once. Left for the CEO to ticket (ADR manager check first, R3).",
+    "role": "Verifier (session)"
+   },
+   "n": 17970,
+   "at": "2026-12-17T19:43:48Z"
   }
  ],
- "last_n": 17969
+ "last_n": 17970
 }
