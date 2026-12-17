@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49854467975)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run waits for capacity (#2035): mode deliver, run 49854467975: the site gave no claude_capacity (health.php), so the run cannot check capacity. The site starts it again on the event that frees capacity (DecidingPm::resume).",
-    "role": ""
-   },
-   "n": 13870,
-   "at": "2026-12-16T17:07:54Z"
-  },
-  {
    "session": "Project Manager (pm-run 49856624207)",
    "id": 2035,
    "record": {
@@ -3964,7 +3953,18 @@
    "stage": "building",
    "n": 14269,
    "at": "2026-12-17T02:11:18Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49956065218)",
+   "id": 99,
+   "record": {
+    "kind": "decision",
+    "body": "PM delivery (#2035): pm-run 49956065218 delivers it now, group \"guides\", P2, team: builder, verifier; with #99. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
+    "role": "project-manager"
+   },
+   "n": 14270,
+   "at": "2026-12-17T02:11:20Z"
   }
  ],
- "last_n": 14269
+ "last_n": 14270
 }
