@@ -1,121 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50038137299)",
-   "id": 187,
-   "stage": "building",
-   "n": 15865,
-   "at": "2026-12-17T11:06:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299)",
-   "id": 187,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50038137299 delivers it now, group \"ADR and rules\", P3, team: builder, design, verifier; with #187. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 15866,
-   "at": "2026-12-17T11:06:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 890,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 DraftCheck::RULES 'R14 staging' and the unclassed-table check (traverse-3way-sync/sync-app/lib/DraftCheck.php:95, :626-635) return the draft to questions/stale; ran php tools/batch-tests/draftcheck_test.php against the live mirror's lib: 157 passed, 1 failed (an unrelated assertion on 'no draft with no site file'); the #890 asserts (tools/batch-tests/draftcheck_test.php:254-262: unclassed table \u2192 questions, register in scope \u2192 stale) all passed; Corrections type draft-staging-tables names it (Corrections.php:50).",
-    "role": "project-manager"
-   },
-   "n": 15867,
-   "at": "2026-12-17T11:07:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1206,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 TaskCall::start reads the claims before an apply call starts (traverse-3way-sync/sync-app/lib/TaskCall.php:1089 calls claims() and held(); held() at :1232); ran php tools/pm-task/task-call-test.php on the live TaskCall.php: 48 ok, 0 FAIL, including the held: cases (another release's claim holds the apply, own claim and unreadable claims don't) and 'machinery: files held by another release'; Corrections type apply-send-blocked names it (Corrections.php:53).",
-    "role": "project-manager"
-   },
-   "n": 15868,
-   "at": "2026-12-17T11:07:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1207,
-   "goal": "Task calls that come back with no outcome are caught by the system and restarted once, so the Release & QA lead isn't asked each time",
-   "n": 15869,
-   "at": "2026-12-17T11:07:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1207,
-   "done_when": "pipeline-repairs-lost-call-test passes (tools/pipeline-repairs-tests/lost-call.php: a call with no outcome past its kind's minutes plus QueueDispatch::CADENCE_MIN is marked call-lost, not counted against the ticket, its kind restarted once, a second in a row goes to a help request); /admin/queue/corrections shows 'A task call came back with no outcome'",
-   "n": 15870,
-   "at": "2026-12-17T11:07:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1207,
-   "scope": "app/lib/QueueDispatch.php, app/lib/TaskCall.php, app/lib/Corrections.php",
-   "n": 15871,
-   "at": "2026-12-17T11:07:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1208,
-   "goal": "A verify call whose live read can't reach the site retries and isn't counted against the ticket, so tickets don't fail for the site's outage",
-   "n": 15872,
-   "at": "2026-12-17T11:07:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1208,
-   "done_when": "site-unreachable-retry-test passes (tools/pm-task/test_outcome.py: a live read that can't reach the site is retried 3 times with waits, posts the site-unreachable machinery type and doesn't count as a failure; TaskCall::outcome calls the verify again up to TaskCall::MAX_FAILS)",
-   "n": 15873,
-   "at": "2026-12-17T11:07:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1208,
-   "scope": "tools/pm-task/outcome.py, tools/page-audit/live-read.mjs",
-   "n": 15874,
-   "at": "2026-12-17T11:07:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1207,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (lost-call test, tools/pipeline-repairs-tests/lost-call.php) and scope written; the check lives in QueueDispatch::lostCalls and TaskCall::onLost/outcome (Corrections 'call-lost'), cited from decisions of #1136 pipeline map S4; the builder confirms the Corrections page path in app/admin/manifests.php",
-    "role": "project-manager"
-   },
-   "n": 15875,
-   "at": "2026-12-17T11:07:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 1208,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (retry test in tools/pm-task/test_outcome.py) and scope written; the check lives in outcome.py and TaskCall::outcome (Corrections 'site-unreachable', #628, G15)",
-    "role": "project-manager"
-   },
-   "n": 15876,
-   "at": "2026-12-17T11:07:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50038137299, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50038137299 plan 000 (#890, #1206, #1207, #1208): done \u00b7 2 planned, 0 asked (#890 and #1206 recorded already done; #1207 and #1208 planned) \u00b7 cost $0.23",
-    "role": ""
-   },
-   "n": 15877,
-   "at": "2026-12-17T11:07:55Z"
-  },
-  {
    "session": "PM task call (628-261217110419)",
    "id": 628,
    "record": {
@@ -14966,7 +14851,15 @@
    },
    "n": 17251,
    "at": "2026-12-17T17:06:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
+   "id": 2090,
+   "take": true,
+   "note": "rework: two Report lines (the CEO, 17:03 UTC)",
+   "n": 17252,
+   "at": "2026-12-17T17:08:04Z"
   }
  ],
- "last_n": 17251
+ "last_n": 17252
 }
