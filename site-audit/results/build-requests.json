@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T10:15:48.277Z",
+ "at": "2026-12-17T10:25:45.704Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -189,14 +189,6 @@
    "id": 85,
    "what": "Contrast and focus (C.6)",
    "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T10:15:02Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 107,
-   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
-   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T10:15:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -2864,7 +2856,7 @@
    "why": "Production access is granted, only SES_MODE=mock stops sending, Jason's call to switch",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 B.5 · decisions/0181 note (SES)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "release-106-mail-ses-dmarc.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -2928,14 +2920,13 @@
    "tier": null,
    "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
    "done_when": "A capacity run on staging (50 visitors at once, read-only, signed out, key pages) is recorded in site-audit/results/capacity.json with median and p95 TTFB, errors and the date; target (a suggestion to 0181 gate 4, Tier 4 to confirm): median TTFB under 500 ms with no errors; the Frontier busy-hours pacing (indexer_busy_* in Thresholds.php) shows in the W0 run during the test window",
-   "session": "",
+   "session": "PM task call (107-261217102352)",
    "returned": "",
    "help": [
-    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 107-261213013026 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4).",
-    "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the capacity run itself needs staging's address and viewing password (CHECK_ACCOUNTS) and a live-site action on Jason's call; this build has the tool (tools/page-audit/capacity-test.mjs, tested against a local server) but not site-audit/results/capacity.json. A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+    "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the capacity run itself needs the staging address and viewing password (CHECK_ACCOUNTS), which a build session lacks; capacity-test.mjs is built and tested (test_capacity.mjs) on branch pm-task-107, W0 busy pacing already exists (Frontier::settings, indexer_busy_*), so capacity.json only needs one run of 'node tools/page-audit/capacity-test.mjs' with staging in CHECK_ACCOUNTS. A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6137,7 +6128,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "done_when": "A gateway refund sets the order to refunded; its tickets are refused at check-in; its downloads stop; re-checks of KindCheckout.php:273 and :289 and MarketCheckout.php:518,574,810 find the defects gone",
+   "done_when": "A full Stripe (charge.refunded) or Square (refund) webhook on a paid test order sets market_orders.status to refunded, once, a retried event changing nothing; KindCheckout::checkIn on that order's ticket returns 'isn't paid (refunded)'; market/download.php?t=<token> for that order shows 'This order isn't paid.'; a partly refunded order stays paid; re-checks of KindCheckout.php:273 and :289 and MarketCheckout.php:518,574,810 find the defects gone",
    "session": "",
    "returned": "",
    "help": [],
@@ -6613,7 +6604,7 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
-   "done_when": "The team_runner switch state, read from the site, is visible on the Work queue or health. A test ticket completes PM gate, Tier 4 verdict, publish and sync, with each step recorded on it.",
+   "done_when": "The Work queue page on live shows the team_runner switch state (On/Off, read from Switches) in a visible line; a test ticket flagged 'the chain test (staging)' on staging shows chain:pm-gate, chain:tier4-verdict, chain:publish and chain:sync records each with role and time on the ticket thread; the chain test status reads 'passed' only when all four records exist, else 'waiting' at the first missing step",
    "session": "",
    "returned": "",
    "help": [
@@ -12323,6 +12314,42 @@
    "design_due": [],
    "offered_utc": "2026-12-17T09:30:02Z",
    "late": false
+  },
+  {
+   "id": 2076,
+   "at_utc": "2026-12-17T10:25:18Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #674 (Mail: SES_MODE in the Service register, DMARC to quarantine) withdrew itself: send its fixed build",
+   "what": "Release #674 (Mail: SES_MODE in the Service register, DMARC to quarantine) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its Done when isn't met on staging: The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page (/admin/config/register, phone); The Service register's Amazon SES card shows SES_MODE and its current mode: \"SES_MODE\" isn't on the page  Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2076 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12896,10 +12923,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14250,
+   "agent": 14263,
    "escalation": 122,
    "substitution": 553,
-   "person": 1432,
+   "person": 1450,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13010,10 +13037,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 941,
+    "agent": 954,
     "escalation": 13,
     "substitution": 11,
-    "person": 794,
+    "person": 812,
     "governance": 15
    }
   ],
@@ -13031,12 +13058,12 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 172,
+    "person": 174,
     "governance": 22
    },
    {
     "role": "Chief Financial Officer",
-    "agent": 15,
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13087,7 +13114,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 361,
+    "person": 368,
     "governance": 17
    },
    {
@@ -13124,10 +13151,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12480,
+    "agent": 12490,
     "escalation": 54,
     "substitution": 364,
-    "person": 576,
+    "person": 579,
     "governance": 92
    },
    {
@@ -13135,7 +13162,7 @@
     "agent": 0,
     "escalation": 22,
     "substitution": 68,
-    "person": 154,
+    "person": 160,
     "governance": 24
    },
    {
@@ -13196,7 +13223,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 202,
+    "agent": 204,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13937,13 +13964,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 93,
+    "person": 95,
     "governance": 1
    },
    {
     "day": "2026-12-17",
     "role": "Chief Financial Officer",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13982,7 +14009,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 307,
+    "person": 314,
     "governance": 7
    },
    {
@@ -14006,10 +14033,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 683,
+    "agent": 693,
     "escalation": 2,
     "substitution": 9,
-    "person": 242,
+    "person": 245,
     "governance": 5
    },
    {
@@ -14018,7 +14045,7 @@
     "agent": 0,
     "escalation": 3,
     "substitution": 0,
-    "person": 74,
+    "person": 80,
     "governance": 2
    },
    {
@@ -14069,7 +14096,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 181,
+    "agent": 183,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
