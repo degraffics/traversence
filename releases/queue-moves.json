@@ -14872,6 +14872,17 @@
    },
    "n": 18615,
    "at": "2026-12-17T22:44:14Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
+   "id": 2033,
+   "record": {
+    "kind": "result",
+    "body": "Release batch-limit-2033-r3.zip (#731, PR https://github.com/degraffics/traversence/pull/2591, main 8f42ed3) went live 2026-12-17 22:42:21 UTC. Sync 2ff11ff (22:44 UTC) byte-matches all 7 files. On the mirror, batch_feeder_test.php passes 21/21. Built: (1) BatchFeeder: while the promotional balance is above 0, scope calls (the ADR check) and approve calls go by the Batch lane first (TaskCall), and so do drafts of ready Building tickets, with no fast lane, so the site's AI pool is never drawn (TeamRunner). (2) A batch's end feeds the next submit (BatchRun::tick), with at most 3 out; the drain is the backstop; there is no timer. (3) At $0 it says one hold line on #2033. (4) health.php's claude_capacity.batch_first routes pm-run's triage and plan to the Batch lane (triage.py, pm-run.yml). FAQ 0890 updated. Not in r3: verify stays a session step because it needs live reads. Hand-off: handoffs/2033-batch-limit.md (r3).",
+    "role": ""
+   },
+   "n": 18616,
+   "at": "2026-12-17T22:44:33Z"
   }
  ],
  "last_n": 18374
