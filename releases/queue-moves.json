@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jtiahr1N65ifMy22u)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Release #612 (guard-as-state-2035-r3b3.zip): #610's table block is resolved. It was withdrawn on a new one: '406 /api/stg-csp.php' on the Work queue page after the change. The fast path reused #610's before look, which was taken before the look waited for lazy rows (PR #2374), so before and after were read differently: the CSP report fires only once the page has fully loaded, on staging only, and this release outputs no HTML. Next: once #613 (payments-oversell-once.zip, which also carries faq.md) is live and synced, rebuild faq.md on the new copy and send it again, with a fresh before look on the same footing.",
-    "role": ""
-   },
-   "n": 13966,
-   "at": "2026-12-16T18:35:34Z"
-  },
-  {
    "session": "PM task call (252-261216183504)",
    "id": 252,
    "record": {
@@ -4003,7 +3992,18 @@
    "stage": "building",
    "n": 14365,
    "at": "2026-12-17T03:04:47Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49963665873)",
+   "id": 153,
+   "record": {
+    "kind": "decision",
+    "body": "PM delivery (#2035): pm-run 49963665873 delivers it now, group \"Pre-flight and scheduler\", P2, team: builder, verifier; with #153. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
+    "role": "project-manager"
+   },
+   "n": 14366,
+   "at": "2026-12-17T03:04:49Z"
   }
  ],
- "last_n": 14365
+ "last_n": 14366
 }
