@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:15:33.627Z",
+ "at": "2026-12-17T13:17:00.589Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5810,7 +5810,7 @@
    "owner": "system · System Architect",
    "release": "t720-credit-tax.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "Task #720: Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Arizona TPT is collected and reversed correctly on orders, refunds and credits, and unused credits are tracked for unclaimed-property reporting, protecting Traversence's Arizona tax duty (Launch Checklist F.6; decisions/0178 note 2026-12-02 §2, 0098)\nIn scope: app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/\nDone when: Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources\nDecisions: 0095 QR codes as a paid service, sold through QuickBooks; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance",
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
@@ -12091,7 +12091,7 @@
    "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "report-2090-2.zip",
+   "release": "report-2090-3.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -12878,10 +12878,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14591,
+   "agent": 14600,
    "escalation": 128,
-   "substitution": 572,
-   "person": 1887,
+   "substitution": 573,
+   "person": 1890,
    "governance": 179
   },
   "agent_share": 0.954,
@@ -12992,10 +12992,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1282,
+    "agent": 1291,
     "escalation": 19,
-    "substitution": 30,
-    "person": 1249,
+    "substitution": 31,
+    "person": 1252,
     "governance": 23
    }
   ],
@@ -13069,7 +13069,7 @@
     "agent": 0,
     "escalation": 12,
     "substitution": 22,
-    "person": 532,
+    "person": 534,
     "governance": 19
    },
    {
@@ -13106,9 +13106,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12741,
+    "agent": 12749,
     "escalation": 57,
-    "substitution": 376,
+    "substitution": 377,
     "person": 679,
     "governance": 95
    },
@@ -13117,7 +13117,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 71,
-    "person": 250,
+    "person": 251,
     "governance": 24
    },
    {
@@ -13178,7 +13178,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 268,
+    "agent": 269,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13964,7 +13964,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 0,
-    "person": 478,
+    "person": 480,
     "governance": 9
    },
    {
@@ -13988,9 +13988,9 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 944,
+    "agent": 952,
     "escalation": 5,
-    "substitution": 21,
+    "substitution": 22,
     "person": 345,
     "governance": 8
    },
@@ -14000,7 +14000,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 3,
-    "person": 170,
+    "person": 171,
     "governance": 2
    },
    {
@@ -14051,7 +14051,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 247,
+    "agent": 248,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14077,6 +14077,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2090,
+    "at_utc": "2026-12-17T13:16:27Z",
+    "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 135,
     "at_utc": "2026-12-17T13:14:35Z",
@@ -14242,13 +14249,6 @@
     "ticket": 2067,
     "at_utc": "2026-12-17T06:57:20Z",
     "who": "Session (session_01CXLi5jpsuSEaGEMEhoZeaQ)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2067,
-    "at_utc": "2026-12-17T06:30:52Z",
-    "who": "Builder (session_01CXLi5k7MbkSyR1LYgzReBc)",
     "step": "decision",
     "role": "Project Manager"
    }
