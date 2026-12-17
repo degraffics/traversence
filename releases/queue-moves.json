@@ -1,157 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (153-261217033013)",
-   "id": 153,
-   "record": {
-    "kind": "result",
-    "body": "Release #643 live 2026-12-17 03:16 UTC, byte-checked (live-read/ticket.json). Mirror lib/Preflight.php:1778-1790 reports the Nov 29 stall cause (web request ended, run Interrupted, nightly tick skipped while one waited) and the tick now continues/skips/cancels by itself; interrupted state offers Continue/Cancel (Preflight.php:442-506). Scheduled tasks page shows Pre-flight job last ran 2 min ago (verify-scheduler-1280.txt:430). NOT SHOWN: the nightly run finishing 193 of 193 \u2014 no Pre-flight page is in live-read/; needs the next 2 am Arizona run (09:00 UTC 2026-12-17; now 03:34 UTC).",
-    "role": "PM task call"
-   },
-   "n": 14492,
-   "at": "2026-12-17T03:34:21Z"
-  },
-  {
-   "session": "PM task call (153-261217033013)",
-   "id": 153,
-   "record": {
-    "kind": "end",
-    "body": "verify: partial, awaiting nightly run",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14493,
-   "at": "2026-12-17T03:34:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479)",
-   "id": 160,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended question with no release, so pm-run 49968482479 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 14494,
-   "at": "2026-12-17T03:34:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479)",
-   "id": 160,
-   "stage": "building",
-   "n": 14495,
-   "at": "2026-12-17T03:34:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479)",
-   "id": 160,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49968482479 delivers it now, group \"agents\", P2, team: builder, verifier; with #160. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14496,
-   "at": "2026-12-17T03:34:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479, plan 000)",
-   "id": 107,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 49968482479 plans its scope and Done when (with #107).",
-    "role": "project-manager"
-   },
-   "n": 14497,
-   "at": "2026-12-17T03:34:34Z"
-  },
-  {
-   "session": "PM task call (161-261217033043)",
-   "id": 161,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 14498,
-   "at": "2026-12-17T03:34:55Z"
-  },
-  {
-   "session": "PM task call (151-261217033012)",
-   "id": 151,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 151-261217033012: failed \u00b7 release #641 is Live and byte-checked, but the live-read pages don't show the PM taking tickets, ready_to_run, a task call or the Work queue's untaken count (cost $0.14) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49968150066",
-    "role": "PM task call"
-   },
-   "n": 14499,
-   "at": "2026-12-17T03:35:02Z"
-  },
-  {
-   "session": "PM task call (161-261217033043)",
-   "id": 161,
-   "record": {
-    "kind": "result",
-    "body": "Live r161 (#645, 03:28Z, byte-checked). Mirror sync-storage/terms.php: standard-order section at #fix-credit-refund (scope, all sales final, eligibility, remedies, refunds, deposits), anchors what-is-a-fix, shipping-delays, client-orders present; 12 months credits; deposit non-refundable once work order scheduled for production; Last updated Dec 17, 2026; no [date of publishing]; no counsel flag in the section. FAQ file says 12 months, no 90 days. Orders::CREDIT_DAYS=365; creditUntil() shown in the credit email (Orders.php:179). NOT MET: cancel window (Orders::cancelRecordBlock, Orders.php:815-833) still keys on a work order sent to the vendor, no production-scheduled moment anywhere in sync-app/lib. Live pages themselves not in live-read/ (only admin pages).",
-    "role": "PM task call"
-   },
-   "n": 14500,
-   "at": "2026-12-17T03:35:10Z"
-  },
-  {
-   "session": "PM task call (161-261217033043)",
-   "id": 161,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail on cancel-window part",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14501,
-   "at": "2026-12-17T03:35:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479, plan 000)",
-   "id": 107,
-   "goal": "Launch's Safety gate and Brief D's hosting call (#135) rest on a measured number: how many visitors the server serves at once on staging, with W0 paced in busy hours so visitors come first.",
-   "n": 14502,
-   "at": "2026-12-17T03:35:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479, plan 000)",
-   "id": 107,
-   "done_when": "A capacity run on staging (50 visitors at once, read-only, signed out, key pages) is recorded in site-audit/results/capacity.json with median and p95 TTFB, errors and the date; target (a suggestion to 0181 gate 4, Tier 4 to confirm): median TTFB under 500 ms with no errors; the Frontier busy-hours pacing (indexer_busy_* in Thresholds.php) shows in the W0 run during the test window",
-   "n": 14503,
-   "at": "2026-12-17T03:35:15Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479, plan 000)",
-   "id": 107,
-   "scope": "tools/page-audit/capacity-test.mjs, site-audit/results/capacity.json, app/lib/crawler/Frontier.php, app/lib/Thresholds.php, website/api/crawl/index.php",
-   "n": 14504,
-   "at": "2026-12-17T03:35:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479, plan 000)",
-   "id": 107,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 busy-hours pacing already exists (Thresholds.php indexer_busy_* l.79-82, Frontier.php l.86-91, defaults marked Tier 4 to confirm); the missing piece is the concurrent test (load-check.mjs is one-at-a-time) so a new capacity-test.mjs records numbers; target 50 at once / median TTFB <500 ms is a Suggest a change to 0181 gate 4, for Tier 4 to decide; cites 0181 \u00a71 gate 4, 0165",
-    "role": "project-manager"
-   },
-   "n": 14505,
-   "at": "2026-12-17T03:35:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49968482479, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49968482479 plan 000 (#107): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
-    "role": ""
-   },
-   "n": 14506,
-   "at": "2026-12-17T03:35:21Z"
-  },
-  {
    "session": "Builder (pm-run 49968482479, group 000)",
    "id": 160,
    "record": {
@@ -10958,7 +10807,18 @@
    },
    "n": 15556,
    "at": "2026-12-17T09:34:19Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50021975905)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50021975905 routes (#2035), mode triage: triage: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (reading tickets and the decisions they cite, one verdict each)",
+    "role": ""
+   },
+   "n": 15557,
+   "at": "2026-12-17T09:35:30Z"
   }
  ],
- "last_n": 15556
+ "last_n": 15557
 }
