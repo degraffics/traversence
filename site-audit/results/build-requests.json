@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T09:03:11.507Z",
+ "at": "2026-12-17T09:09:58.522Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2040,7 +2040,8 @@
    "session": "",
    "returned": "Returned to the queue Dec 17, 07:48 UTC: PM task call (43-261217074705) was silent on it.",
    "help": [
-    "Help request: task call 43-261211160503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 43-261211160503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 43-261217090348 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "accounting-manager",
    "ready": false,
@@ -6129,39 +6130,6 @@
    "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "2026-12-17T09:00:03Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 728,
-   "at_utc": "2026-12-10T08:26:48Z",
-   "gauge": "area:gate-money",
-   "build": "",
-   "item": "AI credits and spend caps hold on a database error and under parallel asks",
-   "what": "AI credits and spend caps hold on a database error and under parallel asks",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #327, #405, #406.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
-   "release": "ai-caps-43-728.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 4,
-   "build_brief": "Answers draft r1's M25 question: CFO #8894 decided it (shared credits stay; backstop not summed per owner); no person needed.\nAiCredits::count: throw on DB error (no silent 0); pots/state catch it and return next=null, why='error' (M09/M10 refuse); state's month-spend read fails closed (spent=INF) instead of 0.\nAiCredits::state: backstop cover = half of the DISTINCT pots' plan cents counted once (never summed per owner of a shared business); spend checked against that cover per CFO #8894.\nAiCredits::reserve (new, beside state): under GET_LOCK('aicr:'.pot) re-read state, insert a status='working' ai_jobs row charged_to the pot, return its id or the refusal (M11); release (new) deletes an unused reservation; count includes status IN (done,working).\nAiClient::record: take an optional reserved id and settle that row by UPDATE (cost, status) instead of INSERT; AiClient::monthUsd/overCap: on DB error return refuse (INF / true), not 0/false.\nAiAssist::ask: reserve before the allow/write, settle via record, release on throw; map why='error' to the 'try again shortly' message.\nItemWriter::can,write: same reserve/settle/release and fail-closed on error.\nTest (added by the apply session, a tools/ file not in this scope): DB-error stubs make state/overCap refuse; N parallel reserves on a pot with k credits left grant exactly k; two owners of one business: cover counted once, credits not multiplied.\nFollow-up (not here): other AI callers' endpoints if any beyond AiAssist and ItemWriter.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
-   "lane": "accounting-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T08:45:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12095,10 +12063,10 @@
   }
  ],
  "corrections": {
-  "audit_last_run": "2026-12-16 01:15:28",
+  "audit_last_run": "2026-12-17 02:04:49",
   "audit_days": [
-   "2026-12-16",
-   "2026-12-15"
+   "2026-12-17",
+   "2026-12-16"
   ],
   "repeat_opens_ticket": 2,
   "types": [
@@ -12108,8 +12076,8 @@
     "step": "dispatch",
     "role": "release-qa-lead",
     "total": 108,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 4,
+    "trend": "up",
     "by": {
      "TaskCall": 108
     },
@@ -12166,8 +12134,8 @@
     "step": "collect",
     "role": "release-qa-lead",
     "total": 5,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 1,
+    "trend": "up",
     "by": {
      "apply call": 1,
      "collect call": 3,
@@ -12515,8 +12483,20 @@
    }
   ],
   "untyped": {
-   "count": 330,
+   "count": 332,
    "last_day": [
+    {
+     "record": 28837,
+     "ticket": 43,
+     "kind": "incident",
+     "words": "0182: PM task call (43-261217090348) · task #43 · 2026-12-17 09:08 UTC · its check failed or it gave no verdict: releas…"
+    },
+    {
+     "record": 28836,
+     "ticket": 43,
+     "kind": "outcome",
+     "words": "Task call 43-261217090348: failed · release #668 is live and byte-checked, but the live Service register, Operations us…"
+    },
     {
      "record": 28800,
      "ticket": 3,
@@ -12624,18 +12604,6 @@
      "ticket": 43,
      "kind": "incident",
      "words": "R6: PM task call (43-261217074705) · task #43 · 2026-12-17 07:48 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 28460,
-     "ticket": 1148,
-     "kind": "incident",
-     "words": "R6: PM task call (1148-261217074318) · task #1148 · 2026-12-17 07:46 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 28449,
-     "ticket": 284,
-     "kind": "outcome",
-     "words": "Task call 284-261217074312: done · answered #26537 as \"already set\": per CLAUDE.md R16, ADR 0057 and #2035 r3d, each FA…"
     }
    ]
   },
@@ -12665,10 +12633,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14144,
+   "agent": 14156,
    "escalation": 122,
    "substitution": 552,
-   "person": 1320,
+   "person": 1326,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -12779,10 +12747,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 835,
+    "agent": 847,
     "escalation": 13,
     "substitution": 10,
-    "person": 682,
+    "person": 688,
     "governance": 15
    }
   ],
@@ -12800,7 +12768,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 158,
+    "person": 162,
     "governance": 22
    },
    {
@@ -12856,12 +12824,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 318,
+    "person": 319,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 951,
+    "agent": 954,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12893,10 +12861,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12403,
+    "agent": 12410,
     "escalation": 54,
     "substitution": 363,
-    "person": 541,
+    "person": 542,
     "governance": 92
    },
    {
@@ -12965,7 +12933,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 182,
+    "agent": 184,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13706,7 +13674,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 79,
+    "person": 83,
     "governance": 1
    },
    {
@@ -13751,13 +13719,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 264,
+    "person": 265,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 32,
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13775,10 +13743,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 606,
+    "agent": 613,
     "escalation": 2,
     "substitution": 8,
-    "person": 207,
+    "person": 208,
     "governance": 5
    },
    {
@@ -13838,7 +13806,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 161,
+    "agent": 163,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
