@@ -11341,6 +11341,17 @@
    },
    "n": 15476,
    "at": "2026-12-17T09:07:47Z"
+  },
+  {
+   "session": "PM task call (43-261217090348)",
+   "id": 43,
+   "record": {
+    "kind": "result",
+    "body": "Release #668 live 2026-12-17 09:01Z, byte-checked 11 files (live-read/ticket.json). SEEN in mirror: Gemini card (sync-app/lib/service-defs.php:264-272, OutsideServices.php:101) says Paid tier, names prepaid balance $20, Thresholds gemini_balance_usd as cap, no 'free tier' on that card. Thresholds live page shows gemini_balance_usd 20 dollars with Tier 4 note (live-read/verify-thresholds-1280.txt:312-315). Operations::usage adds Gemini dollars vs balance (Operations.php:235-238); Gemini::room stops calls when monthUsd>=balance, no Claude fallback, and refuses on DB error (Gemini.php:203-225). Staging hold (StagingGate::hold) and public-only refused() unchanged in Gemini::read. NOT SHOWN: the Service register page, Operations usage page and Ledger rendering live are not among the pages live-read fetched; seen only in code (Operations.php), no Ledger code for Gemini found in lib/Ledger*. Needs a live read of those pages. Minor: Thresholds po_claude_prose text still says 'Gemini's free tier' (Thresholds.php:36; live-read verify-thresholds-1280.txt:146), outside the Gemini card, but contradicts paid-tier wording; po_claude_prose is in scope file Thresholds.php.",
+    "role": "PM task call"
+   },
+   "n": 15477,
+   "at": "2026-12-17T09:07:49Z"
   }
  ],
  "last_n": 15472
