@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T02:45:31.727Z",
+ "at": "2026-12-17T02:46:44.937Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6215,7 +6215,7 @@
    "owner": "system · System Architect",
    "release": "wq722-pageless.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "session": "PM task call (722-261217024353)",
@@ -12410,9 +12410,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "wq2061-r1.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
@@ -12485,6 +12485,41 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2064,
+   "at_utc": "2026-12-17T02:45:45Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #1686: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the s",
+   "what": "Split from task #1686: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the s",
+   "was": "task",
+   "why": "Trimmed from task #1686 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the T; \"What does Traversence keep when I agree to its Terms or",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #1686)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2064 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -13059,7 +13094,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13407,
+   "agent": 13414,
    "escalation": 117,
    "substitution": 542,
    "person": 795,
@@ -13173,7 +13208,7 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 98,
+    "agent": 105,
     "escalation": 8,
     "substitution": 0,
     "person": 157,
@@ -13271,7 +13306,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13279,7 +13314,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11853,
+    "agent": 11859,
     "escalation": 52,
     "substitution": 355,
     "person": 387,
@@ -14118,7 +14153,7 @@
    {
     "day": "2026-12-17",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14127,7 +14162,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 56,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 53,
