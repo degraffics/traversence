@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r2h decision: the cause was land.py's G33 path (commit_sent) committing a sent zip alone; #677/#678's tests (critical-lines.php, tree-ruling.php) were never committed anywhere (02eb1a6c6, cb28b2088). Chose: the tests land in the zip's own commit (one copy in main, R2), not a read from the release's branch (none existed; would run unreviewed code with secrets). The look runs named tests in their own step with no secrets or git credentials.",
-    "role": "Builder"
-   },
-   "n": 15965,
-   "at": "2026-12-17T11:35:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r2h done: PR #2483 merged (bf6cd21, in main). land.py sent_tests carries tools/*-tests/ files with the zip; donewhen.test_env and beforeafter.yml's tests step keep secrets out; MariaDB on the after look. test_land.py 27/27, donewhen-2067.test.mjs 20/20, run_tests both cases. Hand-off: handoffs/2067-r2h-tests-land-with-zip.md",
-    "role": "Builder"
-   },
-   "n": 15966,
-   "at": "2026-12-17T11:35:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
-   "id": 614,
-   "record": {
-    "kind": "result",
-    "body": "New evidence for the re-take (#2067 r2h, PR #2483, bf6cd21): the release's withdrawal on staging ('no such test in the repo') was the machinery's, not the release's: land.py committed the zip without the builder's test, which was never committed. land.py now lands new or changed tools/*-tests/ files in the zip's commit. Re-take: write the Done when's test again beside the zip; the next staging look passes or fails on the test itself.",
-    "role": "Builder"
-   },
-   "n": 15967,
-   "at": "2026-12-17T11:35:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
-   "id": 193,
-   "record": {
-    "kind": "result",
-    "body": "New evidence for the re-take (#2067 r2h, PR #2483, bf6cd21): the release's withdrawal on staging ('no such test in the repo') was the machinery's, not the release's: land.py committed the zip without the builder's test, which was never committed. land.py now lands new or changed tools/*-tests/ files in the zip's commit. Re-take: write the Done when's test again beside the zip; the next staging look passes or fails on the test itself.",
-    "role": "Builder"
-   },
-   "n": 15968,
-   "at": "2026-12-17T11:35:11Z"
-  },
-  {
    "session": "Project Manager (pm-run 50043007332)",
    "id": 2035,
    "record": {
@@ -15249,7 +15205,18 @@
    },
    "n": 17380,
    "at": "2026-12-17T17:34:47Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50115132141, plan 000)",
+   "id": 215,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50115132141 plans its scope and Done when (with #215, #274, #1121).",
+    "role": "project-manager"
+   },
+   "n": 17381,
+   "at": "2026-12-17T17:35:18Z"
   }
  ],
- "last_n": 17371
+ "last_n": 17381
 }
