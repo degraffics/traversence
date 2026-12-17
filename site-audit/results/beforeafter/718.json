@@ -1,9 +1,87 @@
 {
  "release": "718",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T20:15:12.736Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "batchrun_limit_test passes",
+   "test": "tools/batch-tests/batchrun_limit_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a site batch submits past 50 USD of month spend and is refused when batches plus the site's AI (its spend or its 40 USD cap) would pass the Console limit",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a Batch spend-limit refusal shows one hold line, not repeated incidents",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38)",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 102,
- "run": "https://github.com/degraffics/traversence/actions/runs/50145971134",
- "signins_failed": {}
+ "seconds": 351,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50147017364",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/718/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/718/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/718/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/718/faq-php-390-after.jpg"
+  },
+  {
+   "page": "/admin/config/thresholds",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/718/admin-config-thresholds-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/718/admin-config-thresholds-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/thresholds",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/718/admin-config-thresholds-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/718/admin-config-thresholds-390-after.jpg"
+  }
+ ]
 }
