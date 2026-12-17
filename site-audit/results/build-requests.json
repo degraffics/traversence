@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:40:22.161Z",
+ "at": "2026-12-17T22:42:54.506Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1024,7 +1024,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (12-261217223914)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "",
@@ -3653,9 +3653,11 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Every Founder notice (FounderMail, Notify's founder kinds, session manager and CEO messages) asks for one action with its button and a title naming it; none is status-only (no 'it's live'); progress shows only in the daily digest; the Editor's review passed.",
-   "session": "PM task call (199-261217223016)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 199-261217223016 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -9736,11 +9738,11 @@
    "owner": "system · Project Manager",
    "release": "batch-limit-2033-r3.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 5,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
    "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; the newest rows of the ai_batches table show batches sent past 50 USD of month spend, with no submit past the Console limit less the site's AI (its spend or its 40 USD cap); batchrun_run_test passes (a Batch spend-limit refusal sets one hold line, not repeated incidents); batchrun_test passes and the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; batch_feeder_test passes; the newest rows of the ai_batches table show the Batch feeder's submits since the release (drafts of ready Building tickets and Planning tickets' scope calls by the Batch lane), each batch's end followed by the next, while the promotional balance lasts, and #2033 carries one 'Batch first' line, then one hold line when the promotional balance reads $0.00",
-   "session": "",
+   "session": "PM task call (2033-261217224042)",
    "returned": "",
    "help": [
     "Help request: task call 2033-261217011152 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -9756,9 +9758,9 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11201,7 +11203,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/ai shows 'What the site spends on AI, feature by feature'; ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line); ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit); the cap and its reset date are recorded on this ticket by the CFO",
-   "session": "PM task call (2144-261217223018)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11251,14 +11253,14 @@
    "late": false
   },
   {
-   "id": 2149,
-   "at_utc": "2026-12-17T22:35:08Z",
+   "id": 2150,
+   "at_utc": "2026-12-17T22:40:38Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: a PM run changed nothing (#2035)",
    "what": "Guard rail: a PM run changed nothing (#2035)",
    "was": "task",
-   "why": "The deciding PM's deliver run (asked at 22:35 UTC: a change on #2144: a decision record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #138, #169, #171, #188, #214, #218, #260, #265, #603, #667, #688, #689, #690 and 98 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on ",
+   "why": "The deciding PM's deliver run (asked at 22:40 UTC: a change on #199: a start record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #138, #169, #171, #188, #214, #218, #260, #265, #603, #667, #688, #689, #690 and 94 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #203",
    "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11316,11 +11318,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 33,
-    "new_since_last_audit": 33,
+    "total": 34,
+    "new_since_last_audit": 34,
     "trend": "new",
     "by": {
-     "TaskCall": 24,
+     "TaskCall": 25,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11609,7 +11611,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 162,
+   "TaskCall": 163,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11734,8 +11736,26 @@
    }
   ],
   "untyped": {
-   "count": 405,
+   "count": 408,
    "last_day": [
+    {
+     "record": 34366,
+     "ticket": 2144,
+     "kind": "outcome",
+     "words": "Task call 2144-261217223018: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
+    {
+     "record": 34361,
+     "ticket": 199,
+     "kind": "incident",
+     "words": "0182: PM task call (199-261217223016) · task #199 · 2026-12-17 22:41 UTC · its check failed or it gave no verdict: code…"
+    },
+    {
+     "record": 34360,
+     "ticket": 199,
+     "kind": "outcome",
+     "words": "Task call 199-261217223016: failed · code and Live byte-check match the ticket, but the founder notice tests are red (8…"
+    },
     {
      "record": 34262,
      "ticket": 160,
@@ -11837,30 +11857,12 @@
      "ticket": 1024,
      "kind": "incident",
      "words": "0182: ticket #1024 · task #1024 · 2026-12-17 21:45 UTC · No activity for 15 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 33997,
-     "ticket": 1673,
-     "kind": "incident",
-     "words": "0182: ticket #1673 · task #1673 · 2026-12-17 21:30 UTC · No activity for 12.1 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 33995,
-     "ticket": 1292,
-     "kind": "incident",
-     "words": "0182: ticket #1292 · task #1292 · 2026-12-17 21:30 UTC · No activity for 12.1 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 33958,
-     "ticket": 139,
-     "kind": "outcome",
-     "words": "Task call 139-261217211514: failed · the machinery: usage-stopped (Claude's usage or rate limit stopped the session bef…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (33): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (34): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -11886,13 +11888,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17036,
+   "agent": 17051,
    "escalation": 218,
    "substitution": 632,
-   "person": 2614,
+   "person": 2619,
    "governance": 203
   },
-  "agent_share": 0.952,
+  "agent_share": 0.953,
   "days": [
    {
     "day": "2026-12-04",
@@ -12000,10 +12002,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3727,
+    "agent": 3742,
     "escalation": 109,
     "substitution": 90,
-    "person": 1976,
+    "person": 1981,
     "governance": 47
    }
   ],
@@ -12077,7 +12079,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 813,
+    "person": 816,
     "governance": 20
    },
    {
@@ -12114,10 +12116,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14316,
+    "agent": 14330,
     "escalation": 144,
     "substitution": 419,
-    "person": 1002,
+    "person": 1004,
     "governance": 111
    },
    {
@@ -12194,7 +12196,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 549,
+    "agent": 550,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12989,7 +12991,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 759,
+    "person": 762,
     "governance": 10
    },
    {
@@ -13022,10 +13024,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2519,
+    "agent": 2533,
     "escalation": 92,
     "substitution": 64,
-    "person": 667,
+    "person": 669,
     "governance": 24
    },
    {
@@ -13094,7 +13096,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 528,
+    "agent": 529,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13302,9 +13304,9 @@
   "planning": 178,
   "briefs_being_completed": 3,
   "building": 1,
-  "implementation": 2,
-  "confirmation": 67,
+  "implementation": 1,
+  "confirmation": 68,
   "stuck": 42,
-  "done": 975
+  "done": 976
  }
 }
