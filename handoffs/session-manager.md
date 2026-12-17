@@ -33,6 +33,11 @@ Keep sessions fast and affordable, and keep Jason told only of what needs him.
 - **One session per build, start to finish** (Jason, 2026-11-18): a multi-phase build stays in its session until every
   phase is built and live, then it's closed; never a fresh session per phase. Propose, Jason approves: starting a session
   for a new build or a problem he reports. At most about three working sessions at once.
+- **Prove a path before routing work through it** (Jason, 2026-12-17: "why would you try it differently and then require
+  something new if the previous way was working fine?"): before a brief sends work down a lane nobody has used live (a new
+  key, workflow, service or tool path), run one small check that it works, or use the lane that is already working and raise
+  the change separately. The CEO pointed the stale re-triage at `tools/batch` from Actions; its key had never been proven
+  there and wasn't workspace-scoped (400), so Jason had to replace it, while the site's own Batch lane had run ~40 jobs that day.
 - **"Done" is checked, not taken on trust** (Jason, 2026-11-18, after Communications was closed with the admin Pulse
   Stream untouched): before archiving, compare what's live against the build's decision and its brief, page by page
   (every surface the decision names, e.g. *every* Pulse), and tell Jason what was checked. A gap reopens the session.
