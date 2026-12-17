@@ -1,62 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50004844087)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50004844087 group 000 (#3): question (#3 question) \u00b7 The change is built but not sent. `send.py` blocks it because release #662 (needs-founder-3.zip, on staging, not live) already holds `app/admin/control-console.php`. Re-run #3 once #662 is live and synced. No decision is needed. The question is recorded on #3 (move 15250).; cost $0.24",
-    "role": "Project Manager"
-   },
-   "n": 15252,
-   "at": "2026-12-17T07:58:23Z"
-  },
-  {
-   "session": "PM task call (1031-261217075430)",
-   "id": 1031,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror, running sweep.php",
-    "role": "PM task call"
-   },
-   "n": 15253,
-   "at": "2026-12-17T07:58:26Z"
-  },
-  {
-   "session": "PM task call (1031-261217075430)",
-   "id": 1031,
-   "record": {
-    "kind": "result",
-    "body": "FAIL. Live (release #661, live 2026-12-17 07:50Z, byte-checked, live-read/ticket.json): the mirror's QueueDispatch.php sweep line ~504 has the G32 clause (a PM task call's claim kept until its 'outcome'), and queue.json shows #153 and #1031 held in Confirmation by a PM task call and not returned. But tools/queue-dispatch-tests/sweep.php run on the mirror (php sweep.php traverse-3way-sync/sync-app) fails 'an ended session's claim is returned with an end record and an R6 incident' (it still expects \"= 'end' ORDER BY t.id\" adjacent, which the G32 clause now breaks) and has no cases for a task call's claim kept until TaskCall::outcome, a never-posting call returned by silent(), or an ordinary ended session returned; so the 'passes N of N' part is not met. Not shown: a goal/Done when/design move written after a call's own 'end' as 'Saved' (no control_gauge_task_git result in live-read/; needs a task call's post-end write).",
-    "role": "PM task call"
-   },
-   "n": 15254,
-   "at": "2026-12-17T07:58:51Z"
-  },
-  {
-   "session": "PM task call (1031-261217075430)",
-   "id": 1031,
-   "record": {
-    "kind": "end",
-    "body": "verify failed: sweep.php test fails and lacks G32 cases",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 15255,
-   "at": "2026-12-17T07:58:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50004844087)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50004844087 ended (#2035): mode deliver; jobs: read success, triage skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50004844087",
-    "role": ""
-   },
-   "n": 15256,
-   "at": "2026-12-17T07:59:06Z"
-  },
-  {
    "session": "PM task call (3-261217075831)",
    "id": 3,
    "record": {
@@ -17860,7 +17804,18 @@
    },
    "n": 16934,
    "at": "2026-12-17T13:58:22Z"
+  },
+  {
+   "session": "PM task call (1126-261217134535)",
+   "id": 1126,
+   "record": {
+    "kind": "start",
+    "body": "verify call",
+    "role": "PM task call"
+   },
+   "n": 16935,
+   "at": "2026-12-17T13:59:17Z"
   }
  ],
- "last_n": 16934
+ "last_n": 16935
 }
