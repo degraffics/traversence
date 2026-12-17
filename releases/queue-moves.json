@@ -10282,6 +10282,17 @@
    },
    "n": 15253,
    "at": "2026-12-17T07:58:26Z"
+  },
+  {
+   "session": "PM task call (1031-261217075430)",
+   "id": 1031,
+   "record": {
+    "kind": "result",
+    "body": "FAIL. Live (release #661, live 2026-12-17 07:50Z, byte-checked, live-read/ticket.json): the mirror's QueueDispatch.php sweep line ~504 has the G32 clause (a PM task call's claim kept until its 'outcome'), and queue.json shows #153 and #1031 held in Confirmation by a PM task call and not returned. But tools/queue-dispatch-tests/sweep.php run on the mirror (php sweep.php traverse-3way-sync/sync-app) fails 'an ended session's claim is returned with an end record and an R6 incident' (it still expects \"= 'end' ORDER BY t.id\" adjacent, which the G32 clause now breaks) and has no cases for a task call's claim kept until TaskCall::outcome, a never-posting call returned by silent(), or an ordinary ended session returned; so the 'passes N of N' part is not met. Not shown: a goal/Done when/design move written after a call's own 'end' as 'Saved' (no control_gauge_task_git result in live-read/; needs a task call's post-end write).",
+    "role": "PM task call"
+   },
+   "n": 15254,
+   "at": "2026-12-17T07:58:51Z"
   }
  ],
  "last_n": 15249
