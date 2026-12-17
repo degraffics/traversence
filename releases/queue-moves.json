@@ -1,68 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50075268190)",
-   "id": 47,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended question with no release, so pm-run 50075268190 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 17092,
-   "at": "2026-12-17T14:26:59Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50075268190)",
-   "id": 47,
-   "stage": "building",
-   "n": 17093,
-   "at": "2026-12-17T14:27:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50075268190)",
-   "id": 47,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50075268190 delivers it now, group \"Orders\", P2, team: builder, verifier; with #47. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17094,
-   "at": "2026-12-17T14:27:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50075268190, plan 000)",
-   "id": 124,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): not planned \u2014 a Founder (Tier 5) ruling on which priced items sell on Jan 1; Jason put it on hold 2026-12-03 ~16:05 UTC (\"I am actually reworking this ... I will bring my thoughts to CEO once I am ready\", handoffs/founder-briefs/needs-founder-2026-12-03.md #124), so no goal, scope or Done when can be written. Needs: the CEO to bring Jason's reworked answer (brief options A: Core plans + QR plan only, B: everything priced); #90 waits on it.",
-    "role": ""
-   },
-   "n": 17095,
-   "at": "2026-12-17T14:27:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50075268190, plan 000)",
-   "id": 135,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): not planned \u2014 hosting is a Founder (Tier 5) ruling whose options depend on B.6's capacity test (research/launch-plan-jan1-2026-11-26.md B.6), which hasn't run; 0163 already sets the fallback (read-only copy from Cloudflare/Fly edge when Bluehost is down). Needs: B.6's result; briefed to Jason only if B.6 fails (handoffs/founder-briefs/needs-founder-2026-12-03.md, 'Not ready to brief'). Who decides: Jason via the CEO.",
-    "role": ""
-   },
-   "n": 17096,
-   "at": "2026-12-17T14:27:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50075268190, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50075268190 plan 000 (#135, #124): done \u00b7 0 planned, 2 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 17097,
-   "at": "2026-12-17T14:27:37Z"
-  },
-  {
    "session": "PM task call (727-261217142348)",
    "id": 727,
    "record": {
@@ -11918,7 +11856,18 @@
    },
    "n": 18205,
    "at": "2026-12-17T20:26:59Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5kQDrvXooq42M6VGfb)",
+   "id": 2033,
+   "record": {
+    "kind": "result",
+    "body": "Verify evidence (Verifier session, 2026-12-17 ~20:30 UTC; release #718 batch-limit-2033-r2.zip live 20:15, mirror 6913136). Live reads: run https://github.com/degraffics/traversence/actions/runs/50148681220 (verify, /admin/config/thresholds as the test Executive and /faq.php signed out, 1280 and 390), run https://github.com/degraffics/traversence/actions/runs/50149775697 (ai_batches rows), /faq.php fetched signed out; code on the live mirror 6913136.\nDONE WHEN (move 18087):\na. /admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month': PASS (1280 and 390: '... (the site's AI and batches together) 109 USD').\nb. batchrun_limit_test passes: not re-run by me (builder's 30/30 on the mirror, move 18181); the code it tests is on the mirror (BatchRun.php:207-233, :484-485).\nc. console_month_usd 109 as the standing limit, no 'December' figure: PASS ('Jason set it to 109 USD on 2026-12-16; it stands every month, January 2027 included'; 'December' appears nowhere in either read).\nd. batch_month_usd 69, settable 0 to 109, never above the Console limit: PASS (page: 69 USD, 'never above the Console limit'; 'The Batch API this month ...: $43.98 left of $69.00 ($25.02 spent)'); range 0-109 and the refusal above console_month_usd read on the mirror (Thresholds.php:59, :271), not on the page.\ne. a site batch submits past 50 USD and is refused when batches + the site's AI would pass the Console limit: code PASS (BatchRun::send :482-485, under the cap lock); NOT YET OBSERVABLE on live: the month's batches stand at $25.02.\nf. one hold line on a Batch spend-limit refusal: code PASS (send :495-498, held(), holdLine()); NOT YET OBSERVABLE: no refusal has happened.\ng. 'the batch's $50' gone from BatchRun, FAQ 0890 the same: PASS (no match in sync-app/lib, admin; FAQ 0890 live on /faq.php names console_month_usd 109 and batch_month_usd 69, 'it was $50 under decisions/0180's note').\nh. batch jobs run continuously until the promotional balance reads 0: NOT YET OBSERVABLE: ai_batches' newest row is #453 (20:00:37 UTC), none submitted between going live (20:15) and the read (~20:30).\nREOPEN ITEMS (CFO Tier 4, move 15172) and the earlier fail (run 50138844088, moves 17980-17982):\n(1) send() refuses at batch month + AI month spend past the Console limit: PASS on the mirror (BatchRun.php:484-485; aiKeptUsd = max(spend, ai_month_usd cap)); batch_month_usd 69 live.\n(2) batch_month_usd max 109 until a new Console reading: PASS (range 0-109, Thresholds.php:59; set refuses above console_month_usd, :271; a new console reading lifts a hold, :265).\n(3) 109 standing, not 'for December': PASS (live text above).\n(4) 'the month's batch limit' replaces 'the batch's $50' in BatchRun.php comment and ticket note, plus FAQ: PASS (no '$50' wording left but the 'was the $50 of 0180's note' history comment at BatchRun.php:206; TeamRunner.php:308 and FAQ 0890 updated).\n(5) Suggest a change to 0180's note and 0183 \u00a74.4: PASS (recorded at move 18048, not applied).\nR17 390 sideways scroll on /admin/config/thresholds: PASS (run 50148681220: 390px, 'no sideways scroll: true').\nTHE REWRITE (move 18087): no reopen item narrowed. (1)-(4) are carried and (1) is stated more strictly (the AI keeps its spend or its 40). Item (5) was dropped from the Done when's text: it is met on its own (move 18048). The old 'refused only at 109' was replaced by the shared Console check, which is the CFO's own item (1). Its terms_why is cut off at 'contradict items (1) an' (the field's length).",
+    "role": "verifier"
+   },
+   "n": 18206,
+   "at": "2026-12-17T20:27:43Z"
   }
  ],
- "last_n": 18203
+ "last_n": 18206
 }
