@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:22:46.997Z",
+ "at": "2026-12-17T23:29:34.746Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -2877,7 +2877,7 @@
    "owner": "system · System Architect",
    "release": "ladder-report-138.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
@@ -2894,9 +2894,9 @@
    "offered_utc": "2026-12-17T22:15:10Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -9142,47 +9142,6 @@
    "late": false
   },
   {
-   "id": 1324,
-   "at_utc": "2026-12-13T12:15:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Quiet hours: held email keeps flapping",
-   "what": "Alarm: Quiet hours: held email keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Quiet hours: held email is late (due Dec 17, 10:40 PM UTC · last started Dec 17, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5857. Opened by the system; it cl",
-   "source": "The system: an alarm (joblate:notify_release)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "/admin/config/scheduler shows 'Quiet hours: held email'; notify_release_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:notify_release on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: no page changes. Done when is the notify_release job (Quiet hours: held email) running on its 10-minute schedule so its alarm clears (decisions/0172 §3-§4.4, 0171 §5 note 2026-12-09); /admin/config/control only shows the existing alarm (0109, R14), and Questions #22342, #22374, #23378 alrea…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1324 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Waiting on its release",
-   "late": false
-  },
-  {
    "id": 1380,
    "at_utc": "2026-12-13T16:45:05Z",
    "gauge": "area:alarms",
@@ -9256,47 +9215,6 @@
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Ready",
-   "late": false
-  },
-  {
-   "id": 1382,
-   "at_utc": "2026-12-13T16:45:10Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Work order reminders keeps flapping",
-   "what": "Alarm: Work order reminders keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Work order reminders is late (due Dec 17, 10:30 PM UTC · last started Dec 17, 9:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5859. Opened by the system; it closes ",
-   "source": "The system: an alarm (joblate:work_orders_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "/admin/config/scheduler shows 'Work order reminders'; work_orders_tick_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:work_orders_tick on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: Done when is an alarm clearing (work_orders_tick no longer Late, not raised for a day); the Control alarm row (/admin/config/control#cb-alarm-4386) already shows Late and cleared states, so no page a person sees changes (PM answers #22731, #22774 agree); nothing to draw; the Project Manager…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1382 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -11120,7 +11038,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/ai shows 'What the site spends on AI, feature by feature'; ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line); ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit); the cap and its reset date are recorded on this ticket by the CFO",
-   "session": "PM task call (2144-261217231543)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11170,45 +11088,6 @@
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
    "late": false
-  },
-  {
-   "id": 2154,
-   "at_utc": "2026-12-17T23:21:56Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
-   "was": "task",
-   "why": "The deciding PM's triage run (asked at 23:21 UTC: a change on #2144: a decision record) ended and the same work waits, unchanged: #1321, #1324, #1382. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or ",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2154 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -11243,11 +11122,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 35,
-    "new_since_last_audit": 35,
+    "total": 36,
+    "new_since_last_audit": 36,
     "trend": "new",
     "by": {
-     "TaskCall": 26,
+     "TaskCall": 27,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11536,7 +11415,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 164,
+   "TaskCall": 165,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11661,8 +11540,14 @@
    }
   ],
   "untyped": {
-   "count": 401,
+   "count": 402,
    "last_day": [
+    {
+     "record": 34585,
+     "ticket": 2144,
+     "kind": "outcome",
+     "words": "Task call 2144-261217231543: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
     {
      "record": 34493,
      "ticket": 2067,
@@ -11776,18 +11661,12 @@
      "ticket": 700,
      "kind": "incident",
      "words": "0182: ticket #700 · task #700 · 2026-12-17 21:45 UTC · No activity for 6 hours at Building (Priority 2: its stall time …"
-    },
-    {
-     "record": 34031,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "0182: ticket #89 · task #89 · 2026-12-17 21:45 UTC · No activity for 8 hours at Confirmation (Priority 2: its stall tim…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (35): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (36): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -11813,10 +11692,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17147,
+   "agent": 17158,
    "escalation": 228,
    "substitution": 632,
-   "person": 2668,
+   "person": 2679,
    "governance": 203
   },
   "agent_share": 0.952,
@@ -11927,10 +11806,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3838,
+    "agent": 3849,
     "escalation": 119,
     "substitution": 90,
-    "person": 2030,
+    "person": 2041,
     "governance": 47
    }
   ],
@@ -12004,7 +11883,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 837,
+    "person": 843,
     "governance": 20
    },
    {
@@ -12041,10 +11920,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14382,
+    "agent": 14390,
     "escalation": 154,
     "substitution": 419,
-    "person": 1026,
+    "person": 1030,
     "governance": 111
    },
    {
@@ -12052,7 +11931,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 80,
-    "person": 318,
+    "person": 319,
     "governance": 25
    },
    {
@@ -12121,7 +12000,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 572,
+    "agent": 573,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12129,7 +12008,7 @@
    },
    {
     "role": "the queue review (#618)",
-    "agent": 460,
+    "agent": 462,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12916,7 +12795,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 783,
+    "person": 789,
     "governance": 10
    },
    {
@@ -12949,10 +12828,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2585,
+    "agent": 2593,
     "escalation": 102,
     "substitution": 64,
-    "person": 691,
+    "person": 695,
     "governance": 24
    },
    {
@@ -12961,7 +12840,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 12,
-    "person": 238,
+    "person": 239,
     "governance": 3
    },
    {
@@ -13021,7 +12900,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 551,
+    "agent": 552,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13030,7 +12909,7 @@
    {
     "day": "2026-12-17",
     "role": "the queue review (#618)",
-    "agent": 37,
+    "agent": 39,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13226,12 +13105,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 173,
+  "planning": 170,
   "briefs_being_completed": 3,
   "building": 4,
-  "implementation": 2,
-  "confirmation": 68,
+  "implementation": 1,
+  "confirmation": 69,
   "stuck": 42,
-  "done": 980
+  "done": 982
  }
 }
