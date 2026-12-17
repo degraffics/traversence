@@ -1,9 +1,132 @@
 {
  "release": "735",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T23:45:57.642Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/crawler-review.php",
+   "size": "phone",
+   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "before": "200",
+   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "ops-staff",
+   "page": "/admin/crawler-review.php",
+   "size": "phone",
+   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "before": "200",
+   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
+ "done_when": [
+  {
+   "what": "live runs staging's copy at once in a clean environment; the Team list's Test ticket column, open layers and staging's newer result",
+   "test": "tools/team-vet-tests/standin_2110_r3.php",
+   "where": "staging",
+   "ok": null,
+   "why": "could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te"
+  },
+  {
+   "what": "/admin/config/team shows 'On standby (0)'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "/admin/config/team shows 'Test ticket: Passed' beside each active role",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:')",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "tools/team-vet-tests/standin_2110_r3.php passes",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [
+  "Done-when checks not read (no view of the after look opened their page as their account): tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
+  "Done-when tests not run: tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
+  "executive|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
+  "executive|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "ops-staff|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
+  "ops-staff|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "ops-staff|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 191,
- "seconds": 494,
- "run": "https://github.com/degraffics/traversence/actions/runs/50181447736",
- "signins_failed": {}
+ "seconds": 1594,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50184445281",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/735/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/735/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/735/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/735/faq-php-390-after.jpg"
+  },
+  {
+   "page": "/admin/",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/735/admin-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/735/admin-1280-after.jpg"
+  },
+  {
+   "page": "/admin/",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/735/admin-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/735/admin-390-after.jpg"
+  },
+  {
+   "page": "/admin/client-order.php",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/735/admin-client-order-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/735/admin-client-order-php-1280-after.jpg"
+  },
+  {
+   "page": "/admin/client-order.php",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/735/admin-client-order-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/735/admin-client-order-php-390-after.jpg"
+  }
+ ]
 }
