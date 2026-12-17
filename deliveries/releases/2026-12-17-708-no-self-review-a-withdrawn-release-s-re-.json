@@ -1,0 +1,39 @@
+{
+    "id": 708,
+    "title": "No self-review; a withdrawn release's re-send is checked again (#2067 r3b)",
+    "why": "The Releases.php part of the CEO's brief for #2067 r3 (r3a is wq2067-r3a.zip, release #707), held until #193's PM run's claim on Releases.php ended (its release #705 is Live). (4) The blueprint's rule 'The builder never checks its own work' (the CEO's gap, move 16669): a Tier 4 or design review recorded by a session or run that built the release (it named the zip on the ticket, 'Being fixed in <zip>', or claimed its files for it) never counts (Releases::builders, isOwn; agentReviews and tier4Review). (5) #2090's report-2090-4 (move 16687): the same build re-sent after its release was withdrawn (#690, by the Done-when gate's fault fixed in PR #2514) was answered 'already release #690' and never staged; it is now checked again as a new release, at most twice per build (Releases::recheckOf), said on the release and in the answer.",
+    "proposals": "",
+    "zip": "wq2067-r3b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0150-is-a-fix-turned-back-by-a-faulty-check-checked-again.md": {
+            "sha": "2873a51206c7fac609ae2c7f2ce8d7f68cbe217d54a7dd11d70173f3b7a86e1c",
+            "size": 512,
+            "live_was": null
+        },
+        "app/lib/Releases.php": {
+            "sha": "5ff9464501b4dcc82b8f02a5162a81be1676d91a54c2556d272965d36e911f2b",
+            "size": 222815,
+            "live_was": "6dbcd6e1ec5f7b9cce5875412707370c14d4a495e4adc16b9a451b3be919d2e2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T17:54:50+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2067-r3b.zip: 2 files."
+        }
+    ]
+}
