@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T03:32:32.218Z",
+ "at": "2026-12-17T03:40:32.274Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,22 +40,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T02:45:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 366,
-   "what": "Tier 4 review of task #42: The migration runner: a data migration is never cleared as already there unrun",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T02:45:02Z",
-   "at_utc": "2026-12-04T15:24:02Z"
-  },
-  {
-   "id": 637,
-   "what": "Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T02:45:02Z",
-   "at_utc": "2026-12-09T23:07:14Z"
   },
   {
    "id": 697,
@@ -3140,8 +3124,8 @@
    "stage": "hold",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (118-261217033002)",
-   "returned": "Returned to the queue Dec 17, 03:29 UTC: PM task call (118-261217032746) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 03:33 UTC: PM task call (118-261217033002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -3597,9 +3581,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (151-261217033012)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 151-261217033012 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
@@ -3655,8 +3641,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (160-261217032018) was silent on it.",
+   "session": "PM task call (160-261217034002)",
+   "returned": "Returned to the queue Dec 17, 03:37 UTC: PM task call (160-261217033559) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -3684,9 +3670,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (161-261217033043)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 161-261217033043 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
@@ -4745,14 +4733,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Live mirror already has the fix: DbUpdates::all() marks a file run only if its db_updates_log row is ok with the same sha1, else a fully-present data file is 'notrun' (DbCopies::writesData); ranAlready() returns false for data files with no log entry; the run loop's 'already exists' tolerance (~line 171) is skipped for data files. Draft: verify those three sites against the 5 checks of run #121; change only if a gap shows (e.g. a data file with checks cleared by tables alone, or log() capped at LIMIT 200 losing an older entry so a data file reruns/clears wrongly: query by file instead). DbCopies::writesData (changesData||seedsData) stays; confirm it covers UPDATE/DELETE/INSERT/REPLACE. Test the apply session adds: tools/migration-tests case with a seed file whose tables exist, no log entry -> state notrun, ranAlready false, then runs and logs; a schema-only file stays cleared. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (366-261217034005)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5019,14 +5007,14 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Review ticket: the CIO with the CTO records the Tier 4 verdict on #373 (Queue truth #434) on this ticket; no site change is required unless a condition fails. Files are the ones the review reads. PmCommand::approved,approve: confirm R3a wording says approval never covers a Tier 5 ruling and a Tier 5 ticket needs its own approved row (never inherited from the parent). PmCommand: an Undo for approve (unapprove, beside approve) is the gap if absent: refused when done, withdrawn, Tier 5 or acted on; clears approved_at/approved_by; records 'Approval undone'. ApprovalMatrix ticket.plan row: record column states approve is undoable until Building and that R3a never extends Tier 5. ReleaseKind: state that INSERT/REPLACE are exempt from data_reason (ROW_CHANGING_VERBS UPDATE,DELETE) in the docblock of the row-changing check. Prior Ruling Check cites decisions/0180 §3 and §4 (major-data-mutation territory) and R3a. Verdict on each of the 3 conditions and the 5 checks of run #1968 goes in the record. Test the apply session adds: a unit test for PmCommand::unapprove and approved at Tier 5, and one for the ReleaseKind exemption. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (637-261217034006)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9968,37 +9956,6 @@
    "late": false
   },
   {
-   "id": 1144,
-   "at_utc": "2026-12-11T16:15:13Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Tier 4 review of task #696: One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
-   "what": "Tier 4 review of task #696: One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
-   "was": "task",
-   "why": "Tier 4 review (decisions/0180 §4) of task #696: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3471).",
-   "source": "the CIO (Tier 4 review of task #696)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1144-261211161513 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1148,
    "at_utc": "2026-12-11T16:40:15Z",
    "gauge": "area:ladder",
@@ -12425,8 +12382,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #2061: The deciding PM proven, functional and reliable (#2035's remaining work): (0) a ticket with several releases isn't pulled back to Confirmation by each earlier release's Live (GaugeTasks::advance), nor are #2033-style reopened tickets; (1) a rescue counter; (2) stall fixes: question routing, the 'already done' path straight to verify (and checked at plan), tools-only deliveries landing on main, the\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).\nGoal: Live harm: Jason's work only moves while the PM moves it; it must move every ticket to live on its own, Tier 5 the only stop\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
-   "session": "Builder (session_01CXLi5kNCKFPzUS7ktx7zmh)",
-   "returned": "Returned to the queue Dec 17, 02:49 UTC: Builder (session_01CXLi5mHsPUzcdarjQA4yA8) was silent on it.",
+   "session": "Builder (session_01CXLi5i8mNftUWyXhFUMz3d)",
+   "returned": "Returned to the queue Dec 17, 03:36 UTC: Builder (session_01CXLi5kNCKFPzUS7ktx7zmh) was silent on it.",
    "help": [
     "Help request: task call 2061-261217022314 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -12892,8 +12849,50 @@
    }
   ],
   "untyped": {
-   "count": 176,
+   "count": 183,
    "last_day": [
+    {
+     "record": 27361,
+     "ticket": 160,
+     "kind": "incident",
+     "words": "R6: PM task call (160-261217033559) · task #160 · 2026-12-17 03:37 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 27353,
+     "ticket": 2061,
+     "kind": "incident",
+     "words": "R6: Builder (session_01CXLi5kNCKFPzUS7ktx7zmh) · task #2061 · 2026-12-17 03:36 UTC · claim held after the session ended…"
+    },
+    {
+     "record": 27349,
+     "ticket": 161,
+     "kind": "incident",
+     "words": "0182: PM task call (161-261217033043) · task #161 · 2026-12-17 03:36 UTC · its check failed or it gave no verdict: ever…"
+    },
+    {
+     "record": 27348,
+     "ticket": 161,
+     "kind": "outcome",
+     "words": "Task call 161-261217033043: failed · everything shows except the cancel window, which still uses \"work order sent to ve…"
+    },
+    {
+     "record": 27332,
+     "ticket": 151,
+     "kind": "incident",
+     "words": "0182: PM task call (151-261217033012) · task #151 · 2026-12-17 03:35 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 27331,
+     "ticket": 151,
+     "kind": "outcome",
+     "words": "Task call 151-261217033012: failed · release #641 is Live and byte-checked, but the live-read pages don't show the PM t…"
+    },
+    {
+     "record": 27317,
+     "ticket": 118,
+     "kind": "incident",
+     "words": "R6: PM task call (118-261217033002) · task #118 · 2026-12-17 03:33 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 27286,
      "ticket": 770,
@@ -12971,48 +12970,6 @@
      "ticket": 716,
      "kind": "incident",
      "words": "0182: ticket #716 · task #716 · 2026-12-17 02:45 UTC · A fetched batch answer (Dec 16, 22:45 UTC) not applied: no files…"
-    },
-    {
-     "record": 27097,
-     "ticket": 191,
-     "kind": "incident",
-     "words": "0182: ticket #191 · task #191 · 2026-12-17 02:45 UTC · A fetched batch answer (Dec 16, 22:45 UTC) not applied: no files…"
-    },
-    {
-     "record": 27096,
-     "ticket": 8,
-     "kind": "incident",
-     "words": "0182: ticket #8 · task #8 · 2026-12-17 02:45 UTC · A fetched batch answer (Dec 16, 22:45 UTC) not applied: no files or …"
-    },
-    {
-     "record": 27063,
-     "ticket": 2061,
-     "kind": "incident",
-     "words": "0182: PM task call (2061-261217022314) · task #2061 · 2026-12-17 02:28 UTC · its check failed or it gave no verdict: re…"
-    },
-    {
-     "record": 27062,
-     "ticket": 2061,
-     "kind": "outcome",
-     "words": "Task call 2061-261217022314: failed · release #637 is live and byte-checked, but the open-ticket stops, the five-in-a-r…"
-    },
-    {
-     "record": 27041,
-     "ticket": 2034,
-     "kind": "incident",
-     "words": "0182: ticket #2034 · task #2034 · 2026-12-17 02:15 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 27040,
-     "ticket": 2032,
-     "kind": "incident",
-     "words": "0182: ticket #2032 · task #2032 · 2026-12-17 02:15 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 26973,
-     "ticket": 201,
-     "kind": "incident",
-     "words": "0182: ticket #201 · task #201 · 2026-12-17 01:45 UTC · No activity for 7.5 hours at Planning (Priority 2: its stall tim…"
     }
    ]
   },
@@ -13042,10 +12999,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13499,
+   "agent": 13533,
    "escalation": 117,
    "substitution": 543,
-   "person": 875,
+   "person": 897,
    "governance": 166
   },
   "agent_share": 0.953,
@@ -13156,10 +13113,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 190,
+    "agent": 224,
     "escalation": 8,
     "substitution": 1,
-    "person": 237,
+    "person": 259,
     "governance": 10
    }
   ],
@@ -13225,7 +13182,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 147,
+    "person": 157,
     "governance": 17
    },
    {
@@ -13262,10 +13219,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11924,
+    "agent": 11951,
     "escalation": 52,
     "substitution": 356,
-    "person": 405,
+    "person": 414,
     "governance": 88
    },
    {
@@ -13273,7 +13230,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 97,
+    "person": 100,
     "governance": 24
    },
    {
@@ -13318,7 +13275,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 68,
+    "agent": 75,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14086,7 +14043,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 93,
+    "person": 103,
     "governance": 7
    },
    {
@@ -14110,10 +14067,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 127,
+    "agent": 154,
     "escalation": 0,
     "substitution": 1,
-    "person": 71,
+    "person": 80,
     "governance": 1
    },
    {
@@ -14122,7 +14079,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 17,
+    "person": 20,
     "governance": 2
    },
    {
@@ -14155,7 +14112,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 47,
+    "agent": 54,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
