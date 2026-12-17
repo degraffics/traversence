@@ -6,37 +6,43 @@
     "zip": "wq722-pageless.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 02:41:18",
     "staged_at": "2026-12-17 02:41:20",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 02:46:38",
+    "live_at": "2026-12-17 02:46:38",
     "files": {
         "app/lib/TeamRunner.php": {
             "sha": "ebb34507599c444e33e6f13a1d894ea954047d00bc355c556d5590a400b17019",
             "size": 276161,
-            "live_was": "570eb7e4ed967e2d48dfdfbdb6de836dbbd0c584063f6325269781d451be17e9"
+            "live_was": "570eb7e4ed967e2d48dfdfbdb6de836dbbd0c584063f6325269781d451be17e9",
+            "existed": true,
+            "old_sha": "570eb7e4ed967e2d48dfdfbdb6de836dbbd0c584063f6325269781d451be17e9"
         },
         "app/lib/ReleaseKind.php": {
             "sha": "de17877709381db77aff4c0d28a9089de477b54ac0e44d36d0b5e58e18fe3db3",
             "size": 14220,
-            "live_was": "50961bd36119bffb9637e6b17a1e2dd03befc3a99a4234d5de985871fc87a72b"
+            "live_was": "50961bd36119bffb9637e6b17a1e2dd03befc3a99a4234d5de985871fc87a72b",
+            "existed": true,
+            "old_sha": "50961bd36119bffb9637e6b17a1e2dd03befc3a99a4234d5de985871fc87a72b"
         },
         "app/lib/Releases.php": {
             "sha": "eb8bc65b664085305c824a38bd36e80e8c3b353028c84476805a026d156194f2",
             "size": 208686,
-            "live_was": "581a236934761127b7689fc1cde94b1c906dee6fe1f4062ebe43facd7224aea9"
+            "live_was": "581a236934761127b7689fc1cde94b1c906dee6fe1f4062ebe43facd7224aea9",
+            "existed": true,
+            "old_sha": "581a236934761127b7689fc1cde94b1c906dee6fe1f4062ebe43facd7224aea9"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T02:41:20+00:00",
+        "where": "live",
+        "at": "2026-12-17T02:46:42+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +52,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +87,41 @@
             "at": "2026-12-17T02:41:20+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T02:41:22+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T02:43:53+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T02:43:54+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #722's build: Held: it touches ticket-tier, so it waits for the Release & QA Engineering Lead's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #722 (queue.py record 722 decision --as \"Release & QA Engineering Lead (<session>)\" --note \"Tier 4 review of release #640: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T02:46:38+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Release & QA Engineering Lead passed it (Prior Ruling Check: decisions/0179 note of 2026-12-02 'fix the release bottleneck', order 2 (backend-only releases skip the browser look; money, security, private data, access and 0066 never skipped);), 2026-12-17 02:46:38 UTC, ticket #722."
+        },
+        {
+            "at": "2026-12-17T02:46:38+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T02:46:38+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T02:46:42+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
