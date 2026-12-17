@@ -18,7 +18,9 @@ because main moved meanwhile, and nothing reached releases/inbox until the CEO m
 A tools-only call (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11) names no zip: its ticket's plan names only this repository's
 tooling, and the session committed its change on the branch pm-task-<call>. --from-call lands that branch the same way (its PR
 opened and merged here), but only when every file it changes is under tools/ or .github/ (anything else reaches the site through
-a release, never this way), and a branch that doesn't merge is refused, never rebuilt. "Landed" only when main holds the branch's
+a release, never this way), and a branch that doesn't merge is refused, never rebuilt. A branch that changes a workflow file is
+refused (the run's GitHub App can't push one; a session lands it), and a branch made before main changed a workflow file has its own
+commits put on main's tip first, so its push carries main's workflow files (#2067: pm-run 49994301902's #201 was refused). "Landed" only when main holds the branch's
 commit; the line names it ("pm-task-<call> is in main (<commit>)"), and outcome.py and the site each check main again.
 
 Uses git and `gh api` (GH_TOKEN). Tests: test_land.py (a local bare origin; the GitHub calls are a seam).
@@ -242,7 +244,16 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
                 return False, why
         if not b:
             return False, 'no open PR, no committed branch and no file in the working tree carries %s%s' % (INBOX, zipname)
-        git('push', '-q', remote, '%s:refs/heads/%s' % (b, b), cwd=cwd)
+        git('fetch', '-q', remote, 'main', cwd=cwd)
+        tip = git('rev-parse', b, cwd=cwd); base = git('merge-base', remote + '/main', tip, cwd=cwd)
+        if stale_workflows(base, tip, cwd, remote):   # #2067: never push main's older workflow files back (the App is refused)
+            tip, why = onto_main(base, tip, cwd, remote)
+            if why:
+                return False, 'the branch %s %s' % (b, why)
+            git('update-ref', 'refs/heads/' + b, tip, cwd=cwd)
+            git('push', '-q', '--force', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
+        else:
+            git('push', '-q', remote, '%s:refs/heads/%s' % (b, b), cwd=cwd)
         ok, pr = gh.open_pr(b, 'Release %s' % zipname, (note or 'Release %s, landed by tools/pm-task/land.py (#628).' % zipname)
                             + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
         if not ok:
@@ -341,7 +352,20 @@ def land_branch(call, gh, cwd='.', remote='origin', branch=None):
     bad = outside(changed)
     if bad:
         return False, 'the branch %s changes %s, outside tools/, .github/ and workers/: a site file goes through a release (send.py)' % (b, ', '.join(bad[:5])), True
-    git('push', '-q', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
+    wf = workflows(changed)
+    if wf:
+        return False, ('the branch %s changes %s: the run\'s GitHub App may not push a workflow file (no workflows permission), so a '
+                       'session lands it (R1; #2067)' % (b, ', '.join(wf[:5]))), True
+    # #2067: a branch made before main changed a workflow file carries the old copy, and GitHub refuses the App's push of it
+    # (pm-run 49994301902, #201: "refusing to allow a GitHub App to create or update workflow .github/workflows/pm-run.yml");
+    # the run's own commits are put on main's tip instead, so the branch's workflow files are main's
+    if stale_workflows(base, tip, cwd, remote):
+        tip, why = onto_main(base, tip, cwd, remote)
+        if why:
+            return False, 'the branch %s %s (tooling is never rebuilt by guess: apply it again on main)' % (b, why), True
+        git('push', '-q', '--force', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
+    else:
+        git('push', '-q', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
     pr = gh.pr_for_branch(b)
     if pr is None:
         ok, pr = gh.open_pr(b, 'Tooling %s' % b, 'Repository tooling only (%s), landed by tools/pm-task/land.py with no site release (#1136; decisions/0182 §2.1–2.2).'
@@ -363,6 +387,35 @@ def land_branch(call, gh, cwd='.', remote='origin', branch=None):
     if not in_main(tip, cwd, remote):
         return False, 'PR #%d merged but main does not hold %s' % (n, tip), True
     return True, '%s is in main (%s, PR #%d)' % (b, tip, n), True
+
+
+WORKFLOWS = '.github/workflows/'
+
+
+def workflows(paths):
+    """Pure: the workflow files among a branch's own changes (the PM run's GitHub App may never push these)."""
+    return sorted(p for p in paths if p.startswith(WORKFLOWS))
+
+
+def stale_workflows(base, tip, cwd, remote='origin'):
+    """The workflow files whose copy at the branch's tip differs from main's (main changed them after the branch was made)."""
+    return [p for p in git('diff', '--name-only', remote + '/main', tip, '--', WORKFLOWS, cwd=cwd).splitlines() if p]
+
+
+def onto_main(base, tip, cwd, remote='origin'):
+    """#2067: the branch's own commits (base..tip, merges left out) cherry-picked onto main's tip. -> (new tip, '') or ('', why not)."""
+    own = git('rev-list', '--reverse', '--no-merges', '%s..%s' % (base, tip), cwd=cwd).split()
+    wt = tempfile.mkdtemp(prefix='land-')
+    git('worktree', 'add', '-q', '--detach', wt, remote + '/main', cwd=cwd)
+    try:
+        for c in own:
+            p = subprocess.run(['git', '-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+                                'cherry-pick', '--allow-empty', '--keep-redundant-commits', c], cwd=wt, capture_output=True, text=True)
+            if p.returncode != 0:
+                return '', 'does not merge with main (its commit %s does not apply on main\'s tip)' % c[:10]
+        return git('rev-parse', 'HEAD', cwd=wt), ''
+    finally:
+        git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
 
 
 def merge_direct(tip, branch, cwd, remote='origin'):
