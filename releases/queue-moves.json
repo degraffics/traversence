@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 1126,
-   "record": {
-    "kind": "decision",
-    "body": "Gap found (live read run 49979052390, 04:53 UTC): release #647 went to Ready to publish (state vetted) at 03:38 UTC under the front-end hold, before Jason lifted it (move 14752, 04:30). Lifting the hold changes only the setting: nothing moves releases already parked at Ready to publish, and the releases tick reads only staged releases. So #647 still waits for a person's Publish: a hold with no way out once its cause is gone. Fix (a small release on this ticket, after #2067 r2e): QueueReview::flowSwitch front-off publishes, through autoPublish, every release whose last step was FRONT_HOLD's Ready to publish (an event, R38), and the tick catches any it missed; test: a vetted-by-front-hold release publishes on front-off and doesn't on front-on.",
-    "role": "CEO"
-   },
-   "n": 14854,
-   "at": "2026-12-17T04:53:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49979285494)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 49979285494 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 14855,
-   "at": "2026-12-17T04:54:28Z"
-  },
-  {
    "session": "Project Manager (pm-run 49979285494)",
    "id": 905,
    "record": {
@@ -10052,7 +10030,18 @@
    },
    "n": 15819,
    "at": "2026-12-17T10:53:44Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50035436982)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50035436982 ended (#2035): mode deliver; jobs: read success, triage skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50035436982",
+    "role": ""
+   },
+   "n": 15820,
+   "at": "2026-12-17T10:54:33Z"
   }
  ],
- "last_n": 15819
+ "last_n": 15820
 }
