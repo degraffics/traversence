@@ -1,9 +1,57 @@
 {
  "release": "681",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T12:22:32.712Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "Live: the Founder's mail log (Mailer::log row) shows one Status report sent to the Founder only",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "its ticket count equals QueueRead::export()['n'] read on live (website/api/queue-read.php) the same minute, each row carrying id, section, stage, role, status and next from its own record",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a control_log line 'Status report sent: N tickets' exists",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a before-and-after count of rows in the queue tables and releases is unchanged (no site changes made)",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 81,
- "run": "https://github.com/degraffics/traversence/actions/runs/50050476822",
- "signins_failed": {}
+ "seconds": 284,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50051277284",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/681/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/681/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/681/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/681/faq-php-390-after.jpg"
+  }
+ ]
 }
