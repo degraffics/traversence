@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:01:25.842Z",
+ "at": "2026-12-17T04:03:50.051Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8,14 +8,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T02:45:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
-  },
-  {
-   "id": 81,
-   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T02:45:02Z",
-   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 82,
@@ -2502,16 +2494,16 @@
    "why": "Jason, 2026-11-27: \"if we dont make our communication align with delivery… we fail to be the choice\". Notify's email, push, Pulse rows and notices, followed by the advocates as guest, member and business owner",
    "source": "decisions/0181 gate 1 note (#1579) · 0172 and 0176 notes · CLAUDE.md \"Never a dead end\"",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "promise-check-81.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -3643,10 +3635,10 @@
    "owner": "Builder (session_01CXLi5iyhgwNk36Gm58GdYT)",
    "release": "code-first-160.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (160-261217040248)",
    "returned": "Returned to the queue Dec 17, 03:42 UTC: PM task call (160-261217034002) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -5491,9 +5483,11 @@
    "stage": "confirmation",
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
-   "session": "PM task call (697-261217035810)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 697-261217035810 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
@@ -12832,8 +12826,20 @@
    }
   ],
   "untyped": {
-   "count": 194,
+   "count": 196,
    "last_day": [
+    {
+     "record": 27517,
+     "ticket": 697,
+     "kind": "incident",
+     "words": "0182: PM task call (697-261217035810) · task #697 · 2026-12-17 04:03 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 27516,
+     "ticket": 697,
+     "kind": "outcome",
+     "words": "Task call 697-261217035810: failed · release #648 is live and byte-checked, but test_697.php doesn't exist and #366's T…"
+    },
     {
      "record": 27443,
      "ticket": 637,
@@ -12941,18 +12947,6 @@
      "ticket": 151,
      "kind": "outcome",
      "words": "Task call 151-261217033012: failed · release #641 is Live and byte-checked, but the live-read pages don't show the PM t…"
-    },
-    {
-     "record": 27317,
-     "ticket": 118,
-     "kind": "incident",
-     "words": "R6: PM task call (118-261217033002) · task #118 · 2026-12-17 03:33 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 27286,
-     "ticket": 770,
-     "kind": "incident",
-     "words": "0182: ticket #770 · task #770 · 2026-12-17 03:30 UTC · A fetched batch answer (Dec 16, 23:15 UTC) not applied: no files…"
     }
    ]
   },
@@ -12982,10 +12976,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13568,
+   "agent": 13574,
    "escalation": 117,
    "substitution": 543,
-   "person": 943,
+   "person": 946,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13096,10 +13090,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 259,
+    "agent": 265,
     "escalation": 8,
     "substitution": 1,
-    "person": 305,
+    "person": 308,
     "governance": 10
    }
   ],
@@ -13165,7 +13159,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 173,
+    "person": 174,
     "governance": 17
    },
    {
@@ -13202,10 +13196,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11979,
+    "agent": 11983,
     "escalation": 52,
     "substitution": 356,
-    "person": 428,
+    "person": 430,
     "governance": 88
    },
    {
@@ -13266,7 +13260,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 81,
+    "agent": 83,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14034,7 +14028,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 119,
+    "person": 120,
     "governance": 7
    },
    {
@@ -14058,10 +14052,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 182,
+    "agent": 186,
     "escalation": 0,
     "substitution": 1,
-    "person": 94,
+    "person": 96,
     "governance": 1
    },
    {
@@ -14112,7 +14106,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 60,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
