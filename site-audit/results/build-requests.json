@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:33:48.812Z",
+ "at": "2026-12-17T13:38:35.840Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -740,7 +740,7 @@
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
    "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "session": "PM task call (3-261217133002)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (3-261217073317) was silent on it.",
    "help": [
     "Help request: task call 3-261217084906 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -902,7 +902,7 @@
    "tier": null,
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
    "done_when": "Requests clear by themselves",
-   "session": "PM task call (8-261217133004)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 8-261217082057 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -1030,10 +1030,11 @@
    "tier": null,
    "build_brief": "ClientOrders.php::legs (new, beside boardState): leg 1 = first work order out and not received (At the vendor / Ready at <vendor> for us to collect / On its way to us, with carrier and tracking from order_work_orders.delivery/status/carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with order_lines.ship_carrier/tracking. No work order: as before. No migration.\nClientOrders.php::boardState (l.989, Delivery block l.1005-1020): word and sentence come from legs(), not the stage-only reading, so Order #12 (Will Call) no longer says 'Ready for pickup at our shop' before Receive.\nClientOrders.php::deliverables: use legs() for the delivery line where it shows the leg.\nWorkOrders.php::goesTo (new): a shipping work order with no ship-to goes to us (our address), never blank.\nWorkOrders.php::legWords (new): one wording for a work order's leg, shared by legs() and the vendor email.\nWorkOrders.php::moveItems: on Receive, the order's delivery switches from leg 1 to leg 2.\nfaq.md: delivery entry updated from the visitor's view (check faq.php# anchors first).\nMirror not checked out in this call (no traverse-3way-sync present); names taken from the ticket's earlier live check. Apply session adds tools/order-tests/m2b.php: Order #12 reads vendor leg before Receive and client leg after; no-ship-to work order goes to us. Follow-up: client-order.php and tools.php untouched.",
    "done_when": "Live · Order #12 reads right",
-   "session": "PM task call (14-261217133006)",
+   "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 14-261217084524 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 14-261217084524 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request: task call 14-261217133006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
    "ready": false,
@@ -1284,7 +1285,7 @@
    "tier": null,
    "build_brief": "Release 1 of phase 2: the Thread section, no AI (Ask Claude, Start the build, Gemini read are follow-ups; faq.md entry in a small follow-up ticket, R16). TaskThread.php (new): ensure() creates control_gauge_task_posts, safe twice; post() refuses an empty body; posts()/thread() merge staff posts with GaugeTasks::history(), oldest first; render() returns the section (data-spell box, TvAsk, data-tv-time). GaugeTasks::history gives each row a kind; report adds a thread count. control-console.php::tv_cb_wq_page: Thread section last, after tv_cb_wq_runs, via TaskThread::render. api.php: new action qpost in the existing qhistory in_array list, and qhistory returns the merged thread. admin-control.js: post button via the wqpSend/wqpLoad pattern, redraw the section. Answers: permission key: no new key, reuse the control tool's ControlBoard::can() check already above those actions (no config.workq.thread). The api.php anchors (qhistory list line 239, qhistory block line 256) occur once each in the live mirror. The apply session adds tools/control-board-tests/thread.php (the folder's plain-php style, README line): ensure twice, post/posts order, history merge, empty body refused. No migration file: ensure() creates the table.",
    "done_when": "The transition plan's phase 2 live: tasks worked in their thread through the four stages, each role's queue on the Work queue, cutover by Tue Dec 15, 2026",
-   "session": "PM task call (22-261217133007)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (the Project Manager, from run #2546, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #22: Work queue phase 2\nStage: Confirmation, idle 4 hours. Priority 2. Lane: Project Manager.\nIts gate still needs: every step is confirmed (it moves by itself).\nIts Unstick ticket, task #761, is idle too.\nDecisions attached: 0179, 0180.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: escalated: 2 task calls failed on it (decisions/0182 §2.4))",
@@ -1696,7 +1697,9 @@
    "done_when": "Every order suite green",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the question step: route: session, because only a session can do what its question needs: \"#47 needs a session with the design harness (database `tvh` with the full orders schema, and the PHP server on port 8790) to reproduce and fix the m1, m1b, collect-balance and complete-owed suites; the PM or session manager decides who.\". A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "customer-service-manager",
    "ready": true,
    "priority": 2,
@@ -2072,7 +2075,7 @@
    "tier": null,
    "build_brief": "Swap the Play CDN for one built stylesheet website/css/tv-tailwind.css (new; built by tailwindcss CLI v3 from the config in page-shell.php: fontFamily serif/display/sans, content = app/ui and website php/js; committed minified, no CDN call). page-shell.php: replace the CDN script and tailwind.config block with a <link rel=stylesheet href=/css/tv-tailwind.css?v=filemtime>. auth-nav.php::tv_nav_head: same link (keep $loadTailwind flag, now loads the sheet). index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php: same swap (keep the early background paint in the first two). csp.php: drop https://cdn.tailwindcss.com from script-src (line 63); StagingGate.php: same in its script-src (line 314) and its 'tailwind' allow row. OutsideServices.php (rows at 188, 288, 365, case 937) and Preflight.php (line 105 styles check, case 1144): retire the tailwind service, probe the sheet at /css/tv-tailwind.css instead. Test the apply session adds: tools/ test that no site file references cdn.tailwindcss.com and the sheet exists, defines the font-serif/display/sans tokens and the classes the pages use; then Design reviewer at 1280 and 390 per page kind. Follow-up: Automation.php 'tailwind' label, privacy.php/faq.md wording and the CLI build step in CI are left to a later part.",
    "done_when": "Every page kind passes the Design reviewer at 1280 and 390 on the built sheet",
-   "session": "PM task call (87-261217133010)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 87-261217100640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -2324,7 +2327,7 @@
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "done_when": "Count of guides per ring on live (zone tier 3, cluster tier 4, 1A towns tier 5) from place_guides joined to Guides::tree, shown on the admin Guides page (admin/resource-guides.php): each ring's published count equals its places with coordinates and at least min_listings listings (the zone exempt), and a later ring only has guides once the one before is written or skipped; every 1A town guide scores 70 or more (the 'Guides publish themselves' threshold, AiClient guide_publish) and is live, self-published at 70 or worked to 70 by the Editorial Director's lane; the month's AI spend stays at or under the $40 cap",
-   "session": "PM task call (99-261217133013)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 99-261217043122 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -2570,7 +2573,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Measure: go/no-go passed on Thu Dec 31, 2026. Due: Fri Jan 1, 2027",
-   "session": "PM task call (118-261217133014)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 05:32 UTC: PM task call (118-261217053005) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -2784,7 +2787,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "PM task call (139-261217133015)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -2967,7 +2970,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged); two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log; tests for Releases::agentGate/autoPublish pass N of N",
-   "session": "PM task call (149-261217133016)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "",
@@ -3059,7 +3062,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Still to do (a partial delivery, pm-run 49970395989): the paid-API rung in `STEP_AI['stall']` needs a Founder tree re-approval, and the remaining steps-to-jobs moves are not built",
-   "session": "PM task call (160-261217133019)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 03:42 UTC: PM task call (160-261217034002) was silent on it.",
    "help": [
     "Help request: task call 160-261217040248 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -3091,7 +3094,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "https://traversence.com/terms.php#fix-credit-refund shows the standard-order section (scope, all sales final, eligibility and time limits, remedies, refunds) with anchors fix-credit-refund, what-is-a-fix, shipping-delays and client-orders still present; the Terms says credits last 12 months and the deposit is non-refundable once the vendor's work order is scheduled for production, with no [confirm with counsel] on it and the 'Last updated' date filled instead of [date of publishing]; faq.php#what-if-something-s-wrong-with-my-order says 12 months, not 90 days; Orders::CREDIT_DAYS (sync-app/lib/Orders.php:134) is 12 months and a newly issued credit shows its expiry date; the order cancel window uses the same production-scheduled moment (0178 §2 amended)",
-   "session": "PM task call (161-261217133020)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 161-261217033043 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -3331,7 +3334,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A page-changing ticket can't enter Building without its specialists' recorded design review and an approval; every look runs the design rules and the ticket's Done-when checks; before-and-after screens show on the ticket and the release card",
-   "session": "PM task call (189-261217133022)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -3549,7 +3552,7 @@
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.",
-   "session": "PM task call (200-261217133024)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 200-261213025310 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -3794,10 +3797,11 @@
    "tier": null,
    "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 §11' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
    "done_when": "The vector index's alarm reads 'Behind: N to go, about X days' (not 'Down') while it is incomplete but Supabase answers; the cause of the ~8 an hour fill is named on the ticket; any settings change stays inside Gemini's free tier and AI cap.",
-   "session": "PM task call (220-261217133026)",
+   "session": "",
    "returned": "",
    "help": [
-    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 220-261213022018 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 220-261213022018 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4).",
+    "Help request: task call 220-261217133026 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
    "ready": false,
@@ -3894,7 +3898,7 @@
    "tier": null,
    "build_brief": "Tools-only ticket: no site file; batch.py is this repo's own tooling (mirror has no copy).\ntools/batch/batch.py::build: read optional job field \"expect_tokens\" (expected answer length, set by the submitter, e.g. from a prior pass); compare with max_tokens. Over it: refuse the whole file before anything is sent (sys.exit 'Refused (nothing was sent): line N (id) expects ~X output tokens but max_tokens is Y'), like the existing ticket refusal. Job with \"allow_cut\": true is warned only (stderr WARNING), not refused.\nNo expect_tokens given: a cheap heuristic warns (never refuses) when max_tokens < 1500 and the prompt asks for many parts (e.g. >8 numbered/listed items or >3 files), since #151's cut-offs came from short limits on long answers.\nAlso print per-job warning count in submit's summary line. Update the module docstring's jobs.jsonl line to document expect_tokens/allow_cut.\ntools/batch/test_batch_maxtokens.py (new, same style as test_batch_blank.py, no network, ticket check stubbed as in test_batch_ticket.py): (1) expect 3000 vs max 2000 -> SystemExit, (2) expect 1000 vs 2000 -> passes, (3) allow_cut -> passes with warning, (4) heuristic warns not refuses. Shown by running python3 tools/batch/test_batch_maxtokens.py plus the existing batch tests.\nFollow-up: auto-measuring expected length from past cost.json answers is left out.",
    "done_when": "tools/batch/batch.py's submit warns or refuses (with a test in tools/) when a job's expected output exceeds its max_tokens, shown by a test run; the change is live in the mirror and byte-checked.",
-   "session": "PM task call (264-261217133027)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 264-261217120531 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4025,7 +4029,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "staging.trvgo.us/admin/api.php is not offered as a page by Releases::pages() and a failed browser-followed admin link (enter, download, report, doc) shows a page with the reason, not JSON, checked live at 1280 and 390; a staff test account signs in on staging, checked live at 1280 and 390; #410's before-and-after checks re-run with no sign-in failure; both incidents recorded with where each lesson lives",
-   "session": "PM task call (284-261217133029)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 284-261216233002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4343,7 +4347,7 @@
    "tier": null,
    "build_brief": "Review ticket: the CIO with the CTO records the Tier 4 verdict on #373 (Queue truth #434) on this ticket; no site change is required unless a condition fails. Files are the ones the review reads. PmCommand::approved,approve: confirm R3a wording says approval never covers a Tier 5 ruling and a Tier 5 ticket needs its own approved row (never inherited from the parent). PmCommand: an Undo for approve (unapprove, beside approve) is the gap if absent: refused when done, withdrawn, Tier 5 or acted on; clears approved_at/approved_by; records 'Approval undone'. ApprovalMatrix ticket.plan row: record column states approve is undoable until Building and that R3a never extends Tier 5. ReleaseKind: state that INSERT/REPLACE are exempt from data_reason (ROW_CHANGING_VERBS UPDATE,DELETE) in the docblock of the row-changing check. Prior Ruling Check cites decisions/0180 §3 and §4 (major-data-mutation territory) and R3a. Verdict on each of the 3 conditions and the 5 checks of run #1968 goes in the record. Test the apply session adds: a unit test for PmCommand::unapprove and approved at Tier 5, and one for the ReleaseKind exemption. Follow-up: none.",
    "done_when": "The Tier 4 review of #373 is recorded on this ticket by the CIO with the CTO, with its Prior Ruling Check citing the ADR and section (0180 §3), and a verdict on each of the 3 conditions and the 5 checks of run #1968.",
-   "session": "PM task call (637-261217133032)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:46 UTC: PM task call (637-261217074317) was silent on it.",
    "help": [
     "Help request: task call 637-261217034006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10022,9 +10026,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "verify-reads-2067-2.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
@@ -10616,6 +10620,36 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2102,
+   "at_utc": "2026-12-17T13:38:17Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "#752 r2: one triage run beside up to N-1 delivery runs, so pm-run reaches N (3) at once",
+   "what": "#752 r2: one triage run beside up to N-1 delivery runs, so pm-run reaches N (3) at once",
+   "was": "task",
+   "why": "Release #682 (#752) is live and byte-checked, but DecidingPm::work() asks triage alone while any ticket is untriaged (new and stale tickets arrive every few minutes), so deliveries wait behind triage: pm-run reached 2 at once, not 3 (13:17-13:31 UTC). Jason, 2026-12-17, #2035 move 16154: maximum productivity, no ticket unattended.",
+   "source": "#752 (r2 of its build; handoffs/752-parallel-pm.md)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "pm-run.yml shows 3 runs in progress at once (one triage beside deliveries when both wait); no two runs share a ticket or scope file (releases/pm-locks.json); a triage run never runs beside another triage run; tools/deciding-pm-tests/parallel_752_db.php passes on MariaDB",
+   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -11041,8 +11075,20 @@
    }
   ],
   "untyped": {
-   "count": 377,
+   "count": 379,
    "last_day": [
+    {
+     "record": 30667,
+     "ticket": 220,
+     "kind": "incident",
+     "words": "0182: PM task call (220-261217133026) · task #220 · 2026-12-17 13:38 UTC · its check failed or it gave no verdict: no a…"
+    },
+    {
+     "record": 30615,
+     "ticket": 14,
+     "kind": "incident",
+     "words": "0182: PM task call (14-261217133006) · task #14 · 2026-12-17 13:36 UTC · its check failed or it gave no verdict: no ans…"
+    },
     {
      "record": 30205,
      "ticket": 2035,
@@ -11150,18 +11196,6 @@
      "ticket": 770,
      "kind": "incident",
      "words": "0182: ticket #770 · task #770 · 2026-12-17 12:30 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 29767,
-     "ticket": 191,
-     "kind": "incident",
-     "words": "0182: ticket #191 · task #191 · 2026-12-17 12:30 UTC · No activity for 13.7 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 29765,
-     "ticket": 311,
-     "kind": "incident",
-     "words": "0182: PM task call (311-261217122425) · task #311 · 2026-12-17 12:29 UTC · its check failed or it gave no verdict: rele…"
     }
    ]
   },
@@ -11191,10 +11225,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14825,
+   "agent": 14934,
    "escalation": 143,
-   "substitution": 601,
-   "person": 1923,
+   "substitution": 602,
+   "person": 1934,
    "governance": 184
   },
   "agent_share": 0.952,
@@ -11305,10 +11339,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1516,
+    "agent": 1625,
     "escalation": 34,
-    "substitution": 59,
-    "person": 1285,
+    "substitution": 60,
+    "person": 1296,
     "governance": 28
    }
   ],
@@ -11374,7 +11408,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 4,
-    "person": 42,
+    "person": 45,
     "governance": 0
    },
    {
@@ -11382,12 +11416,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 554,
+    "person": 558,
     "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 973,
+    "agent": 975,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11419,10 +11453,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12877,
+    "agent": 12980,
     "escalation": 69,
-    "substitution": 396,
-    "person": 682,
+    "substitution": 397,
+    "person": 685,
     "governance": 97
    },
    {
@@ -11430,7 +11464,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 74,
-    "person": 255,
+    "person": 256,
     "governance": 25
    },
    {
@@ -11475,7 +11509,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 4,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11499,7 +11533,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 282,
+    "agent": 284,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12276,7 +12310,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 33,
+    "person": 36,
     "governance": 0
    },
    {
@@ -12285,13 +12319,13 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 500,
+    "person": 504,
     "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 54,
+    "agent": 56,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12318,10 +12352,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1080,
+    "agent": 1183,
     "escalation": 17,
-    "substitution": 41,
-    "person": 348,
+    "substitution": 42,
+    "person": 351,
     "governance": 10
    },
    {
@@ -12330,7 +12364,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 6,
-    "person": 175,
+    "person": 176,
     "governance": 3
    },
    {
@@ -12372,7 +12406,7 @@
    {
     "day": "2026-12-17",
     "role": "failed runs (#2061)",
-    "agent": 4,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12390,7 +12424,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 261,
+    "agent": 263,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12416,6 +12450,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2067,
+    "at_utc": "2026-12-17T13:37:26Z",
+    "who": "Builder 2067 r2k (session_01CXLi5mAc64zLsuuVHBfTxg)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
    {
     "ticket": 58,
     "at_utc": "2026-12-17T13:30:40Z",
@@ -12579,13 +12620,6 @@
    },
    {
     "ticket": 770,
-    "at_utc": "2026-12-17T13:17:50Z",
-    "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 769,
     "at_utc": "2026-12-17T13:17:50Z",
     "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
     "step": "decision",
