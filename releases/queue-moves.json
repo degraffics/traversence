@@ -4,17 +4,6 @@
    "session": "PM task call (735-261217052842)",
    "id": 735,
    "record": {
-    "kind": "result",
-    "body": "Release #632 live 2026-12-17 01:47Z, byte-checked (live-read/ticket.json); code in mirror: GaugeTasks.php:247 (Active needs worker + event inside stall time), PmCommand.php:286-317 (one stall flag per period, collapseFlags), GaugeTasks.php:101 + QueueDispatch.php:103 (Still missing recomputed). Live queue.json: all 5 In progress tickets have a named owner/session; event times not in queue.json and no Active-now text in verify-* so 'event inside stall time' not shown live. pm_flags rows not shown on any live-read page. Tests: no #735-specific test exists under tools/*-tests (grep); stage_truth_test passes; queue_truth_db.php fails 3 checks on bench (migration 2026-12-10_queue_truth.sql absent from mirror path, GITHUB token) - not conclusive. No sandbox check written for #735.",
-    "role": "PM task call"
-   },
-   "n": 14905,
-   "at": "2026-12-17T05:32:52Z"
-  },
-  {
-   "session": "PM task call (735-261217052842)",
-   "id": 735,
-   "record": {
     "kind": "end",
     "body": "verify ended: fail (tests for the Done when not found)",
     "role": "PM task call",
@@ -11015,7 +11004,19 @@
    },
    "n": 15960,
    "at": "2026-12-17T11:32:52Z"
+  },
+  {
+   "session": "PM task call (195-261217113128)",
+   "id": 195,
+   "record": {
+    "kind": "end",
+    "body": "answered; no files changed",
+    "role": "PM task call",
+    "cost_usd": 0.15
+   },
+   "n": 15961,
+   "at": "2026-12-17T11:32:54Z"
   }
  ],
- "last_n": 15955
+ "last_n": 15961
 }
