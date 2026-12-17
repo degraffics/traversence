@@ -1,0 +1,44 @@
+{
+    "id": 728,
+    "title": "A docs or tools ticket closes on its verifier's pass, citing its change in main; the verifier's closing line is read (#2067 r6c)",
+    "why": "(a) DecidingPm::confirm closed a ticket only when a live release was on record, so a ticket with no site files that its verifier passed never reached Done: #2109 sat at Confirmation after its verify call passed (move 18119) and its independent verifier passed (move 17967), and #2124 closed as 'Done: confirmed' with no evidence named. Such a ticket (no app/, website/ or trvgo/ file in its plan, no release named or on record) now closes on its verifier's pass, a verifier session's record or its verify call's, citing the commit or PR its records name that GitHub says main holds (the site's git merge-base --is-ancestor; CLAUDE.md R2, decisions/0182 Settled 7); its pre-build sketch step is confirmed as no screen to sketch; Undo: queue.py pm <id> unconfirm. A ticket whose plan names a site file still closes only by its live, byte-checked release. (b) verifyVerdict read only a record that starts with 'Verify:'; a longer record ending 'Verify: pass' or 'Verify: fail — …' is read too, never the words mid-sentence.",
+    "proposals": "",
+    "zip": "wq2067-r6c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0190-how-do-you-check-that-a-fix-is-really-finished.md": {
+            "sha": "7c0216929446e25c4aa3b82c0cc203afd6e7a4ba83120121148d2b55d6a6679e",
+            "size": 1026,
+            "live_was": "3770c2cf83aea5283c4c753a4f30122ca7ff68bee59c6cd16100cf3081608a2c"
+        },
+        "app/lib/DraftCheck.php": {
+            "sha": "baf0850df5b51185ccb4b3b84a91800e9fa848df6c987ac918982682a796e2f1",
+            "size": 89752,
+            "live_was": "bd7ce68d987fb834e71deea5bcca94e65ded2a81e7854ec45fc74f2fc8bcc996"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "4a916a53c568f4a593daa6bac7afec86842f718c1aabed5741de6830d8a8ee41",
+            "size": 170370,
+            "live_was": "a795129f23fc634f07d7946a5cfa292f81015cd2cb99a16d44170f3f481c6e57"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:51:50+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2067-r6c.zip: 3 files."
+        }
+    ]
+}
