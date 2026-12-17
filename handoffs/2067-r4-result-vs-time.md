@@ -57,10 +57,28 @@ kick finds it. Test `expected_2067b_db.php` 7/7 (2 fail without); every other de
 its expected time (a due date someone set still first, move 13476); GaugeTasks::queue carries it to the panel and the on-time gauge.
 Test `expected_2067c_db.php` (in main; fails until it ships). #735's own on-time count reads ExpectedTime::state already (its message).
 
+## r4c (Live, release #701) and r4c-2 (Live, release #703): paced by class, re-triage first, every late ticket's condition
+
+The CEO's pace decision (14:43 UTC, with the senior CEO): the first class (Jason's own: asked_by Jason/Founder or expedited; Critical;
+Urgent) escalates up to `ESC_FIRST_PER_CHECK` = 3 per drain, Jason's own first; every other late ticket is triaged again first (act
+`retriage`, at most once a day: `DecidingPm::work` counts it as triage work, `triage.py batches` gives it `retriage`: do, merge, close or
+re-time), and only one still "do" and late escalates, 1 per drain. Each late ticket carries its condition (`control_ticket_expected.cond`):
+"Delayed: waiting on …" or "Escalated to <role> at HH:MM UTC, due by <time>"; queue-read's `expected` gives `condition` and `act` per
+ticket and `delayed`/`silent` counts. The Overdue record leads with its act (the 300-character History line had cut it). r4c-2: a watched
+condition with no date has no expected time (Delayed, its event the reason), never escalated; with PR #2539 an answer that says not to plan
+(#124 on hold by Jason's word, #135 watched on #107) is recorded once as the watched condition, never re-asked. pm-run's deliver job loads
+the live schema into lv_main and tvh (PR #2537, live-read READ=schema). Tests: expected_2067_db.php 53/53, expected_2067b_db.php 7/7.
+
+## #2090 rework (Live, release #702): the Report's two lines
+
+"Past expected time" reads ExpectedTime's late count, each late ticket with its step, time and condition; "Needs Founder" counts the
+Resolution briefs waiting for Jason from the tickets (and names those being written). `tools/report-tests/report-founder-late-2090.php` 9/9.
+
 ## Open: the late count isn't falling yet
 
-The check now sees every stall; only PM runs (one at a time, or #752's parallel runs) and paced escalations clear them, so the backlog
-(84 late at 14:40) drains at about one escalation per drain. The pace is the COO's and CFO's call (ESC_PER_CHECK, parallel runs), reported
+The check now sees every stall; only PM runs (one at a time, or #752's parallel runs) and paced escalations clear them. Late: 84 (14:40),
+88 (~17:05), 86 (~17:25: 302 open, 23 escalated, 60 delayed, 3 silent). r4b-2 (the queue's late flag) waits on #735's QueueTruth.php
+(release #699 withdrawn; asked whether they re-send first). The pace is the COO's and CFO's call (ESC_PER_CHECK, parallel runs), reported
 to the CEO, not changed here.
 
 ## What the system learned
