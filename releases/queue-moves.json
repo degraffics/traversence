@@ -4,17 +4,6 @@
    "session": "PM task call (1010-261217140810)",
    "id": 1010,
    "record": {
-    "kind": "start",
-    "body": "verify call: checking Done when from live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 17041,
-   "at": "2026-12-17T14:11:57Z"
-  },
-  {
-   "session": "PM task call (1010-261217140810)",
-   "id": 1010,
-   "record": {
     "kind": "result",
     "body": "Part 1 PASS: test_queue_new_goal.py ran 4/4 OK (test_own_ticket_passes, test_other_ticket_or_session_refused; queue.py:177-178 own-ticket check). Part 2 not shown: live-read/ticket.json has no releases for #1010 and no live thread of a freshly made ticket was read (donewhen.json names no page); needs a new ticket's first task call on live.",
     "role": "PM task call"
@@ -11849,7 +11838,18 @@
    },
    "n": 18146,
    "at": "2026-12-17T20:11:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5mBF3BsA79D9Z8Ua9X)",
+   "id": 2030,
+   "record": {
+    "kind": "decision",
+    "body": "r2 built (queue-cleanup-2030-2.zip, PR #2571, main 234220f): cause of #1135 read on live: control_queue_apply meta-1136/backlog-1126/clean-2030 each 'kept: in the draft loop: planned with its files' (a plan copied from its Done root #224). Fix: QueueReview::cleanKeeps keeps a nested ticket about a ticket (chain's first link, or #2031's TicketGuard::nests) only by applyKeeps (release in flight, Resolution waiting); subjectOf reads the subject from the source when no parent; cleanRun runs clean-2030-2 after the end only for what is left, copy first, Undo queue.py undo-review 2030 clean-2030-2. TicketGuard unchanged (already refuses a new one; tested). Test queue_clean_2030_db.php 47/47: fixture seeds legacy rows as a person's ticket then uid 0, so it runs with the guard. #772 (Unstick of Done #224, not nested) stays with exempt() for #2035's triage.",
+    "role": ""
+   },
+   "n": 18147,
+   "at": "2026-12-17T20:12:04Z"
   }
  ],
- "last_n": 18132
+ "last_n": 18147
 }
