@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:01:12.843Z",
+ "at": "2026-12-17T13:03:05.110Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -82,6 +82,14 @@
    "at_utc": "2026-12-10T08:26:36Z"
   },
   {
+   "id": 691,
+   "what": "Laws read from their official sources, so Colorado and Utah open on team-reviewed records",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-17T11:30:02Z",
+   "at_utc": "2026-12-10T08:26:36Z"
+  },
+  {
    "id": 693,
    "what": "Pilot trials are Core only, with up to 3 chambers given the Co-Op Master Hub by a comped grant",
    "owner": "system · System Architect",
@@ -120,6 +128,14 @@
    "tier": 4,
    "offered_utc": "2026-12-17T12:45:03Z",
    "at_utc": "2026-12-10T08:26:43Z"
+  },
+  {
+   "id": 720,
+   "what": "Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:44Z"
   },
   {
    "id": 4,
@@ -4983,13 +4999,13 @@
    "tier": 3,
    "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
    "done_when": "Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).",
-   "session": "PM task call (691-261217125910)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 691-261213013024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5807,24 +5823,26 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 4,
-   "build_brief": "",
+   "build_brief": "Task #720: Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #112, #163. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Arizona TPT is collected and reversed correctly on orders, refunds and credits, and unused credits are tracked for unclaimed-property reporting, protecting Traversence's Arizona tax duty (Launch Checklist F.6; decisions/0178 note 2026-12-02 §2, 0098)\nIn scope: app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/\nDone when: Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources\nDecisions: 0095 QR codes as a paid service, sold through QuickBooks; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance",
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12196,6 +12214,36 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2095,
+   "at_utc": "2026-12-17T13:02:29Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #684 (Verify reads: the live schema for a verify's tests, verify-unread (2 tries, then) withdrew itself: send its fixed build",
+   "what": "Release #684 (Verify reads: the live schema for a verify's tests, verify-unread (2 tries, then) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its Done when isn't met on staging: the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12771,13 +12819,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14557,
+   "agent": 14560,
    "escalation": 127,
    "substitution": 567,
-   "person": 1859,
+   "person": 1868,
    "governance": 179
   },
-  "agent_share": 0.954,
+  "agent_share": 0.955,
   "days": [
    {
     "day": "2026-12-04",
@@ -12885,10 +12933,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1248,
+    "agent": 1251,
     "escalation": 18,
     "substitution": 25,
-    "person": 1221,
+    "person": 1230,
     "governance": 23
    }
   ],
@@ -12906,7 +12954,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 183,
+    "person": 185,
     "governance": 23
    },
    {
@@ -12962,7 +13010,7 @@
     "agent": 0,
     "escalation": 12,
     "substitution": 22,
-    "person": 519,
+    "person": 520,
     "governance": 19
    },
    {
@@ -12999,10 +13047,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12720,
+    "agent": 12722,
     "escalation": 56,
     "substitution": 373,
-    "person": 677,
+    "person": 679,
     "governance": 95
    },
    {
@@ -13010,7 +13058,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 71,
-    "person": 247,
+    "person": 248,
     "governance": 24
    },
    {
@@ -13050,7 +13098,7 @@
     "agent": 7,
     "escalation": 0,
     "substitution": 2,
-    "person": 33,
+    "person": 36,
     "governance": 0
    },
    {
@@ -13071,7 +13119,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 257,
+    "agent": 258,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13812,7 +13860,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 104,
+    "person": 106,
     "governance": 2
    },
    {
@@ -13857,7 +13905,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 0,
-    "person": 465,
+    "person": 466,
     "governance": 9
    },
    {
@@ -13881,10 +13929,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 923,
+    "agent": 925,
     "escalation": 4,
     "substitution": 18,
-    "person": 343,
+    "person": 345,
     "governance": 8
    },
    {
@@ -13893,7 +13941,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 3,
-    "person": 167,
+    "person": 168,
     "governance": 2
    },
    {
@@ -13929,7 +13977,7 @@
     "agent": 2,
     "escalation": 0,
     "substitution": 1,
-    "person": 21,
+    "person": 24,
     "governance": 0
    },
    {
@@ -13944,7 +13992,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 236,
+    "agent": 237,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
