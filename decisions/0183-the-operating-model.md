@@ -282,3 +282,14 @@ The $5-a-submit and $25-a-week batch figures were already withdrawn by 0180's no
 - No number holds work unless it is real capacity, money set aside, or a measured norm (§4, §5).
 - Every stage gate is code; a session can't move a ticket, and a gate's failure produces a resolution, never an edit.
 - #1126 builds the items marked Building, each release with a chain-test case that fails on live and passes on the build.
+
+## Note, 2026-12-17: the ticket blueprint is the reference (Jason)
+
+Jason, 2026-12-17 ~17:4x UTC (relayed by the senior CEO): "yes, send it with that order". The blueprint "A ticket, start to finish" ([the live doc](https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9); the repo's copy is `claude-docs/ticket-blueprint.md`) is the reference that every ticket, agent and session follows, from request to Done. Its gaps are built in this order, and no later stage starts while an earlier one is open:
+
+- **A. Machinery:** the verifier starts its own live read; the runaway guard rail trips on the offender; the two-pool rule; every role active; terms locked at the Plan gate; the plan-slot gap.
+- **B. The catcher:** ControlSensor widened to every path behind TicketGuard, then the readiness lines, then browser error reporting (#2109).
+- **C. Intake routes:** the routes listed in the blueprint's Step 1.
+- **D. The rule/FAQ mismatches,** and a code check for each step that holds a ticket when the step is skipped.
+
+The trial is scored through Dec 23 on three measures: first-time-right at 70% or better, Jason's requests live within their expected time, and the open queue falling.
