@@ -6,37 +6,40 @@
     "zip": "wq2061-r2a.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 03:01:26",
     "staged_at": "2026-12-17 03:01:28",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 03:04:01",
+    "live_at": "2026-12-17 03:04:01",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2950-i-m-on-the-traversence-team-how-does-the-project-manager-read.md": {
             "sha": "19f33b937fd84915d42d29b08e4977a5f047f1a127c5ea81efbfbf72be488a01",
             "size": 630,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/QueueRead.php": {
             "sha": "adc916e026faedcfb0b0c9ab1f064d446344a71795f2270bc31a079598d9b94f",
             "size": 7113,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/api/queue-read.php": {
             "sha": "719ce4f6ae112f3c2fe21c15a115d8bf5ce86b08030386e1a72ca7b0ae42aae6",
             "size": 2673,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T03:01:28+00:00",
+        "where": "live",
+        "at": "2026-12-17T03:04:04+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +49,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +89,31 @@
             "at": "2026-12-17T03:01:28+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T03:01:30+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T03:04:01+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T03:04:01+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T03:04:01+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T03:04:04+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
