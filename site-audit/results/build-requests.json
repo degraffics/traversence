@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:47:27.135Z",
+ "at": "2026-12-17T12:56:32.841Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -368,14 +368,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T12:15:03Z",
    "at_utc": "2026-12-10T08:26:50Z"
-  },
-  {
-   "id": 735,
-   "what": "The Work queue says what is true: Working only with a live worker, holds recomputed, one stall flag per period",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-16T22:00:06Z",
-   "at_utc": "2026-12-10T08:26:51Z"
   },
   {
    "id": 737,
@@ -1048,14 +1040,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T11:15:02Z",
    "at_utc": "2026-12-16T15:30:20Z"
-  },
-  {
-   "id": 2039,
-   "what": "Guard rail: the AI allocations are over the API balance",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T11:15:02Z",
-   "at_utc": "2026-12-16T16:30:04Z"
   },
   {
    "id": 2071,
@@ -3005,36 +2989,6 @@
    "was": "task",
    "why": "Brief D, by Dec 14–21: money and going to market (Founder rulings, 0180 §3)",
    "source": "research/launch-plan-jan1-2026-11-26.md §7 Brief D (1)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "hold",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "His answer recorded",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": true
-  },
-  {
-   "id": 127,
-   "at_utc": "2026-11-28T15:00:08Z",
-   "gauge": "area:launch",
-   "build": "",
-   "item": "Brief D: Order #12 and M2b (F.9)",
-   "what": "Brief D: Order #12 and M2b (F.9)",
-   "was": "task",
-   "why": "Brief D, by Dec 14–21: money and going to market (Founder rulings, 0180 §3)",
-   "source": "research/launch-plan-jan1-2026-11-26.md §7 Brief D (4)",
    "owner": "",
    "release": "",
    "ticket": "resolution",
@@ -5029,7 +4983,7 @@
    "tier": 3,
    "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
    "done_when": "Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).",
-   "session": "PM task call (691-261217124502)",
+   "session": "PM task call (691-261217125416)",
    "returned": "",
    "help": [
     "Help request: task call 691-261213013024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6292,14 +6246,14 @@
    "tier": 3,
    "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
    "done_when": "A live read of Active now shows only tickets with a live worker and an event inside their stall time (0182 Settled 1: P1 1h, P2 4h, else 12h). A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, old repeats collapsed. Each is tested.",
-   "session": "",
+   "session": "Session (session_01CXLi5hMES5sTiuFfcG1SnL)",
    "returned": "",
    "help": [
     "Help request: task call 735-261211150027 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 735-261217052842 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6899,36 +6853,6 @@
    "brief_to": "build",
    "fence": "backend",
    "late": false
-  },
-  {
-   "id": 758,
-   "at_utc": "2026-12-10T08:26:57Z",
-   "gauge": "area:gate-money",
-   "build": "",
-   "item": "Decide: Launch gate 5: payments checklist passed in the sandbox, then marketplace payments switched live on Jason's ruling",
-   "what": "Decide: Launch gate 5: payments checklist passed in the sandbox, then marketplace payments switched live on Jason's ruling",
-   "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #757 (Tier 5, decisions/0182 Settled 3): The queue review (#618, the CEO's review, queue move 1764): replaces #109, #110, #111, #429, #444.",
-   "source": "the Project Manager (approval of task #757)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": true
   },
   {
    "id": 759,
@@ -9660,36 +9584,6 @@
    "late": false
   },
   {
-   "id": 1164,
-   "at_utc": "2026-12-11T18:45:22Z",
-   "gauge": "area:gate-money",
-   "build": "",
-   "item": "Decide: Legal texts: the Terms and Seller Agreement reviewed, then published (F.7)",
-   "what": "Decide: Legal texts: the Terms and Seller Agreement reviewed, then published (F.7)",
-   "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #113 (Tier 5, decisions/0182 Settled 3): Founder and attorney",
-   "source": "the Project Manager (approval of task #113)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": true
-  },
-  {
    "id": 1165,
    "at_utc": "2026-12-11T18:53:02Z",
    "gauge": "area:records",
@@ -9752,36 +9646,6 @@
    "brief_to": "build",
    "fence": "backend",
    "late": false
-  },
-  {
-   "id": 1169,
-   "at_utc": "2026-12-11T19:57:21Z",
-   "gauge": "area:ideas",
-   "build": "",
-   "item": "Decide: Our own identity verification, no outside service: desktop-to-phone QR, ID barcode read, name match, then selfie match and liveness on the device",
-   "what": "Decide: Our own identity verification, no outside service: desktop-to-phone QR, ID barcode read, name match, then selfie match and liveness on the device",
-   "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #1160 (Tier 5, decisions/0182 Settled 3): Jason, 2026-12-03: 'this is a good verification process for us' and 'we could create verification process for ourselves so no outside system is needed'. Reference and stepped plan: design/identity-verification-reference.md §1-3. Builds on 0070 (claim",
-   "source": "the Project Manager (approval of task #1160)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": true
   },
   {
    "id": 1174,
@@ -10020,36 +9884,6 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1189 mockup --link \"…-1280.png …-390.png\""
     }
    ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 1190,
-   "at_utc": "2026-12-12T01:42:16Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "Release #545 passed on staging but its publish was refused",
-   "what": "Release #545 passed on staging but its publish was refused",
-   "was": "task",
-   "why": "Release #545 (release-224-search-csrf.zip): Sign in with your staff login first. It's given in System Configuration → Permissions. Nothing on the live site changed. The way forward: build it again on the live copy and send it, naming the old zip under \"replaces\" (#426, 2026-12-04).",
-   "source": "the daily audit (pub-refused:545)",
-   "owner": "system · the release pipeline",
-   "release": "",
-   "ticket": "audit",
-   "stage": "found",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -11602,38 +11436,6 @@
    "late": false
   },
   {
-   "id": 2039,
-   "at_utc": "2026-12-16T16:30:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: the AI allocations are over the API balance",
-   "what": "Guard rail: the AI allocations are over the API balance",
-   "was": "task",
-   "why": "The API balance is $28.47 (promotional $15.55, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $9.08 logged since; its floor $2.00. Set aside this month: $91.92 (The site's own AI this month (Thresholds ai_month_usd): $1.55 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $90.37 left of $109.00), more than the $26.47 above the floor: the balance is spent by priori",
-   "source": "The system: a guard rail (guard:m:over, decisions/0183 §5)",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "Task #2039: Guard rail: the AI allocations are over the API balance\nWhy: The API balance is $28.47 (promotional $15.55, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $9.08 logged since; its floor $2.00. Set aside this month: $91.92 (The site's own AI this month (Thresholds ai_month_usd): $1.55 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $90.37 left of $109.00), more than the $26.47 above the floor: the balance is spent by priori (source: The system: a guard rail (guard:m:over, decisions/0183 §5))\nGoal: Spend stays inside the real API balance, above its floor (0183 §4.3, §4.4).\nDone when: The balance is above its floor and the allocations fit it; this ticket closes by itself.\nDecisions: 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
-   "done_when": "The balance is above its floor and the allocations fit it; this ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "accounting-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T11:15:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 2040,
    "at_utc": "2026-12-16T17:00:57Z",
    "gauge": "area:records",
@@ -11896,20 +11698,20 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "wq2067-r2e-c.zip",
+   "release": "verify-reads-2067.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
-   "session": "Session (session_01CXLi5jhmGS9qDHJjMYGNqX)",
+   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
-   "expedited_why": "Jason, 2026-12-17 ~01:50 UTC (#2035 move 14228): 'Fix this so I can count on the PM'",
+   "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
    "hold": "",
    "design_due": [
     {
@@ -11918,36 +11720,6 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2067 mockup --link \"…-1280.png …-390.png\""
     }
    ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2069,
-   "at_utc": "2026-12-17T07:45:24Z",
-   "gauge": "area:ideas",
-   "build": "",
-   "item": "Decide: Sign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)",
-   "what": "Decide: Sign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)",
-   "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #1159 (Tier 5, decisions/0182 Settled 3): Jason, 2026-12-03, with a screenshot: 'make a note of this. It is a good way to set up an account from the jump.' Builds on 0014, 0108 Messaging (text consent, STOP/HELP), 0070/#128 Twilio, 0100. Logged per R5, not built; follows #142 (Twilio). Note",
-   "source": "the Project Manager (approval of task #1159)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -12084,36 +11856,6 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2077 mockup --link \"…-1280.png …-390.png\""
     }
    ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2078,
-   "at_utc": "2026-12-17T10:39:27Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Decide: ADR manager: drift batches 2 and 3 (D6 to D12) answered and recorded",
-   "what": "Decide: ADR manager: drift batches 2 and 3 (D6 to D12) answered and recorded",
-   "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #164 (Tier 5, decisions/0182 Settled 3): The ADR manager's drift check of 2026-12-02: seven items a session wrote without Jason's words (the escalation chain, the promise check's block, the search gate, add-only as Tier 2, Ops & Policy's solutions, wave 4 bundled, the Hometown walk), each t",
-   "source": "the Project Manager (approval of task #164)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -12390,32 +12132,38 @@
    "late": false
   },
   {
-   "id": 2091,
-   "at_utc": "2026-12-17T12:42:05Z",
-   "gauge": "area:alarms",
+   "id": 2093,
+   "at_utc": "2026-12-17T12:56:00Z",
+   "gauge": "area:releases",
    "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "item": "Release #683 (The standard Report: objectives, done, in progress, needs attention and the queu) withdrew itself: send its fixed build",
+   "what": "Release #683 (The standard Report: objectives, done, in progress, needs attention and the queu) withdrew itself: send its fixed build",
    "was": "task",
-   "why": "The deciding PM's deliver run (asked at 12:37 UTC: the outcome of pm-run 50053521885) ended and the same work waits, unchanged: #4, #15, #16, #19, #85, #86, #137, #138, #169, #171, #188, #189, #191, #214, #218, #260, #265, #603, #618, #667 and 102 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
+   "why": "Withdrawn by itself: its Done when isn't met on staging: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy): \"Objectives\" isn't on the page (/admin/config/control?sreport=1, ph Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "done_when": "",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
-   "design_due": [],
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2093 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -12843,8 +12591,14 @@
    }
   ],
   "untyped": {
-   "count": 371,
+   "count": 372,
    "last_day": [
+    {
+     "record": 29963,
+     "ticket": 118,
+     "kind": "incident",
+     "words": "0182: ticket #118 · task #118 · 2026-12-17 12:50 UTC · No activity for 4.8 hours at Building (Priority 2: its stall tim…"
+    },
     {
      "record": 29845,
      "ticket": 755,
@@ -12958,12 +12712,6 @@
      "ticket": 264,
      "kind": "incident",
      "words": "0182: PM task call (264-261217120531) · task #264 · 2026-12-17 12:10 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 29641,
-     "ticket": 264,
-     "kind": "outcome",
-     "words": "Task call 264-261217120531: failed · the max_tokens refusal and its test pass (6 of 6), but the mirror and byte-check p…"
     }
    ]
   },
@@ -12993,11 +12741,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14536,
+   "agent": 14551,
    "escalation": 126,
    "substitution": 563,
-   "person": 1741,
-   "governance": 176
+   "person": 1853,
+   "governance": 178
   },
   "agent_share": 0.955,
   "days": [
@@ -13107,11 +12855,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1227,
+    "agent": 1242,
     "escalation": 17,
     "substitution": 21,
-    "person": 1103,
-    "governance": 20
+    "person": 1215,
+    "governance": 22
    }
   ],
   "roles": [
@@ -13128,7 +12876,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 174,
+    "person": 183,
     "governance": 23
    },
    {
@@ -13184,12 +12932,12 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 22,
-    "person": 504,
+    "person": 514,
     "governance": 18
    },
    {
     "role": "Guard rails",
-    "agent": 965,
+    "agent": 966,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13221,18 +12969,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12706,
+    "agent": 12715,
     "escalation": 56,
     "substitution": 370,
-    "person": 633,
-    "governance": 94
+    "person": 677,
+    "governance": 95
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 23,
     "substitution": 70,
-    "person": 235,
+    "person": 246,
     "governance": 24
    },
    {
@@ -13264,15 +13012,15 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 20,
-    "person": 64,
-    "governance": 4
+    "person": 95,
+    "governance": 5
    },
    {
     "role": "before-and-after check",
     "agent": 7,
     "escalation": 0,
     "substitution": 2,
-    "person": 27,
+    "person": 33,
     "governance": 0
    },
    {
@@ -13293,7 +13041,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 252,
+    "agent": 256,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13301,7 +13049,7 @@
    },
    {
     "role": "the queue review (#618)",
-    "agent": 427,
+    "agent": 428,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13312,7 +13060,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
     "governance": 0
    }
   ],
@@ -14034,7 +13782,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 95,
+    "person": 104,
     "governance": 2
    },
    {
@@ -14079,13 +13827,13 @@
     "agent": 0,
     "escalation": 9,
     "substitution": 0,
-    "person": 450,
+    "person": 460,
     "governance": 8
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 46,
+    "agent": 47,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14103,11 +13851,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 909,
+    "agent": 918,
     "escalation": 4,
     "substitution": 15,
-    "person": 299,
-    "governance": 7
+    "person": 343,
+    "governance": 8
    },
    {
     "day": "2026-12-17",
@@ -14115,7 +13863,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 2,
-    "person": 155,
+    "person": 166,
     "governance": 2
    },
    {
@@ -14142,8 +13890,8 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 17,
-    "governance": 1
+    "person": 48,
+    "governance": 2
    },
    {
     "day": "2026-12-17",
@@ -14151,7 +13899,7 @@
     "agent": 2,
     "escalation": 0,
     "substitution": 1,
-    "person": 15,
+    "person": 21,
     "governance": 0
    },
    {
@@ -14166,7 +13914,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 231,
+    "agent": 235,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14175,10 +13923,19 @@
    {
     "day": "2026-12-17",
     "role": "the queue review (#618)",
-    "agent": 4,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-17",
+    "role": "the release pipeline",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
     "governance": 0
    }
   ],
