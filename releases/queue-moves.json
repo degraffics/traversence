@@ -10350,6 +10350,17 @@
    },
    "n": 15608,
    "at": "2026-12-17T09:56:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kt7QRcBELpZ9hhayA)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "Cause: the look's done_when was empty because only release.json's own done_when reached it; the ticket's Done when never did, and send.py only noted its absence. Fix: the site sends the ticket's Done when with each look (BeforeAfter::ask payload done_when); donewhen.py reads it into page-shows and named-test checks (tests run on the mirror with the zip laid over it); a miss withdraws the release via agentBack with the miss as the re-take's brief; live-only clauses stay for the verify; send.py refuses a page release whose Done when has nothing checkable on staging. Reproduced #6/#665, #14/#666, #3/#667, #43/#668 in tools/piece3-tests/donewhen-2067.* (21 + 10 checks). Zip done-when-gate-2067.zip, PR #2469 merged into main (b664bac).",
+    "role": "Builder"
+   },
+   "n": 15609,
+   "at": "2026-12-17T09:56:12Z"
   }
  ],
  "last_n": 15607
