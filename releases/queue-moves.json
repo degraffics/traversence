@@ -1,128 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50064669110)",
-   "id": 612,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php::answer held by session_01CXLi5mAc64zLsuuVHBfTxg for #2067: session_01CXLi5mAc64zLsuuVHBfTxg holds it until 2026-12-17T16:58:28Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 16507,
-   "at": "2026-12-17T13:33:20Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50064669110)",
-   "id": 1047,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: website/api/health.php::(top) held by session_01CXLi5hMES5sTiuFfcG1SnL: session_01CXLi5hMES5sTiuFfcG1SnL holds it until 2026-12-17T17:05:15Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 16508,
-   "at": "2026-12-17T13:33:22Z"
-  },
-  {
-   "session": "PM task call (151-261217133017)",
-   "id": 151,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set, no re-plan, split or close. The goal is built on the live mirror (sync-app/lib/QueueDispatch.php: drain() takes untaken Planning tickets under the PM's single-owner lock, offers ready ones to build-requests.json; Scheduler.php queue_drain_tick, 5 min, re-checks each at most hourly) and the R5 link is set (Jason 2026-12-10, #628 move 1990 (3): agents process any ticket under their role, no queue filter). Route: the Project Manager keeps #151 at Confirm and names the event it waits on as a watched condition: the next queue_drain_tick on live producing its Work-queue History record 'owned by Project Manager (8)' for an untaken Planning ticket, plus the page's untaken-at-Planning count reading 0 (0183 \u00a77 Delayed with a named event; 0182 \u00a72.5, the PM moves the stage on that evidence). If the count is not 0 after a drain, the PM opens a fix ticket for the drain, not a replan of #151. Nothing here moves the stage; no money; no Founder ruling needed.",
-    "role": "PM task call"
-   },
-   "n": 16509,
-   "at": "2026-12-17T13:33:25Z"
-  },
-  {
-   "session": "PM task call (48-261217133009)",
-   "id": 48,
-   "record": {
-    "kind": "end",
-    "body": "answered: route to a live-read of the order page at 390",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16510,
-   "at": "2026-12-17T13:33:27Z"
-  },
-  {
-   "session": "PM task call (201-261217133025)",
-   "id": 201,
-   "record": {
-    "kind": "start",
-    "body": "COO answer to #30352 overdue escalation",
-    "role": "PM task call"
-   },
-   "n": 16511,
-   "at": "2026-12-17T13:33:29Z"
-  },
-  {
-   "session": "PM task call (280-261217133028)",
-   "id": 280,
-   "record": {
-    "kind": "start",
-    "body": "COO answering PM escalation on overdue #280",
-    "role": "PM task call"
-   },
-   "n": 16512,
-   "at": "2026-12-17T13:33:32Z"
-  },
-  {
-   "session": "PM task call (48-261217133009)",
-   "id": 48,
-   "record": {
-    "kind": "decision",
-    "body": "the COO Tier 4 answer: route, not replan. #48's release #670 is Live and byte-checked (move 15588 result); the only gap is evidence: the verify failed because live-read/ never rendered the order page at 390. Already set: R7 (CLAUDE.md; live data only through the test accounts and live-read.yml, 1280 and 390) and .github/workflows/live-read.yml. The event it waits on is a live-read run naming /admin/client-order.php?id=12 (Order details, Files and versions, Shipping) at 390; once its artifact exists the Project Manager re-takes Confirm on that evidence. No split, rescope or close: Done when stands (0101; 0058 \u00a711 / R17). Nothing for Tier 5; R29 untouched (CSS only, CFO pass at move 15577).",
-    "role": "PM task call"
-   },
-   "n": 16513,
-   "at": "2026-12-17T13:33:34Z"
-  },
-  {
-   "session": "PM task call (194-261217133023)",
-   "id": 194,
-   "record": {
-    "kind": "start",
-    "body": "COO answer to #30342 overdue escalation",
-    "role": "PM task call"
-   },
-   "n": 16514,
-   "at": "2026-12-17T13:33:36Z"
-  },
-  {
-   "session": "PM task call (118-261217133014)",
-   "id": 118,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 118-261217133014: done \u00b7 Recorded the COO's answer on #118 (move 16462). It's already set in decisions/0181: the Dec 31 go/no-go stands, so #118 keeps its watch with the expected time moved to 2026-12-31 23:59 UTC. It isn't re-taken, split or closed, and no Founder ruling is needed. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50064335332",
-    "role": "PM task call"
-   },
-   "n": 16515,
-   "at": "2026-12-17T13:33:39Z"
-  },
-  {
-   "session": "PM task call (264-261217133027)",
-   "id": 264,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call on #30360 (overdue verify)",
-    "role": "PM task call"
-   },
-   "n": 16516,
-   "at": "2026-12-17T13:33:41Z"
-  },
-  {
-   "session": "PM task call (220-261217133026)",
-   "id": 220,
-   "record": {
-    "kind": "start",
-    "body": "COO answer to #30356 (overdue verify)",
-    "role": "PM task call"
-   },
-   "n": 16517,
-   "at": "2026-12-17T13:33:43Z"
-  },
-  {
    "session": "PM task call (186-261217133021)",
    "id": 186,
    "record": {
@@ -15342,7 +15220,22 @@
    },
    "n": 17917,
    "at": "2026-12-17T19:33:20Z"
+  },
+  {
+   "id": 2109,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01YHY2Sxz3RNPxkwrHyjz9FD ended 2026-12-17T19:33:25.634050+00:00. Cost for this ticket's jobs: $0.0284. BLANK: 0.\nOutput: /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-1.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-10.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-11.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-2.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-3.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-4.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-5.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-6.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-7.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-8.md, /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-9.md.\n[2109-gap-9] | file | failure mode | today's route (call) | proposed route | why |\n|---|---|---|---|---|\n| user/api/referrals.php | wrong method (not GET) | NOBODY (Response::requireMethod) | NOBODY | expected user error |\n| user/api/referrals.php | not signed in | NOBODY (require_auth middleware) | NOBODY | expected auth refusal |\n| user/api/referrals.php | DB error on pending/confirmed/sent query | NOBODY (uncaught PDOException; no alarm call) | TICKET | system fault; read-only dashboard, no money or member harm |\n| user/api/restore-account.php | wrong method (not POST) | NOBODY (requireMethod) | NOBODY \n[2109-gap-8] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| pulse-act.php | Not signed in | NOBODY: `Response::error(401)` at `$me === null` | NOBODY | Expected user state |\n| pulse-act.php | Database::connection() fails | NOBODY: uncaught, outside the try, fatal | TICKET | System fault; no route reaches it |\n| pulse-act.php | Missing or bad CSRF token | NOBODY: `Response::requireCsrf()` | NOBODY | Expected user error |\n| pulse-act.php | Unknown `do` or bad input | NOBODY: InvalidArgumentException \u2192 422 | NOBODY | Ex\n[2109-gap-3] | file | failure mode | today's route (call/line) | proposed route | why |\n|---|---|---|---|---|\n| order.php | `Products::ready` or `ClientOrders::byToken` DB error (top of page, outside try) | NOBODY (uncaught; Database.php shutdown only if its path is reached) | ALARM (trip) | Client order page stops; money and approvals blocked |\n| order.php | Link invalid or unknown token | NOBODY (\"This link doesn't work\") | NOBODY | Expected user error |\n| order.php | Draft order opened by client | NOBODY (`$o = null`) | NOBODY | Expected; not sent yet |\n| order.php | CSRF mismatch on POST | NOBODY (Runt\n[2109-gap-6] | file | failure mode | today's route | proposed route | why |\n|---|---|---|---|---|\n| delete-account.php | Database::connection() throws (site DB down) | NOBODY: uncaught, Database.php shutdown only if reached | ALARM (trip) | Member can't close or delete account; DB is a live duty |\n| delete-account.php | confirm not \"DELETE\" | NOBODY: `Response::error` 422 | NOBODY | Expected user error |\n| delete-account.php | session older than 15 min (reauth 403) | NOBODY: `Response::error` 403 | NOBODY | Expected user state |\n| delete-account.php | AccountDeletion::run/close throws RuntimeException (blo\n[2109-gap-10] | file | failure mode | today's route (call) | proposed route | why |\n|---|---|---|---|---|\n| user/dashboard.php | DB down: `Database::connection()` throws | NOBODY (uncaught; Database.php shutdown only if it reaches it) | ALARM (trip) | Member dashboard fails to load; live harm |\n| user/dashboard.php | `admin_access` COUNT query fails | NOBODY (uncaught `query`) | ALARM (trip) | Page 500; blocks the member's account |\n| user/dashboard.php | `admin_access` user check fails | NOBODY (uncaught `prepare/execute`) | ALARM (trip) | Page 500; blocks the member's account |\n| user/dashboard.php | `Rol\n[2109-gap-5] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| bell.php | Not signed in | NOBODY (`Response::error` 401, line 2 guard) | NOBODY | Expected user state |\n| bell.php | Staff count: PageCache read fails | NOBODY (`catch` \u2192 empty, `$n` stays null) | TICKET | System fault, cache is silent |\n| bell.php | Staff count: `tv_pulse_bell_n` / `Pulse::items` fails | NOBODY (`error_log` then `$n = 0`) | TICKET | Wrong count of 0 hides critical items |\n| bell.php | `People::tableExists` / `People::waiting` throws | NOBO\n[2109-gap-2] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| market/view.php | DB connection fails at `Database::connection()` (line 15) | NOBODY (uncaught exception; Database shutdown handler only if its path reaches it) | ALARM (trip) | Visitor page can't load; stops the flow |\n| market/view.php | `Market::ready()` / `Market::get()` DB error (line 16) | NOBODY (uncaught) | ALARM (trip) | Post page down for visitors |\n| market/view.php | `admin_access` staff check query fails (line 19) | NOBODY (`catch (Throwable) {}\n[2109-gap-7] | file | failure mode | today's route (call/line) | proposed route | why |\n|---|---|---|---|---|\n| user/api/notice.php | Standing tables not set up (`Standing::ready` false) | NOBODY: `Response::error` 503, line 12 | TICKET | System fault that stays down until configured |\n| user/api/notice.php | GET while signed out | NOBODY: `Response::error` 401, GET branch | NOBODY | Expected user state |\n| user/api/notice.php | GET DB error (`Standing::current`/`history`) | NOBODY: uncaught, no try on GET path | ALARM | Member can't see their notice of action; stops a flow |\n| user/api/notice.php | Missin\n[2109-gap-4] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| place/landmark.php | DB error in `Landmarks::get` | NOBODY: uncaught, no ControlAlarms call | TICKET | System fault; one page stays down, no flow stopped |\n| place/landmark.php | `Landmarks::story` throws | NOBODY: uncaught, `$story = ...` | TICKET | System fault; story-only page stays down |\n| place/landmark.php | `zip_coordinates` query fails | NOBODY: uncaught `$st->execute` | TICKET | System fault; distance line missing |\n| place/landmark.php | `Nations:\n[2109-gap-1] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with call or line) | proposed route | why |\n|---|---|---|---|---|\n| plans.php | Request not POST or CSRF fails | NOBODY: `Response::requireMethod` / `requireCsrf` | NOBODY | Client error |\n| plans.php | Not signed in | NOBODY: `Response::error` 401 | NOBODY | Expected user state |\n| plans.php | Billing::ready false (plans closed) | NOBODY: 503 `not_ready` | TICKET if it stays down | System fault once plans should be open |\n| plans.php | Not owner or billing manager | NOBODY: 403 | NOBODY | Expected refusal |\n| plans.php | `Billi\n[2109-gap-11] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| user/delete-account.php | Not signed in | NOBODY: redirect to login (`Auth::currentUser()` null) | NOBODY | Expected |\n| user/delete-account.php | DB connection fails | NOBODY: uncaught at `Database::connection()`; Database.php shutdown only if its failure path reaches it | ALARM | Site-wide DB outage; trip |\n| user/delete-account.php | `AccountDeletion::blockers()` or `summary()` throws | NOBODY: uncaught, page 500 | TICKET | System fault that stays down |\n"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0284,
+    "note": "batch msgbatch_01YHY2Sxz3RNPxkwrHyjz9FD"
+   },
+   "session": "Batch (msgbatch_01YHY2Sxz3RNPxkwrHyjz9FD)",
+   "n": 17918,
+   "at": "2026-12-17T19:33:45Z"
   }
  ],
- "last_n": 17917
+ "last_n": 17918
 }
