@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T17:50:04.660Z",
+ "at": "2026-12-17T17:51:26.979Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -32,6 +32,14 @@
    "tier": 5,
    "offered_utc": "2026-12-17T17:45:09Z",
    "at_utc": "2026-12-10T08:26:57Z"
+  },
+  {
+   "id": 2067,
+   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T14:00:24Z",
+   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 86,
@@ -10652,9 +10660,9 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE",
    "source": "",
    "owner": "system · System Architect",
-   "release": "wq2067-r3a.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
@@ -10664,7 +10672,7 @@
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10675,7 +10683,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Escalated",
    "late": false
   },
   {
@@ -12356,10 +12364,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16024,
-   "escalation": 160,
+   "agent": 16025,
+   "escalation": 161,
    "substitution": 608,
-   "person": 2179,
+   "person": 2181,
    "governance": 198
   },
   "agent_share": 0.954,
@@ -12470,10 +12478,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2715,
-    "escalation": 51,
+    "agent": 2716,
+    "escalation": 52,
     "substitution": 66,
-    "person": 1541,
+    "person": 1543,
     "governance": 42
    }
   ],
@@ -12547,7 +12555,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 649,
+    "person": 651,
     "governance": 20
    },
    {
@@ -12584,8 +12592,8 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13679,
-    "escalation": 86,
+    "agent": 13680,
+    "escalation": 87,
     "substitution": 401,
     "person": 772,
     "governance": 107
@@ -13450,7 +13458,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 595,
+    "person": 597,
     "governance": 10
    },
    {
@@ -13483,8 +13491,8 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1882,
-    "escalation": 34,
+    "agent": 1883,
+    "escalation": 35,
     "substitution": 46,
     "person": 438,
     "governance": 20
