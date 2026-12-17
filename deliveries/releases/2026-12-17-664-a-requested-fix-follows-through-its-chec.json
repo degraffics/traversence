@@ -6,47 +6,55 @@
     "zip": "fix-follow.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 08:15:50",
     "staged_at": "2026-12-17 08:15:54",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 08:19:10",
+    "live_at": "2026-12-17 08:19:10",
     "files": {
         "app/lib/Releases.php": {
             "sha": "70f54d0cc35ab762eb8ce002adda23c1b786371f19a206b3382809c248f0fb08",
             "size": 213705,
-            "live_was": "7b3cced9ea7effecdc430740365f238ccb5b03c1a3df46b7eba585e614fa6ab1"
+            "live_was": "7b3cced9ea7effecdc430740365f238ccb5b03c1a3df46b7eba585e614fa6ab1",
+            "existed": true,
+            "old_sha": "7b3cced9ea7effecdc430740365f238ccb5b03c1a3df46b7eba585e614fa6ab1"
         },
         "app/lib/FixFollow.php": {
             "sha": "c03beea9c7bc0cce07bf96691d0fbab514a18bb29983a3f79de5096dd2d78f06",
             "size": 4164,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/GaugeTasks.php": {
             "sha": "2ee65da6bb9357b96e0b45f4f1676400a838c47f674bde87036c90c006bbf13e",
             "size": 132430,
-            "live_was": "c760384957b1935167f917aca466455ac52daae474e3996243ab9060a87b053e"
+            "live_was": "c760384957b1935167f917aca466455ac52daae474e3996243ab9060a87b053e",
+            "existed": true,
+            "old_sha": "c760384957b1935167f917aca466455ac52daae474e3996243ab9060a87b053e"
         },
         "app/admin/control-console.php": {
             "sha": "94d8132a907d20cae5a2eb99a02c832426148b37b8e2064cd6ebaee35c9cd584",
             "size": 383814,
-            "live_was": "4c7dd95adb8edfe381572b0056aa23fbdb4c9adc8b0b172dc74d1b1a0c3399d7"
+            "live_was": "4c7dd95adb8edfe381572b0056aa23fbdb4c9adc8b0b172dc74d1b1a0c3399d7",
+            "existed": true,
+            "old_sha": "4c7dd95adb8edfe381572b0056aa23fbdb4c9adc8b0b172dc74d1b1a0c3399d7"
         },
         "app/ui/faq/140-how-the-site-works/0030-when-a-fix-i-asked-for-goes-live-does-its-request-clear.md": {
             "sha": "2542ad6e4264f03cdd8aabff4259b9b73a80786f98b6672300256a0b4799ea9f",
             "size": 567,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T08:15:54+00:00",
+        "where": "live",
+        "at": "2026-12-17T08:19:13+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +64,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +104,31 @@
             "at": "2026-12-17T08:15:54+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T08:15:56+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T08:19:10+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T08:19:10+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T08:19:10+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T08:19:13+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
