@@ -10017,6 +10017,17 @@
    "scope": "app/lib/crawler/OpenLoads.php, website/api/crawl/loads.php, app/lib/Thresholds.php, workers/crawler/crawler.py, tools/crawler-tests/open-load-batch-test.php",
    "n": 15809,
    "at": "2026-12-17T10:52:23Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50035436982, plan 000)",
+   "id": 842,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 scope is the loads endpoint (website/api/crawl/loads.php) and OpenLoads::batch/batchKeep (the batch is idempotent by batch number, IR-0001); the worker sends LOAD_BATCH=100 rows with LOAD_READ=120s, retry 240s (crawler.py:460-462). Builder: first read the live alarm's reading and the slow/5xx ledger rows for /api/crawl/loads, then fix the cause in OpenLoads::batch (per-row ListingIdentity::resolve cost) or the load_towns_per_run gate in Thresholds::GATES, and align the worker's read time; no new setting, no drops. Cites decisions/0171 \u00a75, \u00a77, 0164 \u00a71.5.",
+    "role": "project-manager"
+   },
+   "n": 15810,
+   "at": "2026-12-17T10:52:25Z"
   }
  ],
  "last_n": 15804
