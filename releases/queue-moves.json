@@ -4,17 +4,6 @@
    "session": "PM task call (252-261216184855)",
    "id": 252,
    "record": {
-    "kind": "files",
-    "body": "none changed (verify only)",
-    "role": "PM task call"
-   },
-   "n": 13984,
-   "at": "2026-12-16T18:53:33Z"
-  },
-  {
-   "session": "PM task call (252-261216184855)",
-   "id": 252,
-   "record": {
     "kind": "result",
     "body": "Release #613 payments-oversell-once live 2026-12-16 18:37Z, byte-checked (live-read/ticket.json). KindCheckout::locked (GET_LOCK per business, mirror sync-app/lib/KindCheckout.php:62) wraps MarketCheckout::place (MarketCheckout.php:336), so prepare's seatsLeft/freeOn check (KindCheckout.php:167) and the order insert run under one lock; line-156 defect gone. tools/money-review-tests/oversell.php run here against the mirror: 8/8 (no-lock control sells last seat and date twice; locked: exactly one order, other told no seats / 'Those dates are taken'; busy lock refused, released on throw); mock only, no gateway (R29). Staging run on the live site: not shown (no sandbox check written for #252, ticket.json). Money Tier 4 executive's review record: not shown in queue.json's #252 row within this read; the PM should confirm it is on the ticket.",
     "role": "PM task call"
@@ -3978,7 +3967,18 @@
    "scope": "app/lib/VendorDefaultAccount.php,app/lib/VendorBills.php,app/lib/VerifyReads.php",
    "n": 14383,
    "at": "2026-12-17T03:09:36Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49964960211, plan 000)",
+   "id": 21,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 Done when now names the existing sandbox_check vendor-default-category (VerifyReads, #628, R29 GETs only) as the sandbox confirmation plus a live check of verify_releases; cites handoffs/order-management-m2.md (confirm the field in the sandbox first) and 2026-12-10-verify-reads-628.md",
+    "role": "project-manager"
+   },
+   "n": 14384,
+   "at": "2026-12-17T03:09:37Z"
   }
  ],
- "last_n": 14383
+ "last_n": 14384
 }
