@@ -9985,6 +9985,17 @@
    "scope": "app/lib/IdentityJobs.php, website/api/crawl/identity.php, tools/identity-tests/identity-count-test.php",
    "n": 15805,
    "at": "2026-12-17T10:52:16Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50035436982, plan 000)",
+   "id": 1511,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 cause read in the mirror: ControlLedger::listed counts every record in the POST's 'found' list, but IdentityJobs::complete (IdentityJobs.php:200-278) answers only 'stored' for finds that pass its filters, so skipped finds (bad fact, url, evidence, held-already, beyond 30, no listing, error) are never accounted and ControlLedger.php:162 raises 'received N, accounted for M'. Fix: complete() also returns 'refused' = count(found) - stored (ControlLedger COUNTS maps 'refused'), on every return path including the error and missing-listing ones; identity.php passes it through. Cites decisions/0171 \u00a75, \u00a77 note.",
+    "role": "project-manager"
+   },
+   "n": 15806,
+   "at": "2026-12-17T10:52:18Z"
   }
  ],
  "last_n": 15804
