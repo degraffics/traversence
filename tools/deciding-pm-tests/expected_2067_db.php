@@ -30,6 +30,8 @@ $e = $P(['stage' => 'hold']); $ok($e['act'] === 'escalate' && $e['due'] === $now
 $e = $P(['stage' => 'waiting', 'ticket' => 'resolution']); $ok($e['due'] === null && str_contains($e['source'], 'no expected time'), 'pure: a Tier 5 brief waiting on the Founder has no expected time, said so');
 $e = $P(['stage' => 'building'], ['watch' => 'the Dec 31 go/no-go against 0181\'s gates; exits on the CEO\'s record']);
 $ok($e['due'] === (int) strtotime('2026-12-31 23:59:00 UTC') && $e['act'] === 'escalate', 'pure: a watched condition expects its event by the date it names');
+$e = $P(['stage' => 'planning'], ['watch' => "Answer to the PM's plan question (move 16295): don't plan it and don't ask again. Jason put #124 on hold himself"]);
+$ok($e['due'] === null && $e['act'] === '' && str_starts_with($e['source'], 'no expected time: Delayed, waits on its watched event: '), 'r4c-2: a watched condition with no date (#124: a hold on the Founder\'s word) has no expected time, its reason said; never escalated or re-asked');
 $ok(ExpectedTime::setBy('Expected (#2067 r4): its release sent by 2026-12-17 18:30 UTC') === ['its release sent', (int) strtotime('2026-12-17 18:30:00 UTC')] && ExpectedTime::setBy('Expected soon') === null, 'pure: a plan or call sets its own expected time');
 $e = $P(['stage' => 'building'], ['verdict' => 'do', 'delivered' => true, 'set' => ['its release sent', $now + 9 * $H]]);
 $ok($e['due'] === $now + 9 * $H && $e['step'] === 'its release sent' && $e['source'] === 'set by the step that moved it', 'pure: a set time wins over the norm');
