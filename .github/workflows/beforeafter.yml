@@ -62,6 +62,17 @@ jobs:
       # (ba_signin_tries, ba_signin_wait_s) with the dispatch; empty, check-kit's defaults (the same numbers)
       BA_SIGNIN_TRIES: ${{ github.event.client_payload.signin_tries }}
       BA_SIGNIN_WAIT_S: ${{ github.event.client_payload.signin_wait_s }}
+    services:
+      mariadb:
+        # the after look's named tests' database (#2067 r2h; as pm-task.yml's): an empty image on the before look is no service
+        image: ${{ (github.event.client_payload.phase || inputs.phase) == 'after' && 'public.ecr.aws/docker/library/mariadb:10.11' || '' }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: lv_main
+          MARIADB_USER: tv
+          MARIADB_PASSWORD: tv
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - name: What was asked
         run: |
@@ -78,6 +89,7 @@ jobs:
           token: ${{ secrets.MIRROR_READ_TOKEN }}
           path: mirror
           fetch-depth: 1
+          persist-credentials: false   # read once here; never left in mirror/.git for the named tests to find (#2067 r2h)
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /sync-app/
@@ -145,6 +157,29 @@ jobs:
           github-token: ${{ github.token }}
           path: before
 
+      # The Done when's named tests (#2067), against the live mirror with this release's zip laid over it, in their own step: a
+      # builder's test is code no person reviewed, so it runs with no secret in its environment (donewhen.py test_env drops any
+      # that reach it) and with the checkouts' git credentials taken out while it runs, put back after for the verdict's push;
+      # a local MariaDB (the job's service) is its test database, never a live one. The tests reach main with their zip
+      # (tools/pm-task/land.py sent_tests, #2067 r2h), so a test the Done when names is here when the look runs.
+      - name: The Done when's named tests (no secrets)
+        if: env.PHASE == 'after'
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USERNAME: tv
+          DB_PASSWORD: tv
+          BENCH_DB_HOST: 127.0.0.1
+          BENCH_DB_NAME: lv_main
+          BENCH_DB_USER: tv
+          BENCH_DB_PASS: tv
+        run: |
+          EXP=before/ba-expected.json; [ -n "$REUSE" ] && EXP=ba-expected.json
+          docker exec "${{ job.services.mariadb.id }}" mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
+          k=http.https://github.com/.extraheader; h=$(git config --local --get "$k" || true); git config --local --unset-all "$k" || true
+          python3 tools/page-audit/donewhen.py tests --expected "$EXP" --mirror mirror --zip release.zip --out ba-tests.json || echo '[]' > ba-tests.json
+          [ -n "$h" ] && git config --local "$k" "$h"
+          cat ba-tests.json
+
       - name: After, and the verdict
         if: env.PHASE == 'after'
         env:
@@ -160,8 +195,6 @@ jobs:
             FAST=(--reuse "$REUSE" --old-verdict "site-audit/results/beforeafter/$REUSE.json" --uncovered ba-uncovered.json)
             echo "Resend fast path: release #$REUSE's before looks reused; $(python3 -c "import json;print(len(json.load(open('ba-fast-pages.json'))))") pages rechecked"
           fi
-          # the Done when's named tests (#2067), against the live mirror with this release's zip laid over it
-          python3 tools/page-audit/donewhen.py tests --expected "$EXP" --mirror mirror --zip release.zip --out ba-tests.json || echo '[]' > ba-tests.json
           node tools/page-audit/beforeafter.mjs capture --pages "$PAGES" --out ba-after.json --shots ba-shots/after --slow before/ba-before-1.json --expected "$EXP" --before before/ba-before-1.json --before2 before/ba-before-2.json
           mkdir -p site-audit/results/beforeafter
           node tools/page-audit/beforeafter.mjs compare --before before/ba-before-1.json --before2 before/ba-before-2.json --after ba-after.json \
