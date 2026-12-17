@@ -76,11 +76,12 @@ QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 49956065218)', 'resul
 DecidingPm::questions($pdo);
 $ok($recs($t34, 'Question #%') === $n34 && count($sent) === $nsent && $recs($t47, DecidingPm::HELP . '%') === 1, 'each question routed once (the run\'s end and the backstop add nothing)');
 // a refused start is said and tried again by the backstop
-$t9 = $mk('Gone on to Implementation', ['stage' => 'implementation']);
+// (#2067 r2e-d: an answer call starts at every open stage now, so the refusal here is a ticket that isn't a Work ticket)
+$t9 = $mk('Not a Work ticket yet', ['ticket' => 'audit', 'stage' => 'found']);
 QueueDispatch::record($pdo, $t9, $run, 'question', 'PM plan (#2035): which name fits?', 'project-manager'); $q9 = $qid($t9);
 DecidingPm::questions($pdo);
 $ok($recs($t9, 'Question #' . $q9 . ': answer call not started%') === 1 && $recs($t9, 'Question #' . $q9 . ' goes to%') === 0, 'a refused answer call is said once on the ticket, the question left unrouted');
-$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'planning' WHERE id = ?")->execute([$t9]);
+$pdo->prepare("UPDATE control_gauge_tasks SET ticket = 'work', stage = 'planning' WHERE id = ?")->execute([$t9]);
 DecidingPm::questions($pdo);
 $ok($recs($t9, 'Question #' . $q9 . ' goes to the Project Manager%') === 1, 'the backstop routes it once free: the PM itself answers a Tier 1-2 question');
 // the answer kicks the PM: the answer call's "Question #N answered by …", and a person's answer record
