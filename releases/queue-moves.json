@@ -1,148 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (160-261217032018)",
-   "id": 160,
-   "record": {
-    "kind": "start",
-    "body": "ADR check for #27166",
-    "role": "PM task call"
-   },
-   "n": 14409,
-   "at": "2026-12-17T03:21:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49966840624)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 49966840624 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 14410,
-   "at": "2026-12-17T03:21:25Z"
-  },
-  {
-   "session": "PM task call (118-261217032018)",
-   "id": 118,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (its lane manager) Tier 3 answer: already set. (1) The Dec 31 go/no-go is an event, not a build: decisions/0181 \u00a71 ('Go/no-go on Dec 31') and its note 4 ('The Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked)'). The CEO gathers the Tier 4 executives' Launch Checklist items; a Tier 5 item (Jason's real $4.95 purchase and refund, 0181 \u00a71 gate 5, 0180 \u00a74.1) stays his. (2) \u00a71's six gates are replaced by the Launch Checklist (0181 note, 2026-12-02, point 2); each item has its own tickets and is ticked only by its check passing on live (point 3); the checklist is #191, and every open ticket sits under a goal (#750). So no gate gets a separate scope under #118: each open item is split into its own ticket under #191 with a written scope when its owner reports it failing, and #118 stays the dated umbrella that the Dec 31 run closes. (3) R5 link: already set, Jason 2026-12-10, #628 move 1990 (3), help-intake-2026-12-10-r2.md G18: no queue filter limits what agents take. Nothing is invented or applied here; nothing is Tier 5. The Dec 31 run is the CEO and Tier 4's; the Project Manager moves #118 on the evidence.",
-    "role": "PM task call"
-   },
-   "n": 14411,
-   "at": "2026-12-17T03:21:28Z"
-  },
-  {
-   "session": "PM task call (118-261217032018)",
-   "id": 118,
-   "record": {
-    "kind": "result",
-    "body": "answered already set, citing 0181 \u00a71 and its 2026-12-02 note points 2-4, #191, #628 move 1990",
-    "role": "PM task call"
-   },
-   "n": 14412,
-   "at": "2026-12-17T03:21:30Z"
-  },
-  {
-   "session": "PM task call (160-261217032018)",
-   "id": 160,
-   "record": {
-    "kind": "decision",
-    "body": "the CTO (the executive the question names) Tier 4 answer: already set. There is no open decision. The scope is set by decisions/0180 note of 2026-12-02 ~13:35 (CIO inward, CTO outward; the four step mismatches are the fixes listed on #160 and in handoffs/team-agents-rules.md 'CTO and CIO') and Jason's principle at 0180's top (code does routine work). The R5 link is already set by Jason's 2026-12-10 ruling, #628 move 1990 (3). The tier4-eng/tier4-data split in the question (CTO = outward, drops privacy; CIO/tier4-data adds internal systems and privacy/identity, CTO joined on data only; fix the 2026-11-27 wording to data = CIO, routes = CTO) matches that note, so build it as written. Build is blocked only by Builder's claim on app/lib/TeamRunner.php (#722, pm-run 49958911161): wait for its release, then re-dispatch; a claim is not a decision. The other listed steps are already code-only in TeamRunner::BUILT. A goal and Done when are not set: suggest Done when = tier4-eng/tier4-data lanes match the note, wording fixed, tests pass; the Project Manager sets them.",
-    "role": "PM task call"
-   },
-   "n": 14413,
-   "at": "2026-12-17T03:21:31Z"
-  },
-  {
-   "session": "PM task call (160-261217032018)",
-   "id": 160,
-   "record": {
-    "kind": "result",
-    "body": "answered: already set; blocked only by the #722 claim",
-    "role": "PM task call"
-   },
-   "n": 14414,
-   "at": "2026-12-17T03:21:33Z"
-  },
-  {
-   "session": "PM task call (118-261217032018)",
-   "id": 118,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14415,
-   "at": "2026-12-17T03:21:34Z"
-  },
-  {
-   "session": "PM task call (755-261217032016)",
-   "id": 755,
-   "record": {
-    "kind": "start",
-    "body": "CTO Tier 4 answer call: ADR check then defaults",
-    "role": "PM task call"
-   },
-   "n": 14416,
-   "at": "2026-12-17T03:21:37Z"
-  },
-  {
-   "session": "PM task call (755-261217032016)",
-   "id": 755,
-   "record": {
-    "kind": "decision",
-    "body": "the CTO (the executive the question names) Tier 4 answer: ADR check: not already set. git grep of decisions/, faq.md, handoffs/ and traverse-3way-sync/sync-app/lib/Thresholds.php (GATES) finds no sign-in, current-password or guest-code limit and no resend cooldown (decisions/0105 line 98 only names a 'failed sign-in spike' Pulse source; no AuthThrottle exists on the live mirror). Setting these security defaults is Tier 4 security-lane work, not a new Founder rule, money policy or mission (R20, 0179/0180 \u00a71), so not tier 5. Suggest a change to decisions/0133/0163 (Thresholds::GATES, numbers, tunable, each 'number' kind, read by AuthThrottle): auth_fail_per_account = 5 wrong tries per email/account (min 3, max 20); auth_fail_per_address = 20 wrong tries per IP address across accounts (min 5, max 100); auth_fail_window_min = 15 minutes (window counting failures and lockout length once the limit is hit; min 5, max 120); guest_code_tries = 5 wrong guest message codes per code/listing thread and per address (min 3, max 20), same window and lockout; resend_cooldown_sec = 60 seconds between resendConfirm sends to one address (min 30, max 600). Rules: current-password tries on change-password.php and request-change.php share the per-account count with sign-in; a success clears that account's count (not the address's); while locked, even the right password is refused with 429 and a retry time; refusals say how to go on (R26: wait N minutes, or reset the password / ask our team); counts keyed on the account/email and address, stored in app/migrations/755_auth_throttle.sql, no extra spend (R36); lockout events feed the Pulse Security source (0105). Proceed with the plan on these defaults; staff may tune within the min/max in Thresholds.",
-    "role": "PM task call"
-   },
-   "n": 14417,
-   "at": "2026-12-17T03:21:48Z"
-  },
-  {
-   "session": "PM task call (755-261217032016)",
-   "id": 755,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14418,
-   "at": "2026-12-17T03:21:50Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kNCKFPzUS7ktx7zmh)",
-   "id": 2061,
-   "release": "wq2061-r2c.zip",
-   "n": 14419,
-   "at": "2026-12-17T03:21:53Z"
-  },
-  {
-   "session": "PM task call (160-261217032018)",
-   "id": 160,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14420,
-   "at": "2026-12-17T03:21:57Z"
-  },
-  {
-   "session": "PM task call (118-261217032018)",
-   "id": 118,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 118-261217032018: done \u00b7 answered \"already set\" (0181 \u00a71 and its 2026-12-02 note, points 2\u20134; Launch Checklist #191); the Dec 31 go/no-go is the CEO's and Tier 4's to run, and no new scope was invented. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49966779891",
-    "role": "PM task call"
-   },
-   "n": 14421,
-   "at": "2026-12-17T03:22:10Z"
-  },
-  {
    "session": "Project Manager (pm-run 49966840624, plan 000)",
    "id": 43,
    "record": {
@@ -11158,7 +11016,18 @@
    },
    "n": 15489,
    "at": "2026-12-17T09:21:17Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50019567707)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50019567707 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
+    "role": ""
+   },
+   "n": 15490,
+   "at": "2026-12-17T09:22:17Z"
   }
  ],
- "last_n": 15489
+ "last_n": 15490
 }
