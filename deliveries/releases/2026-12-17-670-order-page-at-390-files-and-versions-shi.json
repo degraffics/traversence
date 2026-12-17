@@ -6,32 +6,35 @@
     "zip": "order-page-390-48.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 09:39:01",
     "staged_at": "2026-12-17 09:39:02",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 09:44:50",
+    "live_at": "2026-12-17 09:44:50",
     "files": {
         "website/admin/client-order.php": {
             "sha": "f9aed350f1adebba6b7ef42523a16ca7b1c03b894d4d497c0db5bed44f7af691",
             "size": 326565,
-            "live_was": "ecd23aaa786230c8f165c0136d0594b1037dc179f2ef4c082332a3208f147a03"
+            "live_was": "ecd23aaa786230c8f165c0136d0594b1037dc179f2ef4c082332a3208f147a03",
+            "existed": true,
+            "old_sha": "ecd23aaa786230c8f165c0136d0594b1037dc179f2ef4c082332a3208f147a03"
         },
         "app/ui/faq/090-orders-we-prepare-for-you/0630-does-the-order-page-work-on-a-phone.md": {
             "sha": "2b3aaafcfeb5aac5ffe799a76d2f11efbf50d9127ddeee513062869dc8427018",
             "size": 240,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T09:39:03+00:00",
+        "where": "live",
+        "at": "2026-12-17T09:44:54+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,41 @@
             "at": "2026-12-17T09:39:03+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T09:39:05+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T09:42:44+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T09:42:45+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #48's build: Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #48 (queue.py record 48 decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #670: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T09:44:50+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CFO passed it (Prior Ruling Check: decisions/0098-order-system.md and decisions/0101-client-orders-and-catalog.md (order money flow) and R29/0180 §4.1 (real money a person's check); change is CSS-only for Shipping, ), 2026-12-17 09:44:50 UTC, ticket #48."
+        },
+        {
+            "at": "2026-12-17T09:44:50+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T09:44:50+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T09:44:54+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
