@@ -20,7 +20,7 @@ No release per move. New work is a ticket first.
                                                                         # Founder's recorded direction, cited (who and where: a queue move, a decision or
                                                                         # its date); none clears it (its Undo). The order only: no gate or review is skipped
     python3 tools/page-audit/queue.py goal    <id> "<its goal>"          # its goal, e.g. its Launch Checklist item (#185, #194)
-    python3 tools/page-audit/queue.py done-when <id> "<clause>; <clause>" [--live-only "why"]   # its Done when; at least one clause the staging
+    python3 tools/page-audit/queue.py done-when <id> "<clause>; <clause>" [--live-only "why"] [--adds "tools/<area>-tests/<file>"]   # its Done when; at least one clause the staging
                                                                         # gate checks: "/admin/<module>/<section> shows '<words>'" or "<name>-test passes"
                                                                         # (decisions/0183 §2; #2067 r2g), else --live-only says why only live shows it
     python3 tools/page-audit/queue.py open-work <audit id> --goal "…" --done-when "…" --scope "<paths>" [--what "…"] [--brief "…"] [--live-only "why"]
@@ -88,12 +88,13 @@ Who you are: --as "<role> (<session id>)", else QUEUE_AS, else "Session (<CLAUDE
 --local works on the working copy (tests). The site's answer for each move (applied, or refused with why) is in the
 ticket's History and in /api/queue-pull.php's lines.
 """
-import argparse, datetime, json, os, re, sys, tempfile, time
+import argparse, datetime, glob, json, os, re, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402  (its git helpers and the commit straight to main)
 
 REL = 'releases/queue-moves.json'
+DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 STAGES = ('planning', 'building', 'implementation', 'confirmation')
 RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome', 'incident')   # QueueDispatch::RECORD_KINDS (incident: #200 r2)
 DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
@@ -196,7 +197,7 @@ def move_of(a):
     elif a.cmd == 'done-when':   # its Done when (#628 R3: the scope call fills the Planning gate; a session may too)
         if not (a.arg or '').strip():
             raise SystemExit('Say its Done when: done-when <id> "<what a check confirms on the live site or in its records>".')
-        dw_check(a.arg, a.live_only)
+        dw_check(a.arg, a.live_only, getattr(a, 'adds', ''))
         m['done_when'] = a.arg.strip()[:2000]
     elif a.cmd == 'due':
         if a.arg != 'none':
@@ -373,12 +374,30 @@ def audit_of(i, docs=None):
     return r.get('stage') if r.get('ticket') == 'audit' and r.get('stage') in AUDIT_STAGES else ''
 
 
-def dw_check(text, live_only=None):
+def tree_tests(docs):
+    """The test files under tools/*-tests/ in the working tree, as repo paths (send.py's, #2067 r2i)."""
+    out = set()
+    for d in glob.glob(os.path.join(docs, 'tools', '*-tests')):
+        for root, _, fs in os.walk(d):
+            for f in fs:
+                out.add(os.path.relpath(os.path.join(root, f), docs).replace(os.sep, '/'))
+    return out
+
+
+def dw_check(text, live_only=None, adds=None, docs=None):
     """#2067 r2g: a Done when names at least one clause the staging gate checks before publish (donewhen.plan_problem; decisions/0183
-    §2), or says why only live shows it (--live-only). #673's named "promotions.php" and unquoted words: nothing was checked on staging."""
+    §2), or says why only live shows it (--live-only). #673's named "promotions.php" and unquoted words: nothing was checked on staging.
+    #2067 r2j (the CEO, 2026-12-17: pm-run 50046986049 rewrote #2067's Done when at 11:58 UTC to name deciding_pm_r2e/r3/r4/r5 tests that
+    don't exist, and every release for it was refused at send): every test it names is in the repo, or named by --adds as a file its
+    release adds (tools/<area>-tests/…), live-only or not."""
+    import donewhen
+    have = set(tree_tests(docs or DOCS)) | {x.strip() for x in (adds or '').split(',') if x.strip()}
+    miss = donewhen.missing_tests(text, {}, have)
+    if miss:
+        raise SystemExit('Refused: it names %s, which %s not in the repo. Name a test that exists, or the file its release adds with '
+                         '--adds "tools/<area>-tests/<file>" (#2067 r2j: a plan never names a test nobody writes).' % ('; '.join(miss)[:500], 'is' if len(miss) == 1 else 'are'))
     if (live_only or '').strip():
         return
-    import donewhen
     why = donewhen.plan_problem(text)
     if why:
         raise SystemExit('Refused: ' + why + '.')
@@ -398,7 +417,7 @@ def open_work(a, docs=None):
         raise SystemExit('open-work <id> --goal "<the outcome, for whom>" --done-when "<check>; <check>" --scope "<paths>": all three (#2061 r2e).')
     if not re.search(r'(?<![\w/])(app|website|trvgo|tools|\.github|workers)/[\w./-]+', a.scope):
         raise SystemExit('A scope names the site files it touches (app/…, website/… or trvgo/… paths) or, for a tools-only fix, its tools/…, .github/… or workers/… files.')
-    dw_check(a.done_when, a.live_only)
+    dw_check(a.done_when, a.live_only, getattr(a, 'adds', ''))
     import ticket as ticket_rule
     old = ticket_rule.listed(docs or ticket_rule.DOCS)[int(a.id)]
     what = ' '.join((a.what or ('Fix: ' + old['what'])).split())[:400]
@@ -547,6 +566,7 @@ def main(argv=None):
     p.add_argument('--eby', help='record/correct: the role or step that made the error (CEO review, batch draft, collect, apply…)')
     p.add_argument('--match', help='correct: words the record contains (its draft, call id or first words)')
     p.add_argument('--take', action='store_true')
+    p.add_argument('--adds', default='', help='done-when/open-work: the test files its release adds (tools/<area>-tests/…, comma-separated), named by the Done when before they exist (#2067 r2j)')
     p.add_argument('--live-only', dest='live_only', help='done-when/open-work: why only live can show this Done when (no clause for the staging gate; #2067 r2g)')
     p.add_argument('--context', type=int, help='record end: the session\'s context at hand-off, in thousands of tokens')
     p.add_argument('--cost', type=float, help='record end: the session\'s cost in US dollars (get_session)')
