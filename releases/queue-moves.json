@@ -1,67 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49971925271)",
-   "id": 81,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its tools-only delivery ended done but never landed on main, so pm-run 49971925271 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 14620,
-   "at": "2026-12-17T04:00:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49971925271)",
-   "id": 81,
-   "stage": "building",
-   "n": 14621,
-   "at": "2026-12-17T04:00:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49971925271)",
-   "id": 81,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49971925271 delivers it now, group \"launch checks\", P2, team: builder, verifier; with #81. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14622,
-   "at": "2026-12-17T04:00:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49971925271, plan 000)",
-   "id": 170,
-   "goal": "A visitor opening a listing page sees the same Open/Closes line its directory card shows, where hours are known",
-   "n": 14623,
-   "at": "2026-12-17T04:00:46Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49971925271, plan 000)",
-   "id": 170,
-   "done_when": "a listing page with known hours shows the same Open \u00b7 Closes / Closed \u00b7 Opens line as its directory card; a listing without hours shows 'Hours not known', never a guess; checked on live at 1280 and 390",
-   "n": 14624,
-   "at": "2026-12-17T04:00:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49971925271, plan 000)",
-   "id": 170,
-   "scope": "website/listing/view.php, app/lib/Hours.php",
-   "n": 14625,
-   "at": "2026-12-17T04:00:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49971925271, plan 000)",
-   "id": 170,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 wrote goal, Done when and scope; cites decisions/0181 (Open now reopens, C.8: hours known only, else 'hours not known') and Hours::status() already driving the card via api/search_listings.php:496; listing/view.php has no hours line yet",
-    "role": "project-manager"
-   },
-   "n": 14626,
-   "at": "2026-12-17T04:00:53Z"
-  },
-  {
    "session": "Project Manager (pm-run 49971925271, plan 000)",
    "id": 2035,
    "record": {
@@ -10355,7 +10294,18 @@
    },
    "n": 15623,
    "at": "2026-12-17T10:00:26Z"
+  },
+  {
+   "session": "PM task call (106-261217095858)",
+   "id": 106,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 106-261217095858: done \u00b7 already set: R10 and the builder-playbook say to re-take on the live copy after stylesheet-built-87 syncs, so no decision is needed. (cost $0.10) (limit five_hour allowed, resets 2026-12-17T12:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50026301530",
+    "role": "PM task call"
+   },
+   "n": 15624,
+   "at": "2026-12-17T10:00:55Z"
   }
  ],
- "last_n": 15622
+ "last_n": 15624
 }
