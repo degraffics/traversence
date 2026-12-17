@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:46:07.378Z",
+ "at": "2026-12-17T20:49:50.861Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -152,6 +152,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T19:45:20Z",
    "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 41,
+   "what": "Your cleanup, visual fixes, purge lists",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T07:15:03Z",
+   "at_utc": "2026-11-24T13:54:18Z"
   },
   {
    "id": 85,
@@ -1672,13 +1680,13 @@
    "tier": null,
    "build_brief": "1) website/user/api/notices.php: delete via the sync's delete path (a drop: R3 needs the Tier 4 Prior Ruling Check on the ticket citing decisions/0137 §6 first; git grep on the mirror finds no caller of user/api/notices.php in app/, website/ or trvgo/, only Notices.php lib stays). 2) website/admin/settings.php: NOT in scope: DEFAULT_GEO_HUB_SLUG is read by app/lib/crawler/IntakeStager.php, IntakeClusters.php and website/api/ingest.php, so the 'Default place' row (line 164) stays; recorded why. Follow-ups, own tickets: _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK), S3 bucket purge and AWS key narrowing, merged-branch cleanup, unused-names list (Control Board). Visual fixes list done (#153,#158,#159). Test the apply session adds: a tools/ test that the file is absent from the release zip's live set and no file in app/ or website/ references user/api/notices.",
    "done_when": "Every item in the three lists of handoffs/session-manager.md item 6 (For Jason to address, Visual fixes, To purge or remove) is either done and confirmed in its records or live, or has its own Work-queue ticket.",
-   "session": "PM task call (41-261217084458)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 20:47 UTC: PM task call (41-261217084458) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -1687,9 +1695,9 @@
    "offered_utc": "2026-12-17T07:15:03Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -2073,9 +2081,9 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on its release",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -5953,7 +5961,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "done_when": "Each of #8, #374 and #613 carries a person's recorded answer: either 'does not touch privacy or 0066', or the surfaces to check. Where a ticket touches the area, the check is passed before it ships: no held name, and no personal detail in its page, API answer, page source or log.",
+   "done_when": "answers-recorded-test passes (it fails unless #8, #374 and #613 each carry a recorded answer 'does not touch privacy or 0066' or the surfaces to check)",
    "session": "",
    "returned": "",
    "help": [
@@ -6644,7 +6652,7 @@
    "tier": 4,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "PM task call (759-261217204507)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -7590,7 +7598,7 @@
    "tier": null,
    "build_brief": "Tooling-only, no site file; lands on main (help plan G28). Checked now: pw-install.sh exists and all five workflows call it (site-checks at lines 94 and 217); no 'install --with-deps' remains. pw-install.sh: keep as is (npm retry, dpkg-lock wait, install-deps once, warn and fall back to 'playwright install chromium', exit 1 only if the browser is missing). Gap to verify, not code: install-deps runs without sudo; confirm in a run log that playwright's own sudo works. Workflows: each step calls only 'bash tools/page-audit/pw-install.sh'; no change expected. Test: run live-read.yml on main and see it pass; the log shows the warning line when deps fail. A .github/workflows file waits for a Tier 4 review of its draft.",
    "done_when": "One installer (tools/page-audit/pw-install.sh) in the five workflows; when the deps step fails it installs the browser alone and says so; a live read on main passes.",
-   "session": "PM task call (997-261217204501)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:00 UTC: PM task call (997-261217065526) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -7605,7 +7613,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -9832,43 +9840,6 @@
    "late": false
   },
   {
-   "id": 2030,
-   "at_utc": "2026-12-16T14:17:27Z",
-   "gauge": "area:queue",
-   "build": "",
-   "item": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'p",
-   "what": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066",
-   "was": "task",
-   "why": "About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Task #2030: Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066\nWhy: About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.\nGoal: Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets\nDone when: On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.\nDecisions: 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
-   "done_when": "On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.",
-   "session": "PM task call (2030-261217203827)",
-   "returned": "",
-   "help": [
-    "Help request: task call 2030-261217134541 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T19:45:20Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 2031,
    "at_utc": "2026-12-16T14:18:33Z",
    "gauge": "area:queue",
@@ -11025,7 +10996,7 @@
    "offered_utc": "2026-12-17T20:15:20Z",
    "shown": "implementation",
    "shown_stage": "Implementation",
-   "status": "Waiting on its verify",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11927,8 +11898,14 @@
    }
   ],
   "untyped": {
-   "count": 394,
+   "count": 395,
    "last_day": [
+    {
+     "record": 33744,
+     "ticket": 41,
+     "kind": "incident",
+     "words": "R6: PM task call (41-261217084458) · task #41 · 2026-12-17 20:47 UTC · claim held with no sign of work since Dec 17, 08…"
+    },
     {
      "record": 33723,
      "ticket": 2071,
@@ -12042,12 +12019,6 @@
      "ticket": 713,
      "kind": "incident",
      "words": "0182: ticket #713 · task #713 · 2026-12-17 19:45 UTC · No activity for 14.6 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 33278,
-     "ticket": 712,
-     "kind": "incident",
-     "words": "0182: ticket #712 · task #712 · 2026-12-17 19:45 UTC · No activity for 14.6 hours at Building (Priority 3: its stall ti…"
     }
    ]
   },
@@ -12079,10 +12050,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16656,
-   "escalation": 201,
+   "agent": 16669,
+   "escalation": 202,
    "substitution": 628,
-   "person": 2521,
+   "person": 2526,
    "governance": 202
   },
   "agent_share": 0.953,
@@ -12193,10 +12164,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3347,
-    "escalation": 92,
+    "agent": 3360,
+    "escalation": 93,
     "substitution": 86,
-    "person": 1883,
+    "person": 1888,
     "governance": 46
    }
   ],
@@ -12270,12 +12241,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 779,
+    "person": 780,
     "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 1006,
+    "agent": 1007,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12307,10 +12278,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14097,
-    "escalation": 127,
+    "agent": 14109,
+    "escalation": 128,
     "substitution": 416,
-    "person": 951,
+    "person": 955,
     "governance": 110
    },
    {
@@ -13182,13 +13153,13 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 725,
+    "person": 726,
     "governance": 10
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 87,
+    "agent": 88,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13215,10 +13186,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2300,
-    "escalation": 75,
+    "agent": 2312,
+    "escalation": 76,
     "substitution": 61,
-    "person": 616,
+    "person": 620,
     "governance": 23
    },
    {
@@ -13496,8 +13467,8 @@
   "briefs_being_completed": 2,
   "building": 2,
   "implementation": 1,
-  "confirmation": 72,
+  "confirmation": 71,
   "stuck": 40,
-  "done": 1002
+  "done": 1003
  }
 }
