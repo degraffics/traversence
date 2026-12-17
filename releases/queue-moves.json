@@ -4,73 +4,6 @@
    "session": "PM task call (3-261217134338)",
    "id": 3,
    "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read and mirror",
-    "role": "PM task call"
-   },
-   "n": 16730,
-   "at": "2026-12-17T13:47:50Z"
-  },
-  {
-   "session": "PM task call (280-261217134516)",
-   "id": 280,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer: ADR check started",
-    "role": "PM task call"
-   },
-   "n": 16731,
-   "at": "2026-12-17T13:47:53Z"
-  },
-  {
-   "session": "PM task call (280-261217134516)",
-   "id": 280,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set and built, so no re-take, split or close: #280 waits on one named event, the Confirm verdict from a run of tools/piece3-tests/new-section.test.mjs where playwright is installed (the release check), with Release #408's page set compared again passing with /admin/config/identity read as new. ADR check: decisions/0179 note of 2026-12-11 (release check blocks on cause; #280, #1123) and rule 4; R3; earlier COO answer in releases/queue-moves.json move 16525. Mirror: tools/page-audit/reach.py new_sections() derives new_pages from admin sections absent from the live manifest; beforeafter.mjs compares them as new while real drops still fail; tools/piece3-tests/reach_test.py 25/25 passed per move 16558. R5 link: already set, Jason 2026-12-10, #628 move 1990 (3). The Project Manager moves the stage on that evidence (R0).",
-    "role": "PM task call"
-   },
-   "n": 16732,
-   "at": "2026-12-17T13:47:59Z"
-  },
-  {
-   "session": "PM task call (280-261217134516)",
-   "id": 280,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; no tests run this call (earlier reach_test 25/25; new-section.test.mjs needs playwright)",
-    "role": "PM task call"
-   },
-   "n": 16733,
-   "at": "2026-12-17T13:48:01Z"
-  },
-  {
-   "session": "PM task call (264-261217134515)",
-   "id": 264,
-   "record": {
-    "kind": "start",
-    "body": "COO answering #30809",
-    "role": "PM task call"
-   },
-   "n": 16734,
-   "at": "2026-12-17T13:48:03Z"
-  },
-  {
-   "session": "PM task call (280-261217134516)",
-   "id": 280,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 16735,
-   "at": "2026-12-17T13:48:06Z"
-  },
-  {
-   "session": "PM task call (3-261217134338)",
-   "id": 3,
-   "record": {
     "kind": "result",
     "body": "Release 667 live 2026-12-17 08:47Z, byte-checked. Mirror: ControlAlarms.php:1012/1017 'Seen by <name>, <time>' (incl. whole-workflow trip), control-console.php:678 Undo vs Acknowledge, api.php:235 'Undone: it's open and unacknowledged again.'. Live text dw-admin-config-control-1280.txt shows 4 acknowledged but 'Seen by' not on it (state lines inside closed drawers); no Undo button seen live; tools/control-board-tests/no-undo.php absent. Not shown live.",
     "role": "PM task call"
@@ -13869,7 +13802,18 @@
    },
    "n": 18010,
    "at": "2026-12-17T19:47:44Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jd5zBZ87wHrrQ4iF4)",
+   "id": 2090,
+   "record": {
+    "kind": "release",
+    "body": "report-2090-8.zip sent (PR #2563, merged to main 18e60e7): app/lib/Report.php and the Report FAQ entry. Decisions: (2) stage counts = control_gauge_tasks.stage over the open fix tickets, the rows and key GaugeTasks::report exports to build-requests.json, named by GaugeTasks::stageName (On hold included; Audit/Resolution stages by name); In progress and Numbers say the same counts, Open is their sum. (4) Objectives = rulings carrying 'Measure:' (not 'none'), each with Measure and Now; the rest in 'Directions with no measure set: N', naming the CEO (who records the rulings) as the one who sets it. Tests: report-stages-2090.php (new: each stage count = the queue's own count for the same snapshot, on the 19:37 export and on MariaDB against a direct GROUP BY and GaugeTasks::report), report-numbers-test, report-founder-late-2090, report-test: all pass.",
+    "role": "builder"
+   },
+   "n": 18011,
+   "at": "2026-12-17T19:48:07Z"
   }
  ],
- "last_n": 18010
+ "last_n": 18011
 }
