@@ -1,73 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (260-261217081428)",
-   "id": 260,
-   "record": {
-    "kind": "start",
-    "body": "ADR check for scope question",
-    "role": "PM task call"
-   },
-   "n": 15304,
-   "at": "2026-12-17T08:15:42Z"
-  },
-  {
-   "session": "Builder (pm-run 50007689056, group 000)",
-   "id": 3,
-   "record": {
-    "kind": "question",
-    "body": "Blocked by the zip check, not a decision gap: release fix-follow.zip (#664, on staging, not live yet) changes app/admin/control-console.php, which #3 also needs (Undo on every acknowledged alarm). My build is ready (handoffs/3-alarm-undo/, also ControlAlarms.php and an FAQ entry) and goes out as soon as fix-follow is live and synced: re-take #3 then, rebuilt on the live copy.",
-    "role": "Builder"
-   },
-   "n": 15305,
-   "at": "2026-12-17T08:15:45Z"
-  },
-  {
-   "session": "Builder (pm-run 50007689056, group 000)",
-   "id": 3,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50007689056: question \u00b7 #3 is built but not sent. The zip check blocked it because the unfinished release fix-follow.zip (#664, on staging, not live) also changes app/admin/control-console.php. Re-take #3 once fix-follow is live and synced; it needs a rebuild on the live copy. The build is in handoffs/3-alarm-undo/. \u00b7 cost $0.41 (the builder's call, for the group #3). https://github.com/degraffics/traversence/actions/runs/50007689056",
-    "role": "Builder"
-   },
-   "n": 15306,
-   "at": "2026-12-17T08:16:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50007689056)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50007689056 group 000 (#3): question (#3 question) \u00b7 #3 is built but not sent. The zip check blocked it because the unfinished release fix-follow.zip (#664, on staging, not live) also changes app/admin/control-console.php. Re-take #3 once fix-follow is live and synced; it needs a rebuild on the live copy. The build is in handoffs/3-alarm-undo/.; cost $0.41",
-    "role": "Project Manager"
-   },
-   "n": 15307,
-   "at": "2026-12-17T08:16:02Z"
-  },
-  {
-   "session": "PM task call (260-261217081428)",
-   "id": 260,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: Scope: a decision-note ticket is built as a ruling record without a delivery; no scope is written and no path is added (queue.py plan --scope names only app/, website/, trvgo/, tools/, .github/, workers/ paths, tools/page-audit/queue.py:289; widening it would be a tooling change, which R5 bars unless it blocks a gate). The dated note in decisions/0181 \u00a72 is the ticket's Done-when output, written by the Tier 3/4 ruling (PM + COO) on this ticket, not a release. Content already set: handoffs/session-manager.md:733-735, Jason 2026-12-03 ~19:40 UTC standing order items (2) park a blocked ticket with its reason, take the next, come back when unblocked, and (3) plan/ADR-check/design-review the next 2-3 tickets in parallel while the current release builds, staging still one release at a time (R10). Per R20 'his stated direction is the ruling': the Tier 3/4 note records adoption of that order and need not re-decide it. R5 link: already set, Jason 2026-12-10, #628 move 1990 (3). Moves of stage stay with the PM (R0).",
-    "role": "PM task call"
-   },
-   "n": 15308,
-   "at": "2026-12-17T08:16:04Z"
-  },
-  {
-   "session": "PM task call (260-261217081428)",
-   "id": 260,
-   "record": {
-    "kind": "end",
-    "body": "answered",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 15309,
-   "at": "2026-12-17T08:16:06Z"
-  },
-  {
    "session": "Project Manager (pm-run 50007689056)",
    "id": 2035,
    "record": {
@@ -18709,7 +18642,18 @@
    },
    "n": 17058,
    "at": "2026-12-17T14:15:42Z"
+  },
+  {
+   "session": "PM task call (1010-261217140810)",
+   "id": 1010,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1010-261217140810: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the test passes 4/4, but the live Work queue thread of a ticket made a minute earlier wasn't read (no page named in donewhen.json, no release for #1010 in live-read/ticket.json) (cost $0.10) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50071785793",
+    "role": "PM task call"
+   },
+   "n": 17059,
+   "at": "2026-12-17T14:16:11Z"
   }
  ],
- "last_n": 17052
+ "last_n": 17059
 }
