@@ -6,37 +6,42 @@
     "zip": "release-149.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 14:19:43",
     "staged_at": "2026-12-17 14:19:45",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 14:24:27",
+    "live_at": "2026-12-17 14:24:27",
     "files": {
         "app/ui/faq/010-getting-started/0160-how-quickly-do-fixes-and-new-features-reach-the-site.md": {
             "sha": "10d63f5d6b070e8895d8f824ad51b26767e04314d7a8e7e5dd6755007e5b12af",
             "size": 313,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/DailyReport.php": {
             "sha": "39e67b7ac094ead0cb4a86417e34391f87b2e057c64a6850d8789f993b1bff8e",
             "size": 30898,
-            "live_was": "893cc7ae121dc1d6e5c0319386f0a92e743725a18a1425be48cc03d0a3eade8f"
+            "live_was": "893cc7ae121dc1d6e5c0319386f0a92e743725a18a1425be48cc03d0a3eade8f",
+            "existed": true,
+            "old_sha": "893cc7ae121dc1d6e5c0319386f0a92e743725a18a1425be48cc03d0a3eade8f"
         },
         "app/lib/Releases.php": {
             "sha": "c0259f969ddad860101d20e19dd9816c3c7ad21087a4ba63b4ddfa9e3cc12e20",
             "size": 217077,
-            "live_was": "5ceddf9de5a71da8800c9074613be675348abb6eaa9e605097edc77df12b537c"
+            "live_was": "5ceddf9de5a71da8800c9074613be675348abb6eaa9e605097edc77df12b537c",
+            "existed": true,
+            "old_sha": "5ceddf9de5a71da8800c9074613be675348abb6eaa9e605097edc77df12b537c"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T14:19:45+00:00",
+        "where": "live",
+        "at": "2026-12-17T14:24:30+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,31 @@
             "at": "2026-12-17T14:19:45+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T14:19:47+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T14:24:27+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T14:24:27+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T14:24:27+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T14:24:30+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
