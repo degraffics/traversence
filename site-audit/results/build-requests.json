@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T10:00:38.415Z",
+ "at": "2026-12-17T10:03:55.720Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -189,14 +189,6 @@
    "id": 85,
    "what": "Contrast and focus (C.6)",
    "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T08:45:03Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 107,
-   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
-   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T08:45:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -2418,7 +2410,7 @@
    "owner": "system · System Architect",
    "release": "stylesheet-built-87.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Swap the Play CDN for one built stylesheet website/css/tv-tailwind.css (new; built by tailwindcss CLI v3 from the config in page-shell.php: fontFamily serif/display/sans, content = app/ui and website php/js; committed minified, no CDN call). page-shell.php: replace the CDN script and tailwind.config block with a <link rel=stylesheet href=/css/tv-tailwind.css?v=filemtime>. auth-nav.php::tv_nav_head: same link (keep $loadTailwind flag, now loads the sheet). index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php: same swap (keep the early background paint in the first two). csp.php: drop https://cdn.tailwindcss.com from script-src (line 63); StagingGate.php: same in its script-src (line 314) and its 'tailwind' allow row. OutsideServices.php (rows at 188, 288, 365, case 937) and Preflight.php (line 105 styles check, case 1144): retire the tailwind service, probe the sheet at /css/tv-tailwind.css instead. Test the apply session adds: tools/ test that no site file references cdn.tailwindcss.com and the sheet exists, defines the font-serif/display/sans tokens and the classes the pages use; then Design reviewer at 1280 and 390 per page kind. Follow-up: Automation.php 'tailwind' label, privacy.php/faq.md wording and the CLI build step in CI are left to a later part.",
    "session": "",
@@ -2812,7 +2804,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (106-261217095858)",
+   "session": "PM task call (106-261217100255)",
    "returned": "",
    "help": [
     "Help request: task call 106-261211184621 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -2869,13 +2861,14 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
-   "session": "",
+   "session": "PM task call (107-261217100328)",
    "returned": "",
    "help": [
-    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 107-261213013026 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 107-261213013026 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4).",
+    "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the capacity run itself needs staging's address and viewing password (CHECK_ACCOUNTS) and a live-site action on Jason's call; this build has the tool (tools/page-audit/capacity-test.mjs, tested against a local server) but not site-audit/results/capacity.json. A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12598,10 +12591,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14211,
+   "agent": 14222,
    "escalation": 122,
    "substitution": 553,
-   "person": 1407,
+   "person": 1417,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -12712,10 +12705,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 902,
+    "agent": 913,
     "escalation": 13,
     "substitution": 11,
-    "person": 769,
+    "person": 779,
     "governance": 15
    }
   ],
@@ -12789,7 +12782,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 352,
+    "person": 355,
     "governance": 17
    },
    {
@@ -12826,10 +12819,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12449,
+    "agent": 12460,
     "escalation": 54,
     "substitution": 364,
-    "person": 571,
+    "person": 572,
     "governance": 92
    },
    {
@@ -12837,7 +12830,7 @@
     "agent": 0,
     "escalation": 22,
     "substitution": 68,
-    "person": 147,
+    "person": 150,
     "governance": 24
    },
    {
@@ -12877,7 +12870,7 @@
     "agent": 7,
     "escalation": 0,
     "substitution": 1,
-    "person": 16,
+    "person": 19,
     "governance": 0
    },
    {
@@ -13684,7 +13677,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 298,
+    "person": 301,
     "governance": 7
    },
    {
@@ -13708,10 +13701,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 652,
+    "agent": 663,
     "escalation": 2,
     "substitution": 9,
-    "person": 237,
+    "person": 238,
     "governance": 5
    },
    {
@@ -13720,7 +13713,7 @@
     "agent": 0,
     "escalation": 3,
     "substitution": 0,
-    "person": 67,
+    "person": 70,
     "governance": 2
    },
    {
@@ -13756,7 +13749,7 @@
     "agent": 2,
     "escalation": 0,
     "substitution": 0,
-    "person": 4,
+    "person": 7,
     "governance": 0
    },
    {
