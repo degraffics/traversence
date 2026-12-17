@@ -657,8 +657,9 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // #2067 (0183 §2, the 2026-12-12 note's item 10): the ticket's named tests, run against the live mirror with the zip laid over it
   // (donewhen.py tests); a failed one blocks as a Done-when miss, so the release withdraws itself with the miss as its re-take's brief
   const dTests = Array.isArray(exp.test_results) ? exp.test_results : [];
-  for (const t of dTests) if (!t.ok) block('done', { advocate: 'test', who: '(test)', url: t.test, size: '-' }, `${t.what || 'Done when'}: ${t.test.split('/').pop()} fails (${t.why || 'not passed'})`, '', t.why || '');
-  const testsUnrun = (exp.done_tests || []).filter(t => !dTests.some(r => r.test === t.test)).map(t => t.test);
+  // #2067 r2i: ok null is a test the check couldn't run (a module or browser it lacks, #679): unrun and said, never a block
+  for (const t of dTests) if (t.ok === false) block('done', { advocate: 'test', who: '(test)', url: t.test, size: '-' }, `${t.what || 'Done when'}: ${t.test.split('/').pop()} fails (${t.why || 'not passed'})`, '', t.why || '');
+  const testsUnrun = (exp.done_tests || []).filter(t => !dTests.some(r => r.test === t.test && r.ok !== null)).map(t => { const r = dTests.find(x => x.test === t.test); return t.test + (r && r.why ? ' (' + r.why + ')' : ''); });
   if (testsUnrun.length) notes.unshift('Done-when tests not run: ' + testsUnrun.slice(0, 3).join('; ') + ': a person looks before it goes on');
   const doneUnread = [...dw.map((c, i) => doneRead[i] ? '' : `${c.what || c.page} (${c.page}${c.who ? ', ' + c.who : ''}${c.size && c.size !== 'both' ? ', ' + c.size : ''})`).filter(Boolean), ...testsUnrun];
   if (doneUnread.length) notes.unshift('Done-when checks not read (no view of the after look opened their page as their account): ' + doneUnread.slice(0, 3).join('; ') + ': a person looks before it goes on');
@@ -698,7 +699,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     first: uniq[0] ? `${uniq[0].rule_name}: ${uniq[0].what} (${uniq[0].who}, ${uniq[0].page}, ${uniq[0].size})` : '',
     blocks: uniq.slice(0, 50), blocks_total: uniq.length,
     done_when: [...dw.map((c, i) => ({ what: c.what, page: c.page, ...(c.shows ? { shows: c.shows } : {}), where: 'staging', ok: doneRead[i] ? doneOk[i] : null })),
-      ...(exp.done_tests || []).map(t => { const r = dTests.find(x => x.test === t.test); return { what: t.what, test: t.test, where: 'staging', ok: r ? !!r.ok : null, ...(r && !r.ok ? { why: r.why } : {}) }; }),
+      ...(exp.done_tests || []).map(t => { const r = dTests.find(x => x.test === t.test); return { what: t.what, test: t.test, where: 'staging', ok: r && r.ok !== null ? !!r.ok : null, ...(r && !r.ok ? { why: r.why } : {}) }; }),
       ...(exp.done_live || []).map(w => ({ what: w, where: 'live', ok: null }))],
     done_misses: [...uniq.filter(x => x.rule === 'done').map(x => `${x.what} (${x.page}${x.size && x.size !== '-' ? ', ' + x.size : ''})`)].slice(0, 10), notes: notes.slice(0, 30), named: named.slice(0, 20), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), visitor_changed: [...visitor, ...a.results.filter(f => kindOf(f.url) !== 'admin' && expected.has(f.url) && !visCompared.has(key(f)) && !visitor.has(key(f))).map(f => key(f) + ' (not compared)')].slice(0, 20), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
 }

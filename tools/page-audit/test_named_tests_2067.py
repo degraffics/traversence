@@ -40,6 +40,33 @@ class Pure(unittest.TestCase):
         self.assertEqual(donewhen.missing_tests('', {}, set()), [])
 
 
+class CannotRun(unittest.TestCase):
+    """#679 (run 50045208264): one-dialog.cjs died on require('playwright'); the verdict said only "exit 1: …  Node.js v20.20.2"
+    and the release withdrew. A test the check can't run is unrun (a person looks), never a block."""
+    OUT679 = ("node:internal/modules/cjs/loader:1228\n  throw err;\n  ^\n\nError: Cannot find module 'playwright'\nRequire stack:\n"
+              "- /home/runner/work/traversence/traversence/tools/pulse-tests/one-dialog.cjs\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n"
+              "  code: 'MODULE_NOT_FOUND',\n}\n\nNode.js v20.20.2")
+
+    def test_reads(self):
+        self.assertEqual(donewhen.cannot_run(self.OUT679), 'playwright is not installed where the check runs')
+        self.assertIn('ModuleNotFoundError', 'ModuleNotFoundError: ' + donewhen.cannot_run("ModuleNotFoundError: No module named 'pymysql'"))
+        self.assertIn('pymysql', donewhen.cannot_run("ModuleNotFoundError: No module named 'pymysql'"))
+        self.assertIn('invalid URL', donewhen.cannot_run('page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL'))
+        self.assertEqual(donewhen.cannot_run('FAIL 390: no dialog on screen\n\n10 passed, 2 failed'), '')
+        self.assertEqual(donewhen.first_error(self.OUT679), "Error: Cannot find module 'playwright'")
+
+    def test_run(self):
+        t = tempfile.mkdtemp(); os.makedirs(os.path.join(t, 'tools', 'x-tests')); os.makedirs(os.path.join(t, 'mirror', 'sync-app'))
+        with open(os.path.join(t, 'tools', 'x-tests', 'needs.py'), 'w') as f:
+            f.write('import not_here_2067\n')
+        with open(os.path.join(t, 'tools', 'x-tests', 'fails.py'), 'w') as f:
+            f.write('import sys\nprint("FAIL one")\nraise AssertionError("the case is a dialog")\n')
+        r = donewhen.run_tests([{'test': 'tools/x-tests/needs.py', 'what': 'w'}, {'test': 'tools/x-tests/fails.py', 'what': 'w'}],
+                               os.path.join(t, 'mirror'), '', docs=t)
+        self.assertIsNone(r[0]['ok']); self.assertIn('could not run in the release check: not_here_2067', r[0]['why'])
+        self.assertIs(r[1]['ok'], False); self.assertIn('AssertionError: the case is a dialog', r[1]['why'])
+
+
 class SendRefuses(unittest.TestCase):
     def guard(self, plan, have):
         """send.guard in-process on a zip with this release.json; DOCS points at a tree holding `have` (nothing claimed or sent)."""
