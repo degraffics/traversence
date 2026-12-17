@@ -13853,6 +13853,17 @@
    },
    "n": 18519,
    "at": "2026-12-17T22:30:42Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2110,
+   "record": {
+    "kind": "start",
+    "body": "Builder start, #2110 r3: the PM verify's two fails at 22:07 (move 18459). (1) Staging never answered team_vet_tick's ask: staging runs only the cron lines it got when 'Staging runs its own jobs' was pressed (Scheduler::syncStaging copies live's lines of that moment, and staging's job_setup follows live only at a refresh, last 21+ days ago), so a job made since (team_vet_tick, release #722) has no way to run there. Fix: live's half runs staging's own copy of the script at once (its folder, its .env, a clean environment), not waiting on staging's cron. (2) The Team page's roles are folded in layer groups and have no Test ticket column: add the column (words in the cell, readable at 390) and open the active groups; live reads staging's results until Publish carries them.",
+    "role": "Builder"
+   },
+   "n": 18520,
+   "at": "2026-12-17T22:30:45Z"
   }
  ],
  "last_n": 18374
