@@ -6,32 +6,35 @@
     "zip": "2035-apply-critical.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 13:07:17",
     "staged_at": "2026-12-17 13:07:18",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:13:05",
+    "live_at": "2026-12-17 13:13:05",
     "files": {
         "app/ui/faq/030-the-directory-get-local/3040-i-m-on-the-traversence-team-why-did-a-critical-ticket-close-in-a-triage.md": {
             "sha": "8c3e4e446e377f7f0c4f619cc6090df8a5aa955edc7843c764a71111cae754b5",
             "size": 702,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/QueueReview.php": {
             "sha": "768a667e38caa5136e6586075a6cfb54c108384ea6326c502342af2d65e1cde6",
             "size": 129611,
-            "live_was": "2c53e3b3dea3c57f228e1588444c8d3db42d5bf6c93580798909ebc89ac7db76"
+            "live_was": "2c53e3b3dea3c57f228e1588444c8d3db42d5bf6c93580798909ebc89ac7db76",
+            "existed": true,
+            "old_sha": "2c53e3b3dea3c57f228e1588444c8d3db42d5bf6c93580798909ebc89ac7db76"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T13:07:19+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:13:08+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +79,36 @@
             "at": "2026-12-17T13:07:19+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:07:21+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:10:32+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 13:07 UTC: https://github.com/degraffics/traversence/actions/runs/50060020780."
+        },
+        {
+            "at": "2026-12-17T13:13:05+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T13:13:05+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:13:05+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:13:08+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
