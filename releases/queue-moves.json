@@ -9313,6 +9313,17 @@
    },
    "n": 15087,
    "at": "2026-12-17T07:13:24Z"
+  },
+  {
+   "session": "PM task call (759-261217071155)",
+   "id": 759,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 review of release #659: pass \u2014 Prior Ruling Check: 0178 (order money policy: refunds/charges stay a person's check; money never Undo; Marketplace refunds are the business's), 0166 \u00a7111 and R29 (guardReal/testHere; no test moves real money), 0141/0098 (Market 360 gateways, orders). The change keeps them: it moves no money by itself (a hold is captured only on the return, nothing is booked paid before capture; cancelling expires the Stripe session; Square uses one key per order+amount+declines under a tv-sqpay lock, so a retry charges once; the tick finds late-paid or unsaved charges and pays once). Looks: only /faq.php changed at 1280 and 390, before-and-after verdict pass, no blocks. Notes for the Builder, not blocking: the duplicate-webhook test case named in the release's why isn't in this zip (tools/ isn't shipped), so #759's Done when still needs tools/money-review-tests/client-payment-once.php run on staging; ClientOrders.php:2192 lock is confirmed live in the mirror.",
+    "role": "CFO"
+   },
+   "n": 15088,
+   "at": "2026-12-17T07:13:26Z"
   }
  ],
  "last_n": 15078
