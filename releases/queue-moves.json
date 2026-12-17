@@ -15410,6 +15410,18 @@
    },
    "n": 17763,
    "at": "2026-12-17T19:04:12Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5k1tvwR9CUAHK2GkyM)",
+   "id": 2067,
+   "record": {
+    "kind": "end",
+    "body": "Builder ends r5 and r5b, both in main (PR #2554 d041503; hand-off PR #2557 c3bcf95, handoffs/2067-r5-verifier-read-two-pools.md). r5 Done when met on live: verify call 2102-261217185522 dispatched live-read run 50131980332 itself, read its artifact and recorded 'Live read for the verify (#2067 r5): pass \u2026 (run: https://github.com/degraffics/traversence/actions/runs/50131980332)' on #2102 (commit 322dab9); test test_verifier_read_2067.py 6/6. r5b: triage.py route() sends triage/plan to 'batch' while releases/plan-pool.json says the plan pool is out (set by a call with error and empty modelUsage, the 14:49 pattern), build waits; triage, review and plan jobs record the route, not a failure; test test_two_pools_2067.py 5/5; its first live plan-out is still to be seen. Suggest a change to decisions/0183 note 8: the site's UsageMeter::capacityWhy reads the same plan-pool state so pm-task calls follow it too (a site release, not built here). Cost ~$14 (estimate from this session's tokens).",
+    "role": "Builder",
+    "cost_usd": 14.0
+   },
+   "n": 17764,
+   "at": "2026-12-17T19:04:24Z"
   }
  ],
  "last_n": 17763
