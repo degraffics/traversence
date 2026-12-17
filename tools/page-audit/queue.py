@@ -20,6 +20,13 @@ No release per move. New work is a ticket first.
                                                                         # Founder's recorded direction, cited (who and where: a queue move, a decision or
                                                                         # its date); none clears it (its Undo). The order only: no gate or review is skipped
     python3 tools/page-audit/queue.py goal    <id> "<its goal>"          # its goal, e.g. its Launch Checklist item (#185, #194)
+    python3 tools/page-audit/queue.py done-when <id> "<clause>; <clause>" [--live-only "why"]   # its Done when; at least one clause the staging
+                                                                        # gate checks: "/admin/<module>/<section> shows '<words>'" or "<name>-test passes"
+                                                                        # (decisions/0183 §2; #2067 r2g), else --live-only says why only live shows it
+    python3 tools/page-audit/queue.py open-work <audit id> --goal "…" --done-when "…" --scope "<paths>" [--what "…"] [--brief "…"] [--live-only "why"]
+                                                                        # #2067 r2g: an Audit ticket's work goes on the Work ticket it opens (GaugeTasks::STAGES:
+                                                                        # Found → Confirmed → "the ticket it opens"; an Audit ticket never reaches Planning):
+                                                                        # one commit opens it at Planning with its goal, Done when and scope, replacing the Audit ticket
     python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
     python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
     python3 tools/page-audit/queue.py batch <moves.json>                # several moves in one commit: a list of moves as above
@@ -164,6 +171,10 @@ def move_of(a):
         # #2067 r2e-b: consolidate links a ticket closed before it was replaced (QueueReview::consolidate; its rescues count on the new one)
         if why and a.cmd == 'consolidate' and "isn't open on the Work queue" in why:
             why = ''
+        if why and a.cmd in ('goal', 'done-when') and audit_of(m.get('id')):
+            raise SystemExit('Refused: #%s is an Audit ticket (at %s): its goal and Done when go on the Work ticket it opens, never on it '
+                             '(GaugeTasks::STAGES; #684, pm-run 50026425210). One move does it: queue.py open-work %s --goal "…" --done-when "…" '
+                             '--scope "<paths>" (#2067 r2g).' % (m.get('id'), audit_of(m.get('id')), m.get('id')))
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
             raise SystemExit('Refused: ' + why)
     if a.cmd == 'take':
@@ -185,6 +196,7 @@ def move_of(a):
     elif a.cmd == 'done-when':   # its Done when (#628 R3: the scope call fills the Planning gate; a session may too)
         if not (a.arg or '').strip():
             raise SystemExit('Say its Done when: done-when <id> "<what a check confirms on the live site or in its records>".')
+        dw_check(a.arg, a.live_only)
         m['done_when'] = a.arg.strip()[:2000]
     elif a.cmd == 'due':
         if a.arg != 'none':
@@ -349,6 +361,59 @@ def move_of(a):
     return m
 
 
+AUDIT_STAGES = ('found', 'diagnosing', 'confirmed')   # GaugeTasks::STAGES['audit']
+
+
+def audit_of(i, docs=None):
+    """#2067 r2g: the stage of ticket i when it is an open Audit ticket ('' otherwise): the site's list (build-requests.json)."""
+    import ticket as ticket_rule
+    r = ticket_rule.listed(docs or ticket_rule.DOCS).get(int(i or 0)) or {}
+    return r.get('stage') if r.get('ticket') == 'audit' and r.get('stage') in AUDIT_STAGES else ''
+
+
+def dw_check(text, live_only=None):
+    """#2067 r2g: a Done when names at least one clause the staging gate checks before publish (donewhen.plan_problem; decisions/0183
+    §2), or says why only live shows it (--live-only). #673's named "promotions.php" and unquoted words: nothing was checked on staging."""
+    if (live_only or '').strip():
+        return
+    import donewhen
+    why = donewhen.plan_problem(text)
+    if why:
+        raise SystemExit('Refused: ' + why + '.')
+
+
+def open_work(a, docs=None):
+    """#2067 r2g: an Audit ticket's work on the Work ticket it opens (GaugeTasks::auditConfirm's "Fix: <what>", the state model's own
+    step; an Audit ticket has no Planning, so goal and Done when on it were refused: #684, pm-run 50026425210, move 15630). The moves,
+    one commit: (1) the Work ticket, new at Planning with its goal, Done when, scope and the PM's plan record, replacing the Audit ticket
+    ("Consolidated into #N", QueueReview::replaceInto); (2) the Audit ticket withdrawn with its Work ticket named, for when replaceInto
+    keeps it (a plan already set on it reads as the draft loop): the site refuses (2) as "already done or withdrawn" when (1) closed it."""
+    stage = audit_of(a.id, docs)
+    if not stage:
+        raise SystemExit('Refused: open-work takes an open Audit ticket (found, diagnosing or confirmed); #%s isn\'t one. A Work ticket takes '
+                         'goal, done-when and plan.' % a.id)
+    if not (a.goal or '').strip() or not (a.done_when or '').strip() or not (a.scope or '').strip():
+        raise SystemExit('open-work <id> --goal "<the outcome, for whom>" --done-when "<check>; <check>" --scope "<paths>": all three (#2061 r2e).')
+    if not re.search(r'(?<![\w/])(app|website|trvgo|tools|\.github|workers)/[\w./-]+', a.scope):
+        raise SystemExit('A scope names the site files it touches (app/…, website/… or trvgo/… paths) or, for a tools-only fix, its tools/…, .github/… or workers/… files.')
+    dw_check(a.done_when, a.live_only)
+    import ticket as ticket_rule
+    old = ticket_rule.listed(docs or ticket_rule.DOCS)[int(a.id)]
+    what = ' '.join((a.what or ('Fix: ' + old['what'])).split())[:400]
+    me = who(a)
+    n = {'gauge': 'area:audit', 'what': what, 'why': ('Opened from Audit #%s (at %s) by the plan step: %s' % (a.id, stage, old['what']))[:400],
+         'source': 'task #%s (Audit)' % a.id, 'goal': '', 'goal_words': a.goal.strip()[:400], 'done_when': a.done_when.strip()[:2000],
+         'replaces': [int(a.id)]}
+    w = {'session': me, 'new': n, 'goal': a.goal.strip()[:400], 'done_when': a.done_when.strip()[:2000], 'scope': a.scope.strip()[:4000],
+         'record': {'kind': 'decision', 'role': 'project-manager',
+                    'body': 'PM plan (#2035): planned — opened from Audit #%s (#2067 r2g: an Audit ticket\'s work goes on the Work ticket it opens); '
+                            'goal, Done when and scope written%s.' % (a.id, '; live-only Done when: ' + a.live_only.strip()[:200] if (a.live_only or '').strip() else '')}}
+    if a.brief is not None and a.brief.strip():
+        w['build_brief'] = a.brief.strip()[:4000]
+    x = {'session': me, 'id': int(a.id), 'withdraw': ('its work goes on the Work ticket it opened, "%s" (#2067 r2g; replaced by it)' % what)[:300]}
+    return [w, x]
+
+
 def expedite_cite(v):
     """An expedite's citation (#1136; QueueTruth::expedite refuses the same): the Founder's recorded direction, naming him and
     where it is recorded (a queue move, a decision or its date)."""
@@ -463,7 +528,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch', 'pm'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch', 'pm', 'open-work'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
@@ -480,6 +545,7 @@ def main(argv=None):
     p.add_argument('--eby', help='record/correct: the role or step that made the error (CEO review, batch draft, collect, apply…)')
     p.add_argument('--match', help='correct: words the record contains (its draft, call id or first words)')
     p.add_argument('--take', action='store_true')
+    p.add_argument('--live-only', dest='live_only', help='done-when/open-work: why only live can show this Done when (no clause for the staging gate; #2067 r2g)')
     p.add_argument('--context', type=int, help='record end: the session\'s context at hand-off, in thousands of tokens')
     p.add_argument('--cost', type=float, help='record end: the session\'s cost in US dollars (get_session)')
     p.add_argument('--as', dest='as_')
@@ -499,6 +565,12 @@ def main(argv=None):
             m.setdefault('session', me)
         res = commit(lambda d: [add(d, dict(m)) for m in ms][-1], 'Queue: %s, %d moves' % (me, len(ms)), a.local)
         print('Moves up to %s %s.' % (res['n'], 'in the working copy (--local)' if a.local else 'on main: the site applies them within a minute'))
+        return 0
+    if a.cmd == 'open-work':
+        ms = open_work(a)
+        res = commit(lambda d: [add(d, dict(m)) for m in ms][-1], 'Queue: %s open-work %s' % (who(a), a.id), a.local)
+        print('Moves up to %s %s: the Work ticket "%s" opens at Planning with its goal, Done when and scope; Audit #%s is replaced by it.'
+              % (res['n'], 'in the working copy (--local)' if a.local else 'on main (the site applies them within a minute)', ms[0]['new']['what'], a.id))
         return 0
     if a.cmd == 'switch':   # #1126 r2 (g)
         if (a.id or '').lstrip('#') != '1126' or a.arg not in ('open', 'undo', 'front-off', 'front-on'):
