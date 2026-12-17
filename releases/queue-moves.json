@@ -12831,6 +12831,17 @@
    },
    "n": 16170,
    "at": "2026-12-17T12:23:06Z"
+  },
+  {
+   "session": "Builder (pm-run 50051545528, group 000)",
+   "id": 691,
+   "record": {
+    "kind": "question",
+    "body": "Not buildable as one release yet. Missing: (1) the GovInfo API key (api.data.gov; no .env name is set anywhere in the repo or environment), which 0164 says is asked for at build time through the environment tools; Jason or the CEO must supply it. (2) The Done when needs the US, AZ, NM, CO and UT records team-reviewed. Jurisdictions::review() requires a person's review plus the attorney's sign-off (name and date) for federal and state records, and no code or agent may fake that. Removing Jurisdictions::OPENED before they are reviewed would close AZ and NM. Who decides: the Tier 4 legal reviewer and Jason (attorney sign-off); the key through the environment tools. Once the key exists, LawSources.php can be built to read GovInfo, the eCFR, the Federal Register and the state sites into draft records, and OPENED removed in the same release as the reviews.",
+    "role": "Builder"
+   },
+   "n": 16171,
+   "at": "2026-12-17T12:23:42Z"
   }
  ],
  "last_n": 16168
