@@ -6,7 +6,7 @@
     "zip": "verify-reads-2067.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -44,9 +44,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T12:57:11+00:00",
+        "at": "2026-12-17T13:02:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -62,9 +62,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "3 problems: Done when: what the ticket asked for: the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): D · https://github.com/degraffics/traversence/actions/runs/50058111101"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 3 problems: Done when: what the ticket asked for: the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): D · https://github.com/degraffics/traversence/actions/runs/50058111101"
     },
     "log": [
         {
@@ -96,6 +101,21 @@
             "at": "2026-12-17T12:57:11+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T12:57:13+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:02:26+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): D"
+        },
+        {
+            "at": "2026-12-17T13:02:26+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: the live tables' structure, paged, every column, no row, loads twice: verify_schema.php fails (exit 255: PHP Fatal error:  Uncaught RuntimeException: Database configuration missing. Ensure DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD are set in .env or the se … #1 /home/runner/work/traversence/traversence/tools/verify-reads-tests/verify_schema.php(10): Dat. Nothing on the live site changed; task #2067 goes back to its agent for a fixed build (4 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
