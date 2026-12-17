@@ -6,7 +6,7 @@
     "zip": "team-vet-2110-r3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -44,9 +44,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T22:59:33+00:00",
+        "at": "2026-12-17T23:11:52+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -62,9 +62,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "2 problems: Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone) · https://github.com/degraffics/traversence/actions/runs/50178529591"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 2 problems: Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone) · https://github.com/degraffics/traversence/actions/runs/50178529591"
     },
     "log": [
         {
@@ -96,6 +101,21 @@
             "at": "2026-12-17T22:59:33+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T22:59:35+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T23:11:52+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone)"
+        },
+        {
+            "at": "2026-12-17T23:11:52+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 2 problems: Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone) · https://github.com/degraffics/traversence/actions/runs/50178529591). Nothing on the live site changed; the session that built it sends a fixed build (5 files back to live's copy on staging)."
         }
     ]
 }
