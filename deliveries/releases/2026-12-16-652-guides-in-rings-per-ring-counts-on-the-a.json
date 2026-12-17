@@ -6,47 +6,55 @@
     "zip": "guides-rings-99.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 04:22:51",
     "staged_at": "2026-12-17 04:22:53",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 04:28:33",
+    "live_at": "2026-12-17 04:28:33",
     "files": {
         "app/admin/manifests.php": {
             "sha": "a48899069621352c2a862e78ac4edbb53dd5ce245cc945dfb2db5dcda3f9e3e7",
             "size": 24420,
-            "live_was": "48a1bfce023d31a41e4fe370e7dc5c1d9234e2a7063bac83daffb1191daa27f9"
+            "live_was": "48a1bfce023d31a41e4fe370e7dc5c1d9234e2a7063bac83daffb1191daa27f9",
+            "existed": true,
+            "old_sha": "48a1bfce023d31a41e4fe370e7dc5c1d9234e2a7063bac83daffb1191daa27f9"
         },
         "app/admin/sections.php": {
             "sha": "e9e018413dbddbfd382ba43c8f10565fba0864a0010d4f205c2367cafe7d996a",
             "size": 282902,
-            "live_was": "7e4fac2673e08dd32a0f3ab0426874418a9b446c1d0472f4de21512a5fd3e6e6"
+            "live_was": "7e4fac2673e08dd32a0f3ab0426874418a9b446c1d0472f4de21512a5fd3e6e6",
+            "existed": true,
+            "old_sha": "7e4fac2673e08dd32a0f3ab0426874418a9b446c1d0472f4de21512a5fd3e6e6"
         },
         "app/ui/faq/160-guides/topic.md": {
             "sha": "f5c0f06b78dc1e07e9c999e54719a63e2f898da8d2ffb9af4a207fb02e97dbc9",
             "size": 10,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq/160-guides/0010-how-do-guides-get-written.md": {
             "sha": "881457cd1eca51d064942c8c9a1ecd269f5d0f7b73b49178a6b13b8f99200007",
             "size": 321,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Guides.php": {
             "sha": "2c1defdef5909e3fd57d4e77bce185ecc8018893eeeede64ef2ccd8e3b2658f0",
             "size": 139780,
-            "live_was": "65696a9f9f4c681f86810678cc1d12d5441934abbefd597f01c244d1ac86ae2b"
+            "live_was": "65696a9f9f4c681f86810678cc1d12d5441934abbefd597f01c244d1ac86ae2b",
+            "existed": true,
+            "old_sha": "65696a9f9f4c681f86810678cc1d12d5441934abbefd597f01c244d1ac86ae2b"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T04:22:53+00:00",
+        "where": "live",
+        "at": "2026-12-17T04:28:36+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +64,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +104,36 @@
             "at": "2026-12-17T04:22:53+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T04:22:55+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T04:26:34+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 04:22 UTC: https://github.com/degraffics/traversence/actions/runs/49975227384."
+        },
+        {
+            "at": "2026-12-17T04:28:33+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T04:28:33+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T04:28:33+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T04:28:36+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
