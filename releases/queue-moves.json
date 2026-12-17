@@ -2,24 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1382,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (24 h clear, no flapping) and scope written from Scheduler::JOBS 'work_orders_tick' and ControlAlarms::tick's joblate check; cites decisions/0171 \u00a77 note (2026-12-09) for flapping. Late is judged in ControlAlarms::tick (started_at older than the job's cadence + 5 min; Scheduler::JOBS line), raised via ControlAlarms::raise as 'joblate:<job>', cleared by clearOthers; flapping = raised control_fix_tries (3, Thresholds::GATES) or more times in a day (decisions/0171 \u00a77 note 2026-12-09). The builder finds why starts slip (cron line vs JOBS cadence, Dispatcher lane, overlapping jobs) and fixes the cause.",
-    "role": "project-manager"
-   },
-   "n": 14682,
-   "at": "2026-12-17T04:11:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
-   "id": 1510,
-   "goal": "Keep mail_sync (5min, decisions/0172 \u00a74.7) on time so connected mailboxes reach Pulse. Alarm 'joblate:mail_sync' (Mailboxes in Pulse) keeps flapping; for the Founder and the people the job serves.",
-   "n": 14683,
-   "at": "2026-12-17T04:11:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49973246901, plan 000)",
    "id": 1510,
    "done_when": "Scheduled tasks on live shows mail_sync with its cron line present and its last start inside its cadence; joblate:mail_sync on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
    "n": 14684,
@@ -10166,7 +10148,14 @@
    },
    "n": 15660,
    "at": "2026-12-17T10:11:32Z"
+  },
+  {
+   "session": "Builder (pm-run 50027259221, group 000)",
+   "id": 139,
+   "release": "meeting-kit-139.zip",
+   "n": 15661,
+   "at": "2026-12-17T10:11:35Z"
   }
  ],
- "last_n": 15660
+ "last_n": 15661
 }
