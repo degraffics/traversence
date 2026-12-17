@@ -1,0 +1,16 @@
+{
+ "ticket": 2090,
+ "title": "The standard Report: objectives, done, in progress, needs attention and the queue's numbers, from the live records",
+ "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' (1) app/lib/Report.php builds the Report from the live records only, five fixed sections in order; (2) the System Control Board's rail has a Report view (/admin/config/control?tab=report) that loads it in place; (3) /api/report.php (HEALTH_TOKEN) gives the same text to a session's `queue.py report`; (4) an FAQ entry. Read only: nothing changes. Not #311's Status report.",
+ "changes": [
+  {"what": "A Report view on the board's rail: Objectives, Done, In progress, Needs attention, Numbers", "where": "/admin/config/control?tab=report"},
+  {"what": "The same Report as text for sessions (HEALTH_TOKEN)", "where": "/api/report.php?format=text"},
+  {"what": "FAQ: I'm on the Traversence team: what is the Report?", "where": "/faq.php"}
+ ],
+ "done_when": [
+  {"page": "/admin/config/control", "shows": "Report", "what": "/admin/config/control shows 'Report'", "size": "both", "who": "executive"},
+  {"page": "/admin/config/control?sreport=1", "shows": "Needs attention", "what": "the Report's sections: Objectives, Done, In progress, Needs attention, Numbers", "size": "both", "who": "executive"},
+  {"test": "tools/report-tests/report-test.php", "what": "report-test passes on the live mirror's copy"},
+  {"test": "tools/report-tests/report-numbers-test.php", "what": "every number equals the records read the same minute (report-numbers-test)"}
+ ]
+}

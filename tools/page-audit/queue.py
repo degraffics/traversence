@@ -36,6 +36,10 @@ No release per move. New work is a ticket first.
                                                                         # incident ("R6: …": a rule broken; #200 r2); the hand-off:
                                                                         # record <id> end --context <k> --cost <usd> --note "…" (spend totalled on the ticket)
     python3 tools/page-audit/queue.py ask     <id> --note "…"           # a question about the ticket goes to the ticket (the PM answers there)
+    python3 tools/page-audit/queue.py report                            # #2090: the standard Report (objectives, done, in progress, needs attention,
+                                                                        # numbers) from the live records, read only: the same text as the Control Board's
+                                                                        # Report view (/admin/config/control?tab=report). With HEALTH_TOKEN set it reads
+                                                                        # /api/report.php itself; otherwise it runs live-read.yml READ=report and reads its log
     python3 tools/page-audit/queue.py design  <id> <kind> [--role <slug>] [--verdict pass|changes] [--note "…"] [--link "…"]
                                                                         # a step of its design review (queue move 25; DesignGate): mockup
                                                                         # (--link: the files or links at 1280 and 390), review (--role, --verdict),
@@ -547,9 +551,73 @@ def commit(apply, msg, local):
 LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority levels (#609; QueueTruth::LEVELS)
 
 
+SITE = 'https://traversence.com'
+REPORT_BEGIN, REPORT_END = '=== REPORT BEGIN ===', '=== REPORT END ==='
+
+
+def report_from_log(log):
+    """#2090: the Report's text between live-read.yml's markers in a run's log (each line's timestamp taken off), or ''."""
+    out, on = [], False
+    for ln in (log or '').splitlines():
+        ln = ln.lstrip('\ufeff')
+        body = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', ln)
+        if body.strip() == REPORT_BEGIN:
+            out, on = [], True
+            continue
+        if body.strip() == REPORT_END and on:
+            return '\n'.join(out) + '\n'
+        if on:
+            out.append(body)
+    return ''
+
+
+def report(wait=600):
+    """#2090: the standard Report's text, read only. HEALTH_TOKEN (or CHECK_ACCOUNTS' health_token) set: /api/report.php?format=text
+    directly. Otherwise live-read.yml READ=report reads it with the repository's token and prints it in its log, which is read here
+    and then deleted (live-read.mjs's TO_LOG rule: a run's log with live text is deleted once read)."""
+    import subprocess, urllib.request
+    tok = os.environ.get('HEALTH_TOKEN', '')
+    if not tok and os.environ.get('CHECK_ACCOUNTS'):
+        try:
+            tok = json.loads(os.environ['CHECK_ACCOUNTS']).get('health_token', '')
+        except ValueError:
+            tok = ''
+    if tok:
+        req = urllib.request.Request(SITE + '/api/report.php?format=text', headers={'Authorization': 'Bearer ' + tok, 'User-Agent': 'traversence-queue-report'})
+        with urllib.request.urlopen(req, timeout=150) as r:
+            return r.read().decode('utf-8')
+    repo = 'repos/degraffics/traversence/actions'
+    gh = lambda *a: subprocess.run(['gh', 'api', *a], capture_output=True, text=True)
+    t0 = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    p = gh('-X', 'POST', repo + '/workflows/live-read.yml/dispatches', '-f', 'ref=main', '-f', 'inputs[read]=report')
+    if p.returncode != 0:
+        raise SystemExit('The Report read (live-read.yml READ=report) didn\'t start: ' + (p.stdout or p.stderr).strip()[:300])
+    run, end = None, time.time() + wait
+    while time.time() < end:
+        time.sleep(8)
+        p = gh(repo + '/workflows/live-read.yml/runs?event=workflow_dispatch&per_page=5&created=%3E%3D' + t0)
+        try:
+            runs = json.loads(p.stdout or '{}').get('workflow_runs', [])
+        except ValueError:
+            runs = []
+        run = runs[0] if runs else run
+        if run and run.get('status') == 'completed':
+            break
+    if not run or run.get('status') != 'completed':
+        raise SystemExit('The Report read is still running after %d s: its run is on GitHub Actions (live-read.yml).' % wait)
+    jobs = json.loads(gh(repo + '/runs/%d/jobs' % run['id']).stdout or '{}').get('jobs', [])
+    log = gh(repo + '/jobs/%d/logs' % jobs[0]['id']).stdout if jobs else ''
+    text = report_from_log(log)
+    gh('-X', 'DELETE', repo + '/runs/%d/logs' % run['id'])
+    if not text:
+        raise SystemExit('The Report read ended %s with no Report in its log: https://github.com/degraffics/traversence/actions/runs/%d'
+                         % (run.get('conclusion'), run['id']))
+    return text
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch', 'pm', 'open-work'])
+    p.add_argument('cmd', choices=['report', 'new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch', 'pm', 'open-work'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
@@ -573,6 +641,9 @@ def main(argv=None):
     p.add_argument('--as', dest='as_')
     p.add_argument('--local', action='store_true')
     a = p.parse_args(argv)
+    if a.cmd == 'report':   # #2090: read only, nothing committed
+        sys.stdout.write(report())
+        return 0
     if a.cmd == 'list':
         rc, out, _ = checkout.git('show', 'origin/main:' + REL, docs=checkout.DOCS)
         for m in (json.loads(out).get('moves', []) if rc == 0 and out else []):

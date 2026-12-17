@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `report-2090.zip` | 9da740e Sync: 2026-12-17 12:40 UTC | pending |  | `app/admin/control-console.php`, `app/lib/Report.php`, `app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-is-the-report.md`, `website/api/report.php`, `website/js/admin-control.js` | The standard Report (#2090): Report.php, the board's Report view, /api/report.php, FAQ; built on Sync: 2026-12-17 12:40 UTC Sent through git (releases/inbox). |
 | `parallel-pm-752.zip` | 4ac3d7c Sync: 2026-12-17 12:24 UTC | pending |  | `app/lib/DecidingPm.php`, `app/ui/faq/140-how-the-site-works/0110-are-several-fixes-worked-on-at-once.md` | #752 parallel PM delivery runs; built on Sync: 2026-12-17 12:24 UTC (4ac3d7c) Sent through git (releases/inbox). |
 | `2026-12-17-311-status-report.zip` | 6b89c76 Sync: 2026-12-17 12:11 UTC | live | Release #681 (byte-checked by the site, sync 4ac3d7c) |  | Status report: emailed read-only list of open tickets to the Founder; built on Sync: 2026-12-17 12:11 UTC Sent through git (releases/inbox). |
 | `b711-2.zip` | 158d0e4 Sync: 2026-12-17 11:03 UTC | live | Release #680 (byte-checked by the site, sync 6b89c76) |  | Decision tree wording to 0180 V12/0182, Done when read as the executive; built on Sync: 2026-12-17T11:03:36Z Sent through git (releases/inbox). |
