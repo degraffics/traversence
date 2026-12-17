@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:28:36.516Z",
+ "at": "2026-12-17T12:30:03.327Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -232,6 +232,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T11:30:02Z",
    "at_utc": "2026-12-03T20:25:20Z"
+  },
+  {
+   "id": 311,
+   "what": "Status report",
+   "owner": "system · System Architect",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-04T06:09:44Z"
   },
   {
    "id": 603,
@@ -4425,9 +4433,11 @@
    "done_when": "Live: the Founder's mail log (Mailer::log row) shows one Status report sent to the Founder only; its ticket count equals QueueRead::export()['n'] read on live (website/api/queue-read.php) the same minute, each row carrying id, section, stage, role, status and next from its own record; a control_log line 'Status report sent: N tickets' exists; a before-and-after count of rows in the queue tables and releases is unchanged (no site changes made)",
    "session": "PM task call (311-261217122425)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 311-261217122425 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12316,32 +12326,38 @@
    "late": false
   },
   {
-   "id": 2089,
-   "at_utc": "2026-12-17T12:28:21Z",
-   "gauge": "area:alarms",
+   "id": 2090,
+   "at_utc": "2026-12-17T12:29:37Z",
+   "gauge": "area:control-board",
    "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "item": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
+   "what": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
    "was": "task",
-   "why": "The deciding PM's deliver run (asked at 12:24 UTC: the outcome of pm-run 50051545528) ended and the same work waits, unchanged: #4, #15, #16, #19, #85, #86, #137, #138, #169, #171, #188, #189, #191, #214, #218, #260, #265, #603, #612, #618 and 106 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
+   "source": "",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
+   "priority": 2,
+   "expedited_utc": "2026-12-17T12:29:41Z",
+   "expedited_why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report … generated from site actual data and available from session or site request'",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2090 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -12455,6 +12471,27 @@
     "reopened": 0
    },
    {
+    "type": "session-rule",
+    "label": "A session broke a working rule (its rule code on the incident)",
+    "step": "session",
+    "role": "project-manager",
+    "total": 4,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "builder session (release #476, #609)": 1,
+     "CEO": 1,
+     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2
+    },
+    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
+    "ticket": {
+     "id": 1115,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1115"
+    },
+    "reopened": 0
+   },
+   {
     "type": "bad-draft",
     "label": "A draft sent back (other)",
     "step": "draft",
@@ -12509,26 +12546,6 @@
      "id": 889,
      "state": "building",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-889"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "session-rule",
-    "label": "A session broke a working rule (its rule code on the incident)",
-    "step": "session",
-    "role": "project-manager",
-    "total": 3,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "builder session (release #476, #609)": 1,
-     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2
-    },
-    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
-    "ticket": {
-     "id": 1115,
-     "state": "building",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-1115"
     },
     "reopened": 0
    },
@@ -12660,6 +12677,7 @@
    "builder session": 1,
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1,
+   "CEO": 1,
    "Builder (r3)": 1,
    "Releases live → stage (r3)": 1
   },
@@ -12767,8 +12785,20 @@
    }
   ],
   "untyped": {
-   "count": 359,
+   "count": 361,
    "last_day": [
+    {
+     "record": 29765,
+     "ticket": 311,
+     "kind": "incident",
+     "words": "0182: PM task call (311-261217122425) · task #311 · 2026-12-17 12:29 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 29764,
+     "ticket": 311,
+     "kind": "outcome",
+     "words": "Task call 311-261217122425: failed · release #681 is live and byte-checked, but the mail-log row, the \"Status report se…"
+    },
     {
      "record": 29671,
      "ticket": 697,
@@ -12876,18 +12906,6 @@
      "ticket": 700,
      "kind": "incident",
      "words": "0182: ticket #700 · task #700 · 2026-12-17 11:00 UTC · No activity for 5.8 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 29294,
-     "ticket": 2031,
-     "kind": "incident",
-     "words": "0182: ticket #2031 · task #2031 · 2026-12-17 11:00 UTC · No activity for 6.5 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 29293,
-     "ticket": 755,
-     "kind": "incident",
-     "words": "0182: ticket #755 · task #755 · 2026-12-17 11:00 UTC · No activity for 6.3 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -12897,10 +12915,10 @@
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (5): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
+   "session-rule (4): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
-   "session-rule (3): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done",
    "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · #1209 building"
   ]
@@ -12917,7 +12935,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14488,
+   "agent": 14493,
    "escalation": 125,
    "substitution": 560,
    "person": 1718,
@@ -13031,7 +13049,7 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1179,
+    "agent": 1184,
     "escalation": 16,
     "substitution": 18,
     "person": 1080,
@@ -13145,7 +13163,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12664,
+    "agent": 12668,
     "escalation": 55,
     "substitution": 368,
     "person": 629,
@@ -13217,7 +13235,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 248,
+    "agent": 249,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14027,7 +14045,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 867,
+    "agent": 871,
     "escalation": 3,
     "substitution": 13,
     "person": 295,
@@ -14090,7 +14108,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 227,
+    "agent": 228,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
