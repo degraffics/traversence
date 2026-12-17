@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T15:01:54.219Z",
+ "at": "2026-12-17T15:07:07.959Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4183,11 +4183,11 @@
    "owner": "system · Project Manager",
    "release": "jobs-pace-614.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/scheduler shows 'Email to the Founder'; founder_mail_tick_test passes; live: its cron line is present at 10min (not */16) and it last ran inside 10 minutes; live: its runs list every check, 'Nothing to send' when quiet; live: one real FounderMail message is logged sent to the Founder after the fix; live: the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
-   "session": "",
+   "session": "PM task call (614-261217150209)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #614 changes no page a person sees (restores the founder_mail_tick scheduled job; Done when uses the existing Scheduler last-ran time and a logged FounderMail message; '/16' in its words is the cron interval '*/16', not a path); Q#5609, #14144 and #15540 already agreed no mockup is needed; …\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
@@ -4198,13 +4198,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 614 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -10775,6 +10769,42 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2116,
+   "at_utc": "2026-12-17T15:06:39Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 15:02 UTC: the outcome of pm-run 50082144872) ended and the same work waits, unchanged: #2112, #2113, #2114, #2115. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework,",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2116 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -11372,10 +11402,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15608,
+   "agent": 15613,
    "escalation": 153,
    "substitution": 604,
-   "person": 2054,
+   "person": 2061,
    "governance": 187
   },
   "agent_share": 0.954,
@@ -11486,10 +11516,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2299,
+    "agent": 2304,
     "escalation": 44,
     "substitution": 62,
-    "person": 1416,
+    "person": 1423,
     "governance": 31
    }
   ],
@@ -11563,7 +11593,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 607,
+    "person": 612,
     "governance": 20
    },
    {
@@ -11600,10 +11630,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13451,
+    "agent": 13452,
     "escalation": 79,
     "substitution": 398,
-    "person": 721,
+    "person": 723,
     "governance": 100
    },
    {
@@ -11656,7 +11686,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 14,
+    "agent": 15,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11680,7 +11710,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 325,
+    "agent": 328,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12466,7 +12496,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 553,
+    "person": 558,
     "governance": 10
    },
    {
@@ -12499,10 +12529,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1654,
+    "agent": 1655,
     "escalation": 27,
     "substitution": 43,
-    "person": 387,
+    "person": 389,
     "governance": 13
    },
    {
@@ -12553,7 +12583,7 @@
    {
     "day": "2026-12-17",
     "role": "failed runs (#2061)",
-    "agent": 14,
+    "agent": 15,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12571,7 +12601,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 304,
+    "agent": 307,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
