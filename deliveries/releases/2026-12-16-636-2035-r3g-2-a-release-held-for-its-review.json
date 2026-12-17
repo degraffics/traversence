@@ -1,0 +1,49 @@
+{
+    "id": 636,
+    "title": "#2035 r3g-2: a release held for its reviews is never left with nobody on it (#632)",
+    "why": "#2035 r3g-2 item 0 (the CEO's brief; Jason's rulings on #2035, moves 13497, 14087): release #632 (#735, a Tier 3 ticket) passed its after look at 22:43 UTC and was held for its ticket-tier Tier 4 review (agentGate, #374), but Releases::reviewsDue read the territory alone and found nothing due, and TaskCall::onReviewHold refused a ticket the PM hadn't delivered while pm_task_calls is off, so no review call started and DecidingPm::joins never looked at it. Now: holdArea/tier4Exec give the hold and reviewsDue one reading; the deciding PM owns every held release's reviews; DecidingPm::heldReviews on the drain starts a due review with no call going, or says why not on its ticket once a day. #632 is never pushed by hand (move 10357).",
+    "proposals": "",
+    "zip": "deciding-pm-2035-r3g2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2920-i-m-on-the-traversence-team-what-happens-to-a-release-held-o.md": {
+            "sha": "a85b8a36222d6d75a289e52a6ceb065de9f7732995884cd86028af8cd54d3504",
+            "size": 1067,
+            "live_was": null
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "0fd8a1d3bc5d49b7e0e853cf3b1f8ea75ad542ddfca6156e8aedf70351b86f96",
+            "size": 268634,
+            "live_was": "62cf7e13024d9c9c86689be9acacb8484bcf25a910b3710f4b6aededd69f98f0"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "44450ffb941041b4e6adb86331eb532ab3b05c4e506869709d6b0ace47a5b877",
+            "size": 96500,
+            "live_was": "c6a9caf63eb05d2b2de0bd45b974f5c76ba28b430e0d677de67e443a17ca7fc2"
+        },
+        "app/lib/Releases.php": {
+            "sha": "581a236934761127b7689fc1cde94b1c906dee6fe1f4062ebe43facd7224aea9",
+            "size": 206033,
+            "live_was": "4faab1032cef057b19449edc3b966433423aae21ca4e6479258354b7c518d996"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T01:32:11+00:00",
+            "by": 0,
+            "msg": "Uploaded deciding-pm-2035-r3g2.zip: 4 files."
+        }
+    ]
+}
