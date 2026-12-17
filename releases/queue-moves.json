@@ -1,57 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50037482216, plan 000)",
-   "id": 862,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50037482216 plans its scope and Done when (with #862).",
-    "role": "project-manager"
-   },
-   "n": 15847,
-   "at": "2026-12-17T11:02:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50037482216)",
-   "id": 628,
-   "stage": "building",
-   "n": 15848,
-   "at": "2026-12-17T11:03:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50037482216)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50037482216 delivers it now, group \"Draft check\", P2, team: builder, verifier; with #628. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 15849,
-   "at": "2026-12-17T11:03:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50037482216, plan 000)",
-   "id": 862,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): no build to scope. The Supabase pre-flight line (app/lib/Preflight.php supabase(), line 1185) goes red only for outside-service causes: SUPABASE_URL/SUPABASE_SERVICE_KEY missing from .env, the free project paused, tv_vectors absent, or RLS off on tv_vectors. Under decisions/0163 \u00a710's note (2026-12-09, #743) these are a person's steps (R22, R35), carried in Pulse's Pre-flight case and linked from this ticket, not code. Needed: the owner of .env/Supabase (Tier 4 executive) to say which cause the live line shows (live-read of /admin/config/preflight) and do that step; the ticket then closes itself when the line passes. If the live line reads 'behind' or 'ok', it is already passing and the ticket is stale.",
-    "role": ""
-   },
-   "n": 15850,
-   "at": "2026-12-17T11:03:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50037482216, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50037482216 plan 000 (#862): done \u00b7 0 planned, 1 asked \u00b7 cost $0.14",
-    "role": ""
-   },
-   "n": 15851,
-   "at": "2026-12-17T11:03:31Z"
-  },
-  {
    "session": "Builder (pm-run 50037482216, group 000)",
    "id": 628,
    "record": {
@@ -15032,7 +14981,18 @@
    },
    "n": 17239,
    "at": "2026-12-17T17:02:43Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50108074324)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM triage run 50108074324 (the deciding PM, Part 1): 13 tickets: 9 do, 0 merge, 1 close, 0 done, 3 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50108074324/ on main; applied as triage-2035-50108074324. Undo: queue.py undo-review 2035 triage-2035-50108074324",
+    "role": ""
+   },
+   "n": 17240,
+   "at": "2026-12-17T17:03:40Z"
   }
  ],
- "last_n": 17234
+ "last_n": 17240
 }
