@@ -6,37 +6,42 @@
     "zip": "alarm-undo_20261217.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 08:42:49",
     "staged_at": "2026-12-17 08:42:51",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 08:47:18",
+    "live_at": "2026-12-17 08:47:18",
     "files": {
         "app/admin/control-console.php": {
             "sha": "e2697fd9782cad4a578a719cff344ce4f62b1c64905a6749c9e4337419783be6",
             "size": 383462,
-            "live_was": "94d8132a907d20cae5a2eb99a02c832426148b37b8e2064cd6ebaee35c9cd584"
+            "live_was": "94d8132a907d20cae5a2eb99a02c832426148b37b8e2064cd6ebaee35c9cd584",
+            "existed": true,
+            "old_sha": "94d8132a907d20cae5a2eb99a02c832426148b37b8e2064cd6ebaee35c9cd584"
         },
         "app/ui/faq/030-the-directory-get-local/2990-i-m-on-the-traversence-team-how-do-i-take-back-an-alarm-i-ac.md": {
             "sha": "d57eb2653365e09faeecf44afa45bdaa1cf3a99ceb8db8b5ea980acdd98dcafd",
             "size": 521,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/ControlAlarms.php": {
             "sha": "f434bfe31e574dcd009e48f03197cdcee44362fdc45eb9862b834e759357575b",
             "size": 123635,
-            "live_was": "870ef93a293ee030dbb5d31c4f9b26839e96b24a3b29848b152410410c754694"
+            "live_was": "870ef93a293ee030dbb5d31c4f9b26839e96b24a3b29848b152410410c754694",
+            "existed": true,
+            "old_sha": "870ef93a293ee030dbb5d31c4f9b26839e96b24a3b29848b152410410c754694"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T08:42:51+00:00",
+        "where": "live",
+        "at": "2026-12-17T08:47:21+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,31 @@
             "at": "2026-12-17T08:42:51+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T08:42:54+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T08:47:18+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T08:47:18+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T08:47:18+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T08:47:21+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
