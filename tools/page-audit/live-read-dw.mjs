@@ -1,0 +1,31 @@
+// tools/page-audit/live-read-dw.mjs (#2067 r2j): how a verify's live read reads one page its ticket's Done when names. live-read.mjs
+// READ 'verify' uses it; tools/verify-reads-tests/live-read-dw.test.mjs checks it on a local page. A page it can't read says why
+// (read false), never throws: "not read" is the machinery's, never the ticket's failure.
+import { writeFileSync } from 'node:fs';
+
+// what a page shows a reader: its text, then its buttons' and links' names (an icon button has only its title or aria-label)
+export const look = () => {
+  const name = (el) => (el.innerText || el.getAttribute('title') || el.getAttribute('aria-label') || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  const ctl = [...document.querySelectorAll('button, [role=button], input[type=submit], input[type=button], a[title], a[aria-label]')].map((el) => [name(el), el.getAttribute('title') || el.getAttribute('aria-label') || '', el.disabled ? 'greyed' : ''].filter(Boolean).join(' · ')).filter(Boolean);
+  return { url: location.pathname + location.search, title: document.title, text: document.body ? document.body.innerText : '', controls: [...new Set(ctl)].slice(0, 400),
+    links: [...document.querySelectorAll('a[href]')].map((a) => [a.textContent.trim().replace(/\s+/g, ' ').slice(0, 80), a.getAttribute('href')]).filter((x) => x[1].startsWith('/admin/')),
+    wide: document.documentElement.scrollWidth <= window.innerWidth + 1 };
+};
+export const fileOf = (path, w) => `dw${path.replace(/[?#].*$/, '').replace(/\//g, '-')}-${w}`.replace(/[^A-Za-z0-9._-]+/g, '_');
+// one Done-when page at one width: never throws; read false says why (an unread page is never the release's failure)
+export async function readDw(p, d, w, SITE, OUT) {
+  await p.setViewportSize({ width: w, height: w > 500 ? 900 : 844 });
+  let res; try { res = await p.goto(SITE + d.page, { waitUntil: 'load', timeout: 60000 }); } catch (e) { return { read: false, why: 'not opened: ' + String(e.message || e).slice(0, 160) }; }
+  await p.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+  await p.waitForTimeout(800);
+  let r; try { r = await p.evaluate(look); } catch (e) { return { read: false, why: 'not read: ' + String(e.message || e).slice(0, 160) }; }
+  const status = res ? res.status() : 0;
+  const name = fileOf(d.page, w);
+  writeFileSync(`${OUT}/${name}.json`, JSON.stringify({ path: d.page, who: d.who, width: w, status, ...r }, null, 1));
+  writeFileSync(`${OUT}/${name}.txt`, r.text + '\n\n--- buttons and links by name ---\n' + r.controls.join('\n') + '\n');
+  try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch {}
+  const why = status >= 400 || status === 0 ? `HTTP ${status}` : /\/admin\/login\.php/.test(r.url) ? 'sent to sign in' : r.text.trim().length < 40 ? 'the page showed almost nothing' : '';
+  const hay = (r.text + '\n' + r.controls.join('\n')).toLowerCase();
+  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })) };
+}
+

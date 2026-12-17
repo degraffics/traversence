@@ -20,8 +20,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import land
 
 KINDS = ('apply', 'verify', 'collect', 'scope', 'approve', 'mockup', 'design-review', 'release-review')   # #628 R3: the Planning gate's scope and approve calls; R4: its design calls; #1136 r7: a held agent release's reviews
-RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused|stale|question)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
-MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale', 'question': 'asked'}
+RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused|stale|question|unread)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
+MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale', 'question': 'asked', 'unread': 'unread'}
 # #1126: Claude's usage or rate limit stopped the session (its words, or a rejected rate-limit status): the machinery's, never the ticket's.
 # TaskCall::USAGE_WORDS reads USAGE_LINE: the ticket is Delayed at its stage and its call starts again when capacity returns.
 USAGE = re.compile(r"\b(?:Claude (?:AI )?usage limit (?:reached|hit)|you(?:'ve| have) hit your (?:usage |weekly |session )?limit|rate_limit_error|"
@@ -38,6 +38,42 @@ MACHINERY_SITE = 'the machinery: the live site could not be read by the job\'s l
 # help plan G25: live-read.mjs exit 2, the site answered but the reader found no tickets (#506 renamed the queue's sections and
 # four calls read as the site's outage): TaskCall::machinery reads 'live-read-empty' (no retry, a ticket for the Release & QA lead).
 MACHINERY_READER = 'the machinery: the job\'s live read reached the site but its reader found no tickets (live-read-empty; live-read.mjs exit 2); no session was called'
+
+
+# #2067 r2j (the CEO, 2026-12-17: about half the day's failed verifies failed because the verifier couldn't look: #3, #43, #48, #139,
+# #14's m2b "couldn't run here (no schema in the test database)"): "not read" is never a fail. A verify whose look couldn't judge
+# (RESULT: unread, or a fail that only says a page or test wasn't read, rendered or run) is "unread": pm-task.yml reads the live
+# site again once, with the pages it names, and calls the verify again; still unread after that, it is posted in the words
+# TaskCall::machinery reads as 'site-unreachable' (the live site could not be read): called again, not counted, no rework.
+UNREAD_WORDS = re.compile(r"\b(?:(?:was|were|is|are)(?:n't| not)|not|never)\s+(?:been\s+)?(?:in\s+(?:the\s+)?live[- ]read|read|rendered|opened|fetched|captured|included)\b"
+                          r"|\bnot\s+(?:rendered\s+or\s+read|in\s+(?:the\s+)?live[- ]read(?:/|\s+pages)?)|\bcouldn'?t\s+(?:be\s+)?(?:read|open|look|judge|see\s+it)"
+                          r"|\bcould\s+not\s+(?:be\s+)?(?:read|open|judge)|\b(?:couldn'?t|could\s+not|can'?t)\s+run\s+(?:it\s+)?here\b|\bno\s+schema\b|\blive-read/?\s+(?:is\s+)?missing", re.I)
+MACHINERY_UNREAD = 'the machinery: the live site could not be read for what this ticket\'s Done when names, even after a re-read (couldn\'t judge; #2067 r2j)'
+
+
+def unread(kind, status, line, dw=None):
+    """Pure (#2067 r2j): a verify that failed only because it couldn't look is 'unread'; anything else is as it was. dw is the live
+    read's donewhen.json: a fail naming a page it lists as not read is unread too."""
+    if kind != 'verify' or status != 'failed':
+        return status
+    if re.match(r'the machinery:|no result from the session|stopped at its max turns|no RESULT line|execution file', line or ''):
+        return status
+    if UNREAD_WORDS.search(line or ''):
+        return 'unread'
+    for u in (dw or {}).get('unread') or []:
+        if str(u).split(' ')[0] and str(u).split(' ')[0] in (line or ''):
+            return 'unread'
+    return status
+
+
+PAGE = re.compile(r'(?<![\w.])(/(?:admin|business|member|account|listing|trvgo|[a-z][\w-]*)(?:/[\w.\-]+)+/?)')
+
+
+def reread_pages(line, dw=None):
+    """Pure (#2067 r2j): the pages a re-read opens: those the look's line names by path and those the read couldn't open."""
+    out = [m.group(1).rstrip('/') for m in PAGE.finditer(line or '') if not m.group(1).startswith(('/tmp', '/home', '/usr'))]
+    out += [str(u).split(' ')[0] for u in (dw or {}).get('unread') or []]
+    return ','.join(dict.fromkeys(p for p in out if p))[:1500]
 
 
 def stale(kind, status, line):
@@ -109,6 +145,8 @@ def verdict(data):
 
 
 def final(job_result, status, line):
+    if status == 'unread':   # #2067 r2j: a look that couldn't judge, with no second look after it: the machinery's, re-called
+        return 'failed', MACHINERY_UNREAD + ': ' + line
     if status in ('failed', 'refused', 'stale', 'asked'):
         return status, line
     if status == 'done':
@@ -204,8 +242,17 @@ def main(argv):
             status = stale(os.environ.get('KIND', ''), status, line)
         except (OSError, ValueError) as e:
             status, line = 'failed', 'execution file unreadable: %s' % e
+        dw = None
+        try:
+            dw = json.load(open(os.environ.get('DW_FILE') or 'live-read/donewhen.json'))
+        except (OSError, ValueError):
+            pass
+        status = unread(os.environ.get('KIND', ''), status, line, dw)   # #2067 r2j: not read is never a fail
+        pages = reread_pages(line, dw) if status == 'unread' else ''
+        if status == 'unread' and os.environ.get('RE_READ') == '1':   # read again once already: the machinery's, never the ticket's
+            status, line = 'failed', MACHINERY_UNREAD + ': ' + line
         out = os.environ.get('GITHUB_OUTPUT')
-        text = 'status=%s\nline=%s\n' % (status, re.sub(r'[\r\n]+', ' ', line))
+        text = 'status=%s\nline=%s\npages=%s\n' % (status, re.sub(r'[\r\n]+', ' ', line), pages)
         if out:
             open(out, 'a').write(text)
         else:

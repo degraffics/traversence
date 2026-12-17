@@ -9,10 +9,18 @@
 // READ (one per run): board (the board, W1's page, the alarms); preflight (Pre-flight's lines); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
 // types from the admin's data API, TABLE its name only (letters, digits and _; the session manager, 2026-11-24, for M2's
 // order_ledger.kind).
+// #2067 r2j (verify): before a verify call judges, this read opens every page its ticket's Done when names (DW_PAGES, the file
+// donewhen.py pages wrote from the call's brief; EXTRA_PAGES, the pages a first look said it couldn't see): admin pages as the test
+// Executive, every other page signed out, at 1280 and 390. Each page's buttons are kept by name too (an icon button's title, e.g.
+// Undo, is no text: #3's verify saw no Undo). A page that couldn't be read is read again once; donewhen.json says for each page
+// whether it was read and whether the Done when's quoted words are on it. SCHEMA=1: the live tables' structure (config/verify_schema,
+// no rows) into schema.sql, for the call's test database (#14's m2b: "no schema in the test database").
 import { chromium } from 'playwright';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
 import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
+import { look, readDw } from './live-read-dw.mjs';   // #2067 r2j: a Done-when page's read
 
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
@@ -71,6 +79,12 @@ const exec = ACC?.staff?.executive;
 if (!exec) fail('CHECK_ACCOUNTS has no staff.executive login (System Configuration → Test accounts).');
 mkdirSync(OUT, { recursive: true });
 
+// #2067 r2j: the Done when's pages (verify only)
+const dwSpec = (() => { try { return READ === 'verify' && process.env.DW_PAGES && existsSync(process.env.DW_PAGES) ? JSON.parse(readFileSync(process.env.DW_PAGES, 'utf8')) : null; } catch { return null; } })();
+const dwPages = [...(dwSpec?.pages || [])];
+for (const x of String(process.env.EXTRA_PAGES || '').split(/[\s,]+/).filter(Boolean)) {
+  if (/^\/[\w./?=&%-]{0,200}$/.test(x) && !dwPages.some((d) => d.page === x)) dwPages.push({ page: x, who: x.startsWith('/admin') ? 'executive' : 'public', sizes: [1280, 390], shows: [], what: 'named by the first look as not read' });
+}
 const browser = await chromium.launch();
 const summary = [];
 try {
@@ -97,14 +111,9 @@ try {
         return r.innerText;
       }, ID) : null;
       if (READ === 'card') await p.waitForTimeout(500);
-      const read = await p.evaluate(() => ({
-        url: location.pathname + location.search,
-        title: document.title,
-        text: document.body.innerText,   // a card read replaces it below
-        links: [...document.querySelectorAll('a[href]')].map((a) => [a.textContent.trim().replace(/\s+/g, ' ').slice(0, 80), a.getAttribute('href')]).filter((x) => x[1].startsWith('/admin/')),
-        wide: document.documentElement.scrollWidth <= window.innerWidth + 1,
-      }));
+      const read = await p.evaluate(look);   // its text (a card read replaces it below), links, and its buttons by name (#2067 r2j)
       if (READ === 'card') read.text = card === null ? `No card on the register whose title holds "${ID}".` : card;
+      if (READ === 'verify') read.text += '\n\n--- buttons and links by name ---\n' + read.controls.join('\n') + '\n';
       writeFileSync(`${OUT}/${name}.json`, JSON.stringify({ path, width: w, status: res.status(), refused_writes: refused, ...read }, null, 1));
       writeFileSync(`${OUT}/${name}.txt`, read.text);
       try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch (e) { console.log(`${w}px ${path}: no screenshot (${String(e.message || e).slice(0, 80)}); its text is kept`); }   // a long JSON page can't be shot whole (#153's check, 2026-12-02)
@@ -113,6 +122,37 @@ try {
       if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's text; the session deletes this run's log once read)`); console.log(read.text); console.log('::endgroup::'); }
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent the test Executive back to sign in.`);
     }
+  }
+  if (READ === 'verify' && dwPages.length) {   // #2067 r2j: every page the Done when names, read before the call judges
+    let pub = null; const pubPage = async () => { if (!pub) { pub = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } }); await pub.route('**/*', (r) => (['GET', 'HEAD'].includes(r.request().method()) ? r.continue() : r.abort())); } return pub.newPage(); };
+    const out = []; let pp = null;
+    for (const d of dwPages) for (const w of (d.sizes || [1280, 390])) {
+      const pg = d.who === 'executive' ? p : (pp ||= await pubPage());
+      let r = await readDw(pg, d, w, SITE, OUT);
+      if (!r.read) { await pg.waitForTimeout(20000); const again = await readDw(pg, d, w, SITE, OUT); r = { ...again, reread: true, first_why: r.why }; }   // read again once
+      out.push({ page: d.page, who: d.who, width: w, what: d.what, ...r });
+      const line = `Done when ${w}px ${d.page} (${d.who === 'executive' ? 'test Executive' : 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}`;
+      summary.push(line); console.log(line);
+    }
+    const unread = [...new Set(out.filter((x) => !x.read).map((x) => `${x.page} at ${x.width} (${x.why})`))];
+    writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: out, unread }, null, 1));
+    if (pub) await pub.close();
+  } else if (READ === 'verify') writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: [], unread: [], note: dwSpec ? 'its Done when names no page' : 'no Done when given to the read' }, null, 1));
+  if (READ === 'verify' && process.env.SCHEMA === '1') {   // #2067 r2j: the live tables' structure (no rows) for the call's test database
+    const sc = await p.evaluate(async () => {
+      const out = []; let total = 0, err = '';
+      for (let pg = 0; pg < 40; pg++) {
+        let j; try { const r = await fetch(`/admin/api/config/verify_schema?action=list&per=100&page=${pg}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } }); j = await r.json(); } catch (e) { err = String(e); break; }
+        if (!j || j.ok === false || !Array.isArray(j.rows)) { err = (j && j.error && (j.error.message || j.error)) || 'no rows'; break; }
+        total = +(j.counts?.total ?? j.total ?? 0); out.push(...j.rows); if (j.rows.length < 100 || out.length >= total) break;
+      }
+      return { rows: out, total, err };
+    });
+    const ok = sc.rows.filter((r) => /^CREATE TABLE IF NOT EXISTS `\w+`/.test(r.create || ''));
+    // a test database's tables without their foreign keys: a test's seed writes rows in its own order (the design harness has none)
+    writeFileSync(`${OUT}/schema.sql`, ok.map((r) => r.create.replace(/,\s*\n\s*CONSTRAINT `[^`]*` FOREIGN KEY[^\n]*/g, '') + ';').join('\n\n') + '\n');
+    writeFileSync(`${OUT}/schema.json`, JSON.stringify({ tables: ok.length, total: sc.total, error: sc.err, not_read: sc.rows.filter((r) => !ok.includes(r)).map((r) => [r.table, r.why || 'no structure']) }, null, 1));
+    console.log(`schema: ${ok.length} of ${sc.total} live tables' structure${sc.err ? ' (stopped: ' + String(sc.err).slice(0, 120) + ')' : ''}`);
   }
   if (READ === 'queue' || READ === 'queue-review' || READ === 'verify') {
     const q = await p.evaluate(async ([secs, src, deep, ticket]) => {
