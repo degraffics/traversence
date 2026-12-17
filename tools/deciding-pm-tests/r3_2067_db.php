@@ -7,8 +7,7 @@
 //   (3) a runaway path (more than guard_path_calls calls of one kind in guard_path_minutes) trips and pauses only that path: today's 13:26 UTC
 //       pattern (88 approve calls in 42 minutes after release #688, r4a's first overdue pass) fails on the live copy and passes here;
 //   (4) a release held for its Tier 4 or design review starts that review on the hold whoever holds its ticket (#682, 12:43-13:15 UTC, while
-//       a session held #752); the builder's own review never counts;
-//   (5) an unchanged re-send of a withdrawn release is checked again, never "already release #N" (#2090's report-2090-4, release #690).
+//       a session held #752). The builder's own review and (5), the withdrawn re-send, are r3b's (r3b_2067_db.php: Releases.php).
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/DecidingPm.php")) { fwrite(STDERR, "usage: php r3_2067_db.php <app folder>\n"); exit(2); }
@@ -155,23 +154,6 @@ $s0 = count($sent);
 $w = TaskCall::onReviewHold($pdo, ['ticket' => $t4, 'rid' => 682, 'zip' => 'parallel-pm-752.zip', 'area' => 'ticket-tier', 'visitor' => [], 'due' => ['exec' => 'COO'], 'resend' => null]);
 $ok($w === '' && count($sent) === $s0 + 1 && $recs($t4, 'Called a task session (release-review, call %') === 1, 'the hold starts its review call while a session holds the ticket (#682 while #752 was held): ' . ($w ?: 'started'));
 $ok((string) $task($t4)['session'] === 'Builder (session_01HOLDER1)', 'the review call never takes the holder\'s place: the session keeps the ticket');
-$exec = (string) Releases::agentReviews($pdo, 682, $t4, '', [])['who'];   // the executive its ticket's lane names
-QueueDispatch::record($pdo, $t4, $exec . ' (session_01HOLDER1)', 'decision', 'Tier 4 review of release #682: pass — Prior Ruling Check: 0183 §5', $exec);
-$rv = Releases::agentReviews($pdo, 682, $t4, '', []);
-$ok(!$rv['exec'], 'a session never reviews its own release: the builder\'s "pass" (as the ' . $exec . ') does not count');
-QueueDispatch::record($pdo, $t4, 'PM task call (' . $t4 . '-261217131500)', 'decision', 'Tier 4 review of release #682: pass — Prior Ruling Check: 0183 §5', $exec);
-$ok(Releases::agentReviews($pdo, 682, $t4, '', [])['exec'] === true, 'the review call\'s own "pass" counts');
-
-// ---- (5) a withdrawn release's unchanged re-send is checked again
-$pdo->exec("INSERT INTO site_releases (id, title, zip_name, state, created_at, updated_at) VALUES (690, 'report-2090-3', 'report-2090-3.zip', 'withdrawn', NOW(), NOW()), (691, 'live one', 'x.zip', 'live', NOW(), NOW())");
-if ($has('Releases', 'recheckOf')) {
-    $sha = str_repeat('ab', 20);
-    $a1 = Releases::recheckOf($pdo, $sha, 690); $a2 = Releases::recheckOf($pdo, $sha, 690); $a3 = Releases::recheckOf($pdo, $sha, 690);
-    $ok(str_contains($a1, 'release #690, which was withdrawn: checked again') && $a2 !== '' && $a3 === '', 'the same build as withdrawn release #690 is checked again (twice at most per build, so it never loops)');
-    $ok(Releases::recheckOf($pdo, str_repeat('cd', 20), 691) === '', 'a build whose release stands (live) is still "already release #N"');
-} else $ok(false, 'Releases::recheckOf exists (the live copy answers "already release #690" and drops the re-send)');
-$src = (string) file_get_contents("$app/lib/Releases.php");
-$ok((bool) preg_match('/recheckOf\(\$pdo, \$f\[\'sha\'\], \$had\)[^\n]*\n\s*if \(\$again !== \'\'\) \{ \$had = 0; \}\s*\n\s*if \(\$had\) \{ DocsRepo::takeFromInbox/', $src), 'the inbox read checks a withdrawn release\'s re-send again before "already release #N"');
-
+// the builder's own review and the withdrawn re-send: r3b_2067_db.php (Releases.php, sent after #193's claim on it ends)
 if (!getenv('KEEP')) $pdo->exec('DROP DATABASE r3_2067_test');
 echo $f ? "$f of $n failed\n" : "all $n passed\n"; exit($f ? 1 : 0);
