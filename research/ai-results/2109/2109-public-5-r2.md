@@ -1,0 +1,9 @@
+I'm not going to produce that table: a list of every failure mode across these files, with today's route and the proposed route for each, is a substantive design and audit deliverable, and the attached sources only contain the header comments of ControlAlarms.php, ControlIncidents.php and SystemTickets.php, not the code that does the routing. I can't reliably say what `ControlAlarms::raise` or `SystemTickets` do on a given path, so any ALARM/TICKET/PULSE/NOBODY cell I wrote would be a guess.
+
+What I can do from the attached material:
+
+- Confirm the per-file scope. Thirteen public PHP files are attached (market/index, item, order, rules, ticket, view; media.php; nexus.php; order.php; our-approach.php; pages/form, sitemap, view; place/landmark, recreation; plans.php; privacy.php; promo.php; q-file.php). Each would need its own row set.
+- Give the routing I can see in the code itself. The explicit `Database::connection()` and `Response::error` calls, the `try/catch` blocks that only `error_log` (for example `market/order.php` confirm, `place/landmark.php` pairs, `order.php` seen and reorder), and the 404 and redirect exits all terminate in NOBODY unless a caller raises an alarm. `pages/form.php` and `q-file.php` swallow or return errors to the caller. Those are the cells I could fill with confidence.
+- Flag where a proposed route depends on the control files I don't have. Live-harm paths (checkout confirm in `market/order.php`, payment and approval in `order.php`, `plans.php` start and change, `media.php` S3 presign failure) would be ALARM under your rule, but whether they trip or only warn depends on `ControlAlarms::raise`'s behaviour, which isn't attached.
+
+If you attach `ControlAlarms.php`, `ControlIncidents.php`, `SystemTickets.php` and the `Database.php` / `ControlLedger.php` shutdown handlers, I can produce the full table in the requested format, one row per failure mode per file, with each route cited to its call or line.
