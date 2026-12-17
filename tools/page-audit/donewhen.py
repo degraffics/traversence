@@ -208,7 +208,9 @@ def parse(text, secs=None, known=None):
                 if w and w not in shows:
                     shows.append(w)
             for w in shows[:4]:
-                checks.append({'page': page, 'shows': w[:300], 'size': 'both', 'who': '', 'what': c[:300]})
+                # an admin page is read as the test Executive, as pages() reads it (#2090: with who '' the look ran the clause for every
+                # account, and a member's or a new visitor's sign-in page "missed" the words: #683, #685, #690 withdrew for it)
+                checks.append({'page': page, 'shows': w[:300], 'size': 'both', 'who': 'executive' if page.startswith('/admin') else '', 'what': c[:300]})
         items.append({'what': c[:300], 'kind': 'staging' if checks else 'live', 'checks': checks})
     return items
 
