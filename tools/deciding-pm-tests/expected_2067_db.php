@@ -72,13 +72,14 @@ $do = fn (int $id) => QueueDispatch::record($pdo, $id, $RUN, 'decision', Decidin
 $deliver = fn (int $id) => QueueDispatch::record($pdo, $id, $RUN, 'decision', DecidingPm::DELIVER . 'pm-run 49990000001 delivers it now, group "G", P3', 'project-manager');
 
 $tTri = $mk('Overdue: no triage verdict', ['stage' => 'planning']);
-$tDel = $mk('Overdue: its delivery under way, no release'); $do($tDel); $deliver($tDel);
+$tDel = $mk('Overdue: its delivery under way, no release (Urgent)', ['priority' => 2]); $do($tDel); $deliver($tDel);
+$tRet = $mk('Overdue: Routine, delivered, no release: re-triaged first', ['priority' => 4]); $do($tRet); $deliver($tRet);
 $tCon = $mk('Overdue: at Confirmation, no verify', ['stage' => 'confirmation']);
 $tSes = $mk('Overdue: a session holds it', ['session' => 'Builder (session_01HOLDER)']); QueueDispatch::record($pdo, $tSes, 'Builder (session_01HOLDER)', 'start', 'Taking it: r1', 'Builder');
 $tOk = $mk('On time: moved an hour ago', ['stage' => 'building']); $do($tOk); $deliver($tOk);
 $tFresh = $mk('On time: delivered 3 h ago and moved since', ['stage' => 'building']); $do($tFresh); $deliver($tFresh);
 $tT5 = $mk('Waiting on the Founder', ['ticket' => 'resolution', 'stage' => 'waiting']);
-foreach ([$tTri => 3, $tDel => 3, $tCon => 3, $tSes => 5, $tOk => 1, $tFresh => 3, $tT5 => 48] as $id => $h) $back($id, $h);
+foreach ([$tTri => 3, $tRet => 10, $tDel => 3, $tCon => 3, $tSes => 5, $tOk => 1, $tFresh => 3, $tT5 => 48] as $id => $h) $back($id, $h);
 QueueDispatch::record($pdo, $tFresh, 'Builder (pm-run 49990000001, group 000)', 'release', 'Release: wq-fresh.zip sent to staging', 'Builder');   // a move, now
 $asks = [];
 SearchIndex::setState($pdo, DecidingPm::RUN_STATE, json_encode(['at' => time() - 900, 'why' => 'setup', 'mode' => 'deliver', 'sig' => 'earlier work', 'out_at' => time() - 600, 'out_run' => 49990000000]));   // the last run ended
@@ -103,16 +104,41 @@ SearchIndex::setState($pdo, DecidingPm::RUN_STATE, json_encode(['at' => time(), 
 ExpectedTime::check($pdo);
 $ok($recs($tTri, ExpectedTime::OVERDUE . '%') + $recs($tDel, ExpectedTime::OVERDUE . '%') + $recs($tCon, ExpectedTime::OVERDUE . '%') + $recs($tSes, ExpectedTime::OVERDUE . '%') === 4 && count($pm()) === 1 && $recs($tSes, ExpectedTime::ESCALATE . '%') === 0, 'checked again: nothing recorded or asked twice');
 
-// paced: a span after its act, still no move: one escalation per check, the highest priority first; the next check takes the next
-$pdo->prepare("UPDATE control_gauge_tasks SET priority = 2 WHERE id = ?")->execute([$tCon]);
+// r4c: the Routine delivery is re-triaged first (never re-taken blind), its record's act first so the 300-character History keeps it
+$ok($recs($tRet, ExpectedTime::OVERDUE . 'The PM acts: ' . ExpectedTime::ACTS['retriage'] . '%') === 1, 'r4c: a Routine late delivery is triaged again first, the act first in its record');
+$w = DecidingPm::work($pdo);
+$ok($w['mode'] === 'triage' && in_array($tRet, $w['ids'], true) && !in_array($tDel, $w['ids'], true), 'r4c: DecidingPm::work: the re-triage is triage work (' . json_encode($w) . ')');
+$all = ExpectedTime::all($pdo);
+foreach ([$tTri, $tRet, $tDel, $tCon, $tSes] as $id) $ok(str_starts_with((string) $all[$id]['cond'], 'Delayed: waiting on') && str_contains(ExpectedTime::words($all[$id]), ' · Delayed: '), 'r4c: #' . $id . ' is late with its condition: ' . $all[$id]['cond']);
+$s = ExpectedTime::summary($pdo); $ok($s['silent'] === 0 && $s['delayed'] === $s['late'], 'r4c: no ticket silently late: ' . json_encode(array_intersect_key($s, array_flip(['late', 'delayed', 'escalated', 'silent']))));
+// its re-triage says do: a move; late again later, it is not re-triaged a second time that day: it waits its span and then escalates
+$do($tRet); $pdo->prepare("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 9 HOUR WHERE task_id = ? AND body LIKE 'PM triage%'")->execute([$tRet]);
+ExpectedTime::check($pdo);
+$ok($recs($tRet, ExpectedTime::OVERDUE . '%') === 2 && $recs($tRet, ExpectedTime::OVERDUE . 'The PM acts: ' . ExpectedTime::ACTS['retriage'] . '%') === 1, 'r4c: still "do" and late again: no second re-triage the same day');
+
+// paced: a span after its act, still no move: one escalation per check for the second class, the longest overdue first; the next check takes the next
 ExpectedTime::check($pdo);
 $pdo->prepare('UPDATE ' . ExpectedTime::TABLE . ' SET acted_at = UTC_TIMESTAMP() - INTERVAL 6 HOUR WHERE task_id IN (?, ?)')->execute([$tSes, $tCon]);
 ExpectedTime::check($pdo);
-$ok($recs($tCon, ExpectedTime::ESCALATE . '%') + $recs($tSes, ExpectedTime::ESCALATE . '%') === 1 && $recs($tCon, ExpectedTime::ESCALATE . 'COO: #' . $tCon . '%') === 1, 'one escalation in this check: the Urgent one first (#' . $tCon . ')');
+$ok($recs($tCon, ExpectedTime::ESCALATE . '%') + $recs($tSes, ExpectedTime::ESCALATE . '%') === 1 && $recs($tSes, ExpectedTime::ESCALATE . 'COO: #' . $tSes . '%') === 1, 'one escalation in this check: the longest overdue first (#' . $tSes . ')');
+$c = (string) ExpectedTime::all($pdo)[$tSes]['cond']; $ok(str_starts_with($c, 'Escalated') && str_contains($c, 'due by '), 'r4c: its condition says Escalated, to whom and due when: ' . $c);
 ExpectedTime::check($pdo);
-$ok($recs($tSes, ExpectedTime::ESCALATE . 'COO: #' . $tSes . ' is overdue%') === 1 && $recs($tCon, ExpectedTime::ESCALATE . '%') === 1, 'the next check escalates the next (#' . $tSes . '), each once');
+$ok($recs($tCon, ExpectedTime::ESCALATE . 'COO: #' . $tCon . ' is overdue%') === 1 && $recs($tSes, ExpectedTime::ESCALATE . '%') === 1, 'the next check escalates the next (#' . $tCon . '), each once');
 ExpectedTime::check($pdo);
 $ok($recs($tCon, ExpectedTime::ESCALATE . '%') + $recs($tSes, ExpectedTime::ESCALATE . '%') === 2, 'and never again');
+
+// r4c: the first class (Jason's own, Critical, Urgent) escalates up to 3 a check beside the second class's 1
+$first = []; foreach (range(1, 4) as $k) { $first[] = $x = $mk('Urgent, late twice ' . $k, ['priority' => 2, 'session' => 'Builder (session_01X' . $k . ')']); QueueDispatch::record($pdo, $x, 'Builder (session_01X' . $k . ')', 'start', 'Taking it', 'Builder'); $back($x, 3); }
+$mine = $mk('Asked by Jason, Routine, late twice', ['priority' => 4, 'asked_by' => 'Jason', 'session' => 'Builder (session_01J)']); QueueDispatch::record($pdo, $mine, 'Builder (session_01J)', 'start', 'Taking it', 'Builder'); $back($mine, 30);
+$ok(ExpectedTime::first(['priority' => 4, 'asked_by' => 'Jason']) && ExpectedTime::first(['priority' => 1]) && !ExpectedTime::first(['priority' => 3, 'asked_by' => 'the CFO']), 'pure: the first class: Jason\'s own, Critical, Urgent');
+ExpectedTime::check($pdo);
+$pdo->prepare('UPDATE ' . ExpectedTime::TABLE . ' SET acted_at = UTC_TIMESTAMP() - INTERVAL 40 HOUR WHERE task_id IN (' . implode(',', array_merge($first, [$mine])) . ')')->execute();
+ExpectedTime::check($pdo);
+$m = 0; foreach (array_merge($first, [$mine]) as $x) $m += $recs($x, ExpectedTime::ESCALATE . '%');
+$ok($m === ExpectedTime::ESC_FIRST_PER_CHECK && $recs($mine, ExpectedTime::ESCALATE . '%') === 1, 'r4c: the first class escalates ' . ExpectedTime::ESC_FIRST_PER_CHECK . ' in one check (' . $m . '), Jason\'s own first');
+ExpectedTime::check($pdo);
+$m = 0; foreach (array_merge($first, [$mine]) as $x) $m += $recs($x, ExpectedTime::ESCALATE . '%');
+$ok($m === 5, 'r4c: the next check takes the rest of the first class (' . $m . ' of 5)');
 
 // a move clears it: the ticket is on time again with a new expected time from that move
 $deliver($tDel);

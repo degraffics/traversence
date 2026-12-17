@@ -52,7 +52,7 @@ $deliver = fn (int $id) => QueueDispatch::record($pdo, $id, $RUN, 'decision', De
 
 // r4b: an overdue delivery the check re-took is work for the PM's next deliver run (DecidingPm::work, the same rule as triage.py), and the
 // Work queue's late flag (QueueTruth::flags, the panel and the on-time gauge) names its step and expected time
-$tDel = $mk('Overdue: its delivery under way, no release'); $do($tDel); $deliver($tDel);
+$tDel = $mk('Overdue: its delivery under way, no release (Urgent: re-taken, r4c)', ['priority' => 2]); $do($tDel); $deliver($tDel);
 $tOk = $mk('On time: delivered an hour ago'); $do($tOk); $deliver($tOk);
 foreach ([$tDel => 3, $tOk => 1] as $id => $h) $back($id, $h);
 $w = DecidingPm::work($pdo);

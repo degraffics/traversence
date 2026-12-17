@@ -46,3 +46,34 @@ def test_an_overdue_record_before_the_latest_delivery_counts_nothing():
 def test_retakes_stay_capped():
     st, _ = T.delivery(t(*([D] * T.RETAKE_MAX + [OD])))
     assert st != 'again'
+
+
+# #2067 r4c: the act comes first in the record, so the History line (cut at 300 characters) still carries it
+OD_C = ('Overdue (#2067 r4): The PM acts: its delivery is taken again (no release came from the last one). its release sent (Build, to '
+        "PRE-STAGE) expected by 2026-12-17 10:00 UTC (Due at Build, 120 min (the seed from 0183's note, table 2)), set by Project Manager "
+        "(pm-run 49990000001)'s decision at 08:00 UTC; no move since")
+RT = ('Overdue (#2067 r4): The PM acts: it is triaged again first (do, merge, close or re-time, on the triage run\'s Batch lane); '
+      'escalated only if it stays "do" and still late (#2067 r4c). its plan (Plan) expected by …')
+V = T.VERDICT_LINE + 'Do — group "G", P3'
+
+
+def test_r4c_act_first_is_read_within_300_characters():
+    assert T.delivery(t(D, OD_C[:300]))[0] == 'again'
+
+
+def test_r4c_overdue_retriage_after_the_verdict_is_triaged_again():
+    q = {'tickets': [dict(t(V, D, RT), id=7), dict(t(RT, V), id=8), dict(t(V, D), id=9)]}
+    got = T.overdue_retriage_ids(q)
+    assert set(got) == {7} and 're-time' in got[7], got
+
+
+def test_r4c_batches_carry_the_retriage(tmp_path):
+    import json
+    q = {'tickets': [dict(t(V, D, RT), id=7, lane='it-manager', what='w')]}
+    p = tmp_path / 'q.json'; p.write_text(json.dumps(q))
+    done = tmp_path / 'done'; done.mkdir()
+    (done / 'v.json').write_text(json.dumps({'tickets': [{'id': 7, 'verdict': 'do'}]}))
+    out = tmp_path / 'b'
+    T.main(['batches', str(p), '--out', str(out), '--done', str(done)])
+    b = json.load(open(out / 'b000.json'))
+    assert [x['id'] for x in b['tickets']] == [7] and 're-time' in b['tickets'][0]['retriage']
