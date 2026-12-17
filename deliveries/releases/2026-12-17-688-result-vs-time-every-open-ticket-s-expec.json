@@ -1,0 +1,49 @@
+{
+    "id": 688,
+    "title": "Result vs time: every open ticket's expected time; overdue with no move kicks the PM (#2067 r4)",
+    "why": "Jason's rulings on #2035 (moves 14102, 14104) and his direction of 2026-12-17 (move 16154: no ticket sits unattended). Each open ticket now carries an expected time for its next step, set by the step that moved it (0183's note tables 2 and 3: the stage norms by priority, measured when enough are in); past it with no move is an event on the drain's backstop slot: recorded once ('Overdue (#2067 r4): <step> expected by <time>'), acted on (a triage or deliver run asked, a delivery re-taken, a verify started, or escalated by tier to the COO's flow lane or the CTO), and the PM kicked once. The queue export (queue-read.php) carries each ticket's expected step and time and the counts; the Work queue's late flag follows in r4b.",
+    "proposals": "",
+    "zip": "expected-time-2067.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0120-what-happens-when-a-fix-takes-longer-than-expected.md": {
+            "sha": "19ee3ec86626cc36a824ab29fdfb4daadd0e7d8482b6669279bb28c7abde7783",
+            "size": 631,
+            "live_was": null
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "4a4d2d25a0dbe17e1c91163c6e8ef8569c8af6c49b606eb8d004dc5bcc245c2b",
+            "size": 60601,
+            "live_was": "56c8bbb516e4ce09dbc4bc464303876874ef87e603b20c14d16468bf00728190"
+        },
+        "app/lib/QueueRead.php": {
+            "sha": "4f37b6fc74af8da9dbde46cb1be65ee54c25a3813ac8a76f2b923b82ca0961eb",
+            "size": 8665,
+            "live_was": "47a8552cbcc5af1eacfc57ab8ff750d7b5cea4b818ce89bfebb8a531cb32a56b"
+        },
+        "app/lib/ExpectedTime.php": {
+            "sha": "847d5c9fff2c814605ed9b41143f3f917e0d1e7c5694bb28933e8662d66cf046",
+            "size": 28352,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T13:13:05+00:00",
+            "by": 0,
+            "msg": "Uploaded expected-time-2067.zip: 4 files."
+        }
+    ]
+}
