@@ -1,42 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 723,
-   "done_when": "new tools/money-review-tests/rental-hold.php on staging (Stripe test mode or mock only, R29) passes: a rental starting after its hold would lapse (more than 6 days out) is charged as a deposit, not held (KindCheckout::prepare, :182); two submissions of rentalReturned for a deposit refund or capture run once (MarketCheckout.php:726-748, tv-return lock); an order on hold is not marked paid or booked until capture (MarketCheckout.php:574-584,:648; MarketPay.php:312); re-reads of those lines on the live mirror find the defects gone",
-   "n": 15024,
-   "at": "2026-12-17T06:55:19Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 723,
-   "scope": "app/lib/KindCheckout.php, app/lib/MarketCheckout.php, app/lib/MarketPay.php, tools/money-review-tests/rental-hold.php",
-   "n": 15025,
-   "at": "2026-12-17T06:55:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 723,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 scope as ticketed; the 6-day hold cap (KindCheckout.php:182) and tv-return lock (MarketCheckout.php:726-748) exist on live, rental-hold.php does not yet; Done when written around that sandbox test; cites decisions/0178",
-    "role": "project-manager"
-   },
-   "n": 15026,
-   "at": "2026-12-17T06:55:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49995724139 plan 000 (#759, #723): done \u00b7 2 planned, 0 asked \u00b7 cost $0.18",
-    "role": ""
-   },
-   "n": 15027,
-   "at": "2026-12-17T06:55:25Z"
-  },
-  {
    "session": "Project Manager (pm-run 49995724139)",
    "id": 2035,
    "record": {
@@ -13386,7 +13350,18 @@
    },
    "n": 16310,
    "at": "2026-12-17T12:55:16Z"
+  },
+  {
+   "session": "PM task call (691-261217125416)",
+   "id": 691,
+   "record": {
+    "kind": "decision",
+    "body": "the Release & QA Engineering Lead (its lane manager) Tier 3 answer: already set, not tier 5. (1) Key: decisions/0164 'Laws read from their sources' says the api.data.gov key and the hosts are asked for at build time through the environment tools, so the build requests it then (no one asks Jason). (2) Sign-off: 0164 R8/R17 (2026-11-27) makes a region open on its team-reviewed record, attorney advised not required; the reviewer's name and date are a team person's, entered through the Jurisdictions review action, and no agent supplies them. So the sign-off is a task for the team reviewer on each of US, AZ, NM, CO, UT, not a Founder ruling. (3) Order: build LawSources readers and the review tasks first; remove Jurisdictions::OPENED in a release only once those five records show reviewed (0164: OPENED 'gives way to the reviewed records, by a release'); removing it earlier would close CO and UT, against gate 3. Tier 5 only if the team names no reviewer. R5 link: already set, #628 move 1990 (3).",
+    "role": "PM task call"
+   },
+   "n": 16311,
+   "at": "2026-12-17T12:55:29Z"
   }
  ],
- "last_n": 16310
+ "last_n": 16311
 }
