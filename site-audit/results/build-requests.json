@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:35:34.620Z",
+ "at": "2026-12-17T04:38:29.308Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -42,14 +42,6 @@
    "at_utc": "2026-12-10T08:26:57Z"
   },
   {
-   "id": 904,
-   "what": "Design calls: the UI/UX designer's mockup and the Design reviewer's review as agent calls (help plan G4, #628 release 4)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-10T18:24:02Z"
-  },
-  {
    "id": 905,
    "what": "TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)",
    "owner": "system · System Architect",
@@ -82,28 +74,12 @@
    "at_utc": "2026-12-10T21:40:40Z"
   },
   {
-   "id": 1030,
-   "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-10T23:24:27Z"
-  },
-  {
    "id": 1031,
    "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-12-10T23:24:27Z"
-  },
-  {
-   "id": 1033,
-   "what": "Re-reviews check only what they asked for and what changed (help plan G34)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-10T23:24:59Z"
   },
   {
    "id": 1199,
@@ -2829,9 +2805,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
-   "session": "PM task call (99-261217043122)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 99-261217043122 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
@@ -4218,7 +4196,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8266,14 +8244,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Design calls (#515) are live; the open gap is #84, #87, #226, #265, #280, #81 with no mockup call or question. Mirror read: onHeld runs only when gateRun finds holds, so a ticket whose hold was written before #515 got no event, and onHeld returns 'a session or call has it' / 'no gate call fits' silently.\n1. TaskCall::gateKindOf: keep order scope, mockup, design-review, approve; no change in meaning, only make a design miss match when DesignGate::missing words are the only misses.\n2. TaskCall::gateKind: when holds is null and the gate lists a design miss, return mockup/design-review without needing QueueDispatch::scope holds (so a design-only wait is a gate event).\n3. TaskCall::onHeld: for DESIGN_KINDS, when a call is refused (session held, rounds, once-a-day), return a precise reason the drain can log, and start the mockup call once for a ticket with no design record at all (designSince empty), never a loop (0182 §2.4).\n4. QueueDispatch::gateRun: after setHold, call onHeld for planning tickets held only on design, so the drain starts the call for already-held tickets.\nTest (apply session adds tools/queue-tests/design-calls-backfill.php): a Planning ticket held only on its mockup with no call gets one mockup call from gateRun; a second run the same day starts none; a ticket with a running call is refused with its reason. Existing design-calls (34) and gate-calls (34) must still pass.\nFollow-up, not in this scope: whether each of the six tickets lacks a goal/decision (a scope call's, not design's).",
-   "session": "",
+   "session": "PM task call (904-261217043803)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9242,39 +9220,6 @@
    "late": false
   },
   {
-   "id": 1030,
-   "at_utc": "2026-12-10T23:24:27Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
-   "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
-   "was": "task",
-   "why": "TaskCall::outcome counts a design review that ends 'changes' as failed, raising an incident and a help request (5 tickets in intake r4: #139, #284, #838, #862 and one more). Fix in app/lib/TaskCall.php::outcome/parseOutcome; carries out the G17 pattern.",
-   "source": "releases/help-plan.json G31; handoffs/help-intake-2026-12-10-r4.md",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "Cause: a design-review call whose verdict is 'changes' is told 'A failed check is fail' (briefFrom's result line) and ends RESULT: fail; TaskCall::outcome then records an incident and a help request (kindFailures counts it, helpWords raises it). The review itself is recorded and DesignGate::state already sends the next round (a new mockup 'with the changes' via gateKindOf/due).\nTaskCall::briefFrom: for kind design-review add a line: a 'changes' verdict recorded is a done call, end RESULT: pass — <role>: changes asked (fail only when no review could be recorded).\nTaskCall::gateUnmet: unchanged logic, but state in a comment that a recorded 'changes' review satisfies a due review (DesignGate lists it as a new mockup, not 'a design review from the').\nTaskCall::outcome: before the failure path, when kind is design-review, status is failed and this session recorded a review (DesignGate::records, who = session) and gateUnmet is '', treat it as done: no incident, no help request; run the existing done path (dispatch, ControlLog) so the designer's next mockup starts.\nNot touched: DesignGate (already right), tools/pm-task/outcome.py (RESULT parser stays). Follow-up: none.\nTest: the apply session adds a case to tools/pm-task/task-call-test.php: design-review call with a 'changes' review and RESULT fail ends done, no incident or question, and gateKind then returns mockup; a call with no review still fails.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1030-261211163501 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "editorial-director",
-   "ready": true,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 1031,
    "at_utc": "2026-12-10T23:24:27Z",
    "gauge": "area:control-board",
@@ -9294,39 +9239,6 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 1033,
-   "at_utc": "2026-12-10T23:24:59Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Re-reviews check only what they asked for and what changed (help plan G34)",
-   "what": "Re-reviews check only what they asked for and what changed (help plan G34)",
-   "was": "task",
-   "why": "Design rounds don't converge: each re-review raises new points beyond its earlier 'changes' (3 tickets in intake r4, e.g. #201, #837). The design reviewer's brief adds one paragraph: a re-review checks the asked-for changes and the diff, and passes otherwise. Tier 3 (the design lane's manager).",
-   "source": "releases/help-plan.json G34; handoffs/help-intake-2026-12-10-r4.md",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1033-261213022013 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "editorial-director",
    "ready": true,
    "priority": 2,
    "expedited_utc": "",
@@ -12088,7 +12000,7 @@
    "owner": "system · before-and-after check",
    "release": "",
    "ticket": "audit",
-   "stage": "found",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "session": "",
@@ -12163,41 +12075,6 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2059 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2060,
-   "at_utc": "2026-12-16T23:15:48Z",
-   "gauge": "area:releases",
-   "build": "",
-   "item": "Release #632 (The Work queue says what is true: Working needs a live worker and a recent event) is stuck at On staging",
-   "what": "Release #632 (The Work queue says what is true: Working needs a live worker and a recent event) is stuck at On staging",
-   "was": "task",
-   "why": "It hasn't moved in 453 minutes and nothing it waits for explains it (the pipeline, its look, a review, a ruling). Its last line: \"Held for its reviews: task #735's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #735 (queue.py\". https://traversence.com/admin/config/releases",
-   "source": "the release watch (#200)",
-   "owner": "a staff member",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2060 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12653,8 +12530,20 @@
    }
   ],
   "untyped": {
-   "count": 223,
+   "count": 225,
    "last_day": [
+    {
+     "record": 27739,
+     "ticket": 99,
+     "kind": "incident",
+     "words": "0182: PM task call (99-261217043122) · task #99 · 2026-12-17 04:36 UTC · its check failed or it gave no verdict: releas…"
+    },
+    {
+     "record": 27738,
+     "ticket": 99,
+     "kind": "outcome",
+     "words": "Task call 99-261217043122: failed · release #652 is Live and AI spend is under the $40 cap, but the live read does not …"
+    },
     {
      "record": 27701,
      "ticket": 2031,
@@ -12762,18 +12651,6 @@
      "ticket": 89,
      "kind": "incident",
      "words": "R6: PM task call (89-261217041052) · task #89 · 2026-12-17 04:15 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 27590,
-     "ticket": 717,
-     "kind": "incident",
-     "words": "0182: ticket #717 · task #717 · 2026-12-17 04:15 UTC · No activity for 12.3 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 27589,
-     "ticket": 719,
-     "kind": "incident",
-     "words": "0182: ticket #719 · task #719 · 2026-12-17 04:15 UTC · No activity for 12.3 hours at Planning (Priority 3: its stall ti…"
     }
    ]
   },
@@ -12803,10 +12680,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13656,
+   "agent": 13673,
    "escalation": 117,
    "substitution": 543,
-   "person": 1035,
+   "person": 1055,
    "governance": 168
   },
   "agent_share": 0.954,
@@ -12917,10 +12794,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 347,
+    "agent": 364,
     "escalation": 8,
     "substitution": 1,
-    "person": 397,
+    "person": 417,
     "governance": 12
    }
   ],
@@ -12994,7 +12871,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 204,
+    "person": 213,
     "governance": 17
    },
    {
@@ -13031,7 +12908,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12027,
+    "agent": 12032,
     "escalation": 52,
     "substitution": 356,
     "person": 471,
@@ -13042,7 +12919,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 115,
+    "person": 124,
     "governance": 24
    },
    {
@@ -13082,7 +12959,7 @@
     "agent": 6,
     "escalation": 0,
     "substitution": 1,
-    "person": 14,
+    "person": 16,
     "governance": 0
    },
    {
@@ -13095,7 +12972,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 109,
+    "agent": 121,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13881,7 +13758,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 150,
+    "person": 159,
     "governance": 7
    },
    {
@@ -13905,7 +13782,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 230,
+    "agent": 235,
     "escalation": 0,
     "substitution": 1,
     "person": 137,
@@ -13917,7 +13794,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 35,
+    "person": 44,
     "governance": 2
    },
    {
@@ -13953,13 +13830,13 @@
     "agent": 1,
     "escalation": 0,
     "substitution": 0,
-    "person": 2,
+    "person": 4,
     "governance": 0
    },
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 88,
+    "agent": 100,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
