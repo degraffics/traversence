@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T07:53:49.917Z",
+ "at": "2026-12-17T07:57:44.303Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3599,7 +3599,13 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 164 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -9083,7 +9089,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
-   "session": "",
+   "session": "PM task call (1031-261217075430)",
    "returned": "Returned to the queue Dec 17, 07:30 UTC: PM task call (1031-261217072825) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12660,10 +12666,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13985,
+   "agent": 13988,
    "escalation": 122,
    "substitution": 551,
-   "person": 1210,
+   "person": 1219,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12774,10 +12780,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 676,
+    "agent": 679,
     "escalation": 13,
     "substitution": 9,
-    "person": 572,
+    "person": 581,
     "governance": 15
    }
   ],
@@ -12843,7 +12849,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 3,
-    "person": 22,
+    "person": 26,
     "governance": 0
    },
    {
@@ -12851,7 +12857,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 268,
+    "person": 271,
     "governance": 17
    },
    {
@@ -12888,10 +12894,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12282,
+    "agent": 12283,
     "escalation": 54,
     "substitution": 363,
-    "person": 523,
+    "person": 524,
     "governance": 92
    },
    {
@@ -12915,7 +12921,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 33,
+    "person": 34,
     "governance": 8
    },
    {
@@ -12960,7 +12966,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 160,
+    "agent": 162,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13737,7 +13743,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 13,
+    "person": 17,
     "governance": 0
    },
    {
@@ -13746,7 +13752,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 214,
+    "person": 217,
     "governance": 7
    },
    {
@@ -13770,10 +13776,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 485,
+    "agent": 486,
     "escalation": 2,
     "substitution": 8,
-    "person": 189,
+    "person": 190,
     "governance": 5
    },
    {
@@ -13791,7 +13797,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 16,
+    "person": 17,
     "governance": 0
    },
    {
@@ -13833,7 +13839,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 139,
+    "agent": 141,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
