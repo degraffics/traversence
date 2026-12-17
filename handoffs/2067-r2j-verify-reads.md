@@ -48,3 +48,16 @@ recorded on #2067 (move 16141) for the Project Manager. Claims held until 16:06 
 - The live schema exists only on the live database (migrations are cleared once run), so a test database can only get it from there.
 - Suggest a change to decisions/0182 §2.4: a verify's "couldn't judge" gets its own machinery type (`verify-unread`) instead of
   `site-unreachable`'s words, and a ticket whose last verify was unread restarts its verify on the next fix to the reader.
+
+## The senior CEO's additions (2026-12-17 12:04 UTC; PR #2495, 5a5ae97)
+1. `send.py` runs the ticket's and release.json's named tests before sending, as the staging look does (`donewhen.run_tests`: the
+   live mirror with the zip over it, no secrets); a failure refuses at PRE-STAGE. A test that can't run where send.py runs (no test
+   database: SQLSTATE 2002/1045; no `sync-app/lib`) doesn't refuse; the staging gate stays the backstop. `test_send_runs_tests_2067.py` (4).
+2. Couldn't read → re-read is capped at 2 tries (the look and the job's one re-read). After that outcome.py posts `verify-unread`.
+   With the site zip live, `TaskCall::onVerifyUnread` opens one ticket for the Release & QA lead (lane release-qa-lead). The failure is
+   not counted, starts no rework and gets no third try. Until the zip is live, the same words read as `site-unreachable`.
+3. Re-verifying the A list (#3, #43, #48, #139, #1010, #685, #6, #8, #14, #87, #201, #866) needs the zip live. Then, per ticket,
+   `queue.py correct <id> --match "<words of its failed verify>" --etype verify-unread --eby "the live read (#2067 r2j)"` scores that
+   failure as a machine fault on the ticket and, at Confirmation, starts its verify again (`Corrections::typeExisting` → `reverify` →
+   `TaskCall::start`). `verify_unread.php` (9). Not done: the zip is still refused by #2067's Done when (question 16141, unanswered at
+   12:40 UTC). The zip in research/ai-results/2067-r2j/ now carries Corrections.php too; its claims run to 16:30 UTC.
