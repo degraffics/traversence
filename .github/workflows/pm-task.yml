@@ -130,6 +130,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/pm-task/land.py --from-call || true
+      - name: The call's claims end with its run (#2061, Jason's move 14443)
+        if: always()
+        # a sent zip is in releases/inbox, where the zip check guards its files while in flight
+        run: python3 tools/page-audit/checkout.py release --session "$QUEUE_AS" || true
       - id: outcome
         if: always()
         env:

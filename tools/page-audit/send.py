@@ -65,11 +65,17 @@ def take_claims(a, name):
         return
     why = ''   # a claim taken earlier keeps its own why; a new one says 'release <zip>'
     try:
-        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror, replaces=checkout.replaced_names(a.zip)),
+        # #2061 (Jason's move 14443): a clash with a holder whose work isn't active releases that claim first, said on both tickets
+        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror, replaces=checkout.replaced_names(a.zip),
+                                                    free={'by': os.environ.get('PM_AS') or session}),
                             'Check-out: %s claims the files of %s' % (session, name))
     except SystemExit as e:
         print('Check-out: the claims weren\'t written (%s). Sending anyway; the zip check still checks for clashes.' % e)
         return
+    for c in res.get('freed') or []:
+        print('Check-out released (its holder\'s work isn\'t active: %s): %s' % (c['freed_why'], checkout.describe(c)))
+    if res.get('freed'):
+        checkout.record_freed(res['freed'], session, getattr(a, 'ticket', '') or '')
     if res.get('refused'):
         print('Check-out refused (nothing was claimed, nothing sent):')
         for r in res['refused']:

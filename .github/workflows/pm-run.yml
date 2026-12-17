@@ -435,6 +435,10 @@ jobs:
         name: Land the release on main
         if: always() && steps.claude.outcome != 'skipped'
         run: python3 tools/pm-task/land.py --from-call || true
+      - name: The group's claims end with its run (#2061, Jason's move 14443)
+        if: always()
+        # a sent zip is in releases/inbox, where the zip check guards its files while in flight; a claim outliving its run blocked #160 twice
+        run: python3 tools/page-audit/checkout.py release --session "$AS" || true
       - name: The result on each ticket and on #2035, with its cost
         if: always()
         run: |
@@ -564,5 +568,8 @@ jobs:
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           jobs="read ${{ needs.read.result }}, triage ${{ needs.triage.result }}, review ${{ needs.review.result }}, apply ${{ needs.apply.result }}, deliver ${{ needs.deliver.result }}, plan ${{ needs.plan.result }}"
+          # #2061 (Jason's move 14443): claims end at every run end, and with their release's Live and byte check
+          python3 tools/page-audit/checkout.py release-run "${{ github.run_id }}" || true
+          python3 tools/page-audit/checkout.py release-live || true
           python3 tools/page-audit/queue.py record 2035 result --note "PM run ${{ github.run_id }} ended (#2035): mode $MODE; jobs: $jobs. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
