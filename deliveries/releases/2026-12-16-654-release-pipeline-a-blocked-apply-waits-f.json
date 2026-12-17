@@ -1,0 +1,49 @@
+{
+    "id": 654,
+    "title": "Release pipeline: a blocked apply waits for the release holding its file (#822); pre-live checks cover scope, outside findings go to the audit (#740); new secti",
+    "why": "Keeps launch builds moving without a person: a send refused only because another pending zip holds the file is 'waiting on release X', not a failure, and starts again on that release's Live event (decisions/0182 §2.4, R38); a release is blocked only by log fatals in files it carries, others become audit tickets naming it (0179, Jason 2026-12-03).",
+    "proposals": "",
+    "zip": "release-pipeline-280-822-740.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/070-suggestions-and-corrections/0030-why-does-a-fix-sometimes-wait-before-it-appears.md": {
+            "sha": "1e8a9611e043b35408d4c979526e81a74fc89cb884b478795800295b48d50cb0",
+            "size": 330,
+            "live_was": null
+        },
+        "app/lib/ReleaseWatch.php": {
+            "sha": "8662b8df6ce3c55f0484dd8c1dbb468b25f1f2dee60e588133441201c132776b",
+            "size": 38279,
+            "live_was": "e258ad5fca81941705389c8fbece8547ad689f616649d1f70f00fc35419a1e31"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "405119df48a813a59f81ff9a53457c7032562741240b1405f8465a3e9de26954",
+            "size": 272314,
+            "live_was": "374acb66123e494e0002655ccf5f5c784e5d42467c25cb03bdfc9870fcb055a4"
+        },
+        "app/lib/Releases.php": {
+            "sha": "364cf1126d856cf2c354302459cd7c7f28fa1268217f8f29e379d79ecaf1f0b9",
+            "size": 210487,
+            "live_was": "eb8bc65b664085305c824a38bd36e80e8c3b353028c84476805a026d156194f2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T04:52:45+00:00",
+            "by": 0,
+            "msg": "Uploaded release-pipeline-280-822-740.zip: 4 files."
+        }
+    ]
+}
