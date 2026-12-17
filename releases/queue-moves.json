@@ -16942,6 +16942,17 @@
    },
    "n": 16836,
    "at": "2026-12-17T13:52:34Z"
+  },
+  {
+   "session": "PM task call (996-261217134529)",
+   "id": 996,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: do not re-take, re-route or replan; name the event it waits on (a watched condition). ADR check: already set \u2014 R38 (CLAUDE.md; instant inside, events not polling), decisions/0183 (ReleaseWatch byte-checks every release) and builder-playbook.md 'The sync starts by itself on Live' (#200 r1-2, #403/#404). Live mirror shows the build is in: traverse-3way-sync/sync-storage/api/releases-pull.php:44-45 calls ReleaseWatch::tick($pdo) with its own lock, before releases_tick's */21 cadence (commit 93efa4717 #1906, 57dc059fa ticket). So the Done-when's third clause (releases-pull.php runs the release watch) is met on live. Remaining watched condition: the Confirm verdict needs evidence of a release reading Live, byte-checked within a couple of minutes of its Sync commit, plus tickPace's drifted-line test passing; the Project Manager confirms on the next release's Live event (ReleaseWatch), then moves the stage (not this call). R5 link already set: Jason 2026-12-10, #628 move 1990 (3). No Tier 5 matter.",
+    "role": "PM task call"
+   },
+   "n": 16837,
+   "at": "2026-12-17T13:52:36Z"
   }
  ],
  "last_n": 16788
