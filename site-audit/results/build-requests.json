@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:36:40.474Z",
+ "at": "2026-12-17T20:38:59.549Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,14 +40,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T19:45:20Z",
    "at_utc": "2026-12-10T18:24:36Z"
-  },
-  {
-   "id": 2030,
-   "what": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T19:45:20Z",
-   "at_utc": "2026-12-16T14:17:27Z"
   },
   {
    "id": 2067,
@@ -554,14 +546,6 @@
    "at_utc": "2026-12-11T14:10:01Z"
   },
   {
-   "id": 1135,
-   "what": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T19:30:19Z",
-   "at_utc": "2026-12-11T15:20:23Z"
-  },
-  {
    "id": 1159,
    "what": "Sign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)",
    "owner": "system · System Architect",
@@ -576,14 +560,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T19:30:19Z",
    "at_utc": "2026-12-11T18:53:02Z"
-  },
-  {
-   "id": 1168,
-   "what": "Privacy and 0066 check for task #87: The site's stylesheet built once with the tailwindcss CLI, in place of the Play CDN",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T19:30:19Z",
-   "at_utc": "2026-12-11T19:45:30Z"
   },
   {
    "id": 1207,
@@ -1904,19 +1880,19 @@
    "was": "task",
    "why": "#305 to #307 were withdrawn on data drift, state lines, to-do links appearing and slow-page timeouts; #308 (one Scheduler.php change) blocked 22 times on pages it reaches from afar: /admin/auto-imports.php, /admin/cluster-tools.php, /admin/crawler.php and /admin/ecommerce.php, where a section that shows only with data came and went (\"Recently published automatically\", \"Geo-hub\", \"Technical details",
    "source": "decisions/0179's note of 2026-11-26, 18:30 UTC (#1456)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (58-261217203512)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:46 UTC: PM task call (58-261217074321) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Still missing: Done when",
@@ -1930,8 +1906,8 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
-   "late": true
+   "status": "Next up",
+   "late": false
   },
   {
    "id": 67,
@@ -3589,7 +3565,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Next up",
+   "status": "Ready",
    "late": false
   },
   {
@@ -8195,41 +8171,6 @@
    "late": false
   },
   {
-   "id": 1135,
-   "at_utc": "2026-12-11T15:20:23Z",
-   "gauge": "area:gate-security",
-   "build": "",
-   "item": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "what": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "was": "task",
-   "why": "Stalled 12 hours at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
-   "source": "the Project Manager (stall of task #1056)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "Live mirror still has GET ?removed= calling SuggestionFlags::remove with staff id (search.php ~l.67-72). Earlier draft: research/ai-results/ready/fix-security-search-php/f05 (reuse it).\nsearch.php: the removed block: GET ?removed= is visitor-count only (staff arg always null, never a block); a staff block needs POST (form or JSON) with csrf_token/X-CSRF-Token checked via SuggestionRemoveGuard, and canTeach; bad token gives 403 JSON. The suggest reply adds csrf only when can_teach.\nSuggestionRemoveGuard.php (new): str(body,key) reads the POST field; check(token) wraps the Csrf check; no DB.\nsearch-panel.js clicks(): the data-rm tap sends staff (can_teach seen on the suggest reply) a POST with the csrf token via fetch keepalive, visitors keep the sendBeacon GET count; remove the word locally as now.\nTests: apply session adds tools/ test (suggestion-remove-guard-test.php plus search-removed-get-test.php from the draft): GET never blocks, POST without token refused, POST with token blocks, visitor POST counts.\nPrivacy/0066: the flags store only q, shown text, staff id; no member data and no landmark/nation data, so no 0066 impact. FAQ unchanged. Follow-up: other GET staff actions on search.php (e.g. lexicon add) are not in this release.",
-   "done_when": "The staff ?removed= block in search.php is no longer reachable by GET (POST with CSRF token), confirmed on the live mirror (sync-storage/api/search.php) and byte-checked; the Privacy/0066 check is recorded on the ticket.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T19:30:19Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
-   "late": false
-  },
-  {
    "id": 1136,
    "at_utc": "2026-12-11T15:22:43Z",
    "gauge": "area:control-board",
@@ -8466,41 +8407,6 @@
    "done_when": "The Tier 4 review of #603 is recorded on this ticket: the pm_task_calls switch lists Off on System Configuration → Switches (Switches::DEFS), and the idempotent ai_batches data-fix migration (app/migrations/2026-12-11_ai_batches_collect_603.sql) has a data_reason, a backup and Undo, and spends nothing.",
    "session": "",
    "returned": "Returned to the queue Dec 17, 06:47 UTC: PM task call (1165-261217064505) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T19:30:19Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
-   "late": false
-  },
-  {
-   "id": 1168,
-   "at_utc": "2026-12-11T19:45:30Z",
-   "gauge": "area:gate-paths",
-   "build": "",
-   "item": "Privacy and 0066 check for task #87: The site's stylesheet built once with the tailwindcss CLI, in place of the Play CDN",
-   "what": "Privacy and 0066 check for task #87: The site's stylesheet built once with the tailwindcss CLI, in place of the Play CDN",
-   "was": "task",
-   "why": "Check before it ships: No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfa",
-   "source": "the Privacy Guards (privacy check of task #87)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "Record-only check of #87 (Play CDN script swapped for one built stylesheet); no behaviour or data change, so the scope lists the files #87 touches and the check reads them, it doesn't edit them for #1168. Live mirror grep: the CDN <script> is in app/ui/page-shell.php (line 56, plus the inline tailwind.config), app/ui/auth-nav.php::tv_nav_head, website/index.php, website/directory/classic.php, website/listing/confirm-referral.php and website/user/dashboard.php; app/ui/csp.php lists cdn.tailwindcss.com in its script-src and goes with it. Not in this scope, for #87 to handle: app/lib/OutsideServices.php, Preflight.php, StagingGate.php and service-defs.php ('tailwind' service entries, reach check, CSP host). Check per file: the swap adds only a <link> to a static built CSS file, with no email, phone, test account or nations'-land (0066) content; page source after the swap shows none of them; no API answer changes. The built CSS holds class rules only (no page text), so no personal or nation data can enter it. Result to record: the change touches no data surface, stylesheet only, so R33/0179 line 82 are met. Test the apply session adds: a tools/ privacy-scan test that greps the built CSS and the changed pages' source for emails, phone patterns, test-account names and held nation names, and finds none. Follow-up: Play CDN entries in OutsideServices/Preflight/service-defs belong to #87's own release.",
-   "done_when": "The check of #87 is recorded: for each public surface the change touches, its page, its API answer and its page source show no email address, phone number or test account, and nothing from tribal nations' land held by decisions/0066; or the record states that the change touches none (stylesheet only).",
-   "session": "",
-   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -9938,17 +9844,17 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #2030: Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066\nWhy: About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.\nGoal: Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets\nDone when: On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.\nDecisions: 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
    "done_when": "On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.",
-   "session": "",
+   "session": "PM task call (2030-261217203827)",
    "returned": "",
    "help": [
     "Help request: task call 2030-261217134541 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9959,7 +9865,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Escalated",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -10238,39 +10144,6 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2052,
-   "at_utc": "2026-12-16T18:30:17Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "Release #612 was stopped by the before-and-after check: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)",
-   "what": "Release #612 was stopped by the before-and-after check: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)",
-   "was": "task",
-   "why": "A view was worse after it, caused by its own changed lines (decisions/0179 rule 2's four rules): Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraffics/traversence/actions/runs/4987161",
-   "source": "the daily audit (ba:612)",
-   "owner": "system · before-and-after check",
-   "release": "",
-   "ticket": "audit",
-   "stage": "confirmed",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "implementation",
-   "shown_stage": "Audit · Confirmed",
    "status": "Queued",
    "late": false
   },
@@ -11569,45 +11442,6 @@
    "late": false
   },
   {
-   "id": 2142,
-   "at_utc": "2026-12-17T19:34:53Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "Fix: Release #612 was stopped by the before-and-after check: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)",
-   "what": "Fix: Release #612 was stopped by the before-and-after check: Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop)",
-   "was": "task",
-   "why": "Opened from Audit #2052 (#2067 r6): A view was worse after it, caused by its own changed lines (decisions/0179 rule 2's four rules): Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control?tab=development, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraff",
-   "source": "task #2052 (Audit)",
-   "owner": "system · Project Manager",
-   "release": "stg-csp-2142.zip",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2142 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 2144,
    "at_utc": "2026-12-17T19:40:30Z",
    "gauge": "area:costs",
@@ -12245,10 +12079,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16608,
+   "agent": 16618,
    "escalation": 199,
-   "substitution": 627,
-   "person": 2505,
+   "substitution": 628,
+   "person": 2507,
    "governance": 202
   },
   "agent_share": 0.953,
@@ -12359,10 +12193,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3299,
+    "agent": 3309,
     "escalation": 90,
-    "substitution": 85,
-    "person": 1867,
+    "substitution": 86,
+    "person": 1869,
     "governance": 46
    }
   ],
@@ -12441,7 +12275,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1005,
+    "agent": 1006,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12473,18 +12307,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14081,
+    "agent": 14086,
     "escalation": 125,
     "substitution": 416,
-    "person": 942,
+    "person": 943,
     "governance": 110
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 79,
-    "person": 305,
+    "substitution": 80,
+    "person": 306,
     "governance": 25
    },
    {
@@ -12553,7 +12387,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 472,
+    "agent": 476,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13354,7 +13188,7 @@
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 86,
+    "agent": 87,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13381,10 +13215,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2284,
+    "agent": 2289,
     "escalation": 73,
     "substitution": 61,
-    "person": 607,
+    "person": 608,
     "governance": 23
    },
    {
@@ -13392,8 +13226,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 6,
-    "substitution": 11,
-    "person": 225,
+    "substitution": 12,
+    "person": 226,
     "governance": 3
    },
    {
@@ -13453,7 +13287,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 451,
+    "agent": 455,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13479,6 +13313,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2142,
+    "at_utc": "2026-12-17T20:38:53Z",
+    "who": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
+    "step": "release",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 58,
     "at_utc": "2026-12-17T20:32:43Z",
@@ -13646,24 +13487,17 @@
     "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 47,
-    "at_utc": "2026-12-17T13:56:55Z",
-    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-    "step": "answer",
-    "role": "Customer Service Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 183,
+  "planning": 180,
   "briefs_being_completed": 2,
   "building": 2,
-  "implementation": 1,
+  "implementation": 0,
   "confirmation": 73,
   "stuck": 40,
-  "done": 1000
+  "done": 1003
  }
 }
