@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (43-261217133008)",
-   "id": 43,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (Tier 4, the executive over the ops lane) answer: re-take #43 for one more small release, rescoped, not closed or split. Already set: Jason's ruling 2026-12-10 (#628 move 1990 (3)) so no queue filter bars it, and R5 link stands (money it protects, goal text). Cites: decisions/0163 \u00a711, 0164 \u00a70.8, 0180, R36 (prepaid balance as top-up cap). Evidence (moves 15477/15479): release #668 live and byte-checked; Gemini card says Paid tier with the $20 gemini_balance_usd cap; Gemini::room stops at the cap with no Claude fallback; staging hold and public-only routing unchanged. Gaps that make the Done-when unmet: (1) Thresholds.php po_claude_prose still says Gemini's free tier, so fix that wording (Thresholds.php is in scope); (2) the Ledger shows no Gemini dollars against the balance, so add that in the Ledger view (add the Ledger file to the scope; Operations.php already has the Operations usage figure); (3) the verify needs a live read of the Service register, Operations usage and Ledger pages, so name those pages in the next live-read. The PM should re-take it under the Builder with this scope, then re-verify after Live. No Founder ruling needed; real money untouched (R29).",
-    "role": "PM task call"
-   },
-   "n": 16451,
-   "at": "2026-12-17T13:31:23Z"
-  },
-  {
-   "session": "PM task call (14-261217133006)",
-   "id": 14,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (Tier 4) answer: name the event it waits on (a watched condition); no re-take, split or close. ADR check: Done when 'Live \u00b7 Order #12 reads right' is set by the ticket; release #666 is Live and byte-checked and the CFO's Tier 4 review passed (no money written; 0101 2026-11-24 note, 0177 ship-to, 0128; R29 untouched). The 08:50 verify failed only on evidence, not on the work: Order #12 was not shown, and the m2b test could not run (no schema in the test database). R7 allows live data only through the test accounts and live-read.yml, so the next step is a live-read.yml run (read: order, order_id: 12) as the test Executive; its artifact is the Confirm evidence. The watched condition: that run showing Order #12's Delivery reading the vendor's leg until Receive, then the leg to the client; on that, the Project Manager confirms, and if it shows otherwise the ticket goes back to Build. Overdue time is not a defect (R5 link already set: Jason 2026-12-10, #628 move 1990 (3)). Nothing here moves the stage (R0, 0182 \u00a72.5).",
-    "role": "PM task call"
-   },
-   "n": 16452,
-   "at": "2026-12-17T13:31:24Z"
-  },
-  {
    "session": "PM task call (6-261217133003)",
    "id": 6,
    "record": {
@@ -15784,7 +15762,18 @@
    },
    "n": 17900,
    "at": "2026-12-17T19:31:21Z"
+  },
+  {
+   "session": "PM task call (149-261217193005)",
+   "id": 149,
+   "record": {
+    "kind": "start",
+    "body": "COO answer call for #33112",
+    "role": "PM task call"
+   },
+   "n": 17901,
+   "at": "2026-12-17T19:31:25Z"
   }
  ],
- "last_n": 17900
+ "last_n": 17901
 }
