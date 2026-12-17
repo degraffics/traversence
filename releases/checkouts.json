@@ -76,6 +76,29 @@
    "expires": "2026-12-18T03:15:55Z",
    "release": "team-vet-2110-r3-2.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "onVerifyUnread",
+    "outcome",
+    "start"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h6Hmqy7AxF3n34BKW",
+   "why": "#2067 \u00b7 #2067 r6h: a live-read gap parks the verify; a gate skip is no failure",
+   "since": "2026-12-17T23:55:20Z",
+   "expires": "2026-12-18T03:55:20Z",
+   "release": "wq2067-r6h.zip",
+   "callers": {
+    "start": [
+     "app/lib/BatchFeeder.php",
+     "app/lib/Corrections.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DraftCheck.php",
+     "app/lib/FlowGuard.php"
+    ]
+   }
   }
  ],
  "lapsed": [
