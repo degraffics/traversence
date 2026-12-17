@@ -1,0 +1,39 @@
+{
+    "id": 729,
+    "title": "The Report: stage counts from the queue's own stage records; Objectives only directions with a measure",
+    "why": "The CEO's verify of #2090 (move 17865) failed on two items. (2) The Report counted the table's folds (Planning 140, Building 2, Confirmation 120 at 19:20 UTC) while the queue's stage records said planning 89, building 96, confirmation 67, hold 40 (19:17). Now every stage count, In progress and Numbers alike, is the count of control_gauge_tasks.stage over the open tickets: the same rows and key GaugeTasks::report exports to build-requests.json, named by GaugeTasks::stageName, On hold included (an Audit's or a Resolution's stages by name). (4) Objectives lists only standing directions that have a measure, each with its measure and its Now reading; one-off rulings ('Lift A', 'Omit 6') and directions with no measure are one line, 'Directions with no measure set: N', naming the CEO as the one who sets it; still read from the recorded rulings. The FAQ entry says the same. Read only, as before. Admin's test: each stage's count matches the Work queue's stage records; Objectives shows only what a number can read; the count of directions without a measure says the CEO sets them. Resent unchanged: report-2090-8 (#715) was withdrawn on the 406 from /api/stg-csp.php on /admin/config/control (ModSecurity refusing the CSP report, open on #58; also blocked #612, #683, #690, #699), not on these lines. Resent once more as report-2090-10 on the CEO's decision (session_01CXLi5krRh77NHabCsYD2vG, 20:13 UTC): the 406 is intermittent and not caused by this change (report-csp-2090 passes; #2090 moves 18131, 18153); if withdrawn again on it, wait for #2142. Resent as report-2090-11 on the CEO's word (20:57 UTC) once #2142 was live (release #724) and #58's fix in main; -10 (#721) was withdrawn on the Work queue's rows moving between the looks (#58).",
+    "proposals": "",
+    "zip": "report-2090-11.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Report.php": {
+            "sha": "605e61fea5b0c3597ef07670772df3c02e74fc27b8137a2fc9d88cc96c10bad1",
+            "size": 42617,
+            "live_was": "2e66069eb3a44ae27fde8746f477b35e6c47dfc543579379a89f20543a87a34f"
+        },
+        "app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-is-the-report.md": {
+            "sha": "42081a5a9bb66e40c1691192facbc1dfafde9f5dee11fe44859d20037c896041",
+            "size": 1270,
+            "live_was": "95751a1864780aa5b10c857a9a70849676ba9150cc5bf462f92e4d859adfa747"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:59:55+00:00",
+            "by": 0,
+            "msg": "Uploaded report-2090-11.zip: 2 files."
+        }
+    ]
+}
