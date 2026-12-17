@@ -6,32 +6,35 @@
     "zip": "parallel-pm-752.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 12:39:57",
     "staged_at": "2026-12-17 12:39:59",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:17:05",
+    "live_at": "2026-12-17 13:17:05",
     "files": {
         "app/ui/faq/140-how-the-site-works/0110-are-several-fixes-worked-on-at-once.md": {
             "sha": "172d84f3aba089814f660247dc21a8830bf28b73c3df7e8d9e60bbd3030c0e23",
             "size": 586,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/DecidingPm.php": {
             "sha": "5d896aa95aa1337fe92c3e104381158313b50d39365cc18a2d6c9401c7207a2b",
             "size": 142509,
-            "live_was": "3af9e404a2c61a9473f914e1c4f2cda63ef36762fbd710b9691ff83ce9d7a0fb"
+            "live_was": "3af9e404a2c61a9473f914e1c4f2cda63ef36762fbd710b9691ff83ce9d7a0fb",
+            "existed": true,
+            "old_sha": "3af9e404a2c61a9473f914e1c4f2cda63ef36762fbd710b9691ff83ce9d7a0fb"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T12:39:59+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:17:08+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,41 @@
             "at": "2026-12-17T12:39:59+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T12:40:01+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T12:43:28+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T12:43:28+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #752's build: Held: it touches ticket-tier, so it waits for the Release & QA Engineering Lead's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #752 (queue.py record 752 decision --as \"Release & QA Engineering Lead (<session>)\" --note \"Tier 4 review of release #682: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T13:17:05+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Release & QA Engineering Lead passed it (Prior Ruling Check: decisions/0179 (2026-12-02 CEO orders, order 1: releases in parallel, published in order); decisions/0181 §2 note (one at a time until order 1 live: Jason's 2026-12-17 move 16154 o), 2026-12-17 13:17:05 UTC, ticket #752."
+        },
+        {
+            "at": "2026-12-17T13:17:05+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:17:05+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:17:08+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
