@@ -2437,7 +2437,7 @@ function tv_cb_report_card(): string
     require_once __DIR__ . '/../lib/Report.php';
     $b = '';
     foreach (Report::SECTIONS as $k => $name) $b .= '<button type="button" class="ak-b" data-cb-tab="report" data-rp-go="rp-' . tv_w_e($k) . '">' . tv_w_e($name) . '</button>';
-    return '<section class="ak-card tv-bleed cb-box" id="cb-rpcard" data-copy="The Report"><h3 class="cb-title">Report</h3>'
+    return '<section class="ak-card tv-bleed cb-box" id="cb-rpcard" data-copy="The Report"><h3 class="cb-title">Report: ' . tv_w_e(implode(' · ', Report::SECTIONS)) . '</h3>'
         . '<p class="ak-note">The standard Report, read from the live records when you open it: what Jason has set, what\'s done, what\'s in progress, what needs attention and the queue\'s numbers.</p>'
         . '<div class="cb-acts">' . $b . '</div></section>';
 }
@@ -2703,12 +2703,12 @@ function tv_admin_mod_control(PDO $pdo): string
     // the views' parts (03 §4, §27; gauge-lifecycle.md; 03 §7)
     // Board: "Is it delivering?" alone, full width; Development is its own page from the rail (Jason, 2026-11-23:
     // "development is its own page, not side by side on control board"; 03 §27)
+    $h .= tv_cb_report_card();   // #2090: first on the board, on every view (#685: at 390 it sat far down and wasn't read)
     $h .= '<div class="cb-landh"><h2 class="cb-vh">Is it delivering?</h2></div>'
         . tv_cb_deliver($pdo, $alarms, $ac, $names) . tv_cb_development($pdo, $btn) . tv_cb_incidents($pdo, $names);
     // #2090: the Report on the Board (its five parts, each opening the Report view there), and the view itself, drawn in place when
     // it first opens (admin-control.js rpLoad: fetched from ?sreport=1 into the page, no frame; read only, the same text as `queue.py report`)
-    $h .= tv_cb_report_card()
-        . '<section class="cb-view" id="cb-report" data-copy="The Report"><div data-cb-rp><p class="ak-note">Opens with its view: objectives, done, in progress, needs attention and the numbers, read from the live records.</p></div></section>';
+    $h .= '<section class="cb-view" id="cb-report" data-copy="The Report"><div data-cb-rp><p class="ak-note">Opens with its view: objectives, done, in progress, needs attention and the numbers, read from the live records.</p></div></section>';
 
     // ---- the system's own controls; find, open all, close all
     $h .= '<div class="cb-bar" id="cb-controls"><div class="cb-acts">'
