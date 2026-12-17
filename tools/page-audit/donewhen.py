@@ -213,6 +213,56 @@ def plan_problem(text, secs=None):
             '#2067 r2f, r2g)' % '; '.join(x[:80] for x in live[:3]))
 
 
+TEST_PATH = re.compile(r'tools/[\w-]+-tests/[\w./-]+\.(?:php|py|mjs|cjs)')
+
+
+def named_tests(text, rel=None):
+    """Pure (#2067 r2i): the tests a release's checks will run, before any exists: [(spec, where)]. spec is a repo path
+    (release.json's {"test": "tools/…-tests/…"}, or a path the Done when writes out) or a name the Done when gives as
+    "<name>-test passes" (decisions/0183 §2; r2g's plan form). where is the clause or "release.json"."""
+    out = []
+    for c in clauses(text):
+        for m in TEST_PATH.finditer(c):
+            out.append((m.group(0), c[:200]))
+        for m in NAMED_TEST.finditer(c):
+            out.append((m.group(1), c[:200]))
+    for c in (rel or {}).get('done_when') or []:
+        if isinstance(c, dict) and str(c.get('test') or '').strip():
+            out.append((str(c['test']).strip(), 'release.json'))
+    seen, uniq = set(), []
+    for s, w in out:
+        if s not in seen:
+            seen.add(s); uniq.append((s, w))
+    return uniq
+
+
+def test_found(spec, files):
+    """Pure: whether the test spec is among files (repo paths). A path must be there as written; a name answers to a file under
+    tools/*-tests/ whose name, up to its first dot, is the name or the name less its -test/-tests ("critical-lines-test" ->
+    tools/scheduler-tests/critical-lines.php), or to a folder tools/<name>/ holding a test ("team-tests passes")."""
+    if '/' in spec:
+        return spec in files
+    names = {spec, re.sub(r'[-_]tests?$', '', spec)}
+    for f in files:
+        m = re.fullmatch(r'tools/([\w-]+-tests)/(?:[\w.-]+/)*([\w-]+)[\w.-]*\.(?:php|py|mjs|cjs)', f)
+        if m and (m.group(2) in names or m.group(1) == spec):
+            return True
+    return False
+
+
+def missing_tests(text, rel, files):
+    """Pure (#2067 r2i): the tests the ticket's Done when or release.json name that files (the commit being landed, or the
+    tree being sent) doesn't hold, said one each: "<spec> (<where>)". #677/#678 withdrew on staging with "no such test in
+    the repo": the named tests were never committed, and nothing said so until the look ran."""
+    return ['%s (%s)' % (s, w) for s, w in named_tests(text, rel) if not test_found(s, files)]
+
+
+def missing_why(miss):
+    return ('it names %s, which %s not in the commit being landed: the staging look would withdraw it ("no such test in the repo", '
+            '#677, #678). Write the test under tools/<area>-tests/ and commit it beside the zip (#2067 r2i)' % (
+                '; '.join(miss)[:600], 'is' if len(miss) == 1 else 'are'))
+
+
 SECRET = re.compile(r'TOKEN|SECRET|PASSWORD|ACCOUNTS|KEY|AUTH|COOKIE|CREDENTIAL', re.I)
 
 

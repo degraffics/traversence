@@ -41,7 +41,7 @@ EXEC = {'project-manager': 'COO', 'customer-service-manager': 'COO', 'accounting
 KEEP_FIELDS = ('id', 'title', 'what', 'why', 'section', 'ticket', 'stage', 'stage_key', 'status', 'sub', 'next', 'lane', 'area', 'role', 'owner',
                'session', 'release', 'priority', 'level', 'tier', 'due', 'checklist', 'goal', 'done_when', 'in_scope', 'out_scope',
                'hold', 'blocks', 'parent', 'source', 'created_by', 'created_at', 'asked_by', 'history', 'history_total', 'retake', 'retake_by',
-               'watch', 'escalated', 'expedited')
+               'replan', 'watch', 'escalated', 'expedited')
 
 
 def lane_of(t):
@@ -454,13 +454,20 @@ ALREADY = re.compile(r'\balready (?:done|built|true|live|fixed|in place)\b|\bwas
 # a question that is the machinery's, not a person's: send.py stopped on files another release holds (#199, run 49863476884)
 SEND_HELD = re.compile(r'send\.py (?:blocks|blocked|refus)|unlanded zip|\b(?:held|claimed) by (?:another|a pending)|its files (?:are )?held|\bis (?:claimed|held) for #?\d+ by\b|blocked by a claim', re.I)
 RETAKE_MAX = 3   # deliveries of one ticket that ended without a release before it stays with the PM's question
+# #2067 r2i (decisions/0183 §5: repeated failure, two in a stage, trips a guard rail that pauses only the offender; the senior CEO's
+# steer, 2026-12-17 11:41): a release its checks on staging withdrew twice in a row is never re-taken blindly a third time. The PM
+# decides split, rescope or close in a plan step (REPLAN), routed by this run's plan groups; a rescope lets deliveries start again.
+RETAKE_MAX_WITHDRAWN = 2
+REPLAN = 'PM replan (#2067): '   # the PM's choice after two self-withdrawals: "PM replan (#2067): split|rescope|close — <why>"
+REPLAN_CHOICE = re.compile(re.escape(REPLAN) + r'(split|rescope|close)\b', re.I)
 
 
 def _line(h):
     return str(h[-1] if isinstance(h, list) else h)
 
 
-WITHDRAWN = re.compile(r'Release withdrawn: its release (\S+) \(release #(\d+)\) was withdrawn: Withdrawn by itself: its checks on staging failed(.*?)(?:\.? Back at Building|$)', re.S)
+# any self-withdrawal: its checks on staging failed, or (#2067 r2f) its Done when isn't met on staging (#677, #678)
+WITHDRAWN = re.compile(r'Release withdrawn: its release (\S+) \(release #(\d+)\) was withdrawn: Withdrawn by itself: (?:its checks on staging failed)?(.*?)(?:\.? Back at Building|$)', re.S)
 NOT_LANDED = re.compile(r'\bnot landed on main\b', re.I)
 TOOLS_DONE = re.compile(r'\btools-only\b|\bbranch pm-task-', re.I)
 LANDED_OR_ZIP = re.compile(r'\blanded on main with no site release \([0-9a-f]{7,40}|\.zip\b', re.I)
@@ -676,8 +683,12 @@ def load_moves(path):
 def delivery(t, held=None):
     """#2035 r3c: (state, why). state '' — never delivered; 'delivered' — under way, shipped, or waiting for its question's answer;
     'again' — its last delivery ended with no release (a question send.py raised on held files, refused, or failed), so the next deliver
-    run takes it again (#199: run 49882474355 skipped it as "delivered already" after its delivery ended on send.py's block)."""
+    run takes it again (#199: run 49882474355 skipped it as "delivered already" after its delivery ended on send.py's block);
+    'replan' — #2067 r2i: its releases were withdrawn by their checks on staging twice in a row, so its PM decides split, rescope or
+    close (a plan step, plan_brief) before any third delivery. A rescope starts its deliveries afresh: only what follows it counts."""
     hs = [_line(h) for h in (t.get('history') or [])]
+    r = max((i for i, h in enumerate(hs) if (lambda m: m and m.group(1).lower() == 'rescope')(REPLAN_CHOICE.search(h))), default=-1)
+    hs = hs[r + 1:]
     plans = [i for i, h in enumerate(hs) if DELIVER in h]
     if not plans:
         return '', ''
@@ -687,7 +698,17 @@ def delivery(t, held=None):
     # #2061 r2d (rework): a PM release its checks on staging withdrew comes back at once as a re-take with the findings as its brief, and is
     # sent again as a fixed build (#99: g99.zip, release #638, withdrew itself at 02:23 on its contrast finding and sat delivered)
     gone = [m for h in hs[plans[-1]:] for m in [WITHDRAWN.search(h)] if m]
-    if gone and len(plans) < RETAKE_MAX:
+    n = withdrawn_in_a_row(hs)
+    if gone and n >= RETAKE_MAX_WITHDRAWN:   # #2067 r2i: twice withdrawn by its checks, the PM decides; never a third blind re-take
+        c = replan_choice(hs)
+        if c:
+            return 'delivered', 'its PM chose %s after %d withdrawals on staging' % (c, n)
+        else:
+            m = gone[-1]
+            return 'replan', ('its releases were withdrawn by their checks on staging %d times in a row (the last %s, release #%s: %s): '
+                              'not re-taken a third time; the PM decides split, rescope or close (decisions/0183 §5)' % (
+                                  n, m.group(1), m.group(2), m.group(3).strip()[:400]))
+    if gone and len(plans) < RETAKE_MAX and n < RETAKE_MAX_WITHDRAWN:
         m = gone[-1]
         return 'again', ('its release %s (release #%s) was withdrawn by its checks on staging: the rework, sent again as a fixed build '
                          '(a new name, "replaces": ["%s"]); the checks found: %s' % (m.group(1), m.group(2), m.group(1), m.group(3).strip()[:700]))
@@ -697,6 +718,9 @@ def delivery(t, held=None):
     if st == 'done' and len(plans) < RETAKE_MAX and (NOT_LANDED.search(hs[i]) or (TOOLS_DONE.search(hs[i]) and not LANDED_OR_ZIP.search(hs[i]))):
         # #2061 r2d: a tools-only "done" counts only once on main (land.py; the site records Landed on main): #81's and #89's branches
         # were never found ("Nothing to land") and their work died with the runner, while triage called them delivered
+        nl = re.search(r'not landed on main: (.*)', hs[i], re.S)
+        if nl and re.search(r'\.zip\b', hs[i]) and not TOOLS_DONE.search(hs[i]):   # #2067 r2i: a zip land.py refused (e.g. a named test missing)
+            return 'again', 'its release was refused at landing, never sent to staging: ' + short(nl.group(1), 500)
         return 'again', 'its tools-only delivery ended done but never landed on main'
     if st == 'done':
         return 'delivered', 'its delivery ended done'
@@ -722,6 +746,31 @@ def delivery(t, held=None):
         if w:
             return 'delivered', 'watched: ' + w
     return 'again', 'its delivery ended %s with no release%s' % (st, ' (send.py stopped on held files)' if SEND_HELD.search(hs[i]) else '')
+
+
+def replan_choice(hs):
+    """#2067 r2i: the PM's latest REPLAN choice ('split', 'rescope', 'close'), '' when none since the last self-withdrawal."""
+    last_w = max((i for i, h in enumerate(hs) if WITHDRAWN.search(h)), default=-1)
+    c = ''
+    for h in hs[last_w + 1:]:
+        m = REPLAN_CHOICE.search(h)
+        if m:
+            c = m.group(1).lower()
+    return c
+
+
+def withdrawn_in_a_row(hs):
+    """#2067 r2i: how many of the ticket's latest deliveries in a row ended withdrawn by their checks on staging (any cause),
+    A delivery with no withdrawal (or one still under way after a withdrawn one) ends the run."""
+    plans = [i for i, h in enumerate(hs) if DELIVER in h]
+    n = 0
+    for k in range(len(plans) - 1, -1, -1):
+        seg = hs[plans[k]:(plans[k + 1] if k + 1 < len(plans) else len(hs))]
+        if any(WITHDRAWN.search(h) for h in seg):
+            n += 1
+        else:
+            break
+    return n
 
 
 def evidence(s):
@@ -895,6 +944,20 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
                          '(an edit of its words, a split into child tickets, a watched condition, or a close), once (the CEO\'s guard, #2061).'})
             skipped['escalated once'] = skipped.get('escalated once', 0) + 1
             continue
+        if st == 'replan':   # #2067 r2i: twice withdrawn on staging: the PM's plan step decides split, rescope or close, never a 3rd take
+            hs = [_line(h) for h in t.get('history') or []]
+            w = max((k for k, h in enumerate(hs) if WITHDRAWN.search(h)), default=-1)
+            tries = sum(1 for h in hs[w + 1:] if PLAN + 'route: ' in h)
+            if tries >= 2:
+                skipped['its replan ended twice with no choice: the PM asks'] = skipped.get('its replan ended twice with no choice: the PM asks', 0) + 1
+                if ESCALATION not in ' '.join(hs[w + 1:]):
+                    acts.append({'id': i, 'kind': 'question', 'note': ESCALATION + again + '. Its replan step ran twice and recorded no choice: '
+                                 'its answerer records "%ssplit|rescope|close — <why>" (decisions/0183 §5; #2067 r2i).' % REPLAN})
+                continue
+            skipped['withdrawn twice: its PM replans'] = skipped.get('withdrawn twice: its PM replans', 0) + 1
+            if plans is not None:
+                plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, dict(t, replan=again)))
+            continue
         if st == 'again':
             t = dict(t, retake=again, retake_by=retake_by(t))   # pm-run answers its earlier question and frees the earlier run's claims
         ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
@@ -919,15 +982,46 @@ def plan_groups(plans, most=1):
         if i in seen:
             continue
         g = [(i, v, t)] + [(j, w, u) for _, _, j, w, u in plans if j != i and j not in seen and v.get('group') and (w.get('group') or '') == v.get('group')
-                           and is_audit(u) == is_audit(t)][:PLAN_MAX - 1]   # #2067 r2g: Audit tickets plan apart (open-work, an agent's step)
+                           and is_audit(u) == is_audit(t) and bool(u.get('replan')) == bool(t.get('replan'))][:PLAN_MAX - 1]   # #2067 r2g: Audit tickets plan apart (open-work, an agent's step); r2i: replans too
         seen.update(x[0] for x in g)
-        groups.append({'group': v.get('group') or 'ticket %d' % i, 'priority': v.get('priority') or 'P3', 'audit': is_audit(t),
+        groups.append({'group': v.get('group') or 'ticket %d' % i, 'priority': v.get('priority') or 'P3', 'audit': is_audit(t), 'replan': bool(t.get('replan')),
                        'urgent': any(PRIO.get(w.get('priority'), 3) == 1 or int(u.get('priority') or 4) <= 2 for _, w, u in g),
                        'tickets': [dict(trimmed(u), verdict=w) for _, w, u in g]})
     return groups[:most] if most else groups
 
 
+def replan_brief(g, key):
+    """#2067 r2i: the PM's plan step for tickets whose releases were withdrawn by their checks on staging twice in a row (decisions/0183
+    §5; the senior CEO's steer, 2026-12-17 11:41): one choice each, split, rescope or close, recorded; never a third blind re-take."""
+    ids = [int(t['id']) for t in g['tickets']]
+    L = ['TASK BRIEF · the deciding PM\'s replan step (#2067 r2i) · pm-run %s · group "%s" · tickets %s' % (key, g['group'], ', '.join('#%d' % i for i in ids)),
+         'You are the Project Manager. Each ticket below had its release withdrawn by its own checks on staging twice in a row. A third',
+         'delivery as it stands would repeat it (decisions/0183 §5: repeated failure, two in a stage, pauses only the offender). Read each',
+         'ticket\'s History (both withdrawals and what their checks found), its Done when and scope, the decisions it cites (git grep',
+         'decisions/) and the live code (traverse-3way-sync/), then choose ONE per ticket, from what is there (CLAUDE.md R3):', '', '1. The tickets']
+    for t in g['tickets']:
+        L += ['- #%d %s' % (int(t['id']), t.get('title') or ''), '  Why here: ' + short(t.get('replan'), 900),
+              '  Done when now: ' + short(t.get('done_when') or 'none written', 500), '  In scope now: ' + short(t.get('in_scope') or 'not written', 500)]
+    L += ['', '2. The choice (each is one or two commands; --as is set by $QUEUE_AS)',
+          '- split: the ticket holds more than one release\'s work, or one part keeps failing. Open each part as its own Work ticket with its goal,',
+          '  Done when and scope (python3 tools/page-audit/queue.py new --gauge area:<area> --what "<the part>" --why "split from #<id> after two',
+          '  withdrawals (#2067 r2i)" --goal "<outcome>"), then record: python3 tools/page-audit/queue.py record <id> decision --role project-manager',
+          '  --note "%ssplit — <the child tickets and why>"' % REPLAN,
+          '- rescope: the work is right but its Done when or scope set it up to fail (a check staging can\'t pass, a file outside its scope, a',
+          '  test it names that nobody writes). Rewrite them (queue.py done-when <id> "…"; queue.py plan <id> --scope "…"), then record:',
+          '  python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "%srescope — <what changed and why>"' % REPLAN,
+          '  (its deliveries start afresh after this record).',
+          '- close: no longer wanted, already done (with evidence: a commit, file:line on the live mirror, a passing test, a live read), or',
+          '  replaced by another ticket. python3 tools/page-audit/queue.py withdraw <id> --note "<why>" (or consolidate <id> <into>), then record:',
+          '  python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "%sclose — <why, with the evidence>"' % REPLAN,
+          '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<what is missing and who decides it>"',
+          '', 'End with exactly one last line: RESULT: done — <n> split, <m> rescoped, <k> closed, <q> asked | RESULT: refused — <why>.']
+    return '\n'.join(L)
+
+
 def plan_brief(g, key):
+    if g.get('replan'):
+        return replan_brief(g, key)
     ids = [int(t['id']) for t in g['tickets']]
     L = ['TASK BRIEF · the deciding PM\'s plan step (#%d, the CEO\'s order 2 of release 3) · pm-run %s · group "%s" · tickets %s' % (
         TICKET, key, g['group'], ', '.join('#%d' % i for i in ids)),

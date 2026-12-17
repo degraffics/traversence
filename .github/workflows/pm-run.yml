@@ -585,6 +585,8 @@ jobs:
           r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
           # #2067 r2g: an Audit ticket's plan opens its Work ticket (queue.py open-work), which the site's scope call (batch) doesn't do
           if [ "$r" = batch ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$P')).get('audit') else 1)"; then r=agent; because="an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g)"; fi
+          # #2067 r2i: a replan (twice withdrawn on staging) is the PM's choice of split, rescope or close, an agent's step, not the scope call's
+          if [ "$r" = batch ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$P')).get('replan') else 1)"; then r=agent; because="its releases were withdrawn on staging twice: the PM chooses split, rescope or close, an agent's step, not the scope call's (#2067 r2i; decisions/0183 §5)"; fi
           ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$P'))['tickets']))")
           [ -n "$ids" ] || r=none   # every ticket was taken since the read: no plan call
           echo "route=$r" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"

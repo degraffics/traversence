@@ -14,7 +14,7 @@ kept-line edit as add, each edit of existing code as a change on the functions o
 zip's name, so a session that forgot to claim still can't collide. A clash stops the send. The claims are released when
 `deliveries.py verify` finds the release live.
 """
-import json, argparse, os, re, shutil, subprocess, sys, zipfile
+import glob, json, argparse, os, re, shutil, subprocess, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
@@ -137,6 +137,16 @@ def ticket_done_when(ticket):
     return ''
 
 
+def tree_tests(docs):
+    """The test files under tools/*-tests/ in the working tree, as repo paths (#2067 r2i)."""
+    out = set()
+    for d in glob.glob(os.path.join(docs, 'tools', '*-tests')):
+        for root, _, fs in os.walk(d):
+            for f in fs:
+                out.add(os.path.relpath(os.path.join(root, f), docs).replace(os.sep, '/'))
+    return out
+
+
 def guard(a, name, plan, z):
     stem = name[:-4]
     if os.path.exists(os.path.join(DOCS, 'deliveries', stem + '.json')):
@@ -173,6 +183,10 @@ def guard(a, name, plan, z):
     why = donewhen.problems(dwt, plan, draws, donewhen.sections(a.mirror))
     if why:
         sys.exit('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + why + '.')
+    # #2067 r2i: a test the Done when or release.json names must be beside the zip before it is sent (land.py checks the commit too)
+    miss = donewhen.missing_tests(dwt, plan, tree_tests(DOCS))
+    if miss:
+        sys.exit('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + donewhen.missing_why(miss).replace('in the commit being landed', 'in this working tree') + '.')
     if dwt:
         p_, t_, l_ = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
         print('Done when on staging: ' + ('; '.join([c['page'] + ' shows "' + c['shows'] + '"' for c in p_] + [t['test'] + ' passes' for t in t_]) or 'none')
