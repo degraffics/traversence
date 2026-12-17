@@ -1,9 +1,122 @@
 {
  "release": "715",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T19:56:51.636Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control, desktop)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "desktop",
+   "what": "An error on a view that worked: 406 /api/stg-csp.php",
+   "before": "",
+   "after": "406 /api/stg-csp.php",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 1,
+ "done_when": [
+  {
+   "what": "/admin/config/control shows 'Report'",
+   "page": "/admin/config/control",
+   "shows": "Report",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy)",
+   "page": "/admin/config/control",
+   "shows": "Objectives",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy)",
+   "page": "/admin/config/control",
+   "shows": "Done",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy)",
+   "page": "/admin/config/control",
+   "shows": "In progress",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy)",
+   "test": "tools/report-tests/report-test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "(2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes",
+   "test": "tools/report-tests/report-numbers-test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "each stage count equals the queue's own count for the same snapshot; Objectives only directions with a measure (report-stages-2090)",
+   "test": "tools/report-tests/report-stages-2090.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "(3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "(4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [
+  "executive|/admin/config/control|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 96,
- "run": "https://github.com/degraffics/traversence/actions/runs/50142397340",
- "signins_failed": {}
+ "seconds": 334,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50143347747",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/control",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/715/admin-config-control-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/715/admin-config-control-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/control",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/715/admin-config-control-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/715/admin-config-control-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/715/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/715/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/715/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/715/faq-php-390-after.jpg"
+  }
+ ]
 }
