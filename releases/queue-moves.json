@@ -5,18 +5,6 @@
    "id": 1292,
    "design": {
     "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "Re-checked at 1280 and 390, all five states: name now wraps (no ellipsis), Test is 30px min tap target, run history rows carry text labels (Passed/Failed + time), no sideways scroll, SVG icons, no dialogs, one button per task, way forward on cPanel failure."
-   },
-   "n": 13746,
-   "at": "2026-12-16T15:42:59Z"
-  },
-  {
-   "session": "PM task call (1292-261216154134)",
-   "id": 1292,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "pass",
     "note": "One line per state, one clear next action (Set them up now / Test); nothing crowds it. Prior asks unchanged-needed; no new clutter."
@@ -4024,7 +4012,18 @@
    "stage": "building",
    "n": 14145,
    "at": "2026-12-17T01:02:23Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49945618118)",
+   "id": 81,
+   "record": {
+    "kind": "decision",
+    "body": "PM delivery (#2035): pm-run 49945618118 delivers it now, group \"launch checks\", P2, team: builder, verifier; with #81. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
+    "role": "project-manager"
+   },
+   "n": 14146,
+   "at": "2026-12-17T01:02:26Z"
   }
  ],
- "last_n": 14145
+ "last_n": 14146
 }
