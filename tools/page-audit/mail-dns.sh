@@ -21,6 +21,23 @@ row() { local v; v=$(q "$1" "$2"); printf '| `%s` | %s | %s | %s |\n' "$1" "$2" 
   row _dmarc.traversence.com TXT "v=DMARC1; …"
   row traversence.com TXT "the main domain's own SPF (not used for send.)"
   echo
+  echo "## DKIM and DMARC (Launch Checklist B.5)"
+  echo
+  echo "| Domain | DKIM CNAMEs (SES) | DMARC |"
+  echo "|---|---|---|"
+  for d in via.traversence.com send.traversence.com; do
+    n=0; ok=0
+    # tokens: MAIL_DKIM_TOKENS="dom:tok dom:tok…" or site-audit/mail-dkim-tokens.txt ("dom tok" per line); the site keeps them (System Configuration → Email)
+    for t in $( { printf '%s\n' ${MAIL_DKIM_TOKENS:-} | sed -n "s/^$d://p"; [ -f site-audit/mail-dkim-tokens.txt ] && awk -v d="$d" '$1==d{print $2}' site-audit/mail-dkim-tokens.txt; } | sort -u ); do
+      n=$((n+1)); v=$(q "$t._domainkey.$d" CNAME)
+      case "$v" in "$t.dkim.amazonses.com."*) ok=$((ok+1));; esac
+    done
+    if [ $n -eq 0 ]; then dk="tokens not given (set MAIL_DKIM_TOKENS or site-audit/mail-dkim-tokens.txt)"; else dk="$ok of $n verified"; fi
+    dm=$(dig +short TXT "_dmarc.$d" 2>/dev/null | grep -ci 'v=DMARC1')
+    pol=$(dig +short TXT "_dmarc.$d" 2>/dev/null | grep -io 'p=[a-z]*' | head -1)
+    printf '| `%s` | %s | %s record(s), %s (need exactly 1, p=quarantine) |\n' "$d" "$dk" "$dm" "${pol:-no policy}"
+  done
+  echo
   echo "DKIM: SES signs with three CNAMEs named \`<token>._domainkey.send.traversence.com\` → \`<token>.dkim.amazonses.com\`. Their names are random; the site keeps them (System Configuration → Email). Without them, Outlook marks the mail Unverified."
 } > "$out"
 echo "wrote $out"
