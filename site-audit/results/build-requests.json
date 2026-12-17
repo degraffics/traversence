@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T17:00:39.348Z",
+ "at": "2026-12-17T17:02:03.070Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4192,10 +4192,10 @@
    "release": "jobs-pace-614.zip",
    "ticket": "work",
    "stage": "confirmation",
-   "tier": null,
+   "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/scheduler shows 'Email to the Founder'; founder_mail_tick_test passes; live: its cron line is present at 10min (not */16) and it last ran inside 10 minutes; live: its runs list every check, 'Nothing to send' when quiet; live: one real FounderMail message is logged sent to the Founder after the fix; live: the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
-   "session": "PM task call (614-261217164505)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #614 changes no page a person sees (restores the founder_mail_tick scheduled job; Done when uses the existing Scheduler last-ran time and a logged FounderMail message; '/16' in its words is the cron interval '*/16', not a path); Q#5609, #14144 and #15540 already agreed no mockup is needed; …\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
@@ -6468,7 +6468,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 17, 3:05 PM UTC · last started Dec 17, 3:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4286. Opened by the system; it closes",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand set aside by the scheduler (2 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5752. Opened by the system; it closes by itself w",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10317,7 +10317,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "PM task call (2090-261217164502)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10890,6 +10890,36 @@
    "help": [],
    "lane": "project-manager",
    "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2121,
+   "at_utc": "2026-12-17T17:00:54Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Decide: founder_mail_tick (FounderMail: the session manager's messages, the daily batch, Tier 5 briefs and token warnings to the Founder) hasn't run since 2026-12-03 14:48 UTC (the scheduler page: '*/16 * * * * · last ran 6 days ago'; today's pre-flight h",
+   "what": "Decide: founder_mail_tick (FounderMail: the session manager's messages, the daily batch, Tier 5 briefs and token warnings to the Founder) hasn't run since 2026-12-03 14:48 UTC (the scheduler page: '*/16 * * * * · last ran 6 days ago'; today's pre-flight holds 'Scheduled jobs'). Find why (cron line missing o",
+   "was": "task",
+   "why": "The Project Manager asks the Founder to approve task #614 (Tier 5, decisions/0182 Settled 3): Jason 2026-12-09: 'fix this then too'; sessions can't reach Jason through the site's own email while it's down (R19)",
+   "source": "the Project Manager (approval of task #614)",
+   "owner": "",
+   "release": "",
+   "ticket": "resolution",
+   "stage": "brief",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11495,7 +11525,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15864,
+   "agent": 15873,
    "escalation": 153,
    "substitution": 604,
    "person": 2061,
@@ -11609,7 +11639,7 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2555,
+    "agent": 2564,
     "escalation": 44,
     "substitution": 62,
     "person": 1423,
@@ -11691,7 +11721,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 985,
+    "agent": 986,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11723,7 +11753,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13581,
+    "agent": 13589,
     "escalation": 79,
     "substitution": 398,
     "person": 723,
@@ -12595,7 +12625,7 @@
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 66,
+    "agent": 67,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12622,7 +12652,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1784,
+    "agent": 1792,
     "escalation": 27,
     "substitution": 43,
     "person": 389,
