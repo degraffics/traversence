@@ -1,53 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49956065218, plan 000)",
-   "id": 1031,
-   "done_when": "On the live Work queue, no ticket held by a 'PM task call (\u2026)' session is returned by QueueDispatch::sweep before its outcome record, and a gate or design move written after the call's own 'end' is applied, not refused; tools/queue-dispatch-tests/sweep.php passes on MariaDB showing a PM task call's claim kept until TaskCall::outcome clears it, a never-posting call still returned by silent(), and an ordinary session that ends and keeps its claim still returned",
-   "n": 14271,
-   "at": "2026-12-17T02:11:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49956065218, plan 000)",
-   "id": 1031,
-   "scope": "app/lib/QueueDispatch.php, tools/queue-dispatch-tests/sweep.php",
-   "n": 14272,
-   "at": "2026-12-17T02:11:59Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49956065218, plan 000)",
-   "id": 1031,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when rewritten as a live check plus the MariaDB test; scope QueueDispatch::sweep and tools/queue-dispatch-tests/sweep.php; cites releases/help-plan.json G32 (fix: sweep leaves a 'PM task call (\u2026)' claim to TaskCall::outcome; silent() still returns a call that never posts one).",
-    "role": "project-manager"
-   },
-   "n": 14273,
-   "at": "2026-12-17T02:12:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49956065218, plan 000)",
-   "id": 34,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): decision first. decisions/0176 covers alerts, Fix-it routing and uploads only; handoffs/session-manager.md (Dispatch tool) lists still undecided: (4) the message gate's rules (Notify quiet hours, Stop, StagingGate), (5) role-based actions (Access::can / Modules::canTool) and (6) the log of every action that ran (who, what, when, where, rule). No decision sets these, so no scope or Done when can be written without inventing. Needs a Tier 3/4 ruling (Operations executive; Founder only if it changes his 2026-11-19 direction) via a 'Suggest a change to decisions/0176' naming the gate rules, the RBAC actions and the log's shape.",
-    "role": ""
-   },
-   "n": 14274,
-   "at": "2026-12-17T02:12:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49956065218, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49956065218 plan 000 (#1031, #34): done \u00b7 1 planned, 1 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 14275,
-   "at": "2026-12-17T02:12:06Z"
-  },
-  {
    "session": "Builder (pm-run 49956065218, group 000)",
    "id": 99,
    "release": "g99.zip",
@@ -10478,7 +10431,18 @@
    },
    "n": 15296,
    "at": "2026-12-17T08:11:54Z"
+  },
+  {
+   "session": "PM task call (201-261217080246)",
+   "id": 201,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 201-261217080246: failed \u00b7 release #662 is Live and byte-checked, and no incomplete brief reaches Needs Founder. But 4 of 35 bench board assertions and 1 `test_queue_brief.py` test fail, and the live Needs Founder and Site health views are not shown. (cost $0.21) (limit five_hour allowed, resets 2026-12-17T12:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50006187680",
+    "role": "PM task call"
+   },
+   "n": 15297,
+   "at": "2026-12-17T08:12:35Z"
   }
  ],
- "last_n": 15293
+ "last_n": 15297
 }
