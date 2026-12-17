@@ -14,7 +14,7 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
     python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none> --note "why"   # its due date, and who needs it by then (#186 r2)
-    python3 tools/page-audit/queue.py pm 2035 on|undo                   # the deciding PM on, or back (#2035); pm <id> unconfirm: the Undo of its Done on <id>
+    python3 tools/page-audit/queue.py pm 2035 on|undo                   # the deciding PM on, or back (#2035); pm <id> unconfirm: the Undo of its Done on <id>; pm <id> reopen: a Tier 4 "changes" verdict reopens it
     python3 tools/page-audit/queue.py priority <id> <critical|urgent|due|routine> [--asked-by NAME]   # its level (#609; #262)
     python3 tools/page-audit/queue.py expedite <id> "<Jason, 2026-12-11, queue move 7899>"|none   # taken next, ahead of the queue's order (#1136): only on the
                                                                         # Founder's recorded direction, cited (who and where: a queue move, a decision or
@@ -324,8 +324,10 @@ def move_of(a):
         tid = (a.id or '').lstrip('#')
         if a.arg == 'unconfirm' and tid.isdigit():   # #2035 r3c: the Undo of the PM's Done on a ticket (DecidingPm::unconfirm)
             m['deciding_pm'] = 'unconfirm:' + tid
+        elif a.arg == 'reopen' and tid.isdigit():   # #2035 r3g: its newest Tier 4 "changes" verdict reopens a Done ticket (DecidingPm::reopenLatest; Undo: unconfirm)
+            m['deciding_pm'] = 'reopen:' + tid
         elif tid != '2035' or a.arg not in ('on', 'undo'):
-            raise SystemExit('queue.py pm 2035 on|undo, or queue.py pm <id> unconfirm')
+            raise SystemExit('queue.py pm 2035 on|undo, or queue.py pm <id> unconfirm|reopen')
         else:
             m['deciding_pm'] = a.arg
     elif a.cmd == 'undo-review':
