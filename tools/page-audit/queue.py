@@ -197,6 +197,9 @@ def move_of(a):
             raise SystemExit('Refused: #%s is an Audit ticket (at %s): its goal and Done when go on the Work ticket it opens, never on it '
                              '(GaugeTasks::STAGES; #684, pm-run 50026425210). One move does it: queue.py open-work %s --goal "…" --done-when "…" '
                              '--scope "<paths>" (#2067 r2g).' % (m.get('id'), audit_of(m.get('id')), m.get('id')))
+        # #2067 r6e: a later blueprint stage is neither taken nor started while an earlier stage's ticket is open
+        if not why and (a.cmd == 'take' or (a.cmd == 'record' and a.arg == 'start')) and m.get('id'):
+            why = ticket_rule.stage_blocker(m['id'], ticket_rule.listed(ticket_rule.DOCS if not a.local else os.getcwd()).keys())
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
             raise SystemExit('Refused: ' + why)
     if a.cmd == 'take':
