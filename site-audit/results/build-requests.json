@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:24:39.209Z",
+ "at": "2026-12-17T08:26:02.348Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1334,7 +1334,9 @@
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
    "session": "PM task call (8-261217082057)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 8-261217082057 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "",
    "ready": false,
    "priority": 4,
@@ -12120,6 +12122,41 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2072,
+   "at_utc": "2026-12-17T08:25:29Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's deliver run (asked at 08:25 UTC: an answer on #260) ended and the same work waits, unchanged: #4, #14, #15, #16, #19, #21, #28, #41, #43, #46, #48, #85, #86, #87, #106, #107, #137, #138, #139, #164 and 142 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/d",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2072 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12543,8 +12580,20 @@
    }
   ],
   "untyped": {
-   "count": 320,
+   "count": 322,
    "last_day": [
+    {
+     "record": 28648,
+     "ticket": 8,
+     "kind": "incident",
+     "words": "0182: PM task call (8-261217082057) · task #8 · 2026-12-17 08:25 UTC · its check failed or it gave no verdict: code is …"
+    },
+    {
+     "record": 28647,
+     "ticket": 8,
+     "kind": "outcome",
+     "words": "Task call 8-261217082057: failed · code is Live and byte-checked, but a request clearing by itself is not shown on live…"
+    },
     {
      "record": 28581,
      "ticket": 757,
@@ -12652,18 +12701,6 @@
      "ticket": 3,
      "kind": "incident",
      "words": "R6: PM task call (3-261217073317) · task #3 · 2026-12-17 07:35 UTC · claim held after the session ended · evidence: htt…"
-    },
-    {
-     "record": 28337,
-     "ticket": 164,
-     "kind": "incident",
-     "words": "R6: PM task call (164-261217073318) · task #164 · 2026-12-17 07:35 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 28317,
-     "ticket": 3,
-     "kind": "incident",
-     "words": "R6: PM task call (3-261217072925) · task #3 · 2026-12-17 07:31 UTC · claim held after the session ended · evidence: htt…"
     }
    ]
   },
@@ -12693,10 +12730,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14055,
+   "agent": 14066,
    "escalation": 122,
    "substitution": 551,
-   "person": 1260,
+   "person": 1263,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12807,10 +12844,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 746,
+    "agent": 757,
     "escalation": 13,
     "substitution": 9,
-    "person": 622,
+    "person": 625,
     "governance": 15
    }
   ],
@@ -12828,7 +12865,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 25,
-    "person": 148,
+    "person": 149,
     "governance": 22
    },
    {
@@ -12884,12 +12921,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 291,
+    "person": 293,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 941,
+    "agent": 947,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12921,7 +12958,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12337,
+    "agent": 12341,
     "escalation": 54,
     "substitution": 363,
     "person": 528,
@@ -12993,7 +13030,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 170,
+    "agent": 171,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13734,7 +13771,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 69,
+    "person": 70,
     "governance": 1
    },
    {
@@ -13779,13 +13816,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 237,
+    "person": 239,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 22,
+    "agent": 28,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13803,7 +13840,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 540,
+    "agent": 544,
     "escalation": 2,
     "substitution": 8,
     "person": 194,
@@ -13866,7 +13903,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 149,
+    "agent": 150,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
