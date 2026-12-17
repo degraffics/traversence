@@ -78,3 +78,15 @@ kept by exempt() as before: it is #2035's triage to close, not this rule's.
   queue-cleanup-2030-3.zip with `done_when_live` and the named test as its staging check; the parser's negation is for its owner (#2067).
 - live-read artifacts are blocked from a session (blob host); `to_log` plus reading and deleting the run's log works, and the run
   must be matched by its title, since other sessions dispatch the same workflow.
+
+## Independent verify: pass (2026-12-17 ~20:50 UTC)
+
+Verifier session_01CXLi5jAudoh3zw1VHmAGi1, started by the CEO/PM session_01CXLi5krRh77NHabCsYD2vG. The queue refused the record ("#2030 isn't open") because the PM task call's pass (commit 438ec5be2, 20:49 UTC) had already closed the ticket, so the evidence is kept here.
+
+**Verify: pass.** All 6 Done-when items pass, and so do both earlier fails (moves 17975–17977).
+- **Queue read** (run https://github.com/degraffics/traversence/actions/runs/50153794046, 20:48 UTC): 295 open tickets. None is a "Guard rail … past its plan/build/escalated time" ticket, and none is a privacy check. 6 are Unsticks (#767, #772, #877, #950, #1012, #1070); each points at a real ticket and none is nested. #1135 is not open, and nothing says "Paused for Proving set".
+- **Rows** (run https://github.com/degraffics/traversence/actions/runs/50153828721): #1135's row is kept, closed at 20:36:48 as "Retired: … #224 is closed", so it was retired, not deleted. #2037 is the same.
+- **Rows** (run https://github.com/degraffics/traversence/actions/runs/50153833197): 11 `control_queue_apply` rows under clean-2030-2, which is its Undo.
+- **Test:** `queue_clean_2030_db.php`, re-run on a local MariaDB over mirror 08284f1, gave 47 passed and 0 failed.
+
+**Gap for #2067:** a verifier's result can't be recorded once code has closed the ticket. That's a lost record, not a lost verify.
