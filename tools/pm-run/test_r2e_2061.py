@@ -126,3 +126,20 @@ def test_failed_runs_recorded_on_their_ticket_or_lane():
                     names.append(ln.split(':', 1)[1].strip()); break
     missing = [n for n in names if '      - ' + n + '\n' not in wf]
     assert not missing, 'every workflow is watched for failures: missing ' + ', '.join(missing)
+
+
+def test_send_refuses_a_more_the_site_would_drop_2067():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
+    import send
+    assert send.more_refused(None) == '' and send.more_refused('r3: every change kicks the PM') == ''
+    assert all(send.more_refused(x) for x in (True, 1, '', '  ', ['r3'])), 'r2d\'s "more": true closed #2061 on its Live'
+
+
+def test_628_an_already_done_plan_is_never_planned_again():
+    """#628 was planned twice and found "already done" both times (runs 49973846330, 49974498050, $0.27 together)."""
+    t = {'id': 628, 'title': 'x', 'stage': 'Building', 'history': L(628, 'Project Manager (pm-run 49973846330, plan 000) decided: ' + T.PLAN + 'already done — tools/x.py:12; 5/5 pass')}
+    with tempfile.TemporaryDirectory() as tmp:
+        rd = os.path.join(tmp, 'run-1'); os.makedirs(rd)
+        json.dump({'tickets': [{'id': 628, 'verdict': 'do', 'group': 'g', 'priority': 'P2', 'scope': 'missing', 'done_when': 'missing'}]}, open(os.path.join(rd, 'verdicts.json'), 'w'))
+        ps = []; gs, sk = T.do_groups({'tickets': [t]}, tmp, most=0, plans=ps)
+        assert ps == [] and gs == [] and list(sk) == ['its plan found it already done: its verify decides, never another plan'], sk

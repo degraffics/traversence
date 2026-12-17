@@ -266,6 +266,15 @@ def pipeline_check(zpath, mirror):
     return ''
 
 
+def more_refused(more):
+    """#2067 r2e: release.json's "more" the site would drop ('' when fine): it must be a non-empty string naming what comes next. r2d's
+    "more": true was dropped by the site's Releases::take (a string only), so its Live closed #2061 as if it were the last part."""
+    if more is None or (isinstance(more, str) and more.strip()):
+        return ''
+    return ('release.json\'s "more" is %s: write it as a string naming the releases still to come (e.g. "r3: …; r4: …"), or leave it '
+            'out for the last part (#2067: "more": true was dropped, and its Live closed #2061).' % json.dumps(more))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip')
@@ -290,6 +299,9 @@ def main():
         why = ticket_rule.check(plan.get('ticket'))   # no release without its Work-queue ticket (Jason, 2026-11-28); before anything is claimed or recorded
         if why:
             sys.exit('Refused (nothing was claimed, nothing sent): release.json has ' + why)
+        why = more_refused(plan.get('more'))
+        if why:
+            sys.exit('Refused (nothing was claimed, nothing sent): ' + why)
         files = [n for n in z.namelist() if not n.endswith('/')]
         if len(files) > MAX_FILES:   # the site takes at most 400 files a release (#2035 r3d2's 653 were "not taken" after it was merged)
             sys.exit('Refused (nothing was claimed, nothing sent): %d files; a release carries at most %d (the site refuses more). Split it '

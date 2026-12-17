@@ -469,6 +469,11 @@ jobs:
           fi
           python3 tools/pm-run/triage.py result "${{ steps.claude.outputs.execution_file }}" > res.txt || echo "status=failed" > res.txt
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
+          # #2067 r2e (the CEO's guard d): evidence beats a missing RESULT line: a zip the job landed on main was sent (#99's rework,
+          # run 49973846330, "Landed: guides-rings-99.zip is in main", was recorded failed and would have been re-taken)
+          if [ "$st" = failed ] && [ "${{ steps.land.outputs.landed }}" = yes ] && [ -n "${{ steps.land.outputs.zip }}" ]; then
+            st=done; line="${{ steps.land.outputs.zip }} (landed on main by the job: ${{ steps.land.outputs.why }}; the call ended with no RESULT line)"
+          fi
           # #2061 r2d: a tools-only branch the job landed (or couldn't) is said on each ticket: "landed on main with no site release (<sha>, …)"
           # is the site's cue to check main and record the Landed on main evidence (DecidingPm), "not landed on main" re-takes it (triage)
           landed="${{ steps.land.outputs.line }}"; [ -z "$landed" ] || line="$line · $landed"

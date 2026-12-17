@@ -811,7 +811,8 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
                'at Confirmation' if 'confirm' in str(t.get('stage_key') or t.get('stage') or '').lower() else
                'a watched condition now: ' + short(due, 120) if due else
                'a review record: its reviewer lane' if review_record(t) else
-               ('its question waits for its answer' if plan_question(t) else
+               ('its plan found it already done: its verify decides, never another plan' if any(PLAN + 'already done' in _line(h) for h in t.get('history') or []) else
+                'its question waits for its answer' if plan_question(t) else
                 'its plan left its goal, Done when or scope empty twice: the PM asks' if plans_n >= 2 else
                 'its plan step is under way' if planning(t) else 'its scope or Done when is missing: its plan step') if unscoped else
                'delivered already' if delivered(t) else
