@@ -1,82 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder 2067 r2j",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r2j done: release #689 verify-reads-2067-2.zip Live, byte-checked (13:30 UTC); schema 530/530 tables read live. A list typed verify-unread (16672-16678): #14 pass (m2b 35/35 on the live schema), #685 pass; #3, #139, #1010 verify-unread (drawers fixed in the reader; #139 needs its GET form; #1010 a live event); #43, #48 held by their own PM calls. Partial ones scored (16679-16683), reworks stand. Done-when guard: named tests must exist or --adds. Hand-off handoffs/2067-r2j-verify-reads.md.",
-    "role": "Builder"
-   },
-   "n": 17075,
-   "at": "2026-12-17T14:22:20Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50074192784, plan 000)",
-   "id": 2102,
-   "goal": "The revenue goal: the PM works 339 open tickets down to zero faster, with one triage run beside up to N-1 delivery runs so three pm-run runs go at once (Jason, #2035 move 16154)",
-   "n": 17076,
-   "at": "2026-12-17T14:22:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50074192784, plan 000)",
-   "id": 2102,
-   "scope": "app/lib/DecidingPm.php, .github/workflows/pm-run.yml, tools/pm-run/lock.py, tools/pm-run/triage.py, tools/deciding-pm-tests/parallel_752_db.php",
-   "n": 17077,
-   "at": "2026-12-17T14:22:25Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50074192784, plan 000)",
-   "id": 2102,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from DecidingPm::kick (slots, one triage at a time), pm-run.yml's concurrency group, lock.py and parallel_752_db.php; #752's N=3 delivery setting cited",
-    "role": "project-manager"
-   },
-   "n": 17078,
-   "at": "2026-12-17T14:22:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50074192784, plan 000)",
-   "id": 2102,
-   "done_when": "parallel_752_db-test passes (tools/deciding-pm-tests/parallel_752_db.php on MariaDB: one triage beside N-1 deliveries, never two triage runs); pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait; no two runs share a ticket or scope file in releases/pm-locks.json",
-   "n": 17079,
-   "at": "2026-12-17T14:22:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50074192784, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50074192784 plan 000 (#2102): done \u00b7 1 planned, 0 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 17080,
-   "at": "2026-12-17T14:22:36Z"
-  },
-  {
-   "session": "Builder (pm-run 50074192784, group 000)",
-   "id": 727,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50074192784: already \u00b7 commit 91e9915 \u00b7 already done: #727 already done: card-rental-paths.php passes on the live mirror (traverse-3way-sync Sync 2026-12-17 14:15 UTC, commit 91e9915). I ran it against a copy of `sync-app/` with sandbox DB `cr_test`, `QB_ENV=mock`, and the run ended \"all passed\". The M15 part (`client-payment-once.php`) \u2026 \u00b7 cost $0.15 (the builder's call, for the group #727). https://github.com/degraffics/traversence/actions/runs/50074192784",
-    "role": "Builder"
-   },
-   "n": 17081,
-   "at": "2026-12-17T14:23:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50074192784)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50074192784 group 000 (#727): already (#727 already) \u00b7 already done: #727 already done: card-rental-paths.php passes on the live mirror (traverse-3way-sync Sync 2026-12-17 14:15 UTC, commit 91e9915). I ran it against a copy of `sync-app/` with sandbox DB `cr_test`, `QB_ENV=mock`, and the run ended \"all passed\". The M15 part (`client-payment-once.php`) \u2026; cost $0.15",
-    "role": "Project Manager"
-   },
-   "n": 17082,
-   "at": "2026-12-17T14:23:33Z"
-  },
-  {
    "session": "Project Manager (pm-run 50074192784)",
    "id": 2035,
    "record": {
@@ -12006,7 +11930,18 @@
    },
    "n": 18197,
    "at": "2026-12-17T20:22:20Z"
+  },
+  {
+   "session": "PM task call (2033-261217201827)",
+   "id": 2033,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2033-261217201827 \u00b7 verify: pass, 2 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50148575689). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 18198,
+   "at": "2026-12-17T20:23:42Z"
   }
  ],
- "last_n": 18196
+ "last_n": 18198
 }
