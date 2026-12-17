@@ -1,47 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50108074324)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50108074324 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50108074324",
-    "role": ""
-   },
-   "n": 17245,
-   "at": "2026-12-17T17:04:27Z"
-  },
-  {
-   "session": "PM task call (153-261217170002)",
-   "id": 153,
-   "record": {
-    "kind": "start",
-    "body": "verify: read live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 17246,
-   "at": "2026-12-17T17:04:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hCzqbGGxh4YA6zzMU)",
-   "id": 2090,
-   "stage": "building",
-   "note": "Back to Building for the rework the CEO ordered (17:03 UTC, Jason's request): two Report lines are wrong \u2014 'Past expected time: 0' (ExpectedTime::summary read 84 late at 14:40) and 'Needs Founder 0' (Resolution briefs waiting for Jason, #749's sent today).",
-   "n": 17247,
-   "at": "2026-12-17T17:04:37Z"
-  },
-  {
-   "session": "PM task call (153-261217170002)",
-   "id": 153,
-   "record": {
-    "kind": "result",
-    "body": "Release 643 live Dec 17 03:16 UTC, byte-checked. Seen in live-read/dw-admin-config-preflight-1280.txt: nightly run Dec 17 9:15 UTC Finished in 30 s with 157 ok/19/10 = 186 tests (the total is now 186, not 193, so a literal '193 of 193' isn't shown; every run since Dec 10 shows Finished, several 'continued N times after it stopped', none stuck at 0). Interrupted Continue/Cancel exists in mirror app/lib/Preflight.php (lines ~432-506). Not shown: the cause found for the Nov 29 stall (that run's log line reads Finished Dec 2 after 4785 min; its Report body was not read) - needs the Report opened for the Nov 29 and Dec 17 runs.",
-    "role": "PM task call"
-   },
-   "n": 17248,
-   "at": "2026-12-17T17:04:52Z"
-  },
-  {
    "session": "PM task call (153-261217170002)",
    "id": 153,
    "record": {
@@ -15173,7 +15132,18 @@
    },
    "n": 18665,
    "at": "2026-12-17T23:04:24Z"
+  },
+  {
+   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "id": 2067,
+   "record": {
+    "kind": "result",
+    "body": "r6e is in main (PR #2598, 4a4375b; tools only, no release). Found while checking it: 4 pm-run tests already failed on main before r6e (checked at 4a4375b~1). They are test_audit_plan_2067 (test_684_open_work_moves, test_open_work_refusals, test_done_when_command_refuses_the_673_form) and test_plan_slot_2067 (test_queue_py_carries_the_why_of_a_terms_change). Stage A's machinery tests must pass before #2067 closes, so these go to r6f: fix the cause, whether in the test or in queue.py, never by skipping a test. The independent verify of r6e comes next.",
+    "role": "CEO/PM"
+   },
+   "n": 18666,
+   "at": "2026-12-17T23:04:53Z"
   }
  ],
- "last_n": 18663
+ "last_n": 18666
 }
