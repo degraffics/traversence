@@ -28,6 +28,8 @@ ticket), with ONE Undo: queue.py undo-review 2035 <key>.
 Pure files in, files out: no network, no queue move. The workflow does the moves (queue.py).
 """
 import argparse, datetime, glob, json, os, random, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
+import ticket as ticket_rule   # #2067 r6e: the one stage order (STAGE_OF, stage_blocker)
 
 TICKET = 2035
 NOTE = 'PM triage (#2035): '
@@ -839,6 +841,20 @@ def answered_hold(t):
     return hs[ans[-1]].split('answered: ', 1)[-1].strip()
 
 
+UNTIL_CLOSES = re.compile(r"\bhold(?:ing)? (?:it )?until #(\d+) (?:closes|is closed|is done|closed|done)\b", re.I)
+
+
+def until_hold(t, live):
+    """#2067 r6e (move 18504): a PM's or a person's answer "hold until #N closes" is a queue hold, never just a note: the (newest) #N it names,
+    while #N is still open ('' when none, or once N left the list or a plan or edit came after the answer)."""
+    hs = [_line(h) for h in (t.get('history') or [])]
+    ans = [i for i, h in enumerate(hs) if ANSWER.search(h) and SELF_ANSWER not in h and UNTIL_CLOSES.search(h)]
+    if not ans or any(NEW_EVIDENCE.search(h) or WATCH_END in h for h in hs[ans[-1] + 1:]):
+        return ''
+    n = int(UNTIL_CLOSES.search(hs[ans[-1]]).group(1))
+    return ('held until #%d closes (its answer: "%s")' % (n, short(hs[ans[-1]].split('answered: ', 1)[-1], 200))) if n in live else ''
+
+
 def plan_question(t):
     """#2061 r2e: an open question that holds the plan step: any but a builder's (a delivery's question about missing words is what the
     plan step answers, #1144); '' when none."""
@@ -1175,7 +1191,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
     for i, v in vs.items():
         t = live.get(i)
         w = watch_of(t) if t else ''
-        held_by = '' if not t or w else answered_hold(t)
+        held_by = '' if not t or w else (answered_hold(t) or until_hold(t, live))
         if held_by:   # #2067 r4c: recorded once as its watched condition (the site's work() and ExpectedTime read it), never planned or asked again
             w = held_by
             acts.append({'id': i, 'kind': 'decision', 'note': WATCH + '%s; exits on that answer\'s event ("%s…" on this ticket). Set from the answer on '
@@ -1184,6 +1200,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         plans_n = sum(1 for h in (t or {}).get('history') or [] if PLAN + 'planned' in _line(h))
         unscoped = bool(t) and not scoped(t) and not str(t.get('release') or '').strip()
         why = ('not open' if not t else 'only these tickets were asked' if only and i not in only else
+               'stage order: ' + ticket_rule.stage_blocker(i, live) if ticket_rule.stage_blocker(i, live) else
                'watched: ' + short(w, 120) if w else
                'a session has it' if (t.get('session') or '').strip() else
                'at Confirmation' if at_confirmation(t) else   # #2067 r6: before the Audit check (#215, #274, #1121 were planned at Confirmation)
@@ -1208,7 +1225,7 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         if why in ('its scope or Done when is missing: its plan step', 'an Audit ticket: its plan opens its Work ticket') and plans is not None:
             plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
         if why:
-            skipped[why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0]] = skipped.get(why if not why.startswith(('watched: ', 'held: ', 'a watched condition now')) else why.split(':')[0], 0) + 1
+            skipped[why if not why.startswith(('watched: ', 'held: ', 'stage order: ', 'a watched condition now')) else why.split(':')[0]] = skipped.get(why if not why.startswith(('watched: ', 'held: ', 'stage order: ', 'a watched condition now')) else why.split(':')[0], 0) + 1
             continue
         h = held(t, retake_by(t)) if held else ''
         if h:   # #2067 r2e-c: its files are another holder's now: it waits on that claim's end, outside this run; the next group goes

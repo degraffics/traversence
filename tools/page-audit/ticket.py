@@ -23,6 +23,27 @@ NO = 'No ticket, no work: open it through Create new ticket first (https://trave
 HOW = NO   # kept for the callers that print it
 
 
+# #2067 r6e (move 18504, incident 18503): the blueprint's stages build in order (decisions/0183's note of 2026-12-17;
+# claude-docs/ticket-blueprint.md). A ticket of a later stage is not delivered or started while one of an earlier stage is open.
+STAGE_OF = {2067: 'A', 2125: 'B', 2126: 'C', 2127: 'D'}
+
+
+def stage_blocker(tid, open_ids):
+    """'' when #tid may be delivered or started; else the open earlier-stage ticket that holds it. open_ids: ids still open (not Done)."""
+    try:
+        mine = STAGE_OF.get(int(tid))
+    except (TypeError, ValueError):
+        return ''
+    if not mine:
+        return ''
+    opens = {int(i) for i in open_ids}
+    for i, st in sorted(STAGE_OF.items(), key=lambda kv: kv[1]):
+        if st < mine and i in opens:
+            return ('#%d is stage %s of the blueprint and #%d (stage %s) is still open: stages build in order (#2067 r6e; '
+                    'decisions/0183\'s note of 2026-12-17)' % (int(tid), mine, i, st))
+    return ''
+
+
 def _load(docs, rel):
     """main's copy when docs is a git checkout (the list and the moves are written straight to main), else the file."""
     if not os.environ.get('TICKET_DOCS'):
