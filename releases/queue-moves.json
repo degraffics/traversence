@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49859867275)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run waits for capacity (#2035): mode deliver, run 49859867275: build: the site gave no claude_capacity (health.php: HTTP 401), so the run cannot check what is free; plan: the site gave no claude_capacity (health.php: HTTP 401), so the run cannot check what is free. The site starts it again on the event that frees capacity (DecidingPm::resume).",
-    "role": ""
-   },
-   "n": 13873,
-   "at": "2026-12-16T17:32:37Z"
-  },
-  {
    "session": "Builder (session_01CXLi5h92xuQr6ZNh1oyPSn)",
    "id": 2035,
    "record": {
@@ -3956,7 +3945,18 @@
    "scope": "app/lib/QueueDispatch.php, tools/queue-dispatch-tests/sweep.php",
    "n": 14272,
    "at": "2026-12-17T02:11:59Z"
+  },
+  {
+   "session": "Project Manager (pm-run 49956065218, plan 000)",
+   "id": 1031,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 Done when rewritten as a live check plus the MariaDB test; scope QueueDispatch::sweep and tools/queue-dispatch-tests/sweep.php; cites releases/help-plan.json G32 (fix: sweep leaves a 'PM task call (\u2026)' claim to TaskCall::outcome; silent() still returns a call that never posts one).",
+    "role": "project-manager"
+   },
+   "n": 14273,
+   "at": "2026-12-17T02:12:01Z"
   }
  ],
- "last_n": 14272
+ "last_n": 14273
 }
