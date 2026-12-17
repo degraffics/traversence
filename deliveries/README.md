@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `wq-true-735-2.zip` | 1fd3650 Sync: 2026-12-17 15:00 UTC | pending |  | `app/admin/control-console.php`, `app/lib/ControlGauges.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueTruth.php`, `app/lib/Rescues.php` … | #735 r2: Done when on the board's Development view (replaces wq-true-735, withdrawn as #699); built on Sync: 2026-12-17 15:00 UTC Sent through git (releases/inbox). |
 | `expected-time-2067-5.zip` | 1fd3650 Sync: 2026-12-17 15:00 UTC | pending |  | `app/lib/ExpectedTime.php` | #2067 r4c-2: a watched condition with no date waits, never escalated; built on Sync: 2026-12-17 15:00 UTC (1fd3650) Sent through git (releases/inbox). |
 | `report-2090-7.zip` | 1fd3650 Sync: 2026-12-17 15:00 UTC | pending |  | `app/lib/Report.php`, `app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-is-the-report.md` | #2090 rework: past expected time from ExpectedTime, Needs Founder counts briefs waiting for Jason; built on Sync: 2026-12-17 15:00 UTC (1fd3650) Sent through git (releases/inbox). |
 | `expected-time-2067-4.zip` | aebd70a Sync: 2026-12-17 14:29 UTC | live | Release #701 (byte-checked by the site, sync 1fd3650) |  | #2067 r4c: escalations paced by class, others re-triaged first, every late ticket's condition; built on Sync: 2026-12-17 14:29 UTC (aebd70a) Sent through git (releases/inbox). |
