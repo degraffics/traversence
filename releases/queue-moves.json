@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iC8muUVxibxUdwb5h)",
-   "id": 1126,
-   "record": {
-    "kind": "decision",
-    "body": "Builder (#2067 r2e-b/b2), per the CEO's record (move 14854): front-off now publishes every release left at Ready to publish (Releases::publishReady, via autoPublish), and releases_tick runs it every run before its early exit. Release #647 (#166) went Live at 06:15 UTC that way ('The front-end hold is lifted\u2026' on its record). Releases #656 and #657 live, synced and byte-checked.",
-    "role": "Builder"
-   },
-   "n": 14926,
-   "at": "2026-12-17T06:18:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iC8muUVxibxUdwb5h)",
    "id": 2067,
    "record": {
     "kind": "end",
@@ -12755,7 +12744,18 @@
    },
    "n": 16154,
    "at": "2026-12-17T12:18:30Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50050709713, plan 000)",
+   "id": 1193,
+   "record": {
+    "kind": "question",
+    "body": "PM plan (#2035): not planned \u2014 missing cause and who decides. Evidence: site-audit/results/beforeafter/488.json shows /admin/ 'drift' only as a control changing ('control: The engine Alert A person's entry may be listed twice: \"<name>\"'), a live-data engine case raised by ListingIdentity::recheckTick (sync-app/lib/ListingIdentity.php:609), not a code change; the same run shows the list counts moving 156\u2192155\u2192154. So no page code is at fault and there is nothing for a site file scope. The only fix is a refinement of the check (tools/page-audit/beforeafter.mjs:618-645, treat the dashboard's engine-alert records as moving data), which under CLAUDE.md R5 needs a Launch Checklist item or live harm it blocks, and no decision in decisions/ sets it. Who decides: the Tier 4 executive owning the release check (IT Manager lane) \u2014 either ticket a beforeafter.mjs refinement with its R5 link, or close this as live data noise. Not opened as Work.",
+    "role": ""
+   },
+   "n": 16155,
+   "at": "2026-12-17T12:18:49Z"
   }
  ],
- "last_n": 16076
+ "last_n": 16155
 }
