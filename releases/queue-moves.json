@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 49947297846, plan 000)",
    "id": 166,
-   "goal": "A new visitor who finishes the four sign-up questions is always taken on, to their dashboard (or Sign in), never left at a dead end",
-   "n": 14163,
-   "at": "2026-12-17T01:11:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49947297846, plan 000)",
-   "id": 166,
    "done_when": "Paths check J01 on sign-up (tools/page-audit/paths.mjs) shows the sign-up path ending with the dashboard (/user/dashboard.php) or Sign in (/login.php), no dead end; the last step of /verify-email.php shows a Go to your dashboard or Sign in link after Continue or Skip on the fourth question",
    "n": 14164,
    "at": "2026-12-17T01:11:42Z"
@@ -9226,7 +9219,18 @@
    },
    "n": 15075,
    "at": "2026-12-17T07:11:40Z"
+  },
+  {
+   "session": "PM task call (1010-261217070803)",
+   "id": 1010,
+   "record": {
+    "kind": "result",
+    "body": "Code part: pass. tools/batch-tests/test_queue_new_goal.py ran 4 of 4 OK here; queue.py:159-163 lets a PM task call's own ticket pass the 'isn't open' check, other tickets/sessions still refused. Live part: not shown. live-read/ticket.json has no releases and no sandbox check; live-read/queue.json and the page texts have no thread of a ticket made a minute earlier with a first task call's start/result/end (no 'isn't open' refusal text seen either, but no such case present). Needs the next task call on a brand-new ticket.",
+    "role": "PM task call"
+   },
+   "n": 15076,
+   "at": "2026-12-17T07:11:42Z"
   }
  ],
- "last_n": 15072
+ "last_n": 15076
 }
