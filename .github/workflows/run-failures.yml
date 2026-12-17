@@ -1,0 +1,59 @@
+name: Failed runs recorded
+# #2061 r2e (the CEO's brief, item 6): every failed GitHub workflow run is recorded on its ticket or for its lane, since Jason turned off
+# GitHub's failure emails: a run that failed, timed out or never started gets one result record (tools/pm-run/run_failure.py: the ticket its
+# run name names, e.g. "pm-task #43 …", else its lane's ticket) with its link, so the PM and the session manager see it on the queue.
+# One record per run attempt; the site's own events take it from there (a result on a ticket the PM owns is read like any other).
+on:
+  workflow_run:
+    workflows:
+      - Release check (before and after)
+      - Claude Code
+      - Gauge requests
+      - Outside heartbeat
+      - Lexicon demonyms
+      - Live read (build)
+      - PM run (the deciding PM)
+      - PM task call
+      - Queue ping
+      - Release ping
+      - Search probe
+      - Site audit
+      - Site checks (browser)
+      - Stray folders (read)
+    types: [completed]
+permissions: {}
+concurrency:
+  group: run-failures
+  cancel-in-progress: false
+jobs:
+  record:
+    if: contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write          # the record on its ticket (queue.py: a move on main)
+      actions: write           # queue-ping at once (R38)
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUEUE_AS: system · failed runs (#2061)
+      NAME: ${{ github.event.workflow_run.name }}
+      TITLE: ${{ github.event.workflow_run.display_title }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Record it on its ticket or for its lane
+        run: |
+          git config --global user.name "Failed runs"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          t=$(python3 tools/pm-run/run_failure.py where "$NAME" "$TITLE" "$BRANCH" | sed -n 's/^ticket=//p')
+          note=$(python3 tools/pm-run/run_failure.py note "$NAME" "$TITLE" "$CONCLUSION" "$RUN" "$URL" "$ATTEMPT")
+          # once per run attempt: a re-delivered event adds nothing
+          grep -q "run $RUN (attempt $ATTEMPT) ended" releases/queue-moves.json && exit 0
+          python3 tools/page-audit/queue.py record "$t" result --as "$QUEUE_AS" --note "$note" \
+            || python3 tools/page-audit/queue.py record 2061 result --as "$QUEUE_AS" --note "$note (its ticket #$t refused the record)"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true

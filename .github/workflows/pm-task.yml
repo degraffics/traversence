@@ -1,4 +1,6 @@
 name: PM task call
+# #2061 r2e: the run's name carries its ticket, so a failed run is recorded on it (run-failures.yml)
+run-name: 'pm-task #${{ github.event.client_payload.ticket }} ${{ github.event.client_payload.kind }} ${{ github.event.client_payload.call }}'
 # decisions/0182 §2.3–2.4 (release 2, move 923): the Project Manager calls a session for one task on one ticket.
 on:
   repository_dispatch:
