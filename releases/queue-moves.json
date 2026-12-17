@@ -3,17 +3,6 @@
   {
    "session": "PM task call (2037-261216154505)",
    "id": 2037,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/FlowMeasures.php",
-    "role": "PM task call"
-   },
-   "n": 13779,
-   "at": "2026-12-16T15:46:37Z"
-  },
-  {
-   "session": "PM task call (2037-261216154505)",
-   "id": 2037,
    "scope": "app/lib/FlowMeasures.php",
    "build_brief": "Cause (from #2030's history, handoffs/queue-cleanup-2030.md): its Confirm held while the clean move waited on the CEO's word, then ran 1058\u2192391 in bulk; that wait is Moving time in FlowMeasures::board, so the stage clock passed the 6.3 min measured norm (8.7 min) with no Delayed or Escalated condition open. Change: FlowMeasures::watch trips a stage only when over by its condition-free minutes AND no open held-gate/awaiting-ruling condition (reuse the existing 'Escalated: a held gate' trigger of 0183 \u00a77); FlowMeasures::board reports over='' for such a ticket and shows the hold as its cond. A bulk Confirm that is actually running stays watched. Record as a check (0183 \u00a78): the watch's trip text names the ticket's open hold when one exists. Test (apply session adds tools/guard-tests/test_flow_hold_not_slow.php): a Confirm span of 8.7 min with an open held-gate condition makes no trip; without it, the same span trips once. Follow-up: whether the CEO's wait should open the held-gate condition by code (separate ticket).",
    "n": 13780,
@@ -3972,7 +3961,18 @@
    },
    "n": 14178,
    "at": "2026-12-17T01:16:09Z"
+  },
+  {
+   "session": "PM task call (2033-261217011152)",
+   "id": 2033,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 2033-261217011152: failed \u00b7 release 602 live and Thresholds shows 109, but reopen items 1\u20134 (cap netted against the site's AI limit, range max 109, January figure, \"$50\" wording) are not in the live mirror, and continuous batch running is not shown. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T02:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49948414173",
+    "role": "PM task call"
+   },
+   "n": 14179,
+   "at": "2026-12-17T01:16:59Z"
   }
  ],
- "last_n": 14178
+ "last_n": 14179
 }
