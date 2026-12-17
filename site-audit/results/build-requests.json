@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T14:32:41.452Z",
+ "at": "2026-12-17T14:43:28.748Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -32,14 +32,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T14:00:24Z",
    "at_utc": "2026-12-10T08:26:57Z"
-  },
-  {
-   "id": 2067,
-   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T14:00:24Z",
-   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 86,
@@ -2433,12 +2425,12 @@
    "why": "Production access is granted, only SES_MODE=mock stops sending, Jason's call to switch",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 B.5 · decisions/0181 note (SES)",
    "owner": "system · Project Manager",
-   "release": "release-106-mail-ses-dmarc.zip",
+   "release": "ses-mode-dmarc-106.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The Service register's Amazon SES card shows SES_MODE and its current mode; tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.traversence.com; one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md); SES_MODE stays mock until Jason switches it live",
+   "done_when": "The Service register's Amazon SES card shows SES_MODE and its current mode; tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.traversence.com; one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md); SES_MODE stays mock until Jason switches it live\n\nStill to do (a partial delivery, pm-run 50077503863): DKIM tokens for mail-dns.sh and running applyDns to publish the quarantine records on live still need to happen",
    "session": "",
    "returned": "",
    "help": [
@@ -2449,7 +2441,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -2745,7 +2737,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "PM task call (139-261217143004)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -2928,9 +2920,11 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged); two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log; tests for Releases::agentGate/autoPublish pass N of N",
-   "session": "PM task call (149-261217143214)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 149-261217143214 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -4184,7 +4178,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "/admin/config/scheduler shows founder_mail_tick with its cron line present (10min, not */16) and last ran inside 10 minutes; its runs list every check, 'Nothing to send' when quiet; one real FounderMail message is logged sent to the Founder on live after the fix; the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
+   "done_when": "/admin/config/scheduler shows 'Email to the Founder'; founder_mail_tick_test passes; live: its cron line is present at 10min (not */16) and it last ran inside 10 minutes; live: its runs list every check, 'Nothing to send' when quiet; live: one real FounderMail message is logged sent to the Founder after the fix; live: the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
    "session": "",
    "returned": "",
    "help": [
@@ -4195,7 +4189,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9015,7 +9009,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "/admin/config/scheduler shows notify_release with its cron line present and its last start inside 10 minutes; joblate:notify_release on https://traversence.com/admin/config/control is clear; it is not raised again for 24 h on live and its alarm ticket closes by itself",
+   "done_when": "/admin/config/scheduler shows 'Quiet hours: held email'; notify_release_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:notify_release on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
    "session": "",
    "returned": "",
    "help": [
@@ -9123,7 +9117,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Scheduled tasks on live shows work_orders_tick with its cron line present and its last start inside its cadence; joblate:work_orders_tick on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
+   "done_when": "/admin/config/scheduler shows 'Work order reminders'; work_orders_tick_late_test passes; live: its cron line is present and its last start is inside its cadence; live: joblate:work_orders_tick on https://traversence.com/admin/config/control is clear; live: the alarm is not raised again for 24 h and its alarm ticket closes by itself",
    "session": "",
    "returned": "",
    "help": [
@@ -9927,13 +9921,13 @@
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
-   "session": "",
+   "session": "Session (session_01CXLi5jYuxNibaFXLN8BqnR)",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10557,14 +10551,14 @@
    "late": false
   },
   {
-   "id": 2107,
-   "at_utc": "2026-12-17T14:27:18Z",
+   "id": 2108,
+   "at_utc": "2026-12-17T14:43:00Z",
    "gauge": "area:releases",
    "build": "",
    "item": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
    "what": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
    "was": "task",
-   "why": "Verify call 2090-261217141639 on #2090 (https://github.com/degraffics/traversence/actions/runs/50073522370) read the live site twice and still couldn't judge: part 3's live text comparison couldn't be run here (the live read can't be started from this job); parts 1, 2 and 4 are shown true. (cost $0.18) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) · run: https://github.com/degraffics/tra.",
+   "why": "Verify call 139-261217143004 on #139 (https://github.com/degraffics/traversence/actions/runs/50076286233) read the live site twice and still couldn't judge: the kit page was read, but it shows no five rows or pass/fail without a test listing number, and the read didn't enter one. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) · run: https://github.com/degraffics/traversence. F",
    "source": "TaskCall #2067 r2j",
    "owner": "a staff member",
    "release": "",
@@ -10586,7 +10580,7 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2107 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2108 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -10625,11 +10619,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 15,
-    "new_since_last_audit": 15,
+    "total": 16,
+    "new_since_last_audit": 16,
     "trend": "new",
     "by": {
-     "TaskCall": 6,
+     "TaskCall": 7,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -10682,13 +10676,13 @@
     "label": "A task call couldn't read the live mirror",
     "step": "collect",
     "role": "release-qa-lead",
-    "total": 5,
+    "total": 6,
     "new_since_last_audit": 1,
     "trend": "up",
     "by": {
      "apply call": 1,
      "collect call": 3,
-     "TaskCall": 1
+     "TaskCall": 2
     },
     "logic": "TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once",
     "ticket": {
@@ -10915,7 +10909,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 135,
+   "TaskCall": 137,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11037,8 +11031,20 @@
    }
   ],
   "untyped": {
-   "count": 391,
+   "count": 393,
    "last_day": [
+    {
+     "record": 31671,
+     "ticket": 139,
+     "kind": "outcome",
+     "words": "Task call 139-261217143004: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
+    {
+     "record": 31652,
+     "ticket": 149,
+     "kind": "outcome",
+     "words": "Task call 149-261217143214: failed · not yet observable: waits on a week of live releases after release 696 (Live 2026-…"
+    },
     {
      "record": 31626,
      "ticket": 149,
@@ -11146,27 +11152,15 @@
      "ticket": 90,
      "kind": "outcome",
      "words": "Task call 90-261217133012: failed · the machinery: the live site could not be read for what this ticket's Done when nam…"
-    },
-    {
-     "record": 30688,
-     "ticket": 720,
-     "kind": "incident",
-     "words": "0182: PM task call (720-261217131935) · task #720 · 2026-12-17 13:38 UTC · its check failed or it gave no verdict: no e…"
-    },
-    {
-     "record": 30687,
-     "ticket": 720,
-     "kind": "outcome",
-     "words": "Task call 720-261217131935: failed · no execution file · run: https://github.com/degraffics/traversence/actions/runs/50…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (15): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (16): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
-   "mirror-unreadable (5): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
+   "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "session-rule (4): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -11188,10 +11182,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15560,
-   "escalation": 148,
+   "agent": 15571,
+   "escalation": 149,
    "substitution": 604,
-   "person": 2004,
+   "person": 2021,
    "governance": 186
   },
   "agent_share": 0.954,
@@ -11302,10 +11296,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2251,
-    "escalation": 39,
+    "agent": 2262,
+    "escalation": 40,
     "substitution": 62,
-    "person": 1366,
+    "person": 1383,
     "governance": 30
    }
   ],
@@ -11379,7 +11373,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 584,
+    "person": 592,
     "governance": 20
    },
    {
@@ -11416,10 +11410,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13423,
-    "escalation": 74,
+    "agent": 13431,
+    "escalation": 75,
     "substitution": 398,
-    "person": 706,
+    "person": 712,
     "governance": 99
    },
    {
@@ -11427,7 +11421,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 74,
-    "person": 261,
+    "person": 264,
     "governance": 25
    },
    {
@@ -11472,7 +11466,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11496,7 +11490,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 313,
+    "agent": 315,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12282,7 +12276,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 530,
+    "person": 538,
     "governance": 10
    },
    {
@@ -12315,10 +12309,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1626,
-    "escalation": 22,
+    "agent": 1634,
+    "escalation": 23,
     "substitution": 43,
-    "person": 372,
+    "person": 378,
     "governance": 12
    },
    {
@@ -12327,7 +12321,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 6,
-    "person": 181,
+    "person": 184,
     "governance": 3
    },
    {
@@ -12369,7 +12363,7 @@
    {
     "day": "2026-12-17",
     "role": "failed runs (#2061)",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12387,7 +12381,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 292,
+    "agent": 294,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
