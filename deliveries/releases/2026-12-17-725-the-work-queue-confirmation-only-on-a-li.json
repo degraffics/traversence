@@ -1,0 +1,39 @@
+{
+    "id": 725,
+    "title": "The Work queue: Confirmation only on a live release of a ticket's own, never on a record's words alone",
+    "why": "#735 r3. After release #704, the export of 2026-12-17 17:33 (and the table's own read at 17:34) showed 53 tickets stored at Building shown at Confirmation because a record of theirs said 'on main' or 'is live' (QueueTruth::stageTruth's 'lived' match), while nobody built them and no release of theirs was live. Now a ticket stored at Building with no live worker is shown at Confirmation only on a live release of its own (its named zip, or the newest Live release its release.json named: tv_cb_wq_ev's relt); otherwise in Planning, saying why. Built on Sync 6ce7e60, after #2067 r4b-2.",
+    "proposals": "",
+    "zip": "wq-true-735-3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/control-console.php": {
+            "sha": "3653f3b152830ac1c06f9e7a674fc22d5a7df0cfcd0c774dc219529e33531d10",
+            "size": 388247,
+            "live_was": "aad8f8c2850c390efad2c942fa796458d4e2771f737c8f88a27cf182f3b7b934"
+        },
+        "app/lib/QueueTruth.php": {
+            "sha": "9913ef9f695928e8083de529a732e444cede7e8cfbe5495509c819ea5abe795a",
+            "size": 52841,
+            "live_was": "9dae021b9a9743be1e533a95b4ec45c14c25c33a1662f15a4786602df729c352"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:21:20+00:00",
+            "by": 0,
+            "msg": "Uploaded wq-true-735-3.zip: 2 files."
+        }
+    ]
+}
