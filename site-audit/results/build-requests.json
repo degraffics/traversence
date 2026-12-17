@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T02:32:35.403Z",
+ "at": "2026-12-17T02:37:15.159Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -186,14 +186,6 @@
    "at_utc": "2026-12-16T14:18:33Z"
   },
   {
-   "id": 2061,
-   "what": "The deciding PM proven, functional and reliable (#2035's remaining work): (0) a ticket with several releases isn't pulled back to Confirmation by each earlier release's Live (GaugeTasks::advance), nor are #2033-style reopened tickets; (1) a rescue counter; (2) stall fixes: question routing, the 'already done' path straight to verify (and checked at plan), tools-only deliveries landing on main, the",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-17T01:59:56Z"
-  },
-  {
    "id": 86,
    "what": "Get Local's filter at around 10,000 rows (C.7)",
    "owner": "system · Project Manager",
@@ -280,14 +272,6 @@
    "tier": 4,
    "offered_utc": "2026-12-17T01:15:03Z",
    "at_utc": "2026-12-10T08:26:43Z"
-  },
-  {
-   "id": 722,
-   "what": "A release that touches no page goes live on its code tests; a page release is looked at on its own pages only",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-17T01:15:03Z",
-   "at_utc": "2026-12-10T08:26:45Z"
   },
   {
    "id": 746,
@@ -6229,16 +6213,16 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #150.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "wq722-pageless.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12426,18 +12410,18 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "wq2061-r1.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
    "returned": "",
    "help": [
     "Help request: task call 2061-261217022314 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13046,10 +13030,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13402,
+   "agent": 13404,
    "escalation": 117,
    "substitution": 542,
-   "person": 775,
+   "person": 781,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13160,10 +13144,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 93,
+    "agent": 95,
     "escalation": 8,
     "substitution": 0,
-    "person": 137,
+    "person": 143,
     "governance": 8
    }
   ],
@@ -13181,7 +13165,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 92,
+    "person": 94,
     "governance": 21
    },
    {
@@ -13229,7 +13213,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 104,
+    "person": 105,
     "governance": 16
    },
    {
@@ -13266,7 +13250,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11849,
+    "agent": 11851,
     "escalation": 52,
     "substitution": 355,
     "person": 386,
@@ -13277,7 +13261,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 91,
+    "person": 93,
     "governance": 24
    },
    {
@@ -13301,7 +13285,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 20,
-    "person": 48,
+    "person": 49,
     "governance": 3
    },
    {
@@ -14063,7 +14047,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 13,
+    "person": 15,
     "governance": 0
    },
    {
@@ -14090,7 +14074,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 50,
+    "person": 51,
     "governance": 6
    },
    {
@@ -14114,7 +14098,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 52,
+    "agent": 54,
     "escalation": 0,
     "substitution": 0,
     "person": 52,
@@ -14126,7 +14110,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 11,
+    "person": 13,
     "governance": 2
    },
    {
@@ -14144,7 +14128,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
     "governance": 0
    },
    {
