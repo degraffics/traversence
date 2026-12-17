@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:47:49.422Z",
+ "at": "2026-12-17T08:49:10.311Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1163,7 +1163,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
-   "session": "",
+   "session": "PM task call (3-261217084906)",
    "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (3-261217073317) was silent on it.",
    "help": [],
    "lane": "",
@@ -1720,7 +1720,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (28-261217084422)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -4376,39 +4376,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T08:45:03Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 273,
-   "at_utc": "2026-12-03T20:50:17Z",
-   "gauge": "area:gate-release",
-   "build": "",
-   "item": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
-   "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
-   "was": "task",
-   "why": "Incident follow-up (Jason ~20:50 UTC: 'This was a violation in accuracy'; the CEO read 0180's role table as current and missed G1). R0 system-knowledge fix: an inline marker so no reader takes the table as current. Tier 1 wording; no rule changes (G1 is Jason's Tier 5 ruling of 2026-12-02).",
-   "source": "0180 G1 note (2026-12-03); CLAUDE.md R0, R20 (Tiers 1-2 publish alone)",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Task #273: Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)\nWhy: Incident follow-up (Jason ~20:50 UTC: 'This was a violation in accuracy'; the CEO read 0180's role table as current and missed G1). R0 system-knowledge fix: an inline marker so no reader takes the table as current. Tier 1 wording; no rule changes (G1 is Jason's Tier 5 ruling of 2026-12-02). (source: 0180 G1 note (2026-12-03); CLAUDE.md R0, R20 (Tiers 1-2 publish alone))\nGoal: Stop a live harm: a reader taking 0180's 32-role appendix as current (the CEO did, 2026-12-03) when V12's 36 roles are the roster of record; R0 system-knowledge fix, Tier 1 wording, no rule change (0180 G1 note, 2026-12-03; R5 live harm)\nDone when: decisions/0180.md's appendix heading 'The 32 roles mapped to today's roster' carries an inline note marking it superseded by G1 (V12) and pointing to the V12 roster map (present at line 194); nothing else in 0180 changes.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (273-261217084349)",
-   "returned": "",
-   "help": [
-    "Help request: task call 273-261211184727 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T07:15:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12110,6 +12077,35 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2073,
+   "at_utc": "2026-12-17T08:48:06Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a runaway loop of approve calls",
+   "what": "Guard rail: a runaway loop of approve calls",
+   "was": "task",
+   "why": "Tripped on #260: a runaway loop: 6 approve calls on it at building with no stage move (the most is 6: twice its kind's measured 1, and at least guard_loop_calls 6). Only that ticket is paused; nothing else stops (decisions/0183 §5). One ticket for the cause: a later trip of the same kind is said here, never opened again (#2031). Find the cause and resolve it within the ticket's terms (rework, or \"",
+   "source": "The system: a guard rail (cause:a-runaway-loop-of-approve-calls, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12683,10 +12679,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14121,
+   "agent": 14130,
    "escalation": 122,
    "substitution": 551,
-   "person": 1305,
+   "person": 1308,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -12797,10 +12793,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 812,
+    "agent": 821,
     "escalation": 13,
     "substitution": 9,
-    "person": 667,
+    "person": 670,
     "governance": 15
    }
   ],
@@ -12874,12 +12870,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 310,
+    "person": 311,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 948,
+    "agent": 950,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12911,10 +12907,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12387,
+    "agent": 12392,
     "escalation": 54,
     "substitution": 363,
-    "person": 539,
+    "person": 540,
     "governance": 92
    },
    {
@@ -12938,7 +12934,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 51,
+    "person": 52,
     "governance": 8
    },
    {
@@ -12967,7 +12963,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12983,7 +12979,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 179,
+    "agent": 180,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13769,13 +13765,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 256,
+    "person": 257,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 29,
+    "agent": 31,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13793,10 +13789,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 590,
+    "agent": 595,
     "escalation": 2,
     "substitution": 8,
-    "person": 205,
+    "person": 206,
     "governance": 5
    },
    {
@@ -13814,7 +13810,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 34,
+    "person": 35,
     "governance": 0
    },
    {
@@ -13847,7 +13843,7 @@
    {
     "day": "2026-12-17",
     "role": "failed runs (#2061)",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13856,7 +13852,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 158,
+    "agent": 159,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
