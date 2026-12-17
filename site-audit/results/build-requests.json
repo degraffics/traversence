@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:31:29.259Z",
+ "at": "2026-12-17T12:44:01.462Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6748,7 +6748,7 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Answer to the draft's question: fromUpload keeps the release's old copy: for app/ui/faq.md it writes the live text it sees to releases/<id>/base/app/ui/faq.md beside the sha it already stores as live_was (a few lines in its file loop, 'base' dir made like 'new'); mergeFaq's old copy is that file; no base file (older releases) means the merge falls back to live's text as old (no both-sides edit detection, removed-heading check still runs). Releases.php::mergeFaq (new, beside movedOnLive; helper faqEntries splits by '### ' heading): three-way merge: release-added/edited entries applied onto live, entries live added are kept; RuntimeException naming the heading when the release removes a heading, edits one live removed, or both sides edited it differently (anchors, 0057). movedOnLive and publish's l.1487 check skip app/ui/faq.md (merged, not blocked). goLive: before the old-copy loop, if the release carries faq.md, merge live+base+new into releases/<id>/merged/app/ui/faq.md, copy from that, and set the file's sha to the merged sha so ReleaseWatch::compare matches live bytes. ReleaseKind::faq already keeps every old heading; no change, no faq.md edit. Rebuild of withdrawn #372 (deliveries/releases-parallel.json) is the apply session's build on the live Releases.php. Test the apply session adds: tools/releases-parallel-tests/faq_merge.php (two releases adding different entries merge; same-heading conflict, removed heading and missing base refuse or fall back as said). Follow-up: none.",
-   "done_when": "A fixed build of release #372 (releases-parallel) is live, synced and byte-checked. Two releases that both add faq.md entries publish without waiting on each other (their entries merged into faq.md at publish).",
+   "done_when": "Up to N (=3) PM delivery runs go at once (pm-run.yml shows 3 in progress after a kick), no two holding one ticket or scope file (releases/pm-locks.json on main, tools/pm-run/lock.py); N falls to 1 by itself on a write collision or two run failures in an hour, recorded on #2035 and #752, and returns after 2 clean hours; release parallel-pm-752.zip (DecidingPm) Live and byte-checked. The earlier faq.md merge is moot: since #2035 r3d each FAQ entry is its own file (checkout.SHARED).",
    "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
    "returned": "",
    "help": [],
@@ -11901,7 +11901,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "deciding_pm_r2e-test passes (a repeated or watched-condition ticket names its event; Releases::take keeps a boolean 'more' and send.py refuses a 'more' the site would drop; N of N); deciding_pm_r3-test passes (a change to a ticket kicks the PM; the 5W row is written by one writer; N of N); deciding_pm_r4-test passes (the ticket shows result vs time; N of N); deciding_pm_r5-test passes (the audit path; N of N); each part shown on live by its own check after publish (decisions/0182, 0183 §5)",
+   "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
    "session": "Session (session_01CXLi5jhmGS9qDHJjMYGNqX)",
    "returned": "",
    "help": [],
@@ -12350,7 +12350,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "",
+   "session": "Session (session_01CXLi5i3FytbJxJdyYcMG4u)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12366,6 +12366,36 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2090 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2091,
+   "at_utc": "2026-12-17T12:42:05Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's deliver run (asked at 12:37 UTC: the outcome of pm-run 50053521885) ended and the same work waits, unchanged: #4, #15, #16, #19, #85, #86, #137, #138, #169, #171, #188, #189, #191, #214, #218, #260, #265, #603, #618, #667 and 102 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -12943,11 +12973,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14503,
+   "agent": 14515,
    "escalation": 125,
-   "substitution": 560,
-   "person": 1720,
-   "governance": 175
+   "substitution": 561,
+   "person": 1739,
+   "governance": 176
   },
   "agent_share": 0.955,
   "days": [
@@ -13057,11 +13087,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1194,
+    "agent": 1206,
     "escalation": 16,
-    "substitution": 18,
-    "person": 1082,
-    "governance": 19
+    "substitution": 19,
+    "person": 1101,
+    "governance": 20
    }
   ],
   "roles": [
@@ -13134,7 +13164,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 22,
-    "person": 490,
+    "person": 502,
     "governance": 18
    },
    {
@@ -13171,18 +13201,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12678,
+    "agent": 12687,
     "escalation": 55,
     "substitution": 368,
-    "person": 629,
-    "governance": 93
+    "person": 633,
+    "governance": 94
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 23,
-    "substitution": 69,
-    "person": 232,
+    "substitution": 70,
+    "person": 235,
     "governance": 24
    },
    {
@@ -13227,7 +13257,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13243,7 +13273,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 249,
+    "agent": 251,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14029,7 +14059,7 @@
     "agent": 0,
     "escalation": 9,
     "substitution": 0,
-    "person": 436,
+    "person": 448,
     "governance": 8
    },
    {
@@ -14053,19 +14083,19 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 881,
+    "agent": 890,
     "escalation": 3,
     "substitution": 13,
-    "person": 295,
-    "governance": 6
+    "person": 299,
+    "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 4,
-    "substitution": 1,
-    "person": 152,
+    "substitution": 2,
+    "person": 155,
     "governance": 2
    },
    {
@@ -14107,7 +14137,7 @@
    {
     "day": "2026-12-17",
     "role": "failed runs (#2061)",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14116,7 +14146,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 228,
+    "agent": 230,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14133,6 +14163,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 752,
+    "at_utc": "2026-12-17T12:35:47Z",
+    "who": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 311,
     "at_utc": "2026-12-17T12:27:44Z",
@@ -14300,13 +14337,6 @@
     "who": "Builder (session_01CXLi5h7zhtBojY2UynbWkz)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 186,
-    "at_utc": "2026-12-16T21:13:49Z",
-    "who": "Builder (session_01CXLi5jCNh9MgPpuntKoJVo)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  }
