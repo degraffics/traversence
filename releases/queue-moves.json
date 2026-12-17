@@ -1,119 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (87-261217140005)",
-   "id": 87,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 16947,
-   "at": "2026-12-17T14:01:32Z"
-  },
-  {
-   "session": "PM task call (194-261217140009)",
-   "id": 194,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call: ADR check on #194 overdue verify",
-    "role": "PM task call"
-   },
-   "n": 16948,
-   "at": "2026-12-17T14:01:36Z"
-  },
-  {
-   "session": "PM task call (99-261217140007)",
-   "id": 99,
-   "record": {
-    "kind": "files",
-    "body": "read only: releases/queue-moves.json, research/ai-results/site-draft-99-r1/*",
-    "role": "PM task call"
-   },
-   "n": 16949,
-   "at": "2026-12-17T14:01:39Z"
-  },
-  {
-   "session": "PM task call (99-261217140007)",
-   "id": 99,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: route, don't replan; same as moves 16466 and 16700s. ADR check: the rings build is live (guides-rings-99.zip, release #652, byte-checked; earlier #536), tools/guide-tests/test_guide_rings.py exists, and the batch draft (msgbatch_01Se7iCKDvWNDvxaG2A6E4BK, $0.088, research/ai-results/site-draft-99-r1) matches it (ringOrder, draftTick earliest-ring walk, min_listings skipped for rings 0-1, publishesItself unchanged, cap via aiOn; no new money number, R36). So no split, rescope or close, and not tier 5 (Jason 2026-12-10, #628 move 1990 (3): agents process any ticket under their role). Being overdue is not a defect: the Confirm verdict waits on the watched condition, the AI cap resetting (limit five_hour resets 2026-12-17T17:00Z), then the PM runs the Confirm check against the per-ring counts on admin/resource-guides.php, the 70 score gate and the month's spend <= $40. Route to the PM's Confirm check; do not re-take or replan.",
-    "role": "PM task call"
-   },
-   "n": 16950,
-   "at": "2026-12-17T14:01:41Z"
-  },
-  {
-   "session": "PM task call (685-261217140014)",
-   "id": 685,
-   "record": {
-    "kind": "start",
-    "body": "COO answer to #31307 begun",
-    "role": "PM task call"
-   },
-   "n": 16951,
-   "at": "2026-12-17T14:01:43Z"
-  },
-  {
-   "session": "PM task call (99-261217140007)",
-   "id": 99,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded: route to Confirm, watched condition named",
-    "role": "PM task call"
-   },
-   "n": 16952,
-   "at": "2026-12-17T14:01:45Z"
-  },
-  {
-   "session": "PM task call (99-261217140007)",
-   "id": 99,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 16953,
-   "at": "2026-12-17T14:01:47Z"
-  },
-  {
-   "session": "PM task call (264-261217140012)",
-   "id": 264,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call for overdue question #31294",
-    "role": "PM task call"
-   },
-   "n": 16954,
-   "at": "2026-12-17T14:01:51Z"
-  },
-  {
-   "session": "PM task call (194-261217140009)",
-   "id": 194,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set \u2014 same as the COO's answers to #30342 (13:34Z) and #30798 (13:48Z). #194 is not overdue at Confirm: the PM answer to #29399 (11:32Z, Tier 2) moved it back to Implementation because its Done when ('every gate reads it; every refusal names who can approve; a test per row') is unmet until approval-matrix-3 (claimed in check-out 0e75f1037) goes Live and is byte-checked; the Confirm expectation is stale. No replan, no split. Event it waits on: approval-matrix-3 Live (R10 release flow, byte-check). Matrix already approved by Jason (moves 78, 79; 0178/0179/0180/0181 notes of 2026-12-03), so no Tier 5. R5 link already set (money line; #628 move 1990 (3)). Real money keeps its person's check (R29, 0180 \u00a74.1).",
-    "role": "PM task call"
-   },
-   "n": 16955,
-   "at": "2026-12-17T14:01:54Z"
-  },
-  {
-   "session": "PM task call (194-261217140009)",
-   "id": 194,
-   "record": {
-    "kind": "end",
-    "body": "answered",
-    "role": "PM task call",
-    "cost_usd": 0.1
-   },
-   "n": 16956,
-   "at": "2026-12-17T14:01:57Z"
-  },
-  {
    "session": "PM task call (200-261217140010)",
    "id": 200,
    "record": {
@@ -12369,7 +12256,18 @@
    },
    "n": 18096,
    "at": "2026-12-17T20:01:32Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5k42g8UDaWzS3izP4g)",
+   "id": 2110,
+   "record": {
+    "kind": "release",
+    "body": "Release team-vet-standin-2110.zip in main (PR #2565, 08b9483): team_audit_tick's scoped stand-in team_vet_tick (Dispatcher::STAND_IN, askStandIn; TeamVet::standInLive/standInStaging/tally). A verify's ask is passed from live to staging's database; staging runs TeamVet::runAll only (30 s a run until none left); live records staging's tally as its run, which jobWait counts. Chain test tools/team-vet-tests/standin_2110.php: 7/7 fail on live, 35/35 pass on the build with the TaskCall patch. TaskCall::jobWait's one-line caller change (askScoped -> askStandIn) is under #2067 r6b's change claim (session_01CXLi5gZikdzkyPxQVyvXt4): a guarded patch was offered for it to fold in (handoffs/team-vet-standin-2110/taskcall-2110.patch). Recorded: team_settings vet:* reach live only at a Publish of staging (staging-tables.php:45, class records); no faster path is set, so none was added (R3). Hand-off: handoffs/team-vet-standin-2110.md.",
+    "role": ""
+   },
+   "n": 18097,
+   "at": "2026-12-17T20:02:00Z"
   }
  ],
- "last_n": 18095
+ "last_n": 18097
 }
