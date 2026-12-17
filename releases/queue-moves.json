@@ -13330,6 +13330,17 @@
    "note": "Jason's 12:50 screenshot: panel not true",
    "n": 16282,
    "at": "2026-12-17T12:50:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hMES5sTiuFfcG1SnL)",
+   "id": 735,
+   "record": {
+    "kind": "start",
+    "body": "Builder on Jason's 12:50 screenshot: four untrue numbers on the Work queue panel. Found: (1) the panel's stages come from tv_cb_wq_sections (QueueTruth::stageTruth), the export (GaugeTasks::report) writes the stored stage; stageTruth counts a PM delivery plan with no end, of any age, as Building. (2) Rescues::streak counts every session-named move on every ticket (355 such moves in the 24 h of releases/queue-moves.json), not a session's move on a PM-delivered ticket after its plan (DecidingPm::measures). (3) 'N of N on time' counts tickets with no due date as on time. (4) 'done this week' mixes verified, unverified and consolidated closes. Plan: one computation (the export carries the table's own section per ticket and its counts), Building only with a live worker, the rescue rule as measures, 'no expected time' counted, Done split.",
+    "role": "Builder"
+   },
+   "n": 16283,
+   "at": "2026-12-17T12:50:59Z"
   }
  ],
  "last_n": 16279
