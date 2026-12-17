@@ -6,37 +6,42 @@
     "zip": "listing-open-now-170.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 10:58:01",
     "staged_at": "2026-12-17 10:58:02",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 11:01:31",
+    "live_at": "2026-12-17 11:01:31",
     "files": {
         "website/listing/view.php": {
             "sha": "b5a22d5e1629506c18ded3802143f6be192a7f3117159db659f36c17efb59db5",
             "size": 69049,
-            "live_was": "d00b6b15c7549fd94e53dd264455c82421efee539f82922c9164115b4e62552f"
+            "live_was": "d00b6b15c7549fd94e53dd264455c82421efee539f82922c9164115b4e62552f",
+            "existed": true,
+            "old_sha": "d00b6b15c7549fd94e53dd264455c82421efee539f82922c9164115b4e62552f"
         },
         "app/ui/faq/020-exploring-places/0510-does-a-listing-page-say-if-it-is-open-now.md": {
             "sha": "ca6589fe71310200a4d84265ed22f5797bd303e870b2ddcaac58c77444fe25b6",
             "size": 325,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Hours.php": {
             "sha": "e76506f8d737305e98a1404d87b775ee19453ebbea06a320fb172d00cfa7c763",
             "size": 8573,
-            "live_was": "fc33c983aa7a008afd0d0f1411cac946853a9b0983108b2bb23e2a6bb20ad985"
+            "live_was": "fc33c983aa7a008afd0d0f1411cac946853a9b0983108b2bb23e2a6bb20ad985",
+            "existed": true,
+            "old_sha": "fc33c983aa7a008afd0d0f1411cac946853a9b0983108b2bb23e2a6bb20ad985"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T10:58:02+00:00",
+        "where": "live",
+        "at": "2026-12-17T11:01:34+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,31 @@
             "at": "2026-12-17T10:58:02+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T10:58:04+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T11:01:31+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (60 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T11:01:31+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T11:01:31+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T11:01:34+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
