@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:30:52.920Z",
+ "at": "2026-12-17T04:32:45.240Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2837,7 +2837,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
-   "session": "",
+   "session": "PM task call (99-261217043122)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -7125,10 +7125,10 @@
    "owner": "system · Project Manager",
    "release": "auth-throttle-755.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
-   "session": "PM task call (755-261217043003)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -12688,8 +12688,20 @@
    }
   ],
   "untyped": {
-   "count": 221,
+   "count": 223,
    "last_day": [
+    {
+     "record": 27701,
+     "ticket": 2031,
+     "kind": "incident",
+     "words": "0182: PM task call (2031-261217042533) · task #2031 · 2026-12-17 04:31 UTC · its check failed or it gave no verdict: te…"
+    },
+    {
+     "record": 27700,
+     "ticket": 2031,
+     "kind": "outcome",
+     "words": "Task call 2031-261217042533: failed · tests pass (34/34, 30 spawn sites), but the 24 h live check is not shown: no #203…"
+    },
     {
      "record": 27688,
      "ticket": 2031,
@@ -12797,18 +12809,6 @@
      "ticket": 719,
      "kind": "incident",
      "words": "0182: ticket #719 · task #719 · 2026-12-17 04:15 UTC · No activity for 12.3 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 27588,
-     "ticket": 707,
-     "kind": "incident",
-     "words": "0182: ticket #707 · task #707 · 2026-12-17 04:15 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 27587,
-     "ticket": 731,
-     "kind": "incident",
-     "words": "0182: ticket #731 · task #731 · 2026-12-17 04:15 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12838,11 +12838,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13639,
+   "agent": 13650,
    "escalation": 117,
    "substitution": 543,
-   "person": 1024,
-   "governance": 166
+   "person": 1026,
+   "governance": 168
   },
   "agent_share": 0.954,
   "days": [
@@ -12952,11 +12952,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 330,
+    "agent": 341,
     "escalation": 8,
     "substitution": 1,
-    "person": 386,
-    "governance": 10
+    "person": 388,
+    "governance": 12
    }
   ],
   "roles": [
@@ -12973,7 +12973,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 117,
+    "person": 118,
     "governance": 21
    },
    {
@@ -13029,12 +13029,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 200,
+    "person": 201,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 927,
+    "agent": 929,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13066,11 +13066,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12017,
+    "agent": 12025,
     "escalation": 52,
     "substitution": 356,
     "person": 471,
-    "governance": 88
+    "governance": 90
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -13130,7 +13130,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 104,
+    "agent": 105,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13871,7 +13871,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 38,
+    "person": 39,
     "governance": 0
    },
    {
@@ -13916,13 +13916,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 146,
+    "person": 147,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 8,
+    "agent": 10,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13940,11 +13940,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 220,
+    "agent": 228,
     "escalation": 0,
     "substitution": 1,
     "person": 137,
-    "governance": 1
+    "governance": 3
    },
    {
     "day": "2026-12-17",
@@ -13994,7 +13994,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 83,
+    "agent": 84,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
