@@ -13,6 +13,9 @@ because main moved meanwhile, and nothing reached releases/inbox until the CEO m
 - a zip send.py wrote that nobody committed (only in the job's working tree) is committed with its delivery record on
   claude/<zip stem>, made from main, and landed the same way (#1032, help plan G33), with the new or changed tests under
   tools/*-tests/ the session left beside it, so the staging look finds the test its Done when names (#2067 r2h);
+- a zip whose ticket's Done when ("<name>-test passes", a tools/…-tests/ path) or release.json names a test that the commit being
+  landed doesn't hold is refused, naming the test: the refusal is the builder's result ("not landed on main: …"), never a
+  withdrawal on staging (#2067 r2i; #677, #678);
 - "Landed" only when main's history has releases/inbox/<zip> (the site deletes the zip from the inbox once it takes it, so
   the history, not the folder, is the proof). Otherwise "Refused: <why>". Exit 0 landed, 1 refused.
 
@@ -217,6 +220,55 @@ def sent_tests(cwd, remote='origin'):
     return out, ('the tests %s changed on main too since the call began' % ', '.join(clash) if clash else '')
 
 
+REQUESTS = 'site-audit/results/build-requests.json'
+
+
+def _show(ref, path, cwd, text=True):
+    r = subprocess.run(['git', 'show', '%s:%s' % (ref, path)], cwd=cwd, capture_output=True)
+    if r.returncode:
+        return None
+    return r.stdout.decode('utf-8', 'replace') if text else r.stdout
+
+
+def ticket_done_when(ticket, ref, cwd, remote='origin'):
+    """The ticket's Done when from the site's list on main (build-requests.json, #2067 r2f), else the landing ref's copy."""
+    try:
+        n = int(str(ticket).lstrip('#'))
+    except (TypeError, ValueError):
+        return ''
+    for r in ('%s/main' % remote, ref):
+        try:
+            d = json.loads(_show(r, REQUESTS, cwd) or '{}')
+        except ValueError:
+            continue
+        for q in d.get('requests', []) or []:
+            if int(q.get('id') or 0) == n:
+                return str(q.get('done_when') or '')
+    return ''
+
+
+def test_gate(zipname, ref, cwd, remote='origin'):
+    """#2067 r2i: '' when every test the release's checks will run is in the commit being landed (ref); else why, naming each.
+    The tests come from the ticket's Done when ("<name>-test passes", or a tools/…-tests/ path) and release.json's "done_when"
+    tests. #677 (#614) and #678 (#193) were landed without theirs and withdrew on staging with "no such test in the repo";
+    this refusal is the builder's result instead (pm-run: "not landed on main: …", so triage re-takes it with this why)."""
+    raw = _show(ref, INBOX + zipname, cwd, text=False)
+    if raw is None:
+        return ''
+    import io, zipfile
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            rel = json.loads(z.read('release.json').decode('utf-8', 'replace')) if 'release.json' in z.namelist() else {}
+    except (zipfile.BadZipFile, ValueError, KeyError):
+        return ''
+    sys.path.insert(0, os.path.join(HERE, '..', 'page-audit'))
+    import donewhen
+    dw = ticket_done_when(rel.get('team_ticket') or rel.get('ticket'), ref, cwd, remote)
+    files = set(git('ls-tree', '-r', '--name-only', ref, '--', 'tools', cwd=cwd, check=False).split('\n')) - {''}
+    miss = donewhen.missing_tests(dw, rel, files)
+    return donewhen.missing_why(miss) if miss else ''
+
+
 def commit_sent(zipname, cwd, remote='origin'):
     """#1032 (help plan G33): send.py wrote releases/inbox/<zip> and its delivery record into the job's working tree, but the call
     committed nothing (call 711-261210221708: 'Refused: no open PR and no committed branch carries …'). Commits them on
@@ -274,6 +326,9 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
                 return False, why
         if not b:
             return False, 'no open PR, no committed branch and no file in the working tree carries %s%s' % (INBOX, zipname)
+        why = test_gate(zipname, b, cwd, remote)   # #2067 r2i: never landed without the tests its checks name
+        if why:
+            return False, 'the branch %s %s' % (b, why)
         git('fetch', '-q', remote, 'main', cwd=cwd)
         tip = git('rev-parse', b, cwd=cwd); base = git('merge-base', remote + '/main', tip, cwd=cwd)
         if stale_workflows(base, tip, cwd, remote):   # #2067: never push main's older workflow files back (the App is refused)
@@ -289,6 +344,11 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
         if not ok:
             return direct(b, zipname, gh, cwd, remote, 'the PR for branch %s could not be opened (%s)' % (b, str(pr.get('message', ''))[:120]))
     n, branch, why = pr['number'], pr['head']['ref'], ''
+    git('fetch', '-q', remote, '+refs/heads/%s:refs/remotes/%s/%s' % (branch, remote, branch), cwd=cwd, check=False)
+    if git('rev-parse', '-q', '--verify', '%s/%s' % (remote, branch), cwd=cwd, check=False):
+        why = test_gate(zipname, '%s/%s' % (remote, branch), cwd, remote)   # #2067 r2i: the PR's commit holds its named tests
+        if why:
+            return False, 'PR #%d (%s) %s' % (n, branch, why)
     for _ in range(TRIES):
         cur = gh.pr(n)
         if cur.get('state') == 'closed' and not cur.get('merged'):
@@ -531,7 +591,8 @@ def main(argv=None):
     except (RuntimeError, subprocess.CalledProcessError) as e:
         ok, line = False, str(e)[:300]
     print(('Landed: ' if ok else 'Refused: ') + line)
-    out(zip=z, landed='yes' if ok else '', why=line)
+    # #2067 r2i: a refused zip is said on the builder's result ("not landed on main: …"), so triage re-takes it with the why
+    out(zip=z, landed='yes' if ok else '', why=line, line='' if ok else 'not landed on main: ' + line)
     return 0 if ok else 1
 
 

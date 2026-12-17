@@ -378,3 +378,60 @@ def test_a_self_withdrawn_pm_release_is_retaken_with_its_findings_2061_r2d():
     assert st == 'again' and 'g99.zip (release #638) was withdrawn by its checks' in why and '#b45309' in why and '"replaces": ["g99.zip"]' in why
     assert T.delivery({'id': 99, 'history': [P, R, W, P]}) == ('delivered', 'its delivery is under way'), 'the re-take is the new delivery'
     assert T.delivery({'id': 99, 'history': [P, R]})[0] == 'delivered'
+
+
+def test_twice_withdrawn_on_staging_goes_to_the_pm_replan_2067_r2i():
+    """#2067 r2i (decisions/0183 §5; the senior CEO's steer, 2026-12-17 11:41): two self-withdrawals in a row, any cause, and the
+    ticket is not re-taken a third time: its PM decides split, rescope or close in a plan step."""
+    P = 'Task #614 · PM decision: PM delivery (#2035): pm-run 1 delivers it now'
+    R = 'Task #614 · B result: PM delivery run 1: done · founder-mail-pace-614.zip · cost $0.40'
+    W1 = ('Task #614 · system decision: Release withdrawn: its release founder-mail-pace-614.zip (release #677) was withdrawn: Withdrawn by '
+          'itself: its Done when isn\'t met on staging: critical-lines.php fails (no such test in the repo). Back at Building.')
+    W2 = W1.replace('#677', '#681').replace('614.zip', '614-2.zip')
+    st, why = T.delivery({'id': 614, 'history': [P, R, W1]})
+    assert st == 'again' and 'no such test in the repo' in why, 'a Done-when withdrawal is a self-withdrawal too: one re-take'
+    st, why = T.delivery({'id': 614, 'history': [P, R, W1, P, R, W2]})
+    assert st == 'replan' and '2 times in a row' in why and 'release #681' in why and 'split, rescope or close' in why
+    assert T.RETAKE_MAX_WITHDRAWN == 2
+    # not consecutive: a delivery between that ended otherwise
+    F = 'Task #614 · B result: PM delivery run 2: failed · the call ended with no RESULT line'
+    assert T.withdrawn_in_a_row([P, R, W1, P, F, P, R, W2]) == 1
+    assert T.delivery({'id': 614, 'history': [P, R, W1, P, F, P, R, W2]})[0] != 'replan', 'RETAKE_MAX (3 deliveries) still holds it with the PM'
+    # the PM's choice
+    C = lambda c: 'Task #614 · PM decision: %s%s — the cron check needs live data' % (T.REPLAN, c)
+    assert T.delivery({'id': 614, 'history': [P, R, W1, P, R, W2, C('split')]}) == ('delivered', 'its PM chose split after 2 withdrawals on staging')
+    assert T.delivery({'id': 614, 'history': [P, R, W1, P, R, W2, C('close')]})[0] == 'delivered'
+    assert T.delivery({'id': 614, 'history': [P, R, W1, P, R, W2, C('rescope')]}) == ('', ''), 'a rescope starts its deliveries afresh'
+    assert T.delivery({'id': 614, 'history': [P, R, W1, P, R, W2, C('rescope'), P, R, W1]})[0] == 'again'
+    assert T.delivery({'id': 614, 'history': [P, R, W1, P, R, W2, C('rescope'), P, R, W1, P, R, W2]})[0] == 'replan'
+
+
+def test_replan_is_a_plan_step_routed_to_an_agent_2067_r2i(tmp_path):
+    import json
+    P = 'Task #614 · PM decision: PM delivery (#2035): pm-run 1 delivers it now'
+    W = ('Task #614 · system decision: Release withdrawn: its release a.zip (release #677) was withdrawn: Withdrawn by itself: its checks on '
+         'staging failed (x). Back at Building.')
+    t = {'id': 614, 'title': 'Founder mail pace', 'done_when': 'critical-lines-test passes', 'in_scope': 'app/lib/Scheduler.php', 'goal': 'g',
+         'history': [P, W, P, W]}
+    done = tmp_path / 'done'; (done / 'run-1').mkdir(parents=True)
+    (done / 'run-1' / 'verdicts.json').write_text(json.dumps({'tickets': [{'id': 614, 'verdict': 'do', 'scope': 'ok', 'done_when': 'ok', 'group': 'mail'}]}))
+    plans, acts = [], []
+    gs, sk = T.do_groups({'tickets': [t]}, str(done), most=0, plans=plans, acts=acts)
+    assert gs == [] and sk.get('withdrawn twice: its PM replans') == 1
+    pg = T.plan_groups(plans, 0)
+    assert len(pg) == 1 and pg[0]['replan'] is True and pg[0]['tickets'][0]['replan']
+    b = T.plan_brief(pg[0], '9')
+    assert 'replan step (#2067 r2i)' in b and T.REPLAN + 'split' in b and T.REPLAN + 'rescope' in b and T.REPLAN + 'close' in b and '0183 §5' in b
+    # two replan routes with no choice: one escalation, never a third
+    R = 'Task #614 · PM decision: PM plan (#2035): route: agent, because x'
+    t2 = dict(t, history=[P, W, P, W, R, R]); acts = []
+    gs, sk = T.do_groups({'tickets': [t2]}, str(done), most=0, plans=[], acts=acts)
+    assert sk.get('its replan ended twice with no choice: the PM asks') == 1 and acts and acts[0]['kind'] == 'question'
+
+
+def test_a_zip_refused_at_landing_is_retaken_with_why_2067_r2i():
+    P = 'Task #193 · PM decision: PM delivery (#2035): pm-run 1 delivers it now'
+    R = ('Task #193 · B result: PM delivery run 1: done · build193.zip · not landed on main: the branch claude/build193 it names '
+         'tree-ruling-test (tree-ruling-test passes), which is not in the commit being landed')
+    st, why = T.delivery({'id': 193, 'history': [P, R]})
+    assert st == 'again' and why.startswith('its release was refused at landing') and 'tree-ruling-test' in why

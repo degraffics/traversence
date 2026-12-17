@@ -217,6 +217,71 @@ class Land(unittest.TestCase):
         ok, line = land.land('v21.zip', gh, self.job)
         self.assertFalse(ok); self.assertIn('tools/team-tests/old.php changed on main too', line)
 
+    def zipped(self, cwd, name, rel):
+        """A real release zip with its release.json (test_gate reads the ticket and the named tests from it)."""
+        import io, json, zipfile
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, 'w') as z:
+            z.writestr('release.json', json.dumps(rel)); z.writestr('app/lib/X.php', '<?php\n')
+        p = os.path.join(cwd, 'releases/inbox/' + name); os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'wb').write(b.getvalue())
+
+    def requests_on_main(self, rows):
+        import json
+        self.main_moves({land.REQUESTS: json.dumps({'requests': rows})})
+        sh(self.job, 'git', 'pull', '-q', 'origin', 'main')
+
+    def test_a_named_test_not_in_the_commit_is_refused_and_nothing_lands(self):
+        # #2067 r2i, release #677 (#614): release.json named tools/scheduler-tests/critical-lines.php; nobody wrote it into the commit
+        self.zipped(self.job, 'v21.zip', {'ticket': 614, 'done_when': [{'test': 'tools/scheduler-tests/critical-lines.php', 'what': 'cron line back'}]})
+        write(self.job, 'deliveries/v21.json', REC % ('v21.zip', '2026-12-10 16:31 UTC'))
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertFalse(ok); self.assertIn('tools/scheduler-tests/critical-lines.php (release.json)', line)
+        self.assertIn('not in the commit being landed', line); self.assertEqual(gh.opened, [])
+        self.assertEqual(land.on_main('v21.zip', self.job), '')
+
+    def test_the_tickets_named_test_beside_the_zip_lands_and_without_it_is_refused(self):
+        # the ticket's Done when says "<name>-test passes" (r2g's plan form): the commit must hold tools/<area>-tests/<name>.*
+        self.requests_on_main([{'id': 614, 'done_when': "/admin/config/scheduler shows 'founder_mail_tick'; critical-lines-test passes"}])
+        self.zipped(self.job, 'v21.zip', {'ticket': 614})
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertFalse(ok); self.assertIn('critical-lines-test (critical-lines-test passes)', line)
+        sh(self.job, 'git', 'checkout', '-q', 'main'); sh(self.job, 'git', 'branch', '-D', 'claude/v21')
+        write(self.job, 'tools/scheduler-tests/critical-lines.php', '<?php exit(0);\n')
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line)
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:tools/scheduler-tests/critical-lines.php'), '<?php exit(0);')
+
+    def test_a_pr_whose_commit_lacks_the_named_test_is_refused_unmerged(self):
+        self.requests_on_main([{'id': 193, 'done_when': 'tree-ruling-test passes'}])
+        sh(self.job, 'git', 'checkout', '-q', '-b', 'claude/task-21')
+        self.zipped(self.job, 'v21.zip', {'ticket': 193}); commit(self.job, 'send v21.zip')
+        sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        gh = FakeGH(self.origin, 'claude/task-21')
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertFalse(ok); self.assertIn('PR #7', line); self.assertIn('tree-ruling-test', line); self.assertFalse(gh.merged)
+        write(self.job, 'tools/team-tests/tree-ruling.php', '<?php exit(0);\n'); commit(self.job, 'its test')
+        sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line)
+
+    def test_a_refused_zip_is_the_builders_result(self):
+        # pm-run appends LAND_LINE to the result: "not landed on main: …" re-takes it with the why (triage.delivery)
+        f = os.path.join(self.tmp, 'out.txt'); old = (land.land, land.GH, os.environ.get('GITHUB_OUTPUT'))
+        land.land = lambda z, gh: (False, 'the branch claude/v21 it names tools/x-tests/y.php (release.json), which is not in the commit being landed')
+        land.GH = lambda repo: None; os.environ['GITHUB_OUTPUT'] = f
+        try:
+            self.assertEqual(land.main(['v21.zip']), 1)
+        finally:
+            land.land, land.GH = old[0], old[1]
+            if old[2] is None:
+                os.environ.pop('GITHUB_OUTPUT', None)
+            else:
+                os.environ['GITHUB_OUTPUT'] = old[2]
+        self.assertIn('line=not landed on main: the branch claude/v21 it names tools/x-tests/y.php', open(f).read())
+
     def test_sent_never_committed_and_no_pr_allowed_is_pushed_to_main(self):
         write(self.job, 'releases/inbox/v21.zip', 'zip')
         write(self.job, 'deliveries/v21.json', REC % ('v21.zip', '2026-12-10 16:31 UTC'))
