@@ -14839,6 +14839,17 @@
    },
    "n": 18612,
    "at": "2026-12-17T22:43:30Z"
+  },
+  {
+   "session": "Builder (pm-run 50175276760, group 000)",
+   "id": 41,
+   "record": {
+    "kind": "question",
+    "body": "Not deliverable as one release: removing website/user/api/notices.php is a drop (zip check blocks it; --drops needs the Tier 4 executive's Prior Ruling Check on the ticket, citing the ADR the removal carries out) and decisions/0137 \u00a76 (line 445) names it as the Notices off-switch endpoint; nothing on the live mirror calls it (checked sync-storage, sync-app, sync-trvgo), but Notices::setPref/setDelivery are used by Notify.php. Needed: Tier 4 Prior Ruling Check (or a decision superseding 0137 \u00a76). The other items in item 6 (S3 bucket emptying + AWS key narrowing, .env leftovers, Default place row, merged GitHub branches, _moved_* drops, records requests, Wikimedia, 0164 \u00a77.1 OK) are Jason's or need his OK and have no tickets of their own yet: each needs its own Work-queue ticket for Done when to hold.",
+    "role": "Builder"
+   },
+   "n": 18613,
+   "at": "2026-12-17T22:44:06Z"
   }
  ],
  "last_n": 18374
