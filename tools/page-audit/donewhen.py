@@ -54,12 +54,85 @@ def sections(mirror):
                 names |= {p.group(1), p.group(2)}
             if ':' in label:
                 names.add(label.split(':', 1)[1])
+            if ' & ' in label:   # "Thresholds & gates" answers to "Thresholds" (#2067 r2j: #43's Done when)
+                names.add(label.split(' & ', 1)[0])
             for n in names:
                 n = n.strip().lower()
                 if len(n) >= 4:
                     out.setdefault(n, path)
         break
     return out
+
+
+OLD_PAGE = re.compile(r"'(/admin/[\w./-]+\.php)(?:[?#][^']*)?'")
+
+
+def old_pages(mirror):
+    """{old file name (lower, e.g. 'promotions.php'): /admin/<module>/<section>} from manifests.php's 'replaces' lists and
+    bridges (#2067 r2j: #139's Done when named its page "under promotions.php", which the admin serves as growth/promotions)."""
+    out = {}
+    for src in (os.path.join(mirror or '', 'sync-app', 'admin', 'manifests.php'), os.path.join(mirror or '', 'app', 'admin', 'manifests.php')):
+        if not mirror or not os.path.exists(src):
+            continue
+        text = open(src, encoding='utf-8', errors='replace').read()
+        mods = [(m.start(), m.group(1)) for m in MOD.finditer(text)]
+        for line in text.splitlines(True):
+            m = re.match(r"^\s*'([a-z0-9_-]+)' => \$[WBC]\(", line)
+            if not m:
+                continue
+            at = text.find(line)
+            mod = [k for a, k in mods if a < at]
+            if not mod:
+                continue
+            for old in OLD_PAGE.findall(line):
+                out.setdefault(os.path.basename(old).lower(), '/admin/%s/%s' % (mod[-1], m.group(1)))
+        break
+    return out
+
+
+def pages(text, secs=None, olds=None):
+    """#2067 r2j: every page the Done when names, for the verify's live read: [{page, who, sizes, shows: [...], what}], one per
+    page (its clauses' quoted words together). A page is a path ("/admin/config/control", "/listing/abc"; one with a "<"
+    placeholder can't be opened and is left out), an admin section by its label ("Service register", "Ledger": every label in
+    the clause, not only the longest), or an old admin file it replaced ("promotions.php"). Admin pages are read as the test
+    Executive (who 'executive'), every other page signed out ('public'); always at 1280 and 390 (cheap, and a Done when that
+    says "at 390" is then never unread)."""
+    secs = secs or {}
+    olds = olds or {}
+    out = {}
+    for c in clauses(text):
+        low = c.lower()
+        found = []
+        for m in PATH.finditer(c):
+            p = m.group(1)
+            if re.match(r'^/\d', p) or c[m.end():m.end() + 1] == '<' or re.search(r'/<', c[m.start():m.end() + 2]):
+                continue
+            if p.count('/') == 1 and not p.startswith(('/admin', '/listing', '/trvgo', '/account', '/business', '/member')) and '.' not in p and len(p) < 4:
+                continue
+            found.append(p.rstrip('/') or '/')
+        taken = []
+        for n in sorted(secs, key=len, reverse=True):
+            for m in re.finditer(r'(?<![\w-])' + re.escape(n) + r'(?![\w-])', low):
+                if any(a <= m.start() < b for a, b in taken):
+                    continue
+                taken.append((m.start(), m.end()))
+                found.append(secs[n])
+        for m in re.finditer(r'(?<![\w/-])([a-z][\w-]*\.php)\b', low):
+            if m.group(1) in olds:
+                found.append(olds[m.group(1)])
+        if not found:
+            continue
+        words = []
+        for it in parse(c, secs, known={}):
+            for ck in it['checks']:
+                if ck.get('shows') and ck['shows'] not in words:
+                    words.append(ck['shows'])
+        for p in found:
+            e = out.setdefault(p, {'page': p, 'who': 'executive' if p.startswith('/admin') else 'public', 'sizes': [1280, 390], 'shows': [], 'what': c[:300]})
+            for w in words:
+                if w not in e['shows']:
+                    e['shows'].append(w)
+    return list(out.values())[:12]
 
 
 def tests_known(docs=DOCS):
@@ -343,16 +416,32 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
         shutil.rmtree(root, ignore_errors=True)
 
 
+def done_when_of(brief):
+    """Pure (#2067 r2j): the Done when a task call's brief carries (TaskCall::briefFrom's "- Done when: …" line, or its
+    "· Done when: …" part), '' when none is written."""
+    m = re.search(r'(?:^|\n|· )-?\s*Done when: (.*?)(?: · (?:Scope|Brief|What holds it): |\n|$)', brief or '')
+    t = m.group(1).strip() if m else ''
+    return '' if t in ('none', 'none written') else t
+
+
 def main(argv):
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['parse', 'tests'])
+    ap.add_argument('cmd', choices=['parse', 'tests', 'pages'])
+    ap.add_argument('--brief', default='', help='pages: read the Done when from a task call\'s brief ("- Done when: …" line) when --text is empty')
     ap.add_argument('--text', default=os.environ.get('DONE_WHEN', ''))
     ap.add_argument('--mirror', default='')
     ap.add_argument('--zip', default='')
     ap.add_argument('--expected', default='')
     ap.add_argument('--out', default='')
     a = ap.parse_args(argv)
+    if a.cmd == 'pages':   # #2067 r2j: the pages a verify call's live read opens
+        text = a.text or done_when_of(a.brief)
+        res = {'done_when': text, 'pages': pages(text, sections(a.mirror), old_pages(a.mirror)) if text.strip() else []}
+        if a.out:
+            json.dump(res, open(a.out, 'w'), indent=1)
+        print(json.dumps(res, indent=1))
+        return 0
     if a.cmd == 'parse':
         print(json.dumps(parse(a.text, sections(a.mirror)), indent=1))
         return 0

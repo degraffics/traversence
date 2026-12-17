@@ -52,6 +52,7 @@ jobs:
       DB_HOST: 127.0.0.1
       DB_USERNAME: tv
       DB_PASSWORD: tv
+      DB_DATABASE: lv_main    # #2067 r2j: Database::connection() needs it (no .env here); a harness test sets its own (tvh)
     services:
       mariadb:
         # a verify call and an apply call start it (an empty image is no service). #1136 r6: an apply touching the pipeline is sent only once
@@ -88,6 +89,14 @@ jobs:
       # #628 (CEO, 2026-12-10: #21's verify, run 48598266078, never started: "staff sign-in TRV-0002 couldn't reach the site in 3 tries"):
       # the site not answering is the machinery's, retried here with waits; if it still can't be read, no session is called and the
       # outcome says so as the machinery's (outcome.py MACHINERY_SITE), never the ticket's failure.
+      # #2067 r2j (the CEO, 2026-12-17: half the day's failed verifies failed because the verifier couldn't look: #3, #43, #48, #139):
+      # the pages the ticket's Done when names, from the brief's "- Done when:" line (donewhen.py pages: paths, admin labels, old files)
+      - name: The pages its Done when names
+        if: github.event.client_payload.kind == 'verify'
+        env:
+          BRIEF: ${{ github.event.client_payload.brief }}
+        run: |
+          python3 tools/page-audit/donewhen.py pages --brief "$BRIEF" --mirror traverse-3way-sync --out dw-pages.json || echo '{"pages": []}' > dw-pages.json
       - id: read
         name: A verify call reads the live site first (read-only, as the test Executive)
         if: github.event.client_payload.kind == 'verify'
@@ -97,6 +106,8 @@ jobs:
           READ: ${{ github.event.client_payload.read || 'verify' }}
           TICKET: ${{ github.event.client_payload.ticket }}   # G16: its releases and sandbox checks in live-read/ticket.json
           OUT: live-read
+          DW_PAGES: dw-pages.json   # #2067 r2j: every page its Done when names (admin as the test Executive, public signed out; 1280 and 390)
+          SCHEMA: '1'               # #2067 r2j: the live tables' structure (no rows) into live-read/schema.sql for the test database
         run: |
           bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
           for wait in 0 60 180; do
@@ -109,6 +120,19 @@ jobs:
           done
           echo "ok=0" >> "$GITHUB_OUTPUT"
           exit 1
+      # #2067 r2j (#14's verify: m2b "couldn't run here (no schema in the test database)"): the live tables' structure, read above
+      # (config/verify_schema, no rows), in the test databases a named test uses: lv_main, and tvh (the design harness's, tools/order-tests)
+      - name: The live schema in the test databases
+        if: github.event.client_payload.kind == 'verify' && steps.read.outputs.ok == '1'
+        run: |
+          if [ ! -s live-read/schema.sql ]; then echo "::warning::no live schema was read (live-read/schema.json says why); tests that need tables make their own"; exit 0; fi
+          for db in lv_main tvh; do
+            docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
+              && docker exec -i ${{ job.services.mariadb.id }} mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
+              && echo "$db: $(docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
+            [ -s "schema-$db.err" ] && head -5 "schema-$db.err"
+          done
+          echo "schema=1" >> live-read/schema.ok
       - id: claude
         uses: anthropics/claude-code-action@v1
         with:
@@ -116,11 +140,50 @@ jobs:
           prompt: |
             ${{ github.event.client_payload.brief }}
             ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files (traverse-3way-sync/sync-app as app/). It is a test database, never the live one.' || '' }}
+            ${{ github.event.client_payload.kind == 'verify' && '- live-read/donewhen.json (#2067 r2j): every page this ticket''s Done when names, read before you (admin pages as the test Executive, public pages signed out, at 1280 and 390): for each, read true/false (and why), its file in live-read/ (dw-<page>-<width>.txt: the page''s text, then its buttons and links by name, so an icon button''s title such as Undo is there) and whether the Done when''s quoted words are on it. A page the read couldn''t open is never the ticket''s failure: when a part can''t be judged because its page or test couldn''t be read or run here, end RESULT: unread — <the pages by path, comma-separated, and why>, never RESULT: fail; the job reads them again once and asks you again. RESULT: fail is for a part you saw, on a page that was read, that isn''t true. The test databases lv_main and tvh hold the live tables'' structure (live-read/schema.json says how many; no rows): run a test that uses the design harness (tools/order-tests: its seeds name tvh) with DB_DATABASE=tvh.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/ticket.json (#628 G16): this ticket''s releases, matched by its release move (release.json''s ticket, the ticket''s own release, a zip named for it; never the title), each with its state, Live time (UTC) and byte-check line; and its sandbox checks (QuickBooksPay::testHere''s sandbox case, read-only, run by the site as the test account: ok true = shown, false = not shown, null = couldn''t run, with what the sandbox showed). queue.json''s tickets carry the same releases. Judge a Done when''s live release and its "Confirmed in the sandbox" on them; when the sandbox says no check is written for the ticket, say that.' || '' }}
           # #1126: the call kind's model (UsageMeter::modelFor, Thresholds task_tier_<kind>: the cheapest model that does the step well); only a known alias is passed
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }}${{ contains(fromJSON('["haiku","sonnet","opus"]'), github.event.client_payload.model) && format(' --model {0}', github.event.client_payload.model) || '' }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
         env:
           # #1126: the kind's effort (low, medium, high). ASSUMPTION: Claude Code reads CLAUDE_CODE_EFFORT_LEVEL; where it doesn't, the variable is ignored and the model's default effort runs
+          CLAUDE_CODE_EFFORT_LEVEL: ${{ contains(fromJSON('["low","medium","high"]'), github.event.client_payload.effort) && github.event.client_payload.effort || '' }}
+      # #2067 r2j: "not read" is never a fail. The first look's verdict: unread (it couldn't judge: a page or test it needed wasn't read
+      # or run) reads the live site again once, with the pages it named, and asks again; still unread then, the outcome posts it as the
+      # machinery's (the live site could not be read: called again, not counted, no rework; outcome.py MACHINERY_UNREAD).
+      - id: first
+        name: The first look's verdict (verify)
+        if: always() && github.event.client_payload.kind == 'verify' && steps.claude.outputs.execution_file != ''
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
+      - id: reread
+        name: Couldn't judge, read again once
+        if: always() && steps.first.outputs.status == 'unread'
+        env:
+          SITE: https://traversence.com
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          READ: verify
+          TICKET: ${{ github.event.client_payload.ticket }}
+          OUT: live-read
+          DW_PAGES: dw-pages.json
+          EXTRA_PAGES: ${{ steps.first.outputs.pages }}
+          FIRST_LINE: ${{ steps.first.outputs.line }}   # the session's words: through the environment, never into the script
+        run: |
+          printf "The first look couldn't judge: %.600s\n" "$FIRST_LINE"
+          sleep 30
+          node tools/page-audit/live-read.mjs && echo "ok=1" >> "$GITHUB_OUTPUT" || echo "ok=0" >> "$GITHUB_OUTPUT"
+      - id: claude2
+        if: always() && steps.first.outputs.status == 'unread'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            ${{ github.event.client_payload.brief }}
+            - A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv; lv_main and tvh hold the live tables' structure, no rows): a Done when that asks for a test runs it here against the live mirror's files (traverse-3way-sync/sync-app as app/); a design-harness test (tools/order-tests) with DB_DATABASE=tvh.
+            - live-read/ticket.json: this ticket's releases (state, Live time UTC, byte check) and sandbox checks. live-read/donewhen.json: every page its Done when names, read true/false, its file (dw-<page>-<width>.txt: text, then buttons and links by name) and whether the quoted words are on it.
+            - Second look (#2067 r2j): the first look couldn't judge ("${{ steps.first.outputs.line }}"), so the job read the live site again just now, with the pages it named (${{ steps.first.outputs.pages }}). Judge again from live-read/ as it is now. If a part still can't be judged because its page or test couldn't be read or run, end RESULT: unread — <what and why> (it is then the machinery's, not the ticket's failure); RESULT: fail only for a part you saw that isn't true.
+          claude_args: --max-turns ${{ github.event.client_payload.max_turns }}${{ contains(fromJSON('["haiku","sonnet","opus"]'), github.event.client_payload.model) && format(' --model {0}', github.event.client_payload.model) || '' }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
+        env:
           CLAUDE_CODE_EFFORT_LEVEL: ${{ contains(fromJSON('["low","medium","high"]'), github.event.client_payload.effort) && github.event.client_payload.effort || '' }}
       # #628: an apply's release reaches main by code, not by the session's hand. Call 21-261210163003 said "done · … PR #2175 open to
       # merge": the PR conflicted on the generated deliveries/README.md (main moved meanwhile) and nothing reached releases/inbox until
@@ -139,8 +202,9 @@ jobs:
       - id: outcome
         if: always()
         env:
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          EXEC_FILE: ${{ steps.claude2.outputs.execution_file || steps.claude.outputs.execution_file }}
           READ_OK: ${{ steps.read.outputs.ok }}
+          RE_READ: ${{ steps.claude2.outputs.execution_file != '' && '1' || '' }}   # #2067 r2j: the second look's unread is the machinery's
         run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
       # #628: the session's own steps, kept with the run for one day as live-read.yml keeps its pages (never committed). The job's log
       # hides them ("full output hidden"), so a failed call's cause (#843's call 843-261210132838) could only be inferred, not cited.
@@ -151,7 +215,9 @@ jobs:
           name: pm-task-${{ github.event.client_payload.call }}
           path: |
             ${{ steps.claude.outputs.execution_file }}
+            ${{ steps.claude2.outputs.execution_file }}
             live-read/
+            dw-pages.json
           retention-days: 1
           if-no-files-found: ignore
   report:
