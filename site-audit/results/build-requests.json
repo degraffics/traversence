@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T03:57:02.083Z",
+ "at": "2026-12-17T04:00:08.100Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5493,7 +5493,7 @@
    "stage": "confirmation",
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
-   "session": "",
+   "session": "PM task call (697-261217035810)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5559,7 +5559,8 @@
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
-    "Help request: task call 700-261213013017 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 700-261213013017 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because #712 and #713 need 5 green paths.mjs runs in a row on live and in the sandbox (live-site actions are Jason's call; the sandbox needs CHECK_ACCOUNTS staging). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "release-qa-lead",
    "ready": true,
@@ -5814,7 +5815,9 @@
    "build_brief": "Live paths.json (site-audit/results/paths.json) shows the site-side blockers for 712; the paths.mjs runner and the 5-run count are tools, left to the apply session. 1) hub/index.php + ui/explore-hero.php::tv_explore_hero: /hub/ pages shift layout 0.26-0.35 on load (V06, town-guide, search-typo, every 1A:*:guide): reserve the hero/map/thumb space (width/height or aspect-ratio on .gd-thumb and hero) so nothing jumps. 2) UniversalSearch.php (the 'We have no listings in' note, ~line 1577) + search-panel.js (~line 840, s.outside): Winslow, AZ is a 1A town yet gets the outside note above 17 results and no guide link (1a:winslow:stay/see/guide fail): set 'outside' only when the place is truly outside our areas (zip_coordinates/hub membership) and always offer the town guide link for 1A towns. Tests the apply session adds: tools/page-audit test for the no-note-with-results and Winslow guide cases plus a CLS check on /hub/. Follow-up, not in this scope: the staging-only runners for sign-up, claim, edit-listing, market-post, message-business (skipped Mon/Thu in paths-staging.mjs) and the 5-in-a-row live count at 390px.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the question step: route: session, because only a session can do what its question needs: \"#712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi…\". A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 3,
@@ -5845,7 +5848,9 @@
    "build_brief": "Tooling-only ticket (no site file). The 1A-town paths (eat, stay, see, guide; LAUNCH in paths.mjs, towns read from regions.md 1A) and the plan-buy, shop-buy, market-buy runners (paths-staging.mjs stagingRunners) already exist, so no new path is drafted. Gap: nothing proves 'green 5 runs in a row'. paths.mjs: after the run, compute per launch id (kind town plus plan-buy, shop-buy, market-buy) the consecutive-passed streak from paths-history.json (trend/hist logic) and print it in the generated site-audit/paths.md launch table and paths.json as streak and gate2_green when every id has streak>=5. paths-staging.mjs: confirm each buy runner stops before the card form unless the page says Test mode (R29) and records 'skipped' not 'passed' when staging/sandbox is absent, so a skip never counts toward the streak. Test: the apply session adds a case in tools/path-checker-tests (fixture history with 4 passes then a fail, and 5 passes) and runs buy-runners.mjs. Follow-up (not in this release): the 5 real sandbox runs and the Tier 4 review are run results recorded on the ticket, not code.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the question step: route: session, because only a session can do what its question needs: \"#712 and #713 need 5 green `paths.mjs` runs in a row (live as guest and member at 390px; the sandbox for the new paths). Those runs need a session with live access and the staging `CHECK_ACCOUNTS`, which Jason or the CEO's lane provides. #700 is partial: the promise check is built, tested and commi…\". A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 3,
@@ -12372,6 +12377,41 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 2066,
+   "at_utc": "2026-12-17T03:59:40Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #647 (Sign-up always ends with a way on) is stuck at Vetted",
+   "what": "Release #647 (Sign-up always ends with a way on) is stuck at Vetted",
+   "was": "task",
+   "why": "It hasn't moved in 441 minutes and nothing it waits for explains it (the pipeline, its look, a review, a ruling). Its last line: \"Ready to publish: task #166's build changes what visitors see and passed its reviews (the Design reviewer and the Chief Operating Officer); front-end releases wait at Ready to publish for Jason's Publ\". https://traversence.com/admin/config/releases",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2066 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12944,10 +12984,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13561,
+   "agent": 13568,
    "escalation": 117,
    "substitution": 543,
-   "person": 927,
+   "person": 936,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13058,10 +13098,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 252,
+    "agent": 259,
     "escalation": 8,
     "substitution": 1,
-    "person": 289,
+    "person": 298,
     "governance": 10
    }
   ],
@@ -13127,7 +13167,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 168,
+    "person": 171,
     "governance": 17
    },
    {
@@ -13164,10 +13204,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11975,
+    "agent": 11979,
     "escalation": 52,
     "substitution": 356,
-    "person": 422,
+    "person": 423,
     "governance": 88
    },
    {
@@ -13175,7 +13215,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 104,
+    "person": 108,
     "governance": 24
    },
    {
@@ -13207,7 +13247,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 20,
-    "person": 54,
+    "person": 55,
     "governance": 3
    },
    {
@@ -13228,7 +13268,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 78,
+    "agent": 81,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13996,7 +14036,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 114,
+    "person": 117,
     "governance": 7
    },
    {
@@ -14020,10 +14060,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 178,
+    "agent": 182,
     "escalation": 0,
     "substitution": 1,
-    "person": 88,
+    "person": 89,
     "governance": 1
    },
    {
@@ -14032,7 +14072,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 24,
+    "person": 28,
     "governance": 2
    },
    {
@@ -14059,7 +14099,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 7,
+    "person": 8,
     "governance": 0
    },
    {
@@ -14074,7 +14114,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 57,
+    "agent": 60,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
