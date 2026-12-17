@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:10:52.250Z",
+ "at": "2026-12-17T23:12:36.262Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -24,6 +24,14 @@
    "tier": 5,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T08:26:57Z"
+  },
+  {
+   "id": 2110,
+   "what": "Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
+   "owner": "system · System Architect",
+   "tier": 5,
+   "offered_utc": "2026-12-17T20:15:20Z",
+   "at_utc": "2026-12-17T14:46:39Z"
   },
   {
    "id": 86,
@@ -10727,9 +10735,9 @@
    "why": "Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.",
    "source": "",
    "owner": "system · System Architect",
-   "release": "team-vet-2110-r3.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": 5,
    "build_brief": "Task #2110: Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix\nWhy: Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.\nGoal: Every Team role is active with a passing test ticket, so no lane's work is passed upward because its roles are on standby (Jason, for the whole team)\nIn scope: app/admin/tools.php, app/lib/TeamVet.php, app/lib/TeamRunner.php\nDone when: /admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
    "done_when": "/admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
@@ -10739,7 +10747,7 @@
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
@@ -10748,9 +10756,9 @@
    "offered_utc": "2026-12-17T20:15:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11792,10 +11800,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17108,
+   "agent": 17111,
    "escalation": 227,
    "substitution": 632,
-   "person": 2657,
+   "person": 2658,
    "governance": 203
   },
   "agent_share": 0.952,
@@ -11906,10 +11914,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3799,
+    "agent": 3802,
     "escalation": 118,
     "substitution": 90,
-    "person": 2019,
+    "person": 2020,
     "governance": 47
    }
   ],
@@ -11927,7 +11935,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 204,
+    "person": 205,
     "governance": 23
    },
    {
@@ -12020,7 +12028,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14367,
+    "agent": 14369,
     "escalation": 153,
     "substitution": 419,
     "person": 1022,
@@ -12068,7 +12076,7 @@
    },
    {
     "role": "before-and-after check",
-    "agent": 10,
+    "agent": 11,
     "escalation": 0,
     "substitution": 3,
     "person": 55,
@@ -12850,7 +12858,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 125,
+    "person": 126,
     "governance": 2
    },
    {
@@ -12928,7 +12936,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2570,
+    "agent": 2572,
     "escalation": 101,
     "substitution": 64,
     "person": 687,
@@ -12973,7 +12981,7 @@
    {
     "day": "2026-12-17",
     "role": "before-and-after check",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 2,
     "person": 43,
@@ -13208,8 +13216,8 @@
   "planning": 174,
   "briefs_being_completed": 3,
   "building": 4,
-  "implementation": 1,
-  "confirmation": 67,
+  "implementation": 0,
+  "confirmation": 68,
   "stuck": 42,
   "done": 980
  }
