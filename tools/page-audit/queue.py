@@ -341,8 +341,10 @@ def move_of(a):
             m['deciding_pm'] = 'unconfirm:' + tid
         elif a.arg == 'reopen' and tid.isdigit():   # #2035 r3g: its newest Tier 4 "changes" verdict reopens a Done ticket (DecidingPm::reopenLatest; Undo: unconfirm)
             m['deciding_pm'] = 'reopen:' + tid
+        elif tid == '2035' and re.fullmatch(r'parallel:[1-5]', a.arg or ''):   # #752: how many delivery runs go at once (DecidingPm::setParallel)
+            m['deciding_pm'] = a.arg
         elif tid != '2035' or a.arg not in ('on', 'undo'):
-            raise SystemExit('queue.py pm 2035 on|undo, or queue.py pm <id> unconfirm|reopen')
+            raise SystemExit('queue.py pm 2035 on|undo|parallel:<1-5>, or queue.py pm <id> unconfirm|reopen')
         else:
             m['deciding_pm'] = a.arg
     elif a.cmd == 'undo-review':
