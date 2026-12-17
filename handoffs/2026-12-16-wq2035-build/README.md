@@ -226,6 +226,11 @@ for every PM join and close, waited 45 minutes. Machinery, for the session manag
 4. TeamRunner's $0 stage steps (gate, stall, sequence) are still on: decide with the CEO whether they go off with the delivery run.
 
 ## What the system learned
+- A held release needs its reviews found the same way it was held: two readings of "which area" (agentGate's with #374's ticket-tier,
+  reviewsDue's without) left #632 held for a review nobody was asked for. One function each (holdArea, tier4Exec) now.
+- A release's git record lags its live row: `noteFromCheck` saves the DB only. Read the live row (`live-read.yml` rows site_releases <id>)
+  before concluding a release "never got" a step.
+- A ticket with several releases bounces back to Confirmation on its earlier Live release, so the next release can't be claimed on it.
 
 - A release carries at most 400 files (Releases::MAX_FILES): a bigger zip passes send.py and the merge, then the site says "not taken". send.py now refuses it; split into parts, each naming the next in "more".
 - A verifier's record is free text: read the words it uses in any case ("release #617"), and find a ticket's release by its records (its rel, its release.json's ticket), not one phrase.
@@ -339,6 +344,44 @@ sent as move 14143 (the CFO's move 14094's verdict).
 What the system learned: a workflow whose jobs each post a result has no single "done" moment unless one job says so: a run's end
 is its own record, never inferred from the last result seen. A deliberate move back to an open stage after a Live is new work; the
 verify backstop must read stage moves since the Live, or it undoes the move on the old release.
+
+## Release 3g-2 item 0 (built): a release held for its reviews is never left with nobody on it
+
+Session session_01CXLi5kGn8st51gbYp1rQ9X, 2026-12-17 01:05–02:00 UTC. Release #636 (`deciding-pm-2035-r3g2.zip`, PR #2420), Live and
+byte-checked (sync 7b7e78b). Then #632 (`queue-truth-735.zip`) went Live by itself at 01:47:51 UTC, byte-checked (sync 4742f3e):
+its Project Manager Tier 4 review passed at 01:47:48 (a review call the fix started); nothing pushed by hand (move 10357).
+- **#632's cause (live reads, `live-read.yml` rows):** its after look passed at 22:43:15 (run 49923256846); `agentGate` then held it
+  ("touches ticket-tier": #735 is Tier 3, #374) for the Project Manager's Tier 4 review; `agenthold:632` set, `ba:632` cleared,
+  `visitor:632 = []`. Nobody was on that review: `Releases::reviewsDue` read the territory alone (never ticket-tier), so no review
+  was due and no release-review call could start; `TaskCall::onReviewHold` refused a ticket the PM hadn't delivered while
+  `pm_task_calls` is off; `DecidingPm::joins` looks only at delivered tickets. The git record (`deliveries/releases/…632…json`) stopped
+  at 22:40:16 because `Releases::noteFromCheck` writes the DB only; the live row had the hold line.
+- **Fix:** `Releases::holdArea` / `tier4Exec` (one reading for rule2, agentGate, tier4Gate, reviewsDue); `TaskCall::pmOn` (the PM owns
+  every held release's reviews while on); `DecidingPm::heldReviews` (from `joins`, so the drain's `resume()`): a held release's due
+  review with no call going starts, else why not is said on its ticket once a day (JOIN). Tests:
+  `tools/deciding-pm-tests/deciding_pm_r3g2_db.php` 17/17; r2's onReviewHold case updated to the new rule; r3–r3g, piece3 ruling1
+  unchanged; e2e chain at its live baseline (the same 9 failures without the zip).
+- **pm-run 49940076198:** its deliver builder for #47 hit `--max-turns 120` (error_max_turns); already covered: r3c's re-take ran #47
+  again in pm-run 49941374887 (00:53 UTC). Not changed.
+
+## Next (3g-2b): items 1 and 4, on #632's live copies (now Live and byte-checked)
+
+**Blocked first by a machinery issue, sent to the CEO:** #2035 can't be taken for a new release. Each of its Live releases advances it
+Building → Confirmation again (GaugeTasks::advance on its named, Live release), so `checkout.py claim` and `queue.py release` refuse
+("ticket #2035 is at confirmation"). Moves 14169, 14188 (worked once, a window of seconds), 14229 and 14241 moved it back; the export
+never showed Building again. Either a fresh ticket for 3g-2b, or advance leaving a ticket a person moved back with a reason.
+
+Design (not built), files `PmCommand.php`, `QueueDispatch.php`, `DecidingPm.php`, `QueueReview.php`, `GaugeTasks.php` (live = #632's):
+- Item 1: `PmCommand::onEvent` calls `DecidingPm::kick($pdo, 'a change on #<id>: ' . $why)` after its steer/reconcile, except when
+  `$why` is the 5-minute backstop (resume() kicks then). Once per request (a static flag): `fromGit` applies many moves in one request,
+  and `kick()` reads GitHub's run list (`AuditClock::active`) — polite outside (R38). In `kick()`, an ask younger than `ASK_GRACE_S`
+  with no outcome counts as going before GitHub is asked.
+- Item 4: `control_ticket_sessions` gains `who_id`, `link`, `why_ref` (add-only, `ensureRecords`); a pure `QueueDispatch::fiveW()`
+  (role from the session's name when not given; who_id from "pm-run N", "session_…", "call …"; link from `$x['link']` or the body's
+  first URL; why from `$x['why']` or the body's first R-rule, `decisions/NNNN §`, or "move N"; at from `$x['at']` when it is a real past
+  time within 30 days, else UTC_TIMESTAMP()), and one `QueueDispatch::insertRecord()` that `record()`, `DecidingPm::note`,
+  `DecidingPm::helpRequest` and QueueReview's two result inserts all use (every writer). `GaugeTasks::fromGit` passes the move's own
+  `at` (when it happened, not when the site applied it).
 
 ## Next (3g-2 onward): what's left of the 3g list
 - **3g-2: items 1 and 4.** Their single hook points are `PmCommand::onEvent` (every record via `QueueDispatch::record`, and every
