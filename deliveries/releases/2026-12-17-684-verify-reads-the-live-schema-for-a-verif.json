@@ -1,0 +1,54 @@
+{
+    "id": 684,
+    "title": "Verify reads: the live schema for a verify's tests, verify-unread (2 tries, then the Release & QA lead), and the unread brief",
+    "why": "#2067 r2j (the CEO, 2026-12-17): half the day's failed verifies failed because the verifier couldn't look (#3, #43, #48, #139) and #14's m2b couldn't run (no schema in the test database). config/verify_schema gives the live tables' structure (no rows) to the verify's live read for its test database; the verify brief says a part it couldn't read or run ends RESULT: unread (the job reads again once), never fail. Nothing visitors see changes. The senior CEO's additions: cap the re-read at 2 tries, then the verifier lane as a machine fault; earlier unread failures typed verify-unread restart their verify.",
+    "proposals": "",
+    "zip": "verify-reads-2067.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "f618cbda0723db7aeee3e1c7cba734502d8f57f09ccd7aaecc720cc2825ec0f3",
+            "size": 291738,
+            "live_was": "1bb9428337261097ed3f304ce6893f2b48a26a937f44782443db26e2f38e3564"
+        },
+        "app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-does-a-verify-call-read-befo.md": {
+            "sha": "709f76466144e74d826d73a405d2429c06286d8cfd43ed62b9099541deb6d771",
+            "size": 898,
+            "live_was": null
+        },
+        "app/lib/Corrections.php": {
+            "sha": "641aaf09007768acb5f9c548287977c68d9705b651c32e55ca8a8fb140ec357b",
+            "size": 26996,
+            "live_was": "0c9a39b4d0575b997c8447f970b38e04da3b88de45e8a50f2677b9f00e8d2f53"
+        },
+        "app/lib/VerifyReads.php": {
+            "sha": "5e11be9db074f2db8eb551e685119fcf4ad1cae0cdbd5ccde860d1d2b2e9ca4f",
+            "size": 13501,
+            "live_was": "2366daf350a6ad55550317d5d81fe21ed9051300d8b2c698416458be8c58b7de"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "a706d970104ab9c0e3106d200b803ddbbdef79ac83ec66820af4e7e3729ee0d6",
+            "size": 277335,
+            "live_was": "a89cb329e4c9246fd84baf393418464430ba0af5d46cd9be7fadce35b45ff0dd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T12:52:48+00:00",
+            "by": 0,
+            "msg": "Uploaded verify-reads-2067.zip: 5 files."
+        }
+    ]
+}
