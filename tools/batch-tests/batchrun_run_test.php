@@ -2,9 +2,11 @@
 // Ticket #286 (CFO Tier 4, item 3): BatchRun run against stand-ins, so the money path's behaviour is tested, not its text:
 // the cap boundary, a 4xx booked at $0, a timeout or 5xx keeping its reserve, a refusal before any request booked at $0,
 // a duplicate refused, a double settle recorded once, a late timeout settled at the real cost. No database, no network.
-// Run: php tools/batch-tests/batchrun_run_test.php [path/to/BatchRun.php] (default: the build folder)
+// Run: php tools/batch-tests/batchrun_run_test.php [path/to/BatchRun.php, or a sync-app root] (default: the live mirror's,
+// ../traverse-3way-sync/sync-app: #286's old build folder has no MIN_TRIES, #2033 r2)
 declare(strict_types=1);
-$real = $argv[1] ?? __DIR__ . '/../../handoffs/site-batch-286/build/app/lib/BatchRun.php';
+$real = $argv[1] ?? __DIR__ . '/../../../traverse-3way-sync/sync-app/lib/BatchRun.php';
+if (is_dir($real)) $real = rtrim($real, '/') . '/lib/BatchRun.php';
 $lib = sys_get_temp_dir() . '/batchrun-test-' . getmypid() . '/lib';
 @mkdir($lib, 0777, true);
 copy($real, $lib . '/BatchRun.php');
@@ -12,7 +14,8 @@ copy($real, $lib . '/BatchRun.php');
 file_put_contents($lib . '/Database.php', '<?php final class Database { public static function t(string $n): string { return $n; } public static function connection() { return $GLOBALS["pdo"]; } }');
 file_put_contents($lib . '/Automation.php', '<?php final class Automation { public static function provider(string $p): ?string { return $GLOBALS["paused"] ?? null; } }');
 file_put_contents($lib . '/StagingGate.php', '<?php final class StagingGate { public static function hold(string $u, string $w = "", string $r = "", bool $b = false): ?string { return $GLOBALS["held"] ?? null; } }');
-file_put_contents($lib . '/AiClient.php', '<?php final class AiClient { public static function claudeKey(): string { return $GLOBALS["key"] ?? "k"; } }');
+file_put_contents($lib . '/AiClient.php', '<?php final class AiClient { public static function claudeKey(): string { return $GLOBALS["key"] ?? "k"; } public static function monthUsd($p): float { return 0.0; } public static function capUsd(): float { return 40.0; } }');
+file_put_contents($lib . '/ApiBalance.php', '<?php final class ApiBalance { public static function stopWhy($p): string { return ""; } }');   // the balance's floor: not this test's (#1126 r3)
 file_put_contents($lib . '/DocsRepo.php', '<?php final class DocsRepo { public static function now(string $p): ?string { return $GLOBALS["files"][$p] ?? null; } public static function saveAnswer(string $p, string $t, string $m): array { return ["ok" => true]; } }');
 file_put_contents($lib . '/QueueDispatch.php', '<?php final class QueueDispatch { public static function record(PDO $p, int $id, string $s, string $k, string $b, string $r = "", array $x = []): int { $GLOBALS["notes"][] = [$id, $k, $b]; return 1; }
   public static function incident(PDO $p, int $id, string $rule, string $who, string $what, string $ev, string $act, string $by = "", string $role = ""): int { $GLOBALS["notes"][] = [$id, "incident", $what]; return 1; } }');
@@ -79,7 +82,7 @@ $t(str_contains(BatchRun::submit($p2, 'r/j.jsonl', 286, 1.0), 'ticket 5'), 'a jo
 // the tick settles once: a second settle (rowCount 0) records nothing
 $batchBody = json_encode(['processing_status' => 'ended', 'results_url' => 'https://r/u']);
 $answers = json_encode(['custom_id' => 'a', 'result' => ['type' => 'succeeded', 'message' => ['stop_reason' => 'end_turn', 'usage' => ['input_tokens' => 1000, 'output_tokens' => 500], 'content' => [['type' => 'text', 'text' => 'an answer']]]]]);
-$due = [['id' => 7, 'ticket' => 286, 'batch_id' => 'msgbatch_x', 'name' => 'j', 'jobs' => json_encode(['a' => 'claude-haiku-5-5']), 'tries' => 0, 'created_at' => gmdate('Y-m-d H:i:s'), 'est_micros' => 500000]];
+$due = [['id' => 7, 'ticket' => 286, 'batch_id' => 'msgbatch_x', 'name' => 'j', 'jobs_path' => 'r/j.jsonl', 'jobs' => json_encode(['a' => 'claude-haiku-5-5']), 'tries' => 0, 'created_at' => gmdate('Y-m-d H:i:s'), 'est_micros' => 500000]];
 $tick = function (int $rc, ?int $rcSettle = null) use ($batchBody, $answers, $due) {
     $GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $due; $pdo->rc = $rc; $pdo->rcSettle = $rcSettle;
     BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $answers] : [200, $batchBody];
