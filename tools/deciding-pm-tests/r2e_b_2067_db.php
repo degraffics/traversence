@@ -9,6 +9,7 @@
 //     its early exit (r2e-b2). (TaskCall's two are r2e_2061_db.php.)
 declare(strict_types=1);
 [$app, $build] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+if ($build === '' && $app !== '') { $build = sys_get_temp_dir() . '/r2eb_empty_build_' . getmypid(); @mkdir($build . '/app/lib', 0777, true); }   // one argument (the staging gate's run): $app already holds the build, nothing to lay over it
 if (!is_file("$app/lib/Releases.php") || !is_dir("$build/app/lib")) { fwrite(STDERR, "usage: php r2e_b_2067_db.php <sync-app> <build>\n"); exit(2); }
 $S = sys_get_temp_dir() . '/r2eb-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website", 0775, true);
 foreach (['lib', 'admin', 'ui', 'data', 'scripts'] as $d) if (is_dir("$app/$d")) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));
