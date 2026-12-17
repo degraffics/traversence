@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:16:15.756Z",
+ "at": "2026-12-17T20:18:14.835Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -56,14 +56,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T19:30:19Z",
    "at_utc": "2026-12-17T12:29:37Z"
-  },
-  {
-   "id": 2110,
-   "what": "Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
-   "owner": "system · Project Manager",
-   "tier": 5,
-   "offered_utc": "2026-12-17T20:15:20Z",
-   "at_utc": "2026-12-17T14:46:39Z"
   },
   {
    "id": 86,
@@ -5547,7 +5539,7 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "Failed enter, download, report and doc links show a page (or TvAsk notice) with the reason, Try again, Back and Ask our team, never raw JSON; tools/release-tests/nav-fail.php passes against the live mirror's admin/api.php.",
-   "session": "PM task call (718-261217200655)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 718-261211010024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -5560,9 +5552,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "confirmation",
+   "shown": "done",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Done, not verified",
    "late": false
   },
   {
@@ -11277,9 +11269,9 @@
    "why": "Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "team-vet-standin-2110-2.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
@@ -11289,16 +11281,16 @@
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T20:15:20Z",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on the PM",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -12272,8 +12264,14 @@
    }
   ],
   "untyped": {
-   "count": 395,
+   "count": 396,
    "last_day": [
+    {
+     "record": 33534,
+     "ticket": 189,
+     "kind": "incident",
+     "words": "0182: release design-gate.zip · task #189 · 2026-12-17 20:16 UTC · Live (design-gate.zip) without a byte-check recorded…"
+    },
     {
      "record": 33530,
      "ticket": 691,
@@ -12387,12 +12385,6 @@
      "ticket": 2110,
      "kind": "outcome",
      "words": "Task call 2110-261217193016: failed · not yet observable: waits on staging's nightly full pass (09:13 UTC), when TeamVe…"
-    },
-    {
-     "record": 33135,
-     "ticket": 139,
-     "kind": "outcome",
-     "words": "Task call 139-261217191515: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
     }
    ]
   },
@@ -12424,7 +12416,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16556,
+   "agent": 16568,
    "escalation": 189,
    "substitution": 620,
    "person": 2467,
@@ -12538,7 +12530,7 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3247,
+    "agent": 3259,
     "escalation": 80,
     "substitution": 78,
     "person": 1829,
@@ -12620,7 +12612,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1002,
+    "agent": 1003,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12652,7 +12644,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14043,
+    "agent": 14054,
     "escalation": 115,
     "substitution": 411,
     "person": 920,
@@ -13533,7 +13525,7 @@
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 83,
+    "agent": 84,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13560,7 +13552,7 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2246,
+    "agent": 2257,
     "escalation": 63,
     "substitution": 56,
     "person": 586,
@@ -13840,9 +13832,9 @@
   "planning": 132,
   "briefs_being_completed": 2,
   "building": 2,
-  "implementation": 4,
-  "confirmation": 125,
+  "implementation": 5,
+  "confirmation": 123,
   "stuck": 41,
-  "done": 998
+  "done": 999
  }
 }
