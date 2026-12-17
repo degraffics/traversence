@@ -1,0 +1,34 @@
+{
+ "key": "triage-2035-50067360840",
+ "ticket": 2035,
+ "review_move": 16816,
+ "groups": [],
+ "done": [],
+ "retire": [
+  {
+   "id": 2103,
+   "why": "PM triage (#2035): Close: A verify call's 'couldn't judge' on #90 is a state on #90's own thread, never a new ticket (Jason, 2026-12-16); #90 carries the missing sandbox check."
+  },
+  {
+   "id": 2104,
+   "why": "PM triage (#2035): Close: Scheduler guard trip on queue_drain_tick: a guard's trip is a state on its ticket, never a new ticket (Jason, 2026-12-16; #608 dispatcher records it)."
+  }
+ ],
+ "keep": [
+  2102
+ ],
+ "notes": [
+  {
+   "id": 2102,
+   "note": "PM triage (#2035): Do: Real #752 r2 follow-up, Urgent; built change parked in handoffs/752-r2-parked.patch until the CEO's N>1 approval (move 16402) and #2067 r2k's claim on DecidingPm.php clear. Finish then. · group: parallel PM runs · P2 · scope: ok · Done when: ok · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50067360840"
+  },
+  {
+   "id": 2103,
+   "note": "PM triage (#2035): Close: A verify call's 'couldn't judge' on #90 is a state on #90's own thread, never a new ticket (Jason, 2026-12-16); #90 carries the missing sandbox check. · spot-checked by the CTO: agreed (Same 2026-12-16 ruling: a verify call's 'couldn't judge' is a state on #90's thread. pm-task.yml (#2067 r2j) already re…) · Undo: queue.py undo-review 2035 triage-2035-50067360840"
+  },
+  {
+   "id": 2104,
+   "note": "PM triage (#2035): Close: Scheduler guard trip on queue_drain_tick: a guard's trip is a state on its ticket, never a new ticket (Jason, 2026-12-16; #608 dispatcher records it). · spot-checked by the COO: agreed (Jason's 2026-12-16 ruling (ceo-2026-12-16.md): a guard's trip is a state on its ticket, never a new ticket. This is an …) · Undo: queue.py undo-review 2035 triage-2035-50067360840"
+  }
+ ]
+}

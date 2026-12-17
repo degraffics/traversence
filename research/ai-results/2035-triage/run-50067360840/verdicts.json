@@ -1,0 +1,27 @@
+{
+ "tickets": [
+  {
+   "id": 2102,
+   "verdict": "do",
+   "why": "Real #752 r2 follow-up, Urgent; built change parked in handoffs/752-r2-parked.patch until the CEO's N>1 approval (move 16402) and #2067 r2k's claim on DecidingPm.php clear. Finish then.",
+   "group": "parallel PM runs",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2104,
+   "verdict": "close",
+   "why": "Scheduler guard trip on queue_drain_tick: a guard's trip is a state on its ticket, never a new ticket (Jason, 2026-12-16; #608 dispatcher records it)."
+  },
+  {
+   "id": 2103,
+   "verdict": "close",
+   "why": "A verify call's 'couldn't judge' on #90 is a state on #90's own thread, never a new ticket (Jason, 2026-12-16); #90 carries the missing sandbox check."
+  }
+ ]
+}
