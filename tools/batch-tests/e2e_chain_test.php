@@ -97,7 +97,7 @@ $t('intake', 'a Work ticket is made at Planning', $r && (string) $r['ticket'] ==
 
 $sc = $callOf($id, 'scope'); $why = $sc ? '' : 'no scope call at intake: ' . json_encode($kinds()) . ' / start: ' . TaskCall::start($pdo, $id, 'scope'); $sc = $sc ?: $callOf($id, 'scope');
 $as = TaskCall::AS_PREFIX . (string) ($sc[0]['call'] ?? 'none') . ')';
-$out = $mv(['session' => $as, 'id' => $id, 'goal' => 'Foo::A reads 2']) . ' | ' . $mv(['session' => $as, 'id' => $id, 'done_when' => 'Foo::A is 2 on live (synced, byte-checked)'])
+$out = $mv(['session' => $as, 'id' => $id, 'goal' => 'Foo::A reads 2']) . ' | ' . $mv(['session' => $as, 'id' => $id, 'done_when' => 'foo_a-test passes (Foo::A is 2 on live, synced, byte-checked)'])
      . ' | ' . $mv(['session' => $as, 'id' => $id, 'adrs' => ['0182']]);
 if ($sc) $end($id, $sc[0], 'done', 'gate filled');
 $r = $row($id);
@@ -172,7 +172,7 @@ $t('export r10', 'each stage move and the Done ask main\'s export of the queue a
 
 // ---------------------------------------------------------------- the tools-only path
 $tid = GaugeTasks::add($pdo, 'area:records', 'E2E tools-only ticket', 'the chain test', 'tools/batch-tests/e2e_chain_test.php', $pm, 1);
-$pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'x.py prints 1', in_scope = 'tools/e2e/x.py', build_brief = 'Add tools/e2e/x.py.', stage = 'building' WHERE id = ?")->execute([$pm, $tid]);
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'x_py-test passes (x.py prints 1)', in_scope = 'tools/e2e/x.py', build_brief = 'Add tools/e2e/x.py.', stage = 'building' WHERE id = ?")->execute([$pm, $tid]);
 $sent = []; QueueDispatch::record($pdo, $tid, $pm, 'release', DraftCheck::ON_MAIN . 'abc1234 (pm-task-' . $tid . '-261211000000)', 'project-manager');
 GaugeTasks::advanceOne($pdo, $tid);
 $tv = $callOf($tid, 'verify');
@@ -187,7 +187,7 @@ $prove = GaugeTasks::add($pdo, 'area:records', 'E2E proving ticket', 'w', 's', $
 $a = GaugeTasks::add($pdo, 'area:records', 'E2E paused, its zip named at Planning (#218)', 'w', 's', $pm, 1);
 $b = GaugeTasks::add($pdo, 'area:records', 'E2E outside the set, never named by its moves (#1014)', 'w', 's', $pm, 1);
 $c = GaugeTasks::add($pdo, 'area:records', 'E2E the set in force: marks a third ticket', 'w', 's', $pm, 1);
-foreach ([$prove, $a, $b, $c] as $x) $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.' WHERE id = ?")->execute([$pm, $x]);
+foreach ([$prove, $a, $b, $c] as $x) $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'foo_a-test passes', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.' WHERE id = ?")->execute([$pm, $x]);
 $pdo->prepare("UPDATE control_gauge_tasks SET rel = ? WHERE id = ?")->execute(['company-identity.zip', $a]);
 QueueReview::pause($pdo, [$a, $c], $set, 'the CEO');
 $sent = [];
@@ -211,7 +211,7 @@ $t('paused', 'the proving ticket still gets its call', count($callOf($prove, 'sc
 $pdo->prepare("UPDATE control_gauge_tasks SET review_at = NULL, review_why = '' WHERE review_why LIKE 'Proving set (chain test)%'")->execute();   // the file alone is in force here
 $p6 = GaugeTasks::add($pdo, 'area:records', 'E2E r6 proving ticket at Building (#222)', 'w', 's', $pm, 1);
 $o6 = GaugeTasks::add($pdo, 'area:records', 'E2E r6 outside the set at Confirmation (#994)', 'w', 's', $pm, 1);
-foreach ([$p6, $o6] as $x) $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'building' WHERE id = ?")->execute([$pm, $x]);
+foreach ([$p6, $o6] as $x) $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'foo_a-test passes', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'building' WHERE id = ?")->execute([$pm, $x]);
 $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', rel = 'r6-994.zip' WHERE id = ?")->execute([$o6]);
 $setFile([$p6]);
 $sent = []; $w = TaskCall::start($pdo, $o6, 'verify');
@@ -223,7 +223,7 @@ $t('live r6', 'an Unstick ticket for it is born under review (#1174-#1186); a pr
 // a call sent while pm-task.yml was off: nothing came back, not even its start (rows as the site wrote them, 25 minutes ago; no hooks)
 $ins = function (int $id, string $session, string $kind, string $body) use ($pdo) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL 25 MINUTE, ?, 'project-manager', ?, ?)")->execute([$id, $session, $kind, $body]); };
 $s6 = GaugeTasks::add($pdo, 'area:records', 'E2E r6 a running call (#224)', 'w', 's', $pm, 1);
-$pdo->prepare("UPDATE control_gauge_tasks SET owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'building' WHERE id = ?")->execute([$pm, $s6]);
+$pdo->prepare("UPDATE control_gauge_tasks SET owner = ?, goal = 'g', done_when = 'foo_a-test passes', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'building' WHERE id = ?")->execute([$pm, $s6]);
 $setFile([$p6, $s6]);
 $lost = $p6 . '-261211223502'; $as6 = TaskCall::AS_PREFIX . $lost . ')';
 $run = $s6 . '-261212002003'; $asr = TaskCall::AS_PREFIX . $run . ')';
@@ -246,7 +246,7 @@ $rv = GaugeTasks::add($pdo, 'area:records', 'E2E r7 an agent build held for its 
 $setFile([$rv]);   // a proving ticket, as #222 is (releases/proving-set.json)
 $pdo->prepare("UPDATE control_gauge_tasks SET review_at = NULL, review_why = '' WHERE id = ?")->execute([$rv]);
 $zip7 = 'r7-' . $rv . '.zip';
-$pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'implementation', rel = ? WHERE id = ?")->execute([$pm, $zip7, $rv]);
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'foo_a-test passes', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'implementation', rel = ? WHERE id = ?")->execute([$pm, $zip7, $rv]);
 $pdo->prepare("INSERT INTO site_releases (zip_name, state, at) VALUES (?, 'staging', UTC_TIMESTAMP())")->execute([$zip7]); $rid7 = (int) $pdo->lastInsertId();
 $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?), (?, ?)')->execute(['ticket:' . $rid7, (string) $rv, 'wqticket:' . $rid7, (string) $rv]);
 $d7 = ['rid' => $rid7, 'ticket' => $rv, 'zip' => $zip7, 'area' => 'privacy', 'visitor' => ['/faq.php (guest, desktop)'], 'due' => ['design' => 'Design reviewer', 'exec' => 'CIO'], 'resend' => null];
@@ -328,7 +328,7 @@ $t('publish r8b', 'Releases::agentReviewed decides and publishes inside asSystem
 // #546's Design "changes" was never read (its after look changed no visitor view, so agentGate said "publish alone").
 $mk = function (string $what, string $stage = 'building') use ($pdo, $pm) {
     $x = GaugeTasks::add($pdo, 'area:records', $what, 'w', 's', $pm, 1);
-    $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = 'system · System Architect', goal = 'g', done_when = 'Foo::A is 2 on live', in_scope = 'app/lib/Foo.php', build_brief = 'Set Foo::A to 2 in app/lib/Foo.php.', stage = ?, review_at = NULL, review_why = '' WHERE id = ?")->execute([$stage, $x]);
+    $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = 'system · System Architect', goal = 'g', done_when = 'foo_a-test passes (Foo::A is 2 on live)', in_scope = 'app/lib/Foo.php', build_brief = 'Set Foo::A to 2 in app/lib/Foo.php.', stage = ?, review_at = NULL, review_why = '' WHERE id = ?")->execute([$stage, $x]);
     QueueDispatch::record($pdo, $x, $pm, 'decision', DraftCheck::PLAN . 'app/lib/Foo.php', 'project-manager');
     return $x;
 };

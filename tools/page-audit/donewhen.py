@@ -268,13 +268,30 @@ DW_EVENT = re.compile(r"\b(?:waits? on|(?:once|after|on) (?:the |its )?next\b|th
 DW_HIDDEN = re.compile(r"\b(?:collapsed|folded|unfold(?:ed|s)?|expand(?:ed|s)?|(?:in|under) (?:its|the) (?:detail|details|drawer|tooltip)|on hover|when opened|lazy[- ]?load(?:ed|s)?)\b", re.I)
 
 
-def verifier_read(c, secs=None):
-    """#2067 r6b: what a verifier reads for clause c: (kind, detail); kind test|page|report|expected|rows|event, or '' with why not."""
+JOB_KEY = re.compile(r"^\s{8}'([a-z0-9_]+)' => \[", re.M)
+
+
+def jobs(mirror):
+    """#2067 r6b: the scheduled jobs' keys (Scheduler::JOBS) from the live mirror's app/lib/Scheduler.php; [] without one."""
+    for src in (os.path.join(mirror or '', 'sync-app', 'lib', 'Scheduler.php'), os.path.join(mirror or '', 'app', 'lib', 'Scheduler.php')):
+        if mirror and os.path.exists(src):
+            text = open(src, encoding='utf-8', errors='replace').read()
+            i = text.find('const JOBS = [')
+            j = text.find('\n    ];', i)
+            return JOB_KEY.findall(text[i:j]) if i >= 0 else []
+    return []
+
+
+def verifier_read(c, secs=None, job_keys=None):
+    """#2067 r6b: what a verifier reads for clause c: (kind, detail); kind test|job|page|report|expected|rows|event, or '' with why not."""
     secs = secs or {}
     low = c.lower()
     m = DW_TEST.search(c)
     if m:
         return 'test', m.group(0)
+    for k in job_keys or []:   # a scheduled job by its key: Confirm runs it at once, its verify waits on its run (TaskCall::jobWait)
+        if re.search(r'(?<![a-z0-9_])' + re.escape(k) + r'(?![a-z0-9_])', c, re.I):
+            return 'job', k
     m = DW_HIDDEN.search(c)
     if m:
         return '', 'what it names is only in collapsed detail ("%s"), which a live read of the page as it opens never sees' % m.group(0)
@@ -307,15 +324,15 @@ def verifier_read(c, secs=None):
     return '', 'it names no page, quoted words, test or live-read read the verifier can read'
 
 
-def verifier_problem(text, secs=None):
+def verifier_problem(text, secs=None, job_keys=None):
     """#2067 r6b: '' when the verifier can read every clause of the Done when, else why not (queue.py's dw_check refuses it)."""
     if not (text or '').strip():
         return ''
-    bad = ['"%s": %s' % (c if len(c) <= 90 else c[:89] + '…', why) for c in clauses(text) for k, why in [verifier_read(c, secs)] if not k]
+    bad = ['"%s": %s' % (c if len(c) <= 90 else c[:89] + '…', why) for c in clauses(text) for k, why in [verifier_read(c, secs, job_keys)] if not k]
     if not bad:
         return ''
     return ("its verifier can't read %s of its Done when: %s. Write each as a page and the words it shows (\"/admin/<module>/<section> "
-            "shows '<words>'\"), a committed test (\"<name>-test passes\"), a live-read read (the Report, expected times, a table's rows), "
+            "shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expected times, a table's rows), "
             "or the event it waits on (its watched condition) (#2067 r6b; decisions/0183 §2)" % ('this clause' if len(bad) == 1 else 'these clauses', '; '.join(bad[:3])))
 
 

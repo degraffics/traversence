@@ -16,6 +16,7 @@ CASES = [
     ("the Report's Past expected time equals the late count", 'report'),
     ('the expected times show no late Confirmation', 'expected'),
     ('pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait', 'event'),
+    ('sales_tick (Lead scores) runs every hour after Live', 'job'),
     ('the queue moves faster', ''),
     ("the Report's Objectives, when expanded, show a measure", ''),
     ("/listing/<slug> shows 'Open now'", ''),
@@ -25,7 +26,7 @@ CASES = [
 
 @pytest.mark.parametrize('clause,kind', CASES)
 def test_clause_kinds(clause, kind):
-    assert donewhen.verifier_read(clause, SECS)[0] == kind
+    assert donewhen.verifier_read(clause, SECS, ['sales_tick', 'control_tick'])[0] == kind
 
 
 def test_problem_names_the_clause_and_the_forms():
@@ -36,10 +37,18 @@ def test_problem_names_the_clause_and_the_forms():
 
 def test_dw_check_refuses_even_live_only(monkeypatch):
     monkeypatch.setattr(donewhen, 'sections', lambda m: SECS)
+    monkeypatch.setattr(donewhen, 'jobs', lambda m: ['sales_tick'])
     with pytest.raises(SystemExit) as e:
         q.dw_check('the site is faster', live_only='only live shows it', docs=q.DOCS)
     assert "verifier can't read" in str(e.value)
     q.dw_check('the Report shows Past expected time', live_only='only live shows it', docs=q.DOCS)
+    q.dw_check('sales_tick runs every hour after Live', live_only='only live shows it', docs=q.DOCS)
+
+
+def test_jobs_from_the_mirror(tmp_path):
+    (tmp_path / 'sync-app' / 'lib').mkdir(parents=True)
+    (tmp_path / 'sync-app' / 'lib' / 'Scheduler.php').write_text("<?php\nclass Scheduler {\n    public const JOBS = [\n        'control_tick' => ['A', 'b'],\n        'sales_tick' => ['L', 'c'],\n    ];\n}\n")
+    assert donewhen.jobs(str(tmp_path)) == ['control_tick', 'sales_tick']
 
 
 def test_same_rules_as_the_site():
