@@ -1,0 +1,39 @@
+{
+    "id": 658,
+    "title": "#2067 r2e-c: a claim is an obstacle, never a stop: the deciding PM skips held tickets and runs on a claim's return",
+    "why": "The deciding PM made no run since 04:58 UTC: pm-run 49979285494's group #905 was refused at send by a session's claim on TaskCall::decide, the claim came back at 05:10, but #905 (already delivered) sat outside work()'s set, so the signature never changed and the spinning guard (#2068) held every run, and with it the queue behind #905 (#757 and every Do ticket waiting). 0183 §5: a guard pauses only the offender. Now work() leaves out a Do ticket whose files another holder claims (a watched condition on that claim's end; the next group goes), a delivery send.py refused on a claim is work again once the claim ends, and a claim's return is an event (queue-pull.php: DecidingPm::claimsChanged) that clears the spin signature, settles #2068 and kicks the PM (Jason's move 14097). Not visitor-facing: no FAQ entry.",
+    "proposals": "",
+    "zip": "wq2067-r2e-c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DecidingPm.php": {
+            "sha": "3af9e404a2c61a9473f914e1c4f2cda63ef36762fbd710b9691ff83ce9d7a0fb",
+            "size": 132078,
+            "live_was": "a196cccec0c72271b495f16b94494e3bc4e12842ad68c22480da94e6186ee6e5"
+        },
+        "website/api/queue-pull.php": {
+            "sha": "cb0239134cf9386b4557825862a7c9234c4a810398cb9539b1b5536187d579c4",
+            "size": 2329,
+            "live_was": "4484ec72631798e0d272ef20f6dd7511ac88582b933b8bdf23e0703bb8920a20"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T06:33:30+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2067-r2e-c.zip: 2 files."
+        }
+    ]
+}
