@@ -311,6 +311,67 @@ outside `DecidingPm::work()`, the signature never changed, and the spinning guar
   "ask with a token", never silently "held".
 - A workflow change merged while a run is going reaches that run's land push and is refused (the run's token can't write workflows).
 
+## r2e-d (in main): the PM run's results survive their own messages, and its land push survives a workflow change — PR #2453
+
+Builder session_01CXLi5jpsuSEaGEMEhoZeaQ, ticket #2067 (tools only, no site zip). The case: pm-run 49994301902 delivered #201; the
+builder committed `pm-task-201` (db33042), but GitHub refused the App's push ("refusing to allow a GitHub App to create or update workflow
+`.github/workflows/pm-run.yml` without `workflows` permission": the branch was made before PR #2451 changed pm-run.yml at 06:47:18, and
+the push came at 06:47:34), and the result step, which pasted land.py's message into its script, ran the backticks as a command
+(`workflows: command not found`, exit 127), so no result was recorded on #201 or #2035.
+
+- (a) `pm-run.yml`: every step output in a `run:` script now reaches it through `env:` (19 places in 6 steps: read's "Nothing to take",
+  triage's and review's checks, deliver's plan and result steps, plan's result). `tools/pm-run/test_workflow_env_2067.py` checks every
+  workflow (only run-fixed values may be pasted: run id, repository, matrix, job status, a needed job's result, event name) and replays
+  the backtick both ways.
+- (b) `tools/pm-task/land.py`: when a branch's workflow files differ from main's, its own commits (`base..tip`, merges left out) are
+  cherry-picked onto main's tip before the push (`onto_main`, for tools-only branches in `land_branch` and zip branches in `land`), so
+  the branch carries main's workflow files; a branch whose own commits change a workflow is refused with why (the App can't push it; a
+  session lands it, R1); the refusal text has no backticks. `test_land.py`: 4 new tests with a pre-receive hook that refuses as GitHub
+  does (all 4 fail on the old land.py); 25/25; tools/pm-run and tools/pm-task 110 passed.
+- #201's work: never pushed, and the run's artifact holds only the call's transcript (and is out of this session's network), so it can't
+  be recovered. #201 is recorded "PM delivery run 49994301902: failed · …" (move 15029), so triage's `delivery()` reads 'again' and the
+  PM takes it again normally. Decision recorded on #2067 (move 15030).
+- Live (the env fix): pm-run 49997508489 and 49998173240, the first deliver runs with PR #2453, ended green and recorded every ticket's
+  result (#998, #1010 "already"; #1031 "question", whose text carries backticks, recorded whole). Neither call left a tools-only branch
+  ("Nothing to land"), so the land path's cherry-pick onto main's tip is proven by test_land.py only: the next deliver that commits a
+  pm-task branch is its live proof.
+
+## r2e-d, part 2 (Live when its checks pass): a run's question reaches its answerer at any open stage — `wq2067-r2e-d.zip`, PR #2455
+
+The CEO's report (06:58 UTC): since 06:42 none of the run questions on #2033, #34, #43, #1159, #1144, #637 or #757 had a "goes to" or an
+answer call. Live rows (live-read rows of `control_ticket_sessions`, by task_id, then by id): `DecidingPm::questions()` ran and
+`routeQuestion()` reached `TaskCall::start($id, 'approve', $qid)` every time; start refused it for good, said once a day
+("Question #N: answer call not started: …") and never sent:
+- #2033 (27196), #637 (27398) and #1144 at Confirmation, #34 (27199) held: "an answer call is for a question asked at Planning or Building";
+- #43 (27240, 27266) and #1159 (27245): "waiting on the Project Manager's help request" (decide(): a gate kind waits on any open help request).
+- #757 was routed (27650, 27653: "goes to the Founder", Tier 5). The CEO's answer (row 27832, move 14843) is a `decision`, so its questions'
+  `answered_at` stays NULL: only an `answer` record closes a ticket's open questions (QueueDispatch::record). Record answers as `answer`.
+
+Fix (app/lib/TaskCall.php): `TaskCall::ANSWER_STAGES` (planning, building, hold, implementation, confirmation): an answer call starts at
+every open stage; in answer mode `$s['help'] = 0`, so a help request never holds it (as r2e-b's verify); the help request stays open for
+its session. Tests: `tools/deciding-pm-tests/questions_2067_db.php` (the six cases as on live, 15/15; all six fail on the live
+TaskCall.php); `questions_2061_db.php` (its refusal case is now a non-Work ticket) and `tools/pipeline-repairs-tests/questions.php` (its
+help-request case now asserts the call starts) updated, 21/21 and 37/37; every deciding-pm db test passes; brief-apply, session-records and
+tools-only fail the same checks with and without this change (not this zip's).
+
+### Next (not done here)
+
+- #1031's and #201's sends are refused on `deliveries/queue-truth-1b.json` (stale "pending" though withdrawn, naming QueueDispatch.php):
+  the zip check's in-flight read keeps a withdrawn release in flight. Ticket and fix it at the cause.
+- Watch the answer calls the next sweep starts on the six tickets, and the next deliver that commits a pm-task branch (land.py live).
+- As before: #118's watched condition and unhold; #700/#712/#713; r3–r5.
+
+## What the system learned (r2e-d)
+
+- A value pasted into a shell script is code. Every `${{ }}` that isn't fixed by the run itself now goes through env, and a test reads
+  every workflow for it: the failure's own message (with backticks) was what broke the step that should have recorded it.
+- A branch is checked against main, not against what it changed: GitHub refused the App a branch whose only "workflow change" was main's
+  newer copy it lacked. The run's own commits go on main's tip; a run can't be safe from main moving under it any other way.
+- A router that hands off to a gate built for another flow inherits that flow's refusals: the answer call's Planning/Building rule and its
+  help-request wait were the stage dispatch's, and made the deciding PM's questions unroutable once a ticket moved on. "Said once a day"
+  looked like routing to nobody; a refusal that can never clear by itself is a bug, not a wait.
+- A row id and a move number are different keys: the report's numbers were moves; the live rows were read by task, then by id.
+
 ## What the system learned (r2e)
 
 - A state with no way out but the thing that caused it: the system's own Done (GaugeTasks' $done) had no Undo, and the reopen path
