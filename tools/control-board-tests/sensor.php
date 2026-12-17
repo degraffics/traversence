@@ -37,9 +37,9 @@ ControlSensor::note(500);
 $r = $pdo->query('SELECT path, code FROM control_errors')->fetch(PDO::FETCH_ASSOC);
 $t('a server error on search\'s path is noted', $r && $r['path'] === '/api/search.php' && (int) $r['code'] === 500, $r);
 $cols = array_column($pdo->query('SHOW COLUMNS FROM control_errors')->fetchAll(PDO::FETCH_ASSOC), 'Field');
-$t('…path and status only: no query string, address or user', $cols === ['id', 'path', 'code', 'at'] && !str_contains((string) $r['path'], 'secret'), $cols);
+$t('…path and status only: no query string, address or user', $cols === ['id', 'path', 'code', 'at', 'src'] && !str_contains((string) $r['path'], 'secret'), $cols);
 $_SERVER['REQUEST_URI'] = '/explore/show-low'; ControlSensor::note(500);
-$t('a path no duty watches isn\'t noted', (int) $pdo->query('SELECT COUNT(*) FROM control_errors')->fetchColumn() === 1);
+$t('a path no duty watches is noted too (stage B, #2125: every path; its cause is a ticket, not the duty\'s alarm)', (int) $pdo->query('SELECT COUNT(*) FROM control_errors')->fetchColumn() === 2 && ControlSensor::partOf('/explore/show-low') === '');
 $t('sign-in and payments\' paths are watched', ControlSensor::partOf('/api/auth/login.php') === 'site:signin' && ControlSensor::partOf('/api/qb-webhook.php') === 'site:payments' && ControlSensor::partOf('/q.php') === 'site:search');
 
 // 4. the register: each part with its duty
