@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50037482216, group 000)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50037482216: already \u00b7 a live read (live-read) \u00b7 already done: #628 is already live on the mirror. I ran no live-read, so the 'Plan set' records on #370, #372, #373 and #374 and the absence of open asks on them are unproven. `planstep_test.php` ran 41 passed, 4 failed against the mirror. Those four tests expect `workers/x.py` to be refused, but l\u2026 \u00b7 cost $0.17 (the builder's call, for the group #628). https://github.com/degraffics/traversence/actions/runs/50037482216",
-    "role": "Builder"
-   },
-   "n": 15852,
-   "at": "2026-12-17T11:04:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50037482216)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50037482216 group 000 (#628): already (#628 already) \u00b7 already done: #628 is already live on the mirror. I ran no live-read, so the 'Plan set' records on #370, #372, #373 and #374 and the absence of open asks on them are unproven. `planstep_test.php` ran 41 passed, 4 failed against the mirror. Those four tests expect `workers/x.py` to be refused, but l\u2026; cost $0.17",
-    "role": "Project Manager"
-   },
-   "n": 15853,
-   "at": "2026-12-17T11:04:04Z"
-  },
-  {
    "session": "Project Manager (pm-run 50037482216)",
    "id": 2035,
    "record": {
@@ -15024,7 +15002,18 @@
    },
    "n": 17243,
    "at": "2026-12-17T17:03:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "Gap (the two-pool rule, decisions/0183 note 8): when the plan pool is out (15:00\u201317:00 UTC today), the PM waited on capacity for every step, including steps the Batch lane (API credit) could run: triage, plan and analysis-only work such as #2109's incident sweep. Fix: UsageMeter/route picker routes a thinking-only step to Batch when the plan pool is short, and only plan-only steps (a build needing the repo and tools) wait.",
+    "role": "CEO"
+   },
+   "n": 17244,
+   "at": "2026-12-17T17:04:08Z"
   }
  ],
- "last_n": 17240
+ "last_n": 17244
 }
