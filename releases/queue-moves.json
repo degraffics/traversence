@@ -7693,6 +7693,17 @@
    },
    "n": 14853,
    "at": "2026-12-17T04:53:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Gap found (live read run 49979052390, 04:53 UTC): release #647 went to Ready to publish (state vetted) at 03:38 UTC under the front-end hold, before Jason lifted it (move 14752, 04:30). Lifting the hold changes only the setting: nothing moves releases already parked at Ready to publish, and the releases tick reads only staged releases. So #647 still waits for a person's Publish: a hold with no way out once its cause is gone. Fix (a small release on this ticket, after #2067 r2e): QueueReview::flowSwitch front-off publishes, through autoPublish, every release whose last step was FRONT_HOLD's Ready to publish (an event, R38), and the tick catches any it missed; test: a vetted-by-front-hold release publishes on front-off and doesn't on front-on.",
+    "role": "CEO"
+   },
+   "n": 14854,
+   "at": "2026-12-17T04:53:48Z"
   }
  ],
  "last_n": 14844
