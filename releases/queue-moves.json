@@ -4,40 +4,6 @@
    "session": "PM task call (1031-261217072825)",
    "id": 1031,
    "record": {
-    "kind": "result",
-    "body": "Answered Tier 1; no files touched.",
-    "role": "PM task call"
-   },
-   "n": 15126,
-   "at": "2026-12-17T07:29:49Z"
-  },
-  {
-   "session": "PM task call (1031-261217072825)",
-   "id": 1031,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 15127,
-   "at": "2026-12-17T07:29:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50000528318)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50000528318 ended (#2035): mode deliver; jobs: read success, triage skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50000528318",
-    "role": ""
-   },
-   "n": 15128,
-   "at": "2026-12-17T07:29:58Z"
-  },
-  {
-   "session": "PM task call (1031-261217072825)",
-   "id": 1031,
-   "record": {
     "kind": "outcome",
     "body": "Task call 1031-261217072825: done \u00b7 answered Tier 1 (already set): the build session sets deliveries/queue-truth-1b.json to 'withdrawn' (and its README row), then sends the release unchanged. The stale-record cause gets its own ticket. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T12:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50001020240",
     "role": "PM task call"
@@ -13699,7 +13665,18 @@
    },
    "n": 16438,
    "at": "2026-12-17T13:29:49Z"
+  },
+  {
+   "session": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
+   "id": 2067,
+   "record": {
+    "kind": "result",
+    "body": "The Done-when gate's false negative (#2090's #685 and #690): donewhen.py parse gave a clause's page checks who '' and beforeafter.mjs doneFor ran them for every account; on an /admin page the 11 non-staff accounts get a sign-in page, so 'Done' and 'In progress' missed (690.json's 22 blocks: those accounts, phone) while the Executive's page showed them. Fixed: an admin page's clause checks are read as the Executive, as pages() already does. PR #2514 merged, test in tools/page-audit/test_named_tests_2067.py.",
+    "role": "Builder 2090"
+   },
+   "n": 16439,
+   "at": "2026-12-17T13:30:04Z"
   }
  ],
- "last_n": 16438
+ "last_n": 16439
 }
