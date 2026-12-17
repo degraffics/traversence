@@ -1,56 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 759,
-   "goal": "A client-order payment recorded by our team or taken by card posts once and is never lost, and a charged card always has its ledger row (clients, bookkeeping)",
-   "n": 15017,
-   "at": "2026-12-17T06:55:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 759,
-   "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "n": 15018,
-   "at": "2026-12-17T06:55:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 759,
-   "scope": "app/lib/ClientOrders.php, app/lib/Orders.php, tools/money-review-tests/client-payment-once.php",
-   "n": 15019,
-   "at": "2026-12-17T06:55:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 759,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 the lock, token key and kept card ledger row are already on the live mirror (ClientOrders.php:2192, :2210-2218, :1735-1744; the test has 8 cases); what remains is the duplicate-webhook case in client-payment-once.php, then the verifier's run; cites decisions/0178",
-    "role": "project-manager"
-   },
-   "n": 15020,
-   "at": "2026-12-17T06:55:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49995724139, plan 000)",
-   "id": 723,
-   "goal": "A rental's card hold never lapses before capture, its deposit refund or capture runs once, and the order isn't booked as paid before capture (renters and businesses)",
-   "n": 15021,
-   "at": "2026-12-17T06:55:09Z"
-  },
-  {
-   "session": "Builder (pm-run 49995724139, group 000)",
-   "id": 997,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 49995724139: already \u00b7 commit 7a7b4c0ab; file:line beforeafter.yml:99, live-read.yml:48, pm-task.yml:101; a live read (live-read) \u00b7 already done: #997 is already in `main` as commit 7a7b4c0ab. `tools/page-audit/pw-install.sh` exists and passes `bash -n`. All five workflows call it: `beforeafter.yml:99`, `live-read.yml:48`, `pm-task.yml:101`, `search-probe.yml:44`, and `site-checks.yml:94` and `:217`. When `playwright install-de\u2026 \u00b7 cost $0.09 (the builder's call, for the group #997). https://github.com/degraffics/traversence/actions/runs/49995724139",
-    "role": "Builder"
-   },
-   "n": 15022,
-   "at": "2026-12-17T06:55:11Z"
-  },
-  {
    "session": "Project Manager (pm-run 49995724139)",
    "id": 2035,
    "record": {
@@ -13423,7 +13373,20 @@
    "note": "r4: result vs time",
    "n": 16308,
    "at": "2026-12-17T12:54:58Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
+   "id": 2035,
+   "record": {
+    "kind": "end",
+    "body": "Builder (move 16154), done. (1) The 12-16 applies ran (moves 13809, 13817); the site kept exempt tickets (QueueReview::exempt) with only a note and --done skipped them for good. (2) Built (PRs #2492, #2499, merged): stale re-triage (a verdict over 24h with nothing since, or a closing verdict on a still-open ticket), the Batch lane with a session fallback, a daily burn-down (05:17 UTC). (3) pm-run 50055751623 re-triaged 93 (92 stale), session lane (the Actions BATCH_API_KEY isn't workspace-scoped: HTTP 400), applied as triage-2035-50055751623, $1.15. Before (12:34): 338 open; 267 do, 39 close, 17 merge, 14 tier5. After (12:53): 330 open (2 closed, 1 done, 5 verified Done); 280 do, 37 close, 7 merge, 6 tier5. 37 close verdicts were kept open again, most likely Critical guard-rail or Unstick tickets (exemptRow keeps Critical). Suggest a change to QueueReview::apply: a spot-checked close carries out on a Critical ticket. #2035 left at Building so batch.py can book to it. Hand-off: handoffs/2026-12-17-2035-stale-retriage/README.md",
+    "role": "",
+    "context_k": 175,
+    "cost_usd": 1.15
+   },
+   "n": 16309,
+   "at": "2026-12-17T12:55:13Z"
   }
  ],
- "last_n": 16306
+ "last_n": 16309
 }
