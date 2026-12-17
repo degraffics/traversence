@@ -4,40 +4,6 @@
    "session": "PM task call (759-261217071615)",
    "id": 759,
    "record": {
-    "kind": "files",
-    "body": "none changed (verify)",
-    "role": "PM task call"
-   },
-   "n": 15093,
-   "at": "2026-12-17T07:21:15Z"
-  },
-  {
-   "session": "PM task call (759-261217071615)",
-   "id": 759,
-   "record": {
-    "kind": "result",
-    "body": "FAIL in part. Ran tools/money-review-tests/client-payment-once.php against traverse-3way-sync/sync-app (mock QB, test DB): 8 passed, 0 failed (same token once; own tokens both kept; tv-pay lock refuses; charged card keeps ledger row when received() throws). Mirror shows lock at sync-app/lib/ClientOrders.php recordPayment (GET_LOCK tv-pay-<oid>, ~l.2192), token key and kept ledger row in the card path (~l.1735-1744). NOT SHOWN: the new duplicate-webhook case (same card charge key delivered twice leaves one order_ledger row) is not in the test file, no test named for it; needs the test extended (paths in scope). Release #659 live 2026-12-17T07:13Z, byte-checked (live-read/ticket.json). No sandbox check written for #759 (VerifyReads CHECKS).",
-    "role": "PM task call"
-   },
-   "n": 15094,
-   "at": "2026-12-17T07:21:16Z"
-  },
-  {
-   "session": "PM task call (759-261217071615)",
-   "id": 759,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail, duplicate-webhook case missing",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 15095,
-   "at": "2026-12-17T07:21:18Z"
-  },
-  {
-   "session": "PM task call (759-261217071615)",
-   "id": 759,
-   "record": {
     "kind": "outcome",
     "body": "Task call 759-261217071615: failed \u00b7 8/8 existing cases pass and the lock, token key and kept ledger row are in the live mirror, but the new duplicate-webhook case is missing from client-payment-once.php (cost $0.15) (limit five_hour allowed, resets 2026-12-17T12:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49999198043",
     "role": "PM task call"
@@ -13699,7 +13665,18 @@
    },
    "n": 16406,
    "at": "2026-12-17T13:20:48Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50061739375)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50061739375 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50061739375",
+    "role": ""
+   },
+   "n": 16407,
+   "at": "2026-12-17T13:21:32Z"
   }
  ],
- "last_n": 16405
+ "last_n": 16407
 }
