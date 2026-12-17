@@ -1,9 +1,67 @@
 {
  "release": "687",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T13:13:41.530Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 90,
- "run": "https://github.com/degraffics/traversence/actions/runs/50059585889",
- "signins_failed": {}
+ "seconds": 293,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50060625888",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/687/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/687/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/687/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/687/faq-php-390-after.jpg"
+  }
+ ]
 }
