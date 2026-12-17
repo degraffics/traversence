@@ -4,28 +4,6 @@
    "session": "PM task call (8-261217133004)",
    "id": 8,
    "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: replan (rescope), not re-take. ADR check: no decision names FixFollow; the R5 link is already set (Jason 2026-12-10, #628 move 1990 (3)); the overdue rule is decisions/0183 \u00a77 and Jason's rulings on #2035 (moves 14102, 14104). Record: release #664 fix-follow.zip went Live 2026-12-17 08:19Z, byte-checked 5 files (move 15338); the verify call (8-261217082057) failed only because (a) no request has cleared by itself yet on live and (b) tools/fixfollow-tests/test_fixfollow.py is missing from the repo (move 15343). Neither is a code defect, so no rebuild. Rescope #8 to two parts: 1) Builder adds tools/fixfollow-tests/test_fixfollow.py (clears on a changed bucket, triedFix on the same bucket, item missing or list not loaded stays open and counted, never throws) plus the FAQ entry as a new file under app/ui/faq/ (R16; the draft noted it could not see that folder), one small release; 2) the Done-when 'Requests clear by themselves' is confirmed by the watched event: the next release going Live while a Request-a-fix row with a matching rel is open (Releases::goLive -> FixFollow::onLive, notice one line). The Project Manager waits on that event instead of a timer (R38), then confirms; if none occurs, Confirm on the tests alone is the PM's call. Authority: lane rescope within Tier 4 (0179/0180 \u00a71); no new rule, so no tier 5; no money (R29).",
-    "role": "PM task call"
-   },
-   "n": 16487,
-   "at": "2026-12-17T13:32:34Z"
-  },
-  {
-   "session": "PM task call (8-261217133004)",
-   "id": 8,
-   "record": {
-    "kind": "result",
-    "body": "answered: replan, add missing test and FAQ file, watch next Live event",
-    "role": "PM task call"
-   },
-   "n": 16488,
-   "at": "2026-12-17T13:32:36Z"
-  },
-  {
-   "session": "PM task call (8-261217133004)",
-   "id": 8,
-   "record": {
     "kind": "end",
     "body": "COO answer recorded",
     "role": "PM task call",
@@ -15524,7 +15502,18 @@
    },
    "n": 17913,
    "at": "2026-12-17T19:32:33Z"
+  },
+  {
+   "session": "PM task call (822-261217193010)",
+   "id": 822,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 822-261217193010: done \u00b7 COO answer recorded on #822: replan as a test-only follow-up, since the build is live but the \"tests cover both\" part of the Done-when is missing. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50138829914",
+    "role": "PM task call"
+   },
+   "n": 17914,
+   "at": "2026-12-17T19:32:37Z"
   }
  ],
- "last_n": 17913
+ "last_n": 17914
 }
