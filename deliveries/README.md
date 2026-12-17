@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `fix-follow.zip` | cbb34ec Sync: 2026-12-17 08:02 UTC | pending |  | `app/admin/control-console.php`, `app/lib/FixFollow.php`, `app/lib/GaugeTasks.php`, `app/lib/Releases.php`, `app/ui/faq/140-how-the-site-works/0030-when-a-fix-i-asked-for-goes-live-does-its-request-clear.md` | fix follow-through at Live (FixFollow); built on Sync: 2026-12-17T08:02:41Z Sent through git (releases/inbox). |
 | `ledger-6.zip` | cbb34ec Sync: 2026-12-17 08:02 UTC | pending |  | `app/admin/operations-console.php`, `app/admin/paid-ledger-console.php`, `app/lib/PaidLedger.php`, `app/ui/faq/140-how-the-site-works/0030-does-traversence-spend-more-than-it-earns.md` | The Ledger fold in Modules: one row per paid account (cap, spend, bills, source) and its check; built on Sync: 2026-12-17T08:02:41Z Sent through git (releases/inbox). |
 | `needs-founder-3.zip` | 11d5f47 Sync: 2026-12-17 07:35 UTC | live | Release #662 (byte-checked by the site, sync cbb34ec) |  | Needs Founder: Brief being written, recommended option first, longest-waiting ruling first, empty-state words; built on Sync: 2026-12-17 07:35 UTC Sent through git (releases/inbox). |
 | `wq1031.zip` | 11d5f47 Sync: 2026-12-17 07:35 UTC | live | Release #661 (byte-checked by the site, sync 57bb74f) |  | sweep keeps a task call's claim until its outcome; built on Sync: 2026-12-17T07:35:55Z Sent through git (releases/inbox). |
