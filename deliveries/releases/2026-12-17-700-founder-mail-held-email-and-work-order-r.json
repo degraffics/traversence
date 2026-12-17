@@ -1,0 +1,39 @@
+{
+    "id": 700,
+    "title": "Founder mail, held email and work order reminders keep their schedule",
+    "why": "founder_mail_tick, notify_release and work_orders_tick (#614, #1324, #1382) went late or silent because their cron lines drifted (founder mail read every 16 minutes) or were taken out, and a 'changed' or 'removed' mark kept the pace keeper from ever correcting them. They are now held at their pace whatever job_setup says and a missing line is put back by the hourly look (unless the one scheduler call runs them), logged on the Control board.",
+    "proposals": "",
+    "zip": "jobs-pace-614.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Scheduler.php": {
+            "sha": "41026ec182ed35b6631cf0211408272ba6642ac213b7358c295c7d1b6abdab51",
+            "size": 58745,
+            "live_was": "b4afb760f98516625bc0d2e6a861f3119bcd20e8275e9df582102230dc321933"
+        },
+        "app/ui/faq/150-pulse-and-notifications/0020-will-the-founder-s-emails-held-email-and-work-order-reminder.md": {
+            "sha": "4c8ac7c3adbe3d2c07633bd8dde9126791eeada79a3d32bc2106cf1abbfd14cc",
+            "size": 508,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T14:48:06+00:00",
+            "by": 0,
+            "msg": "Uploaded jobs-pace-614.zip: 2 files."
+        }
+    ]
+}
