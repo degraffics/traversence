@@ -1,0 +1,64 @@
+{
+    "id": 731,
+    "title": "Batch first while the promotional balance lasts: the Batch feeder keeps the Batch lane busy with drafts and scope calls, sparing the plan (#2033 r3)",
+    "why": "#2033 r3, Done when item h (the CEO's undo at move 18286; the verify at move 18208): nothing submitted the batch jobs. (1) app/lib/BatchFeeder.php: while ApiBalance's promotional balance is above 0, the Batch API's own hold and key are clear and the month leaves $2 under BatchRun::limitUsd (batch_month_usd within the Console limit), thinking-only kinds go by the Batch lane first though the plan pool is free: TaskCall's scope (the ADR manager's check) and approve calls, and TeamRunner's drafts of ready Building tickets, which skip the fast lane so the site's AI pool (#2144) is never drawn. (2) Events, not a timer (R38): each batch's end (BatchRun::tick) feeds the next submit (a ready Building ticket's draft, else a Planning ticket whose gate misses its scope), at most 3 out at once; the queue's drain is the backstop when the lane is idle. (3) At $0 it stops with ONE hold line on #2033 (search_index_state batch_feeder_line), said once. (4) health.php's claude_capacity carries batch_first and its line; pm-run's triage (#2030's classification) and plan steps take the Batch lane while it is on (tools/pm-run/triage.py batch_first, pm-run.yml). Decision cited: the feeder lives in the site (decisions/0180's note: the batch path reserves and settles in BatchRun; 0183 note 8: the pools read apart; a pm-run feeder would itself draw on the plan). FAQ 0890 says it. Tests: tools/batch-tests/batch_feeder_test.php 21/21 (fails on the live copy: no BatchFeeder.php), tools/pm-run/test_batch_first_2033.py 6/6; batchrun_limit/run/test unchanged and passing. No migration, no page drawn. Undo: roll back on the Releases page.",
+    "proposals": "",
+    "zip": "batch-limit-2033-r3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/0890-i-m-on-the-traversence-team-what-limits-claude-s-batch-work.md": {
+            "sha": "3ef4c705eb5d0139174c423c47e406481dff66b01f37b048bf2008c7e535b4d8",
+            "size": 2104,
+            "live_was": "6de752da68e23e02bcc21d6a537f39a02634b1442dfdaeb81c35c1c91ffe78a6"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "639a135093b1242d84fa8be95942047239341c14bae2e06142069fa9c477d048",
+            "size": 279780,
+            "live_was": "953ed69d7c3964da3992e2faba07edd717ac71001d814085fb2b0c1d7c41d42a"
+        },
+        "app/lib/BatchFeeder.php": {
+            "sha": "81cafaa1af1dd4282d75556a8ce21ced6b6e09863a65b959df9bfaec5f73df48",
+            "size": 10028,
+            "live_was": null
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "289ce64365d2d50608f39fc43ba5dacd4e544d1685d178c4febef1bdad2c9b8e",
+            "size": 60385,
+            "live_was": "34b568cd41cf3b1a8c65e01a4042ef545a10f13474aaf0156847a43b35c2b654"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "58f0392a3e919b9e47e2e2301ad926c57b3a580f900f31b2afd773eef5dadf35",
+            "size": 290938,
+            "live_was": "90f27dc566d32c60626a9587e6548d8c99d925eec3195f0ea0206817d00a2c8a"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "31a4a23b8690a421833f1e6531c51c804a6310fdf492235e738b9d4bf65aa258",
+            "size": 170849,
+            "live_was": "4a916a53c568f4a593daa6bac7afec86842f718c1aabed5741de6830d8a8ee41"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "ae080bc22b06b121acdd987e5a3f91683cb89a9f0511d248ab3b42d9a62cc375",
+            "size": 66759,
+            "live_was": "c8d2b9fe01500725a1fb045e70a2d9ccc744bb91e0a0d209d316254a041bb968"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T22:31:31+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-limit-2033-r3.zip: 7 files."
+        }
+    ]
+}
