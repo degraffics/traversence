@@ -3,13 +3,6 @@
   {
    "session": "Builder (pm-run 49884048086, group 000)",
    "id": 284,
-   "release": "nav-json-284.zip",
-   "n": 14017,
-   "at": "2026-12-16T19:42:56Z"
-  },
-  {
-   "session": "Builder (pm-run 49884048086, group 000)",
-   "id": 284,
    "record": {
     "kind": "question",
     "body": "FAQ entry for failed admin links (Open staging shows a reason page) not shipped: app/ui/faq.md is carried by public-lock-748-r2/r3 (zip check block). Needs adding to the next release after those sync. Staging sign-in and live checks on 1280/390 happen after Live.",
@@ -3988,7 +3981,18 @@
    },
    "n": 14416,
    "at": "2026-12-17T03:21:37Z"
+  },
+  {
+   "session": "PM task call (755-261217032016)",
+   "id": 755,
+   "record": {
+    "kind": "decision",
+    "body": "the CTO (the executive the question names) Tier 4 answer: ADR check: not already set. git grep of decisions/, faq.md, handoffs/ and traverse-3way-sync/sync-app/lib/Thresholds.php (GATES) finds no sign-in, current-password or guest-code limit and no resend cooldown (decisions/0105 line 98 only names a 'failed sign-in spike' Pulse source; no AuthThrottle exists on the live mirror). Setting these security defaults is Tier 4 security-lane work, not a new Founder rule, money policy or mission (R20, 0179/0180 \u00a71), so not tier 5. Suggest a change to decisions/0133/0163 (Thresholds::GATES, numbers, tunable, each 'number' kind, read by AuthThrottle): auth_fail_per_account = 5 wrong tries per email/account (min 3, max 20); auth_fail_per_address = 20 wrong tries per IP address across accounts (min 5, max 100); auth_fail_window_min = 15 minutes (window counting failures and lockout length once the limit is hit; min 5, max 120); guest_code_tries = 5 wrong guest message codes per code/listing thread and per address (min 3, max 20), same window and lockout; resend_cooldown_sec = 60 seconds between resendConfirm sends to one address (min 30, max 600). Rules: current-password tries on change-password.php and request-change.php share the per-account count with sign-in; a success clears that account's count (not the address's); while locked, even the right password is refused with 429 and a retry time; refusals say how to go on (R26: wait N minutes, or reset the password / ask our team); counts keyed on the account/email and address, stored in app/migrations/755_auth_throttle.sql, no extra spend (R36); lockout events feed the Pulse Security source (0105). Proceed with the plan on these defaults; staff may tune within the min/max in Thresholds.",
+    "role": "PM task call"
+   },
+   "n": 14417,
+   "at": "2026-12-17T03:21:48Z"
   }
  ],
- "last_n": 14416
+ "last_n": 14417
 }
