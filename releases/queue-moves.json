@@ -4,17 +4,6 @@
    "session": "PM task call (118-261217033002)",
    "id": 118,
    "record": {
-    "kind": "start",
-    "body": "ADR check for #27256",
-    "role": "PM task call"
-   },
-   "n": 14482,
-   "at": "2026-12-17T03:32:16Z"
-  },
-  {
-   "session": "PM task call (118-261217033002)",
-   "id": 118,
-   "record": {
     "kind": "decision",
     "body": "the Project Manager (its lane manager) Tier 3 answer: keep #118 open as the parent goal; it is not a buildable release and needs no In scope list of its own. Already set: decisions/0181 note of 2026-12-03 item 4 (Jason, Tier 5): the Dec 22 code freeze and the Dec 31 go/no-go stand, and go means every Launch Checklist item ticked; item 2 replaces \u00a71's six gates with the Launch Checklist (gates are candidate items), item 3: each item has its tickets, each ticket names its item, an item is ticked only by its check passing on live. So the builds live on the checklist items' own tickets (CLAUDE.md R5), not on #118. Closing it is the executives' Dec 31 go/no-go on live checks (0181 \u00a71; 0179/0180 tiers); the Project Manager moves its stage on that evidence (R0, 0182 \u00a72.5), and no Founder ruling is needed unless a Tier 5 item (e.g. the real $4.95 purchase and refund, R29) is among the unticked. R5 link: already set, Jason 2026-12-10, #628 move 1990 (3).",
     "role": "PM task call"
@@ -10990,7 +10979,14 @@
    "done_when": "Automated Sales Tax is on in QuickBooks sandbox with plan taxability and Arizona TPT, and a sandbox order's invoice shows TxnTaxDetail.TotalTax matching the order's tax_cents; a sandbox refund's RefundReceipt reverses that tax in the order's proportion (QuickBooksPay::refundReceipt); a credit issued instead of a refund posts a CreditMemo that reverses the same proportional tax (QuickBooksPay::creditMemo no longer TaxCodeRef NON) and the ledger row records the tax reversed; the sandbox entries for sale, refund and credit reversal are listed on the ticket with their QuickBooks ids; unused and expired credits (Orders::creditBalance lots, CREDIT_DAYS 365) show as a liability total in Reports for Arizona unclaimed-property; the CFO's dormancy period and reporting confirmation is recorded on the ticket citing Arizona's own sources",
    "n": 15548,
    "at": "2026-12-17T09:32:16Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50021091519, plan 000)",
+   "id": 720,
+   "scope": "app/lib/QuickBooksPay.php, app/lib/Orders.php, app/lib/Books.php, app/ui/faq/, tools/order-tests/",
+   "n": 15549,
+   "at": "2026-12-17T09:32:19Z"
   }
  ],
- "last_n": 15546
+ "last_n": 15549
 }
