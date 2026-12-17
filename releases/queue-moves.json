@@ -4,24 +4,6 @@
    "session": "Project Manager (pm-run 49967976411)",
    "id": 118,
    "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended question with no release, so pm-run 49967976411 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 14469,
-   "at": "2026-12-17T03:30:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49967976411)",
-   "id": 118,
-   "stage": "building",
-   "n": 14470,
-   "at": "2026-12-17T03:30:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49967976411)",
-   "id": 118,
-   "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 49967976411 delivers it now, group \"launch goal\", P2, team: builder, verifier; with #118. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
     "role": "project-manager"
@@ -10958,7 +10940,18 @@
    },
    "n": 15533,
    "at": "2026-12-17T09:30:28Z"
+  },
+  {
+   "session": "PM task call (28-261217092910)",
+   "id": 28,
+   "record": {
+    "kind": "decision",
+    "body": "the CFO (a money question: decisions/0180 \u00a74.1) Tier 4 answer: already set, nothing for Tier 5. The split is already ordered by decisions/0175 'Build order' (items 1-4: paused-by-system, board, eight stages, one definition) which says 0169's release 1 (App store tab, Apps page, app definitions) builds on it; and decisions/0169 'Build order' item 1 (Shop/App store/Apps page/app definition) then item 2.1-2.6 apps in Jason's order: QuickBooks Bookkeeper, QuickBooks Payments, Stripe Payments, Facebook Personal, Facebook Business, Storefront. So the PM may ticket it as separate releases in that order (an R5/R3a ticketing call, Tier 1-2, within the PM's lane; the 2026-12-10 ruling #628 move 1990 (3) lets agents take any ticket under their role). Money rules for the paid-app tickets, set in 0169 \u00a74: free apps install at once; paid apps are charged first through the order system (monthly or yearly), so nothing costs us before it is paid (R36); setup starts once paid. Real money stays a person's check: every app's sandbox/pre-flight uses QuickBooksPay::guardReal()/testHere() (R29); refunds by the CFO under 0178, never Undo (R23). No new money policy is asked; no Founder ruling needed.",
+    "role": "PM task call"
+   },
+   "n": 15534,
+   "at": "2026-12-17T09:30:38Z"
   }
  ],
- "last_n": 15533
+ "last_n": 15534
 }
