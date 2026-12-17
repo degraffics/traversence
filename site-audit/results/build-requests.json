@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T14:14:46.147Z",
+ "at": "2026-12-17T14:25:17.713Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -24,14 +24,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T14:00:24Z",
    "at_utc": "2026-12-10T08:26:39Z"
-  },
-  {
-   "id": 727,
-   "what": "Card and rental money paths safe: ledger written with each charge, holds and deposits settle once, no overselling",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-17T14:00:24Z",
-   "at_utc": "2026-12-10T08:26:48Z"
   },
   {
    "id": 757,
@@ -2930,7 +2922,7 @@
    "owner": "Release line (session_01CXLi5jUERktaQyfVHekd5i)",
    "release": "release-149.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "Over a week on live, every release whose after-look verdict passed reads Live within 10 minutes of that verdict (none left at staged); two releases staged together publish in their staged order, and a file that moved on live is rebased or refused loudly in the release log; tests for Releases::agentGate/autoPublish pass N of N",
@@ -5599,15 +5591,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "Task #727: Card and rental money paths safe: ledger written with each charge, holds and deposits settle once, no overselling\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #322, #324, #326, #409. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Card and rental money paths are safe for buyers and businesses: each charge has its ledger row, each hold and deposit settles once, nothing is oversold\nIn scope: app/lib/ClientOrders.php, app/lib/MarketCheckout.php, app/lib/MarketPay.php, app/lib/KindCheckout.php, website/api/market-pay.php, tools/money-review-tests/card-rental-paths.php\nDone when: sandbox tests on staging (tools/money-review-tests/, mock/sandbox gateways only, no real Stripe, Square or QuickBooks call, R29 via QuickBooksPay::guardReal()/testHere()) show: a card charge and its order_ledger row are written together or not at all (M15); a rental hold is booked paid only after capture (M22); a repeated deposit refund or capture runs once (M05); the last seat or rental date cannot be sold twice (M19, same test as #252); the Finance, Tax & Billing Ops checks pass\nDecisions: 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "card-rental-paths-test passes (tools/money-review-tests/card-rental-paths.php, sandbox/mock only, R29 via QuickBooksPay::guardReal()/testHere(): M15 charge and order_ledger row written together, M22 hold booked paid only after capture, M05 repeated deposit refund or capture runs once, M19 last seat or date sold once); oversell-test passes (tools/money-review-tests/oversell.php)",
-   "session": "",
+   "session": "PM task call (727-261217142348)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7349,7 +7341,7 @@
    "tier": null,
    "build_brief": "Tools-only, no site file; already on main (G30, PR #2215). queue.py (the 'isn't open' refusal, ~line 152-155): a recording by 'PM task call (<id>-<stamp>)' on its own ticket <id> passes though the git list doesn't show it yet; other tickets and sessions stay refused. Test tools/batch-tests/test_queue_new_goal.py (4 tests OK: own-ticket pass, other ticket/session refused). Nothing left to draft.",
    "done_when": "tools/batch-tests/test_queue_new_goal.py: a PM task call's records on its own ticket pass while the list doesn't show it; another ticket or a session is still refused; on live, the Work queue thread of a ticket made a minute earlier shows its first task call's start, result and end, with no \"isn't open\" refusal",
-   "session": "PM task call (1010-261217140810)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 07:12 UTC: PM task call (1010-261217070803) was silent on it.",
    "help": [
     "Help request: task call 1010-261213013252 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -10351,7 +10343,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "",
+   "session": "PM task call (2090-261217141639)",
    "returned": "",
    "help": [
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10550,7 +10542,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "pm-run.yml shows 3 runs in progress at once (one triage beside deliveries when both wait); no two runs share a ticket or scope file (releases/pm-locks.json); a triage run never runs beside another triage run; tools/deciding-pm-tests/parallel_752_db.php passes on MariaDB",
+   "done_when": "parallel_752_db-test passes (tools/deciding-pm-tests/parallel_752_db.php on MariaDB: one triage beside N-1 deliveries, never two triage runs); pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait; no two runs share a ticket or scope file in releases/pm-locks.json",
    "session": "",
    "returned": "Returned to the queue Dec 17, 13:41 UTC: Session (session_01CXLi5hfbEhoRNRrVujkcAd) was silent on it.",
    "help": [],
@@ -10561,42 +10553,6 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 2105,
-   "at_utc": "2026-12-17T13:55:30Z",
-   "gauge": "area:releases",
-   "build": "",
-   "item": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
-   "what": "A verify call couldn't read a page or run a test its ticket's Done when names, after its 2 tries",
-   "was": "task",
-   "why": "Verify call 3-261217134338 on #3 (https://github.com/degraffics/traversence/actions/runs/50066936272) read the live site twice and still couldn't judge: the acknowledged alarms' \"Seen by\" and Undo are in closed drawers on the live page, so the read can't show them. The mirror's code has all three parts. (cost $0.14) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) · run: https://githu. Fix t",
-   "source": "TaskCall #2067 r2j",
-   "owner": "a staff member",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2105 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
    "offered_utc": "",
    "late": false
   },
@@ -10663,11 +10619,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 13,
-    "new_since_last_audit": 13,
+    "total": 14,
+    "new_since_last_audit": 14,
     "trend": "new",
     "by": {
-     "TaskCall": 4,
+     "TaskCall": 5,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -10953,7 +10909,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 133,
+   "TaskCall": 134,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11078,6 +11034,12 @@
    "count": 389,
    "last_day": [
     {
+     "record": 31496,
+     "ticket": 1010,
+     "kind": "outcome",
+     "words": "Task call 1010-261217140810: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
+    {
      "record": 31486,
      "ticket": 139,
      "kind": "outcome",
@@ -11190,18 +11152,12 @@
      "ticket": 14,
      "kind": "incident",
      "words": "0182: PM task call (14-261217133006) · task #14 · 2026-12-17 13:36 UTC · its check failed or it gave no verdict: no ans…"
-    },
-    {
-     "record": 30205,
-     "ticket": 2035,
-     "kind": "incident",
-     "words": "0182: PM task call (2035-261217131520) · task #2035 · 2026-12-17 13:20 UTC · its check failed or it gave no verdict: th…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (13): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (14): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (5): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
@@ -11226,10 +11182,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15469,
+   "agent": 15483,
    "escalation": 148,
    "substitution": 604,
-   "person": 1969,
+   "person": 1989,
    "governance": 186
   },
   "agent_share": 0.954,
@@ -11340,10 +11296,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2160,
+    "agent": 2174,
     "escalation": 39,
     "substitution": 62,
-    "person": 1331,
+    "person": 1351,
     "governance": 30
    }
   ],
@@ -11361,7 +11317,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 193,
+    "person": 195,
     "governance": 23
    },
    {
@@ -11417,7 +11373,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 568,
+    "person": 578,
     "governance": 20
    },
    {
@@ -11454,10 +11410,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13399,
+    "agent": 13407,
     "escalation": 74,
     "substitution": 398,
-    "person": 698,
+    "person": 704,
     "governance": 99
    },
    {
@@ -11465,7 +11421,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 74,
-    "person": 259,
+    "person": 261,
     "governance": 25
    },
    {
@@ -11534,7 +11490,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 299,
+    "agent": 305,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12275,7 +12231,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 114,
+    "person": 116,
     "governance": 2
    },
    {
@@ -12320,7 +12276,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 514,
+    "person": 524,
     "governance": 10
    },
    {
@@ -12353,10 +12309,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1602,
+    "agent": 1610,
     "escalation": 22,
     "substitution": 43,
-    "person": 364,
+    "person": 370,
     "governance": 12
    },
    {
@@ -12365,7 +12321,7 @@
     "agent": 0,
     "escalation": 6,
     "substitution": 6,
-    "person": 179,
+    "person": 181,
     "governance": 3
    },
    {
@@ -12425,7 +12381,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 278,
+    "agent": 284,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
