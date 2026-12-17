@@ -6,7 +6,7 @@
     "zip": "team-vet-standin-2110.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -44,9 +44,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T20:09:12+00:00",
+        "at": "2026-12-17T20:13:19+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -62,9 +62,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "2 problems: Done when: what the ticket asked for: /admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (executive, /admin/config/team, desktop) · https://github.com/degraffics/traversence/actions/runs/50146563425"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 2 problems: Done when: what the ticket asked for: /admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (executive, /admin/config/team, desktop) · https://github.com/degraffics/traversence/actions/runs/50146563425"
     },
     "log": [
         {
@@ -96,6 +101,21 @@
             "at": "2026-12-17T20:09:12+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T20:09:14+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T20:13:19+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: /admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (executive, /admin/config/team, desktop)"
+        },
+        {
+            "at": "2026-12-17T20:13:19+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: /admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (/admin/config/team, desktop); /admin/config/team shows 'Passed' under Test ticket for each role made active: \"Passed\" isn't on the page (/admin/config/team, phone) (the report: https://github.com/degraffics/traversence/actions/runs/50146563425). Nothing on the live site changed; task #2110 goes back to its agent for a fixed build (4 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
