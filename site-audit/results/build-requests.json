@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T22:50:15.702Z",
+ "at": "2026-12-17T22:55:18.842Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -24,14 +24,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T08:26:57Z"
-  },
-  {
-   "id": 905,
-   "what": "TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:15:10Z",
-   "at_utc": "2026-12-10T18:24:36Z"
   },
   {
    "id": 86,
@@ -7295,11 +7287,11 @@
    "tier": null,
    "build_brief": "Task #905: TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)\nWhy: Scope and collect calls that record their one question end RESULT: fail (TaskCall.php 563, 574), so 14 tickets' correct calls became failures and help requests (G17); TaskCall::outcome doesn't call DraftCheck::onStaleApply or read MACHINERY_SITE (G15); an apply started on #220, fenced for the Founder, and send.py checks the fence only with --team-ticket (G20). (source: releases/help-plan.json G15, G17, G20; #628)\nGoal: The Project Manager's task calls keep working on their own: a question ends the pass as the next step, a stale apply is redrafted, an unreachable site is retried, and a Founder-briefed ticket gets no build call, so no help request is raised for what the machinery can handle.\nIn scope: app/lib/TaskCall.php, app/lib/DraftCheck.php, tools/pm-task/task-call-test.php, tools/pm-task/test_outcome.py\nDone when: On the live Queue (admin), a scope or collect call that records its question shows the ticket asked with no incident and no help request; a stale apply shows a redraft record and an unreachable verify a retry, each with no help request; a brief_to founder ticket has no apply call started; G17's tickets show no open help requests; php tools/pm-task/task-call-test.php and python3 tools/pm-task/test_outcome.py pass\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "a scope or collect call that records its question shows the ticket asked with no incident and no help request, a stale apply a redraft record, an unreachable verify a retry, and a brief_to founder ticket no apply call started; G17's tickets show no open help requests; php tools/pm-task/task-call-test.php and python3 tools/pm-task/test_outcome.py pass",
-   "session": "",
+   "session": "PM task call (905-261217225346)",
    "returned": "Returned to the queue Dec 17, 18:15 UTC: PM task call (905-261217134525) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11196,39 +11188,6 @@
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
    "late": false
-  },
-  {
-   "id": 2151,
-   "at_utc": "2026-12-17T22:45:58Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
-   "was": "task",
-   "why": "The deciding PM's deliver run (asked at 22:45 UTC: a change on #1257: a decision record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #138, #169, #188, #214, #218, #260, #265, #603, #667, #688, #689, #690, #692 and 104 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -11833,13 +11792,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17085,
-   "escalation": 220,
+   "agent": 17089,
+   "escalation": 222,
    "substitution": 632,
-   "person": 2632,
+   "person": 2635,
    "governance": 203
   },
-  "agent_share": 0.953,
+  "agent_share": 0.952,
   "days": [
    {
     "day": "2026-12-04",
@@ -11947,10 +11906,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3776,
-    "escalation": 111,
+    "agent": 3780,
+    "escalation": 113,
     "substitution": 90,
-    "person": 1994,
+    "person": 1997,
     "governance": 47
    }
   ],
@@ -12024,7 +11983,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 820,
+    "person": 822,
     "governance": 20
    },
    {
@@ -12061,10 +12020,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14351,
-    "escalation": 146,
+    "agent": 14354,
+    "escalation": 148,
     "substitution": 419,
-    "person": 1013,
+    "person": 1014,
     "governance": 111
    },
    {
@@ -12141,7 +12100,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 556,
+    "agent": 557,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12936,7 +12895,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 766,
+    "person": 768,
     "governance": 10
    },
    {
@@ -12969,10 +12928,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2554,
-    "escalation": 94,
+    "agent": 2557,
+    "escalation": 96,
     "substitution": 64,
-    "person": 678,
+    "person": 679,
     "governance": 24
    },
    {
@@ -13041,7 +13000,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 535,
+    "agent": 536,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13246,12 +13205,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 175,
+  "planning": 174,
   "briefs_being_completed": 3,
   "building": 4,
   "implementation": 2,
   "confirmation": 66,
   "stuck": 42,
-  "done": 977
+  "done": 978
  }
 }
