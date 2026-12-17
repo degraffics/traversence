@@ -265,6 +265,52 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
   Name #905 and the queue behind it in release.json's why. Then settle #2068 once runs flow, tested on the live case.
 - Not done here (next): #118's watched condition and unhold; #700/#712/#713 watched on their paths.mjs runs; r3–r5.
 
+## r2e-c (Live): a claim is an obstacle, never a stop — `wq2067-r2e-c.zip`, release #658
+
+Builder session_01CXLi5k7MbkSyR1LYgzReBc, ticket #2067. The case: no pm-run from 04:58 to 06:42 UTC. pm-run 49979285494's group #905 was
+refused at send by session …Bao6's claim on `TaskCall::decide`; the claim came back at 05:10, but #905 already had deliveries, so it sat
+outside `DecidingPm::work()`, the signature never changed, and the spinning guard (#2068) held every run, with #757 and the queue behind it.
+
+- Site (`app/lib/DecidingPm.php`, `website/api/queue-pull.php`): `claims()`/`claimsOf()` read the change claims in force from
+  `releases/checkouts.json` as the site's paths (sync-app/ -> app/); `held()` (pure) names the first claim of another ticket's holder on a
+  file a ticket's scope or refusal names (a path, `Name.php`, `Name::fn`; an ended pm-run's claim holds nothing). `work()` leaves a held
+  ticket out of the Do set (said in `work()['held']`) and takes a delivery send.py refused on a claim back in once that claim ends (`:c`
+  in its signature, as triage.py's `delivery()` 'again'). `claimsChanged()` (from queue-pull.php) compares the claims with the last read
+  (`search_index_state` deciding_pm_claims): a returned claim a refused delivery named clears `spin_sig`/`sig`, says so on #2035
+  ("Claim returned (#2067): …"), records "Settled (#2067 r2e-c)" on the guard's cause ticket, settles it, and kicks the PM; any other
+  return kicks too; the first read kicks.
+- Tools: `triage.py do_groups(held=scope_held)` skips a ticket whose scope an active holder claims (skipped "held"; one
+  "PM hold (#2067): not taken now: …" note per holder) and takes the next group; `queue-ping.yml` pings on `releases/checkouts.json` too;
+  `pm-run.yml`'s Do-groups step gets `GH_TOKEN` (PR #2451: without it `checkout.holder` read pm-run 49960837285 as "not readable" and
+  held 6 tickets on its ended claim of QueueDispatch.php in run 49994301902; that claim lapsed at 06:44).
+- Tests: `tools/deciding-pm-tests/claims_2067_db.php` 26/26 on MariaDB (the live case: held, the trip, the return, #2068 settled, the
+  queue behind it moves; stops at its first check on the live copy); `tools/pm-run/test_claims_2067.py` 3/3; tools/pm-run 34 passed;
+  deciding-pm db, r2, r3, r3c–r3g2, questions, landing, r2e, claims_2061 pass on the build.
+- Live 06:39 UTC (release #658), Sync b8ea34b (06:41 UTC), byte-checked (37c414baa). PR #2450 (b91681755) and #2451 in main.
+- Proven live: the first queue-pull after Live answered "The deciding PM's deliver run asked (the claims read first (#2067 r2e-c))";
+  #2068 closed itself at 06:42:40 ("Done by itself: the waiting work changed, so the deciding PM's runs go on"); pm-run 49994301902
+  started by itself at 06:42:42 (6 held, #201 delivered, #866/#1209 planned), and its end asked pm-run 49995187893 at 06:48:52.
+
+### Next (not done here)
+
+- Live harm seen in pm-run 49994301902 (ticket it): the deliver job's result step puts `${{ steps.land.outputs.why }}` into the script
+  text (`pm-run.yml` line ~477), so a backtick in land.py's message ran as a command (exit 127) and the result was lost; pass step
+  outputs through `env:`. land.py's push of `pm-task-201` was refused ("refusing to allow a GitHub App to create or update workflow"):
+  its branch carried pm-run.yml's change merged into main mid-run (PR #2451); land should rebase onto main, never merge it in.
+- #201's send was blocked by the zip check on `queue-truth-1b` "not live yet" though r0 closed its delivery as withdrawn: check zipcheck's
+  in-flight read.
+- As before: #118's watched condition and unhold; #700/#712/#713 watched on their paths.mjs runs; r3–r5.
+
+## What the system learned (r2e-c)
+
+- A guard that keys on "the same work" must see every obstacle that work can wait on: a claim is one, and work() didn't read claims, so
+  an obstacle's end was invisible and the guard held the whole PM. Obstacles the work depends on are now inputs to its signature.
+- Two lists of "what waits" (the site's work() and triage.py's do_groups) drifted: #905 was a retake for the run and not work for the site.
+  The same rule now lives in both (a refused delivery is work again once its claim ends), each tested on #905.
+- A holder check that can't read GitHub holds by default: a missing token made an ended run's claim hold 6 tickets. Unreadable means
+  "ask with a token", never silently "held".
+- A workflow change merged while a run is going reaches that run's land push and is refused (the run's token can't write workflows).
+
 ## What the system learned (r2e)
 
 - A state with no way out but the thing that caused it: the system's own Done (GaugeTasks' $done) had no Undo, and the reopen path
