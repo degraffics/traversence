@@ -1,0 +1,34 @@
+{
+    "id": 660,
+    "title": "#2067 r2e-d: a run's question reaches its answerer at any open stage, and no help request holds its answer call",
+    "why": "The CEO found no run question routed since the PM runs resumed at 06:42 (#2033, #34, #43, #1159, #1144, #637). Live rows: DecidingPm::routeQuestion reached TaskCall::start's answer call every time and it was refused for good: #2033, #1144 and #637 at Confirmation and #34 held ('an answer call is for a question asked at Planning or Building'), #43 and #1159 behind an open help request ('waiting on the Project Manager's help request'), each said once a day and never sent. An answer call now starts at every open stage (TaskCall::ANSWER_STAGES) and a help request never holds it (as r2e-b's verify); the help request stays open for its session. Tests: tools/deciding-pm-tests/questions_2067_db.php (the six live cases, 15/15; all six fail on the live TaskCall.php). Not visitor-facing: no FAQ entry.",
+    "proposals": "",
+    "zip": "wq2067-r2e-d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "a89cb329e4c9246fd84baf393418464430ba0af5d46cd9be7fadce35b45ff0dd",
+            "size": 273928,
+            "live_was": "0456a02d7177900a1b7e0e1366d7b2bb36138de4f6f973e63dde3d009606fa2a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T07:27:03+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2067-r2e-d.zip: 1 files."
+        }
+    ]
+}
