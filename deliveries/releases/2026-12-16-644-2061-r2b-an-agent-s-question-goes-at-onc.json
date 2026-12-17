@@ -1,0 +1,44 @@
+{
+    "id": 644,
+    "title": "#2061 r2b: an agent's question goes at once to its answerer, and the PM is kicked on the answer",
+    "why": "#2061 r2 item 1 (the CEO's brief; cases #34, #47, #755). A question the deciding PM's runs ask was recorded and nothing sent it anywhere: QueueDispatch::record starts no step on a question, and TaskCall's answer path (answerOpen) is off while the stage dispatch is off. Now DecidingPm routes each one on the run's step or end record on #2035 (and its resume() backstop): only a session can do it (#47's browser suites) -> a session help request carrying it; a Tier 5 ticket -> the Founder's Decision Brief (only Tier 5 reaches him); else an answer call (TaskCall approve, answer mode) as the executive the question names (the COO on decisions/0176, #34), its Tier 3-4 role when a decision is missing (#755's numbers), or the Project Manager itself. A delivery that ended on 'question' (#47) is recorded as its question and routed the same way. The answer (an answer call's 'Question #N answered by', or an answer record) kicks the PM. TaskCall::openAsked reads the PM runs' questions; TaskCall::answerer takes the question's words. Tests: tools/deciding-pm-tests/questions_2061_db.php (21 on MariaDB); deciding_pm r3, r3e, r3f, r3g, r3g2, question-verdict.php and stall-route.php the same as on the live copy.",
+    "proposals": "",
+    "zip": "wq2061-r2b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2960-i-m-on-the-traversence-team-who-answers-an-agent-s-question.md": {
+            "sha": "4c99c47e70969f73536a7ef19e1679a06c512656dd38cba757ac6ea4023068b2",
+            "size": 800,
+            "live_was": null
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "9dcd4d412b7c81e1b2304bd0a7d2f10d5586e7767a6bd1eb42dad84b6320dc84",
+            "size": 269550,
+            "live_was": "0fd8a1d3bc5d49b7e0e853cf3b1f8ea75ad542ddfca6156e8aedf70351b86f96"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "7cf041a61cea06c0ef0023d6da85864cb2a9bb858b1c5df8dde1d3da6a7a836d",
+            "size": 106594,
+            "live_was": "44450ffb941041b4e6adb86331eb532ab3b05c4e506869709d6b0ace47a5b877"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T03:09:04+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2061-r2b.zip: 3 files."
+        }
+    ]
+}
