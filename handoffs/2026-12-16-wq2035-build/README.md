@@ -253,3 +253,63 @@ for every PM join and close, waited 45 minutes. Machinery, for the session manag
   ticket's next steps, and a guard line that starts steps can feed the loop it is guarding against.
 - The resend fast path reuses the withdrawn release's before look: a change to how the look reads a page (design-rules.mjs) makes before
   and after unequal until a fresh before look is taken (#612). A zip with the same bytes as a withdrawn one is "already in": change release.json.
+
+## Release 3f (built): always on — the PM's runs start on events; the drain's own slot; the session help request; queue truth
+
+Builder session_01CXLi5jMrSpMt5DHWggtSNt, on the CEO's 3f brief (Jason's moves 13497, 13860, 14087: "Have the PM agent always on so it
+always moves the queue along"). Agents aren't sessions: the runs are pm-run.yml, site-dispatched; a session is only an escalation.
+- **Site** (`pm-always-on-2035-r3f.zip`, PR #2414): `DecidingPm::kick()` asks repository_dispatch pm-run (AuditClock::askGitHub) for the
+  next work (`work()`: untriaged open tickets → triage, batches 0; else Do tickets not delivered → deliver, groups 1, triage.py's dispatch
+  order) unless a run is queued or running (`AuditClock::active('pm-run.yml')`, GitHub's own list, leaving out the run whose outcome it
+  reads; the run state in search_index_state `deciding_pm_run` as the fallback). Events: a run's outcome on #2035 (`onRecord` → `outcome()`),
+  a new ticket (`QueueTruth::onNew`), Critical (`QueueTruth::set`), expedite, "Escalation done" (any record). Backstop: `resume()` on the
+  drain when no ask or outcome came in PmCommand::BACKSTOP_MINUTES. Capacity short → a WAIT on #2035; `rerun()` asks again once it frees.
+  A run that ended with the same work waiting unchanged trips `guard:pm:spin` (FlowGuard, COO lane, one cause ticket) and no run is asked
+  for that same work until it changes (no count); the change settles it.
+  `liveVerify()`: a release's byte check (ReleaseWatch's outcome record) starts the verify for ANY ticket the release names (moved to
+  Confirmation, a session's left-over name cleared, with Undo `queue.py pm <id> unconfirm`); `liveVerifies()` is the drain's backstop,
+  one at a time while no PM task call is out. `TaskCall::onLive($pm)`. `helpRequest()`: a PM record "route: session, because …" opens ONE
+  help request on the ticket ("Waiting on a session", the CEO's lane), never a ticket; `choose()` names in-run calls `agent`.
+  `Dispatcher::FIRST` = queue_drain_tick: it takes Fast's first slot (team_tick 40 s + batch_tick 45 s starved it at 23:00 and 23:15).
+  Queue truth: `QueueTruth::condition` reads `rel_live` (the zip Live, or the newest Live release whose release.json named the ticket and
+  no named zip still on its way: control-console's tv_cb_wq_records) as "Waiting on its verify", never "going live"; `settle()`: a row
+  with the stalled flag is "Stalled", never "In progress", and its chip is dropped. #2033 was already Done on live (23:33 UTC).
+- **Docs:** pm-run.yml records an outcome on #2035 when a run takes nothing or its read fails (the chain never stops silently), accepts
+  the `agent` route; triage.py route tuple and the deliver brief's escalation line; tests `deciding_pm_r3f_db.php` 38/38 (the four end-to-end
+  cases: a run ending starts the next, a capacity wait resumes, a run that changes nothing trips the guard, Live starts its verify),
+  r1/r2/r3/r3c/r3d/r3e pass (r3's route words and r3e's "not the PM's" case updated for 3f), dispatch r1 48/48 (the drain first),
+  test_triage 18.
+
+**Live**: pm-always-on-2035-r3f.zip, Sync 586cf94 (2026-12-17 00:03 UTC), 7/7 files byte-match the build. PRs #2414 and this
+hand-off's. The first run with no person: pm-run 49938532250 (repository_dispatch, 00:09 UTC).
+
+What the system learned: a run posts its outcome while it still runs, so "is a run going" must leave out the run whose outcome it is
+reading (AuditClock::active's $except), or the chain stops at its own last outcome. A run that finds nothing must still post an
+outcome, or the event chain ends silently. An arrow fn in PHP captures by value: a test's counter read through one never moves.
+
+## Next (3g): the CEO's additions of 2026-12-16 ~23:41–23:50 UTC (Jason's direction, recorded on #2035), in this order
+1. **Kick on every ticket change** (Jason): every change to a ticket's stage, status, condition or obstacle (set, cleared or changed) calls
+   `DecidingPm::kick`: condition records, holds/unholds, answers, a verifier's or reviewer's verdict, a claim freed, a release state change
+   (staged, withdrawn, Live), a capacity hold lifting, a guard trip or clear. Hook the shared writers (QueueDispatch::record,
+   GaugeTasks' stage setter, the condition setter, Releases' state), not each caller. 3f already kicks on a run's outcome, a new ticket,
+   Critical, expedite and "Escalation done"; QueueDispatch.php and GaugeTasks.php were held by #735 (#632) during 3f.
+2. **One overdue-expectation check** (Jason, ~00:09 UTC: "Also the absence of an expected change should as well"; it replaces the
+   stopped check below): a ticket whose expected change doesn't come within its expected time (0183's note of 2026-12-12: each stage and
+   condition's expected duration and exit event; FlowGuard's per-kind norms, no fixed caps) is a kick for that ticket: no verify after
+   Live, no outcome after a run, no staging after a send, no review recorded, a watched condition's event overdue. The PM acts (re-route,
+   retry, escalate by tier), recorded as a state on the ticket (guard-as-state, #616), never a new ticket. It runs on the drain's
+   backstop slot (the only timer, R38). **Result vs time** (Jason, ~00:10 UTC): each step names its expected result (the ticket's next
+   state or record) and its expected time; the kick fires when (a) the time passes without the result, or (b) the step ends without its
+   result (a run "done" that changed nothing, Live with no verify verdict, a verify with no verdict, a review call with no record).
+   "Result vs time" is recorded per step kind and role for Operations. It covers the stopped check: **The stopped check (R0)**: an open ticket with no move since its last event, no Tier 5 brief and no watched condition naming the event
+   it waits on is a "stopped" fault: the check kicks the PM for it and records it on Operations. The PM never stops on an obstacle: it
+   picks a route that clears it (agent, Batch, code, a Tier 3–4 lane, a session help request); the only stop is a Tier 5 Decision Brief.
+3. **A Tier 4 "changes" verdict after Done reopens** the ticket into the PM's order, its steps as the Done-when delta (Undo kept); reopen
+   #2033 with it (the CFO's review, move 14094: Batch and the site's AI counted together against the Console's $109, the max lowered to
+   109, January's figure stated, the stale $50 wording fixed, suggested changes to 0180 and 0183 §4.4).
+4. **Every step record carries who** (role plus run or session id), **what** (step and outcome), **where** (link), **when** (the actual
+   time) and **why** (rule or ruling), added once in the shared writer (queue.py record / QueueDispatch::record), not per caller.
+5. **The audit's path to the PM** (the CEO's check): confirm on live that a Work ticket opened from a confirmed Audit finding
+   (GaugeTasks::auditOpen) fires QueueTruth::onNew's kick (it goes through GaugeTasks::add, so it should); that pm-run's triage and
+   deliver read Audit-born tickets (work() and triage.py take ticket type 'work' only: Audit tickets needing a Work decision are not
+   read); and which of the audit's stage moves were task calls (dead while pm_task_calls is off).
