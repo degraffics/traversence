@@ -5,17 +5,6 @@
    "id": 749,
    "brief": {
     "fields": {
-     "b_pros": "Indexing starts about two weeks early, so the pilot towns' pages can rank by launch."
-    }
-   },
-   "n": 16274,
-   "at": "2026-12-17T12:50:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 749,
-   "brief": {
-    "fields": {
      "b_cons": "Pages still being fixed before the code freeze get indexed as they are; mistakes become public and take time to fall out of search."
     }
    },
@@ -15612,7 +15601,23 @@
    },
    "n": 17710,
    "at": "2026-12-17T18:50:26Z"
+  },
+  {
+   "session": "Session (Project Manager \u00b7 collect)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Project Manager's test ticket fails: its gate step doesn't apply to the test ticket as made (TeamVet, test #415)",
+    "why": "Found on #2110 (team_settings vet:project-manager, read from live 2026-12-17). Cause from the code: TeamVet makes the test ticket's Done when 'its result is on the role's page'; 'page' matches EditorialDirector::SCREEN, so DesignGate asks for a mockup and GaugeTasks::gate isn't empty, so TeamRunner::applies('gate') is false. Fix carried in #2110's release.",
+    "source": "",
+    "goal": "",
+    "done_when": "The Project Manager's Test ticket line on /admin/config/team reads Passed after team_audit_tick runs on staging",
+    "type": "issue",
+    "words": "Found on #2110 (team_settings vet:project-manager, read from live 2026-12-17). Cause from the code: TeamVet makes the test ticket's Done when 'its result is on the role's page'; 'page' matches EditorialDirector::SCREEN, so DesignGate asks for a mockup and GaugeTasks::gate isn't empty, so TeamRunner::applies('gate') is false. Fix carried in #2110's release.",
+    "refs": []
+   },
+   "n": 17711,
+   "at": "2026-12-17T18:50:28Z"
   }
  ],
- "last_n": 17710
+ "last_n": 17711
 }
