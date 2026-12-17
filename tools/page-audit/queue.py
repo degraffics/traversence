@@ -414,6 +414,11 @@ def dw_check(text, live_only=None, adds=None, docs=None):
     if miss:
         raise SystemExit('Refused: it names %s, which %s not in the repo. Name a test that exists, or the file its release adds with '
                          '--adds "tools/<area>-tests/<file>" (#2067 r2j: a plan never names a test nobody writes).' % ('; '.join(miss)[:500], 'is' if len(miss) == 1 else 'are'))
+    # #2067 r6b: every clause one its verifier can read (the site's Plan gate, GaugeTasks::doneWhenUnread, refuses it otherwise), live-only or not
+    secs = donewhen.sections(os.environ.get('TV_MIRROR') or os.path.join(os.path.dirname(DOCS), 'traverse-3way-sync'))
+    why = donewhen.verifier_problem(text, secs)
+    if why:
+        raise SystemExit('Refused: ' + why + '.')
     if (live_only or '').strip():
         return
     why = donewhen.plan_problem(text)

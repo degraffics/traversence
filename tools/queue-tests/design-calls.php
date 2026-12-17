@@ -24,7 +24,7 @@ $sw('pm_task_calls', 'on'); $sw('team_runner', 'off');
 $sent = []; TaskCall::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = $p; return ''; }; TaskCall::$claims = fn () => [];
 // a page-changing ticket (its words name /faq.php) with its scope filled: only its design holds it
 $add = function (int $id, array $x = []) use ($pdo) {
-    $r = $x + ['goal' => 'Launch Checklist: the FAQ answers it (#191)', 'done_when' => 'The FAQ page shows the new answer at 1280 and 390', 'what' => 'Add the cancellation answer to /faq.php'];
+    $r = $x + ['goal' => 'Launch Checklist: the FAQ answers it (#191)', 'done_when' => '/faq.php shows \'Can I\' at 1280 and 390', 'what' => 'Add the cancellation answer to /faq.php'];
     $pdo->prepare("INSERT INTO control_gauge_tasks (id, gauge, item, what, why, source, kind, ticket, stage, goal, done_when, in_scope, owner, session, at, tier, flag)
         VALUES (?, 'area:records', ?, ?, 'its words', 'test', 'fix', 'work', 'planning', ?, ?, '', 'system · Project Manager', '', UTC_TIMESTAMP(), NULL, '')")
         ->execute([$id, 'w' . $id, $r['what'], $r['goal'], $r['done_when']]);
