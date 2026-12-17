@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T17:47:03.555Z",
+ "at": "2026-12-17T17:48:23.909Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4993,7 +4993,7 @@
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
    "done_when": "A data migration is recorded as applied only after it runs. A test shows an unrun data migration is run, not cleared. #366's Tier 4 review is recorded.",
-   "session": "PM task call (697-261217174501)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 697-261217035810 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6424,7 +6424,7 @@
    "tier": 4,
    "build_brief": "Only pages that should be indexed carry no noindex once the lock lifts; the sitemap lists exactly them; tags (description, canonical, og) on them. Lock stays on (#748's switch). See the plan record.",
    "done_when": "On live: trial and unverified listings, first-look guides, drafts, story-only places, posts and results each print noindex. Guides, journeys and public landmarks are in the sitemap. Each page has one title, one description, one canonical address and Open Graph tags. No page says \"Traversence placeholder page.\" No held name (decisions/0066) is in a title, description, sitemap or structured data. Gate 6's measure passes on live: a guide is indexable and a trial listing is not.",
-   "session": "PM task call (747-261217174504)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 06:15 UTC: Builder (cse_01CXLi5iDSQdNq46Pw21zMB7) was silent on it.",
    "help": [],
    "lane": "marketing-director",
@@ -7596,7 +7596,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/queue-dispatch-tests draftcheck tests: '- none' parses to no question; a guessed-API, moved-file or unanswered-mirror check records 'redraft', is redrafted at once and failedChecks stays 0; two real questions still escalate; the redraft after a moved file tells the model the file is carried fresh. On live after Live: no new 'Help request (escalation): … draft checks' whose counted checks are of those kinds.",
-   "session": "PM task call (924-261217174502)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 924-261212000223 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7701,7 +7701,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A release reads Live, byte-checked within a couple of minutes of its Sync commit; tickPace's test puts a drifted line back; releases-pull.php runs the release watch.",
-   "session": "PM task call (996-261217174503)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 996-261212000514 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10675,7 +10675,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11686,6 +11686,111 @@
    "shown_stage": "Planning",
    "status": "Next up",
    "late": false
+  },
+  {
+   "id": 2125,
+   "at_utc": "2026-12-17T17:47:16Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Blueprint stage B, the catcher: widen ControlSensor and Database.php's shutdown hook from search/sign-in/payments to every path, behind TicketGuard's one ticket per cause; then the readiness pre-flight lines; then browser error reporting (#2109's patterns",
+   "what": "Blueprint stage B, the catcher: widen ControlSensor and Database.php's shutdown hook from search/sign-in/payments to every path, behind TicketGuard's one ticket per cause; then the readiness pre-flight lines; then browser error reporting (#2109's patterns)",
+   "was": "task",
+   "why": "Jason, 2026-12-17 ~17:4x UTC: 'yes, send it with that order' (blueprint gap list, decisions/0183 note of 2026-12-17). #2109 inventory: 1462 of 1468 failure modes reach no one (research/ai-results/2109/inventory.md). Starts only once stage A (#2067's machinery items, #2110) is closed.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "A forced 5xx on a non-critical path opens one ticket via TicketGuard (chain test); readiness lines and browser errors each route the same; inventory.md's NOBODY count re-run falls to the expected-user-error rows",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2126,
+   "at_utc": "2026-12-17T17:47:49Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Blueprint stage C, intake routes: customer Pulse defects to linked Work tickets with a reply on Done; repeated friction; privacy, accessibility, legal and 0066 intake with a deadline; security and sending alarms; the site down from outside; checklist and ",
+   "what": "Blueprint stage C, intake routes: customer Pulse defects to linked Work tickets with a reply on Done; repeated friction; privacy, accessibility, legal and 0066 intake with a deadline; security and sending alarms; the site down from outside; checklist and review items coming due",
+   "was": "task",
+   "why": "Jason, 2026-12-17 ~17:4x UTC: 'yes, send it with that order' (blueprint gap list, decisions/0183 note of 2026-12-17). Jason confirmed these routes as set (blueprint Step 1). Starts only once stage B is closed.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Each route has a chain test that creates its source event and finds one linked Work ticket (and, for Pulse defects, the reply on Done)",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2127,
+   "at_utc": "2026-12-17T17:47:55Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Blueprint stage D: fix the 7 rule/FAQ mismatches (staff-task approval, contact-page reports, advocates' tickets, the CIO review ticket, the simplicity veto, the SMS cap ticket, business owners' support tickets), and add a code check per blueprint step tha",
+   "what": "Blueprint stage D: fix the 7 rule/FAQ mismatches (staff-task approval, contact-page reports, advocates' tickets, the CIO review ticket, the simplicity veto, the SMS cap ticket, business owners' support tickets), and add a code check per blueprint step that holds a ticket when its step is skipped",
+   "was": "task",
+   "why": "Jason, 2026-12-17 ~17:4x UTC: 'yes, send it with that order' (blueprint gap list, decisions/0183 note of 2026-12-17). Starts only once stage C is closed.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Each of the 7 is either the FAQ corrected or the route built, with its check; a test per blueprint step shows a skipped step holds the ticket",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2127 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -12284,11 +12389,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16013,
+   "agent": 16020,
    "escalation": 160,
    "substitution": 607,
    "person": 2167,
-   "governance": 196
+   "governance": 197
   },
   "agent_share": 0.954,
   "days": [
@@ -12398,11 +12503,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2704,
+    "agent": 2711,
     "escalation": 51,
     "substitution": 65,
     "person": 1529,
-    "governance": 40
+    "governance": 41
    }
   ],
   "roles": [
@@ -12512,11 +12617,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13669,
+    "agent": 13676,
     "escalation": 86,
     "substitution": 400,
     "person": 767,
-    "governance": 106
+    "governance": 107
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -13411,11 +13516,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1872,
+    "agent": 1879,
     "escalation": 34,
     "substitution": 45,
     "person": 433,
-    "governance": 19
+    "governance": 20
    },
    {
     "day": "2026-12-17",
@@ -13688,7 +13793,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 141,
+  "planning": 144,
   "briefs_being_completed": 3,
   "building": 3,
   "implementation": 0,
