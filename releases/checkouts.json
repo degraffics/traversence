@@ -234,6 +234,203 @@
    "expires": "2026-12-17T21:24:03Z",
    "release": "ruling-keeps-tree-approval-193.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "advance",
+    "fromGit",
+    "pmEvent",
+    "withdraw"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {
+    "withdraw": [
+     "app/lib/QueueReview.php",
+     "app/lib/TeamRunner.php",
+     "app/lib/TeamVet.php",
+     "app/lib/TicketIntake.php",
+     "website/admin/api.php"
+    ],
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "onHeld",
+    "start"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {
+    "start": [
+     "app/lib/Corrections.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DraftCheck.php"
+    ],
+    "onHeld": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/DecidingPm.php",
+   "functions": [
+    "claimsChanged",
+    "claimsOf",
+    "deliveryQuestion",
+    "helpRequest",
+    "kick",
+    "note",
+    "onRecord",
+    "outcome",
+    "reopen",
+    "resume"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {
+    "claimsChanged": [
+     "website/api/queue-pull.php"
+    ],
+    "note": [
+     "app/lib/ExpectedTime.php",
+     "app/lib/QueueReview.php",
+     "app/lib/TicketGuard.php"
+    ],
+    "onRecord": [
+     "app/lib/TaskCall.php"
+    ],
+    "kick": [
+     "app/lib/ExpectedTime.php",
+     "app/lib/QueueTruth.php"
+    ],
+    "resume": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "ensureRecords",
+    "record"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {
+    "record": [
+     "app/lib/AdrCheck.php",
+     "app/lib/BatchRun.php",
+     "app/lib/BeforeAfter.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DraftCheck.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/PmCommand.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php"
+    ],
+    "ensureRecords": [
+     "app/lib/Corrections.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/ExpectedTime.php",
+     "app/lib/QueueReview.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TicketGuard.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueReview.php",
+   "functions": [
+    "cleanDues",
+    "consolidateMeta",
+    "escalationRuns"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {
+    "cleanDues": [
+     "app/admin/control-console.php"
+    ],
+    "consolidateMeta": [
+     "app/lib/TeamRunner.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/ExpectedTime.php",
+   "functions": [
+    "escalate"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/PmCommand.php",
+   "functions": [
+    "onEvent"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {
+    "onEvent": [
+     "app/lib/ExpectedTime.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/TeamRunner.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/FlowGuard.php",
+   "functions": [
+    "lift"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jYuxNibaFXLN8BqnR",
+   "why": "#2067 \u00b7 #2067 r3a: one kick path, one 5W writer, runaway path guard, review on hold",
+   "since": "2026-12-17T17:24:20Z",
+   "expires": "2026-12-17T21:24:20Z",
+   "release": "wq2067-r3a.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
