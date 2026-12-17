@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2036-261216154504)",
-   "id": 2036,
-   "scope": "app/lib/FlowMeasures.php, app/lib/TaskCall.php",
-   "build_brief": "Cause (read from the mirror): #2033's Confirm clock ran while its verify call waited on a named event (TaskCall::verifyWait: the release's byte check, or the next run), because FlowMeasures::conditions never emits 'delayed:event' (its CONDS row exists; 'r5' not built), so the wait counted as Moving Confirm time against the 15 min Urgent seed and tripped 'past its Confirm time'; no rework, no failure, no harm. FlowMeasures.php::conditions: emit delayed:event (why = the wait's words, since = when its wait line was recorded) for a ticket at confirmation whose latest TaskCall::WAIT_BYTE/WAIT_RUN decision has no verify start after it; the sync() ledger then measures it apart, so board() stops counting it as stage time. TaskCall.php::verifyWait,sayOnce: expose one read-only helper waitingSince($pdo,$id) returning the open wait's record time or null, used by conditions(); no change to when verify starts. Not changed: the 15 min seed stays (0183 s4); retiring existing 'past its Confirm time' guard rails is #2030's Done-when question, a follow-up, not this scope. Test (apply session adds tools/ flow-measures test): a confirmation ticket with a WAIT_BYTE line and no verify yields delayed:event and board() over is ''; the same ticket on the old code shows over=stage after 16 min (fails old, passes new); a ticket with no wait line stays Moving.",
-   "n": 13788,
-   "at": "2026-12-16T15:46:58Z"
-  },
-  {
    "session": "PM task call (259-261216154518)",
    "id": 259,
    "scope": "tools/batch/batch.py, tools/batch/test_batch_rules.py",
@@ -3973,7 +3965,15 @@
    },
    "n": 14187,
    "at": "2026-12-17T01:27:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kGn8st51gbYp1rQ9X)",
+   "id": 2035,
+   "stage": "building",
+   "note": "Release 3g-2 (deciding-pm-2035-r3g2.zip, named on it first so its earlier Live release doesn't advance it again): back to Building for its build; 3g-1 (#635) stays Live.",
+   "n": 14188,
+   "at": "2026-12-17T01:27:16Z"
   }
  ],
- "last_n": 14187
+ "last_n": 14188
 }
