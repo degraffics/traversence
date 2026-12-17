@@ -18,6 +18,10 @@ export async function readDw(p, d, w, SITE, OUT) {
   let res; try { res = await p.goto(SITE + d.page, { waitUntil: 'load', timeout: 60000 }); } catch (e) { return { read: false, why: 'not opened: ' + String(e.message || e).slice(0, 160) }; }
   await p.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   await p.waitForTimeout(800);
+  // a section folded shut is still the page's: open every <details> (a drawer such as #3's acknowledged alarm, "Seen by" and its Undo
+  // inside it) before reading; nothing is pressed, no request is made (#2067 r2j: verify 3-261217134338 read the board with them shut)
+  await p.evaluate(() => document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; })).catch(() => {});
+  await p.waitForTimeout(300);
   let r; try { r = await p.evaluate(look); } catch (e) { return { read: false, why: 'not read: ' + String(e.message || e).slice(0, 160) }; }
   const status = res ? res.status() : 0;
   const name = fileOf(d.page, w);

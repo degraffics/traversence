@@ -17,7 +17,7 @@ let pass = 0, fail = 0;
 const ok = (c, what) => { c ? pass++ : fail++; console.log(`${c ? '  ok ' : 'FAIL '} ${what}`); };
 
 const control = `<html><body><h1>System Control Board</h1><div class="trip"><span>W1 tripped: 3 failures in an hour.</span>
-  <span class="state">Seen by Sam, 10:02 AM (MST)</span><button title="Undo" class="ico"><svg width="16" height="16"></svg></button></div>
+  <details><summary>Acknowledged</summary><span class="state">Seen by Sam, 10:02 AM (MST)</span><button title="Undo" class="ico"><svg width="16" height="16"></svg></button></details></div>
   <div class="trip"><span>W3 tripped.</span><button>Acknowledge</button></div></body></html>`;
 const srv = http.createServer((q, r) => {
   if (q.url.startsWith('/admin/config/control')) { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(control); }
@@ -35,7 +35,7 @@ try {
   const p = await (await browser.newContext()).newPage();
   const r3 = await readDw(p, { page: '/admin/config/control', who: 'executive', shows: ['Seen by', 'Undo', 'Undone: it'] }, 390, SITE, OUT);
   ok(r3.read === true && r3.why === '', "#3: the Control Board is read at 390");
-  ok(r3.shows.find((x) => x.words === 'Seen by')?.found === true, "#3: 'Seen by' is found on it");
+  ok(r3.shows.find((x) => x.words === 'Seen by')?.found === true, "#3: 'Seen by' is found on it, inside a drawer folded shut (verify 3-261217134338 read it shut)");
   ok(r3.shows.find((x) => x.words === 'Undo')?.found === true, '#3: the Undo icon button is found by its title (no text of its own)');
   ok(r3.shows.find((x) => x.words === 'Undone: it')?.found === false, "#3: words that aren't there are said as not on it (a page read: the verify judges it)");
   const txt = readFileSync(join(OUT, r3.file), 'utf8');
