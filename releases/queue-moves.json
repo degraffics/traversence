@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49956065218)",
-   "id": 99,
-   "stage": "building",
-   "n": 14269,
-   "at": "2026-12-17T02:11:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49956065218)",
-   "id": 99,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49956065218 delivers it now, group \"guides\", P2, team: builder, verifier; with #99. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14270,
-   "at": "2026-12-17T02:11:20Z"
-  },
-  {
    "session": "Project Manager (pm-run 49956065218, plan 000)",
    "id": 1031,
    "done_when": "On the live Work queue, no ticket held by a 'PM task call (\u2026)' session is returned by QueueDispatch::sweep before its outcome record, and a gate or design move written after the call's own 'end' is applied, not refused; tools/queue-dispatch-tests/sweep.php passes on MariaDB showing a PM task call's claim kept until TaskCall::outcome clears it, a never-posting call still returned by silent(), and an ordinary session that ends and keeps its claim still returned",
@@ -10451,7 +10433,18 @@
    },
    "n": 15292,
    "at": "2026-12-17T08:11:18Z"
+  },
+  {
+   "session": "PM task call (201-261217080246)",
+   "id": 201,
+   "record": {
+    "kind": "files",
+    "body": "none touched (verify)",
+    "role": "PM task call"
+   },
+   "n": 15293,
+   "at": "2026-12-17T08:11:46Z"
   }
  ],
- "last_n": 15291
+ "last_n": 15293
 }
