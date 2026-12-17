@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:26:02.348Z",
+ "at": "2026-12-17T08:31:10.191Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -162,14 +162,6 @@
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
-   "id": 14,
-   "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T07:15:03Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
    "id": 15,
    "what": "M3: the Money section: Outstanding with aging, Take a payment across orders, Credits on account",
    "owner": "system · System Architect",
@@ -292,6 +284,14 @@
   {
    "id": 259,
    "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T07:15:03Z",
+   "at_utc": "2026-12-03T20:05:26Z"
+  },
+  {
+   "id": 260,
+   "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T07:15:03Z",
@@ -1160,6 +1160,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T07:00:03Z",
    "at_utc": "2026-12-16T16:30:04Z"
+  },
+  {
+   "id": 2071,
+   "what": "Alarm: Releases keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-17T08:15:12Z"
   }
  ],
  "requests": [
@@ -1332,7 +1340,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
-   "session": "PM task call (8-261217082057)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 8-261217082057 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -1451,16 +1459,16 @@
    "why": "Approved by Jason 2026-11-24, then paused by him the same day (Pause for now, add to work queue): built and reviewed as PR #1346",
    "source": "scope doc 2026-11-24 · note: Built, paused by you (PR #1346) · docs: PR #1346 paused: handoffs/order-management-m2.md, order-m2b/, 0101 notes · on resume: email error buttons in box, Ship mode Not set ✎",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "order-m2b-resume.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "ClientOrders.php::legs (new, beside boardState): leg 1 = first work order out and not received (At the vendor / Ready at <vendor> for us to collect / On its way to us, with carrier and tracking from order_work_orders.delivery/status/carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with order_lines.ship_carrier/tracking. No work order: as before. No migration.\nClientOrders.php::boardState (l.989, Delivery block l.1005-1020): word and sentence come from legs(), not the stage-only reading, so Order #12 (Will Call) no longer says 'Ready for pickup at our shop' before Receive.\nClientOrders.php::deliverables: use legs() for the delivery line where it shows the leg.\nWorkOrders.php::goesTo (new): a shipping work order with no ship-to goes to us (our address), never blank.\nWorkOrders.php::legWords (new): one wording for a work order's leg, shared by legs() and the vendor email.\nWorkOrders.php::moveItems: on Receive, the order's delivery switches from leg 1 to leg 2.\nfaq.md: delivery entry updated from the visitor's view (check faq.php# anchors first).\nMirror not checked out in this call (no traverse-3way-sync present); names taken from the ticket's earlier live check. Apply session adds tools/order-tests/m2b.php: Order #12 reads vendor leg before Receive and client leg after; no-ship-to work order goes to us. Follow-up: client-order.php and tools.php untouched.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2162,7 +2170,9 @@
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a ⓘ button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest ↗' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/…-tests check that the rules sit in client-order.php (class names, ⓘ, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the question step: route: session, because only a session can do what its question needs: \"its own question in this run: Not built: the 390 fixes (Files and versions, Shipping) need the design harness's render at 390 (R7, R17) and it isn't in this run; nothing to render the page against. Needs a session with the harness, then the Design reviewer. · order-m2b-resume.zip (send.py sent it; …\". A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "",
    "ready": true,
    "priority": 4,
@@ -4311,13 +4321,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #260: Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel\nWhy: CEO's order 19:40 (session-manager.md:733-735). Set: the queue moves on its own events (Jason 19:40; R38); only 0179 order 1 (parallel releases) is decided. PM (8) Tier 3 plus the COO's Tier 4. (source: Proposed in decisions/0181 note lines 315-323 (marked NOT in force by #1941, Jason ~20:20 UTC: suggest, not invent); ADR manager's check 2026-12-03 ~20:05)\nGoal: Keep the launch-gate lane from idling when one ticket is blocked, by getting its tier's ruling on parking blocked tickets and planning the next 2-3 in parallel (indirect link to the Launch Checklist, R5; source: Jason's 19:40 UTC 2026-12-03 order, handoffs/session-manager.md:733-735; proposal in decisions/0181 note on the priority rule, marked NOT in force)\nDone when: decisions/0181 §2 carries a dated note, ruled by the Project Manager (8) at Tier 3 and the COO at Tier 4, that adopts or declines parking blocked tickets and planning the next 2-3 in parallel; the ruling is recorded on this ticket.\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock",
-   "session": "PM task call (260-261217082338)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"#260 touches no site file (app/, website/, trvgo/) and none of this repository's tooling (tools/, .github/). Its one deliverable is a dated note in decisions/0181 §2 (a decision document), ruled by the Project Manager (Tier 3) and the COO (Tier 4). A plan scope can't name it. Who decides: the Proje…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7492,7 +7502,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 17, 7:35 AM UTC · last started Dec 17, 7:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4286. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 17, 8:20 AM UTC · last started Dec 17, 8:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4286. Opened by the system; it closes",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9213,7 +9223,7 @@
    "item": "Alarm: Anthropic (Claude) stays down",
    "what": "Alarm: Anthropic (Claude) stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 14, 11:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Claude calls are failing: 121 of 312 calls failed in 24 hours (121 failed of 312 calls in 24 hours; last answer 2026-12-17 08:15:04 UTC). What to do: Nothing, unless it keeps going: it clears when a call answers and the rate is under the line. The call log is on t",
+   "why": "It stays down: open since Dec 14, 11:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Claude calls are failing: 114 of 307 calls failed in 24 hours (114 failed of 307 calls in 24 hours; last answer 2026-12-17 08:15:55 UTC). What to do: Nothing, unless it keeps going: it clears when a call answers and the rate is under the line. The call log is on t",
    "source": "The system: an alarm (ops:cap:anthropic)",
    "owner": "system · System Architect",
    "release": "",
@@ -11031,7 +11041,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 08:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 17, 7:55 AM UTC · last started Dec 17, 7:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5638. Opened by the system; it cl",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 17, 7:55 AM UTC · last started Dec 17, 7:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5638. Opened by the system; it closes ",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11062,7 +11072,7 @@
    "item": "Alarm: Quiet hours: held email keeps flapping",
    "what": "Alarm: Quiet hours: held email keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 08:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Quiet hours: held email is late (due Dec 17, 7:55 AM UTC · last started Dec 17, 7:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5639. Opened by the system; it",
+   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Quiet hours: held email is late (due Dec 17, 7:55 AM UTC · last started Dec 17, 7:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5639. Opened by the system; it clos",
    "source": "The system: an alarm (joblate:notify_release)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11204,7 +11214,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 17, 4:46 AM UTC · last started Dec 17, 4:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5513. Opened by the system; it closes by i",
+   "why": "It stays down: open since Dec 17, 08:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 17, 8:16 AM UTC · last started Dec 17, 8:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5644. Opened by the system; it close",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11235,7 +11245,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 17, 4:50 AM UTC · last started Dec 17, 4:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5585. Opened by the system; it closes by ",
+   "why": "It stays down: open since Dec 17, 08:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Mailboxes in Pulse is late (due Dec 17, 8:20 AM UTC · last started Dec 17, 8:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5647. Opened by the system; it clos",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11447,7 +11457,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Work queue's drain is late (due Dec 17, 4:50 AM UTC · last started Dec 17, 4:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5587. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 17, 08:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 17, 8:20 AM UTC · last started Dec 17, 8:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5648. Opened by the system; it ",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11482,7 +11492,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 7:50 AM UTC · last started Dec 17, 7:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 8:20 AM UTC · last started Dec 17, 8:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it close",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12102,19 +12112,19 @@
    "item": "Alarm: Releases keeps flapping",
    "what": "Alarm: Releases keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 08:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The 10-minute release job hasn't looked in git since Dec 17, 7:45 AM UTC (Last looked 2026-12-17 07:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 17, 7:45 AM UTC (Last looked 2026-12-17 07:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://traver",
    "source": "The system: an alarm (rel:job:quiet)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12147,7 +12157,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12583,6 +12593,12 @@
    "count": 322,
    "last_day": [
     {
+     "record": 28664,
+     "ticket": 757,
+     "kind": "incident",
+     "words": "0182: ticket #757 · task #757 · 2026-12-17 08:30 UTC · A fetched batch answer (Dec 17, 08:15 UTC) not applied: no files…"
+    },
+    {
      "record": 28648,
      "ticket": 8,
      "kind": "incident",
@@ -12695,12 +12711,6 @@
      "ticket": 214,
      "kind": "incident",
      "words": "0182: ticket #214 · task #214 · 2026-12-17 07:45 UTC · A fetched batch answer (Dec 17, 04:45 UTC) not applied: no files…"
-    },
-    {
-     "record": 28343,
-     "ticket": 3,
-     "kind": "incident",
-     "words": "R6: PM task call (3-261217073317) · task #3 · 2026-12-17 07:35 UTC · claim held after the session ended · evidence: htt…"
     }
    ]
   },
@@ -12730,10 +12740,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14066,
+   "agent": 14071,
    "escalation": 122,
    "substitution": 551,
-   "person": 1263,
+   "person": 1274,
    "governance": 171
   },
   "agent_share": 0.954,
@@ -12844,10 +12854,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 757,
+    "agent": 762,
     "escalation": 13,
     "substitution": 9,
-    "person": 625,
+    "person": 636,
     "governance": 15
    }
   ],
@@ -12921,7 +12931,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 293,
+    "person": 296,
     "governance": 17
    },
    {
@@ -12958,10 +12968,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12341,
+    "agent": 12346,
     "escalation": 54,
     "substitution": 363,
-    "person": 528,
+    "person": 530,
     "governance": 92
    },
    {
@@ -12985,7 +12995,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 36,
-    "person": 42,
+    "person": 48,
     "governance": 8
    },
    {
@@ -13816,7 +13826,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 239,
+    "person": 242,
     "governance": 7
    },
    {
@@ -13840,10 +13850,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 544,
+    "agent": 549,
     "escalation": 2,
     "substitution": 8,
-    "person": 194,
+    "person": 196,
     "governance": 5
    },
    {
@@ -13861,7 +13871,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 25,
+    "person": 31,
     "governance": 0
    },
    {
