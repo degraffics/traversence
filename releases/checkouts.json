@@ -377,9 +377,16 @@
    "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
    "why": "#735 \u00b7 #735: the Work queue panel says what is true",
    "since": "2026-12-17T13:02:46Z",
-   "expires": "2026-12-17T17:02:46Z",
+   "expires": "2026-12-17T17:05:15Z",
    "release": "wq-true-735.zip",
-   "callers": {}
+   "callers": {
+    "condition": [
+     "app/admin/control-console.php"
+    ],
+    "stageTruth": [
+     "app/admin/control-console.php"
+    ]
+   }
   },
   {
    "path": "app/lib/GaugeTasks.php",
@@ -390,23 +397,33 @@
    "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
    "why": "#735 \u00b7 #735: the Work queue panel says what is true",
    "since": "2026-12-17T13:02:46Z",
-   "expires": "2026-12-17T17:02:46Z",
+   "expires": "2026-12-17T17:05:15Z",
    "release": "wq-true-735.zip",
-   "callers": {}
+   "callers": {
+    "report": [
+     "app/lib/StepLedger.php",
+     "website/api/health.php"
+    ]
+   }
   },
   {
    "path": "app/lib/ControlGauges.php",
    "functions": [
     "QUEUE",
+    "devStage",
     "queueGauge"
    ],
    "kind": "change",
    "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
    "why": "#735 \u00b7 #735: the Work queue panel says what is true",
    "since": "2026-12-17T13:02:46Z",
-   "expires": "2026-12-17T17:02:46Z",
+   "expires": "2026-12-17T17:05:15Z",
    "release": "wq-true-735.zip",
-   "callers": {}
+   "callers": {
+    "queueGauge": [
+     "app/admin/control-console.php"
+    ]
+   }
   },
   {
    "path": "app/lib/Rescues.php",
@@ -418,24 +435,36 @@
    "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
    "why": "#735 \u00b7 #735: the Work queue panel says what is true",
    "since": "2026-12-17T13:02:46Z",
-   "expires": "2026-12-17T17:02:46Z",
+   "expires": "2026-12-17T17:05:15Z",
    "release": "wq-true-735.zip",
-   "callers": {}
+   "callers": {
+    "line": [
+     "app/admin/control-console.php"
+    ],
+    "streak": [
+     "app/admin/control-console.php"
+    ]
+   }
   },
   {
    "path": "app/admin/control-console.php",
    "functions": [
     "tv_cb_workqueue",
     "tv_cb_wq_ev",
+    "tv_cb_wq_list",
     "tv_cb_wq_records"
    ],
    "kind": "change",
    "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
    "why": "#735 \u00b7 #735: the Work queue panel says what is true",
    "since": "2026-12-17T13:02:46Z",
-   "expires": "2026-12-17T17:02:46Z",
+   "expires": "2026-12-17T17:05:15Z",
    "release": "wq-true-735.zip",
-   "callers": {}
+   "callers": {
+    "tv_cb_wq_list": [
+     "app/admin/tools.php"
+    ]
+   }
   },
   {
    "path": "app/lib/QueueTruth.php",
@@ -479,6 +508,43 @@
    "since": "2026-12-17T13:05:00Z",
    "expires": "2026-12-17T17:05:00Z",
    "release": "brief-answer-2067.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2940-i-m-on-the-traversence-team-how-do-we-know-the-project-manag.md",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
+   "why": "release wq-true-735.zip",
+   "since": "2026-12-17T13:05:15Z",
+   "expires": "2026-12-17T17:05:15Z",
+   "release": "wq-true-735.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/3040-i-m-on-the-traversence-team-what-do-the-work-queue-s-numbe.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
+   "why": "release wq-true-735.zip",
+   "since": "2026-12-17T13:05:15Z",
+   "expires": "2026-12-17T17:05:15Z",
+   "release": "wq-true-735.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/api/health.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
+   "why": "release wq-true-735.zip",
+   "since": "2026-12-17T13:05:15Z",
+   "expires": "2026-12-17T17:05:15Z",
+   "release": "wq-true-735.zip",
    "callers": {}
   }
  ],
