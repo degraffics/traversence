@@ -1,0 +1,64 @@
+{
+ "tickets": [
+  {
+   "id": 2133,
+   "verdict": "do",
+   "why": "Release #408 was stopped by the before-and-after check (67 cards to 3); #274 is stuck, this ticket replaces it. Still wanted: identity page must show all cards.",
+   "group": "restore dropped admin content",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 2132,
+   "verdict": "do",
+   "why": "Release #405 was stopped by the before-and-after check (241 rows to 216); #215 is stuck, this ticket replaces it (R3: never drop). Control Board rows must be restored.",
+   "group": "restore dropped admin content",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 2130,
+   "verdict": "do",
+   "why": "Open system alarm on the scheduler call (178 s vs usual 56), past its own retries; decisions/0171 §5, §7. Needs a cause found (backlog or slow query).",
+   "group": "scheduler alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2131,
+   "verdict": "tier5",
+   "question": "Do you make every standby Team role active (decisions/0180 §5) and have each one's test ticket run, as ruled 2026-12-17 via the CEO?",
+   "why": "Resolution for #2110; decisions/0180 §5: standby until the Founder makes a role active. A Resolution waiting for Jason stays open."
+  },
+  {
+   "id": 2129,
+   "verdict": "do",
+   "why": "Scheduler set mail_sync aside after 2 failures in a row (#608): its process could not be started. Real, not yet fixed; Done when is checkable on live via the job's runs.",
+   "group": "scheduler alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: state that mail_sync runs succeed on Pulse's Mailboxes job (2 clean runs in a row)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
