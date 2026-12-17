@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5h1PLjLeaqQvZbXBFd)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 money review (after release): changes. Passed: the hold can't loop or spend (send() returns holdLine() before any reserve or call; the hold is set only on a 4xx naming the usage limit, booked $0, one incident when new; each submit is asked for, never retried); cost is recorded per call (reserve at submit under the tv-batch-cap lock, $0 on refusal, reserve kept on a timeout or 5xx, settled once with a ClaudeCalls row; monthMicros counts every row); the $40 ledger is untouched (BatchRun's cap never reads ai_month_usd; fastDraft stays on AiClient's cap). The Console's limit can't be passed: Anthropic enforces it and the hold catches its refusal. Changes, next steps on #2033: (1) the site's AI and the Batch API share one ANTHROPIC_API_KEY (AiClient.php:351, BatchRun.php:280), so the Console's $109 covers both; batch_month_usd = 109 lets batches take the whole limit and starve the site's $40 AI, whose refusal isn't held. Set batch_month_usd to the Console limit less ai_month_usd (109 - 40 = 69), or have send() check batch month + AiClient::monthUsd against the Console limit. (2) The range 0-500 is wider than what can be spent: cap its max at the Console limit (109) until a new Console reading is recorded. (3) The Thresholds note says 109 is 'for December' but nothing returns it on 2027-01-01: state the January figure or record the 109 as standing. (4) Words kept true: BatchRun.php:374 and :420-421 still say 'the batch's $50' in a comment and in the ticket note; say 'the month's batch limit'. (5) Suggest a change to decisions/0180's note and 0183 \u00a74.4 (both still say $50 a month): record Jason's 2026-12-16 Console limit there.",
-    "role": "CFO"
-   },
-   "n": 14094,
-   "at": "2026-12-16T23:37:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jMrSpMt5DHWggtSNt)",
-   "id": 2035,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5jMrSpMt5DHWggtSNt takes #2035 release 3f (the PM always on: events start pm-run, the drain's own slot, the session help request, queue truth). Claimed DecidingPm, AuditClock, Dispatcher, QueueTruth, TaskCall, control-console; GaugeTasks and QueueDispatch are held by #735 (#632), so 3f's hooks go beside them.",
-    "role": ""
-   },
-   "n": 14095,
-   "at": "2026-12-16T23:40:43Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Founder's direction (Jason, 2026-12-16, after the walk-through of #2033): 'Using step by step who, what, where, when and why, you should be able to follow a ticket from start to finish and know exactly what works and doesn't. Agents are to run automatic and autonomous with session oversight when needed.' Meaning: every step on a ticket is recorded by the one who did it, with who (role, and agent run id or session id), what (the step and its outcome), where (file/commit/release/run link), when (the actual time, never an estimate) and why (the rule, decision or ruling it carries out). The ticket's history alone shows what worked and what didn't. Agents run the queue automatically; sessions only oversee and answer help requests.",
-    "role": "CEO"
-   },
-   "n": 14096,
-   "at": "2026-12-16T23:40:59Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "Founder's direction (Jason, 2026-12-16 ~23:50 UTC): 'How about on status, condition, obstacle change... do these trigger the PM? A ticket is never done until it is live, so the PM must always keep a ticket moving through from start to finish, no matter what, the only acceptable stoppage is tier 5 escalation. Because only I can address those.' Meaning: (1) every change of a ticket's stage, status, condition or obstacle (set, cleared or changed) is an event that starts the PM for that ticket (R38). (2) A ticket is Done only when its change is live and verified. (3) The PM owns every ticket from start to finish and clears every obstacle itself: it routes to an agent, Batch, code, a Tier 3-4 lane or a session help request, and none of these is a stop. A wait on an outside event is a condition the PM watches and acts on when it changes, never an idle stop. (4) The only acceptable stop is a Tier 5 Decision Brief to Jason. (5) A ticket that hasn't moved since its last event, without a Tier 5 brief, is a fault the PM surfaces and acts on.",
-    "role": "CEO"
-   },
-   "n": 14097,
-   "at": "2026-12-16T23:49:38Z"
-  },
-  {
    "session": "PM task call (2035-261217000325)",
    "id": 2035,
    "record": {
@@ -8372,7 +8328,18 @@
    },
    "n": 14924,
    "at": "2026-12-17T05:35:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iC8muUVxibxUdwb5h)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r2e-b Live (release #656, 05:27 UTC), synced (Sync e36c2d8) and byte-identical; #2061 linked to #2067 (move 14898). Found: #647 stayed at Ready to publish because app/scripts/releases_tick.php exits early ('Nothing scheduled or stepping on.') before Releases::tick. Sent r2e-b2 (wq2067-r2e-b2.zip, PR #2448): publishReady every run before that exit.",
+    "role": "Builder"
+   },
+   "n": 14925,
+   "at": "2026-12-17T06:03:31Z"
   }
  ],
- "last_n": 14921
+ "last_n": 14925
 }
