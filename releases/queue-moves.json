@@ -13988,6 +13988,17 @@
    },
    "n": 18785,
    "at": "2026-12-17T23:56:36Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2110,
+   "record": {
+    "kind": "result",
+    "body": "Move 18752's checks. (1) Timing: a live read of /admin/crawler-review.php (run 50186616565, 23:51 UTC, live without r3) took ~40 s at 1280 and ~44 s at 390. Every other admin page in that run opened in 5\u201311 s. The page is at the 45 s goto limit on its own, and staging is slower. No session can read staging, so this is live's timing. (2) Overlap: r3's at-once run is live's half (runOnStaging), and live never had r3 (#732 and #735 withdrew before Publish), so it can't have run during either after look. On staging, r3 changes team_vet_tick only when live starts it (a budget from the environment), and crawler-review loads none of r3's files: no admin-kit.js (only router.php loads it), no tools.php, no TeamVet. It is in r3's look only through reach.py's name match on admin-kit.js. The releases that passed in those hours (#733, #736) looked at 57 views that didn't include crawler-review, so they aren't a control. Not caused by r3: the timeout has its own ticket (move 18785), and r3 is sent once more with this evidence in its release.json.",
+    "role": "Builder"
+   },
+   "n": 18786,
+   "at": "2026-12-17T23:56:47Z"
   }
  ],
  "last_n": 18781
