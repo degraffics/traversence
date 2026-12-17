@@ -1,130 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (822-261217053003)",
-   "id": 822,
-   "record": {
-    "kind": "start",
-    "body": "verify call: checking live-read and mirror",
-    "role": "PM task call"
-   },
-   "n": 14912,
-   "at": "2026-12-17T05:33:51Z"
-  },
-  {
-   "session": "PM task call (1033-261217053004)",
-   "id": 1033,
-   "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 14913,
-   "at": "2026-12-17T05:34:06Z"
-  },
-  {
-   "session": "PM task call (822-261217053003)",
-   "id": 822,
-   "record": {
-    "kind": "result",
-    "body": "Code live: release #654 (release-pipeline-280-822-740.zip) Live 2026-12-17T04:59:53Z, byte-checked (live-read/ticket.json). Mirror: TaskCall.php:1975-1980 ends a send-blocked apply/verify as 'waiting on release <zip>' (no incident, no help request, not counted); TaskCall::onReleaseLive (2169) restarts it, called from ReleaseWatch::onLive (194) on the Live event. Tests: tools/pm-task/task-call-test.php runs 48 ok, 0 FAIL, but has no case for blockedZip, 'waiting' or onReleaseLive (grep empty) \u2014 'tests cover both' NOT shown. Live behavior on a real blocked apply not shown (needs a send-blocked apply; none in live-read). Sandbox: no check written for #822.",
-    "role": "PM task call"
-   },
-   "n": 14914,
-   "at": "2026-12-17T05:34:09Z"
-  },
-  {
-   "session": "PM task call (822-261217053003)",
-   "id": 822,
-   "record": {
-    "kind": "end",
-    "body": "verify: code live, tests missing",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14915,
-   "at": "2026-12-17T05:34:11Z"
-  },
-  {
-   "session": "PM task call (1033-261217053004)",
-   "id": 1033,
-   "record": {
-    "kind": "result",
-    "body": "Part 2 (brief carries the paragraph): shown. Release #600 live 2026-12-13T01:52Z, byte-checked (live-read/ticket.json); traverse-3way-sync/sync-app/lib/TaskCall.php has the re-review paragraph ('This is a re-review...'). Part 1 (re-reviews on #201 and #837 settle within one more round): not shown. live-read/queue.json has #201 still at 'Planning \u00b7 design', 1 open question, stalled 7h; #837 is not in the open tickets and no record of its re-review rounds is in live-read/. Needs a new re-review round on #201 after Live to be seen. No sandbox check is written for #1033.",
-    "role": "PM task call"
-   },
-   "n": 14916,
-   "at": "2026-12-17T05:34:15Z"
-  },
-  {
-   "session": "PM task call (1033-261217053004)",
-   "id": 1033,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail, part 1 not shown",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14917,
-   "at": "2026-12-17T05:34:17Z"
-  },
-  {
-   "session": "PM task call (743-261217052842)",
-   "id": 743,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 743-261217052842: done \u00b7 #484 and #486 are Live and byte-checked, live shows one open ticket per red pre-flight line, and the tests pass apart from the migration case the mirror can't run. Close-on-pass and Pulse routing are shown by tests only, not on live. (cost $0.15) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49983972287",
-    "role": "PM task call"
-   },
-   "n": 14918,
-   "at": "2026-12-17T05:34:30Z"
-  },
-  {
-   "session": "PM task call (280-261217053002)",
-   "id": 280,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ticket.json and mirror",
-    "role": "PM task call"
-   },
-   "n": 14919,
-   "at": "2026-12-17T05:34:39Z"
-  },
-  {
-   "session": "PM task call (822-261217053003)",
-   "id": 822,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 822-261217053003: failed \u00b7 code live (release #654, byte-checked) but task-call-test.php has no test for the waiting outcome or the restart on Live (cost $0.15) (limit five_hour allowed, resets 2026-12-17T07:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49984143794",
-    "role": "PM task call"
-   },
-   "n": 14920,
-   "at": "2026-12-17T05:34:50Z"
-  },
-  {
-   "session": "PM task call (280-261217053002)",
-   "id": 280,
-   "record": {
-    "kind": "result",
-    "body": "Release #654 (release-pipeline-280-822-740.zip) Live 2026-12-17T04:59Z, byte-checked 4 files (live-read/ticket.json). Test: node tools/piece3-tests/new-section.test.mjs 6/6 pass on the mirror's checkout: new-section page /admin/config/identity read as new passes; without the new naming fewer cards still blocks (real drop fails); a page not named new is still compared. Standards/access still block. NOT SHOWN: Release #408's page set compared again passing (live-read/ has no such compare; needs a re-run of #408's compare after Live, no event dated). No sandbox check for #280.",
-    "role": "PM task call"
-   },
-   "n": 14921,
-   "at": "2026-12-17T05:34:54Z"
-  },
-  {
-   "session": "PM task call (280-261217053002)",
-   "id": 280,
-   "record": {
-    "kind": "end",
-    "body": "verify done: test part shown, #408 re-compare not shown",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 14922,
-   "at": "2026-12-17T05:34:56Z"
-  },
-  {
    "session": "PM task call (1033-261217053004)",
    "id": 1033,
    "record": {
@@ -10981,7 +10857,18 @@
    },
    "n": 15964,
    "at": "2026-12-17T11:33:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTmu7Z5s55HFHk6CJ)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r2h decision: the cause was land.py's G33 path (commit_sent) committing a sent zip alone; #677/#678's tests (critical-lines.php, tree-ruling.php) were never committed anywhere (02eb1a6c6, cb28b2088). Chose: the tests land in the zip's own commit (one copy in main, R2), not a read from the release's branch (none existed; would run unreviewed code with secrets). The look runs named tests in their own step with no secrets or git credentials.",
+    "role": "Builder"
+   },
+   "n": 15965,
+   "at": "2026-12-17T11:35:04Z"
   }
  ],
- "last_n": 15964
+ "last_n": 15965
 }
