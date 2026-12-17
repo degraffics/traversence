@@ -10,6 +10,10 @@ Pages and endpoints with rows: 305 of 341 · failure modes: 1468
 | NOBODY | 1462 | 576 |
 | ? | 2 | 2 |
 
+## Verified by code (CEO, 2026-12-17)
+
+The batch read each file alone, so it missed one central route. `app/lib/Database.php`'s shutdown hook sends a 5xx or fatal error to `ControlSensor::note`. On the three critical duties' paths (search, sign-in, payments: `ControlSensor::PARTS`), 3 or more server errors in 5 minutes raise an ALARM. That covers about 94 rows below (file cells are short names, so this count is approximate) on those paths: their server-error modes are ALARM today, not NOBODY. Server errors on every other path are noted nowhere, and their handled failures (caught, logged, returned as JSON) reach no one, which this inventory's NOBODY count reflects.
+
 ## Gaps: no one hears today, should be routed (888)
 
 | file | failure mode | today | proposed | why |
