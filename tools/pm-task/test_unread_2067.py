@@ -39,6 +39,7 @@ def test_result_unread_is_read():
 def test_reread_pages():
     p = o.reread_pages('the kit page /admin/growth/promotions and /admin/config/ledger/ were not read', {'unread': ['/listing/x at 390 (HTTP 0)']})
     assert p.split(',') == ['/admin/growth/promotions', '/admin/config/ledger', '/listing/x']
+    assert o.reread_pages('the kit page /admin/promotions.php?kit=1 was not read.') == '/admin/promotions.php?kit=1'   # #139's kit page
 
 
 def test_final_unread_is_the_machinerys_site_unreachable():
