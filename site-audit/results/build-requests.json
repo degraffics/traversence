@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T20:01:44.358Z",
+ "at": "2026-12-17T20:06:09.414Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -44,7 +44,7 @@
   {
    "id": 2030,
    "what": "Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T19:45:20Z",
    "at_utc": "2026-12-16T14:17:27Z"
@@ -2946,8 +2946,8 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Escalated",
    "late": false
   },
@@ -2968,7 +2968,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "PM task call (139-261217194516)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -3363,7 +3363,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -3589,7 +3589,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Ready",
+   "status": "Next up",
    "late": false
   },
   {
@@ -4831,7 +4831,7 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "done_when": "The audit list of every timed job is recorded. Each internal job runs on its event, including delivery records going live on each sync (the fix to 0161 §6). Each outside-service job runs as fast as its service allows. The hourly jobs no longer crowd one minute. The scheduler page shows no job late.",
+   "done_when": "/admin/config/scheduler shows 'The jobs that keep the site running on time'; job_audit_test passes; releases_event_test passes; Live: the Scheduled tasks page shows no job Late for 7 days",
    "session": "",
    "returned": "",
    "help": [
@@ -7039,8 +7039,8 @@
    "offered_utc": "2026-12-17T19:30:19Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Escalated",
    "late": false
   },
@@ -9657,8 +9657,8 @@
    "offered_utc": "2026-12-17T19:15:18Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Ready",
    "late": false
   },
@@ -10043,8 +10043,8 @@
    "offered_utc": "2026-12-17T19:15:18Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Ready",
    "late": false
   },
@@ -10058,12 +10058,12 @@
    "was": "task",
    "why": "About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.",
    "source": "",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #2030: Work queue cleanup as one #1126 release with Undo (Founder-approved, Jason 2026-12-16 ~14:15 UTC: 'Yes, queue the cleanup release'). Live queue at 14:04 UTC: 1052 open = 666 guard-rail tickets (578 'past its plan time', 65 'past its escalated time', 20 'past its build time'; one per slow ticket, 663 in Planning, held by the proving-set review) + 72 loop tickets ('Unstick task #N: Privacy and 0066\nWhy: About 70% of the open queue is self-made noise; real work can't be seen or reached, and the hold left by the proving set blocks 128 real tickets. Each piece has a code cause, so it must be fixed at the cause, not only closed.\nGoal: Live harm: 128 real tickets unreachable by agents and the Work queue buried under ~735 machine-made tickets\nDone when: On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.\nDecisions: 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
    "done_when": "On live: no open 'Guard rail: … past its plan/build/escalated time' tickets and no nested Unstick/privacy-check tickets; a slow ticket shows its lateness as a condition on itself; no ticket says 'Paused for Proving set' while releases/proving-set.json is empty; the open count is the real queue (~314) with each closure recorded and undoable; a test shows a late ticket creates no new ticket and an Unstick never targets an Unstick.",
    "session": "",
    "returned": "",
@@ -10078,6 +10078,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T19:45:20Z",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Escalated",
@@ -10164,9 +10166,9 @@
    "why": "Jason's direction, 2026-12-16 (CEO session): use the whole promotional credit before it expires; no new money (R36: prepaid credit only, the Console limit caps it at 109).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "batch-limit-2033-r2.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 5,
    "build_brief": "CAP_USD replaced by BatchRun::capUsd() reading Thresholds batch_month_usd (default 109, 0–500 USD); a 4xx whose body says 'You have reached your specified API usage limits' sets one batch hold (search_index_state batch_usage_hold) until the reset it names; later sends return the hold's line, no new 0182 incident.",
    "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; a site batch submits past 50 USD of month spend and is refused when batches plus the site's AI (its spend or its 40 USD cap) would pass the Console limit; a Batch spend-limit refusal shows one hold line, not repeated incidents; the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38)",
@@ -10185,9 +10187,9 @@
    "offered_utc": "2026-12-17T19:45:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -10989,8 +10991,8 @@
    "offered_utc": "2026-12-17T19:30:19Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Delayed",
    "late": false
   },
@@ -11294,7 +11296,7 @@
    "stage": "implementation",
    "tier": 5,
    "build_brief": "",
-   "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
+   "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
    "session": "",
    "returned": "",
    "help": [
@@ -11310,7 +11312,7 @@
    "offered_utc": "",
    "shown": "implementation",
    "shown_stage": "Implementation",
-   "status": "Waiting on its verify",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11723,7 +11725,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Next up",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -11739,11 +11741,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/identity shows 'Employer Identification Number (EIN)'; identity-cards-test passes",
-   "session": "",
+   "session": "PM task call (2133-261217200301)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11752,17 +11754,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2133 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Next up",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11876,11 +11872,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 28,
-    "new_since_last_audit": 28,
+    "total": 29,
+    "new_since_last_audit": 29,
     "trend": "new",
     "by": {
-     "TaskCall": 19,
+     "TaskCall": 20,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -12166,7 +12162,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 151,
+   "TaskCall": 152,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -12288,8 +12284,14 @@
    }
   ],
   "untyped": {
-   "count": 392,
+   "count": 393,
    "last_day": [
+    {
+     "record": 33414,
+     "ticket": 139,
+     "kind": "outcome",
+     "words": "Task call 139-261217194516: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
     {
      "record": 33404,
      "ticket": 2110,
@@ -12403,18 +12405,12 @@
      "ticket": 2110,
      "kind": "outcome",
      "words": "Task call 2110-261217190606: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
-    },
-    {
-     "record": 32984,
-     "ticket": 367,
-     "kind": "incident",
-     "words": "0182: ticket #367 · task #367 · 2026-12-17 19:15 UTC · No activity for 5.3 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (28): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (29): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
@@ -12440,10 +12436,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16496,
-   "escalation": 182,
+   "agent": 16507,
+   "escalation": 184,
    "substitution": 619,
-   "person": 2435,
+   "person": 2454,
    "governance": 202
   },
   "agent_share": 0.954,
@@ -12554,10 +12550,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3187,
-    "escalation": 73,
+    "agent": 3198,
+    "escalation": 75,
     "substitution": 77,
-    "person": 1797,
+    "person": 1816,
     "governance": 46
    }
   ],
@@ -12575,7 +12571,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 29,
-    "person": 200,
+    "person": 201,
     "governance": 23
    },
    {
@@ -12631,7 +12627,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 22,
-    "person": 751,
+    "person": 756,
     "governance": 20
    },
    {
@@ -12668,10 +12664,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14012,
-    "escalation": 108,
+    "agent": 14019,
+    "escalation": 110,
     "substitution": 411,
-    "person": 906,
+    "person": 919,
     "governance": 110
    },
    {
@@ -12716,7 +12712,7 @@
    },
    {
     "role": "before-and-after check",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 3,
     "person": 55,
@@ -12748,7 +12744,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 453,
+    "agent": 456,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13498,7 +13494,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 121,
+    "person": 122,
     "governance": 2
    },
    {
@@ -13543,7 +13539,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 0,
-    "person": 697,
+    "person": 702,
     "governance": 10
    },
    {
@@ -13576,10 +13572,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2215,
-    "escalation": 56,
+    "agent": 2222,
+    "escalation": 58,
     "substitution": 56,
-    "person": 572,
+    "person": 585,
     "governance": 23
    },
    {
@@ -13621,7 +13617,7 @@
    {
     "day": "2026-12-17",
     "role": "before-and-after check",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 2,
     "person": 43,
@@ -13648,7 +13644,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 432,
+    "agent": 435,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13853,11 +13849,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 138,
+  "planning": 133,
   "briefs_being_completed": 2,
-  "building": 3,
+  "building": 2,
   "implementation": 3,
-  "confirmation": 119,
+  "confirmation": 125,
   "stuck": 41,
   "done": 998
  }
