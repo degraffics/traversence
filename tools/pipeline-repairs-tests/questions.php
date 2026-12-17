@@ -114,16 +114,15 @@ QueueDispatch::sweep($pdo);
 $t('the sweep answers a question left open: the R5 answer by code, and the next scope call (a new day)', $answered(90, 'Which Launch Checklist%') === 1 && $kindsSent(90) === ['scope'] && $rec(90, 'Question #% answered by code (the ADR manager%') === 1, $kindsSent(90));
 $t('… a ticket a session holds is left until it is free; an apply call\'s question is not a planning step\'s', $openQ(91, 'Which Launch Checklist%') === 1 && $rec(91, 'Question #%') === 0 && $rec(92, 'Question #%') === 0 && $kindsSent(92) === []);
 
-// ---- an answer call that can't start: said once an hour, tried again on the sweep (never silent, never a new timer)
+// ---- an answer call on a ticket with an open help request (#1136 held it; #2067 r2e-d: never)
 $add(93, ['stage' => 'planning', 'goal' => '', 'done_when' => '', 'tier' => 2]);
 QueueDispatch::record($pdo, 93, $pm, 'question', 'Help request: task call 93-0 ended (failed) and is not retried (decisions/0182 §2.4).', 'project-manager');
 $as = $call(93, 'scope', '93-261211100000'); $ask(93, $as, 'Which table holds it? Not set.'); $sent = []; $out(93, $as, '93-261211100000', 'asked', 'table');
 QueueDispatch::sweep($pdo); TaskCall::answerOpen($pdo, 93);
-$t('an answer call held by the ticket\'s open help request: said once, not repeated within the hour', $kindsSent(93) === [] && $rec(93, 'Question #%: answer call not started: waiting on the Project Manager\'s help request%') === 1);
-$pdo->exec("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = 93 AND body LIKE 'Help request%'");
-$pdo->exec("UPDATE control_ticket_sessions SET at = at - INTERVAL 61 MINUTE WHERE task_id = 93 AND body LIKE 'Question #%: answer call not started%'");
-QueueDispatch::sweep($pdo);
-$t('… once it is free the sweep starts the answer call', $kindsSent(93) === ['approve']);
+// #2067 r2e-d: a help request no longer holds an answer call (the answer call only answers its question; #43 and #1159 sat unrouted
+// behind one, "waiting on the Project Manager's help request", every sweep): it starts at once and the help request stays open for its session
+$t('an open help request never holds an answer call: the sweep starts it at once, the help request stays open', $kindsSent(93) === ['approve'] && $rec(93, 'Question #%: answer call not started%') === 0
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = 93 AND body LIKE 'Help request%' AND answered_at IS NULL")->fetchColumn() === 1, $kindsSent(93));
 
 // ---- question rounds: after Thresholds design_rounds_max answered rounds, one help request instead of another answer call
 $add(94, ['stage' => 'planning', 'goal' => '', 'done_when' => '', 'tier' => 2]);
