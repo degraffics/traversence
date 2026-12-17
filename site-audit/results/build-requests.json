@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T01:15:22.060Z",
+ "at": "2026-12-17T01:16:39.802Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1292,7 +1292,7 @@
   {
    "id": 1673,
    "what": "Fix the scheduled job preflight_tick: Pre-flight keeps running past its time limit",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T00:30:03Z",
    "at_utc": "2026-12-14T10:01:02Z"
@@ -1316,7 +1316,7 @@
   {
    "id": 2039,
    "what": "Guard rail: the AI allocations are over the API balance",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-17T00:30:03Z",
    "at_utc": "2026-12-16T16:30:04Z"
@@ -11787,12 +11787,12 @@
    "was": "task",
    "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: ran past its 10 s limit, stopped by the dispatcher",
    "source": "the scheduler (#608)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #1673: Fix the scheduled job preflight_tick: Pre-flight keeps running past its time limit\nWhy: The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: ran past its 10 s limit, stopped by the dispatcher (source: the scheduler (#608))\nGoal: Protects a live harm: Pre-flight's nightly results (decisions/0171, What exists: runs nightly via preflight_tick; red lines become one Pulse case) stay stale while the dispatcher sets the job aside (#608); R5 link already set by the PM, Jason 2026-12-10 #628 move 1990 (3).\nDone when: preflight_tick finishes within its class's limit on live (job_runs shows no 'ran past its limit' stop) and the dispatcher no longer sets it aside; its last run is recorded and Pre-flight's results are current.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 16, 15:39 UTC: PM task call (1673-261216153733) was silent on it.",
    "help": [],
@@ -11804,6 +11804,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T00:30:03Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12157,12 +12159,12 @@
    "was": "task",
    "why": "The API balance is $28.47 (promotional $15.55, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $9.08 logged since; its floor $2.00. Set aside this month: $91.92 (The site's own AI this month (Thresholds ai_month_usd): $1.55 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $90.37 left of $109.00), more than the $26.47 above the floor: the balance is spent by priori",
    "source": "The system: a guard rail (guard:m:over, decisions/0183 §5)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #2039: Guard rail: the AI allocations are over the API balance\nWhy: The API balance is $28.47 (promotional $15.55, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $9.08 logged since; its floor $2.00. Set aside this month: $91.92 (The site's own AI this month (Thresholds ai_month_usd): $1.55 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $90.37 left of $109.00), more than the $26.47 above the floor: the balance is spent by priori (source: The system: a guard rail (guard:m:over, decisions/0183 §5))\nGoal: Spend stays inside the real API balance, above its floor (0183 §4.3, §4.4).\nDone when: The balance is above its floor and the allocations fit it; this ticket closes by itself.\nDecisions: 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
    "session": "",
    "returned": "",
    "help": [],
@@ -12174,6 +12176,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T00:30:03Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
