@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:18:46.984Z",
+ "at": "2026-12-17T04:22:11.778Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -32,14 +32,6 @@
    "tier": 4,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-12-10T08:26:48Z"
-  },
-  {
-   "id": 755,
-   "what": "Sign-in, current-password and guest-code guessing limited per account and address, resends with a cooldown",
-   "owner": "system · Project Manager",
-   "tier": 4,
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "at_utc": "2026-12-10T08:26:56Z"
   },
   {
    "id": 756,
@@ -7117,16 +7109,16 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #223, #230, #233, #312, #315, #317, #414.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "auth-throttle-755.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 4,
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
    "session": "",
    "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11938,8 +11930,8 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "Session (session_01CXLi5iz9Eg3j6ppHUUXqXc)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 04:19 UTC: Session (session_01CXLi5iz9Eg3j6ppHUUXqXc) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12744,8 +12736,14 @@
    }
   ],
   "untyped": {
-   "count": 208,
+   "count": 209,
    "last_day": [
+    {
+     "record": 27610,
+     "ticket": 2034,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5iz9Eg3j6ppHUUXqXc) · task #2034 · 2026-12-17 04:19 UTC · claim held with no sign of work si…"
+    },
     {
      "record": 27598,
      "ticket": 89,
@@ -12859,12 +12857,6 @@
      "ticket": 637,
      "kind": "incident",
      "words": "R6: PM task call (637-261217034006) · task #637 · 2026-12-17 03:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 27426,
-     "ticket": 366,
-     "kind": "incident",
-     "words": "R6: PM task call (366-261217034005) · task #366 · 2026-12-17 03:45 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -12894,10 +12886,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13601,
+   "agent": 13603,
    "escalation": 117,
    "substitution": 543,
-   "person": 993,
+   "person": 1003,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13008,10 +13000,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 292,
+    "agent": 294,
     "escalation": 8,
     "substitution": 1,
-    "person": 355,
+    "person": 365,
     "governance": 10
    }
   ],
@@ -13085,7 +13077,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 188,
+    "person": 192,
     "governance": 17
    },
    {
@@ -13122,10 +13114,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11996,
+    "agent": 11997,
     "escalation": 52,
     "substitution": 356,
-    "person": 458,
+    "person": 461,
     "governance": 88
    },
    {
@@ -13133,7 +13125,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 109,
+    "person": 112,
     "governance": 24
    },
    {
@@ -13186,7 +13178,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 93,
+    "agent": 94,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13972,7 +13964,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 134,
+    "person": 138,
     "governance": 7
    },
    {
@@ -13996,10 +13988,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 199,
+    "agent": 200,
     "escalation": 0,
     "substitution": 1,
-    "person": 124,
+    "person": 127,
     "governance": 1
    },
    {
@@ -14008,7 +14000,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 29,
+    "person": 32,
     "governance": 2
    },
    {
@@ -14050,7 +14042,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 72,
+    "agent": 73,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
