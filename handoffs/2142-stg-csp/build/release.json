@@ -1,0 +1,23 @@
+{
+ "ticket": 2142,
+ "title": "Staging's CSP reports reach Held past the host's firewall (the 406 on /api/stg-csp.php)",
+ "why": "#2142 (Urgent): the before-and-after check withdrew #612, #683, #690, #699, #715 and #716 on 'An error on a view that worked: 406 /api/stg-csp.php' on /admin/config/control. Cause: staging's policy (StagingGate::csp) asked the browser to post its own violation report (report-uri), a JSON body of bare web addresses (the page, the blocked address, the whole policy). Bluehost's ModSecurity refuses a body like that with a 406 before PHP runs (R32; stg-csp.php itself only answers 404, 401 or 204), so no CSP report ever reached Held, and whenever the board's page blocked something (by its data, so only some looks) the refused report showed as the page's failed request. Fix at the cause: the policy names no report-uri and still blocks the same; each staging page reports what it blocked itself (Staging::cspReporter, inline first in <head>, once per address, a card page's nonce kept), every string tvb64:-wrapped as tvSafe() does; stg-csp.php reads it through StagingGate::cspReport (the browser's format still read), after the viewing-password check (#237, unchanged). Staging only; nothing on live changes. The FAQ on what staging holds says so.",
+ "proposals": "",
+ "switch": "",
+ "changes": [
+  {
+   "what": "Staging's pages report what their policy blocked to Held themselves, past ModSecurity",
+   "where": "staging, every page"
+  }
+ ],
+ "done_when": [
+  {
+   "test": "tools/staging-tests/csp-report-2142.php",
+   "what": "csp-report-2142 passes: no report-uri; the page's reporter posts a ModSecurity-safe body; cspReport reads it back; every staging page carries it"
+  },
+  {
+   "test": "tools/staging-tests/csp-gate.php",
+   "what": "csp-gate passes: /api/stg-csp.php still writes Held only behind the viewing password (#237)"
+  }
+ ]
+}
