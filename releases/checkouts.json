@@ -2,34 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/BatchRun.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49947297846, group 000)",
-   "why": "#2033 \u00b7 Tier 4 changes: batch+AI month under the shared Console limit, range max 109, standing note, wording",
-   "since": "2026-12-17T01:12:07Z",
-   "expires": "2026-12-17T05:13:33Z",
-   "release": "batch-limit-2033-r2.zip",
-   "callers": {
-    "fastDraft": [
-     "app/lib/TeamRunner.php"
-    ]
-   }
-  },
-  {
-   "path": "app/ui/faq/030-the-directory-get-local/0890-i-m-on-the-traversence-team-what-limits-claude-s-batch-work.md",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "Builder (pm-run 49947297846, group 000)",
-   "why": "release batch-limit-2033-r2.zip",
-   "since": "2026-12-17T01:13:33Z",
-   "expires": "2026-12-17T05:13:33Z",
-   "release": "batch-limit-2033-r2.zip",
-   "callers": {}
-  },
-  {
    "path": "tools/page-audit/paths.mjs",
    "functions": [],
    "kind": "change",
@@ -72,9 +44,98 @@
    "expires": "2026-12-17T07:23:45Z",
    "release": "wq166-signup-way-on.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "answerer",
+    "decide"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iC8muUVxibxUdwb5h",
+   "why": "release wq2067-r2e-b.zip",
+   "since": "2026-12-17T05:19:57Z",
+   "expires": "2026-12-17T09:19:57Z",
+   "release": "wq2067-r2e-b.zip",
+   "callers": {
+    "answerer": [
+     "app/lib/DecidingPm.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Rescues.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iC8muUVxibxUdwb5h",
+   "why": "release wq2067-r2e-b.zip",
+   "since": "2026-12-17T05:19:57Z",
+   "expires": "2026-12-17T09:19:57Z",
+   "release": "wq2067-r2e-b.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Releases.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iC8muUVxibxUdwb5h",
+   "why": "release wq2067-r2e-b.zip",
+   "since": "2026-12-17T05:19:57Z",
+   "expires": "2026-12-17T09:19:57Z",
+   "release": "wq2067-r2e-b.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QueueReview.php",
+   "functions": [
+    "flowSwitch"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iC8muUVxibxUdwb5h",
+   "why": "release wq2067-r2e-b.zip",
+   "since": "2026-12-17T05:19:57Z",
+   "expires": "2026-12-17T09:19:57Z",
+   "release": "wq2067-r2e-b.zip",
+   "callers": {
+    "flowSwitch": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/BatchRun.php",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49947297846, group 000)",
+   "why": "#2033 \u00b7 Tier 4 changes: batch+AI month under the shared Console limit, range max 109, standing note, wording",
+   "since": "2026-12-17T01:12:07Z",
+   "expires": "2026-12-17T05:13:33Z",
+   "release": "batch-limit-2033-r2.zip",
+   "callers": {
+    "fastDraft": [
+     "app/lib/TeamRunner.php"
+    ]
+   },
+   "lapsed": "2026-12-17T05:19:57Z"
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/0890-i-m-on-the-traversence-team-what-limits-claude-s-batch-work.md",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "Builder (pm-run 49947297846, group 000)",
+   "why": "release batch-limit-2033-r2.zip",
+   "since": "2026-12-17T01:13:33Z",
+   "expires": "2026-12-17T05:13:33Z",
+   "release": "batch-limit-2033-r2.zip",
+   "callers": {},
+   "lapsed": "2026-12-17T05:19:57Z"
+  },
   {
    "path": "tools/order-tests/m1-seed.php",
    "functions": [],
@@ -805,36 +866,6 @@
    "release": "release-972-v12-roster.zip",
    "callers": {},
    "lapsed": "2026-12-11T19:35:36Z"
-  },
-  {
-   "path": "app/lib/ControlLedger.php",
-   "functions": [],
-   "kind": "change",
-   "session": "task-811-261211151003",
-   "why": "#811 \u00b7 Task 811: ledger receipts account for every row",
-   "since": "2026-12-11T15:13:29Z",
-   "expires": "2026-12-11T19:13:57Z",
-   "release": "ledger-receipts-811.zip",
-   "callers": {},
-   "lapsed": "2026-12-11T19:18:29Z"
-  },
-  {
-   "path": "app/lib/crawler/OpenLoads.php",
-   "functions": [
-    "batch"
-   ],
-   "kind": "change",
-   "session": "task-811-261211151003",
-   "why": "#811 \u00b7 Task 811: ledger receipts account for every row",
-   "since": "2026-12-11T15:13:29Z",
-   "expires": "2026-12-11T19:13:57Z",
-   "release": "ledger-receipts-811.zip",
-   "callers": {
-    "batch": [
-     "website/api/crawl/loads.php"
-    ]
-   },
-   "lapsed": "2026-12-11T19:18:29Z"
   }
  ],
  "freed": [
