@@ -1,40 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50118456770)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50118456770: 4 tickets (0 stale, taken again); route: session, because a session call per batch (the default lane).",
-    "role": ""
-   },
-   "n": 17461,
-   "at": "2026-12-17T17:50:22Z"
-  },
-  {
-   "session": "PM task call (614-261217174508)",
-   "id": 614,
-   "record": {
-    "kind": "result",
-    "body": "Seen: founder_mail_tick_test 15 passed 0 failed (mirror sync-app). Scheduler page (live-read/dw-admin-config-scheduler-1280.txt, verify-scheduler-1280.txt:26-27): 'Email to the Founder' shown, run by the one scheduler call (fast), last ran 32 minutes ago, so NOT inside 10 minutes (same 32 min as other fast jobs; the dispatch_fast job shows 'ran past its 34 s limit, stopped', 6 stopped in last day: likely the cause the fast batch stalls). Release #700 live 14:59Z byte-checked (ticket.json). Not shown: run list 'Nothing to send' on live; a real FounderMail message logged sent; cause recorded on ticket. Alarms (verify-alarms-1280.txt:76) still says 48 of 52 jobs have no own cron line.",
-    "role": "PM task call"
-   },
-   "n": 17462,
-   "at": "2026-12-17T17:50:27Z"
-  },
-  {
-   "session": "PM task call (614-261217174508)",
-   "id": 614,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail, last run 32 min ago",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 17463,
-   "at": "2026-12-17T17:50:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
    "id": 2067,
    "stage": "building",
@@ -13881,7 +13847,18 @@
    },
    "n": 18762,
    "at": "2026-12-17T23:50:22Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5imDrUfb15XWqLrNZP)",
+   "id": 2067,
+   "record": {
+    "kind": "result",
+    "body": "r6g (a)+(b) verified on main ade6dfe. Tests: tools/pm-run/test_gate_2067.py and all 13 tools/pm-run/test_*.py pass. gate.py: (a) verify gated at 2 verify-unread on the same page since last change; CHANGED lifts it (NEW_EVIDENCE edits/plan, 'Live-read gap closed (#2067 r6g)', Release #N, released:); (b) scope/collect/approve gated when newest question is answered and nothing changed after; unreadable ticket -> ok=true. pm-task.yml: gate job (checkout, queue-read, gate.py decide, records 'asked' outcome) runs first; task has needs: gate and if: needs.gate.outputs.ok=='true', so the gate precedes the paid call. #139 (from releases/queue-moves.json bodies, 9 verify-unread outcomes, '/admin/promotions.php?kit=1' x4): verify gated now (False), scope/collect/approve not. Caveat: simulated from move bodies, not the live queue-read history. Verify: pass",
+    "role": "Verifier"
+   },
+   "n": 18763,
+   "at": "2026-12-17T23:50:31Z"
   }
  ],
- "last_n": 18760
+ "last_n": 18763
 }
