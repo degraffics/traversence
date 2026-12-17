@@ -12000,6 +12000,17 @@
    },
    "n": 18186,
    "at": "2026-12-17T20:18:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
+   "id": 2142,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (R3, R3a): set by decisions/0165 \u00a71 (staging carries a CSP; what it blocks is listed in Held), #237/release #586 (stg-csp.php writes Held only behind Staging::viewing(), kept), CLAUDE.md R32 and js/tv-ask.js tvSafe()/Response::unwrap (Bluehost's ModSecurity refuses a body with bare links; wrap as tvb64:), R37 (PHP 8.0), R16 (FAQ 0360 'What does staging hold'). Live code read on the mirror (Sync 2026-12-17 20:17): website/api/stg-csp.php answers only 404, 401 or 204, so the 406 is the host's firewall before PHP; StagingGate::csp() ended in report-uri /api/stg-csp.php, so the browser posted its own report (the page, the blocked address, the whole policy as bare https:// addresses), refused every time: Held never received a CSP report. The board's page blocks something only on some looks (by its data), so the refused report showed up as 'an error on a view that worked' in some after looks (tools/page-audit/page-check.mjs counts our own 4xx requests; the CSP console line itself is dropped when its source is another site's script, so the finding named only the reporter). The check's counting is right (a failed own request); the cause is on the site, fixed there. Nothing new decided: the fix carries out 0165 \u00a71 and R32.",
+    "role": ""
+   },
+   "n": 18187,
+   "at": "2026-12-17T20:19:32Z"
   }
  ],
  "last_n": 18186
