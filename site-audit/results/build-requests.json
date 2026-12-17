@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T02:00:35.161Z",
+ "at": "2026-12-17T02:13:59.323Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -29,14 +29,6 @@
    "id": 89,
    "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
    "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T01:15:03Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 99,
-   "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
-   "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-17T01:15:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -2686,9 +2678,7 @@
    "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
    "session": "",
    "returned": "",
-   "help": [
-    "Help request: task call 89-261211185139 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -2890,9 +2880,9 @@
    "why": "Jason, E1 and C7: guides publish themselves at 70, the Editorial lane works drafts under 70 and reads St. Johns first",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 E.1 · decisions/0181 notes (E1, C7) · decisions/0131 note",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "g99.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "session": "",
@@ -2901,7 +2891,7 @@
     "Help request: task call 99-261211151002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12420,12 +12410,12 @@
    "why": "Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2035 can't take further releases: each Live release moves it back to Confirmation (builder session_01CXLi5kGn8st51gbYp1rQ9X, move 14247). Design in handoffs/2026-12-16-wq2035-build/README.md ('Next (3g-2b)', main 90f816f).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "wq2061-r0.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -13009,10 +12999,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13388,
+   "agent": 13390,
    "escalation": 116,
    "substitution": 542,
-   "person": 739,
+   "person": 756,
    "governance": 164
   },
   "agent_share": 0.953,
@@ -13123,10 +13113,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 79,
+    "agent": 81,
     "escalation": 7,
     "substitution": 0,
-    "person": 101,
+    "person": 118,
     "governance": 8
    }
   ],
@@ -13144,7 +13134,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 89,
+    "person": 90,
     "governance": 21
    },
    {
@@ -13192,7 +13182,7 @@
     "agent": 0,
     "escalation": 9,
     "substitution": 22,
-    "person": 91,
+    "person": 96,
     "governance": 16
    },
    {
@@ -13229,10 +13219,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11843,
+    "agent": 11844,
     "escalation": 52,
     "substitution": 355,
-    "person": 372,
+    "person": 383,
     "governance": 87
    },
    {
@@ -13285,7 +13275,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 44,
+    "agent": 45,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14026,7 +14016,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 10,
+    "person": 11,
     "governance": 0
    },
    {
@@ -14053,7 +14043,7 @@
     "agent": 0,
     "escalation": 7,
     "substitution": 0,
-    "person": 37,
+    "person": 42,
     "governance": 6
    },
    {
@@ -14077,10 +14067,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 46,
+    "agent": 47,
     "escalation": 0,
     "substitution": 0,
-    "person": 38,
+    "person": 49,
     "governance": 0
    },
    {
@@ -14104,7 +14094,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 23,
+    "agent": 24,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
