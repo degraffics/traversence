@@ -1,93 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49994301902)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 49994301902 delivers it now, group \"Founder notices\", P1, team: builder, design, verifier; with #201. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 14955,
-   "at": "2026-12-17T06:45:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49994301902, plan 000)",
-   "id": 866,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): already done \u2014 live as release #492 (handoffs/queue-truth-609/README.md 'Release 2 Live', Sync 2026-12-10 10:28 UTC, 3 files byte-matched): level/flag chips and filters in traverse-3way-sync/sync-app/admin/control-console.php:2026 (Status filter: Late, Stalled, Stale), :2097 (the 'N stalled' one-tap button, aria-pressed) and :1948 (_late/_stalled/_lv per row), traverse-3way-sync/sync-storage/js/admin-control.js:776 (Stalled toggle); tools/queue-truth-tests/queue_truth_page.php 31/31 recorded in that hand-off (not re-run here); Design reviewer approved at 1280 and 390 (same hand-off); live read run 48525888214: none of 334 open tickets carries Late/Stalled in its status word.",
-    "role": "project-manager"
-   },
-   "n": 14956,
-   "at": "2026-12-17T06:45:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49994301902, plan 000)",
-   "id": 1209,
-   "goal": "Make a ticket at the wrong stage a caught error: the PM's reconcile flags it and a repeat of the correction type 'wrong-stage' reopens the ticket, so the Work queue's stages stay true for Jason and the PM (item 9, #612).",
-   "n": 14957,
-   "at": "2026-12-17T06:45:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49994301902, plan 000)",
-   "id": 1209,
-   "done_when": "PmCommand::reconcile raises a pm_flags row for a ticket whose recorded stage disagrees with its records, shown on the Work queue's live row and cleared when fixed; tools/corrections-tests/corrections_db.php has a passing 'wrong-stage' case (N of N) named on this ticket; a later 'wrong-stage' correction after the ticket is done reopens it (Corrections::REPEAT, Corrections.php:44)",
-   "n": 14958,
-   "at": "2026-12-17T06:45:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49994301902, plan 000)",
-   "id": 1209,
-   "scope": "app/lib/PmCommand.php, app/lib/GaugeTasks.php, app/lib/Corrections.php, tools/corrections-tests/corrections_db.php",
-   "n": 14959,
-   "at": "2026-12-17T06:45:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49994301902, plan 000)",
-   "id": 1209,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from Corrections.php:44 ('wrong-stage' \u2192 GaugeTasks::move and PmCommand::reconcile) and PmCommand::reconcile/mismatches on the live mirror; item 9 (#612) sets the rule; no new setting invented.",
-    "role": "project-manager"
-   },
-   "n": 14960,
-   "at": "2026-12-17T06:45:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49994301902, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49994301902 plan 000 (#866, #1209): done \u00b7 1 planned, 0 asked (#866 recorded as already done, #1209 planned) \u00b7 cost $0.19",
-    "role": ""
-   },
-   "n": 14961,
-   "at": "2026-12-17T06:45:31Z"
-  },
-  {
-   "session": "PM task call (1286-261217064503)",
-   "id": 1286,
-   "record": {
-    "kind": "start",
-    "body": "ADR check for Tier 3 answer",
-    "role": "PM task call"
-   },
-   "n": 14962,
-   "at": "2026-12-17T06:46:05Z"
-  },
-  {
-   "session": "PM task call (1165-261217064505)",
-   "id": 1165,
-   "record": {
-    "kind": "start",
-    "body": "ADR check then answer",
-    "role": "PM task call"
-   },
-   "n": 14963,
-   "at": "2026-12-17T06:46:07Z"
-  },
-  {
    "session": "PM task call (1024-261217064504)",
    "id": 1024,
    "record": {
@@ -13494,7 +13407,18 @@
    },
    "n": 16252,
    "at": "2026-12-17T12:44:59Z"
+  },
+  {
+   "session": "PM task call (691-261217124502)",
+   "id": 691,
+   "record": {
+    "kind": "start",
+    "body": "ADR check for #29811",
+    "role": "PM task call"
+   },
+   "n": 16253,
+   "at": "2026-12-17T12:46:08Z"
   }
  ],
- "last_n": 16252
+ "last_n": 16253
 }
