@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Gap for #2067 (proven on #682, 2026-12-17): a release held for its Tier 4 review gets no review call while a session holds its ticket. #682 was held 12:43\u201313:15 UTC; its review started only after the builder freed #752 (13:06) and passed at 13:16. Fix in #2067 (after r2k and r4, with r3's 'every change kicks'): the hold event starts the review call whoever holds the ticket (Releases::agentHold / DecidingPm::heldReviews for a session's release too); a session never reviews its own release.",
-    "role": "CEO"
-   },
-   "n": 16669,
-   "at": "2026-12-17T13:42:06Z"
-  },
-  {
-   "session": "PM task call (866-261217133957)",
-   "id": 866,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 866-261217133957: done \u00b7 COO Tier 4 answer recorded on #866: already set, so no re-take, split or rescope. Release #492 is live and synced. The Project Manager confirms it, or asks the Design reviewer for the 1280/390 verdict. Nothing needs Tier 5. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T17:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50066221266",
-    "role": "PM task call"
-   },
-   "n": 16670,
-   "at": "2026-12-17T13:42:14Z"
-  },
-  {
    "session": "Builder (pm-run 50065728912, group 000)",
    "id": 678,
    "release": "678-verify-not-yet-observable.zip",
@@ -13961,7 +13939,22 @@
    },
    "n": 17957,
    "at": "2026-12-17T19:42:05Z"
+  },
+  {
+   "id": 2109,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01GbQdswDS6G9cCT9KHveqFr ended 2026-12-17T19:42:03.145679+00:00. Cost for this ticket's jobs: $0.0009. BLANK: 0.\nOutput: /tmp/claude-0/s/134679522178/scratchpad/r2/2109-gap-client-error.md.\n[2109-gap-client-error] | file | failure mode | today's route (ALARM/TICKET/PULSE/NOBODY, with the call or line) | proposed route | why |\n|---|---|---|---|---|\n| client-error.php | Request method not POST | NOBODY: `http_response_code(405)`, `exit` | NOBODY | Expected client error, no harm |\n| client-error.php | Body over 4096 bytes | NOBODY: skipped by `if (strlen($raw) <= 4096)` | NOBODY | Expected bad input from a browser |\n| client-error.php | Malformed JSON or missing/wrong-type `what`/`page` | NOBODY: skipped by the `is_array` / `is_string` check | NOBODY | Expected bad input |\n| client-error.php | `Database::c"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0009,
+    "note": "batch msgbatch_01GbQdswDS6G9cCT9KHveqFr"
+   },
+   "session": "Batch (msgbatch_01GbQdswDS6G9cCT9KHveqFr)",
+   "n": 17958,
+   "at": "2026-12-17T19:42:16Z"
   }
  ],
- "last_n": 17955
+ "last_n": 17958
 }
