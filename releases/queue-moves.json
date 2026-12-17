@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50109067020)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50109067020 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 17250,
-   "at": "2026-12-17T17:05:35Z"
-  },
-  {
    "session": "Project Manager (pm-run 50109067020, plan 000)",
    "id": 2035,
    "record": {
@@ -15142,7 +15131,18 @@
    },
    "n": 18667,
    "at": "2026-12-17T23:05:09Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5i4XstRKfLKwRgng5s)",
+   "id": 2067,
+   "record": {
+    "kind": "result",
+    "body": "r6e on main (4a4375b is an ancestor of origin/main caee5b4). (1) pytest tools/pm-run/test_stage_order_2067.py: 5 passed; test_2126_is_refused_while_2125_is_open and test_2126_is_delivered_once_2125_is_done cover refuse-then-allow; test_hold_until_n_closes_is_a_hold_while_n_is_open_and_lifts_when_it_closes covers the queue hold. (2) ticket.stage_blocker names the open earlier-stage ticket; triage.do_groups skips with 'stage order' against the queue's own open tickets; queue.py take and record start call it with the keys of the site export build-requests.json (ticket.listed), after the isn't-open check, so an empty or missing export refuses the ticket first and cannot let a later stage through; a stale export can only over-block. (3) Live now (export at 2026-12-17T23:04Z): #2067 confirmation (open), so #2125, #2126 and #2127 are each blocked by #2067, as expected; #2067 is free. Caveat: stage_blocker alone returns '' for an empty list, and relies on the earlier guard. Verify: pass",
+    "role": "Verifier"
+   },
+   "n": 18668,
+   "at": "2026-12-17T23:05:36Z"
   }
  ],
- "last_n": 18667
+ "last_n": 18668
 }
