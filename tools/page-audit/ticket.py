@@ -126,6 +126,44 @@ def resolve(v, docs=DOCS, ids_only=False):
     return None, '', '"ticket" is "%s", which isn\'t an open ticket\'s id or title. %s' % (s[:80], NO)
 
 
+def closed_within(i, minutes=30, docs=DOCS, now=None):
+    """#2067 r6d: ticket i left the site's list (closed, Done) within the last `minutes`: the newest list on main doesn't name it,
+    and the first version that stopped naming it was committed in that window. #2030: PM task call's pass closed it at 20:49 UTC, and the independent
+    verifier's records minutes later were refused ("isn't open"), so its evidence went to handoffs/queue-cleanup-2030.md instead of
+    the ticket's History. False when git can't tell (never guessed)."""
+    import subprocess, time
+    now = time.time() if now is None else now
+    try:
+        def git(*a):
+            return subprocess.run(['git', '-C', docs] + list(a), capture_output=True, text=True, timeout=20)
+        ref = 'origin/main' if git('rev-parse', '--verify', '-q', 'origin/main').returncode == 0 else 'HEAD'
+        log = git('log', ref, '--format=%H %ct', '-n', '40', '--', LIST.replace(os.sep, '/'))
+        if log.returncode != 0:
+            return False
+        rows = [ln.split() for ln in log.stdout.splitlines() if len(ln.split()) == 2]
+        if not rows:
+            return False
+        def ids(sha):
+            r = git('show', sha + ':' + LIST.replace(os.sep, '/'))
+            try:
+                return {int(x.get('id')) for x in (json.loads(r.stdout).get('requests') or []) if str(x.get('id') or '').isdigit()} if r.returncode == 0 else None
+            except (ValueError, AttributeError):
+                return None
+        gone = None   # when the list first stopped naming it: the oldest version without it, newer than the last one with it
+        for sha, ct in rows:
+            have = ids(sha)
+            if have is None:
+                return False
+            if i in have:
+                return gone is not None and now - gone <= minutes * 60
+            gone = int(ct)
+            if now - gone > minutes * 60:
+                return False
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return False
+
+
 def check(v, docs=DOCS, ids_only=False):
     """'' when v names an open ticket (or a pending one); else why it's refused."""
     return resolve(v, docs, ids_only)[2]
