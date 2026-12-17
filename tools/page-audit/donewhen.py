@@ -255,6 +255,87 @@ def problems(text, rel, draws, secs=None, known=None):
             '"tools/…-tests/….php", "what": "…"}), or "done_when_live": "why only live shows it" (#2067; 0183 §2)')
 
 
+# #2067 r6b: the Plan gate reads the Done when as its verifier will (GaugeTasks::doneWhenUnread, the same rules on the site). Every
+# clause names a page (a path, or an admin section's label, with the words it shows in quotes), a committed test ("<name>-test passes"
+# or its path), or a live-read read (the Report, expected times, a table's rows); a clause that names an event is its watched condition
+# at Confirmation. A clause only in collapsed detail, or whose page needs an input nobody has yet ("/listing/<slug>"), is refused.
+# #2090's verifies came back unread twice (the Report's lazily loaded body) and #2102's 5 times "not yet observable".
+DW_REPORT = re.compile(r"\b(?:the (?:standard |live |daily )?Report\b|report\.php|Report view|queue\.py report)")
+DW_EXPECTED = re.compile(r"\b(?:expected times?|past expected time|late count|result vs time|Overdue \(#2067)", re.I)
+DW_ROWS = re.compile(r"\b(?:read=rows|live-read rows|rows read|(?:the )?newest rows of|rows of (?:the )?[a-z][a-z0-9_]{2,} table)\b", re.I)
+DW_TEST = re.compile(r"\btools/[\w-]+-tests/[\w./-]+\.(?:php|py|mjs|cjs)\b|\b[a-z0-9][a-z0-9_-]*[-_]tests?\b(?:\.(?:php|py|mjs|cjs))?\s+(?:passes|pass|runs green)\b", re.I)
+DW_EVENT = re.compile(r"\b(?:waits? on|(?:once|after|on) (?:the |its )?next\b|the next (?:run|pm-run|sync|kick|dispatch|nightly|night pass)\b|when\b.{3,160}?\b(?:waits?|runs?|happens|comes|lands|is live|ends|starts|arrives)\b)", re.I | re.S)
+DW_HIDDEN = re.compile(r"\b(?:collapsed|folded|unfold(?:ed|s)?|expand(?:ed|s)?|(?:in|under) (?:its|the) (?:detail|details|drawer|tooltip)|on hover|when opened|lazy[- ]?load(?:ed|s)?)\b", re.I)
+
+
+JOB_KEY = re.compile(r"^\s{8}'([a-z0-9_]+)' => \[", re.M)
+
+
+def jobs(mirror):
+    """#2067 r6b: the scheduled jobs' keys (Scheduler::JOBS) from the live mirror's app/lib/Scheduler.php; [] without one."""
+    for src in (os.path.join(mirror or '', 'sync-app', 'lib', 'Scheduler.php'), os.path.join(mirror or '', 'app', 'lib', 'Scheduler.php')):
+        if mirror and os.path.exists(src):
+            text = open(src, encoding='utf-8', errors='replace').read()
+            i = text.find('const JOBS = [')
+            j = text.find('\n    ];', i)
+            return JOB_KEY.findall(text[i:j]) if i >= 0 else []
+    return []
+
+
+def verifier_read(c, secs=None, job_keys=None):
+    """#2067 r6b: what a verifier reads for clause c: (kind, detail); kind test|job|page|report|expected|rows|event, or '' with why not."""
+    secs = secs or {}
+    low = c.lower()
+    m = DW_TEST.search(c)
+    if m:
+        return 'test', m.group(0)
+    for k in job_keys or []:   # a scheduled job by its key: Confirm runs it at once, its verify waits on its run (TaskCall::jobWait)
+        if re.search(r'(?<![a-z0-9_])' + re.escape(k) + r'(?![a-z0-9_])', c, re.I):
+            return 'job', k
+    m = DW_HIDDEN.search(c)
+    if m:
+        return '', 'what it names is only in collapsed detail ("%s"), which a live read of the page as it opens never sees' % m.group(0)
+    held = ''
+    for m in PATH.finditer(c):
+        p = m.group(1)
+        after = c[m.start(1) + len(p):m.start(1) + len(p) + 2]
+        if re.match(r'^/\d', p):
+            continue
+        if after.startswith('<') or after.startswith('/<'):
+            held = p
+            continue
+        if p.count('/') == 1 and not re.match(r'^/(?:admin|listing|trvgo|account|business|member)', p) and '.' not in p and len(p) < 4:
+            continue
+        return 'page', p.rstrip('/') or '/'
+    for label, path in secs.items():
+        if re.search(r'(?<![\w/.-])' + re.escape(label) + r'(?![\w/-])', low):
+            return 'page', path
+    if DW_REPORT.search(c):
+        return 'report', 'the live Report (live-read read=report)'
+    if DW_EXPECTED.search(c):
+        return 'expected', 'the expected times (live-read read=expected)'
+    if DW_ROWS.search(c):
+        return 'rows', "a table's newest rows (live-read read=rows)"
+    m = DW_EVENT.search(c)
+    if m:
+        return 'event', m.group(0).strip()
+    if held:
+        return '', 'its page needs an input nobody has yet (%s<…>)' % held
+    return '', 'it names no page, quoted words, test or live-read read the verifier can read'
+
+
+def verifier_problem(text, secs=None, job_keys=None):
+    """#2067 r6b: '' when the verifier can read every clause of the Done when, else why not (queue.py's dw_check refuses it)."""
+    if not (text or '').strip():
+        return ''
+    bad = ['"%s": %s' % (c if len(c) <= 90 else c[:89] + '…', why) for c in clauses(text) for k, why in [verifier_read(c, secs, job_keys)] if not k]
+    if not bad:
+        return ''
+    return ("its verifier can't read %s of its Done when: %s. Write each as a page and the words it shows (\"/admin/<module>/<section> "
+            "shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expected times, a table's rows), "
+            "or the event it waits on (its watched condition) (#2067 r6b; decisions/0183 §2)" % ('this clause' if len(bad) == 1 else 'these clauses', '; '.join(bad[:3])))
+
+
 NAMED_TEST = re.compile(r"\b([a-z0-9][a-z0-9_-]*[-_]tests?)\b(?:\.(?:php|py|mjs|cjs))?\s+(?:passes|pass|runs green)\b", re.I)
 
 

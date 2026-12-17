@@ -60,15 +60,15 @@ $t('a second hold event while it runs: no second call', count($sent) === 1);
 $as = (string) $row(701)['session'];
 $l = $git(['id' => 701, 'session' => 'PM task call (999-1)', 'goal' => 'G']);
 $t('another task call\'s goal move: refused', str_contains($l, 'refused') && trim((string) $row(701)['goal']) === '', $l);
-$l = $git(['id' => 701, 'session' => $as, 'goal' => 'Launch Checklist: the queue moves itself (#191)', 'done_when' => 'The Work queue shows it at Building with no session', 'adrs' => ['none']]);
+$l = $git(['id' => 701, 'session' => $as, 'goal' => 'Launch Checklist: the queue moves itself (#191)', 'done_when' => 'gate_calls-test passes (#2067 r6b: a Done when its verifier can read)', 'adrs' => ['none']]);
 $r = $row(701);
-$t('its running scope call fills the goal, Done when and decision', !str_contains($l, 'refused') && $r['goal'] === 'Launch Checklist: the queue moves itself (#191)' && $r['done_when'] === 'The Work queue shows it at Building with no session' && count(GaugeTasks::adrs($pdo, 701)) === 1, $l);
+$t('its running scope call fills the goal, Done when and decision', !str_contains($l, 'refused') && $r['goal'] === 'Launch Checklist: the queue moves itself (#191)' && $r['done_when'] === 'gate_calls-test passes (#2067 r6b: a Done when its verifier can read)' && count(GaugeTasks::adrs($pdo, 701)) === 1, $l);
 $l = $git(['id' => 701, 'session' => $as, 'stage' => 'building']);
 $t('… but never moves its stage', str_contains($l, 'refused') && $row(701)['stage'] === 'planning', $l);
 $l = $git(['id' => 701, 'session' => $as, 'approve' => 'ok']);
 $t('… and never approves by a move (an approval is a verdict record)', str_contains($l, 'refused'), $l);
-$l = $git(['id' => 701, 'session' => 'Builder (session_01X)', 'done_when' => 'A session may write it']);
-$t('a session may still set Done when from git', !str_contains($l, 'refused') && $row(701)['done_when'] === 'A session may write it', $l);
+$l = $git(['id' => 701, 'session' => 'Builder (session_01X)', 'done_when' => 'a_session_writes_it-test passes']);
+$t('a session may still set Done when from git', !str_contains($l, 'refused') && $row(701)['done_when'] === 'a_session_writes_it-test passes', $l);
 
 // 3. the call ends done: the gate runs again at once; the PM's lock takes the empty owner; no failure counted
 $outcome(701, 'done');
@@ -93,7 +93,7 @@ $outcome(703, 'done');
 $t('done with one precise question asked: not a failure', TaskCall::kindFailures($pdo, 703, 'scope') === 0 && $openQ(703, 'Help request: task call%') === 0);
 
 // 5. a Tier 3 ticket with its gate filled: its hold starts the approve call; the verdict "pass" is the approval
-$add(711, ['goal' => 'g', 'done_when' => 'd', 'owner' => 'system · Project Manager', 'tier' => 3]); $pdo->exec("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (711, 'none', UTC_TIMESTAMP(), 't')");
+$add(711, ['goal' => 'g', 'done_when' => 'gate_calls-test passes', 'owner' => 'system · Project Manager', 'tier' => 3]); $pdo->exec("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (711, 'none', UTC_TIMESTAMP(), 't')");
 $sent = []; QueueDispatch::dispatch($pdo, 711, 'test', '', false);
 $t('a Tier 3 hold starts the approve call', count($sent) === 1 && $sent[0]['kind'] === 'approve' && str_contains((string) $sent[0]['brief'], 'Tier 3 review: pass|changes|tier 5') && str_contains((string) $sent[0]['brief'], 'Prior Ruling Check'), [$sent[0]['kind'] ?? null, $row(711)['hold']]);
 $as = (string) $row(711)['session'];
@@ -105,14 +105,14 @@ $t('… the call done with its verdict: no failure', TaskCall::kindFailures($pdo
 $t('StepLedger counts the call\'s approval as an agent\'s (a)', StepLedger::classify($as, '', 'answer', false) === 'agent', StepLedger::classify($as, '', 'answer', false));
 
 // 6. changes → a help request; tier 5 → the Founder's Decision Brief; a verdict from a scope call or with no running call does nothing
-$add(712, ['goal' => 'g', 'done_when' => 'd', 'owner' => 'system · Project Manager', 'tier' => 4]); $pdo->exec("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (712, 'none', UTC_TIMESTAMP(), 't')");
+$add(712, ['goal' => 'g', 'done_when' => 'gate_calls-test passes', 'owner' => 'system · Project Manager', 'tier' => 4]); $pdo->exec("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (712, 'none', UTC_TIMESTAMP(), 't')");
 $sent = []; QueueDispatch::dispatch($pdo, 712, 'test', '', false); $as = (string) $row(712)['session'];
 $t('a Tier 4 hold: the approve call as Tier 4', ($sent[0]['kind'] ?? '') === 'approve' && str_contains((string) $sent[0]['brief'], 'Tier 4'));
 QueueDispatch::record($pdo, 712, $as, 'decision', 'the executive Tier 4 review: changes — its Done when names no check; 0180 §4 asks one', 'task call');
 $t('changes: a help request naming them, no approval', $openQ(712, 'Help request: the executive\'s Tier 4 review asks changes%') === 1 && !PmCommand::approved($pdo, 712));
 QueueDispatch::record($pdo, 712, $as, 'decision', 'the executive Tier 4 review: tier 5 — it sets a money policy no decision covers', 'task call');
 $t('tier 5: the ticket is Tier 5 and its Decision Brief (a Resolution child) is open', (int) $row(712)['tier'] === 5 && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE parent_id = 712 AND ticket = 'resolution'")->fetchColumn() === 1);
-$add(733, ['goal' => 'g', 'done_when' => 'd', 'owner' => 'system · Project Manager', 'tier' => 3]);
+$add(733, ['goal' => 'g', 'done_when' => 'gate_calls-test passes', 'owner' => 'system · Project Manager', 'tier' => 3]);
 $t('a verdict by a call that isn\'t its approve call: nothing', TaskCall::verdict($pdo, 733, 'PM task call (733-x)', 'X Tier 3 review: pass — no') === '' && !PmCommand::approved($pdo, 733));
 $outcome(712, 'done');
 $t('an approve call done with its verdict recorded is no failure', TaskCall::kindFailures($pdo, 712, 'approve') === 0);
