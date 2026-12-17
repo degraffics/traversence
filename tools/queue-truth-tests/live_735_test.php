@@ -63,6 +63,9 @@ $q[1]['due_on'] = '2026-12-30'; $q[1]['due_by'] = 'Jason'; $q[1]['due_why'] = 'l
 $c = QueueTruth::timeCounts($q, $now);
 $ok($c['timed'] === 2 && $c['on_time'] === 1 && $c['late'] === 1 && $c['untimed'] === 338, 'with two expected times: 1 of 2 on time, 1 late, 338 with none', $c);
 
+$c = QueueTruth::timeCounts(array_slice($q, 2, 3), $now, [(int) $q[2]['id'] => 'on time', (int) $q[3]['id'] => 'late', (int) $q[4]['id'] => 'none']);
+$ok($c['timed'] === 2 && $c['on_time'] === 1 && $c['late'] === 1 && $c['untimed'] === 1, '#2067 r4: an expected next step\'s time (ExpectedTime::state) counts; "none" is no expected time', $c);
+
 // (4) done this week
 $cl = QueueTruth::closedWeek([['state' => 'done', 'done_how' => 'Done: r1.zip is live and byte-checked'], ['state' => 'done', 'done_how' => 'Done: cleared by its own check'],
     ['state' => 'done', 'done_how' => 'Consolidated into #12.'], ['state' => 'withdrawn', 'done_how' => 'Withdrawn: a duplicate'], ['state' => 'done', 'done_how' => 'Done: its verify call passed']]);
