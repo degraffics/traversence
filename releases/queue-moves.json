@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder 2067 r2j",
-   "id": 87,
-   "record": {
-    "kind": "decision",
-    "body": "#2067 r2j scoring of verify 87-261217100640: partly the reader's (the Design reviewer's pass at 1280 and 390 not shown), partly a real finding: /admin/config/thresholds scrolls sideways at 390 (live read run 50050740415 confirms: no sideways scroll false at 390). Not typed a machine fault; its rework stands.",
-    "role": "Builder"
-   },
-   "n": 16681,
-   "at": "2026-12-17T13:44:09Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "#2067 r2j scoring of verify 201-261217080246: partly the reader's (the live Needs Founder page not read), partly the ticket's: 4 of 35 bench board assertions and 1 test_queue_brief.py test fail. Not typed a machine fault; its rework stands.",
-    "role": "Builder"
-   },
-   "n": 16682,
-   "at": "2026-12-17T13:44:12Z"
-  },
-  {
-   "session": "Builder 2067 r2j",
-   "id": 866,
-   "record": {
-    "kind": "decision",
-    "body": "#2067 r2j scoring of verify 866-261217064536: partly the reader's (the Work queue page wasn't read live), partly the ticket's: its page test fails 9 checks (chips, Filters counts) against the mirror. Not typed a machine fault; its rework (COO answer call running) stands.",
-    "role": "Builder"
-   },
-   "n": 16683,
-   "at": "2026-12-17T13:44:15Z"
-  },
-  {
    "session": "Builder (pm-run 50065728912, group 000)",
    "id": 678,
    "record": {
@@ -14020,7 +13987,111 @@
    },
    "n": 17974,
    "at": "2026-12-17T19:44:07Z"
+  },
+  {
+   "id": 2030,
+   "record": {
+    "kind": "result",
+    "body": "Verify evidence (Verifier session, 2026-12-17 ~19:45 UTC; live mirror traverse-3way-sync 51ce90b, release 603 live 2026-12-16 15:21, byte-checked):\n1. No open 'Guard rail: \u2026 past its plan/build/escalated time' tickets: PASS. live-read queue run 50138838775 (19:33 UTC): 302 open, 0 such titles; the 2 open guard rails are other kinds (#2073 runaway approve loop, #2099 AI allocations over balance).\n2. No nested Unstick/privacy-check tickets: FAIL. #1135 'Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224 \u2026' is open at Planning (no release). Unstick tickets of real tickets (#772, #877, #767, #950, #1012, #1070) and #1168 (privacy check of #87) are not nested.\n3. A slow ticket shows its lateness as a condition on itself: PASS (run 50138838775: 'Late: expected \u2026 by \u2026' on the tickets themselves, e.g. #1199, #1126; no ticket opened for it).\n4. No 'Paused for Proving set' while releases/proving-set.json is empty: PASS (file lists no tickets; 0 tickets show it).\n5. Open count is the real queue (~314): PASS (302). Each closure recorded and undoable: tested (queue_clean_2030_db.php, Undo checks ok); the live apply rows (control_queue_apply, clean-2030) were not read here.\n6. Tests: tools/ticket-guard-tests/test_one_ticket_per_cause.php 34 PASS on the mirror (1. a late ticket opens no ticket; 4. no check/Unstick of a system-made ticket about a ticket). tools/queue-review-tests/queue_clean_2030_db.php 31 ok / 0 fail, but only with TicketGuard::before bypassed for its fixtures: on the live code #2031's guard refuses the test's own setup ('Not opened: #5 is a system-made ticket about a ticket'), so the committed test no longer runs as written.",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17975,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2030,
+   "record": {
+    "kind": "result",
+    "body": "Verify: fail \u2014 #1135 (Unstick of privacy check #1056 of Unstick #772 of #224) is still open on live, a nested Unstick/privacy-check ticket the cleanup left (queue run 50138838775); and queue_clean_2030_db.php can't seed its rows on the live code since #2031's TicketGuard (fixture needs legacy inserts). Who has it: the Project Manager (this ticket's lane): close #1135 into #224's chain (or the clean's meta pass, which skips rows not kind 'fix' or with no parent_id) and fix the test's seeding.",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17976,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2030,
+   "stage": "building",
+   "note": "Verify failed: #1135 nested Unstick still open on live; queue_clean_2030_db.php seeding refused by #2031 TicketGuard.",
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17977,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2032,
+   "record": {
+    "kind": "result",
+    "body": "Verify evidence (Verifier session, 2026-12-17 ~19:50 UTC; release batch-lane-2032.zip live 2026-12-16 16:26, byte-checked; mirror 51ce90b):\n1. With the usage hold set, a PM or ADR-check step sent by Batch and its answer applied: SEEN on live, not fully readable. ai_batches (live-read rows run 50138859678) has 18 'site:task-<ticket>-<call>' Batch-lane calls, all done, 2026-12-17 15:15\u201316:45 UTC (#2033, #2034, #2032, #153, #747, #866, #614\u2026); control_ticket_sessions (run 50140358120, q 'Batch lane') shows each 'PM task call (\u2026)' record followed by 'Batch (site)' and 'system \u00b7 Project Manager' records. The rows read shows labels only, so the applied answers' text was not read.\n2. Apply and verify calls show Delayed with the reset time: not yet observable: waits on the next usage hold (none in force at 19:33 UTC; no 'Delayed \u2026 reset' line on any of 302 open tickets, run 50138838775).\n3. A Batch spend-limit refusal shows one hold line: not yet observable: waits on a Batch API usage-limit refusal on live.\n4. Tested with the hold set: tools/batch-tests/e2e_chain_test.php flow 2032, 13/13 checks ok on the mirror's code (MariaDB; a\u2013f incl. Delayed apply/verify with the reset and one hold line, one incident). No staging run record was read.",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17978,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2032,
+   "record": {
+    "kind": "result",
+    "body": "Verify: not yet observable \u2014 item 1 seen on live (Batch-lane calls 15:15\u201316:45 UTC Dec 17); items 2 and 3 wait on the next usage hold and a Batch API usage-limit refusal on live. Not passed, not failed; stays at Confirmation for the verify after either event.",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17979,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2033,
+   "record": {
+    "kind": "result",
+    "body": "Verify evidence (Verifier session, 2026-12-17 ~19:50 UTC; release batch-limit-2033.zip live 2026-12-16 15:04, byte-checked; mirror 51ce90b):\n1. Thresholds shows batch_month_usd 109: PASS (live-read verify run 50138844088, /admin/config/thresholds at 1280 and 390: 'Claude's Batch API: the most batches may cost in a month 109 USD'). Seen on the way: that page at 390 scrolls sideways (R17).\n2. Submits past 50 USD, refused only at 109: code ok (batchrun_limit_test.php 20 ok on the mirror); not yet observable on live: waits on the month's batch spend passing 50 USD.\n3. One hold line for a Batch spend-limit refusal: tested (limit test); not yet observable on live: waits on a refusal.\n4. Jobs run continuously until the promotional balance reads 0: not yet observable (ongoing; Batch-lane and draft batches ran through Dec 17, ai_batches #430\u2013451).\nReopened items (Tier 4 'changes', 2026-12-17), read on the live mirror: (1) FAIL: Thresholds.php:58 batch_month_usd still defaults to 109 and BatchRun::send checks no batch month + AiClient::monthUsd against the Console limit; (2) FAIL: its range is still 0\u2013500; (3) FAIL: the note still says 'for December' with no January figure; (4) FAIL: BatchRun.php:374 and :421 still say 'the batch's $50'; (5) open: decisions/0180:306 and 0183 lines 15, 89, 274 still say $50 a month (a suggestion, not yet made).",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17980,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2033,
+   "record": {
+    "kind": "result",
+    "body": "Verify: fail \u2014 the reopen's five changes aren't built: batch_month_usd still 109 with range 0\u2013500 (Thresholds.php:58), no shared Console-limit check with the site's AI, 'for December' with no January figure, '$50' wording at BatchRun.php:374/:421, and no suggested change to 0180/0183 \u00a74.4. Who has it: the Project Manager (backend build lane) for a rework release.",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17981,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2033,
+   "stage": "building",
+   "note": "Verify failed: the reopened Tier 4 changes (1)-(5) are not on live.",
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17982,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2034,
+   "record": {
+    "kind": "result",
+    "body": "Verify evidence (Verifier session, 2026-12-17 ~19:50 UTC; release batch-cache-2034.zip live 2026-12-16 16:09, byte-checked; mirror 51ce90b):\n1. A batch of 10+ jobs sharing files reports cache_read_input_tokens on every job after the first and >=80% hit rate on its ticket: not yet observable: waits on a real batch of 10+ jobs sharing files. Every batch since it went live is a single draft or a single Batch-lane task call (ai_batches #402\u2013451, live-read rows run 50138859678).\n2. Its cost record shows the cached share: not yet observable: waits on the same batch.\n3. Tested on staging with a real batch: no staging record of a real batch was read; tools/batch-tests/batchrun_cache_test.php 34 ok on the mirror's code (markers, shared-group order, 1-hour write 2x, cache share recorded).",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17983,
+   "at": "2026-12-17T19:44:18Z"
+  },
+  {
+   "id": 2034,
+   "record": {
+    "kind": "result",
+    "body": "Verify: not yet observable \u2014 waits on a real batch of 10+ jobs sharing files on live (none since release). Not passed, not failed; stays at Confirmation.",
+    "role": "verifier"
+   },
+   "session": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
+   "n": 17984,
+   "at": "2026-12-17T19:44:18Z"
   }
  ],
- "last_n": 17974
+ "last_n": 17975
 }
