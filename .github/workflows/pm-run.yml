@@ -153,8 +153,8 @@ jobs:
           name: plans
           path: plans/
           retention-days: 3
-      # #2035 r3f (always on): every run ends with an outcome on #2035, and that outcome is the event the site asks the next run on
-      # (DecidingPm::outcome); a run that finds nothing to take, or can't read the queue, says so, so the chain never stops silently. A
+      # #2035 r3f (always on): a run that finds nothing to take, or can't read the queue, says so on #2035 (r3g: a step; the run's end is
+      # the end job's record, the event the site asks the next run on, DecidingPm::outcome), so the chain never stops silently. A
       # run that changes nothing while the same work waits trips the spinning guard on the site, never a retry loop.
       - name: Nothing to take, or the read failed (the outcome the next run starts on)
         if: always() && (failure() || (steps.cap.outputs.ok == '1' && ((env.MODE == 'triage' && (steps.b.outputs.n == '' || steps.b.outputs.n == '0')) || (env.MODE == 'deliver' && (steps.g.outputs.n == '' || steps.g.outputs.n == '0') && (steps.g.outputs.pn == '' || steps.g.outputs.pn == '0')))))
@@ -520,4 +520,29 @@ jobs:
           cost=$(python3 tools/pm-run/triage.py cost "${{ steps.claude.outputs.execution_file }}" | sed 's/usd=//')
           ids="${{ steps.r.outputs.ids }}"
           python3 tools/page-audit/queue.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): $st · $line · cost \$$cost"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+  end:
+    # #2035 r3g (item 0): the run's one end record. A plan or group result is posted while other jobs still run (plan 000 of 49940076198
+    # at 00:26 UTC while its deliver job ran), so the site read it as the run's end and asked 49941374887 mid-run. Only this record,
+    # "PM run <id> ended (#2035)", is the run's end (DecidingPm::RUN_END → outcome()); the jobs' own results are steps, read with the
+    # run still counted as going. It runs whatever the jobs did (always()), so the chain never stops silently.
+    needs: [read, triage, review, apply, deliver, plan]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write          # the end record on #2035 (queue.py)
+      actions: write           # queue-ping at once (R38)
+    env:
+      QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: The run's end on #2035 (the event the site asks the next run on)
+        run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          jobs="read ${{ needs.read.result }}, triage ${{ needs.triage.result }}, review ${{ needs.review.result }}, apply ${{ needs.apply.result }}, deliver ${{ needs.deliver.result }}, plan ${{ needs.plan.result }}"
+          python3 tools/page-audit/queue.py record 2035 result --note "PM run ${{ github.run_id }} ended (#2035): mode $MODE; jobs: $jobs. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true

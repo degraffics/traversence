@@ -59,6 +59,7 @@ $ok(count($pm()) === 1 && DecidingPm::kick($pdo, 'test') === '', 'the run was as
 $triage($a); $triage($b, 'Close — a duplicate of #' . $a);
 $runs = [['id' => 4993000111, 'status' => 'in_progress']];
 QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 4993000111)', 'result', 'PM triage run 4993000111 sent to the site as triage-2035-4993000111: 2 tickets; cost $0.12 (the PM\'s and the executives\' calls).', 'project-manager');
+QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 4993000111)', 'result', 'PM run 4993000111 ended (#2035): mode triage.', 'project-manager');   // r3g: the run's end is its end job's record
 $p = $pm(); $ok(count($p) === 2 && $p[1][1]['mode'] === 'deliver' && $p[1][1]['groups'] === '1', 'the run\'s outcome asks the next run at once: deliver, the next group (' . json_encode($p[1][1] ?? null) . ')');
 $ok((int) (DecidingPm::runState($pdo)['at'] ?? 0) > 0 && DecidingPm::runState($pdo)['mode'] === 'deliver', 'the run state holds the deliver ask');
 
@@ -66,6 +67,7 @@ $ok((int) (DecidingPm::runState($pdo)['at'] ?? 0) > 0 && DecidingPm::runState($p
 $runs = [];
 $tickets0 = (int) $pdo->query('SELECT COUNT(*) FROM control_gauge_tasks')->fetchColumn();
 QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 4993000222)', 'result', 'PM delivery run 4993000222 group 0 (#' . $old . ', #' . $a . '): failed · no RESULT line; cost $0.40', 'project-manager');
+QueueDispatch::record($pdo, 2035, 'Project Manager (pm-run 4993000222)', 'result', 'PM run 4993000222 ended (#2035): mode deliver.', 'project-manager');   // r3g: the run's end is its end job's record
 $ok(count($pm()) === 2, 'the deliver run ended and the same work waits unchanged: no run is asked again');
 $g = FlowGuard::get($pdo, DecidingPm::SPIN_KEY);
 $ok($g !== null && (int) ($g['cause'] ?? 0) > 0, 'the spinning guard tripped to its lane, one cause ticket (#' . (int) ($g['cause'] ?? 0) . ')');
