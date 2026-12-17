@@ -6,37 +6,42 @@
     "zip": "migration-runner-697.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 03:50:16",
     "staged_at": "2026-12-17 03:50:18",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 03:56:11",
+    "live_at": "2026-12-17 03:56:11",
     "files": {
         "app/ui/faq/140-how-the-site-works/0010-does-the-site-ever-skip-a-database-update-that-changes-data.md": {
             "sha": "2b3600e926b6720ca476b2eff10b9252fce5c476ae369b359f313a79fc336b85",
             "size": 255,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/DbCopies.php": {
             "sha": "7a497ad8fefdd808af91eff2570026d8116663e0813cd2d6379b5da83caa1a01",
             "size": 17724,
-            "live_was": "3ea6f5295ed37af05cbbe2b7d1da74208e5f1b6a024dd65e56f42dafc28524b7"
+            "live_was": "3ea6f5295ed37af05cbbe2b7d1da74208e5f1b6a024dd65e56f42dafc28524b7",
+            "existed": true,
+            "old_sha": "3ea6f5295ed37af05cbbe2b7d1da74208e5f1b6a024dd65e56f42dafc28524b7"
         },
         "app/lib/DbUpdates.php": {
             "sha": "281ce487299bcc2a8c73e49618bd4ff87e8c33ab6e15bd71cd35d2d2203f53a8",
             "size": 15115,
-            "live_was": "5f05614e44587ef0824ea86b66b9e48b7892b064f516f780ada02934efd6efb1"
+            "live_was": "5f05614e44587ef0824ea86b66b9e48b7892b064f516f780ada02934efd6efb1",
+            "existed": true,
+            "old_sha": "5f05614e44587ef0824ea86b66b9e48b7892b064f516f780ada02934efd6efb1"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T03:50:18+00:00",
+        "where": "live",
+        "at": "2026-12-17T03:56:15+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,41 @@
             "at": "2026-12-17T03:50:18+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T03:50:20+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T03:54:08+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T03:54:09+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #697's build: Held: it touches data, so it waits for the CIO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #697 (queue.py record 697 decision --as \"CIO (<session>)\" --note \"Tier 4 review of release #648: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-17T03:56:11+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CIO passed it (Prior Ruling Check: decisions/0162 §4 and its notes of 2026-11-25 and 2026-12-10 (a data file counts as run only by its own db_updates_log entry; never cleared because its tables exist); this extends ), 2026-12-17 03:56:11 UTC, ticket #697."
+        },
+        {
+            "at": "2026-12-17T03:56:11+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T03:56:11+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T03:56:15+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
