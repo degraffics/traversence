@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T03:46:14.029Z",
+ "at": "2026-12-17T03:57:02.083Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3643,7 +3643,7 @@
    "why": "Jason, 2026-12-02, through the CEO: each agent step is code first, then escalation to a session; no paid-API rung. One rules release: STEP_AI to code then session, a 12-hour stall for the PM, each agent's runbooks and escalation triggers, the help request to the COO's rule approval, 4 and 5 retired, 25 a background auditor.",
    "source": "decisions/0180's notes of 2026-12-02 (~13:30, ~13:40, the CEO's correction ~13:45); handoffs/release-line-2026-11-28.md queue item 2",
    "owner": "Builder (session_01CXLi5iyhgwNk36Gm58GdYT)",
-   "release": "",
+   "release": "code-first-160.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -3656,7 +3656,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3716,7 +3716,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5490,7 +5490,7 @@
    "owner": "system · System Architect",
    "release": "migration-runner-697.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
    "session": "",
@@ -12944,10 +12944,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13552,
+   "agent": 13561,
    "escalation": 117,
    "substitution": 543,
-   "person": 907,
+   "person": 927,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -13058,10 +13058,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 243,
+    "agent": 252,
     "escalation": 8,
     "substitution": 1,
-    "person": 269,
+    "person": 289,
     "governance": 10
    }
   ],
@@ -13119,7 +13119,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 3,
-    "person": 17,
+    "person": 20,
     "governance": 0
    },
    {
@@ -13127,7 +13127,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 162,
+    "person": 168,
     "governance": 17
    },
    {
@@ -13164,10 +13164,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 11968,
+    "agent": 11975,
     "escalation": 52,
     "substitution": 356,
-    "person": 419,
+    "person": 422,
     "governance": 88
    },
    {
@@ -13175,7 +13175,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 68,
-    "person": 100,
+    "person": 104,
     "governance": 24
    },
    {
@@ -13207,7 +13207,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 20,
-    "person": 50,
+    "person": 54,
     "governance": 3
    },
    {
@@ -13228,7 +13228,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 76,
+    "agent": 78,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13987,7 +13987,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 8,
+    "person": 11,
     "governance": 0
    },
    {
@@ -13996,7 +13996,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 108,
+    "person": 114,
     "governance": 7
    },
    {
@@ -14020,10 +14020,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 171,
+    "agent": 178,
     "escalation": 0,
     "substitution": 1,
-    "person": 85,
+    "person": 88,
     "governance": 1
    },
    {
@@ -14032,7 +14032,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 20,
+    "person": 24,
     "governance": 2
    },
    {
@@ -14059,7 +14059,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 3,
+    "person": 7,
     "governance": 0
    },
    {
@@ -14074,7 +14074,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 55,
+    "agent": 57,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
