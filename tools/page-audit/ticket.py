@@ -37,6 +37,9 @@ def stage_blocker(tid, open_ids):
     if not mine:
         return ''
     opens = {int(i) for i in open_ids}
+    if int(tid) not in opens:   # fail closed (r6f): a list that is empty, unreadable or without this ticket proves no earlier stage is closed
+        return ('#%d is stage %s of the blueprint and the open-ticket list is empty, unreadable or does not show it: nothing proves the '
+                'earlier stages are closed, so it waits (#2067 r6f)' % (int(tid), mine))
     for i, st in sorted(STAGE_OF.items(), key=lambda kv: kv[1]):
         if st < mine and i in opens:
             return ('#%d is stage %s of the blueprint and #%d (stage %s) is still open: stages build in order (#2067 r6e; '
