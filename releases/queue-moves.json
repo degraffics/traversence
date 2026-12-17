@@ -15336,6 +15336,17 @@
    },
    "n": 16612,
    "at": "2026-12-17T13:37:16Z"
+  },
+  {
+   "session": "PM task call (755-261217133042)",
+   "id": 755,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: route, not replan; name the event it waits on. ADR check: already set, R5 link per Jason 2026-12-10 (#628 move 1990 (3)). The live mirror (traverse-3way-sync) already carries the Done-when: AuthThrottle.php; Thresholds auth_login_email_max/auth_login_ip_max/auth_pw_max (+lock, guest-code, resend keys); login.php 429 check/fail/clear; change-password.php 'pw' bucket; GuestInquiries::byCode and ListingMessages::resendConfirm cooldown; leave.php catches AuthThrottled; auth_throttle in staging-tables NEVER (R14). No split or rescope needed. Overdue is only the Confirm verdict: the watched event is the Confirm verify run (live byte-check plus re-check of login.php, change-password.php, request-change.php, leave.php lines) by the Verifier; the PM moves the stage on that evidence (R0). Not re-taken: nothing left to build. Open for the verifier: confirm request-change.php shares the 'pw' count (its AuthThrottle use was not seen in the mirror grep) and that the migration 755_auth_throttle.sql is applied live.",
+    "role": "PM task call"
+   },
+   "n": 16613,
+   "at": "2026-12-17T13:37:17Z"
   }
  ],
  "last_n": 16565
