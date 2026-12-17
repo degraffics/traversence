@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T14:02:22.284Z",
+ "at": "2026-12-17T14:05:12.934Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -902,7 +902,7 @@
    "tier": null,
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
    "done_when": "Requests clear by themselves",
-   "session": "PM task call (8-261217140003)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 8-261217082057 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -2039,7 +2039,7 @@
    "tier": null,
    "build_brief": "Swap the Play CDN for one built stylesheet website/css/tv-tailwind.css (new; built by tailwindcss CLI v3 from the config in page-shell.php: fontFamily serif/display/sans, content = app/ui and website php/js; committed minified, no CDN call). page-shell.php: replace the CDN script and tailwind.config block with a <link rel=stylesheet href=/css/tv-tailwind.css?v=filemtime>. auth-nav.php::tv_nav_head: same link (keep $loadTailwind flag, now loads the sheet). index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php: same swap (keep the early background paint in the first two). csp.php: drop https://cdn.tailwindcss.com from script-src (line 63); StagingGate.php: same in its script-src (line 314) and its 'tailwind' allow row. OutsideServices.php (rows at 188, 288, 365, case 937) and Preflight.php (line 105 styles check, case 1144): retire the tailwind service, probe the sheet at /css/tv-tailwind.css instead. Test the apply session adds: tools/ test that no site file references cdn.tailwindcss.com and the sheet exists, defines the font-serif/display/sans tokens and the classes the pages use; then Design reviewer at 1280 and 390 per page kind. Follow-up: Automation.php 'tailwind' label, privacy.php/faq.md wording and the CLI build step in CI are left to a later part.",
    "done_when": "Every page kind passes the Design reviewer at 1280 and 390 on the built sheet",
-   "session": "PM task call (87-261217140005)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 87-261217100640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -2107,7 +2107,7 @@
    "tier": null,
    "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
    "done_when": "Each priced item (the QR plan, monthly and yearly, and the Maps add-on) completes a sandbox purchase on the live site as a test account, with no real money moved (R29), and the order shows in the records. Which items sell on Jan 1 is Brief D's (F.3), not this ticket's.",
-   "session": "PM task call (90-261217140006)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -2291,7 +2291,7 @@
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "done_when": "Count of guides per ring on live (zone tier 3, cluster tier 4, 1A towns tier 5) from place_guides joined to Guides::tree, shown on the admin Guides page (admin/resource-guides.php): each ring's published count equals its places with coordinates and at least min_listings listings (the zone exempt), and a later ring only has guides once the one before is written or skipped; every 1A town guide scores 70 or more (the 'Guides publish themselves' threshold, AiClient guide_publish) and is live, self-published at 70 or worked to 70 by the Editorial Director's lane; the month's AI spend stays at or under the $40 cap",
-   "session": "PM task call (99-261217140007)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 99-261217043122 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -3424,7 +3424,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The matrix is approved by Jason once and lives in one code table; every gate reads it; every refusal names who can approve; a test per row proves it",
-   "session": "PM task call (194-261217140009)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -3516,7 +3516,7 @@
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.",
-   "session": "PM task call (200-261217140010)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 200-261213025310 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -3550,7 +3550,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A Resolution ticket shows in Needs Founder only once GaugeTasks::BRIEF's required fields are filled; Jason sees one brief at a time, recommended option first, one Decide button; sessions can fill a brief through queue.py (a brief move to GaugeTasks::briefEdit) and record at the Brief stage; Site health findings route to the Release & QA Engineering Lead's lane and show to him collapsed under a count; tests prove each",
-   "session": "PM task call (201-261217140011)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -3862,7 +3862,7 @@
    "tier": null,
    "build_brief": "Tools-only ticket: no site file; batch.py is this repo's own tooling (mirror has no copy).\ntools/batch/batch.py::build: read optional job field \"expect_tokens\" (expected answer length, set by the submitter, e.g. from a prior pass); compare with max_tokens. Over it: refuse the whole file before anything is sent (sys.exit 'Refused (nothing was sent): line N (id) expects ~X output tokens but max_tokens is Y'), like the existing ticket refusal. Job with \"allow_cut\": true is warned only (stderr WARNING), not refused.\nNo expect_tokens given: a cheap heuristic warns (never refuses) when max_tokens < 1500 and the prompt asks for many parts (e.g. >8 numbered/listed items or >3 files), since #151's cut-offs came from short limits on long answers.\nAlso print per-job warning count in submit's summary line. Update the module docstring's jobs.jsonl line to document expect_tokens/allow_cut.\ntools/batch/test_batch_maxtokens.py (new, same style as test_batch_blank.py, no network, ticket check stubbed as in test_batch_ticket.py): (1) expect 3000 vs max 2000 -> SystemExit, (2) expect 1000 vs 2000 -> passes, (3) allow_cut -> passes with warning, (4) heuristic warns not refuses. Shown by running python3 tools/batch/test_batch_maxtokens.py plus the existing batch tests.\nFollow-up: auto-measuring expected length from past cost.json answers is left out.",
    "done_when": "tools/batch/batch.py's submit warns or refuses (with a test in tools/) when a job's expected output exceeds its max_tokens, shown by a test run; the change is live in the mirror and byte-checked.",
-   "session": "PM task call (264-261217140012)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 264-261217120531 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4361,40 +4361,6 @@
    "late": false
   },
   {
-   "id": 678,
-   "at_utc": "2026-12-10T06:35:46Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after th",
-   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
-   "was": "task",
-   "why": "2026-12-10: #367's verify (367-261210045852) and #667's (667-261210054002) both said the fix is present but the nightly pass hadn't run; both were recorded as failures. Suggest a change to 0182 §2.4: a verify outcome 'not yet observable: waits on <event>' is neither pass nor failure; the verify call runs again after that event (R38: on the event, not a timer).",
-   "source": "",
-   "owner": "system · Project Manager",
-   "release": "678-verify-not-yet-observable.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting — staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 §2.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
-   "done_when": "A verify call can end 'not yet observable: waits on <event>', recorded on its ticket without counting toward the 2-failure escalation; the next verify call starts on that event; tests cover it.",
-   "session": "PM task call (678-261217135931)",
-   "returned": "",
-   "help": [
-    "Help request: task call 678-261213013022 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 3,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T12:45:03Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 685,
    "at_utc": "2026-12-10T08:19:03Z",
    "gauge": "area:releases",
@@ -4411,7 +4377,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A fixed build of #481 sent as a new name (-2) with \"replaces\" passes its Before and after (advocates) check with no sign-in loss for the member test account, and is Live and byte-checked; its release record shows it.",
-   "session": "PM task call (685-261217140014)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #685 sends a fixed build (-2, replaces) of #481 restoring member sign-in; it adds no page, state or UI beyond #481's design, and its words name only a workflow run path (/degraffics/traversence/actions/runs/48502462952), not a site page. Questions #5497, #14142, #14554 already ruled notpage…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -5951,7 +5917,7 @@
    "tier": 3,
    "build_brief": "Already live: BeforeAfter passes findings a release didn't cause to the audit as tickets (auditTickets), never a block. Gap: Releases::checks() still blocks on things outside the release: pages() always adds / and /faq.php, and errorLogs() reads site-wide logs.\n1. Releases.php::pages: split into own pages (blocking) and the always-asked / and /faq.php (non-blocking); add ownPages($r) for the scope.\n2. Releases.php::errorLogs: only the folders of the release's own files count as blocking; the website/ root and admin/api logs are read but only report.\n3. Releases.php::checks: items for non-scope pages or logs get ok=null with 'audit' detail, collected in a new 'audit' list in the return; first_fail only from scope items. Staging and live alike.\n4. Releases.php::publish: after goLive, run checks live; scope failures pause as now; audit findings go to BeforeAfter::auditTickets and a note naming the release.\n5. BeforeAfter.php::auditTickets: accept findings from checks (page, what, rule, cause, owner), key ba-audit:, ticket text names the release.\n6. BeforeAfter.php::verdict: no change expected beyond reusing auditOf's shape.\nTest (apply session adds tools/release-tests/scope-only.php): a release whose own pages pass but whose / or /faq.php or unrelated log fails goes live (checks ok, ticket opened naming the release); a failure in its own page or file blocks; same finding twice makes one ticket. Follow-up: the GitHub before-and-after look needs no change.",
    "done_when": "A release goes live on scope-only checks, and nothing outside its scope can block it. The full audit runs at once after live, and every finding becomes a ticket naming its release. Tests prove both.",
-   "session": "PM task call (740-261217140015)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 740-261217050247 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6051,7 +6017,7 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "Every scheduled job runs through the dispatcher in fast, routine and heavy classes, each locked, fastest first with ageing. A run budget, outside-call timeouts, a circuit breaker that alarms and opens a ticket, and crash recording are in place. The old cron lines are removed. The budget and timeouts are Thresholds settings, suggested for Tier 4 on #618.",
-   "session": "PM task call (744-261217140016)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 744-261210180614 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10381,11 +10347,11 @@
    "owner": "system · Project Manager",
    "release": "report-2090-5.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "Session (session_01CXLi5i3FytbJxJdyYcMG4u)",
+   "session": "PM task call (2090-261217140308)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10394,33 +10360,7 @@
    "expedited_utc": "2026-12-17T12:29:41Z",
    "expedited_why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report … generated from site actual data and available from session or site request'",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2090 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2090 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2090 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2090 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for the admin page as staff see it; record it: queue.py design 2090 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -11280,10 +11220,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15384,
+   "agent": 15446,
    "escalation": 146,
-   "substitution": 603,
-   "person": 1962,
+   "substitution": 604,
+   "person": 1964,
    "governance": 186
   },
   "agent_share": 0.954,
@@ -11394,10 +11334,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2075,
+    "agent": 2137,
     "escalation": 37,
-    "substitution": 61,
-    "person": 1324,
+    "substitution": 62,
+    "person": 1326,
     "governance": 30
    }
   ],
@@ -11508,10 +11448,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13318,
+    "agent": 13378,
     "escalation": 72,
-    "substitution": 397,
-    "person": 694,
+    "substitution": 398,
+    "person": 696,
     "governance": 99
    },
    {
@@ -11588,7 +11528,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 297,
+    "agent": 299,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12407,10 +12347,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1521,
+    "agent": 1581,
     "escalation": 20,
-    "substitution": 42,
-    "person": 360,
+    "substitution": 43,
+    "person": 362,
     "governance": 12
    },
    {
@@ -12479,7 +12419,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 276,
+    "agent": 278,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12505,6 +12445,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2090,
+    "at_utc": "2026-12-17T14:04:41Z",
+    "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 47,
     "at_utc": "2026-12-17T13:56:55Z",
@@ -12672,13 +12619,6 @@
     "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
     "step": "decision",
     "role": "Accounting Manager"
-   },
-   {
-    "ticket": 785,
-    "at_utc": "2026-12-17T13:17:50Z",
-    "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  }
