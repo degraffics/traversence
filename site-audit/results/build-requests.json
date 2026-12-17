@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T05:00:33.084Z",
+ "at": "2026-12-17T05:10:35.089Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -3025,7 +3025,7 @@
    "owner": "a staff member",
    "release": "",
    "ticket": "work",
-   "stage": "hold",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
@@ -6611,7 +6611,9 @@
    "build_brief": "Already live: BeforeAfter passes findings a release didn't cause to the audit as tickets (auditTickets), never a block. Gap: Releases::checks() still blocks on things outside the release: pages() always adds / and /faq.php, and errorLogs() reads site-wide logs.\n1. Releases.php::pages: split into own pages (blocking) and the always-asked / and /faq.php (non-blocking); add ownPages($r) for the scope.\n2. Releases.php::errorLogs: only the folders of the release's own files count as blocking; the website/ root and admin/api logs are read but only report.\n3. Releases.php::checks: items for non-scope pages or logs get ok=null with 'audit' detail, collected in a new 'audit' list in the return; first_fail only from scope items. Staging and live alike.\n4. Releases.php::publish: after goLive, run checks live; scope failures pause as now; audit findings go to BeforeAfter::auditTickets and a note naming the release.\n5. BeforeAfter.php::auditTickets: accept findings from checks (page, what, rule, cause, owner), key ba-audit:, ticket text names the release.\n6. BeforeAfter.php::verdict: no change expected beyond reusing auditOf's shape.\nTest (apply session adds tools/release-tests/scope-only.php): a release whose own pages pass but whose / or /faq.php or unrelated log fails goes live (checks ok, ticket opened naming the release); a failure in its own page or file blocks; same finding twice makes one ticket. Follow-up: the GitHub before-and-after look needs no change.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 740-261217050247 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -12142,7 +12144,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "Builder (session_01CXLi5iBao6s6GKf3Wf2qvN)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12611,8 +12613,26 @@
    }
   ],
   "untyped": {
-   "count": 233,
+   "count": 236,
    "last_day": [
+    {
+     "record": 27897,
+     "ticket": 740,
+     "kind": "incident",
+     "words": "0182: PM task call (740-261217050247) · task #740 · 2026-12-17 05:08 UTC · its check failed or it gave no verdict: scop…"
+    },
+    {
+     "record": 27896,
+     "ticket": 740,
+     "kind": "outcome",
+     "words": "Task call 740-261217050247: failed · scope-only code is live in release #654, but the audit-ticket path wasn't seen liv…"
+    },
+    {
+     "record": 27881,
+     "ticket": 1114,
+     "kind": "incident",
+     "words": "0182: ticket #1114 · task #1114 · 2026-12-17 05:00 UTC · No activity for 12 hours at Building (Priority 4: its stall ti…"
+    },
     {
      "record": 27877,
      "ticket": 905,
@@ -12714,24 +12734,6 @@
      "ticket": 2031,
      "kind": "incident",
      "words": "0182: PM task call (2031-261217042533) · task #2031 · 2026-12-17 04:31 UTC · its check failed or it gave no verdict: te…"
-    },
-    {
-     "record": 27700,
-     "ticket": 2031,
-     "kind": "outcome",
-     "words": "Task call 2031-261217042533: failed · tests pass (34/34, 30 spawn sites), but the 24 h live check is not shown: no #203…"
-    },
-    {
-     "record": 27688,
-     "ticket": 2031,
-     "kind": "incident",
-     "words": "R6: PM task call (2031-261217042533) · task #2031 · 2026-12-17 04:30 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 27671,
-     "ticket": 732,
-     "kind": "incident",
-     "words": "0182: ticket #732 · task #732 · 2026-12-17 04:30 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12761,10 +12763,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13721,
-   "escalation": 117,
-   "substitution": 543,
-   "person": 1093,
+   "agent": 13731,
+   "escalation": 120,
+   "substitution": 545,
+   "person": 1097,
    "governance": 170
   },
   "agent_share": 0.954,
@@ -12875,10 +12877,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 412,
-    "escalation": 8,
-    "substitution": 1,
-    "person": 455,
+    "agent": 422,
+    "escalation": 11,
+    "substitution": 3,
+    "person": 459,
     "governance": 14
    }
   ],
@@ -12989,18 +12991,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12062,
+    "agent": 12069,
     "escalation": 52,
-    "substitution": 356,
-    "person": 480,
+    "substitution": 358,
+    "person": 481,
     "governance": 91
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 19,
+    "escalation": 22,
     "substitution": 68,
-    "person": 130,
+    "person": 133,
     "governance": 24
    },
    {
@@ -13053,7 +13055,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 127,
+    "agent": 130,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13863,19 +13865,19 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 265,
+    "agent": 272,
     "escalation": 0,
-    "substitution": 1,
-    "person": 146,
+    "substitution": 3,
+    "person": 147,
     "governance": 4
    },
    {
     "day": "2026-12-17",
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 0,
+    "escalation": 3,
     "substitution": 0,
-    "person": 50,
+    "person": 53,
     "governance": 2
    },
    {
@@ -13917,7 +13919,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 106,
+    "agent": 109,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13934,6 +13936,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 118,
+    "at_utc": "2026-12-17T05:09:54Z",
+    "who": "Builder (session_01CXLi5iBao6s6GKf3Wf2qvN)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 118,
+    "at_utc": "2026-12-17T05:09:53Z",
+    "who": "Builder (session_01CXLi5iBao6s6GKf3Wf2qvN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 118,
     "at_utc": "2026-12-17T03:31:54Z",
@@ -14094,20 +14110,6 @@
     "who": "Builder (session_01CXLi5i7AdHcaWkcjawFdV3)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 749,
-    "at_utc": "2026-12-16T19:09:30Z",
-    "who": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
-    "step": "decision",
-    "role": "Unrouted"
-   },
-   {
-    "ticket": 748,
-    "at_utc": "2026-12-16T19:08:58Z",
-    "who": "Builder (session_01CXLi5gduGmAciR6eszszvV)",
-    "step": "result",
-    "role": "Marketing Director"
    }
   ]
  }
