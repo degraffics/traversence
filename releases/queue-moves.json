@@ -1,90 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 18,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035) correction: not planned. The ticket is at hold, so the queue refused done-when and scope. Parked after launch under R5 (0181 \u00a73(D)); to build it, the queue's owner must unhold it first. Proposed text: goal 'Staff manage Services and Categories as their own lists'; done-when \"/admin/backoffice/services shows 'Services'; /admin/backoffice/categories shows 'Categories'; catalog-m6-test passes\"; scope app/admin/manifests.php, app/admin/sections.php, app/lib/Products.php, tools/order-tests/ (research/order-management-design-2026-11-23.md \u00a74.5).",
-    "role": ""
-   },
-   "n": 16032,
-   "at": "2026-12-17T11:49:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 20,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035) correction: not planned. The ticket is at hold, so the queue refused done-when and scope. To build it, the queue's owner must unhold it first. Proposed text: done-when 'order-email-dispatcher-test passes (no client order email goes through Mailer::send directly); a live order email arrives via the dispatcher'; scope app/lib/ClientOrders.php (2507, 3026, 3038), app/lib/Orders.php (897), app/lib/Notify.php, tools/order-tests/ (decisions/0101:870, 0172 \u00a74).",
-    "role": ""
-   },
-   "n": 16033,
-   "at": "2026-12-17T11:49:31Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ix8w5uKcNV1mQs7FT)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r2i decision: the named-test check lives in donewhen.py (one read for send.py and land.py); a refused zip is the builder's result via land.py line='not landed on main: \u2026' (no workflow change needed for it); WITHDRAWN widened to every self-withdrawal; RETAKE_MAX_WITHDRAWN 2 -> 'replan', the PM's plan step (PM replan (#2067): split|rescope|close), routed to an agent (decisions/0183 \u00a75; the senior CEO's steer 2026-12-17 11:41).",
-    "role": "Builder"
-   },
-   "n": 16034,
-   "at": "2026-12-17T11:49:34Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ix8w5uKcNV1mQs7FT)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r2i done: PR #2486 merged into main (697f1da). Tests: test_land.py 31, test_named_tests_2067.py 4, test_triage.py +3 (tools/pm-run + tools/pm-task 128 pass). Hand-off handoffs/2067-r2i-named-tests-and-replan.md with What the system learned. Next: the site's DecidingPm::work() still counts self-withdrawals to its own RETAKE_MAX 3.",
-    "role": "Builder"
-   },
-   "n": 16035,
-   "at": "2026-12-17T11:49:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ix8w5uKcNV1mQs7FT)",
-   "id": 2067,
-   "free": true,
-   "n": 16036,
-   "at": "2026-12-17T11:49:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50045422076, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50045422076 plan 000 (#171, #18, #20): done \u00b7 1 planned, 2 asked \u00b7 cost $0.31",
-    "role": ""
-   },
-   "n": 16037,
-   "at": "2026-12-17T11:49:42Z"
-  },
-  {
-   "session": "PM task call (259-261217114846)",
-   "id": 259,
-   "record": {
-    "kind": "start",
-    "body": "CTO Tier 4 answer: ADR check of 0180 batch section",
-    "role": "PM task call"
-   },
-   "n": 16038,
-   "at": "2026-12-17T11:49:50Z"
-  },
-  {
-   "session": "PM task call (259-261217114846)",
-   "id": 259,
-   "record": {
-    "kind": "decision",
-    "body": "the CTO (the executive the question names) Tier 4 answer: ADR check: the six rules are only SUGGESTED (handoffs/session-manager.md 2026-12-03 ~19:54 entry, marked suggested-not-in-force in its ~20:04 entry; Jason's R3 ruling ~20:20); decisions/0180 batch note (~line 413-421, 'Batched, not real time') sets Batch API use, reservation against the cap, StagingGate::hold(); 0180 note ~line 306 (Jason 2026-12-03 ruling A) sets $50/month, estimate first, ticket named, real cost recorded, stop at ceiling. None of the six raises spend or sets money policy; each tightens use inside that ceiling, so it is the CTO's to decide (0179; 0180 \u00a71), no Tier 5. ACCEPT all six as engineering guardrails: (1) just in time: accept as policy (job only for a ticket being planned now); not enforceable in code, batch.py states it in its docstring. (2) analysis not code: accept; batch.py refuses jobs whose kind is in CODE_KINDS. (3) Haiku first: accept; a non-Haiku job without a haiku_reason gets a warning, not a refusal. (4) one pass: accept; batch.py refuses a ticket+job id already in the .map.json (same-file guard only, said so). (5) sized output budgets: accept; max_tokens over the per-kind BUDGET is refused (values are named constants the CTO tier may adjust). (6) applied or discarded within 48 h: accept; start record states it, fetch flags older results as discard. 0180 line changed: add these six, as a dated note, to the end of the batch paragraph after line ~421 ('...with the AI items release'), stating 0180's $50/month ceiling still governs and the rules are constants in tools/batch/batch.py; no existing 0180 line is altered. Build may proceed per the batch draft research/ai-results/site-draft-259-r2/draft-259.md (tools/batch/batch.py, tools/batch/test_batch_rules.py). Money keeps its person's check (R29).",
-    "role": "PM task call"
-   },
-   "n": 16039,
-   "at": "2026-12-17T11:50:06Z"
-  },
-  {
    "session": "PM task call (259-261217114846)",
    "id": 259,
    "record": {
@@ -15442,7 +15358,18 @@
    },
    "n": 17458,
    "at": "2026-12-17T17:49:26Z"
+  },
+  {
+   "session": "PM task call (614-261217174508)",
+   "id": 614,
+   "record": {
+    "kind": "start",
+    "body": "verify call: reading live-read/ and mirror",
+    "role": "PM task call"
+   },
+   "n": 17459,
+   "at": "2026-12-17T17:50:07Z"
   }
  ],
- "last_n": 17457
+ "last_n": 17459
 }
