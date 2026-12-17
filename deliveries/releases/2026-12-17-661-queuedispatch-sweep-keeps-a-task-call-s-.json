@@ -1,0 +1,39 @@
+{
+    "id": 661,
+    "title": "QueueDispatch::sweep keeps a task call's claim until its outcome (G32)",
+    "why": "A task call's claim was freed after its own 'end', so a gate or design move written after it was refused and a second call could start; the claim now stays until TaskCall::outcome clears it; a call that never posts is still returned.",
+    "proposals": "",
+    "zip": "wq1031.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/140-how-the-site-works/0020-does-an-agent-s-ticket-stay-claimed-until-its-result-is-in.md": {
+            "sha": "3ca3b621f6fc782c6d086dcdc9d419bf2e3a608aba7354abe423fad26797a421",
+            "size": 401,
+            "live_was": null
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "56c8bbb516e4ce09dbc4bc464303876874ef87e603b20c14d16468bf00728190",
+            "size": 60120,
+            "live_was": "3752951cb47b5d58cde52f00d6654899ca68fb6ad00519765b759cd907707dbc"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T07:43:01+00:00",
+            "by": 0,
+            "msg": "Uploaded wq1031.zip: 2 files."
+        }
+    ]
+}
