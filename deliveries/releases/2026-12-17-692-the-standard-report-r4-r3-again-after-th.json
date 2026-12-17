@@ -6,47 +6,54 @@
     "zip": "report-2090-5.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 13:52:27",
     "staged_at": "2026-12-17 13:52:29",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 13:58:00",
+    "live_at": "2026-12-17 13:58:01",
     "files": {
         "app/admin/control-console.php": {
             "sha": "b381e0ce4a719a290266723a6e4309439973d40a7f86cb37e45a83a94eda6f2a",
             "size": 387915,
-            "live_was": "709ede33ddf2d09eef8da761e8efbba3ffd7d2b08a1fdf2d9cc9f1deddf516af"
+            "live_was": "709ede33ddf2d09eef8da761e8efbba3ffd7d2b08a1fdf2d9cc9f1deddf516af",
+            "existed": true,
+            "old_sha": "709ede33ddf2d09eef8da761e8efbba3ffd7d2b08a1fdf2d9cc9f1deddf516af"
         },
         "app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-is-the-report.md": {
             "sha": "1714eeee02608382c64e0f1bf493b6d4177829718f7ed08935f5f35f85a3d8c0",
             "size": 987,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Report.php": {
             "sha": "f3ce3f25fd736f054d0c4d2006a35d342ffd3348752fc93146154dba81caeb3f",
             "size": 34238,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/api/report.php": {
             "sha": "003b03df69b329285b3062b2631dc6cad8cf496207379a1cfb8dc030d72bdd2a",
             "size": 2188,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/js/admin-control.js": {
             "sha": "121de644a695170641cc181803b1c624caf5e749af4a6fc0e60d40311f216e55",
             "size": 124925,
-            "live_was": "8ae5c015abeac4829b8b3451ec02836eef3cdf9b73b0416d08ee8130a5e1ca27"
+            "live_was": "8ae5c015abeac4829b8b3451ec02836eef3cdf9b73b0416d08ee8130a5e1ca27",
+            "existed": true,
+            "old_sha": "8ae5c015abeac4829b8b3451ec02836eef3cdf9b73b0416d08ee8130a5e1ca27"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T13:52:29+00:00",
+        "where": "live",
+        "at": "2026-12-17T13:58:04+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +63,7 @@
             [
                 "Pages answer",
                 true,
-                "5 pages answered on staging.trvgo.us"
+                "5 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,31 @@
             "at": "2026-12-17T13:52:29+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:52:34+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:58:00+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T13:58:00+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T13:58:01+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T13:58:04+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
