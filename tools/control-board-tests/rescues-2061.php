@@ -1,7 +1,8 @@
 <?php
 // tools/control-board-tests/rescues-2061.php — ticket #2061 r1 on a real MariaDB: a move on a ticket by a Claude Code session is a
 // rescue (marked on the applied move as GaugeTasks::fromGit applies it), and the count of tickets in a row Done on live with no rescue
-// is read from those marks for the System Control Board (Rescues::streak, Rescues::line; #2061's Done when (2)).
+// is read from those marks for the System Control Board (Rescues::streak, Rescues::line; #2061's Done when (2)). #735: only on tickets the
+// deciding PM delivered, after its delivery plan (DecidingPm::measures' rule).
 //   php rescues-2061.php <app folder: the live sync-app with the build's app/ copied over it>   (DB_HOST, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
@@ -24,6 +25,10 @@ if (!in_array('due_on', $have, true)) $pdo->exec('ALTER TABLE control_gauge_task
 QueueDispatch::ensure($pdo); QueueDispatch::ensureRecords($pdo); QueueTruth::ensure($pdo);
 $pdo->exec("CREATE TABLE IF NOT EXISTS site_releases (id INT AUTO_INCREMENT PRIMARY KEY, zip_name VARCHAR(190) NOT NULL DEFAULT '', state VARCHAR(20) NOT NULL DEFAULT '', live_at DATETIME NULL, log MEDIUMTEXT NULL)");
 $t = []; foreach (range(1, 8) as $i) { $t[$i] = GaugeTasks::add($pdo, 'area:control-board', 'Ticket ' . $i, 'asked', '', 'tester', 1); $pdo->prepare("UPDATE control_gauge_tasks SET ticket = 'work', stage = 'building' WHERE id = ?")->execute([$t[$i]]); }
+// #735: the deciding PM delivered tickets 1–8 (its delivery plan, an hour ago): a rescue counts only on a ticket the PM delivered, after its plan
+require_once "$app/lib/DecidingPm.php";
+$plan = $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL 1 HOUR, 'Project Manager (pm-run 1, plan 000)', 'project-manager', 'decision', ?)");
+foreach ($t as $i => $id) $plan->execute([$id, DecidingPm::DELIVER . 'pm-run 1 delivers group ' . $i]);
 // moves from git: an older history (marked on the first read), then the moves of this read
 $old = ['moves' => [
     ['n' => 1, 'id' => $t[1], 'session' => 'CEO (session_01CXLi5hHQFMD1MvbchdbjAU)', 'record' => ['kind' => 'decision', 'body' => 'hand help', 'role' => 'CEO']],
@@ -58,12 +63,26 @@ $ok($s['streak'] === 3, 'three tickets in a row Done on live with no rescue (' .
 $ok(is_array($s['last']) && $s['last']['id'] === $t[3] && $s['last']['n'] === 1, 'the last rescued: #' . $t[3]);
 $ok($s['day'] === 2, 'two rescues in the last 24 hours (' . $s['day'] . ')');
 [$tone, $label, $words] = Rescues::line($s);
-$ok($tone === 'info' && str_contains($words, '3 tickets in a row') && str_contains($words, 'the goal: 5') && str_contains($words, 'the last rescued was #' . $t[3]), 'the Board\'s line: ' . $words);
+$ok($tone === 'info' && str_contains($words, '3 of its deliveries in a row') && str_contains($words, 'the goal: 5') && str_contains($words, 'the last rescued was #' . $t[3]), 'the Board\'s line: ' . $words);
 // a session's move on a Done ticket's work resets the count
 GaugeTasks::fromGit($pdo, json_encode(['moves' => array_merge($moves['moves'], [['n' => 6, 'id' => $t[4], 'session' => 'CEO (session_01CXLi5hHQFMD1MvbchdbjAU)', 'record' => ['kind' => 'decision', 'body' => 'a note', 'role' => 'CEO']]])]));
 $ok(Rescues::streak($pdo)['streak'] === 0, 'a session move on the newest Done ticket: the count is back to 0');
 [$tone] = Rescues::line(Rescues::streak($pdo)); $ok($tone === 'warn', 'and the line warns');
 $ok(Rescues::line(['streak' => 5, 'goal' => 5, 'last' => null, 'day' => 0])[0] === 'ok', 'five in a row: the goal met');
+
+// #735 (Jason, 2026-12-17 12:50: "330 rescues in the last 24 hours"): a session's move on a ticket the PM never delivered, or on one before
+// its plan, is no rescue: neither counted in the day nor making it "the last rescued"
+$u = GaugeTasks::add($pdo, 'area:control-board', 'Not the PM\'s', 'asked', '', 'tester', 1);
+$day = Rescues::streak($pdo)['day'];
+GaugeTasks::fromGit($pdo, json_encode(['moves' => array_merge($moves['moves'], [['n' => 6, 'id' => $t[4], 'session' => 'CEO (session_01CXLi5hHQFMD1MvbchdbjAU)', 'record' => ['kind' => 'decision', 'body' => 'a note', 'role' => 'CEO']],
+    ['n' => 7, 'id' => $u, 'session' => 'Builder (session_01CXLi5mHsPUzcdarjQA4yA8)', 'record' => ['kind' => 'start', 'body' => 'its own build', 'role' => 'Builder']],
+    ['n' => 8, 'id' => $u, 'session' => 'Session (session_01CXLi5kGn8st51gbYp1rQ9X)', 'record' => ['kind' => 'end', 'body' => 'built', 'role' => 'Builder']]])]));
+$ok(Rescues::streak($pdo)['day'] === $day, '#735: two session moves on a ticket the PM never delivered: no rescue counted (' . Rescues::streak($pdo)['day'] . ')');
+$pdo->prepare("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() + INTERVAL 1 HOUR WHERE task_id = ?")->execute([$t[3]]);   // #3's plan after its session's move
+$s = Rescues::streak($pdo);
+$ok(!is_array($s['last']) || $s['last']['id'] !== $t[3], '#735: a session move before the PM\'s plan is no rescue of its delivery: #' . $t[3] . ' is not "the last rescued"');
+$ok(Rescues::after(['task_id' => 5, 'at' => '2026-12-17 10:00:00'], [5 => '2026-12-17 09:00:00']) && !Rescues::after(['task_id' => 5, 'at' => '2026-12-17 08:00:00'], [5 => '2026-12-17 09:00:00']) && !Rescues::after(['task_id' => 6, 'at' => '2026-12-17 10:00:00'], [5 => '2026-12-17 09:00:00']), 'pure: after its plan, on a delivered ticket only');
+$ok(Rescues::after(['task_id' => 2061, 'at' => '2026-12-17 10:00:00'], [2067 => '2026-12-17 09:00:00'], [2061 => 2067]) && Rescues::count([['task_id' => 2061, 'at' => '2026-12-17 10:00:00', 'session' => 'S (session_aaaaaaaaaa)']], [2067 => '2026-12-17 09:00:00'], [2061 => 2067])[2067]['n'] === 1, 'pure: a replaced ticket\'s rescue counts on its replacement');
 
 $src = (string) file_get_contents("$app/admin/control-console.php");
 $ok(str_contains($src, 'Rescues::line(Rescues::streak($pdo))') && str_contains($src, "' . \$resc . "), 'the Work queue panel draws the line under its reading');

@@ -28,6 +28,9 @@ export function shape(gt, now = Date.now()) {   // the report's section as the t
   const out = { at: new Date(now).toISOString(), ready_to_run, requests }; if (gt.corrections) out.corrections = gt.corrections;
   // who did each step (#628 release 1, Jason 2026-12-10): (a) agent, (b) session on a help request, (c) session in an agent's place, per day and role
   if (gt.steps) out.steps = gt.steps;
+  // #735: the Work queue table's own fold counts (GaugeTasks::shown, from tv_cb_wq_sections): the panel's numbers, the same computation;
+  // each request carries its fold (shown), its stage there (shown_stage) and its status word, beside the stored stage the gates read
+  if (gt.sections) out.sections = gt.sections;
   return [out, { at: new Date(now).toISOString(), approvals: gt.approvals || [] }];
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {   // run, not imported by its test

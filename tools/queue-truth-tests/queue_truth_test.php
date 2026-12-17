@@ -60,7 +60,7 @@ $ok(($w([], ['hold' => 'Guard STOP: paused'])[0] ?? '') === 'pipeline', 'the gua
 // #186: each condition in plain words (decisions/0183's note of 2026-12-12 §3)
 $pmOff = ['on' => false, 'wait' => null, 'delivered' => []];
 $pmOn = ['on' => true, 'wait' => null, 'delivered' => [21 => ['at' => '2026-12-16 18:00:00', 'st' => '', 'line' => ''], 22 => ['at' => '2026-12-16 17:00:00', 'st' => 'failed', 'line' => 'the call ended with no RESULT line'], 23 => ['at' => '2026-12-16 17:00:00', 'st' => 'question', 'line' => 'which table?']]];
-$cd = fn (array $r, array $pm) => QueueTruth::condition($t($r), $pm);
+$cd = fn (array $r, array $pm) => QueueTruth::condition($t($r) + ['_now' => (int) strtotime('2026-12-16 20:00:00 UTC')], $pm);   // #735: a run's age against now
 $x = $cd(['ticket' => 'resolution', 'stage' => 'waiting', 'state' => 'waiting'], $pmOn); $ok($x['k'] === 'waiting' && $x['word'] === 'Waiting on Jason', 'a Resolution waiting: Waiting on Jason (as Needs Founder)');
 $x = $cd(['state' => 'open', 'waiting_on' => ['escalated', 'Escalated: a Tier 5 question']], $pmOn); $ok($x['k'] === 'escalated' && $x['word'] === 'Escalated' && $x['until'] !== '', 'a Tier 5 hold with no brief: Escalated, until the ADR manager\'s verdict');
 $x = $cd(['state' => 'fixing', 'rel_now' => 'wq-186.zip', 'stage' => 'implementation'], $pmOn); $ok($x['k'] === 'progress' && str_contains($x['why'], 'wq-186.zip') && str_contains($x['until'], 'byte check'), 'a release in flight: In progress, until Live and the byte check');
