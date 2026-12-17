@@ -103,7 +103,7 @@ ANY_STAGE = ('record', 'correct', 'ask', 'brief', 'hold', 'unhold', 'plan')   # 
 # type is added to both as it appears.
 ETYPES = ('wrong-role', 'empty-brief', 'no-done-when', 'no-priority', 'stale-claim', 'wrong-stage', 'bad-draft', 'draft-data-shape',
           'draft-guessed-api', 'draft-dead-code', 'draft-staging-tables', 'draft-folder-scope', 'apply-send-blocked', 'mirror-unreadable',
-          'review-sql-unrun', 'session-rule', 'review-unverified-cause')
+          'review-sql-unrun', 'session-rule', 'review-unverified-cause', 'verify-unread')   # #2067 r2j: a verify that couldn't look
 KEEP = 400   # at least this many moves kept in the file (the site remembers each number it applied)
 # Every move of the last KEEP_HOURS stays too, however many (#1136 release 3): the site takes 50 moves a look, on each push and
 # every 10 minutes, so a move trimmed sooner may never have been read. The CEO's 548-move proving batch (move 8618, 2026-12-11

@@ -48,7 +48,10 @@ MACHINERY_READER = 'the machinery: the job\'s live read reached the site but its
 UNREAD_WORDS = re.compile(r"\b(?:(?:was|were|is|are)(?:n't| not)|not|never)\s+(?:been\s+)?(?:in\s+(?:the\s+)?live[- ]read|read|rendered|opened|fetched|captured|included)\b"
                           r"|\bnot\s+(?:rendered\s+or\s+read|in\s+(?:the\s+)?live[- ]read(?:/|\s+pages)?)|\bcouldn'?t\s+(?:be\s+)?(?:read|open|look|judge|see\s+it)"
                           r"|\bcould\s+not\s+(?:be\s+)?(?:read|open|judge)|\b(?:couldn'?t|could\s+not|can'?t)\s+run\s+(?:it\s+)?here\b|\bno\s+schema\b|\blive-read/?\s+(?:is\s+)?missing", re.I)
-MACHINERY_UNREAD = 'the machinery: the live site could not be read for what this ticket\'s Done when names, even after a re-read (couldn\'t judge; #2067 r2j)'
+# After 2 tries (the look and its re-read; the senior CEO, 2026-12-17: "cap at 2 tries; after that it goes to the verifier lane as a machine fault,
+# never a silent pass"): 'verify-unread' (TaskCall::onVerifyUnread: one ticket for the Release & QA lead, no third try). Until the site knows that
+# type, the same words read as 'site-unreachable' (re-called, not counted): never the ticket's failure either way.
+MACHINERY_UNREAD = 'the machinery: the live site could not be read for what this ticket\'s Done when names (couldn\'t judge after 2 tries: verify-unread; #2067 r2j)'
 
 
 def unread(kind, status, line, dw=None):
