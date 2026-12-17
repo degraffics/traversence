@@ -51,3 +51,15 @@ ticket for good, so nothing took them again.
   To have the Batch lane in Actions, someone with the repository's settings sets `BATCH_WORKSPACE_ID` (or a workspace-scoped key):
   https://github.com/degraffics/traversence/settings/secrets/actions
 - `tools/batch/test_batch_records.py` fails on main before this change (`queue.commit` is gone); it is not touched here.
+
+## Outcome (pm-run 50055751623, burn-down 50057371185)
+
+- Re-triage: 93 tickets (92 stale), on the session lane because the Batch key was refused. Verdicts: 46 do, 39 close, 7 merge, 1 done.
+  The spot-check agreed with 12 of 12. Applied as `triage-2035-50055751623` (Undo: `queue.py undo-review 2035 triage-2035-50055751623`). Cost $1.15.
+- Before (12:34 UTC): 338 open; 267 do, 39 close, 17 merge, 14 tier5. After (12:53 UTC): 330 open; 8 left (2 closed, 1 done by triage,
+  5 verified Done by delivery); 280 do, 37 close, 7 merge, 6 tier5. Jason's own requests: 9 open.
+- Open: the site kept 37 close verdicts open again. Their reasons are guard-rail or Unstick tickets, which `exemptRow` most likely keeps
+  as Critical. This is a site question, not a tools fix. Suggest a change to `QueueReview::apply`: a close the executives spot-checked
+  carries out on a Critical ticket (Critical exempts a pause, not a reviewed close). Until then the closing-verdict rule takes them again
+  each day.
+- #2035 is at Building (move 16195) so batch.py can book the daily Batch lane to it.
