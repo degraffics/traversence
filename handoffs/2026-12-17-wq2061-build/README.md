@@ -144,7 +144,9 @@ Builder session_01CXLi5i8mNftUWyXhFUMz3d. Tools only (lands on main, no zip).
 - Test: `tools/page-audit/test_claims_2061.py` 13/13. **Proven live:** pm-run 49970395989 released #722's TeamRunner.php claim at 03:49
   (moves 14585 on #160, 14586 on #722: "its release wq722-pageless.zip is Live and byte-checked") and delivered `code-first-160.zip`.
 
-## r2d (sent): tools-only landing for PM deliveries, and rework — `wq2061-r2d.zip` (release #650), PR #2438
+## r2d (Live): tools-only landing for PM deliveries, and rework — `wq2061-r2d.zip` (release #650), PR #2438
+
+Live 04:02:40 UTC, Sync 2026-12-17 04:04 UTC (d9311fe), both files byte-match. Hand-off point: claims and r2d Live, claims returned, #2061 given back at Building (r2e next).
 
 - Why: pm-run.yml's `CALL` is `pm-<run>-<group>` but `land.py`'s `call_branch` took only `<id>-<12 digits>`, and #89's builder used
   `pm-task-89`: "Nothing to land" both times, the branches were never pushed, and the work died with the runner (neither branch exists on
