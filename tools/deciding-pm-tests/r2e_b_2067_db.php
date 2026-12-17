@@ -5,12 +5,13 @@
 // (2) the rescue counter: #2061 (closed by r2d's Live, then replaced by #2067) is no delivery and its rescues count on #2067, never a reset;
 //     `queue.py consolidate 2061 2067` links a closed ticket without reopening or closing anything;
 // (3) the front-end hold lifted (Jason's Tier 5 "Lift A", #1126 move 14752; the CEO's record, move 14854): a release at Ready to publish
-//     publishes on front-off and not on front-on; the releases tick catches one front-off missed. (TaskCall's two are r2e_2061_db.php.)
+//     publishes on front-off and not on front-on; the releases tick catches one front-off missed, and releases_tick.php runs it before
+//     its early exit (r2e-b2). (TaskCall's two are r2e_2061_db.php.)
 declare(strict_types=1);
 [$app, $build] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
 if (!is_file("$app/lib/Releases.php") || !is_dir("$build/app/lib")) { fwrite(STDERR, "usage: php r2e_b_2067_db.php <sync-app> <build>\n"); exit(2); }
 $S = sys_get_temp_dir() . '/r2eb-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website", 0775, true);
-foreach (['lib', 'admin', 'ui', 'data'] as $d) if (is_dir("$app/$d")) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));
+foreach (['lib', 'admin', 'ui', 'data', 'scripts'] as $d) if (is_dir("$app/$d")) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));
 exec('cp -r ' . escapeshellarg("$build/app") . '/. ' . escapeshellarg("$S/app"));
 $root = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost'), getenv('DB_USERNAME') ?: 't', getenv('DB_PASSWORD') ?: 't', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $root->exec('DROP DATABASE IF EXISTS r2eb_test'); $root->exec('CREATE DATABASE r2eb_test CHARACTER SET utf8mb4');
@@ -81,6 +82,8 @@ $t('… and #1126\'s log says what the lift published', (int) $pdo->query("SELEC
 $r2 = $mkRel('front-b.zip');   // one that reached Ready to publish after the lift's moment, or that the switch's run missed
 $tk = Releases::tick($pdo);
 $t('the releases tick catches one front-off missed', Releases::get($pdo, $r2)['state'] === 'live', [$tk, Releases::get($pdo, $r2)['state']]);
+$job = (string) @file_get_contents("$S/app/scripts/releases_tick.php"); $p1 = strpos($job, 'Releases::publishReady($pdo)'); $p2 = strpos($job, 'Nothing scheduled or stepping on.');
+$t('releases_tick.php runs publishReady every run, before its early exit (r2e-b2: #647 stayed parked behind "Nothing scheduled or stepping on.")', $p1 !== false && $p2 !== false && $p1 < $p2);
 $r3 = $mkRel('front-c.zip'); $pdo->exec("UPDATE site_releases SET paused = 1 WHERE id = $r3");
 $r4 = $pdo->query("INSERT INTO site_releases (title, why, zip_name, state, created_at, updated_at, log) VALUES ('t', 'w', 'person.zip', 'vetted', UTC_TIMESTAMP(), UTC_TIMESTAMP(), '[{\"at\":\"x\",\"by\":7,\"msg\":\"Vetted by a person: publish on a schedule.\"}]')") ? (int) $pdo->lastInsertId() : 0;
 Releases::tick($pdo);

@@ -249,6 +249,10 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
   first tick after this is live.
 - Tests: `tools/deciding-pm-tests/r2e_b_2067_db.php` 21/21 (sync-app + build), `r2e_2061_db.php` 22/22 (3 fail on the live copy); every
   other deciding-pm and queue test as on the live copy; the e2e chain fails the same 7 checks as the live copy.
+- Live as release #656 (05:27 UTC), synced (Sync e36c2d8) and byte-identical; `queue.py consolidate 2061 2067` sent (move 14898; queue.py
+  now lets consolidate name a closed ticket, PR #2447). #647 stayed at Ready to publish: `app/scripts/releases_tick.php` exits early
+  ("Nothing scheduled or stepping on.") before Releases::tick, so r2e-b2 (`wq2067-r2e-b2.zip`) runs Releases::publishReady every run
+  before that exit; r2e_b_2067_db.php now 22/22 (its new check fails on r2e-b alone).
 - Not done here (next): #118's watched condition and unhold; #700/#712/#713 watched on their paths.mjs runs; r3–r5.
 
 ## What the system learned (r2e)
@@ -262,3 +266,5 @@ Builder session_01CXLi5iBao6s6GKf3Wf2qvN. Site zip (`"more"`: r3 onward) and too
 - A replacement ticket made after its original was closed couldn't be linked (consolidate refused a closed ticket), so any measure keyed
   by ticket (the rescue count) restarted on the new one; a closed ticket can now be linked without being reopened or closed again.
 - A hold lifted by a ruling left what it held where it was: lifting a hold now releases what it held, at once and again on the tick.
+- A catch-up placed in a function the job skips is no catch-up: releases_tick.php exits before Releases::tick when nothing is scheduled.
+  A test that calls the function directly can't see the job's early exit; the test now reads the job itself.
