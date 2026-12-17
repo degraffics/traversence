@@ -6,7 +6,7 @@
     "zip": "report-2090-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -44,9 +44,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-17T13:05:11+00:00",
+        "at": "2026-12-17T13:10:28+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -62,9 +62,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "22 problems: Done when: what the ticket asked for: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy): \"Done\" isn't on the page (new, /admin/config/control, phone) · https://github.com/degraffics/traversence/actions/runs/50059607859"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 22 problems: Done when: what the ticket asked for: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy): \"Done\" isn't on the page (new, /admin/config/control, phone) · https://github.com/degraffics/traversence/actions/runs/50059607859"
     },
     "log": [
         {
@@ -96,6 +101,21 @@
             "at": "2026-12-17T13:05:11+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T13:05:13+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T13:10:28+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy): \"Done\" isn't on the page (new, /admin/config/control, phone)"
+        },
+        {
+            "at": "2026-12-17T13:10:29+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy): \"Done\" isn't on the page (/admin/config/control, phone); (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (re. Nothing on the live site changed; task #2090 goes back to its agent for a fixed build (2 files back to live's copy on staging; 3 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
