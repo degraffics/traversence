@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2036-261216154504)",
-   "id": 2036,
-   "record": {
-    "kind": "end",
-    "body": "Plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.8
-   },
-   "n": 13799,
-   "at": "2026-12-16T15:47:34Z"
-  },
-  {
    "session": "PM task call (2031-261216154509)",
    "id": 2031,
    "record": {
@@ -3960,7 +3948,18 @@
    },
    "n": 14198,
    "at": "2026-12-17T01:34:33Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
+   "id": 752,
+   "record": {
+    "kind": "decision",
+    "body": "CEO decision (Jason, 2026-12-17 ~01:35 UTC, left it to the CEO's estimate: 'speeding up while staying accurate and efficient'). ADR check: already set: 0179 order 1 (parallel releases on staging, published in order), this ticket. Scope widened, no new ticket: (1) 0179 order 1 itself; (2) queue moves written without contention on main (today 'Main kept moving' fails single runs); (3) the deciding PM may run up to N independent groups at once (disjoint claims, checkout.py), N set by measured results, not a fixed number. Gate before (3) is switched on: #2035's 3g fixes live (direct queue read, question routing, #632's held-review fix), and the single-run measures clean on the Board's existing figures for 24 h (no stuck release, no unrouted question, no write collision). Order: after #2035's 3g releases.",
+    "role": "CEO"
+   },
+   "n": 14199,
+   "at": "2026-12-17T01:34:37Z"
   }
  ],
- "last_n": 14198
+ "last_n": 14199
 }
