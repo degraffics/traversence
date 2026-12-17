@@ -14467,6 +14467,17 @@
    },
    "n": 16524,
    "at": "2026-12-17T13:33:56Z"
+  },
+  {
+   "session": "PM task call (280-261217133028)",
+   "id": 280,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: already built, so no re-take or replan: it waits on one event, the Confirm verdict from a run of tools/piece3-tests/new-section.test.mjs where playwright is installed. ADR check: decisions/0179 note of 2026-12-11 (release check blocks on cause; code fix #280, #1123) and rule 4 (Piece 3 blocks a change when a view loses data); R3. Mirror: tools/page-audit/reach.py new_sections() (line ~205, 291, 294) derives new_pages from admin sections absent from the live manifest or named in release.json; tools/page-audit/beforeafter.mjs (~line 559) compares a new page as new, still checking access, 0066, errors and layout. Tests: tools/piece3-tests/reach_test.py, 25 passed, 0 failed, incl. a section missing from the manifest read as new; new-section.test.mjs covers pass for /admin/config/identity as new, and a block for a real drop (a page not named new), sideways scroll and 403. It couldn't run here: Cannot find package playwright. R5 link: already set by Jason 2026-12-10, #628 move 1990 (3). Event to watch: Release #408 page set compared again passes, and the new-section test run in the release check. The Project Manager moves the stage on that evidence (R0).",
+    "role": "PM task call"
+   },
+   "n": 16525,
+   "at": "2026-12-17T13:33:57Z"
   }
  ],
  "last_n": 16500
