@@ -10086,6 +10086,17 @@
    "scope": "app/lib/MarketCheckout.php, app/lib/MarketPay.php, website/api/market-webhook.php, app/lib/KindCheckout.php",
    "n": 15676,
    "at": "2026-12-17T10:15:58Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50029005088, plan 000)",
+   "id": 724,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 the live mirror shows checkIn (KindCheckout.php:289) and download (:307) already refuse any order not 'paid', but nothing sets market_orders.status to 'refunded' (market-webhook.php handles only payment events; MarketPay::refund only issues refunds); the build adds a refund event handler (Stripe charge.refunded, Square refund.created/updated, full refunds only, event kept once) that sets 'refunded' via MarketCheckout, per decisions/0098 \u00a72-3 and 0141 \u00a75; no new setting invented",
+    "role": "project-manager"
+   },
+   "n": 15677,
+   "at": "2026-12-17T10:16:00Z"
   }
  ],
  "last_n": 15674
