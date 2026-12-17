@@ -2,17 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/PmCommand.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49919170511, group 000)",
-   "why": "#735 \u00b7 #735: Working needs a live worker inside its stall time; hold text recomputed; one stall flag per period",
-   "since": "2026-12-16T22:26:55Z",
-   "expires": "2026-12-17T02:26:55Z",
-   "release": "",
-   "callers": {}
-  },
-  {
    "path": "app/lib/AuditClock.php",
    "functions": [],
    "kind": "change",
@@ -276,9 +265,32 @@
    "expires": "2026-12-17T06:26:08Z",
    "release": "wq2061-r1.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/ReleaseKind.php",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49958911161, group 000)",
+   "why": "#722 \u00b7 a release that touches no page goes live on its code tests (0179 order 2)",
+   "since": "2026-12-17T02:32:47Z",
+   "expires": "2026-12-17T06:32:47Z",
+   "release": "",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/PmCommand.php",
+   "functions": [],
+   "kind": "change",
+   "session": "Builder (pm-run 49919170511, group 000)",
+   "why": "#735 \u00b7 #735: Working needs a live worker inside its stall time; hold text recomputed; one stall flag per period",
+   "since": "2026-12-16T22:26:55Z",
+   "expires": "2026-12-17T02:26:55Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2026-12-17T02:32:47Z"
+  },
   {
    "path": "app/lib/OutsideServices.php",
    "functions": [],
@@ -1029,18 +1041,6 @@
    "release": "tree-words-711.zip",
    "callers": {},
    "lapsed": "2026-12-11T02:30:30Z"
-  },
-  {
-   "path": "app/migrations/2026-12-10-help-g24-unrelease-6.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
-   "why": "release g24-data-6.zip",
-   "since": "2026-12-10T21:02:02Z",
-   "expires": "2026-12-11T01:02:26Z",
-   "release": "g24-data-6.zip",
-   "callers": {},
-   "lapsed": "2026-12-11T01:29:40Z"
   }
  ]
 }
