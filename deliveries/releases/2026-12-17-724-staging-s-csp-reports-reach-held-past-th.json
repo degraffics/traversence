@@ -1,0 +1,49 @@
+{
+    "id": 724,
+    "title": "Staging's CSP reports reach Held past the host's firewall (the 406 on /api/stg-csp.php)",
+    "why": "#2142 (Urgent): the before-and-after check withdrew #612, #683, #690, #699, #715 and #716 on 'An error on a view that worked: 406 /api/stg-csp.php' on /admin/config/control. Cause: staging's policy (StagingGate::csp) asked the browser to post its own violation report (report-uri), a JSON body of bare web addresses (the page, the blocked address, the whole policy). Bluehost's ModSecurity refuses a body like that with a 406 before PHP runs (R32; stg-csp.php itself only answers 404, 401 or 204), so no CSP report ever reached Held, and whenever the board's page blocked something (by its data, so only some looks) the refused report showed as the page's failed request. Fix at the cause: the policy names no report-uri and still blocks the same; each staging page reports what it blocked itself (Staging::cspReporter, inline first in <head>, once per address, a card page's nonce kept), every string tvb64:-wrapped as tvSafe() does; stg-csp.php reads it through StagingGate::cspReport (the browser's format still read), after the viewing-password check (#237, unchanged). Staging only; nothing on live changes. The FAQ on what staging holds says so.",
+    "proposals": "",
+    "zip": "stg-csp-2142.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/0360-what-does-staging-hold-and-where-do-i-see-it.md": {
+            "sha": "926265a5b583dcef095d0bd24409eb58825643fe42ed2d22388764a1ca65687f",
+            "size": 2656,
+            "live_was": "a821658f4db57a9607bc5e229f20f93eb2f97d4e86b79d462a2f2e7a4618b728"
+        },
+        "app/lib/Staging.php": {
+            "sha": "e2717af4bc37e47fee686709b65989a14456bed121a59c23fc87bbd231ea3296",
+            "size": 18205,
+            "live_was": "bbcb70185633b7746c27e7bf5e9cf16b03c84f5c9be190db2c9120a9ba06822a"
+        },
+        "app/lib/StagingGate.php": {
+            "sha": "e25eeda9a78cb3045d07de4fbef910fca1184351103dddf74110750b35a2daaa",
+            "size": 26582,
+            "live_was": "5397a4dd2754a4abbbfd6dd6d0791ea0b2ee66c5a94002f461966d0cc461f0d4"
+        },
+        "website/api/stg-csp.php": {
+            "sha": "cef1df498e8ed5006332ebb89b5ea4c6c0f9c3d27ccfcc8238d8d41713f6e5bb",
+            "size": 1409,
+            "live_was": "8adc57c5005977b4a033bf15d1393e5d9819bbd29124b29bf2b91a62054a34aa"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T20:21:13+00:00",
+            "by": 0,
+            "msg": "Uploaded stg-csp-2142.zip: 4 files."
+        }
+    ]
+}
