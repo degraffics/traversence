@@ -1,9 +1,79 @@
 {
  "release": "677",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T11:07:34.888Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: a drifted or missing founder_mail_tick/daily_report cron line is put back at its pace (6 of 6): critical-lines.php fails (no such test in the repo) ((test), tools/scheduler-tests/critical-lines.php, -)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "test",
+   "who": "(test)",
+   "page": "tools/scheduler-tests/critical-lines.php",
+   "size": "-",
+   "what": "a drifted or missing founder_mail_tick/daily_report cron line is put back at its pace (6 of 6): critical-lines.php fails (no such test in the repo)",
+   "before": "",
+   "after": "no such test in the repo",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 1,
+ "done_when": [
+  {
+   "what": "a drifted or missing founder_mail_tick/daily_report cron line is put back at its pace (6 of 6)",
+   "test": "tools/scheduler-tests/critical-lines.php",
+   "where": "staging",
+   "ok": false,
+   "why": "no such test in the repo"
+  },
+  {
+   "what": "/admin/config/scheduler shows founder_mail_tick with its cron line present (10min, not */16) and last ran inside 10 minutes",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "its runs list every check, 'Nothing to send' when quiet",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "one real FounderMail message is logged sent to the Founder on live after the fix",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the cause (cron line missing or changed, a switch, or a crash before Scheduler::run records) is recorded on the ticket",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "a drifted or missing founder_mail_tick/daily_report cron line is put back at its pace (6 of 6): critical-lines.php fails (no such test in the repo) (tools/scheduler-tests/critical-lines.php)"
+ ],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 84,
- "run": "https://github.com/degraffics/traversence/actions/runs/50037268886",
- "signins_failed": {}
+ "seconds": 295,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50038089418",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/677/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/677/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/677/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/677/faq-php-390-after.jpg"
+  }
+ ]
 }
