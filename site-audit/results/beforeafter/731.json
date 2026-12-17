@@ -1,9 +1,81 @@
 {
  "release": "731",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-17T22:39:29.310Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "batchrun_limit_test passes",
+   "test": "tools/batch-tests/batchrun_limit_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "batchrun_run_test passes (a Batch spend-limit refusal sets one hold line, not repeated incidents)",
+   "test": "tools/batch-tests/batchrun_run_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "batchrun_test passes and the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same",
+   "test": "tools/batch-tests/batchrun_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "batch_feeder_test passes",
+   "test": "tools/batch-tests/batch_feeder_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the newest rows of the ai_batches table show batches sent past 50 USD of month spend, with no submit past the Console limit less the site's AI (its spend or its 40 USD cap)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the newest rows of the ai_batches table show the Batch feeder's submits since the release (drafts of ready Building tickets and Planning tickets' scope calls by the Batch lane), each batch's end followed by the next, while the promotional balance lasts, and #2033 carries one 'Batch first' line, then",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 89,
- "run": "https://github.com/degraffics/traversence/actions/runs/50173671573",
- "signins_failed": {}
+ "seconds": 309,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50174506096",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/731/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/731/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/731/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/731/faq-php-390-after.jpg"
+  }
+ ]
 }
