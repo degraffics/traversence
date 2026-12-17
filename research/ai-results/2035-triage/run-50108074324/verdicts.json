@@ -1,0 +1,154 @@
+{
+ "tickets": [
+  {
+   "id": 723,
+   "verdict": "do",
+   "why": "Money bug on live code (KindCheckout::prepare, MarketCheckout rentalReturned); built in market-card-holds-once.zip, waits on its release being Live; keep, verify on live.",
+   "group": "Money: holds and deposits",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 707,
+   "verdict": "do",
+   "why": "Still wanted (#198 part 2) but waits on #265's audit report; re-timed: waits on #265 report, 2026-12-23. R5: logged after launch unless tied to a checklist item.",
+   "group": "Stray pages",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design",
+    "tier4"
+   ],
+   "tier4_exec": "CMO"
+  },
+  {
+   "id": 2114,
+   "verdict": "do",
+   "why": "Alarm stays down (joblate:market_tick, decisions/0171 §5, §7): the cause is not gone; fix the job line, ticket closes itself when the alarm clears.",
+   "group": "System alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2115,
+   "verdict": "do",
+   "why": "Alarm stays down (joblate:notice_digest, decisions/0171 §5, §7): the cause is not gone; fix the job line, ticket closes itself when the alarm clears.",
+   "group": "System alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2117,
+   "verdict": "tier5",
+   "question": "Approve stacking prompt caching, model routing, effort tuning and context/tool hygiene on the Batch lane (task #2034), as your 2026-12-16 direction says?",
+   "why": "Resolution waiting for Jason (decisions/0182 Settled 3); the apply keeps it open. His direction of 2026-12-16 is recorded."
+  },
+  {
+   "id": 2118,
+   "verdict": "tier5",
+   "question": "Approve raising BatchRun::CAP_USD from 50 to use the promotional credit up to the Console's 109 USD limit (task #2033)?",
+   "why": "Resolution waiting for Jason (0180 note, 0182 Settled 3): money beyond the set limit; apply keeps it open."
+  },
+  {
+   "id": 2119,
+   "verdict": "tier5",
+   "question": "Approve task #284 (immediate actions: live harms first), as your 2026-12-04 direction says?",
+   "why": "Resolution waiting for Jason (0182 Settled 3); apply keeps it open."
+  },
+  {
+   "id": 2120,
+   "verdict": "close",
+   "why": "Guard-rail ticket: Jason 2026-12-16 ruled a guard's trip is a state on its own ticket (#139), never a new ticket; #2031 says later trips are noted, not reopened."
+  },
+  {
+   "id": 1686,
+   "verdict": "do",
+   "why": "Jason cannot place a client order now (live harm and revenue): client dropdown and quick-add on admin/client-order.php (decisions/0101, 0111).",
+   "group": "Client orders",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 2070,
+   "verdict": "do",
+   "why": "Release #663 withdrew on staging (500 on /admin/ for executive); its fixed build must be sent as -2 with replaces (builder-playbook §3). Goal and Done when: #663's staged check passes.",
+   "group": "Withdrawn releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: goal; Done when: the -2 build's release check passes on staging and #663's checks pass on live",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 732,
+   "verdict": "do",
+   "why": "Privacy check before release #409's claim-verification switch goes on (0066, Landmarks::visibleSql()); still needed, waits on mockup-free review: no UI change, so design is not needed.",
+   "group": "Claim verification privacy",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 2112,
+   "verdict": "do",
+   "why": "A verify call on #139 read the kit page with an empty listing number; needs a real test listing's number in #139's Done when. Goal: #139's verify reads the page.",
+   "group": "Verify-call fixes",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when: #139's verify call reads /admin/promotions.php?kit=1&listing=<test listing> and shows five pass/fail rows",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2113,
+   "verdict": "do",
+   "why": "Release #699 withdrew: 'verified Done this week' and 'of its deliveries in a row' missing on /admin/config/control; send a fixed -2 build with replaces (playbook §3).",
+   "group": "Withdrawn releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: Done when: both lines are on /admin/config/control on staging, and #699's release check passes",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
