@@ -124,6 +124,11 @@ KEEP = 400   # at least this many moves kept in the file (the site remembers eac
 KEEP_HOURS = 6
 
 
+def is_verifier(a):
+    """#2067 r6d: the record is a verifier's: --role verifier, or it acts as "Verifier (<session>)"."""
+    return (getattr(a, 'role', '') or '').strip().lower() == 'verifier' or who(a).lower().startswith('verifier')
+
+
 def who(a):
     w = (a.as_ or os.environ.get('QUEUE_AS') or '').strip()
     if not w:
@@ -179,6 +184,11 @@ def move_of(a):
         # own ticket passes here, and the site checks it again when it applies the move
         own = re.fullmatch(r'PM task call \((\d+)-\d+\)', who(a))
         if why and own and int(own.group(1)) == m.get('id') and "isn't open on the Work queue" in why:
+            why = ''
+        # #2067 r6d: a verifier's records on a ticket code closed in the last 30 minutes are its evidence, kept on its History (the site
+        # applies a record to a closed ticket): #2030's independent verifier was refused at 20:49 UTC, minutes after a PM task call's
+        # pass closed it, and the evidence went to handoffs/queue-cleanup-2030.md instead
+        if why and a.cmd == 'record' and "isn't open on the Work queue" in why and is_verifier(a) and ticket_rule.closed_within(m.get('id') or 0, 30):
             why = ''
         # #2067 r2e-b: consolidate links a ticket closed before it was replaced (QueueReview::consolidate; its rescues count on the new one)
         if why and a.cmd == 'consolidate' and "isn't open on the Work queue" in why:
