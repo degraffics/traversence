@@ -1,62 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2031-261217134542)",
-   "id": 2031,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call for #30930 (overdue Confirm verdict)",
-    "role": "PM task call"
-   },
-   "n": 16833,
-   "at": "2026-12-17T13:52:22Z"
-  },
-  {
-   "session": "PM task call (1206-261217134538)",
-   "id": 1206,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: REPLAN (rescope, no new build). Already set: the check this ticket asks for exists in the live mirror: TaskCall::start('apply') reads claims() and calls held() (sync-app/lib/TaskCall.php:1089, held() :1232), Corrections type apply-send-blocked names it (Corrections.php:53), tested by tools/pm-task/task-call-test.php (48 ok, 0 FAIL incl. the held: cases and 'machinery: files held by another release'; PM plan, move 15868). The verify call at 11:12 failed only because it looked for a new release and tools/pm-task/held-claims-test.php, which this ticket never needed. Rescope: Done when is met by the existing held() + task-call-test.php; Project Manager to name them on the ticket and verify against them (not a new release). The draft research/ai-results/site-draft-1206-r2 (porting checkout.py clashes(): function overlap, faq.md SHARED, replaces, re-read before send) is a check refinement, parked: R5 (no check refinements unless one blocks a gate) and R3a - Suggest a change to decisions/0182 task-call apply hold: add function-level overlap and a re-read of claims before send, only if an apply is again blocked at send after this; a recurrence reopens #1206 per its Done when. Route per Jason 2026-12-10 (#628 move 1990 (3)): processed under its role. I move no stage (R0).",
-    "role": "PM task call"
-   },
-   "n": 16834,
-   "at": "2026-12-17T13:52:29Z"
-  },
-  {
-   "session": "PM task call (1206-261217134538)",
-   "id": 1206,
-   "record": {
-    "kind": "result",
-    "body": "ADR check: check already set (see decision); no file changed",
-    "role": "PM task call"
-   },
-   "n": 16835,
-   "at": "2026-12-17T13:52:31Z"
-  },
-  {
-   "session": "PM task call (1033-261217134533)",
-   "id": 1033,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.25
-   },
-   "n": 16836,
-   "at": "2026-12-17T13:52:34Z"
-  },
-  {
-   "session": "PM task call (996-261217134529)",
-   "id": 996,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: do not re-take, re-route or replan; name the event it waits on (a watched condition). ADR check: already set \u2014 R38 (CLAUDE.md; instant inside, events not polling), decisions/0183 (ReleaseWatch byte-checks every release) and builder-playbook.md 'The sync starts by itself on Live' (#200 r1-2, #403/#404). Live mirror shows the build is in: traverse-3way-sync/sync-storage/api/releases-pull.php:44-45 calls ReleaseWatch::tick($pdo) with its own lock, before releases_tick's */21 cadence (commit 93efa4717 #1906, 57dc059fa ticket). So the Done-when's third clause (releases-pull.php runs the release watch) is met on live. Remaining watched condition: the Confirm verdict needs evidence of a release reading Live, byte-checked within a couple of minutes of its Sync commit, plus tickPace's drifted-line test passing; the Project Manager confirms on the next release's Live event (ReleaseWatch), then moves the stage (not this call). R5 link already set: Jason 2026-12-10, #628 move 1990 (3). No Tier 5 matter.",
-    "role": "PM task call"
-   },
-   "n": 16837,
-   "at": "2026-12-17T13:52:36Z"
-  },
-  {
    "session": "PM task call (996-261217134529)",
    "id": 996,
    "record": {
@@ -12867,7 +12811,18 @@
    },
    "n": 18025,
    "at": "2026-12-17T19:52:22Z"
+  },
+  {
+   "session": "PM task call (2067-261217194341)",
+   "id": 2067,
+   "record": {
+    "kind": "start",
+    "body": "verify: four named tests, live-read/ review",
+    "role": "PM task call"
+   },
+   "n": 18026,
+   "at": "2026-12-17T19:52:37Z"
   }
  ],
- "last_n": 18024
+ "last_n": 18026
 }
