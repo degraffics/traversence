@@ -43,9 +43,18 @@ def key():
     return k
 
 
+def headers():
+    # #2035 (pm-run 50053521885): a key not scoped to a workspace is refused (400) without the workspace's id; BATCH_WORKSPACE_ID names it
+    h = {"x-api-key": key(), "anthropic-version": "2023-06-01", "content-type": "application/json"}
+    ws = (os.environ.get("BATCH_WORKSPACE_ID") or "").strip()
+    if ws:
+        h["anthropic-workspace-id"] = ws
+    return h
+
+
 def call(method, url, body=None):
     req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"x-api-key": key(), "anthropic-version": "2023-06-01", "content-type": "application/json"})
+                                 headers=headers())
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             return r.read().decode()

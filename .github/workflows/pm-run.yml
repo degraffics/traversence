@@ -176,6 +176,7 @@ jobs:
         if: steps.b.outputs.n != '' && steps.b.outputs.n != '0'
         env:
           K: ${{ secrets.BATCH_API_KEY }}
+          WS: ${{ secrets.BATCH_WORKSPACE_ID }}
           QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
           N_TICKETS: ${{ steps.b.outputs.tickets }}
           N_STALE: ${{ steps.b.outputs.stale }}
@@ -183,7 +184,9 @@ jobs:
           lane=session; because="a session call per batch (the default lane)"
           if [ "$LANE" = batch ]; then
             why=$(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import ticket; print(ticket.check(2035, ids_only=True))")
+            code=000; [ -z "$K" ] || code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 'https://api.anthropic.com/v1/messages/batches?limit=1' -H "x-api-key: $K" -H 'anthropic-version: 2023-06-01' ${WS:+-H "anthropic-workspace-id: $WS"} || true)
             if [ -z "$K" ]; then because="the Batch lane was asked, but BATCH_API_KEY isn't set for this repository's Actions: a session call per batch instead"
+            elif [ "$code" != 200 ]; then because="the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP $code; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead"
             elif [ -n "$why" ]; then because="the Batch lane was asked, but batch.py refuses its ticket ($why): a session call per batch instead"
             else lane=batch; because="a thinking-only sweep of $N_TICKETS tickets ($N_STALE stale): the Batch API, half price, from the API credit, at most \$$MAX_USD (move 16154)"; fi
           fi
@@ -314,6 +317,7 @@ jobs:
       contents: write          # batch.py's submit and fetch records on #2035 (queue.py)
     env:
       BATCH_API_KEY: ${{ secrets.BATCH_API_KEY }}
+      BATCH_WORKSPACE_ID: ${{ secrets.BATCH_WORKSPACE_ID }}
       QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
     steps:
       - uses: actions/checkout@v6

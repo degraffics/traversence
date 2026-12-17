@@ -32,7 +32,7 @@ def test_batches_retriage_stale_only(capsys):
                          tk(3, []), {'id': 2035, 'title': 'me'}]}
         qp = os.path.join(tmp, 'q.json'); json.dump(q, open(qp, 'w'))
         rd = os.path.join(tmp, 'done', 'run-1'); os.makedirs(rd)
-        json.dump({'tickets': [{'id': 1, 'verdict': 'close'}, {'id': 2, 'verdict': 'close'}]}, open(os.path.join(rd, 'verdicts.json'), 'w'))
+        json.dump({'tickets': [{'id': 1, 'verdict': 'close'}, {'id': 2, 'verdict': 'do'}]}, open(os.path.join(rd, 'verdicts.json'), 'w'))
         bd = os.path.join(tmp, 'b')
         T.main(['batches', qp, '--out', bd, '--done', os.path.join(tmp, 'done'), '--stale-hours', '24', '--now', '2026-12-17 18:00:00'])
         out = capsys.readouterr().out
@@ -76,3 +76,21 @@ def test_burndown_counts():
         assert (c['open'], c['left'], c['merged'], c['closed'], c['done_by_triage'], c['verified_done']) == (3, 4, 1, 1, 1, 1)
         assert (c['jason_open'], c['jason_finished'], c['stale']) == (1, 1, 1) and c['by_verdict'] == {'do': 1, 'tier5': 1, 'none': 1}
         assert '3 open (was 6)' in b['line']
+
+
+def test_closing_verdict_on_open_ticket_is_stale_after_hours():
+    q = {'tickets': [tk(1, [['2026-12-16 16:24:40', 'pm', V % 1], ['2026-12-17 09:00:00', 'site', 'Task #1 review lifted']]),
+                     tk(2, [['2026-12-16 16:24:40', 'pm', V % 2], ['2026-12-17 09:00:00', 'site', 'Task #2 moved']]),
+                     tk(3, [['2026-12-17 16:00:00', 'pm', V % 3]])]}
+    st = T.stale_ids(q, {1: 'close', 2: 'do', 3: 'merge'}, NOW)
+    assert set(st) == {1} and 'not carried out' in st[1]   # #2 moved since a Do; #3's merge is under 24 h old
+    assert set(T.stale_ids(q, {1, 2, 3}, NOW)) == set()   # ids only: the History rule alone
+
+
+def test_batch_workspace_header(monkeypatch):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'batch'))
+    import batch
+    monkeypatch.setenv('BATCH_API_KEY', 'k'); monkeypatch.delenv('BATCH_WORKSPACE_ID', raising=False)
+    assert 'anthropic-workspace-id' not in batch.headers()
+    monkeypatch.setenv('BATCH_WORKSPACE_ID', 'wrkspc_1')
+    assert batch.headers()['anthropic-workspace-id'] == 'wrkspc_1'

@@ -38,3 +38,16 @@ ticket for good, so nothing took them again.
   (`gh api repos/…/commits?path=releases/queue-moves.json&since=…`) or the run's log, never a search of today's file.
 - batch.py refuses a ticket at Confirmation. A standing PM ticket that the daily Batch lane books to (#2035) has to stay at Planning,
   Building or Implementation. Otherwise the lane falls back to session calls and records why.
+
+## The run of 2026-12-17 (pm-run 50053521885) and r2
+
+- Burn-down before (move 16219): 338 open. By latest verdict: 267 do, 39 close, 17 merge, 14 tier5, 1 none. Jason's own requests: 9 open.
+- The History rule alone found 44 stale tickets. Most kept-open close and merge tickets have site lines after their verdict. r2 adds that
+  a ticket still open whose latest verdict closes it (close, merge or done) is stale once that verdict is older than `--stale-hours`,
+  whatever moved since.
+- triage-batch failed: the Actions secret `BATCH_API_KEY` isn't scoped to a workspace, and the Batch API answered 400 ("must include
+  the anthropic-workspace-id header"). The session's own key is scoped and answers 200. r2 gives batch.py a `BATCH_WORKSPACE_ID` header
+  and has the lane step test the key first (`GET /v1/messages/batches`), falling back to session calls with the HTTP code in its reason.
+  To have the Batch lane in Actions, someone with the repository's settings sets `BATCH_WORKSPACE_ID` (or a workspace-scoped key):
+  https://github.com/degraffics/traversence/settings/secrets/actions
+- `tools/batch/test_batch_records.py` fails on main before this change (`queue.commit` is gone); it is not touched here.
