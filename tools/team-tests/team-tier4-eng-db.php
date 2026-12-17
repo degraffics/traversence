@@ -21,7 +21,8 @@ check('rule: costs $0', (TeamRunner::STEP_COST_MICROS['tier4-eng'] ?? -1) === 0)
 check('rule: code only, no paid AI', !isset(TeamRunner::STEP_AI['tier4-eng']) && TeamRunner::route('tier4-eng', true) === 'code');
 check('built, and BUILT is not a rule', TeamRunner::built('tier4-eng') && !array_key_exists('built', TeamRunner::ruleData()));
 $f = TeamRunner::tier4EngFrom(['table:users', 'table:short_codes', 'path:/order.php', 'path:/faq.php']);
-check('territories: privacy and address are its own', isset($f['eng']['privacy'], $f['eng']['address']) && !isset($f['eng']['money']));
+check('territories: address (what reaches customers) is its own; privacy and data are the CIO\'s (0180 CTO/CIO note)', isset($f['eng']['address']) && !isset($f['eng']['privacy'], $f['eng']['money']) && isset($f['others']['privacy']));
+check('territories: data is the CIO\'s', TeamRunner::tier4EngFrom(['lib:DbUpdates'])['eng'] === [] && isset(TeamRunner::tier4EngFrom(['lib:DbUpdates'])['others']['data']));
 check('territories: money is another review\'s', isset($f['others']['money']));
 check('territories: the FAQ touches none', TeamRunner::tier4EngFrom(['path:/faq.php']) === ['eng' => [], 'others' => []]);
 
@@ -36,14 +37,15 @@ $d = $add('CTO test: change app/lib/StagingPublish.php');
 $td = GaugeTasks::task($pdo, $d);
 check('lane: the IT Manager\'s', TeamRoster::lane($pdo, $td) === 'it-manager');
 $v = TeamRunner::tier4EngFor($pdo, $td);
-check('review: data', ($v['territories'] ?? []) === ['data']);
+check('review: data is the CIO\'s, so no CTO review', $v === null);
+$v = TeamRunner::tier4EngFor($pdo, GaugeTasks::task($pdo, $add('CTO test: change /admin/router.php')));
 check('review: one Prior Ruling Check line', count(array_filter($v['checks'] ?? [], fn ($c) => str_starts_with($c, 'Prior Ruling Check: '))) === 1);
 check('review: prior rulings read as a list', is_array($v['prior'] ?? null) && count($v['prior']) <= 5);
 check('applies: it has work here', TeamRunner::applies($pdo, 'tier4-eng', $td));
 
 // a privacy change
 $p = $add('CTO test: change app/lib/Auth.php');
-check('review: privacy', (TeamRunner::tier4EngFor($pdo, GaugeTasks::task($pdo, $p))['territories'] ?? []) === ['privacy']);
+check('review: privacy is the CIO\'s, so no CTO review', TeamRunner::tier4EngFor($pdo, GaugeTasks::task($pdo, $p)) === null);
 
 // not its review: money only, or nothing high-risk
 $m = $add('CTO test: change app/lib/Billing.php');

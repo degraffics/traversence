@@ -23,6 +23,8 @@ check('built: named in BUILT', TeamRunner::built('tier4-data'));
 $h = TeamRunner::tier4DataTouches(['lib:DbUpdates', 'path:/admin/people.php', 'lib:Orders', 'table:users']);
 check('touches: data and privacy found', isset($h['data'], $h['privacy']) && in_array('table:users', $h['privacy'], true));
 check('touches: money is not this step\'s', !isset($h['money']) && count($h) === 2);
+check('touches: internal systems (an admin page, a job) are the CIO\'s', isset(TeamRunner::tier4DataTouches(['path:/admin/stages.php', 'job:team_tick'])['internal']) && count(TeamRunner::tier4DataTouches(['path:/admin/stages.php', 'job:team_tick'])['internal']) === 2);
+check('touches: a public page is not internal', TeamRunner::tier4DataTouches(['path:/faq.php', 'path:/place/x.php']) === []);
 check('touches: a FAQ page touches neither', TeamRunner::tier4DataTouches(['path:/faq.php']) === []);
 $sq = TeamRunner::tier4DataTargets(['what' => 'x', 'why' => 'y', 'build_brief' => 'UPDATE listings SET a = 1; DROP TABLE tmp_x']);
 check('targets: capital SQL mutations named', in_array('sql:UPDATE', $sq, true) && in_array('sql:DROP', $sq, true));
@@ -46,7 +48,9 @@ check('mayWork refuses a person\'s ticket', !TeamRunner::mayWork(['owner' => 'A 
 
 $v = TeamRunner::tier4DataFor($pdo, $t);
 check('review: names data and privacy', $v !== null && in_array('data', $v['territories'], true) && in_array('privacy', $v['territories'], true));
-check('review: with the CTO', ($v['with'] ?? '') === 'cto' && str_contains(implode(' ', $v['check'] ?? []), 'Chief Technology Officer'));
+check('review: the CIO alone where nothing reaches customers', ($v['with'] ?? 'x') === '' && str_contains(implode(' ', $v['check'] ?? []), 'CIO\'s'));
+$va = TeamRunner::tier4DataFor($pdo, ['id' => $a, 'what' => 'x /admin/router.php', 'why' => 'y', 'build_brief' => 'UPDATE t SET a = 1', 'in_scope' => ''] + $t);
+check('review: with the CTO where data feeds an address', ($va['with'] ?? '') === 'cto');
 check('review: carries the Prior Ruling Check', is_array($v['prior'] ?? null) && str_contains(implode(' ', $v['check']), 'Prior Ruling Check'));
 
 // run as the CIO (a role row in memory, Executive, no department), proposes only
