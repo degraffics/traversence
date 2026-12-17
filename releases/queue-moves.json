@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (755-261217043421)",
-   "id": 755,
-   "record": {
-    "kind": "result",
-    "body": "Release #653 auth-throttle-755.zip Live 2026-12-17 04:32Z, byte-checked (live-read/ticket.json). Mirror code shows each defect fixed: login.php:22-42 (per-email and per-address check/fail/clear, 429 with wait), change-password.php:23-37 and request-change.php:29-43 (shared 'pw' count, cleared on success), GuestInquiries.php:228-238 plus leave.php:61 (429), ListingMessages.php:178-180 (cooldown + daily cap). Thresholds.php:47-53 holds auth_* settings, shown on live Thresholds page (verify-thresholds-1280.txt:198-222; resend cooldown/day lines not checked there). Not shown: tests proving repeated failures refused and success clears the count (no 755 test under tools/); auth_throttle table existence on live (app/migrations is not in the mirror; only staging-tables.php NEVER entry seen); no sandbox check written for #755. No live attempts made (read-only).",
-    "role": "PM task call"
-   },
-   "n": 14806,
-   "at": "2026-12-17T04:39:00Z"
-  },
-  {
-   "session": "PM task call (755-261217043421)",
-   "id": 755,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail, tests and migration not shown",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 14807,
-   "at": "2026-12-17T04:39:01Z"
-  },
-  {
    "session": "Project Manager (pm-run 49977307408)",
    "id": 2035,
    "record": {
@@ -10009,7 +9986,18 @@
    },
    "n": 15767,
    "at": "2026-12-17T10:38:45Z"
+  },
+  {
+   "session": "PM task call (187-261217103655)",
+   "id": 187,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 187-261217103655: done \u00b7 the design is already set in `AdrCheck.php` and built, so #187 isn't blocked on design. The answer is recorded on #187 as move 15761. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T12:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50033203079",
+    "role": "PM task call"
+   },
+   "n": 15768,
+   "at": "2026-12-17T10:39:12Z"
   }
  ],
- "last_n": 15765
+ "last_n": 15768
 }
