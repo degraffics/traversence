@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T13:40:13.097Z",
+ "at": "2026-12-17T13:44:04.396Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -50,20 +50,20 @@
    "at_utc": "2026-12-10T18:24:36Z"
   },
   {
+   "id": 2067,
+   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-17T04:39:45Z"
+  },
+  {
    "id": 86,
    "what": "Get Local's filter at around 10,000 rows (C.7)",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-17T12:45:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 678,
-   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T12:45:03Z",
-   "at_utc": "2026-12-10T06:35:46Z"
   },
   {
    "id": 690,
@@ -756,7 +756,7 @@
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
    "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "session": "",
+   "session": "PM task call (3-261217134338)",
    "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (3-261217073317) was silent on it.",
    "help": [
     "Help request: task call 3-261217084906 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4423,9 +4423,9 @@
    "why": "2026-12-10: #367's verify (367-261210045852) and #667's (667-261210054002) both said the fix is present but the nightly pass hadn't run; both were recorded as failures. Suggest a change to 0182 §2.4: a verify outcome 'not yet observable: waits on <event>' is neither pass nor failure; the verify call runs again after that event (R38: on the event, not a timer).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "678-verify-not-yet-observable.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting — staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 §2.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
    "done_when": "A verify call can end 'not yet observable: waits on <event>', recorded on its ticket without counting toward the 2-failure escalation; the next verify call starts on that event; tests cover it.",
@@ -4435,7 +4435,7 @@
     "Help request: task call 678-261213013022 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6889,7 +6889,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Each Work queue row shows level, Late, Stalled and special request as chips (not in the status word); Filters has Level and Status values whose counts match the rows; a Stalled count on the toolbar filters in one tap; 1280 and 390 pass the Design reviewer with no sideways scroll; tested in tools/queue-truth-tests; live and synced (release #492 per handoffs/queue-truth-609/README.md).",
-   "session": "PM task call (866-261217133957)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 866-261217064536 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10049,11 +10049,13 @@
    "tier": null,
    "build_brief": "",
    "done_when": "(1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board",
-   "session": "PM task call (2067-261217133054)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -10655,8 +10657,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "pm-run.yml shows 3 runs in progress at once (one triage beside deliveries when both wait); no two runs share a ticket or scope file (releases/pm-locks.json); a triage run never runs beside another triage run; tools/deciding-pm-tests/parallel_752_db.php passes on MariaDB",
-   "session": "Session (session_01CXLi5hfbEhoRNRrVujkcAd)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 17, 13:41 UTC: Session (session_01CXLi5hfbEhoRNRrVujkcAd) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10913,6 +10915,22 @@
     "reopened": 0
    },
    {
+    "type": "verify-unread",
+    "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
+    "step": "verify",
+    "role": "release-qa-lead",
+    "total": 2,
+    "new_since_last_audit": 2,
+    "trend": "new",
+    "by": {
+     "TaskCall": 1,
+     "the live read (#2067 r2j)": 1
+    },
+    "logic": "live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j)",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
     "type": "wrong-stage",
     "label": "A ticket at the wrong stage",
     "step": "routing",
@@ -11006,21 +11024,6 @@
     "logic": "TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns",
     "ticket": null,
     "reopened": 0
-   },
-   {
-    "type": "verify-unread",
-    "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
-    "step": "verify",
-    "role": "release-qa-lead",
-    "total": 1,
-    "new_since_last_audit": 1,
-    "trend": "new",
-    "by": {
-     "TaskCall": 1
-    },
-    "logic": "live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j)",
-    "ticket": null,
-    "reopened": 0
    }
   ],
   "by_role_or_step": {
@@ -11036,6 +11039,7 @@
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1,
    "CEO": 1,
+   "the live read (#2067 r2j)": 1,
    "Builder (r3)": 1,
    "Releases live → stage (r3)": 1
   },
@@ -11143,8 +11147,26 @@
    }
   ],
   "untyped": {
-   "count": 382,
+   "count": 384,
    "last_day": [
+    {
+     "record": 30727,
+     "ticket": 2102,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5hfbEhoRNRrVujkcAd) · task #2102 · 2026-12-17 13:41 UTC · claim held after the session ended…"
+    },
+    {
+     "record": 30719,
+     "ticket": 2067,
+     "kind": "incident",
+     "words": "0182: PM task call (2067-261217133054) · task #2067 · 2026-12-17 13:41 UTC · its check failed or it gave no verdict: pa…"
+    },
+    {
+     "record": 30718,
+     "ticket": 2067,
+     "kind": "outcome",
+     "words": "Task call 2067-261217133054: failed · parts 1 and 5 are seen not met, and parts 2, 3 and 4 are not shown on any page re…"
+    },
     {
      "record": 30701,
      "ticket": 90,
@@ -11246,24 +11268,6 @@
      "ticket": 812,
      "kind": "incident",
      "words": "0182: ticket #812 · task #812 · 2026-12-17 12:45 UTC · No activity for 13 hours at Building (Priority 4: its stall time…"
-    },
-    {
-     "record": 29834,
-     "ticket": 790,
-     "kind": "incident",
-     "words": "0182: ticket #790 · task #790 · 2026-12-17 12:45 UTC · No activity for 13 hours at Building (Priority 4: its stall time…"
-    },
-    {
-     "record": 29833,
-     "ticket": 161,
-     "kind": "incident",
-     "words": "0182: ticket #161 · task #161 · 2026-12-17 12:45 UTC · No activity for 9.1 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 29777,
-     "ticket": 2031,
-     "kind": "incident",
-     "words": "0182: ticket #2031 · task #2031 · 2026-12-17 12:30 UTC · No activity for 8 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -11278,6 +11282,7 @@
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done",
+   "verify-unread (2): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · #1209 building"
   ]
  },
@@ -11293,11 +11298,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14960,
+   "agent": 14966,
    "escalation": 143,
    "substitution": 602,
    "person": 1938,
-   "governance": 184
+   "governance": 185
   },
   "agent_share": 0.953,
   "days": [
@@ -11407,11 +11412,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1651,
+    "agent": 1657,
     "escalation": 34,
     "substitution": 60,
     "person": 1300,
-    "governance": 28
+    "governance": 29
    }
   ],
   "roles": [
@@ -11521,11 +11526,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13004,
+    "agent": 13010,
     "escalation": 69,
     "substitution": 397,
     "person": 686,
-    "governance": 97
+    "governance": 98
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -12420,11 +12425,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 1207,
+    "agent": 1213,
     "escalation": 17,
     "substitution": 42,
     "person": 352,
-    "governance": 10
+    "governance": 11
    },
    {
     "day": "2026-12-17",
