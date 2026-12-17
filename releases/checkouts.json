@@ -8,8 +8,8 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#43 \u00b7 Gemini on the paid tier: prepaid balance cap",
    "since": "2026-12-17T08:49:27Z",
-   "expires": "2026-12-17T12:49:27Z",
-   "release": "",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
    "callers": {}
   },
   {
@@ -19,8 +19,8 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#43 \u00b7 Gemini on the paid tier: prepaid balance cap",
    "since": "2026-12-17T08:49:29Z",
-   "expires": "2026-12-17T12:49:29Z",
-   "release": "",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
    "callers": {}
   },
   {
@@ -30,8 +30,8 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#43 \u00b7 Gemini on the paid tier: prepaid balance cap",
    "since": "2026-12-17T08:49:30Z",
-   "expires": "2026-12-17T12:49:30Z",
-   "release": "",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
    "callers": {}
   },
   {
@@ -41,8 +41,8 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#43 \u00b7 Gemini on the paid tier: prepaid balance cap",
    "since": "2026-12-17T08:49:33Z",
-   "expires": "2026-12-17T12:49:33Z",
-   "release": "",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
    "callers": {}
   },
   {
@@ -52,9 +52,19 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#43 \u00b7 Gemini on the paid tier: prepaid balance cap",
    "since": "2026-12-17T08:49:34Z",
-   "expires": "2026-12-17T12:49:34Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
+   "callers": {
+    "refused": [
+     "app/lib/AiClient.php",
+     "app/lib/GeminiCompare.php",
+     "app/lib/Vectors.php"
+    ],
+    "read": [
+     "app/lib/GeminiCompare.php",
+     "app/lib/crawler/PageRead.php"
+    ]
+   }
   },
   {
    "path": "app/lib/AiClient.php",
@@ -63,9 +73,21 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#728 \u00b7 overCap and per-feature use refuse on a DB error",
    "since": "2026-12-17T08:49:38Z",
-   "expires": "2026-12-17T12:49:47Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
+   "callers": {
+    "used": [
+     "app/admin/sections.php",
+     "app/lib/AdrCheck.php",
+     "app/lib/GuideLinks.php",
+     "app/lib/TicketIntake.php",
+     "app/lib/crawler/SecondTier.php"
+    ],
+    "overCap": [
+     "app/lib/CardScan.php",
+     "app/lib/GeminiCompare.php"
+    ]
+   }
   },
   {
    "path": "app/lib/PaidLedger.php",
@@ -85,9 +107,16 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#728 \u00b7 AI credits and caps hold on DB error and parallel asks",
    "since": "2026-12-17T08:49:42Z",
-   "expires": "2026-12-17T12:49:42Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
+   "callers": {
+    "state": [
+     "app/lib/AiAssist.php",
+     "app/lib/ItemWriter.php",
+     "website/ai/index.php",
+     "website/api/ai-assist.php"
+    ]
+   }
   },
   {
    "path": "app/lib/AiAssist.php",
@@ -96,9 +125,14 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#728 \u00b7 AI credits and caps hold on DB error and parallel asks",
    "since": "2026-12-17T08:49:43Z",
-   "expires": "2026-12-17T12:49:43Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
+   "callers": {
+    "ask": [
+     "website/ai/index.php",
+     "website/api/ai-assist.php"
+    ]
+   }
   },
   {
    "path": "app/lib/ItemWriter.php",
@@ -107,8 +141,34 @@
    "session": "Builder (pm-run 50013303864, group 000)",
    "why": "#728 \u00b7 AI credits and caps hold on DB error and parallel asks",
    "since": "2026-12-17T08:49:45Z",
-   "expires": "2026-12-17T12:49:45Z",
-   "release": "",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
+   "callers": {
+    "write": [
+     "app/admin/tools.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/130-privacy-and-your-account/0730-why-did-ai-assist-say-it-couldn-t-check-my-credits.md",
+   "functions": [],
+   "kind": "add",
+   "session": "Builder (pm-run 50013303864, group 000)",
+   "why": "release ai-caps-43-728.zip",
+   "since": "2026-12-17T08:53:04Z",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/PaidLedger.php",
+   "functions": [],
+   "kind": "add",
+   "session": "Builder (pm-run 50013303864, group 000)",
+   "why": "release ai-caps-43-728.zip",
+   "since": "2026-12-17T08:53:04Z",
+   "expires": "2026-12-17T12:53:04Z",
+   "release": "ai-caps-43-728.zip",
    "callers": {}
   }
  ],
