@@ -9,6 +9,8 @@
     python3 tools/page-audit/checkout.py expire
     python3 tools/page-audit/checkout.py callers <path>::<fn> --mirror <checkout>
     python3 tools/page-audit/checkout.py release-live          (claims whose release the delivery log shows live)
+    python3 tools/page-audit/checkout.py release-run <run id>  (a PM run's claims, at its end: #2061, Jason's move 14443)
+    python3 tools/page-audit/checkout.py holder <path>         (who holds it, and whether their work is active)
 
 No bottleneck (Jason, 2026-11-13):
 - **add** (a new function, entry, section or file) is shared: any number of sessions add to one file at once.
@@ -205,6 +207,130 @@ def withdrawn_release(name, docs=DOCS):
         return False
 
 
+# ---------------------------------------------------------------- the holder's work: active or not (#2061, Jason's move 14443)
+# "When a claim blocks a ticket, the PM checks whether the holder's work is active (its run still running, its release not Live and
+# byte-checked, its session working). If not, the PM releases it itself, recording who/what/why on both tickets, and goes on. If active,
+# the ticket is a watched condition on the holder's end." The case: #160's two deliveries stopped on #722's claim of TeamRunner.php, taken
+# by pm-run 49958911161 with no --release, so release-live never freed it although wq722-pageless.zip was Live and byte-checked at 02:46.
+RUN = re.compile(r'\bpm-run (\d{6,})\b')
+TICKET_IN_WHY = re.compile(r'^#(\d{1,9}) · ')
+
+
+def claim_ticket(c):
+    """Pure: the ticket a claim is for (its why starts '#<id> · ', or its PM task call's name), else ''."""
+    m = TICKET_IN_WHY.match(str(c.get('why') or ''))
+    return m.group(1) if m else call_ticket(c.get('session') or '')
+
+
+def sent_by(session, docs=DOCS):
+    """The zips a session named as its release on the Work queue (queue.py release moves), newest last."""
+    try:
+        mv = json.load(open(os.path.join(docs, 'releases', 'queue-moves.json')))
+        mv = mv.get('moves', []) if isinstance(mv, dict) else mv
+    except (OSError, ValueError):
+        return []
+    out = []
+    for m in mv:
+        z = str(m.get('release') or '') if isinstance(m, dict) and m.get('session') == session else ''
+        if z and not z.lstrip('#').isdigit():
+            z = z if z.endswith('.zip') else z + '.zip'
+            out = [x for x in out if x != z] + [z]
+    return out
+
+
+def delivery_state(zipname, docs=DOCS):
+    """(state, files) from the delivery log (deliveries/<name>.json): 'live' only when it went live and every file byte-matched
+    ("Live and byte-checked"), 'withdrawn' or 'replaced' (it holds nothing), 'pending' (sent, not live yet), '' (no record)."""
+    name = os.path.splitext(os.path.basename(zipname or ''))[0]
+    if not name:
+        return '', []
+    try:
+        d = json.load(open(os.path.join(docs, 'deliveries', name + '.json')))
+    except (OSError, ValueError):
+        return ('withdrawn', []) if withdrawn_release(name, docs) else ('', [])
+    files = d.get('files') if isinstance(d.get('files'), dict) else {}
+    st = str(d.get('status') or '')
+    if st == 'live':
+        return ('live' if all((v or {}).get('live') for v in files.values()) else 'pending'), list(files)
+    if st in ('withdrawn', 'replaced'):
+        return st, list(files)
+    return ('withdrawn' if withdrawn_release(name, docs) else 'pending'), list(files)
+
+
+def gh_run_state(run_id):
+    """A GitHub Actions run's status (queued, in_progress, completed…), or None when it can't be read (no gh, no token, offline)."""
+    try:
+        repo = os.environ.get('GITHUB_REPOSITORY') or 'degraffics/traversence'
+        r = subprocess.run(['gh', 'api', 'repos/%s/actions/runs/%s' % (repo, run_id), '--jq', '.status'],
+                           capture_output=True, text=True, timeout=30)
+        return r.stdout.strip() or None if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def holder(c, docs=DOCS, run_state=None, at=None):
+    """(active, why) for a claim's holder. Not active: its release is Live and byte-checked (the claim's own release, or a zip its
+    session sent carrying the file), withdrawn or replaced, or its PM run ended with nothing in flight. Active: its release is in flight,
+    its run still runs (or can't be read), or a session holds it (it lapses by itself, 4 h after its last send or renew)."""
+    s = c.get('session') or ''
+    zips = [c['release'] if c['release'].endswith('.zip') else c['release'] + '.zip'] if c.get('release') else sent_by(s, docs)
+    pending = ''
+    for z in reversed(zips):
+        st, files = delivery_state(z, docs)
+        if c.get('release') or c.get('path') in files:
+            if st == 'live':
+                return False, 'its release %s is Live and byte-checked' % z
+            if st in ('withdrawn', 'replaced'):
+                return False, 'its release %s was %s' % (z, st)
+            if st == 'pending':
+                pending = pending or z
+    if pending:
+        return True, 'its release %s is not Live and byte-checked yet' % pending
+    m = RUN.search(s)
+    if m:
+        state = (run_state or gh_run_state)(m.group(1))
+        if state == 'completed':
+            return False, 'its run (pm-run %s) ended with no release in flight for it' % m.group(1)
+        return True, 'its run (pm-run %s) is %s' % (m.group(1), (state or 'not readable now').replace('_', ' '))
+    return True, '%s holds it until %s (it lapses by itself then)' % (s, c.get('expires') or '?')
+
+
+def free_inactive(d, session, items, at=None, docs=DOCS, run_state=None, by=''):
+    """#2061 (move 14443): the change claims of others on these items whose holder's work isn't active are released (taken out of
+    d['claims'], kept in d['freed'] with who, what and why). Returns the released claims, each with 'freed_why' and 'freed_by'."""
+    out = []
+    for path, fns, kind in items:
+        if kind != 'change' or path in SHARED:
+            continue
+        for c, hit in clashes(d, session, path, fns, at, docs=docs):
+            live, why = holder(c, docs, run_state, at)
+            if live or c in out:
+                continue
+            d['claims'] = [x for x in d['claims'] if x is not c]
+            c = dict(c, freed_why=why, freed_by=by or session, freed_at=iso(at or now()))
+            d.setdefault('freed', []).insert(0, c)
+            d['freed'] = d['freed'][:LAPSED_KEPT]
+            out.append(c)
+    return out
+
+
+def record_freed(freed, session, ticket='', run=None):
+    """Each released claim said on both tickets (the holder's and the claimant's): who, what, why (queue.py; never fatal)."""
+    who = os.environ.get('PM_AS') or os.environ.get('QUEUE_AS') or session
+    for c in freed:
+        what = c['path'] + ('::' + ','.join(c['functions']) if c.get('functions') else '')
+        hold = claim_ticket(c)
+        note = ('Claim released (#2061, Jason\'s move 14443): %s, held by %s%s, because %s; released by %s%s, which goes on.'
+                % (what, c['session'], ' for #' + hold if hold else '', c['freed_why'], c['freed_by'],
+                   ' for #' + str(ticket) if ticket else ''))
+        for t in dict.fromkeys(x for x in (hold, str(ticket or '')) if x):
+            try:
+                (run or subprocess.run)([sys.executable, os.path.join(HERE, 'queue.py'), 'record', t, 'decision', '--as', who,
+                                         '--role', 'project-manager', '--note', note], capture_output=True, text=True, timeout=120)
+            except Exception as e:
+                print('Note: the release of %s wasn\'t recorded on #%s (%s).' % (what, t, e))
+
+
 def replaced_names(zpath):
     """Pure: the zip names a build's release.json names under "replaces" (each with .zip), the in-flight releases it withdraws on
     the site before it is staged (Releases::replaceEarlier). Release numbers aren't names: they never match a claim."""
@@ -254,10 +380,12 @@ def describe(c):
     return '%s (%s) by %s, for "%s", since %s, until %s%s' % (
         what, c['kind'], c['session'], c['why'], c['since'], c['expires'], ', release ' + c['release'] if c.get('release') else '')
 
-def take(d, session, items, why, release='', mirror=None, at=None, replaces=()):
-    """Take every (path, fns, kind) together, or none. Returns {'refused': [...]} or {'taken': [...], 'skipped': [...], 'notes': [...]}."""
+def take(d, session, items, why, release='', mirror=None, at=None, replaces=(), free=None):
+    """Take every (path, fns, kind) together, or none. Returns {'refused': [...]} or {'taken': [...], 'skipped': [...], 'notes': [...]},
+    each with 'freed': the claims of inactive holders released first when `free` (a holder check: {'run_state':…, 'by':…}) is given."""
     at = at or now()
     lapse(d, at)
+    freed = free_inactive(d, session, items, at, run_state=free.get('run_state'), by=free.get('by', ''), docs=free.get('docs', DOCS)) if free is not None else []
     refused, skipped, notes, taken = [], [], [], []
     for path, fns, kind in items:
         if path in SHARED:
@@ -270,12 +398,17 @@ def take(d, session, items, why, release='', mirror=None, at=None, replaces=()):
                                'change claim (--add).' % path)
                 continue
             for c, hit in clashes(d, session, path, fns, at, replaces=replaces):
+                active_why = (' Its holder\'s work is active (%s): the ticket waits on its end, a watched condition (#2061).'
+                              % holder(c, free.get('docs', DOCS), free.get('run_state'), at)[1]) if free is not None else ''
                 refused.append('%s: %s is being changed by %s, for "%s", since %s (until %s). Build new beside old (an add), '
-                               'work on something else, wait, or ask that session to fold your change in.' % (
-                                   path, ', '.join(hit), c['session'], c['why'], c['since'], c['expires']))
+                               'work on something else, wait, or ask that session to fold your change in.%s' % (
+                                   path, ', '.join(hit), c['session'], c['why'], c['since'], c['expires'], active_why))
         notes += caller_notes(d, session, path, at)
     if refused:
-        return {'refused': refused}
+        if freed:   # nothing is taken, so the holders released stay as they were (all or none)
+            d['claims'] += [{k: v for k, v in c.items() if not k.startswith('freed_')} for c in freed]
+            d['freed'] = [x for x in d.get('freed', []) if x not in freed]
+        return {'refused': refused, 'freed': []}
     exp = iso(at + datetime.timedelta(hours=HOURS))
     for path, fns, kind in items:
         if path in SHARED:
@@ -300,7 +433,7 @@ def take(d, session, items, why, release='', mirror=None, at=None, replaces=()):
                              'change against what\'s been built (decisions/0161 §9).' % (path, ', '.join(z)))
             d['claims'].append(c)
         taken.append(c)
-    return {'taken': taken, 'skipped': skipped, 'notes': notes}
+    return {'taken': taken, 'skipped': skipped, 'notes': notes, 'freed': freed}
 
 def release_where(d, session=None, paths=None, release=None):
     keep, gone = [], []
@@ -689,8 +822,13 @@ def cmd_claim(a):
             items.append((p, [], 'add'))   # a page's own files, as add (decisions/0161 §2), unless --change names functions
     if not items:
         sys.exit('Name a file (path[::function]) or --page <route>.')
-    res = save(lambda d: take(d, session, items, a.why, a.release or '', a.mirror),
+    # #2061 (Jason's move 14443): a clash with a holder whose work isn't active releases that claim first, said on both tickets
+    res = save(lambda d: take(d, session, items, a.why, a.release or '', a.mirror, free={'by': os.environ.get('PM_AS') or session}),
                'Check-out: %s claims %s (%s)' % (session, ', '.join(i[0] for i in items)[:120], kind), a)
+    for c in res.get('freed') or []:
+        print('Released (its holder\'s work isn\'t active: %s): %s' % (c['freed_why'], describe(c)))
+    if res.get('freed') and not getattr(a, 'local', False):
+        record_freed(res['freed'], session, tid or '')
     if res.get('refused'):
         print('Refused (nothing was claimed):')
         for r in res['refused']:
@@ -760,11 +898,37 @@ def live_releases(docs=DOCS):
     return out
 
 def release_live(d, docs=DOCS):
-    """Release every claim whose release is live, and report lapsed ones. Returns (released, lapsed)."""
+    """Release every claim whose release is live, and report lapsed ones. Returns (released, lapsed). #2061 (move 14443): a claim
+    taken with no --release goes too once a zip its session sent, carrying that file, is Live and byte-checked (#722's TeamRunner.php)."""
     live = live_releases(docs)
-    gone = [c for c in d['claims'] if c.get('release') and c['release'] in live]
+    gone = [c for c in d['claims'] if (c.get('release') and c['release'] in live) or
+            (not c.get('release') and holder(c, docs, run_state=lambda _r: None)[1].endswith('is Live and byte-checked'))]
     d['claims'] = [c for c in d['claims'] if c not in gone]
     return gone, lapse(d)
+
+
+def release_run(d, run_id):
+    """#2061 (move 14443): every claim a PM run's sessions hold ("Builder (pm-run <id>, group G)", "Project Manager (pm-run <id>)") is
+    released at the run's end: its zip, if it sent one, is in releases/inbox and the zip check guards its files while in flight."""
+    gone = [c for c in d['claims'] if (RUN.search(c.get('session') or '') or [None, None])[1] == str(run_id)]
+    d['claims'] = [c for c in d['claims'] if c not in gone]
+    return gone
+
+
+def cmd_release_run(a):
+    gone = save(lambda d: release_run(d, a.run), 'Check-in: pm-run %s ended, its claims released' % a.run, a)
+    print('Released %d claim(s) at the end of pm-run %s.' % (len(gone or []), a.run))
+    for c in gone or []:
+        print('  ' + describe(c))
+
+
+def cmd_holder(a):
+    """The PM's check of who holds a file and whether their work is active (JSON lines: path, session, ticket, active, why)."""
+    d = load(a=a)
+    path, fns = split(a.spec)
+    for c, hit in clashes(d, my_session(a.session) or '-', path, fns or [], now()):
+        live, why = holder(c)
+        print(json.dumps({'path': c['path'], 'session': c['session'], 'ticket': claim_ticket(c), 'active': live, 'why': why}))
 
 def cmd_release_live(a):
     res = save(lambda d: release_live(d), 'Check-in: claims of releases now live', a)
@@ -793,12 +957,14 @@ def main(argv=None):
     r = sp.add_parser('release'); r.add_argument('paths', nargs='*'); r.add_argument('--release')
     sp.add_parser('renew'); l = sp.add_parser('list'); l.add_argument('--json', action='store_true')
     sp.add_parser('expire'); sp.add_parser('release-live')
+    rr = sp.add_parser('release-run'); rr.add_argument('run')
+    h = sp.add_parser('holder'); h.add_argument('spec')
     k = sp.add_parser('callers'); k.add_argument('spec'); k.add_argument('--mirror', required=True)
     for p in sp.choices.values():
         p.add_argument('--session'); p.add_argument('--local', action='store_true', help='the working copy, not main (tests)')
     a = ap.parse_args(argv)
     {'claim': cmd_claim, 'release': cmd_release, 'renew': cmd_renew, 'list': cmd_list, 'expire': cmd_expire,
-     'release-live': cmd_release_live, 'callers': cmd_callers}[a.cmd](a)
+     'release-live': cmd_release_live, 'callers': cmd_callers, 'release-run': cmd_release_run, 'holder': cmd_holder}[a.cmd](a)
 
 if __name__ == '__main__':
     main()

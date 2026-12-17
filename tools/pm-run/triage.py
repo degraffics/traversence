@@ -459,7 +459,32 @@ def _line(h):
     return str(h[-1] if isinstance(h, list) else h)
 
 
-def delivery(t):
+HELD_FILE = re.compile(r'\b(?:is|still|remains?) (?:still )?(?:under a (?:whole-file )?change claim|claimed|held)\b', re.I)
+SITE_PATH = re.compile(r'\b(?:app|website|trvgo|tools|workers|\.github)/[\w./-]+\.[a-z]{2,4}\b')
+
+
+def claim_watch(text, mine=(), docs=None, run_state=None):
+    """#2061: the first file named in a held-files question that another holder still holds with its work active, said as
+    "<path> held by <session> for #N: <why>", else '' (nothing held now, or its holder's work isn't active: taken again)."""
+    docs = docs or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    sys.path.insert(0, os.path.join(docs, 'tools', 'page-audit'))
+    try:
+        import checkout
+        d = checkout.norm(json.load(open(os.path.join(docs, 'releases', 'checkouts.json'))))
+    except Exception:
+        return ''
+    for path in dict.fromkeys(SITE_PATH.findall(str(text or ''))):
+        for c, _hit in checkout.clashes(d, '-', path, [], docs=docs):
+            if c['session'] in mine:
+                continue   # this ticket's earlier runs: freed at the re-take
+            live, why = checkout.holder(c, docs, run_state)
+            if live:
+                tk = checkout.claim_ticket(c)
+                return '%s held by %s%s: %s' % (path, c['session'], ' for #' + tk if tk else '', why)
+    return ''
+
+
+def delivery(t, held=None):
     """#2035 r3c: (state, why). state '' — never delivered; 'delivered' — under way, shipped, or waiting for its question's answer;
     'again' — its last delivery ended with no release (a question send.py raised on held files, refused, or failed), so the next deliver
     run takes it again (#199: run 49882474355 skipped it as "delivered already" after its delivery ended on send.py's block)."""
@@ -481,6 +506,12 @@ def delivery(t):
         return 'delivered', 'delivered %d times without a release: the PM asks' % len(plans)
     if st == 'question' and not SEND_HELD.search(hs[i]) and not any(re.search(r'\banswer(?:ed)?: ', h) for h in hs[i + 1:]):
         return 'delivered', 'its question waits for its answer'
+    if SEND_HELD.search(hs[i]) or (st == 'question' and HELD_FILE.search(hs[i])):
+        # #2061 (Jason's move 14443): a file another ticket's holder still works on is a watched condition on that holder's end, never a
+        # re-take now (#160 was taken twice on #722's claim of TeamRunner.php); a holder whose work isn't active is released at the claim
+        w = (held or claim_watch)(' '.join(hs[plans[-1]:]), retake_by(t))
+        if w:
+            return 'delivered', 'watched: ' + w
     return 'again', 'its delivery ended %s with no release%s' % (st, ' (send.py stopped on held files)' if SEND_HELD.search(hs[i]) else '')
 
 
