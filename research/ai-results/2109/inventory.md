@@ -1,22 +1,22 @@
 # #2109 Incident inventory
 
-Batches msgbatch_016UKy98XpwcFfhhpBDRDoQG (first pass), msgbatch_01ATmYEDZwZwBLtNim4REaNs (full paths), msgbatch_01YHY2Sxz3RNPxkwrHyjz9FD and msgbatch_0174mXi5R114PSzUMSxy6UPo (the files the first two cut off). Haiku on the Batch lane (tools/batch, --max-usd, ticket 2109), chunked by area (public, admin, user, api, api-auth, api-crawl, api-admin, api-video), about $0.29 in all. Read from the live mirror (traverse-3way-sync `sync-storage/`, every .php outside vendor/). Each answer file `2109-<area>-<n>*.md` beside this one is the model's raw table; each row's route reason is its last column.
+Batches msgbatch_016UKy98XpwcFfhhpBDRDoQG (first pass), msgbatch_01ATmYEDZwZwBLtNim4REaNs (full paths), msgbatch_01YHY2Sxz3RNPxkwrHyjz9FD and msgbatch_0174mXi5R114PSzUMSxy6UPo and msgbatch_01GbQdswDS6G9cCT9KHveqFr (the files the first two cut off, and api/client-error.php added at Sync 19:37). Haiku on the Batch lane (tools/batch, --max-usd, ticket 2109), chunked by area (public, admin, user, api, api-auth, api-crawl, api-admin, api-video), about $0.29 in all. Read from the live mirror (traverse-3way-sync `sync-storage/`, every .php outside vendor/). Each answer file `2109-<area>-<n>*.md` beside this one is the model's raw table; each row's route reason is its last column.
 
-**Coverage: 341 of 341 pages and endpoints, 1920 failure modes.** Every file has at least one row (a file with no failure path says 'none found').
+**Coverage: 342 of 342 pages and endpoints, 1928 failure modes.** Every file has at least one row (a file with no failure path says 'none found').
 
 | route | today | proposed |
 |---|---|---|
-| ALARM | 4 | 300 |
-| TICKET | 0 | 796 |
+| ALARM | 5 | 301 |
+| TICKET | 1 | 799 |
 | PULSE | 1 | 43 |
-| NOBODY | 1913 | 780 |
+| NOBODY | 1919 | 784 |
 | ? | 2 | 1 |
 
 ## Verified by code (CEO, 2026-12-17)
 
 The batch read each file alone, so it misses one central route. `app/lib/Database.php`'s shutdown hook sends a 5xx or fatal error to `ControlSensor::note`. On the three critical duties' paths (search, sign-in, payments: `ControlSensor::PARTS`), 3 or more server errors in 5 minutes raise an ALARM. About 73 rows below are server errors on those paths and are ALARM today, not NOBODY. Server errors on every other path are noted nowhere, and handled failures (caught, logged, returned as JSON) reach no one. The independent verifier's 5 spot-checks of rows against the code all matched (move 17862).
 
-## Gaps: no one hears today, should be routed (1134)
+## Gaps: no one hears today, should be routed (1136)
 
 | file | failure mode | today | proposed | why |
 |---|---|---|---|---|
@@ -357,6 +357,8 @@ The batch read each file alone, so it misses one central route. `app/lib/Databas
 | api/blocks.php | SitePages::save non-validation failure (uncaught Throwable) | NOBODY: uncaught, PHP error page | TICKET | system fault |
 | api/categories.php | DB or any Throwable | NOBODY: error_log + 500 JSON (line: catch \Throwable) | TICKET | public read stays down; no money |
 | api/choices.php | DB unavailable (Throwable swallowed line 7) | NOBODY: swallowed | TICKET | silent fault; choices fall back to cookie only |
+| api/client-error.php | `ControlSensor::browser` throws or fails to write | NOBODY: `catch (Throwable $x) {}` | TICKET | System fault hidden from the board; the reporter must still answer 204 |
+| api/client-error.php | `Database::connection()` returns null | NOBODY: `if ($pdo)` skips the report silently | TICKET | System fault that stays down; the beacon loses reports with no trace |
 | api/client-order.php | PDOException on pay | NOBODY: error_log + 500 to caller | ALARM | money: customer may be charged |
 | api/comment-act.php | engagement not switched on | NOBODY: 503 | TICKET | system off but should be on |
 | api/content-tags.php | DB error (no catch for PDOException) | NOBODY: uncaught | TICKET | system fault |
@@ -1750,6 +1752,14 @@ The batch read each file alone, so it misses one central route. `app/lib/Databas
 | api/categories.php | DB or any Throwable | NOBODY: error_log + 500 JSON (line: catch \Throwable) | TICKET | public read stays down; no money |
 | api/choices.php | DB unavailable (Throwable swallowed line 7) | NOBODY: swallowed | TICKET | silent fault; choices fall back to cookie only |
 | api/choices.php | unknown tool | NOBODY: 422 | NOBODY | expected user error |
+| api/client-error.php | Body over 4096 bytes | NOBODY: skipped by `if (strlen($raw) <= 4096)` | NOBODY | Expected bad input from a browser |
+| api/client-error.php | Browser-side harm on a payment or booking page | NOBODY: report row only, no alarm raised | ALARM | Live harm to a visitor or money; should stop the flow if it trips |
+| api/client-error.php | Flood above 60/min (`BROWSER_PER_MIN`) | NOBODY: capped inside `ControlSensor::browser` (not shown) | NOBODY | Designed cap; a cap hit is noise, not a fault |
+| api/client-error.php | Malformed JSON or missing/wrong-type `what`/`page` | NOBODY: skipped by the `is_array` / `is_string` check | NOBODY | Expected bad input |
+| api/client-error.php | Request method not POST | NOBODY: `http_response_code(405)`, `exit` | NOBODY | Expected client error, no harm |
+| api/client-error.php | Same cause 3+ times in an hour | TICKET: one ticket via `ControlSensor::browser` behind the ticket guard (not shown) | TICKET | Already correct |
+| api/client-error.php | `ControlSensor::browser` throws or fails to write | NOBODY: `catch (Throwable $x) {}` | TICKET | System fault hidden from the board; the reporter must still answer 204 |
+| api/client-error.php | `Database::connection()` returns null | NOBODY: `if ($pdo)` skips the report silently | TICKET | System fault that stays down; the beacon loses reports with no trace |
 | api/client-order.php | PDOException on pay | NOBODY: error_log + 500 to caller | ALARM | money: customer may be charged |
 | api/client-order.php | RuntimeException (refused pay, amount differs) | NOBODY: 400 | NOBODY | expected user error |
 | api/client-order.php | bad order token | NOBODY: 404 | NOBODY | expected user error |
