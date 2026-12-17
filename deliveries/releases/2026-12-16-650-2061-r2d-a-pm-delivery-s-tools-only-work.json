@@ -1,0 +1,39 @@
+{
+    "id": 650,
+    "title": "#2061 r2d: a PM delivery's tools-only work counts once on main; a self-withdrawn PM release comes back as rework",
+    "why": "#2061 r2d (the CEO's brief, item 2; cases #81, #89, #99/#638). DecidingPm: a delivery result naming its landed tools-only commit ('landed on main with no site release (<sha>', pm-run.yml from land.py) is checked against main by the site itself (TaskCall::landed, as for a task call) and recorded as the Landed on main evidence, so GaugeTasks::advance moves it to Confirmation and its verify; not counted -> 'Landing not counted: …' once. A PM-delivered release its checks on staging withdrew kicks the PM for its rework (the findings are the re-take's brief, triage.py), never TaskCall's apply rework. work() counts a self-withdrawn or unlanded delivery as deliver work again (up to 3 deliveries, RETAKE_MAX). TaskCall::confirmLanding reads a PM call id (pm-<run>). Tools on main with it: land.py finds pm-<run>-<group> and pm-task-<ticket> branches; triage re-takes an unlanded tools-only done and a self-withdrawn release. Not visitor-facing (no page, no FAQ change).",
+    "proposals": "",
+    "zip": "wq2061-r2d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "374acb66123e494e0002655ccf5f5c784e5d42467c25cb03bdfc9870fcb055a4",
+            "size": 269816,
+            "live_was": "9dcd4d412b7c81e1b2304bd0a7d2f10d5586e7767a6bd1eb42dad84b6320dc84"
+        },
+        "app/lib/DecidingPm.php": {
+            "sha": "3b91485ed65c308d3a92eca73bb68ae819adbc145ffa6f597c552a7d603aa036",
+            "size": 118111,
+            "live_was": "7f3175125574e5a0d2eb7b51c0de9e4d77c5896521917f4d9e96e6cab6db218f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T03:54:05+00:00",
+            "by": 0,
+            "msg": "Uploaded wq2061-r2d.zip: 2 files."
+        }
+    ]
+}
