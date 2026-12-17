@@ -10049,6 +10049,17 @@
    "release": "founder-mail-pace-614.zip",
    "n": 15839,
    "at": "2026-12-17T10:59:43Z"
+  },
+  {
+   "session": "Builder (pm-run 50036320449, group 000)",
+   "id": 614,
+   "record": {
+    "kind": "decision",
+    "body": "Cause (found in code; live cPanel not readable from a build session): nothing held founder_mail_tick or daily_report at their pace: a drifted line (e.g. every 16 minutes) was not paced (not in PACED), and a line removed (job_setup 'removed') was never put back by sync(). Fix: both are CRITICAL and PACED: line corrected to 10min/hourly, put back when missing, logged on the Control board. Covers #1290 and #1323 (same cause). Live checks (line present, last run in 10 min, one real message, alarms clear 24 h) are for the verify.",
+    "role": "project-manager"
+   },
+   "n": 15840,
+   "at": "2026-12-17T10:59:45Z"
   }
  ],
  "last_n": 15839
