@@ -35,7 +35,7 @@ def unread_pages(hs):
     out = {}
     for h in hs[last + 1:]:
         if UNREAD.search(h) and GAP not in h:
-            for p in sorted(set(PAGE.findall(h))) or ['']:
+            for p in sorted({x.rstrip('.,;:)') for x in PAGE.findall(h)}) or ['']:
                 out[p] = out.get(p, 0) + 1
     return out
 
