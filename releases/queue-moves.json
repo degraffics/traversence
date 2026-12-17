@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (89-261217133011)",
-   "id": 89,
-   "record": {
-    "kind": "end",
-    "body": "answered #30296",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 16461,
-   "at": "2026-12-17T13:31:41Z"
-  },
-  {
-   "session": "PM task call (118-261217133014)",
-   "id": 118,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set: decisions/0181 (the Dec 22 code freeze and the Dec 31 go/no-go against the six gates stand; go means every Launch Checklist item ticked; \u00a72 note of 2026-12-02 and its rule 4). #118 is not overdue in substance: its event is the Dec 31, 2026 go/no-go, which has not happened (today 2026-12-17); the 2026-12-02 23:59 UTC expected time was a stale date. Do not re-take, split, rescope or close. Name the watched condition: 'Watched condition (#2061): the CEO's go/no-go record on Thu Dec 31, 2026 against decisions/0181's gates (expected 2026-12-31 23:59 UTC); exits on the CEO's go/no-go record (Watch ended (#2061): ...)'. R5 link: already set, Jason 2026-12-10 #628 move 1990 (3); the ticket is the launch itself. Founder ruling not needed.",
-    "role": "PM task call"
-   },
-   "n": 16462,
-   "at": "2026-12-17T13:31:43Z"
-  },
-  {
    "session": "PM task call (118-261217133014)",
    "id": 118,
    "record": {
@@ -15718,7 +15695,18 @@
    },
    "n": 17904,
    "at": "2026-12-17T19:31:41Z"
+  },
+  {
+   "session": "PM task call (822-261217193010)",
+   "id": 822,
+   "record": {
+    "kind": "decision",
+    "body": "the COO (the executive the question names) Tier 4 answer: replan as a small test-only follow-up, no re-take of the build. Already set / verified in the live mirror: release #654 (deliveries/releases/2026-12-16-654-*.json, live 2026-12-17 04:59 UTC) carries TaskCall::outcome's 'waiting on release <zip>' branch for apply-send-blocked (no incident, no help request, not counted; sync-app/lib/TaskCall.php ~2032), blockedZip, onReleaseLive, and ReleaseWatch::onLive calls it (ReleaseWatch.php:194) (decisions/0182 \u00a72.4; R38). Gap: the Done-when's 'tests cover both' is NOT met: tools/pm-task/task-call-test.php only tests machinery() = apply-send-blocked (line 99) and the held message (line 74); nothing tests outcome() ending as waiting without the 2-failure count or help request, nor onReleaseLive restarting the call. The earlier answer (13:36 UTC) said confirm on evidence, but that evidence is missing, so the PM cannot confirm. Route: the PM takes a Builder follow-up release adding those two cases to task-call-test.php (scope tools/pm-task/task-call-test.php), then confirms on tests + Live + byte-check. The watched condition is that follow-up's Live. R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Nothing is tier 5.",
+    "role": "PM task call"
+   },
+   "n": 17905,
+   "at": "2026-12-17T19:31:44Z"
   }
  ],
- "last_n": 17904
+ "last_n": 17905
 }
