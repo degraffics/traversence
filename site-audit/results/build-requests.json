@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:39:58.916Z",
+ "at": "2026-12-17T04:43:13.846Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -7104,9 +7104,11 @@
    "stage": "confirmation",
    "tier": 4,
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
-   "session": "PM task call (755-261217043421)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 755-261217043421 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 2,
@@ -8229,37 +8231,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 904,
-   "at_utc": "2026-12-10T18:24:02Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Design calls: the UI/UX designer's mockup and the Design reviewer's review as agent calls (help plan G4, #628 release 4)",
-   "what": "Design calls: the UI/UX designer's mockup and the Design reviewer's review as agent calls (help plan G4, #628 release 4)",
-   "was": "task",
-   "why": "63 tickets wait on design with no agent call to make or review the mockup (QueueTruth 'Waiting on design'). Built as design-calls-628 (#505, #507 withdrawn over the count badges' contrast, G14); #628 is at Confirmation, so its resend needs its own ticket.",
-   "source": "releases/help-plan.json G4; #628 plan move 1993",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Design calls (#515) are live; the open gap is #84, #87, #226, #265, #280, #81 with no mockup call or question. Mirror read: onHeld runs only when gateRun finds holds, so a ticket whose hold was written before #515 got no event, and onHeld returns 'a session or call has it' / 'no gate call fits' silently.\n1. TaskCall::gateKindOf: keep order scope, mockup, design-review, approve; no change in meaning, only make a design miss match when DesignGate::missing words are the only misses.\n2. TaskCall::gateKind: when holds is null and the gate lists a design miss, return mockup/design-review without needing QueueDispatch::scope holds (so a design-only wait is a gate event).\n3. TaskCall::onHeld: for DESIGN_KINDS, when a call is refused (session held, rounds, once-a-day), return a precise reason the drain can log, and start the mockup call once for a ticket with no design record at all (designSince empty), never a loop (0182 §2.4).\n4. QueueDispatch::gateRun: after setHold, call onHeld for planning tickets held only on design, so the drain starts the call for already-held tickets.\nTest (apply session adds tools/queue-tests/design-calls-backfill.php): a Planning ticket held only on its mockup with no call gets one mockup call from gateRun; a second run the same day starts none; a ticket with a running call is refused with its reason. Existing design-calls (34) and gate-calls (34) must still pass.\nFollow-up, not in this scope: whether each of the six tickets lacks a goal/decision (a scope call's, not design's).",
-   "session": "PM task call (904-261217043803)",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T04:15:05Z",
-   "brief_to": "build",
-   "fence": "backend",
    "late": false
   },
   {
@@ -12559,8 +12530,26 @@
    }
   ],
   "untyped": {
-   "count": 225,
+   "count": 228,
    "last_day": [
+    {
+     "record": 27788,
+     "ticket": 904,
+     "kind": "incident",
+     "words": "R6: PM task call (904-261217043803) · task #904 · 2026-12-17 04:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 27770,
+     "ticket": 755,
+     "kind": "incident",
+     "words": "0182: PM task call (755-261217043421) · task #755 · 2026-12-17 04:40 UTC · its check failed or it gave no verdict: code…"
+    },
+    {
+     "record": 27769,
+     "ticket": 755,
+     "kind": "outcome",
+     "words": "Task call 755-261217043421: failed · code live and byte-checked, but no tests for failures-refused/success-clears and t…"
+    },
     {
      "record": 27739,
      "ticket": 99,
@@ -12662,24 +12651,6 @@
      "ticket": 2034,
      "kind": "incident",
      "words": "R6: Session (session_01CXLi5iz9Eg3j6ppHUUXqXc) · task #2034 · 2026-12-17 04:19 UTC · claim held with no sign of work si…"
-    },
-    {
-     "record": 27598,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "0182: PM task call (89-261217041052) · task #89 · 2026-12-17 04:15 UTC · its check failed or it gave no verdict: paths …"
-    },
-    {
-     "record": 27597,
-     "ticket": 89,
-     "kind": "outcome",
-     "words": "Task call 89-261217041052: failed · paths exist in `paths.mjs` but no live run is shown, and the batch draft isn't appl…"
-    },
-    {
-     "record": 27594,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "R6: PM task call (89-261217041052) · task #89 · 2026-12-17 04:15 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -12709,10 +12680,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13675,
+   "agent": 13681,
    "escalation": 117,
    "substitution": 543,
-   "person": 1057,
+   "person": 1065,
    "governance": 168
   },
   "agent_share": 0.954,
@@ -12823,10 +12794,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 366,
+    "agent": 372,
     "escalation": 8,
     "substitution": 1,
-    "person": 419,
+    "person": 427,
     "governance": 12
    }
   ],
@@ -12844,7 +12815,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 121,
+    "person": 124,
     "governance": 21
    },
    {
@@ -12900,12 +12871,12 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 215,
+    "person": 218,
     "governance": 17
    },
    {
     "role": "Guard rails",
-    "agent": 929,
+    "agent": 930,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12937,10 +12908,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12033,
+    "agent": 12037,
     "escalation": 52,
     "substitution": 356,
-    "person": 471,
+    "person": 473,
     "governance": 90
    },
    {
@@ -13001,7 +12972,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 122,
+    "agent": 123,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13742,7 +13713,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 42,
+    "person": 45,
     "governance": 0
    },
    {
@@ -13787,13 +13758,13 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 161,
+    "person": 164,
     "governance": 7
    },
    {
     "day": "2026-12-17",
     "role": "Guard rails",
-    "agent": 10,
+    "agent": 11,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13811,10 +13782,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 236,
+    "agent": 240,
     "escalation": 0,
     "substitution": 1,
-    "person": 137,
+    "person": 139,
     "governance": 3
    },
    {
@@ -13865,7 +13836,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 101,
+    "agent": 102,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
