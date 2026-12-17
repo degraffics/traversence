@@ -11844,6 +11844,17 @@
    "release": "wq2067-r6b.zip",
    "n": 18149,
    "at": "2026-12-17T20:12:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gZikdzkyPxQVyvXt4)",
+   "id": 2067,
+   "record": {
+    "kind": "decision",
+    "body": "r6b decisions (cited): (1) the Plan gate's verifier-read rule sits beside doneWhenJob (#1126 r6) and the terms lock (0183 \u00a72): readable = a page with its words, a committed test, a scheduled job by its key (jobWait, #1126 r5), or a live-read read (verifier_read.py's report/expected; live-read.yml rows); collapsed detail and <placeholder> pages refused; an event clause accepted and recorded as its watched condition at Confirmation. Stated assumption: a repo file alone (e.g. releases/pm-locks.json) is not a read; write it as a test. (2) the not-observable wait reuses #678's verifyevent and #2061's Watched condition record; it ends on 'Watch ended (#2061)', a new byte check, or onEvent (R38). (3) an answer asking 're-take verify' starts the verify via TaskCall::retakeVerify, after the answer call ends (afterAnswer); a verify already running counts as the re-take. Release wq2067-r6b.zip, PR #2570 merged (16230135).",
+    "role": "Builder"
+   },
+   "n": 18150,
+   "at": "2026-12-17T20:12:46Z"
   }
  ],
  "last_n": 18148
