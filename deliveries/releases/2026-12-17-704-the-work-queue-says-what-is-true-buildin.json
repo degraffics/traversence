@@ -1,0 +1,69 @@
+{
+    "id": 704,
+    "title": "The Work queue says what is true: Building only with a live worker, the rescue rule, on time against an expected time, verified Done apart, one computation",
+    "why": "Jason, 2026-12-17 ~12:50 UTC, on a screenshot of the Work queue panel: 'this doesn't seem to be keeping up with the moves nor accurate status of things.' (1) Building only with a live worker (a session's claim, the PM's delivery run still open inside its 200-minute limit, or a named release); a planned ticket nobody builds shows in Planning (Next up in its turn), saying why; a run that ended is never 'In progress' (QueueTruth::stageTruth, condition, runOpen). (2) The export carries the table's own fold for each ticket and the fold counts (GaugeTasks::shown, from tv_cb_wq_sections, as QueueRead reads it): one computation; the stage records are one read (QueueTruth::records). (3) Rescues counted as DecidingPm::measures has it: a session's move on a ticket the PM delivered, after its plan (Rescues::streak). (4) 'On time' only against an expected time (a due date set with its reason); the rest counted as having none, with stalled and 7+ days quiet beside it (QueueTruth::timeCounts). (5) Done this week split: verified Done, Done with no check, merged, withdrawn (QueueTruth::closedWeek). Two FAQ entries. (6) The CEO's addition (12:50): Needs Founder counts 'N briefs being completed' beside it, never a silent 0, and a brief still incomplete an hour after it reached Brief opens one help request in the CEO's lane (DecidingPm::helpRequest). Second send: #699 withdrew itself because its Done when named /admin/config/control, whose first view is 'Is it delivering?'; the Work queue panel is on the Development view, so its words are not in the default view's visible text. The checks now name /admin/config/control?tab=development (the board's own address for that view).",
+    "proposals": "",
+    "zip": "wq-true-735-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/control-console.php": {
+            "sha": "aad8f8c2850c390efad2c942fa796458d4e2771f737c8f88a27cf182f3b7b934",
+            "size": 388161,
+            "live_was": "b381e0ce4a719a290266723a6e4309439973d40a7f86cb37e45a83a94eda6f2a"
+        },
+        "app/ui/faq/030-the-directory-get-local/2940-i-m-on-the-traversence-team-how-do-we-know-the-project-manag.md": {
+            "sha": "1e49fb2f83fd5bae9914b2a0599cb1bd4be6da05d381191c35358edcb6477546",
+            "size": 1048,
+            "live_was": "12232d21fad39b816337e2060c17cdd9186b1cb8cbf015f986046ab4d0c48fc8"
+        },
+        "app/ui/faq/030-the-directory-get-local/3060-i-m-on-the-traversence-team-what-do-the-work-queue-s-numbe.md": {
+            "sha": "1ab7a52299cf3b8ff70f571600a59bb4781dab618a42d9b43d733af3d400cdba",
+            "size": 1575,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "413bc8c48b90a02258aaf2fd4b448f1bc749ccd9c30af1b6562633da4c3c149f",
+            "size": 143980,
+            "live_was": "efa9fb9d2f585553e21d1b007a076637c1d7e06b6598992d6c1339b1727e70b0"
+        },
+        "app/lib/QueueTruth.php": {
+            "sha": "e09afa6d8cf1bca15d30c0d7bb78483619b68912144683e9c4d42e1270547839",
+            "size": 51331,
+            "live_was": "f11bc31a438c7c5982dbc2e66b971edc1fff5a74510b6570a66193505fcf1a9b"
+        },
+        "app/lib/ControlGauges.php": {
+            "sha": "c5af92ea271043acd6085fd5e9237a9ac5744d74182753c1a2491ebad4751994",
+            "size": 47789,
+            "live_was": "cdb444cc9e794f86e1d9a9a3e3a5bf1a56b93010ebac30c17807075ed846a60c"
+        },
+        "app/lib/Rescues.php": {
+            "sha": "8f851a81ceaf67dd0e27fea8387ee6cab01a98e1bd62f814d38b062f9bbe4f66",
+            "size": 12676,
+            "live_was": "e8f421de4834f0426aa8be9951843c488ce199a4a9742b9ce08edc10aa49bb37"
+        },
+        "website/api/health.php": {
+            "sha": "79529d10187ee5d64247352375d857c6a93118fcefe0eca29c172cc7cff5f653",
+            "size": 30254,
+            "live_was": "8c06d6c8c8c2fb80d1b928c53372c30154cf51fb988a35752ce79142f9f103d3"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T17:14:06+00:00",
+            "by": 0,
+            "msg": "Uploaded wq-true-735-2.zip: 8 files."
+        }
+    ]
+}
