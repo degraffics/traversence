@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T09:35:08.065Z",
+ "at": "2026-12-17T09:42:51.293Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -2094,7 +2094,7 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a ⓘ button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest ↗' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/…-tests check that the rules sit in client-order.php (class names, ⓘ, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
-   "session": "",
+   "session": "PM task call (48-261217094244)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -5889,6 +5889,16 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 against the brand CSS, components, states A-G3. Good: edge-to-edge cards at 390, brand SVG icons, no dialogs, failure only after attempt, Undo only on a non-money action. Change: (1) at 1280 the Texts to review table is cramped: the claim code wraps (TV-/4821) and the three 30px icons stack vertically; widen the Code column (no wrap) and keep icons in one row. (2) Draw the sender-sent-STOP / expired or reused code state for a text from the right number, since the page can't say 'Verified' for it."
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for the page as a visitor signed out sees it; record it: queue.py design 721 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "advocate-business-owner",
+     "name": "Business owner advocate",
+     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for the page as a business owner sees it; record it: queue.py design 721 review --role advocate-business-owner --verdict pass|changes"
     },
     {
      "role": "ux-prototyper",
@@ -11879,7 +11889,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "Session (session_01CXLi5jpsuSEaGEMEhoZeaQ)",
+   "session": "Session (session_01CXLi5kt7QRcBELpZ9hhayA)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12018,41 +12028,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-17T09:30:02Z",
-   "late": false
-  },
-  {
-   "id": 2075,
-   "at_utc": "2026-12-17T09:30:11Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guides on demand (job) stays down",
-   "what": "Alarm: Guides on demand (job) stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 17, 08:16 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand set aside by the scheduler (3 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5643. Opened by the system; it closes by it",
-   "source": "The system: an alarm (dispatch:guide_ondemand_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2075 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
    "late": false
   }
  ],
@@ -12627,10 +12602,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14188,
+   "agent": 14191,
    "escalation": 122,
    "substitution": 552,
-   "person": 1368,
+   "person": 1378,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -12741,10 +12716,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 879,
+    "agent": 882,
     "escalation": 13,
     "substitution": 10,
-    "person": 730,
+    "person": 740,
     "governance": 15
    }
   ],
@@ -12818,7 +12793,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 337,
+    "person": 343,
     "governance": 17
    },
    {
@@ -12855,10 +12830,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12432,
+    "agent": 12434,
     "escalation": 54,
     "substitution": 363,
-    "person": 554,
+    "person": 558,
     "governance": 92
    },
    {
@@ -12927,7 +12902,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 190,
+    "agent": 191,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13713,7 +13688,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 283,
+    "person": 289,
     "governance": 7
    },
    {
@@ -13737,10 +13712,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 635,
+    "agent": 637,
     "escalation": 2,
     "substitution": 8,
-    "person": 220,
+    "person": 224,
     "governance": 5
    },
    {
@@ -13800,7 +13775,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 169,
+    "agent": 170,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
