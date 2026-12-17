@@ -6,42 +6,50 @@
     "zip": "expected-time-2067-4.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-17 14:56:07",
     "staged_at": "2026-12-17 14:56:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-17 14:59:27",
+    "live_at": "2026-12-17 14:59:27",
     "files": {
         "app/ui/faq/140-how-the-site-works/0120-what-happens-when-a-fix-takes-longer-than-expected.md": {
             "sha": "901553f606c42c5e12ccd6808d2d0ea5fa5fb0c931199fa153cd83e77f65f0aa",
             "size": 942,
-            "live_was": "19ee3ec86626cc36a824ab29fdfb4daadd0e7d8482b6669279bb28c7abde7783"
+            "live_was": "19ee3ec86626cc36a824ab29fdfb4daadd0e7d8482b6669279bb28c7abde7783",
+            "existed": true,
+            "old_sha": "19ee3ec86626cc36a824ab29fdfb4daadd0e7d8482b6669279bb28c7abde7783"
         },
         "app/lib/DecidingPm.php": {
             "sha": "34f18c871678dd58c5a52727f7493803c141271dc7451a795624272717a27833",
             "size": 148069,
-            "live_was": "fda5a4d29878079714c7426e7786df71e1869d7c03d39154405a9cf7481c3865"
+            "live_was": "fda5a4d29878079714c7426e7786df71e1869d7c03d39154405a9cf7481c3865",
+            "existed": true,
+            "old_sha": "fda5a4d29878079714c7426e7786df71e1869d7c03d39154405a9cf7481c3865"
         },
         "app/lib/QueueRead.php": {
             "sha": "7359162755e562fc88cbbfeef3b86ac54c9004c6a53c07fcf5379aa1bf3dd37f",
             "size": 8788,
-            "live_was": "4f37b6fc74af8da9dbde46cb1be65ee54c25a3813ac8a76f2b923b82ca0961eb"
+            "live_was": "4f37b6fc74af8da9dbde46cb1be65ee54c25a3813ac8a76f2b923b82ca0961eb",
+            "existed": true,
+            "old_sha": "4f37b6fc74af8da9dbde46cb1be65ee54c25a3813ac8a76f2b923b82ca0961eb"
         },
         "app/lib/ExpectedTime.php": {
             "sha": "3371870ef7b10ad47c473c221a6dde087904e9242d14d0dc00dce9db998fc4c6",
             "size": 36190,
-            "live_was": "de09139f4071ffe76363af7404acad34824eaf7cac75aaacae7e236123a88e83"
+            "live_was": "de09139f4071ffe76363af7404acad34824eaf7cac75aaacae7e236123a88e83",
+            "existed": true,
+            "old_sha": "de09139f4071ffe76363af7404acad34824eaf7cac75aaacae7e236123a88e83"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-17T14:56:09+00:00",
+        "where": "live",
+        "at": "2026-12-17T14:59:27+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +59,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +99,31 @@
             "at": "2026-12-17T14:56:09+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-17T14:56:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-17T14:59:27+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-17T14:59:27+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-17T14:59:27+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-17T14:59:27+00:00",
+            "by": 0,
+            "msg": "Live: the 3-way sync the site asked for 3 s ago covers it; the site byte-checks the files once its commit is in."
         }
     ]
 }
