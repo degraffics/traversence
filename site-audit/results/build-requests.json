@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T04:26:36.113Z",
+ "at": "2026-12-17T04:29:01.199Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -32,6 +32,14 @@
    "tier": 4,
    "offered_utc": "2026-12-17T04:15:05Z",
    "at_utc": "2026-12-10T08:26:48Z"
+  },
+  {
+   "id": 757,
+   "what": "Launch gate 5: payments checklist passed in the sandbox, then marketplace payments switched live on Jason's ruling",
+   "owner": "system · System Architect",
+   "tier": 5,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:57Z"
   },
   {
    "id": 903,
@@ -2793,7 +2801,7 @@
    "owner": "system · Project Manager",
    "release": "guides-rings-99.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "session": "",
@@ -7112,23 +7120,25 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #109, #110, #111, #429, #444.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 5,
-   "build_brief": "",
+   "build_brief": "Task #757: Launch gate 5: payments checklist passed in the sandbox, then marketplace payments switched live on Jason's ruling\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #109, #110, #111, #429, #444. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Paying works end to end for members and businesses: proved in the sandbox, then once for real by Jason ($4.95 purchase and refund), protecting the money before the Jan 1, 2027 launch\nIn scope: site-audit/payments-checklist.md; app/lib/QuickBooksPay.php; .env (MARKET_PAY_ENV, by Jason)\nDone when: On Jason's ruling only: MARKET_PAY_ENV=live for the Stripe platform and Square app, and Jason's one real $4.95 purchase and refund recorded on #109 (decisions/0181 gate 5, 0180 4.1)\nDecisions: 0135 The Marketplace and Storefronts (the one record); 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Tier 5: a Founder ruling first (decisions/0180 §3) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12826,10 +12836,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13614,
+   "agent": 13617,
    "escalation": 117,
    "substitution": 543,
-   "person": 1014,
+   "person": 1019,
    "governance": 166
   },
   "agent_share": 0.954,
@@ -12940,10 +12950,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 305,
+    "agent": 308,
     "escalation": 8,
     "substitution": 1,
-    "person": 376,
+    "person": 381,
     "governance": 10
    }
   ],
@@ -12961,7 +12971,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 114,
+    "person": 116,
     "governance": 21
    },
    {
@@ -13017,7 +13027,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 195,
+    "person": 197,
     "governance": 17
    },
    {
@@ -13054,10 +13064,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12000,
+    "agent": 12002,
     "escalation": 52,
     "substitution": 356,
-    "person": 469,
+    "person": 470,
     "governance": 88
    },
    {
@@ -13118,7 +13128,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 102,
+    "agent": 103,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13859,7 +13869,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 35,
+    "person": 37,
     "governance": 0
    },
    {
@@ -13904,7 +13914,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 141,
+    "person": 143,
     "governance": 7
    },
    {
@@ -13928,10 +13938,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 203,
+    "agent": 205,
     "escalation": 0,
     "substitution": 1,
-    "person": 135,
+    "person": 136,
     "governance": 1
    },
    {
@@ -13982,7 +13992,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 81,
+    "agent": 82,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
