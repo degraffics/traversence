@@ -1,49 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "The Done-when gate's false negative (#2090's #685 and #690): donewhen.py parse gave a clause's page checks who '' and beforeafter.mjs doneFor ran them for every account; on an /admin page the 11 non-staff accounts get a sign-in page, so 'Done' and 'In progress' missed (690.json's 22 blocks: those accounts, phone) while the Executive's page showed them. Fixed: an admin page's clause checks are read as the Executive, as pages() already does. PR #2514 merged, test in tools/page-audit/test_named_tests_2067.py.",
-    "role": "Builder 2090"
-   },
-   "n": 16439,
-   "at": "2026-12-17T13:30:04Z"
-  },
-  {
-   "session": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
-   "id": 58,
-   "record": {
-    "kind": "result",
-    "body": "A before/after false block from staging: '406 /api/stg-csp.php (executive, /admin/config/control, phone)' blocked #683 (site-audit/results/beforeafter/683.json) and #690 (690.json, run https://github.com/degraffics/traversence/actions/runs/50062993706), but not #685 with the same page change. The 406 is ModSecurity refusing the CSP report POST itself, so Held keeps no row of what was blocked. No other release's look this week has it.",
-    "role": "Builder 2090"
-   },
-   "n": 16440,
-   "at": "2026-12-17T13:30:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50063882688)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50063882688 (the deciding PM, Part 1): 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50063882688/ on main; applied as triage-2035-50063882688. Undo: queue.py undo-review 2035 triage-2035-50063882688",
-    "role": ""
-   },
-   "n": 16441,
-   "at": "2026-12-17T13:30:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50063882688)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50063882688.json",
-    "sha1": "79e5e6a78dc45df0e816eb636403ed2dc580f786"
-   },
-   "n": 16442,
-   "at": "2026-12-17T13:30:43Z"
-  },
-  {
    "session": "Project Manager (pm-run 50063882688)",
    "id": 2035,
    "record": {
@@ -15786,7 +15743,18 @@
    },
    "n": 17889,
    "at": "2026-12-17T19:29:53Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50138363604, plan 000)",
+   "id": 2132,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): no longer wanted, not planned \u2014 the 241\u2192216 drop on /admin/config/control was intended (empty-brief and Audit tickets moved to the closed Backlog; CEO ruling Tier 3, move 184; handoffs/session-jobs/handoff-201.md:10-12). #406 (needs-founder-2.zip, live) names it as also_changes fewer, at_least 200. Restoring rows would reverse that ruling (R3); no control-row-count-test exists. Close, or a Founder-tier contrary ruling reopens.",
+    "role": "project-manager"
+   },
+   "n": 17890,
+   "at": "2026-12-17T19:30:44Z"
   }
  ],
- "last_n": 17888
+ "last_n": 17890
 }
