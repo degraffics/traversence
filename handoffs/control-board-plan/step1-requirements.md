@@ -595,3 +595,52 @@ Jason, 2026-11-21: "many of the answers have already been given so its not seein
 | **Replaced lines and settled questions** | **48** rows in section 5 |
 | **Held and not built** | 22 items |
 | **Broken pieces he found** | 22 (2 not fixed live: K1, K22) |
+
+
+## Incident routes: every page and endpoint (#2109, 2026-12-17)
+
+**Today almost no failure reaches anyone.** The inventory read all 341 pages and endpoints on the live mirror and found 1920 failure modes. Today 5 of them reach an alarm, ticket or Pulse case, plus server errors on search, sign-in and payments, about 73 modes, through the central sensor (`Database.php`'s shutdown hook → `ControlSensor::note`, 3 or more in 5 minutes). Everything else reaches no one: server errors on other paths, and every handled failure (caught, logged, returned as JSON). The full table is `research/ai-results/2109/inventory.md`.
+
+### Proposed routes
+
+| route | failure modes | when |
+|---|---|---|
+| ALARM | 300 | live harm to a visitor, member or money; a trip when it stops a flow |
+| TICKET | 796 | a system fault that stays down (one ticket per cause, TicketGuard) |
+| PULSE | 43 | a step a person must take |
+| stays with the visitor | 780 | expected user errors: bad input, wrong password, not signed in |
+
+### Gap list: 1134 failure modes no one hears today, by area
+
+| area | to ALARM | to TICKET | to PULSE | total |
+|---|---|---|---|---|
+| api | 60 | 217 | 8 | 285 |
+| admin | 31 | 218 | 16 | 265 |
+| user | 50 | 163 | 12 | 225 |
+| public top level | 51 | 49 | 2 | 102 |
+| market | 26 | 20 | 2 | 48 |
+| hub | 13 | 16 | 0 | 29 |
+| gallery | 16 | 11 | 0 | 27 |
+| directory | 6 | 15 | 0 | 21 |
+| business | 6 | 13 | 0 | 19 |
+| listing | 2 | 15 | 2 | 19 |
+| place | 1 | 14 | 0 | 15 |
+| discovery | 4 | 10 | 0 | 14 |
+| pages | 6 | 5 | 0 | 11 |
+| community | 0 | 10 | 0 | 10 |
+| qr | 3 | 6 | 0 | 9 |
+| guide | 6 | 2 | 0 | 8 |
+| experiences | 6 | 1 | 0 | 7 |
+| shop | 5 | 1 | 0 | 6 |
+| email | 5 | 0 | 0 | 5 |
+| ai | 2 | 2 | 0 | 4 |
+| journeys | 1 | 2 | 0 | 3 |
+| _errors | 0 | 1 | 0 | 1 |
+| trip | 0 | 1 | 0 | 1 |
+
+### Build order (decisions/0183's note of 2026-12-17, stage B, #2125)
+
+1. Widen `ControlSensor` and the shutdown hook from the three critical duties to every path, behind TicketGuard's one ticket per cause. This catches every uncaught server error in one change.
+2. Route handled failures: each `catch` that only logs or returns an error calls the route its row proposes. Money and sign-in paths go first.
+3. Readiness pre-flight lines for the "not ready" modes (a missing migration, billing not ready, a service key missing), so they're found before a visitor hits them.
+4. Browser error reporting for client-side failures.
