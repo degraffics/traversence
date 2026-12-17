@@ -1,96 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 49958911161, plan 000)",
-   "id": 6,
-   "done_when": "https://traversence.com/admin/config/register (Modules), Ledger tab, shows one row per paid account (every service the register marks paid, incl. Claude, email, Twilio and the paid backups held by override) with cap, month-to-date spend, bills and source columns; each row's spend equals its source ledger (crawl_costs, ai_jobs, SES, plan bills) read live; a paid service with no row, or a row with no source, fails the check; the count of rows equals the count of paid services in the register",
-   "n": 14309,
-   "at": "2026-12-17T02:34:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49958911161, plan 000)",
-   "id": 6,
-   "scope": "app/admin/manifests.php, app/admin/operations-console.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
-   "n": 14310,
-   "at": "2026-12-17T02:34:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49958911161, plan 000)",
-   "id": 6,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal and live Done when written; scope as set (PaidLedger.php and paid-ledger-console.php are new files, not yet on the live mirror); cites decisions/0163 \u00a72 (spend in one place, no new ledgers: read crawl_costs, ai_jobs, SES) and 0171/0175 (Modules = Service register)",
-    "role": "project-manager"
-   },
-   "n": 14311,
-   "at": "2026-12-17T02:34:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 49958911161, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 49958911161 plan 000 (#6): done \u00b7 1 planned, 0 asked \u00b7 cost $0.16",
-    "role": ""
-   },
-   "n": 14312,
-   "at": "2026-12-17T02:34:16Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
-   "id": 2061,
-   "take": true,
-   "n": 14313,
-   "at": "2026-12-17T02:34:22Z"
-  },
-  {
-   "session": "Builder (pm-run 49958911161, group 000)",
-   "id": 722,
-   "release": "wq722-pageless.zip",
-   "n": 14314,
-   "at": "2026-12-17T02:35:45Z"
-  },
-  {
-   "session": "Builder (pm-run 49958911161, group 000)",
-   "id": 280,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): already built in 4d919b2bb (#1974): beforeafter.mjs reads a page whose admin section isn't in the live manifest, or named in new_pages, as new (standards, access, errors still block); tools/piece3-tests/new-section.test.mjs covers it and a real drop still blocks (compare-fewer, beforeafter tests). Needs Playwright to run here, not available in this run.",
-    "role": "project-manager"
-   },
-   "n": 14315,
-   "at": "2026-12-17T02:35:53Z"
-  },
-  {
-   "session": "Builder (pm-run 49958911161, group 000)",
-   "id": 722,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): built and sent as wq722-pageless.zip (ReleaseKind::pageless, Releases intake + passPageless, TeamRunner::backendFiles); tools/piece3-tests/pageless.php 17/17. Page releases keep the narrowed look (reach.py). Not visitor-facing; high-risk territories keep their full check.",
-    "role": "project-manager"
-   },
-   "n": 14316,
-   "at": "2026-12-17T02:35:55Z"
-  },
-  {
-   "session": "Builder (pm-run 49958911161, group 000)",
-   "id": 149,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): not built separately: #351/#353 were before the A7/#1136 r11 fixes in Releases::agentGate/autoPublish (a passed look is now acted on); this release also lets a no-page release publish without an after look. No further fault reproduced.",
-    "role": "project-manager"
-   },
-   "n": 14317,
-   "at": "2026-12-17T02:35:57Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5mHsPUzcdarjQA4yA8)",
-   "id": 2061,
-   "release": "wq2061-r1.zip",
-   "n": 14318,
-   "at": "2026-12-17T02:36:27Z"
-  },
-  {
    "session": "Builder (pm-run 49958911161, group 000)",
    "id": 149,
    "record": {
@@ -10894,7 +10804,14 @@
    },
    "n": 15371,
    "at": "2026-12-17T08:34:07Z"
+  },
+  {
+   "session": "Builder (pm-run 50011031220, group 000)",
+   "id": 3,
+   "release": "alarm-undo_20261217.zip",
+   "n": 15372,
+   "at": "2026-12-17T08:36:40Z"
   }
  ],
- "last_n": 15371
+ "last_n": 15372
 }
