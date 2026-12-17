@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:56:32.841Z",
+ "at": "2026-12-17T13:01:12.843Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4983,7 +4983,7 @@
    "tier": 3,
    "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
    "done_when": "Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).",
-   "session": "PM task call (691-261217125416)",
+   "session": "PM task call (691-261217125910)",
    "returned": "",
    "help": [
     "Help request: task call 691-261213013024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7322,7 +7322,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 17, 12:20 PM UTC · last started Dec 17, 12:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4286. Opened by the system; it clos",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand set aside by the scheduler (2 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5715. Opened by the system; it closes by itself w",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -7464,7 +7464,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 17, 11:45 AM UTC · last started Dec 17, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5708. Opened by the system; it c",
+   "why": "It stays down: open since Dec 17, 13:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 17, 12:45 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5723. Opened by the system;",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -7507,7 +7507,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 17, 11:45 AM UTC · last started Dec 17, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5712. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 17, 13:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 17, 12:45 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5728. Opened by the system; it c",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -8923,7 +8923,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 17, 11:45 AM UTC · last started Dec 17, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5710. Opened by the system; it closes b",
+   "why": "It stays down: open since Dec 17, 13:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 17, 12:45 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5725. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10723,7 +10723,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 12:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 17, 12:40 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5716. Opened by the system; it ",
+   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 17, 12:40 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5716. Opened by the system; it close",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10755,7 +10755,7 @@
    "item": "Alarm: Quiet hours: held email keeps flapping",
    "what": "Alarm: Quiet hours: held email keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 12:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Quiet hours: held email is late (due Dec 17, 12:40 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5717. Opened by the system; ",
+   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Quiet hours: held email is late (due Dec 17, 12:40 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5717. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:notify_release)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10901,7 +10901,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 17, 11:31 AM UTC · last started Dec 17, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5700. Opened by the system; it closes by",
+   "why": "It stays down: open since Dec 17, 13:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 17, 12:46 PM UTC · last started Dec 17, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5720. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10933,7 +10933,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 17, 11:35 AM UTC · last started Dec 17, 11:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5701. Opened by the system; it closes b",
+   "why": "It stays down: open since Dec 17, 13:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Mailboxes in Pulse is late (due Dec 17, 12:50 PM UTC · last started Dec 17, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5724. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11151,7 +11151,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Work queue's drain is late (due Dec 17, 10:20 AM UTC · last started Dec 17, 10:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5692. Opened by the system; it clos",
+   "why": "It stays down: open since Dec 17, 13:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 17, 12:50 PM UTC · last started Dec 17, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5727. Opened by the system; i",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11187,7 +11187,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 12:35 PM UTC · last started Dec 17, 12:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it clo",
+   "why": "It stays down: open since Dec 17, 00:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 17, 12:50 PM UTC · last started Dec 17, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5514. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12086,7 +12086,7 @@
    "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "report-2090.zip",
+   "release": "report-2090-2.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -12105,27 +12105,27 @@
     {
      "role": "ui-ux-reviewer",
      "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2090 review --role ui-ux-reviewer --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2090 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
      "role": "cognitive-load",
      "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2090 review --role cognitive-load --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2090 review --role cognitive-load --verdict pass|changes"
     },
     {
      "role": "editorial-director",
      "name": "Editorial Director (12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2090 review --role editorial-director --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2090 review --role editorial-director --verdict pass|changes"
     },
     {
      "role": "content-editor",
      "name": "Editor (26)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2090 review --role content-editor --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2090 review --role content-editor --verdict pass|changes"
     },
     {
      "role": "advocate-staff-views",
      "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-390.png) for the admin page as staff see it; record it: queue.py design 2090 review --role advocate-staff-views --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-1280.png https://github.com/degraffics/traversence/blob/main/handoffs/2090-report/report-2090-r2-390.png) for the admin page as staff see it; record it: queue.py design 2090 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -12164,6 +12164,36 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2093 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 2094,
+   "at_utc": "2026-12-17T13:00:20Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: the AI allocations are over the API balance",
+   "what": "Guard rail: the AI allocations are over the API balance",
+   "was": "task",
+   "why": "The API balance is $22.84 (promotional $9.92, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $14.71 logged since; its floor $2.00. Set aside this month: $86.29 (The site's own AI this month (Thresholds ai_month_usd): $0.32 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $85.97 left of $109.00), more than the $20.84 above the floor: the balance is spent by priori",
+   "source": "The system: a guard rail (guard:m:over, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The balance is above its floor and the allocations fit it; this ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "accounting-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -12741,13 +12771,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14551,
-   "escalation": 126,
-   "substitution": 563,
-   "person": 1853,
-   "governance": 178
+   "agent": 14557,
+   "escalation": 127,
+   "substitution": 567,
+   "person": 1859,
+   "governance": 179
   },
-  "agent_share": 0.955,
+  "agent_share": 0.954,
   "days": [
    {
     "day": "2026-12-04",
@@ -12855,11 +12885,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1242,
-    "escalation": 17,
-    "substitution": 21,
-    "person": 1215,
-    "governance": 22
+    "agent": 1248,
+    "escalation": 18,
+    "substitution": 25,
+    "person": 1221,
+    "governance": 23
    }
   ],
   "roles": [
@@ -12930,10 +12960,10 @@
    {
     "role": "Editorial Director",
     "agent": 0,
-    "escalation": 11,
+    "escalation": 12,
     "substitution": 22,
-    "person": 514,
-    "governance": 18
+    "person": 519,
+    "governance": 19
    },
    {
     "role": "Guard rails",
@@ -12969,9 +12999,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12715,
+    "agent": 12720,
     "escalation": 56,
-    "substitution": 370,
+    "substitution": 373,
     "person": 677,
     "governance": 95
    },
@@ -12979,8 +13009,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 23,
-    "substitution": 70,
-    "person": 246,
+    "substitution": 71,
+    "person": 247,
     "governance": 24
    },
    {
@@ -13041,7 +13071,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 256,
+    "agent": 257,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13825,10 +13855,10 @@
     "day": "2026-12-17",
     "role": "Editorial Director",
     "agent": 0,
-    "escalation": 9,
+    "escalation": 10,
     "substitution": 0,
-    "person": 460,
-    "governance": 8
+    "person": 465,
+    "governance": 9
    },
    {
     "day": "2026-12-17",
@@ -13851,9 +13881,9 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 918,
+    "agent": 923,
     "escalation": 4,
-    "substitution": 15,
+    "substitution": 18,
     "person": 343,
     "governance": 8
    },
@@ -13862,8 +13892,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 4,
-    "substitution": 2,
-    "person": 166,
+    "substitution": 3,
+    "person": 167,
     "governance": 2
    },
    {
@@ -13914,7 +13944,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 235,
+    "agent": 236,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13940,6 +13970,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1193,
+    "at_utc": "2026-12-17T13:00:39Z",
+    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+    "step": "answer",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2090,
+    "at_utc": "2026-12-17T13:00:38Z",
+    "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2090,
+    "at_utc": "2026-12-17T13:00:38Z",
+    "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2090,
+    "at_utc": "2026-12-17T13:00:05Z",
+    "who": "Builder 2090 (session_01CXLi5i3FytbJxJdyYcMG4u)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2090,
     "at_utc": "2026-12-17T12:44:17Z",
@@ -14086,34 +14144,6 @@
     "who": "CEO (session_01CXLi5hHQFMD1MvbchdbjAU)",
     "step": "move:hold",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2033,
-    "at_utc": "2026-12-16T23:37:13Z",
-    "who": "Session (session_01CXLi5h1PLjLeaqQvZbXBFd)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2033,
-    "at_utc": "2026-12-16T23:33:18Z",
-    "who": "Session (session_01CXLi5iWsA2zzjA9J4Nu5eV)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2035,
-    "at_utc": "2026-12-16T22:51:07Z",
-    "who": "Builder (session_01CXLi5jtXBEF2QpVdcbL2Go)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2035,
-    "at_utc": "2026-12-16T22:18:22Z",
-    "who": "Builder (session_01CXLi5h7zhtBojY2UynbWkz)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  }
