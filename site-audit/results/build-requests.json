@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:10:43.982Z",
+ "at": "2026-12-17T12:13:19.390Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -224,6 +224,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T11:30:02Z",
    "at_utc": "2026-12-03T20:25:20Z"
+  },
+  {
+   "id": 311,
+   "what": "Status report",
+   "owner": "system · System Architect",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-04T06:09:44Z"
   },
   {
    "id": 603,
@@ -4418,24 +4426,26 @@
    "was": "task",
    "why": "I want a status report for expected work queue output",
    "source": "Jason DeGraff, in Create new ticket, 2026-12-04 06:05 UTC · Create new ticket, draft #14",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 1,
-   "build_brief": "",
+   "build_brief": "Task #311: Status report\nWhy: I want a status report for expected work queue output (source: Jason DeGraff, in Create new ticket, 2026-12-04 06:05 UTC · Create new ticket, draft #14)\nGoal: The Founder gets an emailed, read-only Status report showing how every open Work queue ticket is being handled, drawn from the queue's own records\nIn scope: app/lib/StatusReport.php, app/scripts/status_report.php, app/ui/faq/status-report.md, tools/status-report-tests/test_status_report.py\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nRead only: nothing on the site changes; totals only where it is about people (0145 §1).\nDone when: Live: the Founder's mail log (Mailer::log row) shows one Status report sent to the Founder only; its ticket count equals QueueRead::export()['n'] read on live (website/api/queue-read.php) the same minute, each row carrying id, section, stage, role, status and next from its own record; a control_log line 'Status report sent: N tickets' exists; a before-and-after count of rows in the queue tables and releases is unchanged (no site changes made)\nDecisions: 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Live: the Founder's mail log (Mailer::log row) shows one Status report sent to the Founder only; its ticket count equals QueueRead::export()['n'] read on live (website/api/queue-read.php) the same minute, each row carrying id, section, stage, role, status and next from its own record; a control_log line 'Status report sent: N tickets' exists; a before-and-after count of rows in the queue tables and releases is unchanged (no site changes made)",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -10085,7 +10095,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "",
+   "done_when": "/faq.php shows 'I used the link in the email-change notice to undo the change'; email-revert-forced-reset-test passes; live: the fixed zip's files (website/api/auth/email/revert.php, the FAQ file under app/ui/faq/130-privacy-and-your-account/) byte-match the release's SHA-256 after publish, and the FAQ answer no longer names a 'This wasn't me' button or promises 'a password you haven't used before'",
    "session": "",
    "returned": "",
    "help": [],
@@ -10094,7 +10104,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12919,10 +12929,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14446,
+   "agent": 14449,
    "escalation": 124,
    "substitution": 559,
-   "person": 1676,
+   "person": 1684,
    "governance": 171
   },
   "agent_share": 0.955,
@@ -13033,10 +13043,10 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 1137,
+    "agent": 1140,
     "escalation": 15,
     "substitution": 17,
-    "person": 1038,
+    "person": 1046,
     "governance": 15
    }
   ],
@@ -13110,7 +13120,7 @@
     "agent": 0,
     "escalation": 10,
     "substitution": 22,
-    "person": 471,
+    "person": 474,
     "governance": 17
    },
    {
@@ -13147,10 +13157,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 12630,
+    "agent": 12632,
     "escalation": 55,
     "substitution": 367,
-    "person": 620,
+    "person": 622,
     "governance": 92
    },
    {
@@ -13158,7 +13168,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 69,
-    "person": 216,
+    "person": 219,
     "governance": 24
    },
    {
@@ -13219,7 +13229,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 243,
+    "agent": 244,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14005,7 +14015,7 @@
     "agent": 0,
     "escalation": 8,
     "substitution": 0,
-    "person": 417,
+    "person": 420,
     "governance": 7
    },
    {
@@ -14029,10 +14039,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 833,
+    "agent": 835,
     "escalation": 3,
     "substitution": 12,
-    "person": 286,
+    "person": 288,
     "governance": 5
    },
    {
@@ -14041,7 +14051,7 @@
     "agent": 0,
     "escalation": 4,
     "substitution": 1,
-    "person": 136,
+    "person": 139,
     "governance": 2
    },
    {
@@ -14092,7 +14102,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 222,
+    "agent": 223,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
