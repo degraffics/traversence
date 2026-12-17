@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T19:15:53.592Z",
+ "at": "2026-12-17T19:19:56.009Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4111,7 +4111,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test in tools/piece3-tests/ covers a section missing from the live manifest read as new, and a real drop still fails.",
-   "session": "PM task call (280-261217191508)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: no page changes. #280's Done when changes only the Piece 3 before-and-after comparison rule and its test in tools/piece3-tests/; /admin/config/identity is only the example read as new (already answered by the Project Manager on #5569, #14123, #14520). Nothing to draw; the Project Manager de…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -5705,7 +5705,7 @@
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "done_when": "A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.",
-   "session": "PM task call (722-261217191510)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10116,7 +10116,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On live, with the usage hold set, a PM or ADR-check step on a ready ticket is sent by Batch and its answer applied; apply and verify calls show Delayed with the reset time; a Batch spend-limit refusal shows one hold line, not repeated incidents; tested with the hold set on staging.",
-   "session": "PM task call (2032-261217191505)",
+   "session": "",
    "returned": "Returned to the queue Dec 17, 04:29 UTC: Session (session_01CXLi5iLst3anfJEs8iHMJS) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -10952,7 +10952,7 @@
    "tier": null,
    "build_brief": "Task #2090: The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site\nWhy: Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).\nGoal: Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader\nDone when: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "PM task call (2090-261217191502)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11170,7 +11170,7 @@
    "owner": "system · Project Manager",
    "release": "parallel-pm-752-r2.zip",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "hold",
    "tier": null,
    "build_brief": "",
    "done_when": "parallel_752_db-test passes (tools/deciding-pm-tests/parallel_752_db.php on MariaDB: one triage beside N-1 deliveries, never two triage runs); pm-run.yml shows 3 runs in progress at once when triage and deliveries both wait; no two runs share a ticket or scope file in releases/pm-locks.json",
@@ -11185,9 +11185,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "shown": "stuck",
+   "shown_stage": "On hold",
+   "status": "On hold",
    "late": false
   },
   {
@@ -11279,7 +11279,7 @@
    "tier": 5,
    "build_brief": "",
    "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
-   "session": "PM task call (2110-261217190606)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (Waiting on a session, the CEO's lane): the delivery step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
@@ -11676,41 +11676,6 @@
    "late": false
   },
   {
-   "id": 2131,
-   "at_utc": "2026-12-17T18:01:42Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Decide: Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
-   "what": "Decide: Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix",
-   "was": "task",
-   "why": "The Project Manager asks the Founder to approve task #2110 (Tier 5, decisions/0182 Settled 3): Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.",
-   "source": "the Project Manager (approval of task #2110)",
-   "owner": "",
-   "release": "",
-   "ticket": "resolution",
-   "stage": "brief",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request (Waiting on a session, the CEO's lane): the Decision Brief step: route: session, because its brief is still missing why it needs you, its high-risk territory, option a, a: pros, a: cons, option b, b: pros, b: cons, recommended, impact if delayed an hour after it reached Brief; the CEO's lane completes it so it reaches Needs Founder (#735). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
-   ],
-   "lane": "",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Resolution · Brief",
-   "status": "Brief being written",
-   "late": false
-  },
-  {
    "id": 2132,
    "at_utc": "2026-12-17T18:03:52Z",
    "gauge": "area:control-board",
@@ -11821,11 +11786,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 24,
-    "new_since_last_audit": 24,
+    "total": 25,
+    "new_since_last_audit": 25,
     "trend": "new",
     "by": {
-     "TaskCall": 15,
+     "TaskCall": 16,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -12111,7 +12076,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 147,
+   "TaskCall": 148,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -12233,8 +12198,14 @@
    }
   ],
   "untyped": {
-   "count": 381,
+   "count": 382,
    "last_day": [
+    {
+     "record": 33022,
+     "ticket": 2110,
+     "kind": "outcome",
+     "words": "Task call 2110-261217190606: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
     {
      "record": 32984,
      "ticket": 367,
@@ -12348,18 +12319,12 @@
      "ticket": 905,
      "kind": "incident",
      "words": "R6: PM task call (905-261217134525) · task #905 · 2026-12-17 18:15 UTC · silent on its claimed ticket since Dec 17, 13:…"
-    },
-    {
-     "record": 32467,
-     "ticket": 139,
-     "kind": "outcome",
-     "words": "Task call 139-261217174507: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (24): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (25): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
@@ -12385,11 +12350,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 16300,
+   "agent": 16321,
    "escalation": 165,
-   "substitution": 609,
+   "substitution": 610,
    "person": 2334,
-   "governance": 200
+   "governance": 202
   },
   "agent_share": 0.955,
   "days": [
@@ -12499,11 +12464,11 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 2991,
+    "agent": 3012,
     "escalation": 56,
-    "substitution": 67,
+    "substitution": 68,
     "person": 1696,
-    "governance": 44
+    "governance": 46
    }
   ],
   "roles": [
@@ -12613,11 +12578,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 13864,
+    "agent": 13885,
     "escalation": 91,
-    "substitution": 401,
+    "substitution": 402,
     "person": 852,
-    "governance": 109
+    "governance": 110
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -12657,7 +12622,7 @@
     "escalation": 0,
     "substitution": 24,
     "person": 113,
-    "governance": 9
+    "governance": 10
    },
    {
     "role": "before-and-after check",
@@ -13521,11 +13486,11 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2067,
+    "agent": 2088,
     "escalation": 39,
-    "substitution": 46,
+    "substitution": 47,
     "person": 518,
-    "governance": 22
+    "governance": 23
    },
    {
     "day": "2026-12-17",
@@ -13561,7 +13526,7 @@
     "escalation": 0,
     "substitution": 4,
     "person": 66,
-    "governance": 6
+    "governance": 7
    },
    {
     "day": "2026-12-17",
@@ -13619,6 +13584,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2102,
+    "at_utc": "2026-12-17T19:19:26Z",
+    "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
+    "step": "move:hold",
+    "role": "Project Manager"
+   },
    {
     "ticket": 691,
     "at_utc": "2026-12-17T19:04:30Z",
@@ -13786,24 +13758,17 @@
     "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
     "step": "decision",
     "role": "Accounting Manager"
-   },
-   {
-    "ticket": 942,
-    "at_utc": "2026-12-17T13:17:50Z",
-    "who": "Builder (session_01CXLi5khAKxV9YYAujBagUV)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 141,
-  "briefs_being_completed": 3,
+  "planning": 140,
+  "briefs_being_completed": 2,
   "building": 2,
   "implementation": 0,
-  "confirmation": 120,
-  "stuck": 40,
-  "done": 997
+  "confirmation": 119,
+  "stuck": 41,
+  "done": 998
  }
 }
