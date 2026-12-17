@@ -1,0 +1,44 @@
+{
+    "id": 696,
+    "title": "Passed releases go live by themselves; daily digest tells what went live (#149, #754)",
+    "why": "(1) #149: a release whose after look passed and whose gate says publish alone was never acted on by the tick (#351, #353 sat at staged); the tick now publishes it, oldest staged first, a moved file refused loudly. (2) #754: the daily report gains a Went live section with releases per day and the median inbox-to-Live time; no per-release Live email exists. #1123's fast path and cause-not-page are already live (resend-fast.php 17 of 17).",
+    "proposals": "",
+    "zip": "release-149.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/010-getting-started/0160-how-quickly-do-fixes-and-new-features-reach-the-site.md": {
+            "sha": "10d63f5d6b070e8895d8f824ad51b26767e04314d7a8e7e5dd6755007e5b12af",
+            "size": 313,
+            "live_was": null
+        },
+        "app/lib/DailyReport.php": {
+            "sha": "39e67b7ac094ead0cb4a86417e34391f87b2e057c64a6850d8789f993b1bff8e",
+            "size": 30898,
+            "live_was": "893cc7ae121dc1d6e5c0319386f0a92e743725a18a1425be48cc03d0a3eade8f"
+        },
+        "app/lib/Releases.php": {
+            "sha": "c0259f969ddad860101d20e19dd9816c3c7ad21087a4ba63b4ddfa9e3cc12e20",
+            "size": 217077,
+            "live_was": "5ceddf9de5a71da8800c9074613be675348abb6eaa9e605097edc77df12b537c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-17T14:13:57+00:00",
+            "by": 0,
+            "msg": "Uploaded release-149.zip: 3 files."
+        }
+    ]
+}
