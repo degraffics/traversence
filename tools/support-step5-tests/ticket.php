@@ -1,0 +1,47 @@
+<?php
+// Support queue step 5, r3: the ticket page (app/admin/support-ticket-console.php). Real classes on MariaDB; writes the page to <out dir> for ticket.mjs.
+//   MYSQL_TEST_DSN=… php ticket.php <site root>/app <out dir>
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/'); $out = rtrim($argv[2] ?? '', '/');
+if (!is_file($app . '/admin/support-ticket-console.php') || $out === '') { fwrite(STDERR, "usage: php ticket.php <site root>/app <out dir>\n"); exit(2); }
+$dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
+putenv('TV_TEST=1'); @mkdir($out, 0777, true);
+require_once $app . '/admin/widgets.php'; require_once $app . '/admin/support-ticket-console.php';
+$pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+SupportQueue::reset();
+$fails = 0; $n = 0;
+$ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 300) : '') . "\n"; if (!$c) $fails++; };
+$S = 'SupportQueue';
+$shell = fn (string $body) => '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}.tv-bleed{margin:0}.wrap{max-width:1240px;margin:0 auto;padding:12px 16px 90px}@media(max-width:767px){.wrap{padding:6px 3px 90px}}</style></head><body><div class="wrap">' . $body . '</div></body></html>';
+$page = function (int $id) use ($pdo, $S) { return tv_support_ticket_page($pdo, $S::ticket($pdo, $id)); };
+
+$id = $S::open($pdo, ['channel' => 'Customer', 'category' => 'Question', 'area' => 'local/listings', 'subject' => "Where do I change my listing's hours? <b>x</b>", 'request' => "I can't find it.\nLine <script>alert(1)</script>", 'sent_by' => 'User 4821', 'priority' => 2, 'tier' => 2], 'Code');
+foreach (['Confirm which listing and page', 'Find the page that edits opening hours', 'Ask the member for the listing\'s name', 'Reply with the steps', 'Add the steps to the FAQ'] as $i => $task) { $tk = $S::addTask($pdo, $id, $task, 'reply', 'Support agent', 'Support agent'); if ($i < 2) $S::taskDone($pdo, $tk, 'seen', 'Support agent'); }
+$S::apply($pdo, $id, 'picked_up', ['owner' => 'Support agent'], 'Code'); $S::apply($pdo, $id, 'cause_found', [], 'Support agent'); $S::apply($pdo, $id, 'tasks_set', [], 'Support agent');
+$S::apply($pdo, $id, 'pend', ['kind' => 'requester', 'detail' => 'Asked for the listing\'s name'], 'Support agent');
+$h = $page($id); file_put_contents("$out/ticket.html", $shell($h));
+$ok('details: ticket #, sent by, channel, status with its sub-class and detail, assigned, priority', strpos($h, 'TRV-') !== false && strpos($h, 'User 4821') !== false && strpos($h, '<th>Channel</th><td>Customer</td>') !== false && strpos($h, 'Pending · Requester reply') !== false && strpos($h, 'Asked for the listing&#039;s name') !== false && strpos($h, '<th>Assigned</th><td>Support agent</td>') !== false && strpos($h, '<th>Priority</th><td>Urgent II</td>') !== false);
+$ok('details: Category and Area are selects holding the stored values; Area names the module and section', strpos($h, '<option value="Question" selected>') !== false && strpos($h, '<option value="local/listings" selected>') !== false);
+$ok('title: "Support ticket" with a back arrow to the list; no command strip', strpos($h, '<h1>Support ticket</h1>') !== false && strpos($h, 'href="/admin/backoffice/support"') !== false && stripos($h, 'command-strip') === false && stripos($h, 'tv_command_strip') === false);
+$p = ['st-sum', 'st-req', 'st-tasks', 'st-thread']; $pos = array_map(fn ($x) => strpos($h, 'id="' . $x . '"'), $p);
+$ok('panels: Details, Request, Resolution tasks, Activity & response thread, in that order, each a folding details', !in_array(false, $pos, true) && $pos === (function ($x) { sort($x); return $x; })($pos) && substr_count($h, '<details class="blk') === 4);
+$ok('tasks: "(2/5 complete)", five rows, the done ones ticked, the checkboxes read only', strpos($h, 'Resolution tasks (2/5 complete)') !== false && substr_count($h, 'type="checkbox" disabled') === 5 && substr_count($h, 'type="checkbox" disabled checked') === 2);
+$ok('thread: newest first (the Pending line before "Received"), every status line says from → to', strpos($h, 'Waiting on a named action') < strpos($h, 'Received:') && strpos($h, 'Status Resolving → Pending') !== false);
+$ok('thread: only the newest 3 show; "Show all (n)" reveals the rest', substr_count($h, 'more-r hid') === count($S::thread($pdo, $id)) - 3 && strpos($h, 'Show all (' . count($S::thread($pdo, $id)) . ')') !== false);
+$ok('thread: times carry data-tv-time (R27)', substr_count($h, 'data-tv-time') >= 8);
+$ok('escaping: markup in the subject and request is text', strpos($h, '<script>alert') === false && strpos($h, '&lt;script&gt;alert(1)') !== false && strpos($h, '<b>x</b>') === false);
+$mv = preg_match('/<select id="st-status" data-st="status">(.*?)<\/select>/s', $h, $m) ? $m[1] : '';
+$ok('status control: only the legal next statuses for a Pending ticket (the action is done, back to Resolving)', substr_count($mv, '<option') === 2 && strpos($mv, 'value="action_done"') !== false && strpos($mv, 'Back to Resolving') !== false && strpos($mv, 'value="escalate"') === false, $mv);
+$ok('buttons: Diagnostic, Escalate, Respond, Mark Done and "+" are shown greyed with a reason, never hidden (R23)', substr_count($h, 'disabled title="Comes in the next release') >= 5 && strpos($h, 'Mark Done needs all 5 tasks complete (3 left)') !== false);
+$ok('save: starts disabled ("Change a field first")', strpos($h, 'data-st="save" disabled title="Change a field first"') !== false);
+$ok('phone parts: header with the number, badge and status chip; Change status; a sticky bar with Respond and Save', strpos($h, 'class="st-mh"') !== false && strpos($h, 'data-st="mvopen"') !== false && strpos($h, 'id="st-sbar"') !== false);
+$ok('no browser dialogs (R24)', !preg_match('/\b(?:alert|confirm|prompt)\(/', preg_replace('/&lt;script&gt;.*?&lt;\/script&gt;/', '', $h)));
+$ok('the page posts to /api/support.php with the CSRF token from /api/auth/session.php', strpos($h, '/api/support.php') !== false && strpos($h, 'X-CSRF-Token') !== false);
+// a fresh ticket, nothing done: empty tasks, Mark Done reason, no moves for none
+$id2 = $S::open($pdo, ['channel' => 'System', 'category' => 'Alert', 'area' => 'backoffice/orders', 'subject' => 'Plain', 'request' => 'r'], 'Code'); $h2 = $page($id2); file_put_contents("$out/fresh.html", $shell($h2));
+$ok('a new ticket: Incoming offers one move (picked up); no tasks yet says so; Mark Done says it has no tasks', substr_count(preg_match('/<select id="st-status" data-st="status">(.*?)<\/select>/s', $h2, $mm) ? $mm[1] : '', '<option') === 2 && strpos($h2, 'No tasks yet') !== false && strpos($h2, 'It has no tasks yet') !== false);
+$S::apply($pdo, $id2, 'picked_up', ['owner' => 'J'], 'J'); $S::apply($pdo, $id2, 'closed_set', ['cite' => 'decisions/0184', 'reason' => 'set'], 'J'); $h3 = $page($id2);
+$ok('a Closed ticket offers only "the same problem again"', preg_match('/<select id="st-status" data-st="status">(.*?)<\/select>/s', $h3, $m3) === 1 && strpos($m3[1], 'value="reopen_same"') !== false && substr_count($m3[1], '<option') === 2);
+$ok('PHP 8.0: no readonly, enum or first-class callable syntax', !preg_match('/\breadonly\b|\benum\s+\w+|\(\.\.\.\)/', (string) file_get_contents($app . '/admin/support-ticket-console.php')));
+echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);

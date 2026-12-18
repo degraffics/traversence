@@ -141,6 +141,26 @@ $ok('closed_no_reply: only for a ticket waiting on the requester', $refused(fn (
 $id = $at('Resolved'); $S::apply($pdo, $id, 'not_fixed', ['reason' => 'still broken'], 'requester'); $ok('Resolved → "not fixed" goes back to Diagnosing', $status($id) === 'Diagnosing');
 $id = $at('Pending'); $ok('merged tickets take no event', ($pdo->exec("UPDATE support_tickets SET merged_into = 1, pending_kind = 'ticket' WHERE id = $id") !== false) && $refused(fn () => $S::apply($pdo, $id, 'action_done', [], 'T')) !== '');
 
+// ---- r3: pend from Diagnosing (the blueprint's "can't be reproduced"), moves(), save() -------------------------------------------------------------
+$id = $at('Diagnosing'); $S::apply($pdo, $id, 'pend', ['kind' => 'requester', 'detail' => 'Asked how to reproduce it'], 'T'); $t = $S::ticket($pdo, $id);
+$ok('r3: a Diagnosing ticket that can\'t be reproduced goes to Pending · Requester reply, remembering Diagnosing', $t['status'] === 'Pending' && $t['resume_status'] === 'Diagnosing' && $t['pending_kind'] === 'requester');
+$S::apply($pdo, $id, 'action_done', ['reason' => 'they replied'], 'T'); $ok('r3: action_done returns it to Diagnosing', $status($id) === 'Diagnosing' && $S::ticket($pdo, $id)['pending_kind'] === '');
+$ok('r3: pend from Diagnosing still needs a kind and detail', $refused(fn () => $S::apply($pdo, $id, 'pend', ['kind' => 'requester'], 'T')) !== '' && $status($id) === 'Diagnosing');
+$mv = fn (string $st, string $resume = '') => array_keys($S::moves(['status' => $st, 'resume_status' => $resume]));
+$ok('r3: moves() lists only the legal next statuses (Incoming: one; Diagnosing: five; Closed: reopen)', $mv('Incoming') === ['picked_up'] && $mv('Diagnosing') === ['cause_found', 'closed_duplicate', 'closed_set', 'pend'] && $mv('Closed') === ['reopen_same']);
+$ok('r3: moves() never offers escalate, all_tasks_done, verify_pass or time_exceeded (their own controls, or the clock\'s)', !array_intersect(['escalate', 'all_tasks_done', 'verify_pass', 'time_exceeded'], array_merge(...array_map(fn ($x) => $mv($x, 'Resolving'), $S::STATUSES))));
+$m = $S::moves(['status' => 'Pending', 'resume_status' => 'Diagnosing']); $ok('r3: a Pending ticket\'s move names where it goes back to', $m['action_done'][1] === 'Diagnosing' && strpos($m['action_done'][0], 'Diagnosing') !== false);
+$bad = []; $cnt = 0;
+foreach ($S::STATUSES as $stt) foreach ($S::moves(['status' => $stt, 'resume_status' => 'Resolving']) as $ev => [$lbl, $to]) { $cnt++; if (!isset($S::TRANSITIONS[$stt][$ev]) || !($S::TRANSITIONS[$stt][$ev] === $to || $S::TRANSITIONS[$stt][$ev] === '=resume')) $bad[] = "$stt/$ev"; }
+$ok("r3: all $cnt moves offered by moves() are transitions the engine allows, to the status named", $cnt >= 14 && !$bad, $bad);
+$id = $new(['priority' => 4, 'subject' => 'Old subject']);
+$say = $S::save($pdo, $id, ['subject' => 'New subject', 'priority' => 2, 'reason' => 'a customer is waiting'], 'Jason'); $t = $S::ticket($pdo, $id); $last = $S::thread($pdo, $id); $last = end($last);
+$ok('r3: save changes subject and priority, writes ONE thread line "Priority Routine → Urgent" with who and the reason', $t['subject'] === 'New subject' && (int) $t['priority'] === 2 && $last['kind'] === 'action' && strpos($last['body'], 'Priority Routine → Urgent') !== false && strpos($last['body'], 'a customer is waiting') !== false && $last['agent'] === 'Jason' && strpos($say, 'Subject changed') !== false, $last);
+$n0 = $threadN($id); $ok('r3: save with nothing changed writes nothing', $S::save($pdo, $id, ['subject' => 'New subject', 'priority' => 2], 'Jason') === '' && $threadN($id) === $n0);
+$ok('r3: save refuses an unknown category, area or priority, and an empty subject; status and tier are not editable', $refused(fn () => $S::save($pdo, $id, ['category' => 'Dev'], 'J')) !== '' && $refused(fn () => $S::save($pdo, $id, ['area' => 'x/y'], 'J')) !== '' && $refused(fn () => $S::save($pdo, $id, ['priority' => 9], 'J')) !== '' && $refused(fn () => $S::save($pdo, $id, ['subject' => ' '], 'J')) !== '');
+$S::save($pdo, $id, ['status' => 'Closed', 'tier' => 5], 'J'); $ok('r3: save ignores status and tier', $status($id) === 'Incoming' && (int) $S::ticket($pdo, $id)['tier'] === 1);
+$ok('r3: save on a missing ticket is refused', $refused(fn () => $S::save($pdo, 999999, ['subject' => 'x'], 'J')) !== '');
+
 // ---- the full life, by code only -------------------------------------------------------------------------------------------------------
 $id = $new(['priority' => 2]); $seq = [];
 $step = function (string $ev, array $ctx) use ($S, $pdo, $id, &$seq) { $seq[] = $S::apply($pdo, $id, $ev, $ctx + ['reason' => 'step'], 'Tester')['to']; };

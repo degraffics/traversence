@@ -35,8 +35,12 @@ $c4 = $mk(['subject' => 'Critical four <b>x</b>', 'priority' => 1, 'tier' => 4, 
 $h = $page(); file_put_contents("$out/short.html", $shell($h));
 preg_match_all('/<td class="c-s"><span class="sq-el">(.*?)<\/span>/', $h, $mm); $subs = array_map('html_entity_decode', $mm[1]);
 $ok('order: Critical IV, Critical III, Urgent II, Routine I', $subs === ['Critical four <b>x</b>', 'Critical three', 'Urgent two', 'Routine one'], $subs);
-preg_match('/<thead><tr>(.*?)<\/tr><\/thead>/s', $h, $th); preg_match_all('/<a [^>]*>([^<▲▼]*)/', $th[1], $hh);
+preg_match('/<thead><tr>(.*?)<\/tr><\/thead>/s', $h, $th); preg_match_all('/<span class="sq-hd"><a [^>]*>([^<▲▼]*)/', $th[1], $hh);
 $ok('columns: Ticket #, Subject, Category, Assigned, Status, Date, Due, Priority (the wireframe\'s)', $hh[1] === ['Ticket #', 'Subject', 'Category', 'Assigned', 'Status', 'Date', 'Due', 'Priority'], $hh[1]);
+$ok('headers (r3): every one of the 8 has a filter funnel and a sort control (the wireframe\'s and v3\'s)', substr_count($th[1], 'class="sq-hf') === 8 && substr_count($th[1], 'class="sq-so"') === 8, [substr_count($th[1], 'class="sq-hf'), substr_count($th[1], 'class="sq-so"')]);
+$ok('headers (r3): the default order has no arrow; the Priority header says "Sorted Critical first, then the highest tier"', strpos($th[1], 'class="ar"') === false && strpos($th[1], 'title="Sorted Critical first, then the highest tier"') !== false);
+$exp = $page(['sq_sort' => 'badge', 'sq_dir' => 'desc']); preg_match('/<thead>(.*?)<\/thead>/s', $exp, $th2);
+$ok('headers (r3): a sort the person chose shows its arrow (▼ for reverse) and aria-sort', substr_count($th2[1], 'class="ar"') === 1 && strpos($th2[1], '▼') !== false && strpos($th2[1], 'aria-sort="descending"') !== false && strpos($th2[1], 'Sorted Critical first') === false);
 $ok('columns: the ticket number is a link to /admin/backoffice/support/<id>', strpos($h, 'href="/admin/backoffice/support/' . $c4 . '"') !== false);
 $ok('badge: Critical is a hexagon with the word and numeral ("Critical IV"), title "Critical, tier IV"', strpos($h, 'aria-label="Critical IV" title="Critical, tier IV"') !== false && strpos($h, 'M12 2l9 5v10l-9 5-9-5V7z') !== false && strpos($h, '<text x="12" y="15.5">IV</text>') !== false);
 $ok('badge: Urgent diamond, Due rounded square, Routine circle', strpos($h, 'M12 2l10 10-10 10L2 12z') !== false && strpos($page(['sq_st' => 'all']), 'aria-label="Routine I"') !== false);
@@ -60,8 +64,17 @@ $ok('filter: Category and Priority together; the filter box opens when a filter 
 $ok('filter: an unknown filter value is ignored, never an error', $rows($page(['sq_st' => 'Nonsense', 'sq_cat' => 'x', 'sq_pri' => '77', 'sq_sort' => 'drop table'])) === 25);
 $s = $page(['sq_sort' => 'status', 'sq_dir' => 'desc', 'sq_pg' => '2']);
 $ok('sort: Status, reverse, keeps its place in the header links, and the first sort goes to page 1', strpos($s, 'aria-sort="descending"') !== false && strpos($s, 'sq_sort=status') !== false );
-$ok('sort: a header link back to page 1 carries no sq_pg', preg_match('/<th[^>]*><a href="([^"]*sq_sort=due[^"]*)"/', $page(['sq_pg' => '3']), $lk) === 1 && strpos(html_entity_decode($lk[1]), 'sq_pg') === false, $lk);
+$ok('sort: a header link back to page 1 carries no sq_pg', preg_match('/<th[^>]*><span class="sq-hd"><a href="([^"]*sq_sort=due[^"]*)"/', $page(['sq_pg' => '3']), $lk) === 1 && strpos(html_entity_decode($lk[1]), 'sq_pg') === false, $lk);
 $ok('sort: ticket numbers ascending', (function () use ($page) { preg_match_all('/<td class="c-n">.*?<a href="[^"]*">(TRV-[\d-]+)<\/a>/', $page(['sq_sort' => 'ticket', 'sq_show' => '100']), $m); $x = $m[1]; $y = $x; sort($y); return $x === $y && count($x) === 100; })());
+// ---- r3: the text and date filters, on the headers ---------------------------------------------------------------------------------------------
+$pdo->exec("UPDATE support_tickets SET assigned = 'Jason' WHERE id = $c4"); $pdo->exec("UPDATE support_tickets SET at = '2026-01-05 10:00:00' WHERE id = $u2");
+$one = fn (array $g) => $rows($page($g + ['sq_show' => '100']));
+$ok('filter (r3): Subject contains "Critical three" finds one; a % or _ in the text is literal, never a wildcard', $one(['sq_subject' => 'Critical three']) === 1 && $one(['sq_subject' => '%']) === 0 && $one(['sq_subject' => '_ritical']) === 0);
+$ok('filter (r3): Ticket # contains, Assigned contains (Jason: 1), Date on 2026-01-05: 1, Due on today: the Critical ones', $one(['sq_ticket' => '-00001']) >= 1 && $one(['sq_assigned' => 'Jason']) === 1 && $one(['sq_date' => '2026-01-05']) === 1 && $one(['sq_due' => gmdate('Y-m-d')]) >= 2);
+$ok('filter (r3): a bad date is ignored, never an error', $one(['sq_date' => 'yesterday']) > 0);
+$fl = $page(['sq_subject' => 'Critical three']);
+$ok('filter (r3): the header funnel of a column that is filtered is marked on, and "Clear all filters" is offered', strpos($fl, 'class="sq-hf on"') !== false && strpos($fl, 'Clear all filters') !== false);
+$ok('filter (r3): the popover form carries the other filters and a page 1', preg_match('/<details class="sq-hf[^"]*"><summary[^>]*aria-label="Filter status".*?<\/details>/s', $fl, $pf) === 1 && strpos($pf[0], 'name="sq_subject" value="Critical three"') !== false && strpos($pf[0], 'sq_pg') === false);
 file_put_contents("$out/page1.html", $shell($page(['sq_show' => '10']))); file_put_contents("$out/filtered.html", $shell($f));
 $pdo->exec("UPDATE support_tickets SET status = 'Pending', pending_kind = 'ticket', pending_detail = 'TRV-1' WHERE id = $c3"); $pdo->exec("UPDATE support_tickets SET merged_into = $c3 WHERE id = $r1");
 $p = $page(['sq_st' => 'Pending']);

@@ -18,8 +18,24 @@ for (const w of [1280, 390]) {
   ok(`${w}: open row: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await p.locator('.sq-tg').nth(1).click();
   ok(`${w}: one at a time: opening another closes the first`, await p.locator('.sq-det:not([hidden])').count() === 1 && (await first.getAttribute('aria-expanded')) === 'false');
-  await p.locator('.sq-fil > summary').click();
-  ok(`${w}: filter dropdown open: no sideways scroll, Apply visible`, await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth) && await p.locator('.sq-fil button[type=submit]').isVisible());
+  if (w === 390) {
+    ok('390: the one Filter and sort dropdown is shown; open: no sideways scroll, Apply visible', await p.locator('.sq-fil > summary').isVisible());
+    await p.locator('.sq-fil > summary').click();
+    ok('390: filter dropdown open: no sideways scroll, Apply visible', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth) && await p.locator('.sq-fil button[type=submit]').isVisible());
+  } else {
+    ok('1280: the Filter and sort dropdown is not shown (the header icons are the controls)', !(await p.locator('.sq-fil').isVisible()));
+    ok('1280: every header has a visible funnel and sort control', await p.locator('.sq-t thead .sq-hf > summary:visible').count() === 8 && await p.locator('.sq-t thead .sq-so:visible').count() === 8);
+    await p.locator('.sq-t thead .sq-hf > summary').nth(5).click();
+    const pop = p.locator('.sq-t thead .sq-hf[open] > form').first();
+    ok('1280: a funnel opens its column\'s one control (Date: a date field) with Apply, inside the viewport', await pop.isVisible() && await pop.locator('input[type=date]').isVisible() && (await pop.boundingBox()).x + (await pop.boundingBox()).width <= 1281);
+    await p.keyboard.press('Escape');
+    ok('1280: Esc closes the popover', await p.locator('.sq-hf[open]').count() === 0);
+    await p.locator('.sq-t thead .sq-hf > summary').nth(2).click(); await p.locator('h1, body').first().click({ position: { x: 3, y: 3 } });
+    ok('1280: a click outside closes it', await p.locator('.sq-hf[open]').count() === 0);
+    ok('1280: no sideways scroll with a popover open', await (async () => { await p.locator('.sq-t thead .sq-hf > summary').nth(7).click(); return p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth); })());
+    await p.keyboard.press('Escape');
+    ok('1280: the default Priority header has no arrow and names its order', await p.locator('.sq-t thead .ar').count() === 0 && (await p.locator('.sq-t thead th.c-b a').first().getAttribute('title')).includes('Critical first'));
+  }
   const tg = await p.locator('.sq-tg').first().boundingBox();
   ok(`${w}: the ▾ button is 30px round (touch size)`, tg && Math.round(tg.width) === 30 && Math.round(tg.height) === 30, tg);
   if (w === 1280) {

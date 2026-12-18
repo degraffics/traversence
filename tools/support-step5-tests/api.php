@@ -1,0 +1,69 @@
+<?php
+// Support queue step 5, r3: /api/support.php (website/api/support.php) end to end on MariaDB, with the site's Auth, Response, Access, Workspaces and Database
+// stood in by small stubs in a temporary tree (the real SupportQueue and manifests laid under it). Each request runs the endpoint file in a child PHP.
+//   MYSQL_TEST_DSN=… php api.php <site root>/app <site root>/website
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/');
+if (!is_file($web . '/api/support.php') || !is_file($app . '/lib/SupportQueue.php')) { fwrite(STDERR, "usage: php api.php <site root>/app <site root>/website\n"); exit(2); }
+$dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
+$user = getenv('MYSQL_TEST_USER') ?: 'root';
+$tmp = sys_get_temp_dir() . '/sq-api-' . bin2hex(random_bytes(3)); mkdir($tmp . '/website/api', 0777, true); mkdir($tmp . '/app/lib', 0777, true); mkdir($tmp . '/app/admin', 0777, true); mkdir($tmp . '/app/migrations', 0777, true);
+copy($web . '/api/support.php', $tmp . '/website/api/support.php');
+foreach (['SupportQueue.php', 'ControlLog.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);
+copy($app . '/migrations/2026-12-18_support_queue.sql', $tmp . '/app/migrations/2026-12-18_support_queue.sql'); copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
+file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');
+file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public static function canOpen(string $m): bool { return getenv("T_CAN") === "1"; } }');
+file_put_contents($tmp . '/app/lib/Workspaces.php', '<?php final class Workspaces {}');
+file_put_contents($tmp . '/app/bootstrap.php', '<?php require_once __DIR__ . "/lib/Database.php";
+final class Auth { public static function currentUser(): ?array { return getenv("T_USER") === "-" ? null : ["id" => 7, "display_name" => getenv("T_USER")]; } }
+final class Response {
+  public static function requireMethod(string $m): void {}
+  public static function requireCsrf(): void { if (getenv("T_CSRF") !== "1") self::error("Bad token", 403, "csrf"); }
+  public static function jsonBody(): array { return json_decode((string) getenv("T_BODY"), true) ?: []; }
+  public static function success($d = []) { echo json_encode(["ok" => true, "data" => $d]); exit; }
+  public static function error(string $m, int $c = 400, string $k = "") { echo json_encode(["ok" => false, "error" => ["message" => $m, "code" => $k], "http" => $c]); exit; }
+}');
+$call = function (array $body, array $env = []) use ($tmp) {
+    $e = array_merge(['PATH' => getenv('PATH') ?: '/usr/bin'], ['T_CAN' => '1', 'T_CSRF' => '1', 'T_USER' => 'Jason', 'T_BODY' => json_encode($body)], $env);
+    foreach ($e as $k => $v) if ($v === '') $e[$k] = '-';   // proc_open drops an empty value
+    $p = proc_open([PHP_BINARY, $tmp . '/website/api/support.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $tmp, $e);
+    $o = stream_get_contents($pipes[1]); stream_get_contents($pipes[2]); proc_close($p);
+    return json_decode($o, true) ?: ['raw' => $o];
+};
+require_once $tmp . '/app/bootstrap.php'; require_once $tmp . '/app/lib/SupportQueue.php';
+$pdo = Database::connection();
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+$S = 'SupportQueue';
+$fails = 0; $n = 0;
+$ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 300) : '') . "\n"; if (!$c) $fails++; };
+$id = $S::open($pdo, ['channel' => 'Staff', 'category' => 'Issue', 'area' => 'backoffice/orders', 'subject' => 'S', 'request' => 'R', 'priority' => 3], 'Code');
+$status = fn () => (string) $pdo->query("SELECT status FROM support_tickets WHERE id = $id")->fetchColumn();
+$th = fn () => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id")->fetchColumn();
+
+$r = $call(['act' => 'move', 'id' => $id, 'event' => 'picked_up', 'reason' => 'mine', 'owner' => 'Jason']);
+$ok('api: a move goes through the engine: Incoming → Diagnosing, who is the signed-in name, the thread says so', ($r['ok'] ?? false) && $status() === 'Diagnosing' && strpos($r['data']['message'], 'Incoming → Diagnosing') !== false && $S::thread($pdo, $id)[1]['agent'] === 'Jason', $r);
+$n0 = $th(); $r = $call(['act' => 'move', 'id' => $id, 'event' => 'verify_pass', 'reason' => 'x']);
+$ok('api: an event not offered by the Status control is refused with the engine\'s place, nothing changes', !($r['ok'] ?? true) && $status() === 'Diagnosing' && $th() === $n0, $r);
+$r = $call(['act' => 'move', 'id' => $id, 'event' => 'cause_found', 'reason' => '']);
+$ok('api: a move with no reason is refused ("Say why")', !($r['ok'] ?? true) && stripos($r['error']['message'], 'why') !== false && $status() === 'Diagnosing');
+$r = $call(['act' => 'move', 'id' => $id, 'event' => 'closed_set', 'reason' => 'r']);
+$ok('api: the engine\'s own guard message reaches the page (closed_set needs what it is set by)', !($r['ok'] ?? true) && stripos($r['error']['message'], 'already set') !== false && $status() === 'Diagnosing', $r);
+$r = $call(['act' => 'move', 'id' => $id, 'event' => 'pend', 'reason' => 'cannot reproduce', 'kind' => 'requester', 'detail' => 'Asked how it happened']);
+$ok('api: Diagnosing → Pending · Requester reply (cannot reproduce), through the page', ($r['ok'] ?? false) && $status() === 'Pending', $r);
+$r = $call(['act' => 'move', 'id' => $id, 'event' => 'action_done', 'reason' => 'they replied']);
+$ok('api: and back to Diagnosing when they reply', ($r['ok'] ?? false) && $status() === 'Diagnosing', $r);
+$r = $call(['act' => 'save', 'id' => $id, 'priority' => 1, 'subject' => 'New', 'reason' => 'urgent now']);
+$last = $S::thread($pdo, $id); $last = end($last);
+$ok('api: save changes priority and subject with one thread line naming who and why', ($r['ok'] ?? false) && strpos($r['data']['message'], 'Priority Due → Critical') !== false && strpos($last['body'], 'urgent now') !== false && $last['agent'] === 'Jason', $r);
+$r = $call(['act' => 'save', 'id' => $id, 'status' => 'Closed', 'tier' => 5]);
+$ok('api: save never writes status or tier', ($r['ok'] ?? false) && $status() === 'Diagnosing' && (int) $pdo->query("SELECT tier FROM support_tickets WHERE id = $id")->fetchColumn() === 1);
+$r = $call(['act' => 'save', 'id' => $id, 'category' => 'Nope']);
+$ok('api: save with a bad category is refused in words', !($r['ok'] ?? true) && $r['error']['message'] !== '');
+$r = $call(['act' => 'save', 'id' => 99999, 'subject' => 'x']); $ok('api: an unknown ticket is a 404 message', !($r['ok'] ?? true) && ($r['http'] ?? 0) === 404);
+$r = $call(['act' => 'dance', 'id' => $id]); $ok('api: an unknown act is refused', !($r['ok'] ?? true) && ($r['http'] ?? 0) === 422);
+$r = $call(['act' => 'save', 'id' => $id, 'subject' => 'Z'], ['T_USER' => '-']); $ok('api: not signed in is 401, nothing changes', !($r['ok'] ?? true) && ($r['http'] ?? 0) === 401 && (string) $pdo->query("SELECT subject FROM support_tickets WHERE id = $id")->fetchColumn() === 'New');
+$r = $call(['act' => 'save', 'id' => $id, 'subject' => 'Z'], ['T_CAN' => '0']); $ok('api: a login without Back-Office is 403, nothing changes', !($r['ok'] ?? true) && ($r['http'] ?? 0) === 403 && (string) $pdo->query("SELECT subject FROM support_tickets WHERE id = $id")->fetchColumn() === 'New');
+$r = $call(['act' => 'save', 'id' => $id, 'subject' => 'Z'], ['T_CSRF' => '0']); $ok('api: no CSRF token is refused, nothing changes', !($r['ok'] ?? true) && (string) $pdo->query("SELECT subject FROM support_tickets WHERE id = $id")->fetchColumn() === 'New');
+$ok('api: the endpoint file names no SQL and writes no status itself', !preg_match('/UPDATE|INSERT|DELETE/', (string) file_get_contents($web . '/api/support.php')));
+foreach (glob($tmp . '/{*,*/*,*/*/*}', GLOB_BRACE) as $f) if (is_file($f)) unlink($f);
+echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);
