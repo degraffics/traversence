@@ -18,6 +18,7 @@ import glob, json, argparse, os, re, shutil, subprocess, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
+import rules_gen  # noqa: E402
 import ticket as ticket_rule  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -205,6 +206,18 @@ def guard(a, name, plan, z):
         p_, t_, l_ = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
         print('Done when on staging: ' + ('; '.join([c['page'] + ' shows "' + c['shows'] + '"' for c in p_] + [t['test'] + ' passes' for t in t_]) or 'none')
               + (' · left for the verify on live: ' + '; '.join(l_)[:300] if l_ else ''))
+    # 0182 build 4 (#699): the rules the zip's paths meet, from rules.json (generated from CLAUDE.md and the decisions); said, never a refusal
+    try:
+        meet = rules_gen.applying(rules_gen.build(), [n for n in z.namelist() if not n.endswith('/')])
+        if meet:
+            print('Rules that apply (rules.json): ' + '; '.join(i + (' [' + c + ']' if c else '') for i, _t, c in meet))
+        # the shipped copy is read once the live mirror has it; a zip that carries a newer one is the fix
+        if 'app/data/rules.json' not in z.namelist():
+            why = rules_gen.stale(DOCS, os.path.join(a.mirror, 'sync-app', 'data', 'rules.json'))
+            if why and os.path.exists(os.path.join(a.mirror, 'sync-app', 'data', 'rules.json')):
+                print('Note: ' + why + ': the Task Briefs carry the older rules until a release ships it.')
+    except Exception as e:   # never blocks a send
+        print('Note: rules.json not read (' + str(e)[:120] + ')')
     removes = plan.get('removes') or []
     moved = moved_tables(a.mirror) if any(p.startswith('app/migrations/') for p in z.namelist()) else set()
     for p in z.namelist():
