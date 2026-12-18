@@ -1,78 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50218062262, plan 000)",
-   "new": {
-    "gauge": "area:audit",
-    "what": "Replace the .wq-chip.ask background #EEF5F0 with the sage tint of #92BEA5 (css-theme-brand.md \u00a72-3)",
-    "why": "Opened from Audit #2041 (at found) by the plan step: /admin/config/control?tab=development: Colours from the brand palette (css-theme-brand.md): new colour #eef5f0",
-    "source": "task #2041 (Audit)",
-    "goal": "",
-    "goal_words": "Admins see the Development tab's Ask chip drawn only in brand palette colours, so the design audit stops reporting #eef5f0 there",
-    "done_when": "brand-palette-2041-test passes; /admin/config/control?tab=development shows 'Development'",
-    "replaces": [
-     2041
-    ]
-   },
-   "goal": "Admins see the Development tab's Ask chip drawn only in brand palette colours, so the design audit stops reporting #eef5f0 there",
-   "done_when": "brand-palette-2041-test passes; /admin/config/control?tab=development shows 'Development'",
-   "scope": "app/admin/control-console.php",
-   "record": {
-    "kind": "decision",
-    "role": "project-manager",
-    "body": "PM plan (#2035): planned \u2014 opened from Audit #2041 (#2067 r2g: an Audit ticket's work goes on the Work ticket it opens); goal, Done when and scope written."
-   },
-   "n": 19236,
-   "at": "2026-12-18T03:36:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50218062262, plan 000)",
-   "id": 2041,
-   "withdraw": "its work goes on the Work ticket it opened, \"Replace the .wq-chip.ask background #EEF5F0 with the sage tint of #92BEA5 (css-theme-brand.md \u00a72-3)\" (#2067 r2g; replaced by it)",
-   "n": 19237,
-   "at": "2026-12-18T03:36:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50218062262, plan 000)",
-   "id": 2058,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): the audit flags #b45309, but decisions/0138-home-page.md:11 and design/css-shells-brief.md:28 set #B45309 as the brand icon colour (tv_icon(), module-cards.php .mc-ic) while the audit's PALETTE (tools/page-audit/design-rules.mjs:31) lacks it and no --tv-icon token is defined in :root. Open: add #b45309 to the palette (a Suggest a change to css-theme-brand.md / decision 0138, Tier 4 design executive) or recolour the icons to a palette colour (#C85A17). Needs that ruling before a plan.",
-    "role": ""
-   },
-   "n": 19238,
-   "at": "2026-12-18T03:36:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50218062262, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50218062262 plan 000 (#2041, #2058): done \u00b7 1 planned, 1 asked \u00b7 cost $0.21",
-    "role": ""
-   },
-   "n": 19239,
-   "at": "2026-12-18T03:36:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50218062262)",
-   "id": 742,
-   "stage": "building",
-   "n": 19240,
-   "at": "2026-12-18T03:36:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50218062262)",
-   "id": 742,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50218062262 delivers it now, group \"Queue chain test\", P3, team: builder, verifier; with #742. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19241,
-   "at": "2026-12-18T03:36:30Z"
-  },
-  {
    "session": "PM task call (737-261218033548)",
    "id": 737,
    "record": {
@@ -7256,7 +7184,18 @@
    },
    "n": 19920,
    "at": "2026-12-18T09:35:57Z"
+  },
+  {
+   "session": "PM task call (1381-261218092252)",
+   "id": 1381,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1381-261218092252: failed \u00b7 not yet observable: waits on the Lead scores alarm (joblate:sales_tick) staying clear for a day after release 775 went Live (08:32Z on 2026-12-18); sales_tick's hourly run is shown. (cost $0.15) (limit seven_day allowed_warning 77%, resets 2026-12-23T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50265612389",
+    "role": "PM task call"
+   },
+   "n": 19921,
+   "at": "2026-12-18T09:36:43Z"
   }
  ],
- "last_n": 19918
+ "last_n": 19921
 }
