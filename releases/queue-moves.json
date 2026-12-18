@@ -1,42 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50246999901)",
-   "id": 1053,
-   "stage": "building",
-   "n": 19656,
-   "at": "2026-12-18T07:22:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50246999901)",
-   "id": 1053,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50246999901 delivers it now, group \"scheduler late-job alarms\", P2, team: builder, tier4, verifier (Tier 4: CFO); with #1053, #1380. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19657,
-   "at": "2026-12-18T07:22:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50246999901)",
-   "id": 1380,
-   "stage": "building",
-   "n": 19658,
-   "at": "2026-12-18T07:22:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50246999901)",
-   "id": 1380,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50246999901 delivers it now, group \"scheduler late-job alarms\", P2, team: builder, tier4, verifier (Tier 4: CFO); with #1053, #1380. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19659,
-   "at": "2026-12-18T07:22:49Z"
-  },
-  {
    "session": "Builder (pm-run 50246999901, group 000)",
    "id": 1053,
    "release": "pay-got-1053.zip",
@@ -6470,7 +6434,39 @@
    },
    "n": 20267,
    "at": "2026-12-18T13:22:43Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50303831488, plan 000)",
+   "new": {
+    "gauge": "area:audit",
+    "what": "Replace white-on-#C85A17 text (99+ badge) with a pairing at 4.5:1 or better (css-theme-brand.md); live's badge uses --tv-btn-inv, so fix the staged build's change",
+    "why": "Opened from Audit #898 (at found) by the plan step: Release #505 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17:",
+    "source": "task #898 (Audit)",
+    "goal": "",
+    "goal_words": "Executives see /admin/config/thresholds and every admin page's nav badge pass the 4.5:1 text-contrast rule, so release #505's design calls can go live",
+    "done_when": "/admin/config/thresholds shows 'Thresholds & gates' with no white text on #c85a17 (4.26:1) in the before-and-after contrast check",
+    "replaces": [
+     898
+    ]
+   },
+   "goal": "Executives see /admin/config/thresholds and every admin page's nav badge pass the 4.5:1 text-contrast rule, so release #505's design calls can go live",
+   "done_when": "/admin/config/thresholds shows 'Thresholds & gates' with no white text on #c85a17 (4.26:1) in the before-and-after contrast check",
+   "scope": "app/ui/app-shell.php, app/ui/theme-tokens.php, app/admin/kit-css.php",
+   "record": {
+    "kind": "decision",
+    "role": "project-manager",
+    "body": "PM plan (#2035): planned \u2014 opened from Audit #898 (#2067 r2g: an Audit ticket's work goes on the Work ticket it opens); goal, Done when and scope written."
+   },
+   "n": 20268,
+   "at": "2026-12-18T13:23:22Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50303831488, plan 000)",
+   "id": 898,
+   "withdraw": "its work goes on the Work ticket it opened, \"Replace white-on-#C85A17 text (99+ badge) with a pairing at 4.5:1 or better (css-theme-brand.md); live's badge uses --tv-btn-inv, so fix the staged build's change\" (#2067 r2g; replaced by it)",
+   "n": 20269,
+   "at": "2026-12-18T13:23:22Z"
   }
  ],
- "last_n": 20265
+ "last_n": 20268
 }
