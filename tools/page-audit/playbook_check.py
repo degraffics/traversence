@@ -164,6 +164,9 @@ def check(pb, root=ROOT):
                 e('on_time_exceeded must be escalate (0184 §7)')
             dead_end(st, ids, e)
             ids.append(sid)
+        for stat in allow:  # a playbook with no step in a status stalls its tickets there
+            if not any(x.get('status') == stat for x in play.get('steps', [])):
+                errs.append('%s: no step in %s, so a ticket would stall there (every status has its task)' % (cat, stat))
         for (stat, p), tot in sorted(per_status.items()):
             if tot > allow[stat][p]:
                 errs.append('%s: steps in %s total %d for %s, over its allowance %d' % (cat, stat, tot, p, allow[stat][p]))

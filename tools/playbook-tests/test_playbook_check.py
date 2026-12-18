@@ -19,10 +19,10 @@ class T(unittest.TestCase):
     def test_shipped_playbook_passes_and_lists_gaps(self):
         errs, gaps, unchecked = pc.check(DOC)
         self.assertEqual(errs, [])
-        self.assertEqual(len(gaps), 5)
+        self.assertEqual(len([g for g in gaps if g.startswith('Issue ')]), 5)
         self.assertTrue(any('data-correction' in g.lower() for g in gaps))
         self.assertTrue(any('hub audit check' in g.lower() for g in gaps))
-        self.assertEqual(len(unchecked), 2)
+        self.assertEqual(len([u for u in unchecked if u.startswith('Issue ')]), 2)
 
     def test_no_tool_refused(self):
         self.assertTrue(any('no tool' in e for e in refused(lambda s: s[0].pop('tool'))))
@@ -89,6 +89,27 @@ class T(unittest.TestCase):
             self.assertTrue(any('reuse search as an input' in e for e in refused(m)))
             def n(s, i=i): s[i]['output']['fields'].remove(pc.REUSE_OUT)
             self.assertTrue(any('reuse[]' in e for e in refused(n)))
+
+    def test_every_category_has_a_playbook_with_every_status(self):
+        cats = ['Issue', 'Request', 'Question', 'Correction', 'Account', 'Billing', 'Report', 'Decision', 'Alert']  # 0184 §1
+        self.assertEqual([p['category'] for p in DOC['playbooks']], cats)
+        self.assertTrue(all(v == 'drafted' for v in DOC['categories'].values()))
+        for p in DOC['playbooks']:
+            self.assertEqual({s['status'] for s in p['steps']}, {'Diagnosing', 'Evaluating', 'Resolving', 'Verifying'}, p['category'])
+
+    def test_playbook_missing_a_status_refused(self):
+        d = copy.deepcopy(DOC)
+        d['playbooks'][1]['steps'] = [s for s in d['playbooks'][1]['steps'] if s['status'] != 'Evaluating']
+        self.assertTrue(any('no step in Evaluating' in e for e in pc.check(d)[0]))
+
+    def test_request_playbook_carries_direct_upload(self):
+        acts = [s['action'] for s in DOC['playbooks'][1]['steps']]
+        self.assertIn('direct-upload', acts)
+
+    def test_every_action_used_is_in_the_catalogue(self):
+        cat = {a['id'] for a in pc.load(os.path.join(ROOT, 'releases', 'support-queue-actions.json'))['actions']}
+        for p in DOC['playbooks']:
+            self.assertTrue({s['action'] for s in p['steps']} <= cat, p['category'])
 
     def test_hub_example_steps_are_present(self):
         ids = [s['id'] for s in DOC['playbooks'][0]['steps']]
