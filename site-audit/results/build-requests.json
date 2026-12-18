@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T00:52:42.394Z",
+ "at": "2026-12-18T01:00:42.025Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -224,14 +224,6 @@
    "tier": 3,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:37Z"
-  },
-  {
-   "id": 701,
-   "what": "Pages steady and readable: stylesheet built with the tailwindcss CLI, contrast and focus, layout shift fixed",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 702,
@@ -1842,7 +1834,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -4791,9 +4783,11 @@
    "tier": 3,
    "build_brief": "Lanes match G1/V12: it-manager is read-only (RETIRED_LANES already maps it to release-qa-lead), so no code sets it on a new ticket. TeamRoster.php::lane: audit tickets return release-qa-lead, not it-manager. SiteHealth.php: LANE const and laneFor fallback become release-qa-lead. TaskCall.php (reader-fault ticket, ~l.866): setLane release-qa-lead. Releases.php (before-and-after ticket, ~l.2030): UPDATE lane = 'release-qa-lead'. control-console.php: TV_WQ_LANE_AREA/lane label keep it-manager only to display old tickets; new lanes never offered. Test the apply session adds: tools/team-tests lane test that no new audit, site-health, reader-fault or before-after ticket gets it-manager, and RETIRED_LANES re-lanes old ones. Follow-ups, no site file: incidents #272, #276, #277, #278 closed with corrections recorded; the CEO brief's 0179 cite for in-tier data fixes (not found in app/lib; the Project Manager must locate the brief text or ticket it as a decision/doc change); 0180 appendix already marked superseded.",
    "done_when": "0180's 32-role appendix is marked superseded by G1 (V12; already so at decisions/0180 Appendix); queue lanes match G1 with it-manager read-only, so new tickets no longer land in its lane; incidents #272, #276, #277, #278 each closed with the correction recorded; the CEO's brief cites 0179 for in-tier data fixes.",
-   "session": "PM task call (696-261218004757)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 696-261218004757 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -4863,7 +4857,7 @@
    "tier": 3,
    "build_brief": "Part 1 of 0182 builds 4/5 (site side). app/data/rules.json (new): the rules as [id, words, source, kinds] seeded from TaskCall::RULES, plus 'check' (the test that enforces it, or '' = ticket needed). app/lib/TaskCall.php: rules(kind) reads rules.json (falls back to RULES if missing/invalid), scoped by kind; briefFrom uses it for section 3; new ruleGaps() lists rules with no check. app/lib/ReleaseWatch.php::onLive: on the Live event also run the delivery verify and the release-live claim return (what checkout.py release-live does), recorded on the ticket; failure recorded, no retry loop (0182 2.4). Tests (apply session adds): tools/pm-task/test_rules_json.py (rules.json schema, every RULES id present) and a task-call-test.php case for scoped briefs. Follow-ups, own releases: (a) tools-only: tools/page-audit/rules_gen.py generating rules.json from CLAUDE.md+decisions, and send.py reading it; (b) Tier 4 reviews as batch jobs (TeamRunner/BatchRun); (c) build 7: retire session manager, open items to tickets (handoffs/session-manager.md). Q: mirror files checked: TaskCall.php, ReleaseWatch.php, PmCommand.php.",
    "done_when": "rules.json is generated in the repo from CLAUDE.md and the decisions and read by send.py (and scoped into each Task Brief); delivery verify, release-live and Tier 4 reviews run on events or as batch jobs; the session manager is retired with its open items as tickets (0182 build 4, 5, 7; Settled 6).",
-   "session": "",
+   "session": "PM task call (699-261218010012)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4933,15 +4927,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "Replace the Play CDN with one built stylesheet (decisions/0135, 0098; prior plan research/ai-results/job19-decided-not-live/dnl-stylesheet-tailwind.md). New app/ui/site-css.php: tv_site_css_tag() prints one render-blocking <link> to /css/site.css with a content-hash ?v=, plus fixed font and width hints against layout shift. New website/css/site.css: built output (tailwindcss CLI v3 over the site's files, pinned like the CDN; the build config/script are tools files the apply session adds). app/ui/page-shell.php: drop the cdn script and inline tailwind.config (keep type tokens in the build), echo tv_site_css_tag(); add a visible :focus-visible ring and AA-contrast text colours. app/ui/auth-nav.php: remove the $loadTailwind CDN echo, use the tag. app/ui/csp.php and app/lib/StagingGate.php: remove cdn.tailwindcss.com from script-src. website/index.php, website/directory/classic.php, website/user/dashboard.php, website/listing/confirm-referral.php: swap the CDN script for the tag. app/lib/service-defs.php and app/lib/OutsideServices.php: retire the tailwind outside-service row. Test (added by apply session): tools/css-tests/stylesheet-test.php checks no cdn.tailwindcss.com in the site, every literal utility class is in the built CSS, tag has hash, contrast of core tokens >=4.5:1, focus ring present; a 1280/390 browser check on shared layout, directory, hub, login, /trip/ reads layout shift against the Thresholds setting (Tier 4 on #618). Follow-ups: app/lib/Preflight.php tailwind reach check (line 1156) removed in a later release (file cap); layout-shift Thresholds value decided on #618.",
    "done_when": "No page loads cdn.tailwindcss.com and one built stylesheet serves the site; contrast and focus pass on the core pages at 1280 and 390; layout shift on the shared layout, directory, hub, login and /trip/ is under a Thresholds setting (suggested for Tier 4 on #618).",
-   "session": "",
+   "session": "PM task call (701-261218005705)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4950,9 +4944,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11789,8 +11783,20 @@
    }
   ],
   "untyped": {
-   "count": 395,
+   "count": 397,
    "last_day": [
+    {
+     "record": 34988,
+     "ticket": 696,
+     "kind": "incident",
+     "words": "0182: PM task call (696-261218004757) · task #696 · 2026-12-18 00:57 UTC · its check failed or it gave no verdict: inci…"
+    },
+    {
+     "record": 34987,
+     "ticket": 696,
+     "kind": "outcome",
+     "words": "Task call 696-261218004757: failed · incidents #272/#276/#277/#278 closure and the CEO brief's 0179 cite are not shown;…"
+    },
     {
      "record": 34923,
      "ticket": 695,
@@ -11898,18 +11904,6 @@
      "ticket": 2144,
      "kind": "outcome",
      "words": "Task call 2144-261217231543: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
-    },
-    {
-     "record": 34493,
-     "ticket": 2067,
-     "kind": "outcome",
-     "words": "Task call 2067-261217230105: failed · not yet observable: waits on live runs and time (an Overdue record, the r5 'Live …"
-    },
-    {
-     "record": 34433,
-     "ticket": 2132,
-     "kind": "outcome",
-     "words": "Task call 2132-261217223951: done · /admin/config/control shows \"System Control Board\" at 1280 and 390, and control-row…"
     }
    ]
   },
@@ -11941,10 +11935,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17293,
+   "agent": 17304,
    "escalation": 239,
    "substitution": 554,
-   "person": 2765,
+   "person": 2778,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12055,10 +12049,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 125,
+    "agent": 136,
     "escalation": 5,
     "substitution": 0,
-    "person": 72,
+    "person": 85,
     "governance": 0
    }
   ],
@@ -12132,7 +12126,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 903,
+    "person": 910,
     "governance": 19
    },
    {
@@ -12169,10 +12163,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14450,
+    "agent": 14457,
     "escalation": 165,
     "substitution": 360,
-    "person": 1050,
+    "person": 1052,
     "governance": 105
    },
    {
@@ -12180,7 +12174,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 66,
-    "person": 334,
+    "person": 338,
     "governance": 24
    },
    {
@@ -12249,7 +12243,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 612,
+    "agent": 616,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13116,7 +13110,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 35,
+    "person": 42,
     "governance": 0
    },
    {
@@ -13131,10 +13125,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 79,
+    "agent": 86,
     "escalation": 5,
     "substitution": 0,
-    "person": 24,
+    "person": 26,
     "governance": 0
    },
    {
@@ -13143,7 +13137,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 12,
+    "person": 16,
     "governance": 0
    },
    {
@@ -13167,7 +13161,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 20,
+    "agent": 24,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13354,12 +13348,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 173,
+  "planning": 172,
   "briefs_being_completed": 4,
   "building": 4,
   "implementation": 2,
-  "confirmation": 73,
+  "confirmation": 74,
   "stuck": 42,
-  "done": 981
+  "done": 982
  }
 }
