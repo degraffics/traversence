@@ -8900,6 +8900,21 @@
    },
    "n": 19385,
    "at": "2026-12-18T04:36:58Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "The release check treats a page that was already slow before (30 s or more) and that the release doesn't load as slow before and after, not as a block",
+    "why": "The CEO's ask (2026-12-18 04:34 UTC, #2157). The builder's finding: it only helps a release whose sole link to the page is reach.py's name match (an admin-kit.js-only change). reach.py now names crawler-review for admin-kit.js, though the page never loads it (router.php alone does). A static include graph still counts pages behind conditional requires as loaded: crawler-review \u2192 ui/admin-crawler.p",
+    "source": "#2157 (CEO, 2026-12-18)",
+    "goal": "",
+    "type": "issue",
+    "words": "The CEO's ask (2026-12-18 04:34 UTC, #2157). The builder's finding: it only helps a release whose sole link to the page is reach.py's name match (an admin-kit.js-only change). reach.py now names crawler-review for admin-kit.js, though the page never loads it (router.php alone does). A static include graph still counts pages behind conditional requires as loaded: crawler-review \u2192 ui/admin-crawler.php \u2192 ui/section-rails.php (its AdminModules require runs only in the config workspace) \u2192 admin/tools.php. So #2110 r3 and #2157 stay blocked on a slow crawler-review either way. A started reach.py part ('loads': the pages that really include a changed file) is parked in the builder's stash on branch claude/ba-slow-page. Under the 12-16 ruling it doesn't unblock one of Jason's requests, so it waits for the PM's order.",
+    "refs": []
+   },
+   "n": 19386,
+   "at": "2026-12-18T04:37:01Z"
   }
  ],
  "last_n": 19385
