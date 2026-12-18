@@ -2,56 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2172,
-   "record": {
-    "kind": "release",
-    "body": "lost-verify-2172-2.zip sent through send.py (PR #2620, in main; zip check clean on bad0743, named test passes, claims taken). It's the same TaskCall.php as Jason's hand upload, which the 02:42 sync reverted for lack of a delivery record (conflicts/2026-12-18/app/lib/TaskCall.php.ftp), plus FAQ 0198. While the upload was live, #2090's verify 2090-261218022227 passed at 02:33, and the live Report at 02:48 lists #2090 under Done (closed Dec 18 02:33 UTC).",
-    "role": "CEO"
-   },
-   "n": 19144,
-   "at": "2026-12-18T02:52:36Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery",
-    "why": "Jason hand-uploaded lost-verify-2172.zip (app/lib/TaskCall.php) at ~02:13 UTC on 2026-12-18 at the CEO's direction. It had no delivery record, so the 02:42 sync put the mirror's copy back (SYNC_HOME=git) and filed his file under conflicts/2026-12-18/app/lib/TaskCall.php.ftp, with no warning to him. It had already let #2090 reach Done at 02:33.",
-    "source": "Senior CEO, 2026-12-18 ~02:47 UTC; #2172 moves 19025 and the 02:42 sync",
-    "goal": "Live harm: a fix the Founder uploads by hand is silently undone, with no word to him",
-    "goal_words": "Live harm: a fix the Founder uploads by hand is silently undone, with no word to him",
-    "level": "urgent",
-    "type": "issue",
-    "words": "ADR check: already set. R10 says every build goes through git (send.py, delivery log), and the sync byte-checks. A hand upload falls outside that, and the sync handles it by reverting it. Nothing sets that the person is told, so this is a gap under R26 (never a dead end) and R23 (each action confirmed by a real check). Suggested Done when: a hand-uploaded file that differs from the mirror with no delivery record opens a Pulse case or notice to the Founder naming the file and the conflicts/ copy, before or at the revert; named test.",
-    "refs": []
-   },
-   "n": 19145,
-   "at": "2026-12-18T02:52:38Z"
-  },
-  {
-   "session": "PM task call (726-261218024631)",
-   "id": 726,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 726-261218024631: done \u00b7 fail-closed on DB error, locked parallel asks and owner-wide business cover are all in the live mirror's AiCredits.php. I ran no tests, and I couldn't confirm the CFO's sign-off on co-owner cover. (cost $0.14) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50212013394",
-    "role": "PM task call"
-   },
-   "n": 19146,
-   "at": "2026-12-18T02:52:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50212212488)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50212212488 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50212212488",
-    "role": ""
-   },
-   "n": 19147,
-   "at": "2026-12-18T02:52:47Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
    "id": 2035,
    "record": {
     "kind": "incident",
@@ -7169,7 +7119,18 @@
    },
    "n": 19820,
    "at": "2026-12-18T08:52:21Z"
+  },
+  {
+   "session": "PM task call (2110-261218084727)",
+   "id": 2110,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2110-261218084727 \u00b7 verify: pass, 2 page(s) read at 1280 and 390, every quoted word on them (4 checks) (run: https://github.com/degraffics/traversence/actions/runs/50260273433). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 19821,
+   "at": "2026-12-18T08:53:13Z"
   }
  ],
- "last_n": 19820
+ "last_n": 19821
 }
