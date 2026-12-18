@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T16:23:44.590Z",
+ "at": "2026-12-18T16:28:04.258Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -11338,11 +11338,11 @@
    "owner": "system · Project Manager",
    "release": "direct-upload-fallback-2261-r2.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "Founder at 1280 and 390: the ticket number is a link not an input, Before you send folds to one line when every prerequisite passes, a failing one is named with its way forward, the send cards sit side by side at 1280 and stacked at 390, no sideways scroll (tools/support-step3-tests/page.mjs passes); a file held by another ticket names that ticket and who and is refused on the server with no claim written, the package and manual ways apply, the ticket moves to Confirmation and one linked ticket opens citing the reason, the status line says Next and never Success (tools/support-step3-tests/gate.php passes); every state renders with the real classes (tools/support-step3-tests/page.php passes); /admin/config/directupload as the Test Executive says 'Only the Founder, signed in with their own staff login' with every control disabled",
-   "session": "",
+   "session": "PM task call (2261-261218162342)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11351,13 +11351,7 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2261 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
@@ -11398,41 +11392,35 @@
    "late": false
   },
   {
-   "id": 2264,
-   "at_utc": "2026-12-18T16:14:43Z",
-   "gauge": "area:alarms",
+   "id": 2266,
+   "at_utc": "2026-12-18T16:27:33Z",
+   "gauge": "area:records",
    "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "item": "ReleaseWatch::markDelivery never marks a delivery live when it carries a migration",
+   "what": "ReleaseWatch::markDelivery never marks a delivery live when it carries a migration",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 16:10 UTC: a change on #2263: a start record) ended and the same work waits, unchanged: #2258, #2260, #2261. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Es",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "why": "markDelivery returns early on any file whose mirrorPath is '' (app/migrations/*), so every release that carries a migration stays pending in deliveries/ until the next site audit (hours); seen on #787 (support-step5-r1.json), while #788 (no migration) was marked at once. Evidence: ReleaseWatch.php markDelivery 'if (self::mirrorPath($p) === \"\") return;'; deliveries.py verify treats a migration as l",
+   "source": "support queue step 5 r1, #787",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "done_when": "tools/release-gate-tests/markdelivery-migration.php passes: a delivery of two mirrored files and one app/migrations file, byte-matching the sync, is written live:true on all three with status live; a delivery with a mirrored file that does not match stays pending; a delivery of migrations only is not marked; the Release test with no migration still marks as before (stage: Build test)",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "release-qa-lead",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2264 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -11992,10 +11980,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20011,
+   "agent": 20015,
    "escalation": 241,
-   "substitution": 596,
-   "person": 3764,
+   "substitution": 597,
+   "person": 3765,
    "governance": 205
   },
   "agent_share": 0.96,
@@ -12106,10 +12094,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2843,
+    "agent": 2847,
     "escalation": 7,
-    "substitution": 42,
-    "person": 1071,
+    "substitution": 43,
+    "person": 1072,
     "governance": 10
    }
   ],
@@ -12212,10 +12200,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16657,
+    "agent": 16658,
     "escalation": 167,
-    "substitution": 386,
-    "person": 1288,
+    "substitution": 387,
+    "person": 1289,
     "governance": 110
    },
    {
@@ -12300,7 +12288,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 852,
+    "agent": 855,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13227,10 +13215,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 2286,
+    "agent": 2287,
     "escalation": 7,
-    "substitution": 26,
-    "person": 262,
+    "substitution": 27,
+    "person": 263,
     "governance": 5
    },
    {
@@ -13299,7 +13287,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 260,
+    "agent": 263,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13316,6 +13304,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2261,
+    "at_utc": "2026-12-18T16:27:27Z",
+    "who": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2261,
     "at_utc": "2026-12-18T16:20:06Z",
@@ -13483,13 +13478,6 @@
     "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
     "step": "answer",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2157,
-    "at_utc": "2026-12-18T05:15:51Z",
-    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "answer",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
@@ -13501,6 +13489,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 44,
-  "done": 1003
+  "done": 1005
  }
 }
