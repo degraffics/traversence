@@ -6,6 +6,8 @@ staging sees it, a release package that has any of:
   removals          a file removal (release.json "removes" naming a path) with no "prior_ruling" citing the ADR it carries out (R3)
   missing tests     no "tests" named (and no "no_tests_reason"), or a named test that isn't in the working tree
   missing evidence  no "evidence" (what was run or read, and what it showed)
+  runtime paths     code in the zip that reads, at run time, a path live doesn't keep (app/migrations/, handoffs/, tools/, design/): the
+                    blank Support page of releases #789-#791 read its table's SQL from app/migrations/ (ticket #2271)
   stale base        the note doesn't say "built on Sync: <time>", or a sync newer than it changed a file this zip carries (or can't be shown not to)
 
 Each refusal states its reason and what fixes it; `problems()` returns them all so one send names every cause. Pure: no network, the
@@ -114,6 +116,36 @@ def stale_base(note, names, mirror, log=sync_log):
     return []
 
 
-def problems(plan, names, note, mirror, tree_tests, log=sync_log):
-    """Every reason the door refuses this package: [] when it may go on. `names`: the zip's files except release.json, as site paths."""
-    return out_of_scope(plan, names) + removals(plan) + missing_tests(plan, tree_tests) + evidence(plan) + stale_base(note, names, mirror, log)
+CODE_EXT = ('.php', '.js', '.mjs', '.cjs', '.py')
+# a quoted path that starts at a folder live doesn't keep: "app/migrations/...", "/migrations/...", "../handoffs/...", "tools/...", "design/..."
+# (not "ui/design/" or "website/design/": those start elsewhere and are kept)
+NOT_KEPT_PATH = re.compile(r"""['"](?:(?:/|(?:\.\./)+|app/)?(?:migrations|handoffs|tools|design)/)|\bapp/migrations\b|__DIR__\s*\.\s*['"](?:/\.\.)*/(?:migrations|handoffs|tools|design)(?:/|['"])""")
+FS_READ = re.compile(r'\b(?:file_get_contents|file_put_contents|glob|scandir|is_dir|is_file|file_exists|require(?:_once)?|include(?:_once)?|fopen|opendir|readfile|file|DirectoryIterator|RecursiveDirectoryIterator|filemtime|realpath|readFileSync|readdirSync|existsSync|open|listdir|walk)\s*\(|\bnew\s+(?:Recursive)?DirectoryIterator\b|\b(?:require|include)(?:_once)?\s+[\'"_]')
+STRING_TEST = re.compile(r'\b(?:str_starts_with|str_contains|str_ends_with|strpos|strncmp|preg_match|startsWith|includes|in_array)\s*\([^()]*\)')   # a compare on a path is no read
+LINE_COMMENT = re.compile(r'^\s*(?://|#|\*|/\*)')
+
+
+def runtime_reads(plan, contents):
+    """Code in the zip that reads, at run time, a path live doesn't keep. `contents`: {site path: text} of the zip's files. A line counts when it
+    names such a path in quotes and does a file read on it (a string compare, a comment or a URL doesn't). release.json "runtime_paths_ok"
+    lists zip paths a release may carry anyway (the migration runner itself, which reads app/migrations/ at release time, when it is there)."""
+    ok = {str(x) for x in (plan.get('runtime_paths_ok') or [])}
+    bad = []
+    for path, text in sorted((contents or {}).items()):
+        if path in ok or path.startswith('app/migrations/') or not path.endswith(CODE_EXT):
+            continue
+        for i, line in enumerate(str(text).splitlines(), 1):
+            if LINE_COMMENT.match(line) or not NOT_KEPT_PATH.search(STRING_TEST.sub('', line)) or not FS_READ.search(line) or re.search(r'https?://|href=|src=', line):
+                continue
+            bad.append('%s line %d' % (path, i))
+            break
+    if bad:
+        return ['runtime paths: %s read%s, at run time, a path live doesn\'t keep (app/migrations/, handoffs/, tools/, design/: live runs migrations at release and keeps none of them, and never the repo\'s folders). Make the code self-contained (a table created by code live keeps, data in app/data/); a file the migration runner legitimately reads goes in release.json "runtime_paths_ok"'
+                % (', '.join(bad[:4]) + (' and %d more' % (len(bad) - 4) if len(bad) > 4 else ''), 's' if len(bad) == 1 else '')]
+    return []
+
+
+def problems(plan, names, note, mirror, tree_tests, log=sync_log, contents=None):
+    """Every reason the door refuses this package: [] when it may go on. `names`: the zip's files except release.json, as site paths.
+    `contents`: {site path: text} for the runtime-path lint (send.py passes the zip's code)."""
+    return out_of_scope(plan, names) + removals(plan) + missing_tests(plan, tree_tests) + evidence(plan) + runtime_reads(plan, contents) + stale_base(note, names, mirror, log)

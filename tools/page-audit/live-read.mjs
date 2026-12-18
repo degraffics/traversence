@@ -72,6 +72,10 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // schema (#2067, the CEO's ask on r4: #47's m1/m1b couldn't run on an empty test database): only the live tables' structure (no rows),
   // config/verify_schema as verify's SCHEMA=1 reads it, for pm-run's deliver job's test database; one admin page to be signed in
   schema: () => ['/admin/config/control'],
+  // support (ticket #2271, the blank Support page of releases #789-#791): the Support queue as the test Executive reads it, the list and one ticket
+  // (the number in the order/run field; with none, the first ticket the list links to), at 1280 and 390, each page's HTML kept with its text and picture;
+  // a page with next to no text is an error, never a pass (a blank page answers 200)
+  support: () => ['/admin/backoffice/support', ...(/^\d{1,9}$/.test(ID) ? [`/admin/backoffice/support/${ID}`] : [])],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
@@ -119,6 +123,15 @@ try {
       if (READ === 'verify') read.text += '\n\n--- buttons and links by name ---\n' + read.controls.join('\n') + '\n';
       writeFileSync(`${OUT}/${name}.json`, JSON.stringify({ path, width: w, status: res.status(), refused_writes: refused, ...read }, null, 1));
       writeFileSync(`${OUT}/${name}.txt`, read.text);
+      if (READ === 'support') {
+        writeFileSync(`${OUT}/${name}.html`, await p.content());
+        if (!ID && path === '/admin/backoffice/support' && !paths.some((x) => x !== path)) {   // no ticket named: the first one the list links to
+          const first = (read.links || []).map((l) => l[1]).find((h) => /^\/admin\/backoffice\/support\/\d+/.test(h));
+          if (first) paths.push(first.replace(/[?#].*$/, ''));
+          else console.log('support: the list links to no ticket, so only the list is read');
+        }
+        if (read.text.trim().length < 150) fail(`${path} at ${w}px shows next to nothing (${read.text.trim().length} characters): a blank page, not a pass.`);
+      }
       try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch (e) { console.log(`${w}px ${path}: no screenshot (${String(e.message || e).slice(0, 80)}); its text is kept`); }   // a long JSON page can't be shot whole (#153's check, 2026-12-02)
       const line = `${w}px ${path}: HTTP ${res.status()}, landed on ${read.url}, ${read.text.length} characters, ${read.links.length} admin links, no sideways scroll: ${read.wide}, writes refused: ${refused}`;
       summary.push(line); console.log(line);

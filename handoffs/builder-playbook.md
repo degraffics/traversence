@@ -128,6 +128,11 @@ Each one comes from a request Jason had to send. Build to them, and the session 
 - **A release that advances a queued item says so in the queue** (Jason, 2026-11-20). In the same PR, add a **Progress:**
   line to that item in `handoffs/session-manager.md`'s working queue: what's now live or decided, with its source.
   Picking up a queued item starts from its Progress lines.
+- **Gate tooling: code checks each phase, not a session** (Jason, 2026-12-18, ticket #2271; decisions/0184 §3's note). A page or endpoint release names its integration map in `release.json` (`"map": "handoffs/<ticket>-map.json"`; `python3 tools/page-audit/map_check.py --template`); `send.py` refuses without it.
+  - **Map check** (`map_check.py`): every path step, data item and reuse item exists on live or in the zip; every new item is in the zip; a table whose only CREATE is in a migration is a No-go (live keeps no `app/migrations/`); every done_when names a tool in `check-tools.json`.
+  - **Lay-over** (`layover.py`): the test tree is the live mirror plus the zip only, never `app/migrations/`, `handoffs/`, `tools/` or `design/`; `send.py` runs a map-named release's named tests on it.
+  - **Runtime-path lint** (`package_gate.runtime_reads`): the door refuses zip code that reads, at run time, `app/migrations/`, `handoffs/`, `tools/` or `design/` (`"runtime_paths_ok"` lists the rare exception).
+  - **Support live read** (`live-read.yml` `support`, started by `support-live-read.yml` on a delivery's Live push): the test Executive reads the Support list and one ticket at 1280 and 390; a blank page is an error, not a pass.
 - **A build that fails on staging is yours to clear, not Jason's** (Jason, 2026-11-18: "having to require me to remove
   bad releases is not helpful. Since you create them, you need a way to deal with issues"). It withdraws itself (the
   site, since release releases-self-withdraw). Watch its record in `deliveries/releases/` after the merge. On

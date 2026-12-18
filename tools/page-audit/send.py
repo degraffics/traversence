@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
 import rules_gen  # noqa: E402
 import package_gate  # noqa: E402
+import map_check  # noqa: E402
 import ticket as ticket_rule  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -139,6 +140,28 @@ def ticket_done_when(ticket):
     return ''
 
 
+def needs_map(files):
+    """A release that changes a page or an endpoint names its integration map (ticket #2271; decisions/0184 §3's note): the admin's and
+    UI's parts, trvgo's pages and any website/ PHP (pages and endpoints alike)."""
+    return [n for n in files if n != 'release.json' and (n.startswith(('app/admin/', 'app/ui/', 'trvgo/')) or (n.startswith('website/') and n.endswith('.php')))]
+
+
+def map_problems(plan, files, zpath, mirror):
+    """[] when the map is named (or not needed) and Go; else the reasons. The map is handoffs/<ticket>-map.json in this working tree."""
+    named = str(plan.get('map') or '').strip()
+    pages = needs_map(files)
+    if not named:
+        if pages:
+            return ['no integration map: this release changes %s, so release.json must name its "map" (handoffs/<ticket>-map.json, the fixed template: python3 tools/page-audit/map_check.py --template; decisions/0184 §3\'s note)'
+                    % ', '.join(pages[:3]) + (' and %d more' % (len(pages) - 3) if len(pages) > 3 else '')]
+        return []
+    f = os.path.normpath(os.path.join(DOCS, named))
+    if not f.startswith(DOCS + os.sep) or not os.path.isfile(f):
+        return ['release.json\'s "map" is %s, which isn\'t a file in this working tree (handoffs/<ticket>-map.json)' % named]
+    go, res = map_check.check(f, mirror, zpath, DOCS)
+    return [] if go else ['the integration map %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in res if not ok)[:900]]
+
+
 def tree_tests(docs):
     """The test files under tools/*-tests/ in the working tree, as repo paths (#2067 r2i)."""
     out = set()
@@ -196,7 +219,7 @@ def guard(a, name, plan, z):
     if named and not os.path.isdir(os.path.join(a.mirror, 'sync-app', 'lib')):
         print('Named tests not run here: the mirror has no sync-app/lib (the staging look runs them).')
     elif named:
-        ran = donewhen.run_tests(named, a.mirror, z.filename, docs=DOCS)
+        ran = donewhen.run_tests(named, a.mirror, z.filename, docs=DOCS, strict_lay=bool(plan.get('map')))
         for r in ran:
             print('Named test %s: %s' % (r['test'], 'passes' if r['ok'] else ('could not run here (%s): the staging look runs it' % r['why'] if r['ok'] is None else 'FAILS: ' + r['why'])))
         bad = [r for r in ran if r['ok'] is False]
@@ -376,7 +399,9 @@ def main():
                      'into releases that each fit, the later ones naming what comes next in release.json\'s "more".' % (len(files), MAX_FILES))
         # the package check at the door (the support queue, step 3, 2026-12-18): out of scope, removals, missing tests, missing evidence, a stale
         # base: each refused here, before anything is claimed or staged, with its reason (package_gate.py; test_package_gate.py)
-        door = package_gate.problems(plan, [n for n in files if n != 'release.json'], a.note, a.mirror, tree_tests(DOCS))
+        contents = {n: z.read(n).decode('utf-8', 'replace') for n in files if n != 'release.json' and n.endswith(package_gate.CODE_EXT)}
+        door = package_gate.problems(plan, [n for n in files if n != 'release.json'], a.note, a.mirror, tree_tests(DOCS), contents=contents)
+        door += map_problems(plan, files, a.zip, a.mirror)
         if door:
             sys.exit('Refused at the door (nothing was claimed, nothing sent), %d reason%s:\n - ' % (len(door), '' if len(door) == 1 else 's') + '\n - '.join(door))
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
