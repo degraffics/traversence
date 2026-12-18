@@ -4,17 +4,6 @@
    "session": "PM task call (2126-261217192052)",
    "id": 2126,
    "record": {
-    "kind": "start",
-    "body": "answering #33033",
-    "role": "PM task call"
-   },
-   "n": 17841,
-   "at": "2026-12-17T19:21:55Z"
-  },
-  {
-   "session": "PM task call (2126-261217192052)",
-   "id": 2126,
-   "record": {
     "kind": "decision",
     "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 note of 2026-12-17 (stages A-D in order; 'no later stage starts while an earlier one is open'; B = the catcher, #2125 with browser error reporting #2109, C = intake routes). So #2126 stays not started until #2125 is closed. #2125 is closed only when its remainder is done: wiring js/tv-error-report.js into app/ui/header.php and app/ui/page-shell.php is part of the browser-reporting item of stage B, so it stays on #2125 (its scope widened to those two files, a Tier 2 scope call; nothing new is decided), then Live and the #2109 NOBODY re-run. The PM moves #2125 on evidence; #2126 starts after. R5 link: already set by Jason 2026-12-10, #628 move 1990 (3).",
     "role": "PM task call"
@@ -11848,7 +11837,24 @@
    "expedite": "Jason, 2026-12-18 ~00:57 UTC in the CEO session: '0 done is driving me crazy!'; with his 2026-12-17 ~12:20 direction on #2035 that no ticket sits unattended. Expedited by the CEO within its authority (senior CEO, 01:21 UTC): the verify bottleneck keeps hi",
    "n": 18949,
    "at": "2026-12-18T01:21:54Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
+    "why": "#2090 has had an independent 'Verify: pass' since 22:31 UTC (move 18521), but the PM verify 2090-261217211334 was usage-stopped at 21:23 and never re-dispatched. The Report at 00:56 shows 0 verified Done since midnight, with 68 at Confirmation and 62 past expected time.",
+    "source": "CEO session_01CXLi5mM77PWuhiT35XmXdo; the Report at 00:56 UTC; #2090 move 18914",
+    "goal": "Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running",
+    "goal_words": "Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running",
+    "level": "critical",
+    "type": "issue",
+    "words": "ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so it's its own ticket. Evidence: #2090 moves 18414 (usage-stopped), 18521 (independent pass), 18914 (CEO's ask). Done when: a usage-stopped or cancelled verify is re-dispatched on the next capacity event, shown on #2090 reaching a PM verdict, plus a named test; and a count of Confirmation tickets with complete evidence but no running verify, which reads 0.",
+    "refs": []
+   },
+   "n": 18950,
+   "at": "2026-12-18T01:21:56Z"
   }
  ],
- "last_n": 18948
+ "last_n": 18950
 }
