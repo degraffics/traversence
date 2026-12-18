@@ -1,102 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50215239242, plan 000)",
-   "id": 2027,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50215239242 plans its scope and Done when (with #2027, #2129, #2130); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19185,
-   "at": "2026-12-18T03:14:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50215239242, plan 000)",
-   "id": 2129,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50215239242 plans its scope and Done when (with #2027, #2129, #2130); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19186,
-   "at": "2026-12-18T03:14:15Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50215239242, plan 000)",
-   "id": 2130,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50215239242 plans its scope and Done when (with #2027, #2129, #2130); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19187,
-   "at": "2026-12-18T03:14:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50215239242)",
-   "id": 733,
-   "stage": "building",
-   "n": 19188,
-   "at": "2026-12-18T03:14:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50215239242)",
-   "id": 733,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50215239242 delivers it now, group \"signin-withdrawn-releases\", P2, team: builder, tier4, verifier (Tier 4: CTO); with #733. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19189,
-   "at": "2026-12-18T03:14:43Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ for #710",
-    "role": "PM task call"
-   },
-   "n": 19190,
-   "at": "2026-12-18T03:15:18Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "result",
-    "body": "Live: release #749 live 2026-12-18 03:07:50Z, byte-checked (live-read/ticket.json). Mirror has isNew/entered (sync-app/admin/control-console.php:1972,1975,2086), New chip and 'Sort by newest entered' control (sync-storage/js/admin-control.js:752,780,782). Not shown: the rendered Work queue at 1280/390 (live-read/verify-control-*.txt has no queue rows or 'newest'; donewhen.json names no page; verifier.json has no reads) and the 'within a minute' timing; tools/queue-table-tests/entered_test not present in the repo.",
-    "role": "PM task call"
-   },
-   "n": 19191,
-   "at": "2026-12-18T03:15:33Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "end",
-    "body": "verify ended unread: code live, rendering not read",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19192,
-   "at": "2026-12-18T03:15:35Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM watch, 03:15 UTC. (1) The plan slot is moving, not stuck: it planned #1323, #1510, #1579, #2027, #2129 and #2130 since 02:55. (2) But the expedited tickets #2162 (since 00:15), #2160 (since 01:22) and #2174 (since 01:47) are still at Planning, unplanned, while delivery took P2/P3 (#710, #732, #733). Blueprint Step 3's order is expedited, live harm, priority, due, oldest. The CEO's Tier 4 direction: the plan step takes expedited and Critical tickets first; #2162, #2160 and #2174 are next. (3) #2172 is live as release #748, byte-checked on sync 55334a2, so lost verifies now restart. (4) #2110 r3 was sent again as release #750 on the CEO's escalation answer (move 19164). (5) PM questions went unanswered for over an hour (#2110 move 18942, #2090 move 18914); this goes into the PM-stall alarm ticket's scope.",
-    "role": "CEO"
-   },
-   "n": 19193,
-   "at": "2026-12-18T03:15:39Z"
-  },
-  {
    "session": "Builder (pm-run 50215239242, group 000)",
    "id": 733,
    "record": {
@@ -7347,7 +7251,18 @@
    },
    "n": 19879,
    "at": "2026-12-18T09:14:08Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50263898892)",
+   "id": 2084,
+   "record": {
+    "kind": "answer",
+    "body": "PM delivery (#2035) answer: its release was refused at landing, never sent to staging: the branch claude/rail-2083-phone-rail it names rail-badge-contrast-test (\u2026, so pm-run 50263898892 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
+    "role": "project-manager"
+   },
+   "n": 19880,
+   "at": "2026-12-18T09:15:40Z"
   }
  ],
- "last_n": 19875
+ "last_n": 19880
 }
