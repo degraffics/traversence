@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 36), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 39), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
 
 # A ticket, start to finish
 
@@ -43,8 +43,8 @@ Every request becomes a support-queue ticket and moves through set statuses to C
 ## 5. Verifying
 
 - **What happens:** a fixed code procedure checks each Done-when item on live, by its page, account, element and expected value. An environment pre-check runs first.
-- **Result:** each item is Go with its evidence, or No-go naming the item and why. Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. (The earlier "10 tickets" proof is dropped.) "Couldn't check" (the environment) escalates; it doesn't fail the ticket.
-- **Who:** the procedure. The builder never verifies its own work. *[Replaced 2026-12-18: "Until it has passed 10 tickets correctly, Jason or a session running the same procedure confirms."]*
+- **Result:** each item is Go with its evidence, or No-go naming the item and why. "Couldn't check" (the environment) escalates; it doesn't fail the ticket.
+- **Who:** the procedure, which reports a confirmed result as standard: Go or No-go with its evidence. A result without evidence is never a Go. The builder never verifies its own work. *[Replaced 2026-12-18: "Until it has passed 10 tickets correctly, Jason or a session running the same procedure confirms."]*
 - **Go:** Resolved. **No-go:** back to Resolving, with the failed item named.
 
 ## 6. Resolved
