@@ -19,3 +19,9 @@ Built on Sync: 2026-12-18 12:16 UTC. Zip: `handoffs/support-step3-release-path.z
 - Test closures that capture by value (`fn`) hide state changes in PHP; use `function () use (&$x)` in seams.
 - The look's access and held-name checks were browser checks; their site-side stand-ins are structural (guard counts, held-name hashes). They are stricter on a refactor that moves a guard into a helper: such a release is withdrawn and resent, never published.
 - "Couldn't check" leaves a release staged and unjudged with no automatic re-run: it relies on Try staging again and ReleaseWatch's stuck ticket (now said on the release's own ticket). A tick that retries it is a follow-up.
+
+## r2 (the direct upload page)
+- Plan and mockup: `handoffs/support-step3-r2-plan.md`, `design/support-step3-r2-direct-upload.html` (fixes approved by the Senior CEO). Jason's ruling, 2026-12-18: "uneccessary. I am logged in and this gate is not needed." removed the emailed code from r1's library and endpoint. The zip check blocked that removal; sent with `--drops PURPOSE,begin,context` after the Prior Ruling Check (Senior CEO, Tier 4) recorded on #2258, queue move 20398. `releases/inbox/support-step3-r2.zip`; tests `tools/support-step3-tests/` (page.php 16, page.mjs 20 in Chromium at 1280 and 390, gate.php 72).
+- Follow-up ticket (Senior CEO): `Releases::pages()` falls back to `/` and `/faq.php` for API-only releases, so one transient timeout there pauses an unrelated release (release #784 paused at 15:20:29). Not in r2.
+- What the system learned: a gate that asks for a person's check is right to refuse a session recording that check in the checker's name; the checker records it. The lib's code removal also cost three round trips because r1 added a gate nobody ruled on: build only what is set.
+- Not built: a Permissions row for `releases.direct_upload` (default founder), `ReleaseEnv::slots()` use, a tick that retries a "couldn't check" release.

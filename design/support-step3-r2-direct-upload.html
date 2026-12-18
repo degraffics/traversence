@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: System Configuration → Direct upload (support queue step 3, r2)</title>
+<style>
+:root{--line:#d9dde3;--ink:#1c2430;--mut:#5b6674;--bg:#f5f6f8;--card:#fff;--warn:#fff4e0;--warnline:#e3a64a;--btn:#1f5fbf;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:12px 0}
+@media (max-width:767px){.wrap{padding:8px 0}.tv-bleed{margin-left:3px;margin-right:3px;border-radius:.5rem}h1,.note{margin-left:.5rem;margin-right:.5rem}}
+.ak-card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem;margin:0 0 .75rem}
+@media (max-width:767px){.ak-card{margin:0 3px .75rem;border-radius:.5rem}}
+h1{font-size:1.25rem;margin:.2rem 1rem .6rem}h3{margin:0 0 .3rem}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:.5rem;padding:.6rem .8rem;font-size:.92rem}
+label{display:block;font-weight:600;margin:.7rem 0 .2rem}input,textarea{width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.4rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}.row>*{flex:1 1 12rem}
+button{font:inherit;padding:.55rem .9rem;border-radius:.4rem;border:1px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--btn)}button[disabled]{opacity:.45;cursor:not-allowed}
+.state{font-size:.88rem;color:var(--mut);margin:.3rem 0 0}.state b{color:var(--ink)}
+.log{list-style:none;margin:.3rem 0 0;padding:0}.log li{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem 0;border-top:1px solid var(--line)}
+.log .t{flex:1;min-width:0}.log small{color:var(--mut);display:block}
+.ic{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;padding:0;display:grid;place-items:center;color:var(--bad)}
+.note{font-size:.8rem;color:var(--mut);margin:.5rem 1rem}
+</style></head><body><div class="wrap">
+<h1>Direct upload</h1>
+<div class="ak-card tv-bleed" id="du-form">
+ <h3>Send files straight to the live site</h3>
+ <div class="warn"><b>Goes live now, without staging. Verifying runs afterwards.</b> The sync keeps the files (logged as a delivery), and the ticket records who, why and which files. Still refused: migrations, dropped files, secrets, <code>bootstrap-super-admin.php</code>, anything outside <code>app/</code>, <code>website/</code>, <code>trvgo/</code>.</div>
+ <div class="row"><div><label for="du-t">Ticket</label><input id="du-t" inputmode="numeric" placeholder="e.g. 2171" value="2171"></div>
+ <div><label for="du-z">Zip of site files</label><button class="alt" type="button" id="du-z" style="width:100%">Choose zip…</button></div></div>
+ <label for="du-r">Why (a sentence; kept on the ticket)</label><textarea id="du-r" rows="2" data-spell>The sync reverted a hand upload of TaskCall.php at 02:42 UTC.</textarea>
+ <div class="row"><div><label for="du-c">Code (emailed to you, 10 minutes)</label><input id="du-c" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digits"></div>
+ <div><button class="alt" type="button" data-du="code" style="width:100%">Email me the code</button></div></div>
+ <p class="state" data-tv-status><b>Step 1 of 3.</b> Email the code, then add the zip. The button below wakes when the ticket, zip, reason and code are in.</p>
+ <button type="button" data-du="submit" disabled title="Needs the zip and the code">Put it on the live site</button>
+ <p class="note">Anyone else sees this page with every button greyed and the reason: "Only Jason (the Founder), signed in on the Founder's own staff login".</p>
+</div>
+<div class="ak-card tv-bleed" id="du-log"><h3>Direct uploads</h3>
+ <ul class="log">
+  <li><div class="t"><b>direct-20261218-151500-a1b2</b> · ticket <a href="#">#2171</a> · 2 files<small><time datetime="2026-12-18T15:15:00Z" data-tv-time>Dec 18, 3:15 PM UTC</time> · The sync reverted a hand upload of TaskCall.php · app/lib/TaskCall.php, app/lib/NewThing.php</small></div>
+   <button class="ic" type="button" title="Undo: put the previous copies back" aria-label="Undo direct-20261218-151500-a1b2">↶</button></li>
+  <li><div class="t"><b>direct-20261217-224000-c3d4</b> · ticket <a href="#">#2125</a> · 1 file<small>Undone <time datetime="2026-12-17T23:02:00Z" data-tv-time>Dec 17, 11:02 PM UTC</time> · previous copy is back and logged as a delivery</small></div></li>
+ </ul>
+ <p class="state">Undo asks once, in the page (no browser dialog), puts the previous copies back, removes files that were new and logs that as a delivery too.</p>
+</div>
+<p class="note">Mockup only. Icons here are text stand-ins; the build uses the brand's flat SVG set (R17). Checked at 1280 and 390 in the build.</p>
+</div><script>
+/* the site's TvTime.fmt, stood in for here: each time shows where the viewer is, labelled with the zone (R27) */
+document.querySelectorAll('time[data-tv-time]').forEach(function(t){var d=new Date(t.getAttribute('datetime'));if(isNaN(d))return;
+t.textContent=d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});t.title=d.toISOString();});
+</script></body></html>
