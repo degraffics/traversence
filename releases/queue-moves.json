@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50284790504)",
-   "id": 1053,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50284790504 delivers it now, group \"scheduler late-job alarms\", P2, team: builder, tier4, verifier (Tier 4: CFO); with #1053. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 20117,
-   "at": "2026-12-18T11:25:45Z"
-  },
-  {
    "session": "Builder (pm-run 50284790504, group 000)",
    "id": 1053,
    "release": "pay-got-1053-2.zip",
@@ -4318,7 +4307,18 @@
    },
    "n": 20516,
    "at": "2026-12-18T20:11:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Founder direction, 20:11 UTC, with a phone screenshot of the Support queue list: 'Not moving tickets along. Status should always be current for ticket activity.' Seen: TRV-20261218-00002 (Direct upload page) and 00003 (Support queue step 5, the ticket under active build all evening, releases #797\u2013#806) both show Escalated (paused badge), due 12/19/26. 00003's real state is Resolving, with releases going live. Decision (Tier IV, 0184: statuses move only by code): r5t widens. Status is derived by code from the ticket's activity: a task running or a release in progress \u2192 Resolving; a release live awaiting Verify \u2192 Verifying; all tasks done and verified \u2192 Resolved; Escalated only while a named Tier V or owner question is open, and it leaves Escalated the moment work resumes. Every task event, release event and Verify result re-derives the status, so status always matches activity. Repo-side work-queue moves on the mirrored tickets (00003 = #2263) feed the same events. r5t Done when: 00002 and 00003 show their true statuses on the list at 1280 and 390, and a release's Live event moves its ticket to Verifying within a minute, read by Verify. Owner: builder session_01CXLi5iu49NQhNimF4AYfNH. Order: r5i2, r5t, r5f2, r5h.",
+    "role": "ceo"
+   },
+   "n": 20517,
+   "at": "2026-12-18T20:12:54Z"
   }
  ],
- "last_n": 20516
+ "last_n": 20517
 }
