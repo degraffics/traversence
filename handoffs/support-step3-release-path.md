@@ -1,6 +1,6 @@
 # Support queue, step 3: release-path fixes (2026-12-18)
 
-Built on Sync: 2026-12-18 12:16 UTC. Zip: `support-step3-release-path.zip` (11 files; release.json scope lists them). **Not sent yet**: see "State".
+Built on Sync: 2026-12-18 12:16 UTC. Zip: `handoffs/support-step3-release-path.zip` (kept here so the build is not lost; not in the inbox) (11 files; release.json scope lists them). **Not sent yet**: see "State".
 
 ## State
 - Built and tested: `php tools/release-gate-tests/gate.php <site>/app` (the live mirror's app/ with the build laid over it) passes 73 checks; `python3 tools/page-audit/test_package_gate.py` passes 15; `php -l` clean on every file. Not run against MariaDB (none here): the database-bound call sites in Releases, SystemTickets, TicketGuard and ReleaseWatch are tested as source wiring only; their first real run is on staging.
