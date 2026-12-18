@@ -1,0 +1,54 @@
+{
+    "id": 810,
+    "title": "Founder push: retry a failed device after a day, name the real push outcome in the Sent log",
+    "why": "Jason, 2026-12-18: 'I have not recieved a push.' His push_subs row failed 5 times on Dec 9 and Notify::hasDevice (failed_at IS NULL) then blocked every later push, while WebPush::sendToUser retries after 1 day: no push was ever attempted or logged. hasDevice now matches that 1-day rule; WebPush records each HTTP code; the route says 'Push failed: HTTP <code>', 'Push skipped: the device was marked failed on <date> after n fails', or 'No device' only when there is none; the Sent log lists push routes beside email; FounderMail::messages filters unsent messages before its 20 cap (a 26th message was never sent).",
+    "proposals": "",
+    "zip": "push-fix-2290.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/comms-console.php": {
+            "sha": "36ddad7ada7fb34c91edb93156c4a6c3d7d8f924aba16c36a54cdb0a7f126a2d",
+            "size": 22418,
+            "live_was": "79ba03373aaff574e3192464bd17f521fa14a8282e947b99ac9de24088808bd6"
+        },
+        "app/lib/CommsSetup.php": {
+            "sha": "1184783d81435e90c525f6e7515558854c6e56b58ad07baef0b71a46fd45be5d",
+            "size": 36594,
+            "live_was": "3211cb0a8cc8a192adbff07b74be2daf1ed83ef16c2d0ca9ba4fa2d96f5f707d"
+        },
+        "app/lib/Notify.php": {
+            "sha": "b979701ec876c9d4da5e939b189c646a0fcb4adf6eb4fb2f0b595f6f79343064",
+            "size": 68110,
+            "live_was": "ee259898f22b79507b2eed0c7a16f339e44e5024bbcd32883f82df16cd0242d2"
+        },
+        "app/lib/WebPush.php": {
+            "sha": "fbebdda112c7d4602ac50c7b0283bec2cc39dcdc4a4e12ebc645afac8416f1ee",
+            "size": 22656,
+            "live_was": "24d5c1bcd280f94a76aeee860a5eaa095cb762ed88be94185347434f02da6d23"
+        },
+        "app/lib/FounderMail.php": {
+            "sha": "803977798651d866887995f0aba30eebc2715505e1bb8ede5c2bda0c77f01e39",
+            "size": 18191,
+            "live_was": "1e685bd40f2bdf31551cfd56a4e431aa8d8b446a02c2c0015c7e31ec78e7f674"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T21:02:22+00:00",
+            "by": 0,
+            "msg": "Uploaded push-fix-2290.zip: 5 files."
+        }
+    ]
+}
