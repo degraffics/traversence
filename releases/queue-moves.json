@@ -3,13 +3,6 @@
   {
    "session": "CEO",
    "id": 2199,
-   "done_when": "verify-dispatch-2199-test passes; independent-fail-rework-2199-test passes",
-   "n": 20037,
-   "at": "2026-12-18T10:42:33Z"
-  },
-  {
-   "session": "CEO",
-   "id": 2199,
    "record": {
     "kind": "answer",
     "body": "Tier 4 answer: the open question (its verifier can't read the Done when written at intake) is answered by a readable Done when: two named tests the release adds (verify-dispatch-2199-test, independent-fail-rework-2199-test), as for #2160 (moves 19214-19217). The plan step goes on now. Escalated by the CEO because the question held the plan step meant to answer it.",
@@ -4258,7 +4251,23 @@
    },
    "n": 20436,
    "at": "2026-12-18T17:23:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Gate tooling so the integration map is checked by code, not reviewed by a session: (1) a fixed map template per ticket (handoffs/<ticket>-map.json: path, data, reuse, new, done_when[] with tool) and tools/page-audit/map_check.py that checks it against the live mirror (every path element and runtime-read file exists on live or in the zip; each Done-when names a tool from a registry); (2) a build la",
+    "why": "Jason, 2026-12-18 ~17:25 UTC: scope must understand integration, data and structures, and existing vs new tools; and ~17:30 UTC: outline the process per agent and phase so it doesn't cost usage. Case: the blank Support page, releases #789-#791, fixed in #792; decisions/0184 \u00a73 note (PR #2704).",
+    "source": "",
+    "goal": "Support queue",
+    "goal_words": "Support queue",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests); live-read support run shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); a live smoke check of an admin page with no sign-in reports couldn't check (test)"
+   },
+   "n": 20437,
+   "at": "2026-12-18T17:27:47Z"
   }
  ],
- "last_n": 20436
+ "last_n": 20437
 }
