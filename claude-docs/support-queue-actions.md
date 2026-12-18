@@ -38,6 +38,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 - Diagnosis and cited decisions
 - Lane, tier, high-risk territory
 - Goal and in-scope files
+- Existing tools and functions available to reuse, found in the repo and on live (cited)
 
 **Steps:**
 1. Prior Ruling Check (Tier IV): implements/enforces/repairs an ADR, or goes to Tier V
@@ -45,17 +46,18 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 3. Write scope and the in-scope files
 4. Write each Done-when item as a defined check: page, account, element, expected value, marked pre-release, release or live
 5. Create the Claim files task: parts reserved
-6. Split large changes into small releases
+6. Write the integration map: the path end to end (for an admin page: manifests, router, section render, endpoint, library, tables); the data and structures it reads and writes, and where they live on live versus in the repo (for example, migrations run at release and aren't kept on live); the existing tools and functions it reuses, cited; the new tools and functions it needs, each built before Design; and, for each Done-when, the tool and account that will run it on live
+7. Split large changes into small releases
 
 **Who runs it:** The deciding PM (an agent or a session mirroring it); the lane's roles propose; Tier IV executive for high-risk territory
 
 **Limits:** Time 5 min / 15 min / 60 min / 4 h; terms lock at approval; a later change is a recorded change by the owner (0183 §1.4)
 
-**Go/no-go output:** Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved. No-go: names the missing ruling or undefined item. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
+**Go/no-go output:** Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved, and the integration map complete. No-go: names the missing ruling, the undefined item, or a Done-when with no tool to run it on live. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** A question not set is recorded once in the thread and the ticket waits Pending · Requester reply or Other ticket; a clash on parts goes Pending · Other ticket (not a failure)
 
-*Sources:* decisions/0183 §2, §6; 0180 tiers; ticket-blueprint Steps 2, 4, 5; design doc 'Checks move to the stage where they belong'
+*Sources:* decisions/0183 §2, §6; 0180 tiers; ticket-blueprint Steps 2, 4, 5; design doc 'Checks move to the stage where they belong'; decisions/0184 §3 note of 2026-12-18 (~17:25 UTC)
 
 ## Design
 
@@ -64,18 +66,20 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 **Inputs:**
 - Approved plan and Done-when checks
 - Brand tokens and the standards (decisions/0058, R17, R18)
+- The integration map from Planning
 
 **Steps:**
 1. Mockup at 1280 and 390 showing every state (empty, error, recovery)
 2. Review: wording, brand, simplicity, what each account type sees, privacy and held names (0066) on every surface
 3. Up to 3 review rounds, each reviewer returning pass or listed changes
 4. Tier IV sign-off if a high-risk territory is touched
+5. Confirm the integration map: the design fits the path, data and structures, and tools it names
 
 **Who runs it:** Public UI/UX designers; the Design reviewer; Simplicity Guardian; Editorial Director; Privacy & 0066 Guards; account advocates
 
 **Limits:** Review 15 min per round, 25 min to produce; 3 rounds, then the PM splits or escalates
 
-**Go/no-go output:** Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
+**Go/no-go output:** Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer, or the design does not match the integration map (back to Planning). Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Round 3 unresolved: Escalated one tier; a Tier V question becomes a Decision Brief
 
@@ -89,19 +93,21 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 - Approved plan and mockup
 - Newest live copy of each in-scope file (fetched again before work)
 - Locked claims
+- The integration map from Planning
 
 **Steps:**
 1. Lock parts (reserved to locked)
-2. Build only in-scope files, PHP 8.0, migrations safe twice (R11, R34, R37)
-3. Render changed pages at 1280 and 390 against the mockup; no sideways scroll
-4. Write and run the named tests, access tests and the chain test; add the FAQ entries (R16)
-5. Attach evidence (test output, screenshots) to the package
+2. Confirm the integration map; build the new tools and functions it names and reuse the cited existing ones
+3. Build only in-scope files, PHP 8.0, migrations safe twice (R11, R34, R37)
+4. Render changed pages at 1280 and 390 against the mockup; no sideways scroll
+5. Write and run the named tests, access tests and the chain test; add the FAQ entries (R16)
+6. Attach evidence (test output, screenshots) to the package
 
 **Who runs it:** A builder session or agent, on the cheapest model that does it well; never the one who verifies (0183 §1.4, §10)
 
 **Limits:** Time 15 min / 30 min / 2 h / 8 h; 200k context handoff at a handoff point (R6); cost over 2x the kind's norm trips a guard rail
 
-**Go/no-go output:** Go: every test passes, render matches the mockup, evidence attached. No-go: failing test or mismatch named. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
+**Go/no-go output:** Go: every test passes, render matches the mockup, evidence attached. No-go: failing test, mismatch with the mockup, or mismatch with the integration map named. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Rework in the same call; two failures in the stage escalate; short capacity is Delayed and resumes by itself (0183 §4.5)
 
