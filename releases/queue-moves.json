@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (759-261217204507)",
-   "id": 759,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: RE-TAKE #759 under the Builder (rule: 0183 \u00a77 routing; Jason 2026-12-10, #628 move 1990 (3): agents process any ticket under their role). ADR check: the code is already live on the mirror: tv-pay-<oid> lock (sync-app/lib/ClientOrders.php:938, 1781, 1839, 2251), token key request_key dedupe (:945, :2275), INSERT IGNORE on order_ledger request_key (Orders.php:79; header line 8). Two things keep the last verify failed: (1) tools/money-review-tests/client-payment-once.php has the same-token case (line 51-53) but no duplicate-webhook case (same card charge key twice leaves one order_ledger row), which the Done when names; (2) the Done when's line refs (:2192, :1735-1744) have drifted: the lock and key now sit at the lines above. Replan, not split: Builder adds the duplicate-webhook case to the test file only (scope as ticketed), runs it on staging (QuickBooks sandbox, R29), and the Done when's refs are re-read at the lines above; if that case fails, the fix is in Orders.php (request_key on the card charge). No Tier 5 matter; real money keeps its person's check (R29). The PM then moves it on the test evidence.",
-    "role": "PM task call"
-   },
-   "n": 18304,
-   "at": "2026-12-17T20:47:04Z"
-  },
-  {
-   "session": "PM task call (759-261217204507)",
-   "id": 759,
-   "record": {
-    "kind": "end",
-    "body": "answered: re-take, add duplicate-webhook test case",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 18305,
-   "at": "2026-12-17T20:47:06Z"
-  },
-  {
    "session": "PM task call (997-261217204501)",
    "id": 997,
    "record": {
@@ -8893,7 +8870,18 @@
    },
    "n": 19130,
    "at": "2026-12-18T02:46:53Z"
+  },
+  {
+   "session": "PM task call (724-261218024216)",
+   "id": 724,
+   "record": {
+    "kind": "files",
+    "body": "none changed (verify only)",
+    "role": "PM task call"
+   },
+   "n": 19131,
+   "at": "2026-12-18T02:47:09Z"
   }
  ],
- "last_n": 19130
+ "last_n": 19131
 }
