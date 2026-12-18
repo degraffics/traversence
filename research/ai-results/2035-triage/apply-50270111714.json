@@ -1,0 +1,22 @@
+{
+ "key": "triage-2035-50270111714",
+ "ticket": 2035,
+ "review_move": 19944,
+ "groups": [],
+ "done": [],
+ "retire": [],
+ "keep": [
+  2229,
+  2230
+ ],
+ "notes": [
+  {
+   "id": 2229,
+   "note": "PM triage (#2035): Do: Open alarm: the one scheduler call is slow (183 s vs usual 57) and keeps flapping; decisions/0171 and 0163 attached. Find the slow job or backlog and fix it. · group: scheduler alarms · P3 · scope: ok · Done when: missing: state that alarm cb-alarm-6017 stays clear on live, with the scheduler call under its usual time over a full period · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50270111714"
+  },
+  {
+   "id": 2230,
+   "note": "PM triage (#2035): Do: Live 500 on /admin/backoffice/qb_items, fatal at Books.php:141; page set by decisions/0128 (QuickBooks items, read only). Fix at the cause. · group: admin server errors · P3 · scope: ok · Done when: missing: state that /admin/backoffice/qb_items loads on live with no 500 in the error log after a fresh read · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50270111714"
+  }
+ ]
+}

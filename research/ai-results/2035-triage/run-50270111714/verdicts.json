@@ -1,0 +1,30 @@
+{
+ "tickets": [
+  {
+   "id": 2230,
+   "verdict": "do",
+   "why": "Live 500 on /admin/backoffice/qb_items, fatal at Books.php:141; page set by decisions/0128 (QuickBooks items, read only). Fix at the cause.",
+   "group": "admin server errors",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: state that /admin/backoffice/qb_items loads on live with no 500 in the error log after a fresh read",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2229,
+   "verdict": "do",
+   "why": "Open alarm: the one scheduler call is slow (183 s vs usual 57) and keeps flapping; decisions/0171 and 0163 attached. Find the slow job or backlog and fix it.",
+   "group": "scheduler alarms",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: state that alarm cb-alarm-6017 stays clear on live, with the scheduler call under its usual time over a full period",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
