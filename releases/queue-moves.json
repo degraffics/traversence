@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50242403537)",
-   "id": 57,
-   "stage": "building",
-   "n": 19632,
-   "at": "2026-12-18T06:47:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50242403537)",
-   "id": 57,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50242403537 delivers it now, group \"Scheduler jobs\", P1, team: builder, tier4, verifier (Tier 4: CFO); with #57. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19633,
-   "at": "2026-12-18T06:47:42Z"
-  },
-  {
    "session": "PM task call (1163-261218064329)",
    "id": 1163,
    "record": {
@@ -6355,7 +6337,18 @@
    },
    "n": 20233,
    "at": "2026-12-18T12:47:37Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50298273292, plan 000)",
+   "id": 120,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50298273292 plans its scope and Done when (with #120); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 20234,
+   "at": "2026-12-18T12:49:00Z"
   }
  ],
- "last_n": 20232
+ "last_n": 20234
 }
