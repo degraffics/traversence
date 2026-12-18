@@ -2,84 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50222236080)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50222236080 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19303,
-   "at": "2026-12-18T04:08:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50222236080, plan 000)",
-   "id": 2058,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g). pm-run 50222236080 plans its scope and Done when (with #2058).",
-    "role": "project-manager"
-   },
-   "n": 19304,
-   "at": "2026-12-18T04:09:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50222236080, plan 000)",
-   "id": 2058,
-   "record": {
-    "kind": "question",
-    "body": "PM plan (#2035): cannot write Done when yet. #b45309 is the brand's icon colour (decisions/0138 line 11; design/css-shells-brief.md:28,42; kit-css.php var(--tv-icon,#B45309)) but is missing from the audit's PALETTE (tools/page-audit/design-rules.mjs:31) and from css-theme-brand.md's palette. Two fixes, one decision: (a) Suggest a change to css-theme-brand.md: add #B45309 (icons) to the palette and PALETTE, or (b) define --tv-icon in :root on the admin shell so the page's token carries it. Which one (and R5: does this block a Launch Checklist gate) is for the Tier 4 design executive to decide; then the Done when is: /admin/config/branding audit no longer lists #b45309 under 'Colours from the brand palette'.",
-    "role": ""
-   },
-   "n": 19305,
-   "at": "2026-12-18T04:09:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50222236080, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50222236080 plan 000 (#2058): done \u00b7 0 planned, 1 asked \u00b7 cost $0.14",
-    "role": ""
-   },
-   "n": 19306,
-   "at": "2026-12-18T04:10:02Z"
-  },
-  {
-   "session": "PM task call (742-261218035651)",
-   "id": 742,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 19307,
-   "at": "2026-12-18T04:10:19Z"
-  },
-  {
-   "session": "PM task call (742-261218035651)",
-   "id": 742,
-   "record": {
-    "kind": "result",
-    "body": "RESULT: unread. Release #753 is Live and byte-checked (live-read/ticket.json). The mirror's control-console.php:2153 tv_cb_chainline() renders the runner line (Switches::fresh team_runner) and the chain-test status with its four steps; ChainTest.php lints clean. Pages read (live-read/verify-control-1280.txt, dw-admin-config-switches/staging) do not show the Work queue panel's runner line or the staging chain-test ticket thread, so those parts are not shown. The switch itself exists on Switches (dw-admin-config-switches-1280.txt:140).",
-    "role": "PM task call"
-   },
-   "n": 19308,
-   "at": "2026-12-18T04:10:30Z"
-  },
-  {
-   "session": "PM task call (742-261218035651)",
-   "id": 742,
-   "record": {
-    "kind": "end",
-    "body": "unread: Work queue panel and staging chain ticket not in pages read",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19309,
-   "at": "2026-12-18T04:10:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50222236080)",
    "id": 753,
    "stage": "building",
    "n": 19310,
@@ -7061,7 +6983,18 @@
    },
    "n": 19969,
    "at": "2026-12-18T10:07:47Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50272681369)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM triage run 50272681369 (the deciding PM, Part 1): 5 tickets: 1 do, 4 merge, 0 close, 0 done, 0 tier5; the executives agreed with 4 of 4 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50272681369/ on main; applied as triage-2035-50272681369. Undo: queue.py undo-review 2035 triage-2035-50272681369",
+    "role": ""
+   },
+   "n": 19970,
+   "at": "2026-12-18T10:10:47Z"
   }
  ],
- "last_n": 19968
+ "last_n": 19970
 }
