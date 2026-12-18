@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:29:19.587Z",
+ "at": "2026-12-18T03:36:54.182Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5818,7 +5818,7 @@
    "tier": 3,
    "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); lane() maps stored it-manager via RETIRED_LANES and the 'audit' fallback to release-qa-lead; LANE_ROUTES/LANE_NAMES move it-manager to release-qa-lead, data/address/nations/privacy territories to data-trust-lead (first); new retireLanes() reassigns open it-manager tickets (data_reason, ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name. SiteHealth LANE, TaskCall reader fault, Releases before-after SQL literal, BeforeAfter owner default: release-qa-lead. TeamRunner: l.2253 compares to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager. ANSWER to the draft's question: ItManager::SLUG is 'it-manager' and applies() (l.91) tests lane()===SLUG, so it WOULD stop matching once lane() never returns it-manager; fix in this release: ItManager::applies matches lane in [release-qa-lead, data-trust-lead] (propose keeps SLUG as the role slug), so no follow-up ticket. Apply session adds tools/team-tests/lanes-v12.php (LANES has both V12 leads, refuses it-manager, retireLanes twice moves nothing, applies() true for release-qa-lead) and the 0180 appendix supersede mark + CEO claims correction (0180:320-321, docs, not site files).",
    "done_when": "0180's §5 role table and 32-role appendix are marked superseded by G1 inline (line 194 is; the appendix is to be checked). TeamRoster::LANES lists release-qa-lead and data-trust-lead and refuses it-manager, proven by a test. No open ticket is laned to it-manager (11). The CEO's two standby claims (0180:320-321) are recorded as corrected, citing 0180:320.",
-   "session": "",
+   "session": "PM task call (737-261218033548)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -5977,9 +5977,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6692,7 +6692,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 02:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 2:30 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5906. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 2:30 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5906. Opened by the system; it closes b",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -6729,7 +6729,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1183 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 564.3 h (about 3 an hour, done in about 185 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1061 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 570.5 h (about 3 an hour, done in about 187 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8442,7 +8442,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 2:25 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5907. Opened by the system; i",
+   "why": "It stays down: open since Dec 18, 03:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Takedowns and the guide audit is late (due Dec 18, 3:25 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5910. Opened by the syst",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8841,7 +8841,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 2:10 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5896. Opened by the system; it closes ",
+   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 2:10 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5896. Opened by the system; it closes ",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9424,39 +9424,6 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2041,
-   "at_utc": "2026-12-16T17:37:10Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "/admin/config/control?tab=development: Colours from the brand palette (css-theme-brand.md): new colour #eef5f0",
-   "what": "/admin/config/control?tab=development: Colours from the brand palette (css-theme-brand.md): new colour #eef5f0",
-   "was": "task",
-   "why": "Found by the release check on release #609, which didn't cause it (older, or caused elsewhere: #eef5f0 is in sync-app/admin/control-console.php on the live site already; none of it in the lines this release changes), so it never blocked that release. Fix it at its cause in its own release. The findings: https://github.com/degraffics/traversence/blob/main/site-audit/results/beforeafter/audit.json",
-   "source": "the daily audit (ba-audit:ba1a827dabf08507)",
-   "owner": "system · release check",
-   "release": "",
-   "ticket": "audit",
-   "stage": "found",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Audit · Found",
    "status": "Queued",
    "late": false
   },
@@ -11357,75 +11324,36 @@
    "late": false
   },
   {
-   "id": 2183,
-   "at_utc": "2026-12-18T03:27:44Z",
-   "gauge": "area:issues",
+   "id": 2185,
+   "at_utc": "2026-12-18T03:36:19Z",
+   "gauge": "area:audit",
    "build": "",
-   "item": "Split from task #2160: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0063 (Lexicon and syntax: how search reads each word, and how a",
-   "what": "Split from task #2160: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0063 (Lexicon and syntax: how search reads each word, and how a",
+   "item": "Replace the .wq-chip.ask background #EEF5F0 with the sage tint of #92BEA5 (css-theme-brand.md §2-3)",
+   "what": "Replace the .wq-chip.ask background #EEF5F0 with the sage tint of #92BEA5 (css-theme-brand.md §2-3)",
    "was": "task",
-   "why": "Trimmed from task #2160 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0063 (Lexicon and syntax: how search reads each word, and how a person corrects it), d; \"I'm on the Traversence team. Will Data cleanup change s",
-   "source": "the Cognitive Load & Simplicity Guardian (split of task #2160)",
+   "why": "Opened from Audit #2041 (at found) by the plan step: /admin/config/control?tab=development: Colours from the brand palette (css-theme-brand.md): new colour #eef5f0",
+   "source": "task #2041 (Audit)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "",
+   "done_when": "brand-palette-2041-test passes; /admin/config/control?tab=development shows 'Development'",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2183 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2184,
-   "at_utc": "2026-12-18T03:27:57Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Split from task #2174: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Travers",
-   "what": "Split from task #2174: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Travers",
-   "was": "task",
-   "why": "Trimmed from task #2174 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Traversence team. How does the; \"Does my plan renew on its own?\", faq.md#does-my-plan-re",
-   "source": "the Cognitive Load & Simplicity Guardian (split of task #2174)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2184 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2185 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11865,7 +11793,7 @@
    }
   ],
   "untyped": {
-   "count": 399,
+   "count": 390,
    "last_day": [
     {
      "record": 35493,
@@ -12017,10 +11945,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17540,
+   "agent": 17544,
    "escalation": 241,
    "substitution": 564,
-   "person": 2951,
+   "person": 2971,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12131,10 +12059,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 372,
+    "agent": 376,
     "escalation": 7,
     "substitution": 10,
-    "person": 258,
+    "person": 278,
     "governance": 3
    }
   ],
@@ -12208,7 +12136,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1000,
+    "person": 1008,
     "governance": 21
    },
    {
@@ -12245,10 +12173,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14600,
+    "agent": 14603,
     "escalation": 167,
     "substitution": 368,
-    "person": 1102,
+    "person": 1109,
     "governance": 106
    },
    {
@@ -12256,7 +12184,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 357,
+    "person": 361,
     "governance": 24
    },
    {
@@ -12288,7 +12216,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 115,
+    "person": 116,
     "governance": 10
    },
    {
@@ -12325,7 +12253,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 653,
+    "agent": 654,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13201,7 +13129,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 132,
+    "person": 140,
     "governance": 2
    },
    {
@@ -13216,10 +13144,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 229,
+    "agent": 232,
     "escalation": 7,
     "substitution": 8,
-    "person": 76,
+    "person": 83,
     "governance": 1
    },
    {
@@ -13228,7 +13156,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 35,
+    "person": 39,
     "governance": 0
    },
    {
@@ -13246,7 +13174,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 3,
+    "person": 4,
     "governance": 0
    },
    {
@@ -13270,7 +13198,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 61,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13466,12 +13394,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 173,
   "briefs_being_completed": 6,
-  "building": 2,
+  "building": 3,
   "implementation": 2,
   "confirmation": 72,
   "stuck": 45,
-  "done": 981
+  "done": 982
  }
 }
