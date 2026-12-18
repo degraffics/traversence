@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50228884997)",
-   "id": 265,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50228884997 delivers it now, group \"site-audit\", P3, team: builder, verifier; with #265. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19438,
-   "at": "2026-12-18T05:03:32Z"
-  },
-  {
    "session": "Builder (pm-run 50228884997, group 000)",
    "id": 265,
    "record": {
@@ -6807,7 +6796,18 @@
    },
    "n": 20081,
    "at": "2026-12-18T11:03:31Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50281100882)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50281100882 group 000 (#5): partial (#5 partial) \u00b7 partial: research/workflow-shapes-2026-11-23.md is written from the 12 built-in workflow definitions in the live mirror (6 right shape, 4 mis-shaped lists, 1 mixed). The live read of items per stage is left, because it needs a `live-read.yml` run on Jason's call. I also did not check the report aga\u2026 \u00b7 not landed on main: the branch pm-task-pm-50281100882-000 changes research/workflow-shapes-2026-11-23.md, outside tools/, .github/ and workers/: a site file goes through a release (send.py); cost $0.20",
+    "role": "Project Manager"
+   },
+   "n": 20082,
+   "at": "2026-12-18T11:03:33Z"
   }
  ],
- "last_n": 20081
+ "last_n": 20082
 }
