@@ -4,17 +4,6 @@
    "session": "PM task call (724-261218023658)",
    "id": 724,
    "record": {
-    "kind": "start",
-    "body": "CFO Tier 4 review of release #746",
-    "role": "PM task call"
-   },
-   "n": 19111,
-   "at": "2026-12-18T02:38:49Z"
-  },
-  {
-   "session": "PM task call (724-261218023658)",
-   "id": 724,
-   "record": {
     "kind": "decision",
     "body": "Tier 4 review of release #746: pass \u2014 Prior Ruling Check: decisions/0098 \u00a72 (status follows the money: paid, part_refunded, refunded) and \u00a73-4 (a refunded order's items switch off); decisions/0098 'Built 2026-10-16' (idempotent, a retry never repeats an effect); decisions/0166 (a refund goes through the original provider; nothing here refunds). The change only reads the gateway (GET) to confirm a full refund before UPDATE ... WHERE status='paid' (once; retries change nothing); partial refunds stay paid; no money moves (R29); KindCheckout.php:291/:307 already refuse non-paid orders. No new money policy.",
     "role": "CFO"
@@ -7261,7 +7250,18 @@
    },
    "n": 19795,
    "at": "2026-12-18T08:37:53Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50258566086)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50258566086 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19796,
+   "at": "2026-12-18T08:38:52Z"
   }
  ],
- "last_n": 19795
+ "last_n": 19796
 }
