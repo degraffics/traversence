@@ -1,0 +1,83 @@
+<?php
+// /api/support.php — the support queue's page actions (support queue step 5, r3; app/lib/SupportQueue.php).
+//   POST JSON, X-CSRF-Token:  {act: move, id, event, reason, owner?, cite?, kind?, detail?, until?}  → one status change, only through SupportQueue::apply()
+//                             {act: save, id, subject?, category?, area?, priority?, reason?}         → the fields a person may change, one thread line each
+//                             {act: merge, id, others[], reason?}  → each other ticket merged INTO this one (SupportQueue::merge; the refusals are the Work queue's words)
+//                             {act: unmerge, id, others[], reason}  → Undo of a merge (the reason is required and kept on both tickets, 0184 §4)
+//                             {act: link, id, others[], how: wait|group, reason}  → this ticket waits on one other (through apply(), Pending · Other ticket, one transaction with its link) or is grouped with them
+//                             {act: task_all, id, others[], task}  → the same task on each ticked ticket, in one transaction; a merged or Closed ticket is skipped and said so
+//                             {act: diagnose, id}                  → the Diagnostic: the ADR check and the duplicate check, each its own thread line with its evidence (r4a)
+//                             {act: escalate, id, reason}          → tier +1, status Escalated, the route on the thread (r4a)
+//                             {act: task_add, id, task} · {act: task_done, id, task_id, evidence}  → a task, and its done-with-evidence (r4a)
+//                             {act: mark_done, id}                 → every task done: Resolving → Verifying (r4a)
+// Staff with Back-Office (Access::canOpen('backoffice')), the same audience as the page; anyone else is refused. Never a browser dialog: the page answers with TvAsk.say.
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../app/bootstrap.php';
+require_once __DIR__ . '/../../app/lib/SupportQueue.php';
+
+header('Cache-Control: no-store');
+$me = Auth::currentUser();
+if (!$me) Response::error('Sign in with your staff login.', 401, 'unauthenticated');
+Response::requireMethod('POST');
+Response::requireCsrf();
+if (!class_exists('Access')) require_once __DIR__ . '/../../app/admin/Access.php';
+require_once __DIR__ . '/../../app/lib/Workspaces.php';
+if (!Access::canOpen('backoffice')) Response::error('Your department doesn\'t work in Back-Office.', 403, 'not_allowed');
+$pdo = Database::connection();
+$in = Response::jsonBody();
+$who = trim((string) ($me['display_name'] ?? '')) !== '' ? trim((string) $me['display_name']) : 'Staff #' . (int) $me['id'];
+$tz = (string) ($in['tz'] ?? '');
+try {
+    $id = (int) ($in['id'] ?? 0);
+    $t = SupportQueue::ticket($pdo, $id);
+    if (!$t) Response::error('That ticket isn\'t here.', 404, 'not_found');
+    switch ((string) ($in['act'] ?? '')) {
+        case 'move':
+            $ev = (string) ($in['event'] ?? '');
+            if (!isset(SupportQueue::moves($t)[$ev])) Response::error('A ticket in ' . $t['status'] . ' can\'t take that move.', 422, 'not_allowed');
+            if (trim((string) ($in['reason'] ?? '')) === '') Response::error('Say why: it is kept on the thread.', 422, 'reason');
+            $ctx = ['reason' => (string) $in['reason'], 'owner' => (string) ($in['owner'] ?? ''), 'cite' => (string) ($in['cite'] ?? ''), 'kind' => (string) ($in['kind'] ?? ''), 'detail' => (string) ($in['detail'] ?? ''), 'until' => (string) ($in['until'] ?? '')];
+            $r = SupportQueue::apply($pdo, $id, $ev, $ctx, $who, $tz);
+            Response::success(['message' => 'Moved: ' . $r['from'] . ' → ' . $r['to'] . '.', 'status' => $r['to']]);
+        case 'save':
+            $say = SupportQueue::save($pdo, $id, $in, $who, $tz);
+            Response::success(['message' => $say === '' ? 'Nothing had changed.' : 'Saved: ' . $say . '.']);
+        case 'merge':
+            $done = []; foreach (array_map('intval', (array) ($in['others'] ?? [])) as $o) { $done[] = SupportQueue::merge($pdo, $o, $id, $who, $tz, (string) ($in['reason'] ?? '')); }
+            if (!$done) Response::error('Tick the tickets to merge.', 422, 'not_allowed');
+            Response::success(['message' => 'Merged ' . count($done) . ' into ' . $t['ticket_no'] . '.']);
+        case 'unmerge':
+            $n = 0; foreach (array_map('intval', (array) ($in['others'] ?? [])) as $o) { if (SupportQueue::unmerge($pdo, $o, $who, $tz, (string) ($in['reason'] ?? '')) === 'Restored.') $n++; }
+            Response::success(['message' => $n === 1 ? 'Restored 1 ticket to the queue.' : 'Restored ' . $n . ' tickets to the queue.']);
+        case 'link':
+            Response::success(['message' => SupportQueue::link($pdo, $id, (array) ($in['others'] ?? []), (string) ($in['how'] ?? ''), $who, $tz, (string) ($in['reason'] ?? ''))]);
+        case 'task_all':
+            $r = SupportQueue::addTaskAll($pdo, (array) ($in['others'] ?? []), (string) ($in['task'] ?? ''), 'task', 'Support agent', $who, $tz); $n = $r['added'];
+            $sk = []; foreach ($r['skipped'] as $no => $why) $sk[] = $no . ' (' . $why . ')';
+            Response::success(['message' => ($n === 0 ? 'No task was added.' : 'Task added to ' . $n . ' ticket' . ($n === 1 ? '' : 's') . '.') . ($sk ? ' Skipped: ' . implode('; ', $sk) . '.' : ''), 'added' => $n, 'skipped' => $r['skipped']]);
+        case 'diagnose':
+            $r = SupportQueue::diagnose($pdo, $id, $who, $tz);
+            Response::success(['message' => 'Diagnostic run ' . $r['run'] . ': ' . ($r['go'] ? 'Go. ' : 'see the thread. ') . 'Two lines were added to the thread.', 'run' => $r['run'], 'go' => $r['go']]);
+        case 'escalate':
+            Response::success(['message' => SupportQueue::escalate($pdo, $id, (string) ($in['reason'] ?? ''), $who, $tz)]);
+        case 'task_add':
+            SupportQueue::addTask($pdo, $id, (string) ($in['task'] ?? ''), 'task', 'Support agent', $who, $tz);
+            Response::success(['message' => 'Task added.']);
+        case 'task_done':
+            Response::success(['message' => SupportQueue::taskDone($pdo, (int) ($in['task_id'] ?? 0), (string) ($in['evidence'] ?? ''), $who, $tz, $id)]);
+        case 'task_run':   // r5f: a Blocked task run again by its agent (the only button; nobody ticks a task)
+            require_once __DIR__ . '/../../app/lib/SupportRun.php';
+            Response::success(['message' => SupportRun::rerun($pdo, (int) ($in['task_id'] ?? 0), $id, $tz)]);
+        case 'mark_done':
+            Response::success(['message' => SupportQueue::markDone($pdo, $id, $who, $tz)]);
+        case 'reply':   // Respond (0184 §5): checked, sent through Notify, delivered only when Pulse has it and the email went; a bounce escalates
+            $r = SupportQueue::reply($pdo, $id, (string) ($in['body'] ?? ''), $who, $tz);
+            Response::success(['message' => $r['message'], 'delivered' => $r['delivered']]);
+        case 'inbound':   // what the requester wrote to us by mail, kept on the thread (no inbound channel yet)
+            Response::success(['message' => SupportQueue::inbound($pdo, $id, (string) ($in['body'] ?? ''), (string) ($in['from'] ?? ''), $tz)]);
+        default: Response::error('Say what to do: move, save, merge, unmerge, link, task_all, diagnose, escalate, task_add, task_done, task_run, mark_done, reply or inbound.', 422, 'bad_act');
+    }
+} catch (RuntimeException $x) {
+    Response::error($x->getMessage(), 422, 'not_allowed');
+}

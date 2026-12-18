@@ -1,0 +1,52 @@
+{
+ "title": "Support queue: every task runs by its agent, the clock waits for its worker, one number, smaller text",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "why": "Support step 5, r5f (#2263; Jason: 'expecting me to manually do a task is a complete failure', 'Make the font size a little smaller', 'Redundancy'). SupportRun runs each support task on the event that creates it (SupportQueue::addTask): code settles 'Confirm category and area' with its evidence; a flagged one goes to a session (repository_dispatch support-task, .github/workflows/support-task.yml), which records its outcome through releases/support-moves.json (tools/page-audit/support_move.py), applied by queue-pull (SupportRun::fromGit), refused without evidence, each move number claimed once. The Agent column states the true state (running (call id) / Done \u00b7 evidence / No-go \u00b7 Next); the tick box is gone, a Blocked task has Run. A role with no runner (correct-data) shows its No-go and opens its runner ticket through intake. The clock: an import waits (capacity_wait) until its first task's runner has run (0184 \u00a72, 0183 \u00a74.5); TRV-20261218-00002 stays Escalated. Text one step smaller in the console (brand \u00a77 gives no scale: a Suggest a change). The ticket page drops its title and breadcrumb: the number shows once.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportIntake.php",
+  "app/admin/support-ticket-console.php",
+  "app/admin/support-console.php",
+  "website/api/queue-pull.php",
+  "website/api/support.php",
+  "website/admin/support-ticket.php",
+  "app/lib/staging-tables.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5f.php",
+  "tools/support-step5-tests/r5d.php",
+  "tools/support-step5-tests/r5c.php",
+  "tools/support-step5-tests/r5.php",
+  "tools/support-step5-tests/r4b.php",
+  "tools/support-step5-tests/r4a.php"
+ ],
+ "evidence": "r5f.php 40/40 on a tree of the live mirror (Sync 2026-12-18) plus this zip, MariaDB 10.11.",
+ "changes": [
+  {
+   "what": "Each task is run by its agent; the Agent column says running, Done with evidence or No-go with its next step; no tick box",
+   "where": "/admin/dashboard/support/3"
+  },
+  {
+   "what": "The ticket number shows once, no breadcrumb; text one step smaller",
+   "where": "/admin/dashboard/support/2"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/3",
+   "shows": "Confirm category and area",
+   "what": "its Agent cell reads running (call \u2026) or Done \u00b7 evidence, nobody ticked it"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "shows": "Change status",
+   "what": "the ticket number appears once above it, no breadcrumb"
+  }
+ ],
+ "done_when_live": "The live-read `support` run reads /admin/dashboard/support/3 and /2 at 390 and 1280: 'Confirm category and area' shows running or Done with evidence and no tick box; the number appears once; no sideways scroll.",
+ "map": "handoffs/2263-r5f-map.json"
+}
