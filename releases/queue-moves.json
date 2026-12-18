@@ -1,51 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50208877559)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50208877559 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19061,
-   "at": "2026-12-18T02:23:56Z"
-  },
-  {
-   "session": "PM task call (924-261218021525)",
-   "id": 924,
-   "record": {
-    "kind": "start",
-    "body": "verify: G22 tests on the live mirror, then live help requests",
-    "role": "PM task call"
-   },
-   "n": 19062,
-   "at": "2026-12-18T02:24:10Z"
-  },
-  {
-   "session": "PM task call (924-261218021525)",
-   "id": 924,
-   "record": {
-    "kind": "result",
-    "body": "Tests (php tools/batch-tests/draftcheck_test.php traverse-3way-sync/sync-app/lib): 157 pass, 1 fail; the G22 tests pass (none-parse, redraft not counted so failedChecks stays 1 and no escalation, moved file feedback carries DraftCheck::FRESH, onAnswer redrafts at once). The 1 failure is 'no draft with no site file (and no repository tooling: #1136)', not a G22 part. Live: release 517 Live 2026-12-10 20:36Z, byte-checked (live-read/ticket.json). queue.json shows tickets #214, #265, #690, #726, #737, #742, #753 with 'Help request (escalation): 2 draft checks ... failed' but carries no threads, so the kinds of the counted checks and the times can't be told; verifier.json has no reads. Live part not shown.",
-    "role": "PM task call"
-   },
-   "n": 19063,
-   "at": "2026-12-18T02:24:12Z"
-  },
-  {
-   "session": "PM task call (924-261218021525)",
-   "id": 924,
-   "record": {
-    "kind": "end",
-    "body": "unread: live part needs the tickets' threads",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19064,
-   "at": "2026-12-18T02:24:14Z"
-  },
-  {
    "session": "PM task call (921-261218021521)",
    "id": 921,
    "record": {
@@ -7586,7 +7541,18 @@
    },
    "n": 19775,
    "at": "2026-12-18T08:23:50Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50255342327)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50255342327 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50255342327",
+    "role": ""
+   },
+   "n": 19776,
+   "at": "2026-12-18T08:24:31Z"
   }
  ],
- "last_n": 19773
+ "last_n": 19776
 }
