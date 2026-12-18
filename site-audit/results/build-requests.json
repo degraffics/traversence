@@ -1,10 +1,10 @@
 {
- "at": "2026-12-18T02:51:37.991Z",
+ "at": "2026-12-18T02:53:48.919Z",
  "ready_to_run": [
   {
    "id": 2172,
    "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-18T01:22:08Z"
@@ -5586,41 +5586,6 @@
    "late": false
   },
   {
-   "id": 726,
-   "at_utc": "2026-12-10T08:26:47Z",
-   "gauge": "area:gate-money",
-   "build": "",
-   "item": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
-   "what": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #244, #245, #246, #255.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 4,
-   "build_brief": "AiCredits.php: pots() stops swallowing errors; state() wraps pots, spent query and Thresholds::get, on a DB error returns no pots, next=null, why='error', cover=0 (never full credits); count() rethrows and counts status IN ('done','working'); funded() false on error; cover counted ONCE per shared business pot, spending summed by ai_jobs.charged_to='listing:<id>' (CFO #13027), a member's own pot and free asks by created_by.\nAiClient.php: add reserve(kind,uid,charged) inserting an ai_jobs row with the existing status 'working' (no new enum value, so no migration; Q answered: status is already written as queued/working/done/failed, and charged_to is cut to 20 chars, so 'listing:<id>' holds for ids up to 11 digits) and settle(id,done|failed,real cost); failed asks settle to cost 0.\nAiAssist.php::ask and ItemWriter.php::can,write: under GET_LOCK('aicredits:'.pot,5) re-run AiCredits::state(), refuse on why='error' or no credit, reserve the row, RELEASE_LOCK; call Claude outside the lock; settle the row, failed on error/exception.\nTest the apply session adds: tools/ai-credits-tests (DB error returns no credits and cover 0; two parallel asks on one credit, second refused; co-owner cover counted once across two owners; failed ask frees its reserve).\nFollow-up: other AiClient callers (Topics, Dossier, CardScan...) keep their path until a later ticket.",
-   "done_when": "A DB error never shows full credits or lets the spend backstop pass; parallel asks can't spend past the credits left; co-owner cover is counted as the CFO confirms it is meant; re-checks of AiCredits.php:88, :56-57,63, :87 and :7,42,55,57,59 find the defects gone",
-   "session": "PM task call (726-261218024631)",
-   "returned": "",
-   "help": [],
-   "lane": "accounting-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "In progress",
-   "late": false
-  },
-  {
    "id": 731,
    "at_utc": "2026-12-10T08:26:49Z",
    "gauge": "area:gate-money",
@@ -10360,7 +10325,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -11217,12 +11182,12 @@
    "was": "task",
    "why": "ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so",
    "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:22 UTC · Create new ticket, draft #27",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 1,
-   "build_brief": "",
+   "build_brief": "Task #2172: A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event\nWhy: ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so (source: CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:22 UTC · Create new ticket, draft #27)\nGoal: Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running\nIn scope: app/lib/TaskCall.php, tools/pm-run/triage.py, .github/workflows/pm-run.yml, tools/pm-run-tests/lost-verify-2172-test.py\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: lost-verify-2172-test passes; the Report shows '#2090' under Done\nDecisions: 0021 The MVP Launch Line — Core Value, Post-Launch Deferral, and the \"No Split Loops\" Rule; 0084 The crawler's web search can't run past its allowance; listings keep the other names they go by; 0166 Provider-neutral payments and bookkeeping: our own ledger, connectors, and QuickBooks set up once",
    "done_when": "lost-verify-2172-test passes; the Report shows '#2090' under Done",
    "session": "",
    "returned": "",
@@ -11235,8 +11200,10 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
+   "brief_to": "build",
+   "fence": "backend",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Ready",
    "late": false
   },
@@ -11352,22 +11319,22 @@
    "late": false
   },
   {
-   "id": 2177,
-   "at_utc": "2026-12-18T02:45:04Z",
-   "gauge": "area:alarms",
+   "id": 2178,
+   "at_utc": "2026-12-18T02:53:07Z",
+   "gauge": "area:issues",
    "build": "",
-   "item": "Alarm: The Team's runner stays down",
-   "what": "Alarm: The Team's runner stays down",
+   "item": "A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery",
+   "what": "A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 01:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 1:50 AM UTC · last started Dec 18, 1:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5892. Opened by the system; it close",
-   "source": "The system: an alarm (joblate:team_tick)",
+   "why": "ADR check: already set. R10 says every build goes through git (send.py, delivery log), and the sync byte-checks. A hand upload falls outside that, and the sync handles it by reverting it. Nothing sets that the person is told, so this is a gap under R26 (never a dead end) and R23 (each action confirmed by a real check). Suggested Done when: a hand-uploaded file that differs from the mirror with no",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 02:53 UTC · Create new ticket, draft #29",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
-   "tier": null,
+   "tier": 1,
    "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "done_when": "A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery: its check passes on live and stays passing.",
    "session": "",
    "returned": "",
    "help": [],
@@ -11377,16 +11344,10 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2177 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -11826,7 +11787,7 @@
    }
   ],
   "untyped": {
-   "count": 404,
+   "count": 402,
    "last_day": [
     {
      "record": 35360,
@@ -11978,10 +11939,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17505,
+   "agent": 17510,
    "escalation": 241,
-   "substitution": 559,
-   "person": 2900,
+   "substitution": 560,
+   "person": 2904,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12092,17 +12053,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 337,
+    "agent": 342,
     "escalation": 7,
-    "substitution": 5,
-    "person": 207,
+    "substitution": 6,
+    "person": 211,
     "governance": 1
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 18,
+    "agent": 19,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12169,12 +12130,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 977,
+    "person": 980,
     "governance": 19
    },
    {
     "role": "Guard rails",
-    "agent": 1033,
+    "agent": 1034,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12206,10 +12167,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14582,
+    "agent": 14584,
     "escalation": 167,
-    "substitution": 363,
-    "person": 1082,
+    "substitution": 364,
+    "person": 1083,
     "governance": 106
    },
    {
@@ -12286,7 +12247,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 643,
+    "agent": 644,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13141,7 +13102,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 6,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13162,13 +13123,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 109,
+    "person": 112,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13177,10 +13138,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 211,
+    "agent": 213,
     "escalation": 7,
-    "substitution": 3,
-    "person": 56,
+    "substitution": 4,
+    "person": 57,
     "governance": 1
    },
    {
@@ -13231,7 +13192,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 51,
+    "agent": 52,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13239,6 +13200,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2172,
+    "at_utc": "2026-12-18T02:53:03Z",
+    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2161,
     "at_utc": "2026-12-18T02:23:05Z",
@@ -13406,23 +13374,16 @@
     "who": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2109,
-    "at_utc": "2026-12-17T19:39:59Z",
-    "who": "Session (session_01CXLi5iaGYkSvLF8fRMouLa)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 175,
+  "planning": 174,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 0,
-  "confirmation": 73,
+  "implementation": 1,
+  "confirmation": 72,
   "stuck": 45,
   "done": 981
  }
