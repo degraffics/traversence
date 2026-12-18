@@ -8,7 +8,7 @@ name: Queue ping
 on:
   push:
     branches: [main]
-    paths: ['releases/queue-moves.json', 'releases/checkouts.json', 'releases/plan-pool.json']   # #2067 r2e-c: a claim's return kicks the deciding PM (DecidingPm::claimsChanged); r6: the plan pool's state (UsageMeter::readPlanPool)
+    paths: ['releases/support-moves.json', 'releases/queue-moves.json', 'releases/checkouts.json', 'releases/plan-pool.json']   # #2067 r2e-c: a claim's return kicks the deciding PM (DecidingPm::claimsChanged); r6: the plan pool's state (UsageMeter::readPlanPool)
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:

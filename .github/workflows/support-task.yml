@@ -1,0 +1,33 @@
+name: Support task call
+run-name: 'support-task #${{ github.event.client_payload.ticket }} task ${{ github.event.client_payload.task }} ${{ github.event.client_payload.call }}'
+# #2263 r5f: a support-queue task whose agent is a session (SupportRun::toSession sends repository_dispatch support-task). The session acts as the
+# role in `as`, does the task, and records it with tools/page-audit/support_move.py (refused without evidence); the push pings the site, which
+# applies releases/support-moves.json. Separate from pm-task.yml, whose gates read the Work queue. Undo: gh api -X PUT repos/degraffics/traversence/actions/workflows/support-task.yml/disable
+on:
+  repository_dispatch:
+    types: [support-task]
+concurrency:
+  group: support-task-${{ github.event.client_payload.task }}
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event.client_payload.minutes || 20 }}
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Git identity for the call's record
+        run: |
+          git config --global user.name "Support task call"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            ${{ github.event.client_payload.brief }}
+          claude_args: --max-turns ${{ github.event.client_payload.max_turns }}
