@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:17:09.082Z",
+ "at": "2026-12-18T04:18:27.976Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -272,14 +272,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T08:26:55Z"
-  },
-  {
-   "id": 772,
-   "what": "Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T08:30:05Z"
   },
   {
    "id": 842,
@@ -6103,7 +6095,7 @@
    "owner": "system · System Architect",
    "release": "goal-fields-750.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Add goal measure and due date to the queue. app/migrations/2026-12-11_goal_fields.sql (new, guarded via information_schema, safe twice): control_gauge_tasks.due_on DATE NULL and goal_measure VARCHAR(400) NULL. app/lib/GaugeTasks.php::edit,gate,goalGaps: edit accepts goal_measure beside due_on; new goalGaps($pdo) lists open tickets with no parent goal or no decision (adrs or none), and goal parents missing owner/measure/due/decision. app/lib/ControlGauges.php::queueGauge: reads goalGaps for the area:goals gauge (zero missing = pass). app/admin/control-console.php::tv_cb_wq_sections,tv_cb_wq_trow: goal parents show owner, measure, due and decision lines; each open ticket shows its goal and decision or No decision applies. Test the apply session adds: tools test for goalGaps (ticket without goal/decision counted; goal with all four not counted) plus a migration-twice check. Follow-up: seeding owners/measures/dates on the existing goal parents is data work via queue.py, not this release.",
    "done_when": "On the live Work queue every goal is a parent task showing owner, measure, due date and decision; every open ticket shows a goal and a decision (or 'No decision applies'); the area:goals gauge reports zero open tickets missing either.",
@@ -6122,9 +6114,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -6397,15 +6389,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "api/search.php (the ?removed= block, lines 66-71): the staff id is passed to SuggestionFlags::remove only when the request is a POST and its X-CSRF-Token matches the session's csrf_token (hash_equals, as Response::requireCsrf; not called itself, since a failed token must still count the visitor's x, never reject it); otherwise remove(..., null) counts the visitor x and records no staff block, never who. A GET ?removed= is always the visitor count. Header comment updated. js/search-panel.js::clicks (line 1175): the x sends a POST via fetch (keepalive, credentials include, X-CSRF-Token from the session's csrf as the suggestion.php call at 1184 gets it, fetched once from /api/auth/session.php csrf_token when missing) in place of sendBeacon GET; a visitor with no token still counts. SuggestionFlags.php unchanged: remove($staff null) already counts a visitor. Test (apply session adds tools/ test): GET and POST-without-token with a staff session leave blocked=0 and removed_n+1; POST with token blocks with blocked_by; byte-check api/search.php. Follow-up (not in scope): other GET beacons in search.php (?count=1) are not state-changing for staff.",
    "done_when": "On live, a ?removed= request carrying a staff session but no valid CSRF token records no staff block (visitor × still counted, never who); the staff block is a CSRF-checked POST. Confirmed by a test and a byte-check of api/search.php.",
-   "session": "",
+   "session": "PM task call (772-261218041758)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6414,9 +6406,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11175,7 +11167,9 @@
    "done_when": "",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the Decision Brief step: route: session, because its brief is still missing why it needs you, its high-risk territory, option a, a: pros, a: cons, option b, b: pros, b: cons, recommended, impact if delayed an hour after it reached Brief; the CEO's lane completes it so it reaches Needs Founder (#735). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "",
    "ready": false,
    "priority": 4,
@@ -11911,10 +11905,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17600,
+   "agent": 17610,
    "escalation": 241,
    "substitution": 567,
-   "person": 3010,
+   "person": 3013,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12025,10 +12019,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 432,
+    "agent": 442,
     "escalation": 7,
     "substitution": 13,
-    "person": 317,
+    "person": 320,
     "governance": 3
    }
   ],
@@ -12102,12 +12096,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1028,
+    "person": 1029,
     "governance": 21
    },
    {
     "role": "Guard rails",
-    "agent": 1036,
+    "agent": 1037,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12131,10 +12125,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14651,
+    "agent": 14658,
     "escalation": 167,
     "substitution": 369,
-    "person": 1119,
+    "person": 1121,
     "governance": 106
    },
    {
@@ -12219,7 +12213,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 661,
+    "agent": 663,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13095,13 +13089,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 160,
+    "person": 161,
     "governance": 2
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 14,
+    "agent": 15,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13110,10 +13104,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 280,
+    "agent": 287,
     "escalation": 7,
     "substitution": 9,
-    "person": 93,
+    "person": 95,
     "governance": 1
    },
    {
@@ -13164,7 +13158,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 69,
+    "agent": 71,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13360,11 +13354,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 171,
+  "planning": 170,
   "briefs_being_completed": 7,
   "building": 4,
-  "implementation": 1,
-  "confirmation": 74,
+  "implementation": 0,
+  "confirmation": 76,
   "stuck": 45,
   "done": 966
  }
