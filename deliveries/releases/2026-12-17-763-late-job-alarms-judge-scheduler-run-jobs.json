@@ -1,0 +1,44 @@
+{
+    "id": 763,
+    "title": "Late-job alarms judge scheduler-run jobs by the scheduler",
+    "why": "joblate:ses_setup_tick and joblate:team_tick kept flapping: with the one scheduler call (#1200) there are no per-job cron lines, so lateness was judged by a cron-line clock with no grace for the call's turn or held-back runs (decisions/0171 §5, §7).",
+    "proposals": "",
+    "zip": "ses-team-late-857-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha": "42859d32a23cc914b31ff5d62bc38cba3103543c847f5c13f1f11db77bcff6c6",
+            "size": 44625,
+            "live_was": "f7447c666f652b7a17ecccae9db48258b542d02cbb41ac46fcb58fad10297e29"
+        },
+        "app/lib/ControlAlarms.php": {
+            "sha": "a748c10780a50b2efc4e70a90f83acaa86c48a46cdcecb348a9be8ef2aac6c0f",
+            "size": 125098,
+            "live_was": "f434bfe31e574dcd009e48f03197cdcee44362fdc45eb9862b834e759357575b"
+        },
+        "app/ui/faq/140-how-the-site-works/0990-why-would-a-background-job-be-reported-late.md": {
+            "sha": "82fdf9c341f3dbb46489d37bb1b9a655bf20f5f31eeff45fb80de2d4efd775c9",
+            "size": 442,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T05:54:56+00:00",
+            "by": 0,
+            "msg": "Uploaded ses-team-late-857-2.zip: 3 files."
+        }
+    ]
+}
