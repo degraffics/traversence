@@ -1,0 +1,164 @@
+{
+ "ticket": 2263,
+ "release": "r5f",
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TeamRunner.php:route"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:send"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:taskDone"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "file",
+   "name": "releases/support-moves.json",
+   "access": "read",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:taskDone",
+  "app/lib/SupportQueue.php:escalate",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportQueue.php:areas",
+  "app/lib/SupportIntake.php:tasksFor",
+  "app/lib/SupportIntake.php:noGo",
+  "app/lib/TeamRunner.php:route",
+  "app/lib/TaskCall.php:send",
+  "app/lib/TaskCall.php:decide",
+  "app/lib/GaugeTasks.php:fromGit"
+ ],
+ "new": [
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:runCode",
+  "app/lib/SupportRun.php:agentLine",
+  "app/lib/SupportRun.php:fromGit",
+  "app/lib/SupportRun.php:noRunner",
+  "app/lib/SupportQueue.php:ensureTaskColumns"
+ ],
+ "gaps": [
+  {
+   "name": "Imports' clock",
+   "what": "SupportQueue::tick escalates an imported ticket one tier per time allowed while no worker exists (00002 is already Escalated).",
+   "suggest": "Settled by 0184 \u00a72 (time allowed assumes an owner can pick it up) and 0183 \u00a74.5 (a capacity wait is Delayed, counted as no failure): an import starts its clock when its first task's runner has run. Built with the existing support_tickets.capacity_wait column; no Tier V notify before it."
+  },
+  {
+   "name": "Brand scale has no numbers",
+   "what": "design/css-theme-brand.md and brand.md \u00a77 name typefaces, not a size scale; the console uses .78/.8/.82/.85/.86/.9/1.6rem.",
+   "suggest": "One step = the next smaller value in the console's own scale, applied at 390 and 1280; a Suggest a change to brand \u00a77 to state the scale."
+  },
+  {
+   "name": "pm-task.yml is disabled on GitHub",
+   "what": "The workflow stays disabled for the Work queue; enabling it runs every kind.",
+   "suggest": "A first step skips every kind except support-task, then it is enabled with gh api .../workflows/pm-task.yml/enable and undone by disable."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "the task Confirm category and area in Resolution tasks, its Agent cell",
+   "expected": "reads running (call <id>) or Done with its evidence, with no tick by a person",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 390,
+   "element": "the same task row and the ticket's text size",
+   "expected": "no sideways scroll; body, request and section text one step smaller than before",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "support_tasks, support-moves apply, the imports' clock",
+   "expected": "a move without evidence is refused; a role with no runner says so and escalates; an import's clock waits for its worker",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5f.php"
+  }
+ ]
+}
