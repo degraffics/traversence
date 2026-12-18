@@ -2,87 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50201012884)",
-   "id": 710,
-   "stage": "building",
-   "n": 18967,
-   "at": "2026-12-18T01:29:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50201012884)",
-   "id": 710,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50201012884 delivers it now, group \"new work visible\", P3, team: builder, design, verifier; with #710. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18968,
-   "at": "2026-12-18T01:29:35Z"
-  },
-  {
-   "session": "PM task call (709-261218012724)",
-   "id": 709,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 18969,
-   "at": "2026-12-18T01:31:13Z"
-  },
-  {
-   "session": "PM task call (709-261218012724)",
-   "id": 709,
-   "record": {
-    "kind": "result",
-    "body": "Release #742 live 2026-12-18 01:25Z, byte-checked (live-read/ticket.json). Live Thresholds page shows handoff_context_k = 200 with 'session manager is checked the same way, on each event' (live-read/verify-thresholds-1280.txt:759-761). Mirror QueueDispatch::record runs overGuide on every record carrying context_k (sync-app/lib/QueueDispatch.php:464-474, 512-520). Bench tools/queue-dispatch-tests/context-guide.php against the mirror: 9 passed, 0 failed (150k no incident; past 200k one R6 incident naming context, guide, cost; spend totals; no-context record adds none). Not shown: a real long session-manager run on live (no R6 context-guide incident or over-200k record in live-read; verifier.json had no reads), so no live breach seen either.",
-    "role": "PM task call"
-   },
-   "n": 18970,
-   "at": "2026-12-18T01:31:41Z"
-  },
-  {
-   "session": "PM task call (709-261218012724)",
-   "id": 709,
-   "record": {
-    "kind": "end",
-    "body": "verify done: pass on bench and live config",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 18971,
-   "at": "2026-12-18T01:31:43Z"
-  },
-  {
-   "session": "Builder (pm-run 50201012884, group 000)",
-   "id": 710,
-   "release": "new-work-710.zip",
-   "n": 18972,
-   "at": "2026-12-18T01:31:56Z"
-  },
-  {
-   "session": "PM task call (709-261218012724)",
-   "id": 709,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 709-261218012724: done \u00b7 release #742 is Live and byte-checked, the live guide is 200k, and the bench test passes 9/9. A real long session-manager run on live was not observed. (cost $0.19) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50201262492",
-    "role": "PM task call"
-   },
-   "n": 18973,
-   "at": "2026-12-18T01:32:24Z"
-  },
-  {
-   "session": "Builder (pm-run 50201012884, group 000)",
-   "id": 710,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50201012884: done \u00b7 new-work-710.zip \u00b7 cost $0.54 (the builder's call, for the group #710). https://github.com/degraffics/traversence/actions/runs/50201012884",
-    "role": "Builder"
-   },
-   "n": 18974,
-   "at": "2026-12-18T01:32:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50201012884)",
    "id": 2035,
    "record": {
     "kind": "result",
@@ -7483,7 +7402,14 @@
    },
    "n": 19670,
    "at": "2026-12-18T07:29:09Z"
+  },
+  {
+   "session": "Builder (pm-run 50248027073, group 000)",
+   "id": 86,
+   "release": "get-local-filter-10k-86.zip",
+   "n": 19671,
+   "at": "2026-12-18T07:32:32Z"
   }
  ],
- "last_n": 19669
+ "last_n": 19671
 }
