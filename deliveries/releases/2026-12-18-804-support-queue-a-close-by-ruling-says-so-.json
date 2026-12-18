@@ -1,0 +1,39 @@
+{
+    "id": 804,
+    "title": "Support queue: a close by ruling says so, and the proof ticket's false label is corrected",
+    "why": "Support step 5, r5g (#2263; the Senior CEO, live run 50369646184): TRV-20261218-00013's thread read 'Status Resolved → Closed: The requester confirmed: test ticket, proof done' though no requester confirmed (r5d used the 'confirmed' event). New event closed_by_ruling (Resolved → Closed, reason required) words 'Closed by ruling'; closeProofOnce uses it, and for a ticket already closed adds one 'Correction:' thread line once (the old line stays). Built over r5f's SupportQueue and SupportIntake.",
+    "proposals": "",
+    "zip": "support-step5-r5g.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportIntake.php": {
+            "sha": "74f26a408bcaea0b5e7c973985c7994b175cd5dbf1d14257cbfd72865e10f87b",
+            "size": 17923,
+            "live_was": "5dee0907caf61c91b52618f87a3588ad157b56e35b30ecc7917549b54b43088b"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "a74793b9b9c6a6bd221f48e83d5dbda2cfda4c2551ee432f3c0c325d93386772",
+            "size": 83527,
+            "live_was": "a2b688a61c643bf62d46d9bd0dbf7d0d03b7be6308784c125e13f10cad5036ea"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T19:40:48+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5g.zip: 2 files."
+        }
+    ]
+}
