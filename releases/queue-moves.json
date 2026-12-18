@@ -1,142 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2125,
-   "goal": "A site failure on any page or endpoint reaches its route (alarm, ticket or Pulse case) once per cause, for the team that must act",
-   "n": 17594,
-   "at": "2026-12-17T18:33:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2125,
-   "done_when": "catcher-chain-test.php passes; readiness-line-test.php passes; browser-error-test.php passes; research/ai-results/2109/inventory.md's NOBODY count re-run falls to the expected-user-error rows",
-   "n": 17595,
-   "at": "2026-12-17T18:33:36Z"
-  },
-  {
-   "session": "Builder (pm-run 50126497261, group 000)",
-   "id": 2102,
-   "release": "parallel-pm-752-r2.zip",
-   "n": 17596,
-   "at": "2026-12-17T18:33:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2125,
-   "scope": "app/lib/ControlSensor.php, app/lib/Database.php, app/lib/TicketGuard.php, app/lib/ControlAlarms.php, website/api/client-error.php, website/js/tv-error-report.js, tools/catcher-tests/",
-   "n": 17597,
-   "at": "2026-12-17T18:33:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2125,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (3 chain tests + inventory NOBODY re-run) and scope written from blueprint Step 1 'What the incident inventory found' and decisions/0183's note of 2026-12-17 (stage B order: every-path hook behind TicketGuard, then readiness lines, then browser errors)",
-    "role": "project-manager"
-   },
-   "n": 17598,
-   "at": "2026-12-17T18:33:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2126,
-   "goal": "Every request kind in blueprint Step 1 (customer defects, repeated friction, privacy/accessibility/legal/0066, security and sending alarms, site down, items coming due) reaches the Work queue by code, for the team that must act",
-   "n": 17599,
-   "at": "2026-12-17T18:33:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2126,
-   "done_when": "intake-pulse-defect-test.php passes (a Pulse case marked a site defect creates one linked Work ticket, and Done sends the reply); intake-friction-test.php passes (3 reports of the same friction open one ticket); intake-requests-test.php passes (privacy, accessibility, legal and 0066 each open one ticket with a deadline); intake-alarms-test.php passes (security alarm, sending alarm, site down from outside, checklist and review items coming due each open one linked ticket)",
-   "n": 17600,
-   "at": "2026-12-17T18:33:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2126,
-   "scope": "app/lib/TicketGuard.php, app/lib/Pulse.php, app/lib/GaugeTasks.php, app/lib/ControlAlarms.php, app/lib/Scheduler.php, tools/intake-tests/",
-   "n": 17601,
-   "at": "2026-12-17T18:33:55Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2126,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 routes taken from blueprint Step 1 table; one chain test per route group, each through TicketGuard (one ticket per cause); decisions/0183 stage C",
-    "role": "project-manager"
-   },
-   "n": 17602,
-   "at": "2026-12-17T18:33:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2127,
-   "goal": "The FAQ and rules match the code for the 7 mismatches, and no blueprint step can be skipped on a ticket",
-   "n": 17603,
-   "at": "2026-12-17T18:34:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2127,
-   "done_when": "mismatch-faq-test.php passes (for each of the 7: staff-task approval, contact-page reports, advocates' tickets, the CIO review ticket, the simplicity veto, the SMS cap ticket, business owners' support tickets, the FAQ entry is corrected or its route exists, one row each); blueprint-step-test.php passes (each blueprint step skipped holds the ticket); live: each of the 7 is FAQ corrected or route built, shown in the plan record per item",
-   "n": 17604,
-   "at": "2026-12-17T18:34:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2127,
-   "scope": "app/ui/faq/, app/lib/TicketGuard.php, app/lib/Releases.php, app/lib/GaugeTasks.php, tools/blueprint-tests/",
-   "n": 17605,
-   "at": "2026-12-17T18:34:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2127,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 Done when now states per mismatch FAQ corrected or route built, checked by a test and on live; the 7 are listed in claude-docs/ticket-blueprint.md:234; decisions/0183 stage D",
-    "role": "project-manager"
-   },
-   "n": 17606,
-   "at": "2026-12-17T18:34:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50126497261 plan 000 (#2124, #2125, #2126, #2127): done \u00b7 3 planned, 0 asked (#2124 recorded as already done) \u00b7 cost $0.20",
-    "role": ""
-   },
-   "n": 17607,
-   "at": "2026-12-17T18:34:13Z"
-  },
-  {
-   "session": "Builder (pm-run 50126497261, group 000)",
-   "id": 2102,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50126497261: done \u00b7 parallel-pm-752-r2.zip \u00b7 cost $0.28 (the builder's call, for the group #2102). https://github.com/degraffics/traversence/actions/runs/50126497261",
-    "role": "Builder"
-   },
-   "n": 17608,
-   "at": "2026-12-17T18:34:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50126497261)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50126497261 group 000 (#2102): done (#2102 done) \u00b7 parallel-pm-752-r2.zip; cost $0.28",
-    "role": "Project Manager"
-   },
-   "n": 17609,
-   "at": "2026-12-17T18:34:25Z"
-  },
-  {
    "session": "Project Manager (pm-run 50126497261)",
    "id": 2035,
    "record": {
@@ -13636,7 +13500,14 @@
    },
    "n": 18871,
    "at": "2026-12-18T00:33:31Z"
+  },
+  {
+   "session": "Builder (pm-run 50192598635, group 000)",
+   "id": 696,
+   "release": "b696.zip",
+   "n": 18872,
+   "at": "2026-12-18T00:34:31Z"
   }
  ],
- "last_n": 18871
+ "last_n": 18872
 }
