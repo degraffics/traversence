@@ -1,192 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50173389802)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50173389802 routes (#2035), mode triage: triage: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (reading tickets and the decisions they cite, one verdict each)",
-    "role": ""
-   },
-   "n": 18519,
-   "at": "2026-12-17T22:30:42Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "record": {
-    "kind": "start",
-    "body": "Builder start, #2110 r3: the PM verify's two fails at 22:07 (move 18459). (1) Staging never answered team_vet_tick's ask: staging runs only the cron lines it got when 'Staging runs its own jobs' was pressed (Scheduler::syncStaging copies live's lines of that moment, and staging's job_setup follows live only at a refresh, last 21+ days ago), so a job made since (team_vet_tick, release #722) has no way to run there. Fix: live's half runs staging's own copy of the script at once (its folder, its .env, a clean environment), not waiting on staging's cron. (2) The Team page's roles are folded in layer groups and have no Test ticket column: add the column (words in the cell, readable at 390) and open the active groups; live reads staging's results until Publish carries them.",
-    "role": "Builder"
-   },
-   "n": 18520,
-   "at": "2026-12-17T22:30:45Z"
-  },
-  {
-   "session": "Verifier (session_01CXLi5jMBGPSmnbvp8vccq1)",
-   "id": 2090,
-   "record": {
-    "kind": "result",
-    "body": "Verifier's live read of #2090 (release #729, report-2090-11.zip, live 21:11:45 UTC), 2026-12-17 22:18-22:31 UTC. Code: the live mirror (Sync 22:17 UTC) holds app/lib/Report.php sha256 605e61fe\u2026 and the FAQ entry 42081a5a\u2026, byte-equal to #729's files.\n(1) Pass. Live read verify as the test Executive (https://github.com/degraffics/traversence/actions/runs/50171366456, again https://github.com/degraffics/traversence/actions/runs/50172366731): /admin/config/control HTTP 200 at 1280 and 390, no sideways scroll, shows the card \"Report: Objectives \u00b7 Done \u00b7 In progress \u00b7 Needs attention \u00b7 Numbers\" with the five section buttons and \"Copy The Report, as text\"; /admin/config/control?tab=report and ?sreport=1 read at 1280 and 390. report-test on a copy of the live mirror's sync-app (MariaDB): all passed.\n(2) Pass. The Report's stage counts equal the queue's own export at the nearest time, twice: Report 22:18 UTC (https://github.com/degraffics/traversence/actions/runs/50171277455) = build-requests.json at 22:18:23Z (commit b7b5578e2): planning 84, building 94, confirmation 63, hold 40, found 7, brief 4, no stage 1, open 293 each. Report 22:24 UTC (https://github.com/degraffics/traversence/actions/runs/50172370564) = export 22:21:40Z (a14c9d710): planning 82, building 94, implementation 1, confirmation 62, hold 42, found 7, brief 4, no stage 1, open 293 each. In progress and Numbers say the same counts. report-numbers-test, report-stages-2090 (15), report-founder-late-2090 (9) and report-csp-2090 (6) all pass on the live mirror's copy.\n(3) Pass. python3 tools/page-audit/queue.py report (one command) returned the Report at 22:30 UTC (https://github.com/degraffics/traversence/actions/runs/50173360976): the same five sections, Open 292 by stage. /api/report.php's text and the Board's view both draw Report::build (sync-storage/api/report.php:25, sync-app/admin/control-console.php:2434); report-test's \"the session's text: the same sections in the same order\" passes; test_queue_report.py 2 passed.\n(4) Pass. Objectives on live lists one direction, the Founder's direction of 2026-12-17 ~12:20 UTC on #2035 (the 'decision' record from queue move by session_01CXLi5hHQFMD1MvbchdbjAU, carrying \"Measure: open tickets to zero; \u2026\"), with its Measure and \"Now: 293 open (not falling) \u00b7 86 past expected time\"; the rest is one line, \"Directions with no measure set: 32 (\u2026 the CEO sets one when recording the direction)\". Read from control_ticket_sessions decision records (Report.php:122, 265-278), not typed in.\nVerify: pass",
-    "role": "verifier"
-   },
-   "n": 18521,
-   "at": "2026-12-17T22:30:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50173389802)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50173389802: 6 tickets (4 stale, taken again); route: session, because a session call per batch (the default lane).",
-    "role": ""
-   },
-   "n": 18522,
-   "at": "2026-12-17T22:30:51Z"
-  },
-  {
-   "session": "PM task call (822-261217223008)",
-   "id": 822,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call started",
-    "role": "PM task call"
-   },
-   "n": 18523,
-   "at": "2026-12-17T22:31:13Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "stage": "building",
-   "note": "Verify 2110-261217220016 failed (move 18463): rework at Step 6 (ticket blueprint, Confirm's Fail), #2110 r3",
-   "n": 18524,
-   "at": "2026-12-17T22:31:15Z"
-  },
-  {
-   "session": "PM task call (99-261217223006)",
-   "id": 99,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call started",
-    "role": "PM task call"
-   },
-   "n": 18525,
-   "at": "2026-12-17T22:31:20Z"
-  },
-  {
-   "session": "PM task call (1033-261217223001)",
-   "id": 1033,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call: ADR check",
-    "role": "PM task call"
-   },
-   "n": 18526,
-   "at": "2026-12-17T22:31:26Z"
-  },
-  {
-   "session": "PM task call (822-261217223008)",
-   "id": 822,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: re-take it and route it to its build lane as the test-only follow-up; do not re-take the build or close it. Already set (my 19:32 UTC answer stands, queue-moves.json n 17914): the build is Live (release #654, live 2026-12-17 04:59 UTC; TaskCall::outcome 'waiting on release <zip>', blockedZip, onReleaseLive, ReleaseWatch::onLive), per decisions/0182 s2.4 and R38. Gap, re-checked now: tools/pm-task/task-call-test.php still has no 'waiting on release' or onReleaseLive case, and no release for it is in releases/inbox/, so the Done-when's 'tests cover both' is unmet and Confirm cannot pass. Route: the PM takes a Builder release that adds two cases to tools/pm-task/task-call-test.php (outcome() ends as waiting, not counted toward the 2-failure escalation, no help request; onReleaseLive restarts the call), using the batch draft research/ai-results/site-draft-822-r5/draft-822.md as its base. The watched condition is that release's Live, then the PM confirms on tests + Live + byte-check. Overdue is explained: nothing was built since 19:32. R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Nothing is tier 5.",
-    "role": "PM task call"
-   },
-   "n": 18527,
-   "at": "2026-12-17T22:31:30Z"
-  },
-  {
-   "session": "PM task call (822-261217223008)",
-   "id": 822,
-   "record": {
-    "kind": "result",
-    "body": "Answer recorded; tests for both cases still missing from task-call-test.php",
-    "role": "PM task call"
-   },
-   "n": 18528,
-   "at": "2026-12-17T22:31:32Z"
-  },
-  {
-   "session": "PM task call (99-261217223006)",
-   "id": 99,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set: same answer as moves 17673, 16950, 16701 and 16466; no re-take, route, replan, split, rescope or close. ADR check: rings build live (guides-rings-99.zip, release #652, byte-checked), tools/guide-tests/test_guide_rings.py exists, batch draft msgbatch_01Se7iCKDvWNDvxaG2A6E4BK matches it with no new money number (R36). Watched condition: the next Guides::draftTick ring walk that completes or skips each ring (or the cap's month reset if the $40 cap alone holds rings short); then the PM runs Confirm: per-ring published counts on admin/resource-guides.php, 1A town guides 70+, month spend <= $40. The overdue date comes from the Confirm check not yet being run, not from missing work: the PM should re-set the expected date to that event instead of re-escalating. The PM moves the stage, not a call (R0, 0182 2.5). R5 link set: Jason 2026-12-10, #628 move 1990 (3). Not tier 5; R29 untouched.",
-    "role": "PM task call"
-   },
-   "n": 18529,
-   "at": "2026-12-17T22:31:37Z"
-  },
-  {
-   "session": "PM task call (99-261217223006)",
-   "id": 99,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; no files touched",
-    "role": "PM task call"
-   },
-   "n": 18530,
-   "at": "2026-12-17T22:31:39Z"
-  },
-  {
-   "session": "PM task call (99-261217223006)",
-   "id": 99,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.15
-   },
-   "n": 18531,
-   "at": "2026-12-17T22:31:41Z"
-  },
-  {
-   "session": "PM task call (1033-261217223001)",
-   "id": 1033,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: not Tier 5, no replan, no split. Already set: Jason's ruling of 2026-12-10, #628 move 1990 (3) (agents process any ticket under their role; the R5 link is in the goal, help plan G18); the goal and Done when are the ticket's own (R3). The G34 build is already in the live mirror (traverse-3way-sync/sync-app/lib/TaskCall.php lines 1279 and 2025, '#1033 help plan G34'), confirmed again now; my earlier answer (move 17529) stands. Nothing to re-take or re-build: route it to the PM to re-run the verify on that live code and confirm on evidence. It waits on one watched condition: the next re-review on #201 and #837 settling within one more round (the Done when). Not a Founder matter.",
-    "role": "PM task call"
-   },
-   "n": 18532,
-   "at": "2026-12-17T22:31:42Z"
-  },
-  {
-   "session": "PM task call (1033-261217223001)",
-   "id": 1033,
-   "record": {
-    "kind": "result",
-    "body": "Answer recorded; no file changed; G34 code present in live mirror.",
-    "role": "PM task call"
-   },
-   "n": 18533,
-   "at": "2026-12-17T22:31:44Z"
-  },
-  {
-   "session": "PM task call (1033-261217223001)",
-   "id": 1033,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 18534,
-   "at": "2026-12-17T22:31:46Z"
-  },
-  {
-   "session": "PM task call (151-261217223004)",
-   "id": 151,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call for #34246",
-    "role": "PM task call"
-   },
-   "n": 18535,
-   "at": "2026-12-17T22:31:49Z"
-  },
-  {
    "session": "PM task call (822-261217223008)",
    "id": 822,
    "record": {
@@ -9147,7 +8961,14 @@
    "release": "wq2162.zip",
    "n": 19368,
    "at": "2026-12-18T04:30:39Z"
+  },
+  {
+   "session": "Builder (pm-run 50224317277, group 000)",
+   "id": 841,
+   "release": "alarms-841.zip",
+   "n": 19369,
+   "at": "2026-12-18T04:31:50Z"
   }
  ],
- "last_n": 19368
+ "last_n": 19369
 }
