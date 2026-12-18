@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T00:31:24.915Z",
+ "at": "2026-12-18T00:33:23.422Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -4818,9 +4818,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9951,7 +9951,8 @@
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 2067-261218003040 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
    "ready": false,
@@ -11835,8 +11836,20 @@
    }
   ],
   "untyped": {
-   "count": 391,
+   "count": 393,
    "last_day": [
+    {
+     "record": 34916,
+     "ticket": 2067,
+     "kind": "incident",
+     "words": "0182: PM task call (2067-261218003040) · task #2067 · 2026-12-18 00:32 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 34915,
+     "ticket": 2067,
+     "kind": "outcome",
+     "words": "Task call 2067-261218003040: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
     {
      "record": 34843,
      "ticket": 2067,
@@ -11944,18 +11957,6 @@
      "ticket": 2144,
      "kind": "outcome",
      "words": "Task call 2144-261217223018: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
-    },
-    {
-     "record": 34361,
-     "ticket": 199,
-     "kind": "incident",
-     "words": "0182: PM task call (199-261217223016) · task #199 · 2026-12-17 22:41 UTC · its check failed or it gave no verdict: code…"
-    },
-    {
-     "record": 34360,
-     "ticket": 199,
-     "kind": "outcome",
-     "words": "Task call 199-261217223016: failed · code and Live byte-check match the ticket, but the founder notice tests are red (8…"
     }
    ]
   },
@@ -11987,10 +11988,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17263,
+   "agent": 17268,
    "escalation": 239,
    "substitution": 554,
-   "person": 2744,
+   "person": 2745,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12101,10 +12102,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 95,
+    "agent": 100,
     "escalation": 5,
     "substitution": 0,
-    "person": 51,
+    "person": 52,
     "governance": 0
    }
   ],
@@ -12183,7 +12184,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1023,
+    "agent": 1024,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12215,10 +12216,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14429,
+    "agent": 14433,
     "escalation": 165,
     "substitution": 360,
-    "person": 1042,
+    "person": 1043,
     "governance": 105
    },
    {
@@ -13168,7 +13169,7 @@
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13177,10 +13178,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 58,
+    "agent": 62,
     "escalation": 5,
     "substitution": 0,
-    "person": 16,
+    "person": 17,
     "governance": 0
    },
    {
@@ -13400,9 +13401,9 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 175,
   "briefs_being_completed": 4,
-  "building": 4,
+  "building": 5,
   "implementation": 1,
   "confirmation": 72,
   "stuck": 42,
