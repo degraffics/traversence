@@ -15,6 +15,17 @@ export const look = () => {
     scrollW: document.documentElement.scrollWidth, viewW: window.innerWidth,
     sticksOut: [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && el.getBoundingClientRect().width > 0).slice(0, 8)
       .map((el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''} right ${Math.round(el.getBoundingClientRect().right)}`),
+    // #2263 r5f3 (Jason's phone screenshot): the layout facts a width check needs. main = the widest of the page's own block (.st-t, else the
+    // first <main>); share = its width / the window; beside = the visible elements next to it on its row (a rail or an empty column);
+    // chain = each ancestor's width, display and grid columns (so a two-column wrapper is found, not guessed); cut = text drawn with an
+    // ellipsis or clipped (its scrollWidth wider than what shows), the ticket number and the subject among them
+    layout: (() => {
+      const m = document.querySelector('.st-t') || document.querySelector('main') || document.body; const r = m.getBoundingClientRect(); const vw = window.innerWidth;
+      const chain = []; for (let e = m; e && e !== document.documentElement; e = e.parentElement) { const c = getComputedStyle(e); chain.push(`${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''} ${Math.round(e.getBoundingClientRect().width)}px ${c.display}${c.display.includes('grid') ? ' cols ' + c.gridTemplateColumns : ''}${c.display.includes('flex') ? ' ' + c.flexDirection : ''}`); }
+      const beside = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 20 && b.height > 20 && b.left >= r.right - 1 && b.top < r.bottom && b.bottom > r.top && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 6).map((e) => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : ''} left ${Math.round(e.getBoundingClientRect().left)}`);
+      const cut = [...document.querySelectorAll('body *')].filter((e) => e.children.length === 0 && e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1 && /ellipsis/.test(getComputedStyle(e).textOverflow)).slice(0, 8).map((e) => (e.textContent || '').trim().slice(0, 40));
+      return { mainLeft: Math.round(r.left), mainWidth: Math.round(r.width), share: +(r.width / vw).toFixed(2), beside, chain: chain.slice(0, 8), cut };
+    })(),
     fonts: { body: document.body ? getComputedStyle(document.body).fontSize : '',
       ticketNumber: (() => { const el = [...document.querySelectorAll('h1, h2, h3, a, span, strong, td, dd, div')].find((e) => e.children.length === 0 && /^TRV-\d{8}-\d+$/.test((e.textContent || '').trim())); return el ? getComputedStyle(el).fontSize : ''; })() } };
 };
@@ -37,6 +48,6 @@ export async function readDw(p, d, w, SITE, OUT) {
   try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch {}
   const why = status >= 400 || status === 0 ? `HTTP ${status}` : /\/admin\/login\.php/.test(r.url) ? 'sent to sign in' : r.text.trim().length < 40 ? 'the page showed almost nothing' : '';
   const hay = (r.text + '\n' + r.controls.join('\n')).toLowerCase();
-  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })) };
+  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, layout: r.layout, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })) };
 }
 
