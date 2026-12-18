@@ -1,9 +1,80 @@
 {
  "release": "745",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T02:24:30.464Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (ops-staff, /admin/config/control, phone)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "ops-staff",
+   "page": "/admin/config/control",
+   "size": "phone",
+   "what": "A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page",
+   "before": "",
+   "after": "\"New\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 1,
+ "done_when": [
+  {
+   "what": "A new ticket shows as New with its entered time and the list sorts by newest (Entered)",
+   "page": "/admin/config/control",
+   "shows": "New",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (/admin/config/control, phone)"
+ ],
+ "notes": [
+  "executive|/admin/config/control|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 97,
- "run": "https://github.com/degraffics/traversence/actions/runs/50208041183",
- "signins_failed": {}
+ "seconds": 347,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50208640675",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/control",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/745/admin-config-control-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/745/admin-config-control-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/control",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/745/admin-config-control-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/745/admin-config-control-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/745/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/745/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/745/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/745/faq-php-390-after.jpg"
+  }
+ ]
 }
