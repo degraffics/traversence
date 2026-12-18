@@ -7616,6 +7616,23 @@
    },
    "n": 19736,
    "at": "2026-12-18T08:06:41Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
+    "why": "#2162's PM verify passed at 04:51 and 07:50 and it stays at Confirmation, 'expected: when its verifier's pass on live'. #2090 closed only because a session verifier happened to pass it (move 18521). #2033, #2032 and #2034 will wait the same way. Nothing in code starts the independent verifier.",
+    "source": "Senior CEO, 2026-12-18 08:06 UTC; #2090, #2162",
+    "goal": "Live harm: no ticket with a release reaches Done unless a session happens to verify it independently",
+    "goal_words": "Live harm: no ticket with a release reaches Done unless a session happens to verify it independently",
+    "level": "critical",
+    "type": "issue",
+    "words": "ADR check: already set. Blueprint Step 11: the PM calls the audit team after Publish, the Verifier member checks each Done-when item, and only the team's pass sets Done; R0: code does the routine work. This repairs a set rule. Suggested Done when: a named test where a ticket at Confirmation whose PM verify ended done (passHeld empty) gets one Verifier call dispatched (a task call kind 'independent-verify', or the team's verifier role), never a session that built its release; and its pass closes the ticket through DecidingPm.",
+    "refs": []
+   },
+   "n": 19737,
+   "at": "2026-12-18T08:06:44Z"
   }
  ],
  "last_n": 19736
