@@ -6,42 +6,49 @@
     "zip": "709-context-guide.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 01:19:46",
     "staged_at": "2026-12-18 01:19:47",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 01:25:37",
+    "live_at": "2026-12-18 01:25:37",
     "files": {
         "app/lib/Thresholds.php": {
             "sha": "eb4b8fb1d4469d126b2d07cffba6fe20d0063fb0f7ace6d7c3a8551ad0d495aa",
             "size": 50792,
-            "live_was": "716058a8a888d3e90bad167d6389fc41a81aaca1e45b57926efe43e162050f0b"
+            "live_was": "716058a8a888d3e90bad167d6389fc41a81aaca1e45b57926efe43e162050f0b",
+            "existed": true,
+            "old_sha": "716058a8a888d3e90bad167d6389fc41a81aaca1e45b57926efe43e162050f0b"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "0f6b479a5d2da5c0bd21f7d34ef759ada049f99b92f1077280528dfec25beb87",
             "size": 69026,
-            "live_was": "ae080bc22b06b121acdd987e5a3f91683cb89a9f0511d248ab3b42d9a62cc375"
+            "live_was": "ae080bc22b06b121acdd987e5a3f91683cb89a9f0511d248ab3b42d9a62cc375",
+            "existed": true,
+            "old_sha": "ae080bc22b06b121acdd987e5a3f91683cb89a9f0511d248ab3b42d9a62cc375"
         },
         "app/admin/control-console.php": {
             "sha": "0b7088555d1a6e3a2289ac7ab2a8bd409a72833e69e4346468d8398ff955f1fc",
             "size": 388352,
-            "live_was": "7533d1f2f98eb2e735042be9b828e1a4200536b3e60f1e60c406315ba3cd9727"
+            "live_was": "7533d1f2f98eb2e735042be9b828e1a4200536b3e60f1e60c406315ba3cd9727",
+            "existed": true,
+            "old_sha": "7533d1f2f98eb2e735042be9b828e1a4200536b3e60f1e60c406315ba3cd9727"
         },
         "app/ui/faq/140-how-the-site-works/0197-how-does-the-site-keep-its-own-helper-sessions-from-running-too-long.md": {
             "sha": "c936979fe9d9c166db7aa7f54ce3dd926b50aae09bc6242051641bed3531f427",
             "size": 518,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T01:19:47+00:00",
+        "where": "live",
+        "at": "2026-12-18T01:25:41+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,41 @@
             "at": "2026-12-18T01:19:47+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T01:19:49+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T01:22:56+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T01:23:00+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #709's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #709 (queue.py record 709 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #742: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T01:25:37+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0183 §10 (a session hands off at 200k context, at a handoff point, R6); decisions/0182 Why (handoffs at 320k-735k instead of 200k) and its CEO 200k line; CLAUDE.md R6 and), 2026-12-18 01:25:37 UTC, ticket #709."
+        },
+        {
+            "at": "2026-12-18T01:25:37+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T01:25:37+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T01:25:40+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
