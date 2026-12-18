@@ -2,29 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "(top)",
-    "diagnose",
-    "open",
-    "proof"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kVDk453XcvFHPAehQ",
-   "why": "release support-step5-r5a.zip",
-   "since": "2026-12-18T18:31:31Z",
-   "expires": "2026-12-18T23:07:16Z",
-   "release": "support-step5-r5d.zip",
-   "callers": {
-    "proof": [
-     "app/scripts/support_tick.php"
-    ],
-    "diagnose": [
-     "website/api/support.php"
-    ]
-   }
-  },
-  {
    "path": "app/scripts/support_tick.php",
    "functions": [
     "(top)"
@@ -223,6 +200,36 @@
    "since": "2026-12-18T19:27:36Z",
    "expires": "2026-12-18T23:29:26Z",
    "release": "founder-push-2283.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportIntake.php",
+   "functions": [
+    "closeProofOnce"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5mK2r1JHdFVYRCDLUX",
+   "why": "release support-step5-r5g.zip",
+   "since": "2026-12-18T19:39:35Z",
+   "expires": "2026-12-18T23:39:35Z",
+   "release": "support-step5-r5g.zip",
+   "callers": {
+    "closeProofOnce": [
+     "app/scripts/support_tick.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5mK2r1JHdFVYRCDLUX",
+   "why": "release support-step5-r5g.zip",
+   "since": "2026-12-18T19:39:35Z",
+   "expires": "2026-12-18T23:39:35Z",
+   "release": "support-step5-r5g.zip",
    "callers": {}
   }
  ],
@@ -969,6 +976,32 @@
   }
  ],
  "freed": [
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "(top)",
+    "diagnose",
+    "open",
+    "proof"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kVDk453XcvFHPAehQ",
+   "why": "release support-step5-r5a.zip",
+   "since": "2026-12-18T18:31:31Z",
+   "expires": "2026-12-18T23:07:16Z",
+   "release": "support-step5-r5d.zip",
+   "callers": {
+    "proof": [
+     "app/scripts/support_tick.php"
+    ],
+    "diagnose": [
+     "website/api/support.php"
+    ]
+   },
+   "freed_why": "its release support-step5-r5d.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5mK2r1JHdFVYRCDLUX",
+   "freed_at": "2026-12-18T19:39:35Z"
+  },
   {
    "path": "app/lib/SupportQueue.php",
    "functions": [
