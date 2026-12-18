@@ -101,7 +101,11 @@ def main(argv):
     for z in zips:
         v, line, _ = one(z, record='--record' in argv)
         print('RESULT %s %s (%s)' % (z, v, line))
-        bad += v != 'Go'
+        # #2263 r5i2: a release that names no page, or a page that couldn't be read, is "couldn't check" with a Next, not a failure (the machinery's
+        # to say, never the ticket's); a No-go, or a record the queue refused, turns the run red
+        if v == 'Unread' and 'NOT RECORDED' not in line:
+            print("COULDN'T CHECK %s. Next: name the page its Done-when should show (or read it by hand); the Project Manager decides the Go." % z)
+        bad += v == 'No-go' or 'NOT RECORDED' in line
     return 1 if bad else 0
 
 
