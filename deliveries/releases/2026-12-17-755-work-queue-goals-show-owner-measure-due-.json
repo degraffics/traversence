@@ -6,25 +6,28 @@
     "zip": "goal-fields-750.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 04:10:07",
     "staged_at": "2026-12-18 04:10:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 04:17:12",
+    "live_at": "2026-12-18 04:17:12",
     "files": {
         "app/ui/faq/170-team/0050-what-do-the-work-queue-s-goals-show.md": {
             "sha": "cccd039945d37e635d770a91863ae0a20c4fff9509f6f2d6e11ba8bb68e3b45e",
             "size": 347,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/admin/control-console.php": {
             "sha": "4d0ccb85a9c7f30b2488ad47fd86ad98a45151f0c70344934acda961629ad1c7",
             "size": 394180,
-            "live_was": "0267f4ac05657dea0c7262c4655fc173638bbaede1782361553b5dea6eece776"
+            "live_was": "0267f4ac05657dea0c7262c4655fc173638bbaede1782361553b5dea6eece776",
+            "existed": true,
+            "old_sha": "0267f4ac05657dea0c7262c4655fc173638bbaede1782361553b5dea6eece776"
         },
         "app/migrations/2026-12-11_goal_fields.sql": {
             "sha": "18240945534602a4e6b6b23f69d30da58a7d28f6e407eeec25b1f093c69a5853",
@@ -34,12 +37,16 @@
         "app/lib/ControlGauges.php": {
             "sha": "103e32ebeb7dabdfcf695006529ec0ed021dcca86781a6b798e77e3d7f35eaa1",
             "size": 48356,
-            "live_was": "c5af92ea271043acd6085fd5e9237a9ac5744d74182753c1a2491ebad4751994"
+            "live_was": "c5af92ea271043acd6085fd5e9237a9ac5744d74182753c1a2491ebad4751994",
+            "existed": true,
+            "old_sha": "c5af92ea271043acd6085fd5e9237a9ac5744d74182753c1a2491ebad4751994"
         },
         "app/lib/GaugeTasks.php": {
             "sha": "1724b905153ace60c6117fe52efd95f0c04bc5dd39a6cfe0aaa6d15250e3d89e",
             "size": 166963,
-            "live_was": "797cbbde4b02ed8bfa67aae69d3e1ed59cab4b91477fc11d8a23f092a3f0f161"
+            "live_was": "797cbbde4b02ed8bfa67aae69d3e1ed59cab4b91477fc11d8a23f092a3f0f161",
+            "existed": true,
+            "old_sha": "797cbbde4b02ed8bfa67aae69d3e1ed59cab4b91477fc11d8a23f092a3f0f161"
         }
     },
     "migrations": [
@@ -47,8 +54,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T04:10:10+00:00",
+        "where": "live",
+        "at": "2026-12-18T04:17:17+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,19 +63,9 @@
                 "3 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-11_goal_fields.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -103,6 +100,41 @@
             "at": "2026-12-18T04:10:10+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T04:10:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T04:14:37+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T04:14:40+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #750's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #750 (queue.py record 750 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #755: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T04:17:12+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: 0179 §high-risk territories (ticket-tier goes to its Tier 4), 0183 (Work queue stages, owner/measure/due/decision on goals), R11/R34 (migration additive, guarded via information_sc), 2026-12-18 04:17:12 UTC, ticket #750."
+        },
+        {
+            "at": "2026-12-18T04:17:12+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T04:17:12+00:00",
+            "by": 0,
+            "msg": "Published: 4 files, after its 1 migration ran first (2026-12-11_goal_fields.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T04:17:16+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
