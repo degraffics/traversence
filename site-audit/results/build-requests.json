@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:25:49.901Z",
+ "at": "2026-12-18T02:30:13.974Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -5569,7 +5569,7 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #240, #251.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "market-724-refunded.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": 4,
@@ -5588,7 +5588,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6746,7 +6746,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 1:15 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5887. Opened by the system; it clo",
+   "why": "It stays down: open since Dec 18, 02:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 2:15 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5897. Opened by the system; i",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -7353,41 +7353,6 @@
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Ready",
-   "late": false
-  },
-  {
-   "id": 996,
-   "at_utc": "2026-12-10T21:33:25Z",
-   "gauge": "area:releases",
-   "build": "",
-   "item": "Release watch: a live release is byte-checked as soon as its sync lands, not at releases_tick's next run (help plan G27)",
-   "what": "Release watch: a live release is byte-checked as soon as its sync lands, not at releases_tick's next run (help plan G27)",
-   "was": "task",
-   "why": "releases_tick's cron line drifted to */21 and BeforeAfter::tickPace never re-reads it once its remembered pace matches; the 3-way sync's commit isn't an event the site hears, so a byte check waits up to 21 minutes (R38: events, not timers).",
-   "source": "releases/help-plan.json G27; #628",
-   "owner": "system · Project Manager",
-   "release": "release-watch-g26-g27-628.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "A release reads Live, byte-checked within a couple of minutes of its Sync commit; tickPace's test puts a drifted line back; releases-pull.php runs the release watch.",
-   "session": "PM task call (996-261218022225)",
-   "returned": "",
-   "help": [
-    "Help request: task call 996-261212000514 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -8976,7 +8941,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 12:55 AM UTC · last started Dec 18, 12:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5866. Opened by the system; it close",
+   "why": "It stays down: open since Dec 18, 02:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 2:10 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5896. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9087,7 +9052,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 1:16 AM UTC · last started Dec 18, 1:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5884. Opened by the system; it closes by i",
+   "why": "It stays down: open since Dec 18, 02:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 2:16 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5895. Opened by the system; it close",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11900,7 +11865,7 @@
    }
   ],
   "untyped": {
-   "count": 407,
+   "count": 405,
    "last_day": [
     {
      "record": 35318,
@@ -12052,10 +12017,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17468,
+   "agent": 17474,
    "escalation": 241,
    "substitution": 559,
-   "person": 2872,
+   "person": 2873,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12166,10 +12131,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 300,
+    "agent": 306,
     "escalation": 7,
     "substitution": 5,
-    "person": 179,
+    "person": 180,
     "governance": 1
    }
   ],
@@ -12187,7 +12152,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 197,
+    "person": 198,
     "governance": 23
    },
    {
@@ -12280,7 +12245,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14554,
+    "agent": 14560,
     "escalation": 167,
     "substitution": 363,
     "person": 1077,
@@ -13227,7 +13192,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
     "governance": 0
    },
    {
@@ -13251,7 +13216,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 183,
+    "agent": 189,
     "escalation": 7,
     "substitution": 3,
     "person": 51,
@@ -13492,12 +13457,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 175,
+  "planning": 176,
   "briefs_being_completed": 5,
   "building": 2,
   "implementation": 0,
-  "confirmation": 74,
+  "confirmation": 73,
   "stuck": 45,
-  "done": 980
+  "done": 981
  }
 }
