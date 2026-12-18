@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50184678501)",
-   "id": 612,
-   "stage": "building",
-   "n": 18738,
-   "at": "2026-12-17T23:40:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50184678501)",
-   "id": 612,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50184678501 delivers it now, group \"System learning\", P3, team: builder, verifier; with #612. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18739,
-   "at": "2026-12-17T23:40:52Z"
-  },
-  {
    "session": "Builder (pm-run 50184678501, group 000)",
    "id": 612,
    "release": "corrections-2.zip",
@@ -8242,7 +8224,18 @@
    },
    "n": 19504,
    "at": "2026-12-18T05:40:32Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50233984234)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50233984234 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19505,
+   "at": "2026-12-18T05:40:54Z"
   }
  ],
- "last_n": 19504
+ "last_n": 19505
 }
