@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM triage run 50279546723 sent to the site as triage-2035-50279546723: 2 tickets: 0 do, 1 merge, 1 close, 0 done, 0 tier5; the executives agreed with 2 of 2 spot-checked; cost $0.22 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50279546723",
-    "role": ""
-   },
-   "n": 20057,
-   "at": "2026-12-18T10:52:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50279546723)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50279546723 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50279546723",
     "role": ""
    },
@@ -4278,7 +4267,23 @@
    },
    "n": 20456,
    "at": "2026-12-18T18:09:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Rules enforced by code, for every session, agent and gate: (1) releases/rules.json, a registry of every build-governing rule (CLAUDE.md R-rules, Master AOS sections, decisions), each with id, source file + section + quote, applies_to (kinds of change: admin page, public page, endpoint, migration, data fix, email, worker, content), and enforcement: a named code check, or a required cited field in t",
+    "why": "Jason, 2026-12-18 ~18:15 UTC: 'so if we have rules and ADR's but we dont follow them why have them?' and 'can we make this a tool for all to use. as set process coded to eliminate this problem once and for all.' Cases: the Support queue placed in Back-Office against Master AOS \u00a78 workspace 1; the blank page; R0.",
+    "source": "",
+    "goal": "Support queue",
+    "goal_words": "Support queue",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "rules_check.py refuses a map for an admin section with no AOS \u00a78 citation (test) and one whose module doesn't match the citation; send.py runs it; a decision file change without rules.json entries is refused (test); the inventory is merged with every CLAUDE.md rule classified"
+   },
+   "n": 20457,
+   "at": "2026-12-18T18:12:41Z"
   }
  ],
- "last_n": 20456
+ "last_n": 20457
 }
