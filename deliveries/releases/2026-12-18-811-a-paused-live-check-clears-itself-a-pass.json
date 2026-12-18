@@ -1,0 +1,34 @@
+{
+    "id": 811,
+    "title": "A paused live check clears itself: a passing re-check lifts the pause, a timeout never pauses",
+    "why": "Jason: 'Paused requiring a button is absurd ... it should clear on recheck.' Release #784 sat paused since 15:20 UTC because one page gave no answer (a timeout, not a server error) and nothing re-ran its live check. smokeItem now treats a page with no answer as 'couldn't check' (decisions/0184 §3), publishPart's checks lifts the pause on a pass, and the tick re-checks a release paused by a failed live check (up to 12 times, each tick; R38) and clears the pause when it passes.",
+    "proposals": "",
+    "zip": "releases-recheck-2300.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Releases.php": {
+            "sha": "89f6e9751ff06d0896a38968e3b139590c638427f3cd27723bb5b3735b1d0921",
+            "size": 234385,
+            "live_was": "5830a1c4cd5f77b8199e6680e36ce5e6fa1f3e5a4b9d734e4514ee47beb94cc8"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T21:19:34+00:00",
+            "by": 0,
+            "msg": "Uploaded releases-recheck-2300.zip: 1 files."
+        }
+    ]
+}
