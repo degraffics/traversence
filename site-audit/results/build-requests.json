@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T20:17:34.371Z",
+ "at": "2026-12-18T20:30:44.454Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8293,7 +8293,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:55 PM UTC · last started Dec 18, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6154. Opened by the ",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:55 PM UTC · last started Dec 18, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6154. Opened by the ",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8369,7 +8369,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 4:45 PM UTC · last started Dec 18, 3:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6138. Opened by the system; it",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 4:45 PM UTC · last started Dec 18, 3:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6138. Opened by the system; it",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-1381-2071.zip",
@@ -11868,11 +11868,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "done_when": "A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
-   "session": "",
+   "session": "PM task call (2290-261218202435)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11881,11 +11881,44 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
+   "late": false
+  },
+  {
+   "id": 2293,
+   "at_utc": "2026-12-18T20:30:05Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: The one scheduler call stays down",
+   "what": "Alarm: The one scheduler call stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 18, 19:26 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The one scheduler call had drifted from every minute. What to do: Put back every minute by the scheduler itself; find who or what edited the line in cPanel Its alarm: https://traversence.com/admin/config/control#cb-alarm-6164. Opened by the system; it closes by it",
+   "source": "The system: an alarm (scheduler_call_pace)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2290 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2293 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12277,6 +12310,12 @@
    "count": 240,
    "last_day": [
     {
+     "record": 39448,
+     "ticket": 2290,
+     "kind": "incident",
+     "words": "0182: ticket #2290 · task #2290 · 2026-12-18 20:24 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
      "record": 39384,
      "ticket": 2283,
      "kind": "incident",
@@ -12389,12 +12428,6 @@
      "ticket": 637,
      "kind": "incident",
      "words": "0182: ticket #637 · task #637 · 2026-12-18 16:45 UTC · No activity for 6.5 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 39255,
-     "ticket": 1031,
-     "kind": "incident",
-     "words": "R6: PM task call (1031-261218043249) · task #1031 · 2026-12-18 16:34 UTC · claim held with no sign of work since Dec 18…"
     }
    ]
   },
@@ -12426,11 +12459,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20135,
+   "agent": 20161,
    "escalation": 241,
-   "substitution": 633,
-   "person": 3785,
-   "governance": 238
+   "substitution": 638,
+   "person": 3787,
+   "governance": 239
   },
   "agent_share": 0.958,
   "days": [
@@ -12540,11 +12573,11 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2967,
+    "agent": 2993,
     "escalation": 7,
-    "substitution": 79,
-    "person": 1092,
-    "governance": 43
+    "substitution": 84,
+    "person": 1094,
+    "governance": 44
    }
   ],
   "roles": [
@@ -12622,7 +12655,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1091,
+    "agent": 1112,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12646,19 +12679,19 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16671,
+    "agent": 16672,
     "escalation": 167,
-    "substitution": 393,
-    "person": 1293,
+    "substitution": 395,
+    "person": 1294,
     "governance": 113
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 110,
-    "person": 483,
-    "governance": 52
+    "substitution": 113,
+    "person": 484,
+    "governance": 53
    },
    {
     "role": "Sales Director",
@@ -12734,7 +12767,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 883,
+    "agent": 887,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13643,7 +13676,7 @@
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 69,
+    "agent": 90,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13661,10 +13694,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 2300,
+    "agent": 2301,
     "escalation": 7,
-    "substitution": 33,
-    "person": 267,
+    "substitution": 35,
+    "person": 268,
     "governance": 8
    },
    {
@@ -13672,9 +13705,9 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 44,
-    "person": 161,
-    "governance": 28
+    "substitution": 47,
+    "person": 162,
+    "governance": 29
    },
    {
     "day": "2026-12-18",
@@ -13742,7 +13775,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 291,
+    "agent": 295,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13759,6 +13792,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T20:28:59Z",
+    "who": "Session (session_01CXLi5mJhFzxzYyt6wifw6Y)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T20:27:35Z",
+    "who": "Session (session_01CXLi5hcc9iMgQ8iHDVhAL3)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:22:49Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T20:22:22Z",
+    "who": "builder (session_01CXLi5iu49NQhNimF4AYfNH)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:20:32Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2283,
     "at_utc": "2026-12-18T20:16:50Z",
@@ -13898,41 +13966,6 @@
     "who": "Session (session_01CXLi5gzUWzYLEwJUYkL8HQ)",
     "step": "release",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T17:47:29Z",
-    "who": "Session (session_01CXLi5gzUWzYLEwJUYkL8HQ)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T17:43:08Z",
-    "who": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T17:28:41Z",
-    "who": "Session (session_01CXLi5jSAuDK7zhhUgEiC85)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T17:24:08Z",
-    "who": "Session (session_01CXLi5jSAuDK7zhhUgEiC85)",
-    "step": "release",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T17:21:51Z",
-    "who": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
@@ -13942,8 +13975,8 @@
   "briefs_being_completed": 9,
   "building": 1,
   "implementation": 0,
-  "confirmation": 101,
+  "confirmation": 102,
   "stuck": 44,
-  "done": 990
+  "done": 992
  }
 }
