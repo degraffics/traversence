@@ -66,15 +66,18 @@ class SendAndVerify(Base):
         os.makedirs(os.path.join(self.docs, 'releases', 'inbox'), exist_ok=True)
         checkout.write_local(checkout.empty(), self.docs)
         newbody = WORDS.replace('strtolower', 'trim')
-        z = self.zip({'app/lib/LocalWords.php': newbody}, 'fix_20261113.zip')
-        r = run([os.path.join(tools, 'send.py'), z, '--mirror', self.mirror, '--note', 'n built on Sync: x', '--session', 'A'])
+        # the door (package_gate) wants what a release must say: its scope, its proof and the sync it was built on; send.py is not loosened
+        plan = {'scope': ['app/lib/LocalWords.php'], 'no_tests_reason': 'a fixture release in a fake docs repo: the claim is what is tested',
+                'evidence': 'test_checkout_hooks: the claim is taken by the send and released by verify'}
+        z = self.zip({'app/lib/LocalWords.php': newbody}, 'fix_20261113.zip', plan)
+        r = run([os.path.join(tools, 'send.py'), z, '--mirror', self.mirror, '--note', 'n built on Sync: 2026-11-13 00:00 UTC', '--session', 'A'])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         d = json.load(open(os.path.join(self.docs, 'releases', 'checkouts.json')))
         self.assertEqual([(c['path'], c['functions'], c['kind'], c['release']) for c in d['claims']],
                          [('app/lib/LocalWords.php', ['match'], 'change', 'fix_20261113.zip')])
         # another session's send of the same function is refused before the zip check
-        z2 = self.zip({'app/lib/LocalWords.php': WORDS.replace('strtolower', 'ucfirst')}, 'other_20261113.zip')
-        r = run([os.path.join(tools, 'send.py'), z2, '--mirror', self.mirror, '--note', 'n', '--session', 'B'])
+        z2 = self.zip({'app/lib/LocalWords.php': WORDS.replace('strtolower', 'ucfirst')}, 'other_20261113.zip', plan)
+        r = run([os.path.join(tools, 'send.py'), z2, '--mirror', self.mirror, '--note', 'n built on Sync: 2026-11-13 00:00 UTC', '--session', 'B'])
         self.assertEqual(r.returncode, 1)
         self.assertIn('being changed by A', r.stdout)
         # the release goes live: verify releases the claim

@@ -64,10 +64,10 @@ class Base(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def zip(self, files, name='build.zip'):
+    def zip(self, files, name='build.zip', plan=None):
         p = os.path.join(self.tmp, name)
         with zipfile.ZipFile(p, 'w') as z:
-            z.writestr('release.json', json.dumps({'ticket': 1, 'title': 't', 'why': 'w', 'proposals': [], 'switch': ''}))
+            z.writestr('release.json', json.dumps(dict({'ticket': 1, 'title': 't', 'why': 'w', 'proposals': [], 'switch': ''}, **(plan or {}))))
             for n, body in files.items():
                 z.writestr(n, body)
         return p
