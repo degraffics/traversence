@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50217362696, plan 000)",
-   "id": 2162,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50217362696 plans its scope and Done when (with #2162); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19225,
-   "at": "2026-12-18T03:30:11Z"
-  },
-  {
    "session": "Project Manager (pm-run 50217362696, plan 001)",
    "id": 2160,
    "record": {
@@ -7227,7 +7216,24 @@
    },
    "n": 19907,
    "at": "2026-12-18T09:30:11Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "A check on each session event trips the R6 200k handoff and the 0183 \u00a75 cost guard (2x its kind's norm) on the session itself",
+    "why": "Sweep at 09:35 UTC: the #2110 r3 builder ran on Opus to about 612k context, $30.28. #735's builder reached 399k, $24.73. The wave-3 builder reached 607k, $23.49. The 2026-12-04 CEO session cost $314.15, and the 2026-12-04 session manager $89.26. The CEO/PM session itself is at 595k, $47.08. Neither R6's 200k handoff nor 0183 \u00a75's cost guard tripped on any of them; both depend on a person watching.",
+    "source": "Senior CEO, 2026-12-18 09:29 UTC; session sweep 09:35 UTC",
+    "goal": "Money it protects: session spend. Sessions ran to 400-600k context and $25-314 each with no guard tripping",
+    "goal_words": "Money it protects: session spend. Sessions ran to 400-600k context and $25-314 each with no guard tripping",
+    "level": "urgent",
+    "type": "issue",
+    "words": "ADR check: already set. R6 (hand off at 200k at a handoff point; a cost over 2x its kind's norm trips a guard that pauses only it) and 0183 \u00a75 (guard rails). This repairs a set rule with code (R0: code does the routine work). Lane: CFO (money), with the session manager. Suggested Done when: a named test where a session event (a check-in, a send_message, a queue move carrying its session id) with context over 200k, or cost over 2x its kind's norm, records a guard trip on the session's ticket and messages the session to hand off at its next handoff point; a session that ignores it is paused.",
+    "refs": []
+   },
+   "n": 19908,
+   "at": "2026-12-18T09:30:40Z"
   }
  ],
- "last_n": 19904
+ "last_n": 19908
 }
