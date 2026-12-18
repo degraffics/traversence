@@ -7875,6 +7875,21 @@
    },
    "n": 19601,
    "at": "2026-12-18T06:30:47Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "The release check's brand-colour rule counts a third-party stylesheet's own colours (leaflet.css on /directory/) as new colours",
+    "why": "Release #764 (#2110 r3, team-vet-2110-r3-5.zip) withdrew at 06:19 UTC on 'Colours from the brand palette: new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)', after look https://github.com/degraffics/traversence/actions/runs/50238095851. Those are Leaflet's own stylesheet colours (its attribution and link blue, #333 text, #ddd borders). They show when the directory map's controls ",
+    "source": "#2110 r3 (CEO, 2026-12-18)",
+    "goal": "",
+    "type": "issue",
+    "words": "Release #764 (#2110 r3, team-vet-2110-r3-5.zip) withdrew at 06:19 UTC on 'Colours from the brand palette: new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)', after look https://github.com/degraffics/traversence/actions/runs/50238095851. Those are Leaflet's own stylesheet colours (its attribution and link blue, #333 text, #ddd borders). They show when the directory map's controls draw within one look and not the other, so a release that touches no public page or stylesheet is blocked. Fix (the CEO's ask, 2026-12-18 06:29; the #2142/#58 pattern): in design-rules.mjs's palette reading, a colour that comes only from a third-party stylesheet the page loads (leaflet.css) isn't a new colour, with a named test. It's built at once if r3 withdraws on this again; otherwise it waits for the PM's order.",
+    "refs": []
+   },
+   "n": 19602,
+   "at": "2026-12-18T06:30:49Z"
   }
  ],
  "last_n": 19601
