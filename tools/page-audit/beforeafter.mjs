@@ -124,6 +124,10 @@ export async function extra(p, size) {
     // for the held names' check (P3-5): "Plan a trip" then "Zz Held Burial" must not read as "tripZz Held Burial"
     const words = (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40000);
     const totals = [...text.matchAll(/\b\d+\s*[–-]\s*\d+\s+of\s+([\d,]+)/g)].map(m => +m[1].replace(/,/g, ''));
+    // #2175: the cards and rows that are alerts the system raised from live data (an engine alert on the dashboard, the Alerts pop, a
+    // state row), counted apart so compare can name their coming and going on /admin/ without hiding a release's own drop
+    const ALERT = STATE + ', .cb-alerts, [role=alert], [class*=alert]';
+    const alertCards = [...document.querySelectorAll('.card, .ak-card, .tv-card, article')].filter(el => el.closest(ALERT) || el.matches(ALERT)).length, alertRows = [...document.querySelectorAll('tbody tr')].filter(el => el.closest(ALERT)).length;
     const cardsN = document.querySelectorAll('.card, .ak-card, .tv-card, article').length, rowsN = document.querySelectorAll('tbody tr').length, pins = document.querySelectorAll('.leaflet-marker-icon, [data-pin]').length;
     // #58: the rows by table (its section's heading and its column heads, numbers masked; a second alike gets :2), so a drop
     // can be read table by table against the live witness (liveDrift); they sum to rows
@@ -191,7 +195,7 @@ export async function extra(p, size) {
     const lines = [...new Set(all.filter(el => el.matches(STRUCT) && !el.closest(STATE) && !el.closest(REC)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 400);
     const dlines = [...new Set(all.filter(el => el.matches(STRUCT) && !el.closest(STATE) && !el.closest(REC) && secOf(el)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 400);   // headings of sections that hold records
     const state = [...new Set(all.filter(el => el.closest(STATE)).map(el => clean(el).slice(0, 200)).filter(Boolean))].slice(0, 200);   // checked only when the release draws them
-    return { lines, dlines, wideRec, prose, state, controls, regions, totals, cards: cardsN, rows: rowsN, tables, recs: document.querySelectorAll(REC).length, pins, overlap: over, overDiag, clipped, offscreen, primary, heading: heading.replace(/\s+/g, ' ').trim().slice(0, 120), nav, canaries, text: text.slice(0, 20000), words };
+    return { alertCards, alertRows, lines, dlines, wideRec, prose, state, controls, regions, totals, cards: cardsN, rows: rowsN, tables, recs: document.querySelectorAll(REC).length, pins, overlap: over, overDiag, clipped, offscreen, primary, heading: heading.replace(/\s+/g, ' ').trim().slice(0, 120), nav, canaries, text: text.slice(0, 20000), words };
   });
   r.landed_signin = SIGNIN.test(new URL(p.url()).pathname);
   if (r.overDiag?.length) console.log('overlap-geometry ' + p.url().replace(/^https?:\/\/[^/]+/, '') + ' ' + size + ' ' + JSON.stringify(r.overDiag));
@@ -520,6 +524,8 @@ export function fewerNamed(also, url, kind, after) {
   return null;
 }
 
+/** #2175: the dashboard, /admin/ (and its index). */
+export const isDash = u => /^\/admin(\/(index\.php)?)?(\?.*)?$/.test(u || '');
 export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.token || CHECK_TOKEN) {
   const B = new Map(b1.results.map(f => [key(f), f])), B2 = new Map(b2.results.map(f => [key(f), f]));
   const A = new Map(a.results.map(f => [key(f), f]));
@@ -667,7 +673,16 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     const bc = new Map((b.ba?.controls || []).map(c => [c.n + '→' + c.h, c])); const fc = new Map((f.ba?.controls || []).map(c => [c.n + '→' + c.h, c]));
     for (const [k2, c] of bc) if (!c.d && fc.has(k2) && fc.get(k2).d && !(bb && new Map((bb.ba?.controls || []).map(x => [x.n + '→' + x.h, x])).get(k2)?.d)) block('layout', f, 'A control that worked is greyed now: ' + c.n, 'enabled', 'disabled');
     // 3. missing data
-    for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0) && !moving(x => x.ba?.[k])) fewer(f, k, b.ba[k] || 0, f.ba?.[k] || 0, b);
+    // #2175: on the dashboard (/admin/) the alerts live data raised or cleared (ListingIdentity::recheckTick's engine alert) come and
+    // go between the looks: counted apart, a drop made of them is named, never a block; a drop of the page's own cards or rows still is
+    const dash = isDash(f.url), al = (x, k) => dash ? (x?.ba?.[k === 'cards' ? 'alertCards' : 'alertRows'] || 0) : 0;
+    for (const k of ['cards', 'rows', 'pins']) {
+      const n0 = b.ba?.[k] || 0, n1 = f.ba?.[k] || 0;
+      if (n1 < n0 && !moving(x => x.ba?.[k])) {
+        if (dash && k !== 'pins' && n1 - al(f, k) >= n0 - al(b, k) && n1 - al(f, k) >= (bb?.ba?.[k] || 0) - al(bb, k)) notes.push(`${key(f)}: fewer ${k} (${n0} before, ${n1} after), alerts live data cleared on the dashboard, not this change's: named, not a block (#2175)`);
+        else fewer(f, k, n0, n1, b);
+      }
+    }
     const t0 = b.ba?.totals || [], t1 = f.ba?.totals || [];
     if (t0.length && Math.max(...t1, 0) < Math.max(...t0) && !moving(x => x.ba?.totals)) block('data', f, `A list holds fewer: ${Math.max(...t0)} before, ${Math.max(...t1, 0)} after`, Math.max(...t0), Math.max(...t1, 0));
     // 4. drift: a page that changed (beyond what moves on its own) that the change doesn't name
