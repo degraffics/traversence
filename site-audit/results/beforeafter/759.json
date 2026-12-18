@@ -1,9 +1,63 @@
 {
  "release": "759",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T05:29:17.156Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "Scheduler::JOBS is listed with each job marked internal or outside; each outside job names its limit and pacing; a verdict ping is not held by the git look's pace (run for real in tickverdict.php: 59 of 60, the one failure there is old)",
+   "test": "tools/scheduler-tests/r38_kinds_test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "Scheduler::JOBS is listed with each job marked internal or outside",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "every internal job fires on its event within seconds, the timer only as fallback",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a release with a verdict on main publishes or withdraws within 1 minute (tested)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "outside jobs are documented with their limit and pacing, none hammering a service",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 86,
- "run": "https://github.com/degraffics/traversence/actions/runs/50231564508",
- "signins_failed": {}
+ "seconds": 293,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50232218503",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/759/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/759/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/759/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/759/faq-php-390-after.jpg"
+  }
+ ]
 }
