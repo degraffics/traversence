@@ -1,6 +1,140 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 33), 2026-12-17. The doc is the live copy; this is the repo's record (Jason, 2026-12-17: the reference for ticket processing; decisions/0183's note). One drawing (the decision tree) is a placeholder here: see the doc. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 36), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
 
 # A ticket, start to finish
+
+Dec 17, 2026 · @Jason (reshaped 2026-12-18)
+
+Every request becomes a support-queue ticket and moves through set statuses to Closed. When resolving it means changing the site, that work runs through a separate change process with a gate at every stage. Reshaped 2026-12-18 to the approved support-queue concept (decisions/0184, `claude-docs/support-queue-design.md`).
+
+**Two layers:**
+
+1. **The ticket's life:** Incoming, Diagnosing, Evaluating, Resolving, Verifying, Resolved, Closed, plus Escalated and Pending at any point. Every ticket goes through these.
+2. **The change process:** Planning, Design, Build, Package, Release. It runs inside Resolving, only for tasks that change the site, and each stage must pass its gate before the next begins.
+
+**Rules for every step:** only code changes a status, on the event that moves it. Every change and action writes a line to the ticket's thread. Every process has set parameters and a go/no-go result. A status held past its time allowed escalates one tier.
+
+# Part 1. The ticket's life
+
+## 1. Incoming
+
+- **What happens:** the request arrives and becomes one ticket, with its Ticket # (TRV-YYYYMMDD-NNNNN), Channel, Category, Area and Badge set at intake.
+- **Channels:** Founder, Staff, Customer, Business, Audit, System, Agent. Most arrive from buttons, actions and form submits with predefined data. The channel must supply the category and area; if it can't, the channel's form is fixed.
+- **One problem, one ticket:** a repeat adds to the open ticket. **An alert escalates the ticket it affects; it never opens a new one.**
+- **Leaves when:** an owner picks it up (Diagnosing). Jason owns tickets for now.
+
+## 2. Diagnosing
+
+- **What happens:** find the cause and confirm the category and area. A correction is recorded with its reason.
+- **Action:** Diagnose (code first; an agent or Batch reads what code gathers).
+- **Go:** cause and area found (Evaluating). **No-go:** a duplicate or already settled (Closed, citing the source), or it can't be reproduced (Pending · Requester reply).
+
+## 3. Evaluating
+
+- **What happens:** review the diagnosis and decide the tasks that will resolve it, from the category's playbook. Each task has an owner, a defined action and a Done when written as a check (page, account, width, element, expected value, stage; decisions/0184 §8).
+- **Applies the decision tree** (Step 2 below, kept), which sets who decides, at what tier, and whether a ruling is needed.
+- **Go:** tasks set (Resolving). **No-go:** a ruling is needed above this tier (Escalated).
+
+## 4. Resolving
+
+- **What happens:** the tasks are carried out, each by firing its action from the ticket and getting its go/no-go result back in the thread.
+- **Task types:** Reply, Correct data, Change setting, or a site change. A site change runs the change process in Part 2.
+- **Go:** every task is done (Verifying). **No-go:** a task fails; it's re-run or re-planned, with the reason in the thread.
+
+## 5. Verifying
+
+- **What happens:** a fixed code procedure checks each Done-when item on live, by its page, account, element and expected value. An environment pre-check runs first.
+- **Result:** each item is Go with its evidence, or No-go naming the item and why. "Couldn't check" (the environment) escalates; it doesn't fail the ticket.
+- **Who:** the procedure. Until it has passed 10 tickets correctly, Jason or a session running the same procedure confirms. The builder never verifies its own work.
+- **Go:** Resolved. **No-go:** back to Resolving, with the failed item named.
+
+## 6. Resolved
+
+- **What happens:** the requester is told. The Reply is Go only once delivered (by the site's email and in their account inbox); a bounce or failure escalates.
+- **Leaves when:** the requester confirms, or 3 days pass (Closed). "Not fixed" sends it back to Diagnosing.
+
+## 7. Closed
+
+Finished. It reopens only if the same problem is reported again.
+
+## At any point: Escalated and Pending
+
+- **Escalated:** the decision tree moves the ticket up a tier for a decision or help; the badge shows the new tier (for example Critical III to Critical IV). It returns to its status when the higher tier acts. Past its time, it rises again. Tier V is Jason, by a four-part Decision Brief answered with a button.
+- **Pending · action:** waiting on a named action. The sub-classes are Requester reply (reminder at 2 days, closed at 7), Other ticket (linked), Outside service (named) and Scheduled date. It returns by itself when the action is done.
+
+# Part 2. The change process (inside Resolving)
+
+Each stage has one job and a gate. A release receives valid, ready files; problems are designed and built out before release, and Verifying catches the unexpected.
+
+## A. Planning
+
+- **Does:** runs the decision tree; cites the decisions it rests on; settles governance (lane, tier, high-risk territory, the Prior Ruling Check); obtains any ruling, including Tier V; sets the scope and the files touched; writes each Done-when item as a defined check.
+- **Claims:** on approval, the parts it will change (by function or section) are **reserved** through a Claim files task.
+- **Gate:** every decision settled and cited, and no open governance question. Nothing enters Design with a ruling pending.
+
+## B. Design
+
+- **Does:** the mockup at 1280 and 390, every state (empty, error, recovery), wording, brand, simplicity, what each account type sees, and privacy and held names on every surface.
+- **Gate:** design approved, plus the Tier IV sign-off if a high-risk territory is touched.
+
+## C. Build
+
+- **Does:** claims become **locked**. The builder works from the newest live copy, renders the changed pages at 1280 and 390 against the approved mockup, runs the named tests and access tests, checks migrations run twice safely, and attaches the evidence.
+- **Gate:** every test passes, and the evidence is in the package.
+
+## D. Package
+
+- **Does:** the code check at the door: files in scope, nothing removed, tests and evidence present, approvals present, built on the newest live copy.
+- **Gate:** accepted, or refused at the door with the reason. Nothing invalid reaches staging.
+
+## E. Release
+
+- **Does:** its one job: the package lands on staging, which confirms the environment is up (wait and retry, or alert and escalate), apply the files, run migrations, smoke-check that the changed pages load without a server error, publish, sync, byte check. Access and held-names checks still block.
+- **Gate:** live and byte-checked, and the claims return automatically. A failed smoke check rolls back automatically.
+- **Then:** the ticket moves to Verifying.
+
+**Exception: the direct upload.** For a rare urgent fix, Jason uploads files directly. It bypasses staging and verification, is logged as a delivery so the sync keeps it, and is recorded on its ticket with a backup and Undo.
+
+# Part 3. Rules that apply throughout
+
+- **Every process has set parameters:** trigger, inputs, steps, who runs it, limits, a go/no-go output, and what happens on failure. They are written in `claude-docs/support-queue-actions.md` (14 actions).
+- **Code runs the processes, and agents use those tools.** Agent logic is added one agent at a time, later. Sessions start only from a task, with the ticket, the task, the expected result and their limits; a session's result posts to the thread.
+- **File claims are a task on the ticket,** with these controls: release part, release all, lock to reserve, transfer, extend and add part. Each is guarded and logged. A reservation can be taken by higher priority; a lock never can. Claims expire with their stage.
+- **The thread is the record:** every status change, action, reply and ruling, timestamped, with its agent.
+
+**Time allowed per status** (Critical / Urgent / Due / Routine):
+
+| Status | Time allowed |
+|---|---|
+| Incoming | 1 min / 15 min / 4 h / 1 day |
+| Diagnosing | 15 min / 1 h / 4 h / 1 day |
+| Evaluating | 15 min / 1 h / 4 h / 1 day |
+| Resolving | 45 min / 2 h / by due date / 1 day |
+| Escalated | 30 min / 2 h / 1 day / 1 day |
+| Verifying | 5 min / 15 min / 1 h / 4 h |
+| Resolved | 3-day confirmation window |
+
+# Part 4. How we know it works
+
+- **Measured daily:** Jason's requests at Resolved within their time allowed (every one), Verify passing on the first run (70% or more, rising), and zero tickets without a visible status and reason, zero undelivered replies, and zero work outside a ticket task (the full list, with open tickets falling, is in decisions/0184 §8).
+- **Until the queue page is built:** tickets are made with the existing tools, one session per task is started from its ticket, and the gates are applied by hand and recorded.
+- **Done-when items** use the fixed form in the design: page, account, width, element, expected value, stage.
+- **The repo is the source of truth:** `claude-docs` and decisions/0184. The Claude Doc is a working view of it.
+
+# Where this stands (2026-12-18)
+
+- [x] Concept approved; old agent pipeline switched off; governance converted (PR #2668: decision 0184, the action catalogue)
+- [ ] Release-path fixes (step 3, being built)
+- [ ] Mockup of the queue and ticket page (step 4)
+- [ ] Build the page as a direct release, then define the migration map and migrate (step 5)
+- [ ] Remove the old Work queue page (step 6)
+
+---
+
+# Earlier text, kept (2026-12-17, with the 2026-12-18 conversion marks)
+
+Everything below is the blueprint as exported on 2026-12-17. Its decision tree (Step 2), intake routes (Step 1), incident inventory, roles, escalation, audit and gap tables are **kept and still apply**; Phases 1–4 are **replaced** by Part 2 above and Done by Resolved. Where it says Work queue, read support queue.
+
+## The earlier text: A ticket, start to finish
 
 Dec 17, 2026 · @Jason
 
