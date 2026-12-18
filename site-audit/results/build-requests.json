@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:07:32.253Z",
+ "at": "2026-12-18T04:17:09.082Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -264,14 +264,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T08:26:52Z"
-  },
-  {
-   "id": 753,
-   "what": "decisions/0182 finished: rules in the system, recurring jobs out of sessions, the session manager retired",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T08:26:55Z"
   },
   {
    "id": 754,
@@ -5902,7 +5894,7 @@
    "tier": 3,
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
    "done_when": "The Work queue page on live shows the team_runner switch state (On/Off, read from Switches) in a visible line; a test ticket flagged 'the chain test (staging)' on staging shows chain:pm-gate, chain:tier4-verdict, chain:publish and chain:sync records each with role and time on the ticket thread; the chain test status reads 'passed' only when all four records exist, else 'waiting' at the first missing step",
-   "session": "PM task call (742-261218035651)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -6115,7 +6107,7 @@
    "tier": 3,
    "build_brief": "Add goal measure and due date to the queue. app/migrations/2026-12-11_goal_fields.sql (new, guarded via information_schema, safe twice): control_gauge_tasks.due_on DATE NULL and goal_measure VARCHAR(400) NULL. app/lib/GaugeTasks.php::edit,gate,goalGaps: edit accepts goal_measure beside due_on; new goalGaps($pdo) lists open tickets with no parent goal or no decision (adrs or none), and goal parents missing owner/measure/due/decision. app/lib/ControlGauges.php::queueGauge: reads goalGaps for the area:goals gauge (zero missing = pass). app/admin/control-console.php::tv_cb_wq_sections,tv_cb_wq_trow: goal parents show owner, measure, due and decision lines; each open ticket shows its goal and decision or No decision applies. Test the apply session adds: tools test for goalGaps (ticket without goal/decision counted; goal with all four not counted) plus a migration-twice check. Follow-up: seeding owners/measures/dates on the existing goal parents is data work via queue.py, not this release.",
    "done_when": "On the live Work queue every goal is a parent task showing owner, measure, due date and decision; every open ticket shows a goal and a decision (or 'No decision applies'); the area:goals gauge reports zero open tickets missing either.",
-   "session": "",
+   "session": "PM task call (750-261218041437)",
    "returned": "",
    "help": [
     "Help request: task call 750-261211023006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6187,13 +6179,13 @@
    "tier": 3,
    "build_brief": "Tooling-only slice of 0182 build orders 4 and 5; no site file, no release (TaskCall.php moving onto rules.json is a follow-up release).\ntools/rules.py (new): parse_claude() reads '- **R<n>[a]. title (who, date): every X:** text' lines (id after '.' or ':', first YYYY-MM-DD as date, replaces/replaced flag, 'check: <name>' default none); parse_decisions() reads 'note of YYYY-MM-DD' lines; gen() writes rules.json at repo root with sha256 of CLAUDE.md and decisions/*.md; scoped(kind) returns the in-scope rules for a brief; check_gaps() lists rules with check none; main() has --check (exit 1 if stale) and --gaps.\ntools/page-audit/send.py::guard,main: keep the existing inline refusals (R3); add helper rule_refusals beside guard that loads rules.json, refuses a missing or stale one, runs each scoped rule's named check on the zip (no_tests_in_zip R11, php80 R37) and refuses citing the rule id; an unknown check name refuses (fail closed). main flow unchanged.\n.github/workflows/rules.yml (new): on push to main touching CLAUDE.md or decisions/**, run rules.py and commit rules.json; waits for a Tier 4 review of its draft.\nTest (added by the apply session): tools/rules-tests/test_rules.py covers parsing, staleness, scoped(), unknown-check refusal and send.py refusing a zip a rule's check refuses.\nFollow-ups not in this release: delivery record and claims refreshed within 5 minutes after Live (order 5), Tier 4 review as batch job, session manager retired (order 7).\nDraft's questions: none blocks; the workflow can only be checked by running it.",
    "done_when": "rules.json is regenerated on every CLAUDE.md or decision change, a brief carries only its in-scope rules, and send.py refuses what a rule's check refuses. After a Live the delivery record and claims are current within 5 minutes with no session; a Tier 4 review runs as a batch job with its verdict on the ticket; no session manager runs.",
-   "session": "",
+   "session": "PM task call (753-261218041242)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6202,9 +6194,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6586,7 +6578,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5915. Opened by the system; i",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5915. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -6632,7 +6624,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5919. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5919. Opened by the system; it closes b",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -7463,7 +7455,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5917. Opened by the system; it close",
+   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5917. Opened by the system; it closes by ",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8382,7 +8374,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 03:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Takedowns and the guide audit is late (due Dec 18, 3:25 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5910. Opened by the syst",
+   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 3:25 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5910. Opened by the system; i",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8781,7 +8773,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 3:40 AM UTC · last started Dec 18, 3:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5914. Opened by the system; it cl",
+   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 3:55 AM UTC · last started Dec 18, 3:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5914. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8892,7 +8884,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 2:16 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5895. Opened by the system; it closes by i",
+   "why": "It stays down: open since Dec 18, 04:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 3:46 AM UTC · last started Dec 18, 3:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5920. Opened by the system; it close",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9440,39 +9432,6 @@
    "late": false
   },
   {
-   "id": 2058,
-   "at_utc": "2026-12-16T19:05:27Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "/admin/config/branding: Colours from the brand palette (css-theme-brand.md): new colour #b45309",
-   "what": "/admin/config/branding: Colours from the brand palette (css-theme-brand.md): new colour #b45309",
-   "was": "task",
-   "why": "Found by the release check on release #615, which didn't cause it (older, or caused elsewhere: #b45309 is in sync-storage/admin/auto-imports.php on the live site already; none of it in the lines this release changes), so it never blocked that release. Fix it at its cause in its own release. The findings: https://github.com/degraffics/traversence/blob/main/site-audit/results/beforeafter/audit.json",
-   "source": "the daily audit (ba-audit:e25d44f63c7836e1)",
-   "owner": "system · release check",
-   "release": "",
-   "ticket": "audit",
-   "stage": "found",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Audit · Found",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2059,
    "at_utc": "2026-12-16T19:06:41Z",
    "gauge": "area:releases",
@@ -9630,7 +9589,7 @@
    "item": "Alarm: Releases keeps flapping",
    "what": "Alarm: Releases keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 18, 12:45 AM UTC (Last looked 2026-12-18 00:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://trave",
+   "why": "It stays down: open since Dec 18, 04:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The 10-minute release job hasn't looked in git since Dec 18, 3:30 AM UTC (Last looked 2026-12-18 03:30 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://",
    "source": "The system: an alarm (rel:job:quiet)",
    "owner": "system · System Architect",
    "release": "",
@@ -10588,7 +10547,7 @@
    "item": "Alarm: The one scheduler call keeps flapping",
    "what": "Alarm: The one scheduler call keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The one scheduler call is slow (177 s (usual 55)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-5911. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The one scheduler call is slow (177 s (usual 55)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-5911. Opened by the system; it closes by",
    "source": "The system: an alarm (jobslow:scheduler_call)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11334,6 +11293,45 @@
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
    "late": false
+  },
+  {
+   "id": 2187,
+   "at_utc": "2026-12-18T04:16:41Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Add #b45309 (icons, decisions/0138 line 11) to the audit's PALETTE",
+   "what": "Add #b45309 (icons, decisions/0138 line 11) to the audit's PALETTE",
+   "was": "task",
+   "why": "Opened from Audit #2058 (at found) by the plan step: /admin/config/branding: Colours from the brand palette (css-theme-brand.md): new colour #b45309",
+   "source": "task #2058 (Audit)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "palette_icon-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2187 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11368,11 +11366,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 43,
-    "new_since_last_audit": 43,
+    "total": 44,
+    "new_since_last_audit": 44,
     "trend": "new",
     "by": {
-     "TaskCall": 34,
+     "TaskCall": 35,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11664,7 +11662,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 172,
+   "TaskCall": 173,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11761,8 +11759,14 @@
    }
   ],
   "untyped": {
-   "count": 377,
+   "count": 368,
    "last_day": [
+    {
+     "record": 35639,
+     "ticket": 742,
+     "kind": "outcome",
+     "words": "Task call 742-261218035651: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
     {
      "record": 35616,
      "ticket": 1010,
@@ -11876,18 +11880,12 @@
      "ticket": 367,
      "kind": "incident",
      "words": "R6: PM task call (367-261217133030) · task #367 · 2026-12-18 01:39 UTC · claim held with no sign of work since Dec 17, …"
-    },
-    {
-     "record": 35090,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261217133005) · task #10 · 2026-12-18 01:32 UTC · claim held with no sign of work since Dec 17, 13…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (43): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (44): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -11913,10 +11911,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17591,
+   "agent": 17600,
    "escalation": 241,
    "substitution": 567,
-   "person": 2997,
+   "person": 3010,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12027,10 +12025,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 423,
+    "agent": 432,
     "escalation": 7,
     "substitution": 13,
-    "person": 304,
+    "person": 317,
     "governance": 3
    }
   ],
@@ -12104,7 +12102,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1022,
+    "person": 1028,
     "governance": 21
    },
    {
@@ -12133,10 +12131,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14643,
+    "agent": 14651,
     "escalation": 167,
     "substitution": 369,
-    "person": 1117,
+    "person": 1119,
     "governance": 106
    },
    {
@@ -12144,7 +12142,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 69,
-    "person": 364,
+    "person": 369,
     "governance": 24
    },
    {
@@ -12221,7 +12219,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 660,
+    "agent": 661,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13097,7 +13095,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 154,
+    "person": 160,
     "governance": 2
    },
    {
@@ -13112,10 +13110,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 272,
+    "agent": 280,
     "escalation": 7,
     "substitution": 9,
-    "person": 91,
+    "person": 93,
     "governance": 1
    },
    {
@@ -13124,7 +13122,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 3,
-    "person": 42,
+    "person": 47,
     "governance": 0
    },
    {
@@ -13166,7 +13164,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 68,
+    "agent": 69,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13362,12 +13360,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 172,
+  "planning": 171,
   "briefs_being_completed": 7,
-  "building": 3,
+  "building": 4,
   "implementation": 1,
   "confirmation": 74,
   "stuck": 45,
-  "done": 965
+  "done": 966
  }
 }
