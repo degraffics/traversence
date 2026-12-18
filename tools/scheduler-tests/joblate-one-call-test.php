@@ -10,6 +10,7 @@ $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMOD
 require_once $app . '/lib/Scheduler.php'; require_once $app . '/lib/Dispatcher.php'; require_once $app . '/lib/ControlAlarms.php';
 Scheduler::ensure($pdo); Dispatcher::ensure($pdo); ControlAlarms::ensure($pdo);
 Scheduler::$cpanel = function (string $fn, array $a) { return $fn === 'listcron' ? [['count' => 0]] : []; };   // no cron line for any job
+$pdo->exec("DELETE FROM job_setup WHERE job LIKE '\\_own:%'");   // a clean start: an earlier run's own-line row
 $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
 $job = getenv('JL_JOB') ?: 'guide_finds_tick';
