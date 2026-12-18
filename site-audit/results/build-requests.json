@@ -1,14 +1,6 @@
 {
- "at": "2026-12-18T03:01:44.863Z",
+ "at": "2026-12-18T03:08:40.831Z",
  "ready_to_run": [
-  {
-   "id": 2172,
-   "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
-   "owner": "system · System Architect",
-   "tier": 1,
-   "offered_utc": "",
-   "at_utc": "2026-12-18T01:22:08Z"
-  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -5055,7 +5047,7 @@
    "owner": "system · System Architect",
    "release": "work-queue-new-710.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
@@ -5072,9 +5064,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -10355,8 +10347,8 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Delayed",
    "late": false
   },
@@ -11175,15 +11167,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 1,
    "build_brief": "Task #2172: A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event\nWhy: ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so (source: CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:22 UTC · Create new ticket, draft #27)\nGoal: Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running\nIn scope: app/lib/TaskCall.php, tools/pm-run/triage.py, .github/workflows/pm-run.yml, tools/pm-run-tests/lost-verify-2172-test.py\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: lost-verify-2172-test passes; the Report shows '#2090' under Done\nDecisions: 0021 The MVP Launch Line — Core Value, Post-Launch Deferral, and the \"No Split Loops\" Rule; 0084 The crawler's web search can't run past its allowance; listings keep the other names they go by; 0166 Provider-neutral payments and bookkeeping: our own ledger, connectors, and QuickBooks set up once",
    "done_when": "lost-verify-2172-test passes; the Report shows '#2090' under Done",
-   "session": "",
+   "session": "PM task call (2172-261218030215)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 1,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11192,9 +11184,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11338,78 +11330,6 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2179,
-   "at_utc": "2026-12-18T02:54:03Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once",
-   "what": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once",
-   "was": "task",
-   "why": "ADR check: already set. R6 (the session manager watches the others), blueprint Step 12 (escalation starts on 'a ticket past its expected time'; Critical within 30 min), R38 (events, not timers). This makes the watch a code check so it doesn't depend on a session. Suggested Done when: a named test where (a) a Critical ticket at Planning or Building with no plan past its expected time, and (b) the s",
-   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 02:54 UTC · Create new ticket, draft #30",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once: its check passes on live and stays passing.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2180,
-   "at_utc": "2026-12-18T03:00:38Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Split from task #2162: Needs:",
-   "what": "Split from task #2162: Needs:",
-   "was": "task",
-   "why": "Trimmed from task #2162 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: Needs:; The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Traversence team. What is a ti; \"I'm on the Traversence team. What happens when",
-   "source": "the Cognitive Load & Simplicity Guardian (split of task #2162)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2180 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -12001,10 +11921,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17513,
+   "agent": 17522,
    "escalation": 241,
    "substitution": 561,
-   "person": 2918,
+   "person": 2927,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12115,10 +12035,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 345,
+    "agent": 354,
     "escalation": 7,
     "substitution": 7,
-    "person": 225,
+    "person": 234,
     "governance": 1
    }
   ],
@@ -12192,7 +12112,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 985,
+    "person": 989,
     "governance": 19
    },
    {
@@ -12229,10 +12149,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14585,
+    "agent": 14590,
     "escalation": 167,
     "substitution": 365,
-    "person": 1089,
+    "person": 1094,
     "governance": 106
    },
    {
@@ -12309,7 +12229,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 645,
+    "agent": 648,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12317,7 +12237,7 @@
    },
    {
     "role": "the queue review (#618)",
-    "agent": 462,
+    "agent": 463,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13185,7 +13105,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 117,
+    "person": 121,
     "governance": 0
    },
    {
@@ -13200,10 +13120,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 214,
+    "agent": 219,
     "escalation": 7,
     "substitution": 5,
-    "person": 63,
+    "person": 68,
     "governance": 1
    },
    {
@@ -13254,7 +13174,16 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 53,
+    "agent": 56,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "the queue review (#618)",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13441,11 +13370,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 173,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 2,
-  "confirmation": 72,
+  "implementation": 1,
+  "confirmation": 73,
   "stuck": 45,
   "done": 980
  }
