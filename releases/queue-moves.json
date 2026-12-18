@@ -1,41 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (86-261218074441)",
-   "id": 86,
-   "record": {
-    "kind": "end",
-    "body": "unread",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19710,
-   "at": "2026-12-18T07:54:00Z"
-  },
-  {
-   "session": "PM task call (1207-261218074334)",
-   "id": 1207,
-   "record": {
-    "kind": "result",
-    "body": "lost-call.php run on the live mirror's sync-app against the test DB: 38 passed, 0 failed (call-lost typed in MACHINERY and Corrections::TYPES at sync-app/lib/Corrections.php:57; margin QueueDispatch::CADENCE_MIN; one retry; second goes to help request). /admin/queue/corrections: not shown \u2014 live-read/dw-admin-queue-corrections-1280.txt and -390.txt are a 404 ('no admin module here'), read twice; no 'queue/corrections' route found in the mirror's admin/manifests.php, so the page may not exist yet; no release for #1207 in live-read/ticket.json.",
-    "role": "PM task call"
-   },
-   "n": 19711,
-   "at": "2026-12-18T07:54:04Z"
-  },
-  {
-   "session": "PM task call (1207-261218074334)",
-   "id": 1207,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: test passes; corrections page unread (404)",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 19712,
-   "at": "2026-12-18T07:54:06Z"
-  },
-  {
    "session": "Builder (pm-run 50250638563, group 000)",
    "id": 1209,
    "release": "q1209-wrong-stage.zip",
@@ -6522,7 +6487,18 @@
    },
    "n": 20322,
    "at": "2026-12-18T13:54:00Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50309470628)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50309470628 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20323,
+   "at": "2026-12-18T13:54:44Z"
   }
  ],
- "last_n": 20322
+ "last_n": 20323
 }
