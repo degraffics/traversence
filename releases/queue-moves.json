@@ -2,91 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50233336951)",
-   "id": 877,
-   "stage": "building",
-   "n": 19495,
-   "at": "2026-12-18T05:38:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50233336951)",
-   "id": 877,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50233336951 delivers it now, group \"migration-runner\", P1, team: builder, tier4, verifier (Tier 4: CTO); with #877. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19496,
-   "at": "2026-12-18T05:38:19Z"
-  },
-  {
-   "session": "Builder (pm-run 50233336951, group 000)",
-   "id": 877,
-   "record": {
-    "kind": "question",
-    "body": "DbUpdates confirmed on the live mirror (bench_284.php: all passed; autoRun/ranAlready/all/clear never mark a data file run by its tables existing). Missing: a ruling on the zip check's refusal of a row-writing migration whose tables all exist. It is not built (no check in tools/page-audit); with the runner now running such files, it is redundant. Tier 4 (CTO, review #918) decides: rule it out in decisions/0162, or ticket it as a tools build.",
-    "role": "Builder"
-   },
-   "n": 19497,
-   "at": "2026-12-18T05:38:48Z"
-  },
-  {
-   "session": "Builder (pm-run 50233336951, group 000)",
-   "id": 877,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50233336951: question \u00b7 #877 partial: the `DbUpdates` half is already confirmed (`bench_284.php` all passed); the zip check's refusal of a row-writing migration whose tables all exist is neither built nor ruled out, so the CTO (Tier 4, review #918) must either rule it out in decisions/0162 or ticket it as a tools build. \u00b7 cost $0.15 (the builder's call, for the group #877). https://github.com/degraffics/traversence/actions/runs/50233336951",
-    "role": "Builder"
-   },
-   "n": 19498,
-   "at": "2026-12-18T05:38:56Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50233336951)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50233336951 group 000 (#877): question (#877 question) \u00b7 #877 partial: the `DbUpdates` half is already confirmed (`bench_284.php` all passed); the zip check's refusal of a row-writing migration whose tables all exist is neither built nor ruled out, so the CTO (Tier 4, review #918) must either rule it out in decisions/0162 or ticket it as a tools build.; cost $0.15",
-    "role": "Project Manager"
-   },
-   "n": 19499,
-   "at": "2026-12-18T05:38:58Z"
-  },
-  {
-   "session": "PM task call (692-261218053434)",
-   "id": 692,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 19500,
-   "at": "2026-12-18T05:39:00Z"
-  },
-  {
-   "session": "PM task call (692-261218053434)",
-   "id": 692,
-   "record": {
-    "kind": "result",
-    "body": "Release #759 live 2026-12-18 05:32Z, byte-checked (live-read/ticket.json). Scheduler.php OUTSIDE/EVENTS/kind()/pacing() in mirror sync-app/lib/Scheduler.php:83-132: every job internal or outside, outside jobs list service, limit, pacing. tools/scheduler-tests/r38_kinds_test.php 8/8 pass. tools/piece3-tests/tickverdict.php 59/60 against the mirror; the #692 cases (ping under a minute after last look still decides the verdict in its call; too_soon with no git look) pass. One fail: lock-held case (tv_rel_ba), message differs in the test DB, unrelated to #692 and probably harness (GET_LOCK same-server). Live timing of events not observed (no live verifier reads).",
-    "role": "PM task call"
-   },
-   "n": 19501,
-   "at": "2026-12-18T05:39:30Z"
-  },
-  {
-   "session": "PM task call (692-261218053434)",
-   "id": 692,
-   "record": {
-    "kind": "end",
-    "body": "verify done: pass",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 19502,
-   "at": "2026-12-18T05:39:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50233336951)",
    "id": 2035,
    "record": {
     "kind": "result",
@@ -6812,7 +6727,14 @@
    },
    "n": 20138,
    "at": "2026-12-18T11:38:09Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50287100206)",
+   "id": 7,
+   "stage": "building",
+   "n": 20139,
+   "at": "2026-12-18T11:39:35Z"
   }
  ],
- "last_n": 20138
+ "last_n": 20139
 }
