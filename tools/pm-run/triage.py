@@ -1178,6 +1178,64 @@ def order_key(r):
     return (j, 0, int(o), 0, r[2]) if isinstance(o, int) or (isinstance(o, str) and o.isdigit()) else (j, 1, r[0], r[1], r[2])
 
 
+# #2172 (Jason, 2026-12-18 01:50 UTC: "Now means now. I want the confirmation verify working right now"; the CEO's cause, move 18978): a
+# verify that ended usage-stopped, cancelled or skipped with no verdict is lost (TaskCall::markVerifyLost), and a verify that passed
+# independently ("Verify: pass" by a verifier session) with no PM verdict after it was never closed: #2090 had both (move 18414
+# usage-stopped, move 18521 independent pass) and no run took it. Each run takes these Confirmation tickets before new delivery.
+VERIFY_LOST = 'Verify lost (#2172): '        # TaskCall::VERIFY_LOST
+VERIFY_REDO = 'Verify lost (#2172) dispatched again: '   # TaskCall::VERIFY_REDO
+LOST_TAKE = 'PM verify retake (#2172): '
+_CALLED = re.compile(r'Called a task session \(([\w-]+), call (\S+?)\)')
+_STOPPED = re.compile(r'Task call (\S+?)(?::|\s).*?(?:usage or rate limit stopped|usage-stopped|cancelled|canceled|wasn.t run|skipped)', re.I | re.S)
+_VERDICT = re.compile(r'(?:^|[\s(])Verify\s*:\s*(?:pass|fail)', re.I)
+_PM_VERDICT = re.compile(r'\bPM (?:verdict|confirmed|closed)\b|closed to Done by the PM|Done set by the PM|unconfirm', re.I)
+
+
+def lost_verify(t):
+    """'' or why: a ticket at Confirmation whose verify was lost (no verdict since), or that has an independent 'Verify: pass' with no PM
+    verdict after it. Pure, from its history (oldest first)."""
+    if not at_confirmation(t):
+        return ''
+    kinds, lost, passed, redo = {}, False, False, False
+    for h in t.get('history') or []:
+        ln = _line(h)
+        m = _CALLED.search(ln)
+        if m:
+            kinds[m.group(2)] = m.group(1)
+        if ln.find(VERIFY_REDO) >= 0 or LOST_TAKE in ln:
+            lost, redo = False, True
+            continue
+        if ln.find(VERIFY_LOST) >= 0:
+            lost = True; continue
+        sm = _STOPPED.search(ln)
+        if sm and kinds.get(sm.group(1).rstrip(':')) == 'verify':
+            lost = True; continue
+        if _PM_VERDICT.search(ln):
+            lost = passed = False; continue
+        if _VERDICT.search(ln) and not _STOPPED.search(ln):
+            lost = False
+            passed = bool(re.search(r'Verify\s*:\s*pass', ln, re.I))
+    return ('verify lost: no verdict since its call stopped' if lost else
+            'independent Verify: pass with no PM verdict' if passed else '')
+
+
+def lost_verifies(q, only=None):
+    """#2172: [(id, why)] the Confirmation tickets whose verify is lost or passed unclosed, before new delivery: Critical and expedited
+    first, then the queue's one order (priority, then oldest), never P3 ahead of them."""
+    out = []
+    for t in q.get('tickets', []):
+        i = int(t.get('id') or 0)
+        if i <= 0 or (only and i not in only):
+            continue
+        w = lost_verify(t)
+        if w:
+            hot = 0 if str(t.get('level') or '').lower() == 'critical' else 1 if t.get('expedited') else 2
+            out.append((hot, int(t.get('priority') or 4), i, w))
+    out.sort()
+    return [(i, w) for _, _, i, w in out]
+
+
+
 def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None, run='', held=None):
     """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
     Ready: still open in the queue, its goal, Done when and scope written (#2061 r2e: the plan step writes them first), no session or
@@ -1188,6 +1246,16 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
     vs = do_verdicts(done_dir); live = {int(t['id']): t for t in q.get('tickets', []) if int(t.get('id') or 0) > 0}
     ready, skipped = [], {}
     acts = [] if acts is None else acts
+    # #2172: do_verdicts holds only the tickets a committed triage run judged, so a ticket made since (#2172 itself, Critical, asked for with
+    # --tickets 2172 in runs 50205340112, 50205785723, 50206221904) was never a candidate and never even counted as skipped. A ticket the run
+    # was asked for by number, or a Critical or expedited one, is a Do candidate on its own words (its plan step writes what is missing).
+    vs = dict(vs)
+    for i, t in live.items():
+        if i not in vs and (i in (only or ()) or str(t.get('level') or '').lower() == 'critical' or t.get('expedited')) and not at_confirmation(t):
+            vs[i] = {'id': i, 'verdict': 'do', 'priority': 'P1' if str(t.get('level') or '').lower() == 'critical' or t.get('expedited') else 'P3',
+                     'scope': 'ok' if scoped(t) else 'missing', 'done_when': 'ok' if str(t.get('done_when') or '').strip() else 'missing', 'why': 'no triage verdict yet (#2172)'}
+    # #2172: a lost verify is started again by the site itself (TaskCall::lostVerifySweep, on the drain and when capacity frees); lost_verifies()
+    # stays a read-only list (the lost-verifies command), never a move each run, so a ticket's History isn't written to on every run
     for i, v in vs.items():
         t = live.get(i)
         w = watch_of(t) if t else ''
@@ -1681,7 +1749,7 @@ def plan_out_cli(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-out', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'plan-take', 'record-acts'])
+    ap.add_argument('cmd', choices=['batches', 'batch-jobs', 'batch-verdicts', 'burndown', 'brief', 'check', 'sample', 'review-brief', 'check-review', 'plan', 'cost', 'capacity', 'do-groups', 'deliver-brief', 'result', 'route', 'routes', 'plan-out', 'plan-brief', 'queue-ok', 'ticket-result', 'group-status', 'taken', 'plan-take', 'record-acts', 'lost-verifies'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--size', type=int, default=30); ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--done'); ap.add_argument('--per-lane', type=int, default=4); ap.add_argument('--review')
@@ -1842,6 +1910,11 @@ def main(argv=None):
         print('took_next=' + took)
         print('ids=' + ' '.join(str(t['id']) for t in g2['tickets']))
         return 0
+    if a.cmd == 'lost-verifies':   # #2172: ids=… (the order they are taken in)
+        q = json.load(open(a.args[0])); L = lost_verifies(q)
+        for i, w in L:
+            print('lost=%d\t%s' % (i, w))
+        print('ids=' + ' '.join(str(i) for i, _ in L)); return 0
     if a.cmd == 'taken':   # #2061 r2e: exit 1 with who holds it when a session or another run took the ticket since the read
         w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json')), int(a.args[0]), a.run)
         print(w); return 1 if w else 0
