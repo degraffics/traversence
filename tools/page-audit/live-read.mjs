@@ -195,6 +195,19 @@ try {
       console.log('::group::queue.json'); for (let i = 0; i < n; i++) console.log(`QUEUEB64 ${i + 1}/${n} ` + b.slice(i * 60000, (i + 1) * 60000)); console.log('::endgroup::');
     }
   }
+  if (READ === 'verify' && TICKET > 0) {   // #2162: a Done when proved by the ticket's own records is read from its thread (control_ticket_sessions, GET only), kept as ticket-thread.json/.txt
+    const th = await p.evaluate(async (ticket) => {
+      const rows = []; let err = '';
+      for (let pg = 1; pg <= 8; pg++) {
+        let j; try { const r = await fetch(`/admin/api/data.php?action=rows&table=control_ticket_sessions&f[task_id]=${ticket}&sort=id&dir=asc&page=${pg}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } }); j = await r.json(); } catch (e) { err = String(e); break; }
+        const got = (j && (j.rows || j.data?.rows)) || []; if (!got.length && pg === 1) err = (j && j.error && (j.error.message || j.error)) || 'no rows'; rows.push(...got); if (got.length < 25) break;
+      }
+      return { rows, err };
+    }, TICKET);
+    writeFileSync(`${OUT}/ticket-thread.json`, JSON.stringify({ ticket: TICKET, records: th.rows.length, error: th.err, rows: th.rows }, null, 1));
+    writeFileSync(`${OUT}/ticket-thread.txt`, th.rows.map((r) => [r.at, r.role || r.session, r.kind, r.body].filter(Boolean).join(' · ')).join('\n') + '\n');
+    console.log(`#${TICKET}'s thread: ${th.rows.length} records${th.err ? ' (not read: ' + String(th.err).slice(0, 100) + ')' : ''}`);
+  }
   await ctx.close();
 } finally { await browser.close(); }
 writeFileSync(`${OUT}/summary.txt`, summary.join('\n') + '\n');
