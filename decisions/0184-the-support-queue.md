@@ -161,6 +161,8 @@ a change agreed there is written to the repo the same day, and each change is re
 is reliable and productive, one task at a time. *[Replaces the two-week review and the 10-ticket auto switch of the earlier
 text; the 10-ticket proof for Verify (§5) is also dropped (Jason, 2026-12-18): the evidence standard replaces it.]*
 
+**Note, 2026-12-18 (Jason, ~19:10 UTC):** "I did say manual in regards to how we are processing start to end tasking, but not manually doing a task." So "by hand" means Jason steers the process. Tasks are run by their agents with the existing tools (TeamRunner::route, TaskCall, pm-task.yml for support tasks), and a task never waits on him to do it. A task with no runner escalates to the senior CEO (#2263 r5f).
+
 ## Replaced (each marked in its own file)
 
 | Older rule | Where | Replaced by |

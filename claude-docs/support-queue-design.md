@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 18), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 19), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
 
 # Support queue design
 
@@ -231,6 +231,8 @@ The repo is the authority: claude-docs/support-queue-design.md, claude-docs/tick
 ### Jason’s workload
 
 Jason does tasks by hand at first. Each manual task is then replaced by an autonomous agent that proves it is reliable and productive, one task at a time.
+
+Note, 2026-12-18 (Jason, ~19:10 UTC): "I did say manual in regards to how we are processing start to end tasking, but not manually doing a task." So "by hand" means Jason steers the process. Tasks are run by their agents with the existing tools (TeamRunner::route, TaskCall, pm-task.yml for support tasks), and a task never waits on him to do it. A task with no runner escalates to the senior CEO (#2263 r5f).
 
 ## Concept approved (Jason, 2026-12-18)
 
