@@ -31,11 +31,11 @@ written down.
 
 ## The decision (Jason's words, 2026-11-25)
 
-1. **Interim rule, now (Option B):** "Nothing that requires approval goes live until I review the daily summary and
+1. **Interim rule, now (Option B):** "Nothing that requires approval goes live until I review the daily summary [Replaced by 0184 §7 note] and
    approve the batch."
 2. **Target rule, once the before-and-after checks are built (Option A):** "Low-risk items (wording, FAQ, tests, data
    fixes, mobile-layout tweaks, and safe additive changes) publish automatically after passing staging and
-   before-and-after checks, and appear in a daily summary with Undo on each item. Everything else still requires my
+   before-and-after checks, and appear in a daily summary [Replaced by 0184 §7 note] with Undo on each item. Everything else still requires my
    approval or Tier 3 decision."
 3. **Always Tier 3 (Founder only):**
    - money, billing, refunds above the threshold, and contracts;
@@ -50,7 +50,7 @@ written down.
 
 ## How it works
 
-- **The daily summary (rule 1):**
+- **The daily summary [Replaced by 0184 §7 note] (rule 1):**
   - It lists every release waiting to go live: what it changes, why, the decision it serves, its checks on staging, and
     its way back.
   - Until the summary is a page in the platform (piece 2), the session manager writes it in its chat once a day, and
@@ -103,7 +103,7 @@ makes judgement calls "based on the adr's and the outlined plan"; Tier 3 still g
    - **Implementation:** Building's outputs pass their checks, the agents' permission check is active (never a test
      account, never Founder by default), and the holds on outside calls, payments and email stay intact.
    - **Confirmation and safe publish:** staging's checks and Piece 3's before-and-after check pass, only the low-risk
-     kinds publish alone, and the daily summary with Undo works end to end.
+     kinds publish alone, and the daily summary [Replaced by 0184 §7 note] with Undo works end to end.
 4. **Piece 3 blocks a change** when an advocate's view shows any of these after it:
    - an access or privacy leak, or lost access or errors on a valid view (0066 included);
    - a layout or phone regression (overlap, clipping, sideways scroll, broken controls or navigation, missing primary
@@ -132,7 +132,7 @@ switches himself. Step 1 (Keep staging caught up) finishes its fresh copy before
 
 Jason chose A: "only Tier 3 stops for a Decision Brief". Once Piece 3's before-and-after check is live:
 - **Tier 2** publishes after staging's checks and the before-and-after check pass, as the low-risk kinds already do. It
-  appears in the daily summary with Undo and Roll back. Rule 2's "everything else still requires my approval" now means
+  appears in the daily summary [Replaced by 0184 §7 note] with Undo and Roll back. Rule 2's "everything else still requires my approval" now means
   Tier 3 only.
 - **Tier 3** always stops for a Decision Brief.
 - **Until Piece 3 is live, rule 1 holds:** the daily batch.
@@ -176,7 +176,7 @@ can see them work before we point them on the front end." And: "Admin does count
 - **Backend releases go live without the batch** (Jason, 2026-11-26: "Let the backen release go live. Thats what I will
   evaluate as seeing their work."):
   - Under Backend only, an agent's backend release publishes on its own once staging's checks and the before-and-after
-    check pass, with Undo and Roll back in the daily summary. This replaces the line above that sends them through the
+    check pass, with Undo and Roll back in the daily summary [Replaced by 0184 §7 note]. This replaces the line above that sends them through the
     batch.
   - Front-end tickets still stop at the brief, and Tier 3 still stops for a Decision Brief.
   - Raising the ceiling stays Jason's own press on the Team page (approve the decision tree, then Implementation).
@@ -250,10 +250,10 @@ one release per agent step. The CEO's orders, in this order, each a release on i
    What blocks this, beyond `AGENTS_API_LIVE`, is logged as tickets.
 5. **The agents' AI budget:** a Decision Brief to Jason (the agents' key in `.env`, `AGENTS_API_LIVE` with the $40 a
    month cap of 0180's correction "Separate each"); sent 2026-12-02 (#1757).
-6. **One daily digest** replaces per-release Live emails (what went live, what needs him); alarms stay immediate.
+6. **One daily digest [Replaced by 0184 §7 note]** replaces per-release Live emails (what went live, what needs him); alarms stay immediate.
 7. **The nightly Pre-flight** (stopped at 0 of 193 since Nov 29): find why and fix; say whether Jason presses Continue
    or Cancel.
-8. **Measure:** releases per day and median inbox to Live, in the daily digest.
+8. **Measure:** releases per day and median inbox to Live, in the daily digest [Replaced by 0184 §7 note].
 
 ## Note (Jason, 2026-12-02, ~13:45 UTC, through the CEO): the team fixes data; replaces DB3's hold
 
@@ -261,7 +261,7 @@ Jason: "I am not the stop gap for things like this. The team member assigned to 
 so if listings are inaccurate or something needs correcting why are we limiting their ability to apply solutions that fix
 the issues." It replaces DB3's "data fixes stay in the daily batch" and the 2026-11-28 notes' daily-batch holds:
 1. **Data fixes** (UPDATE or DELETE with `data_reason`): no row limit and no wait for him. They publish on their checks,
-   backed up first, with Undo, and are listed in the daily digest.
+   backed up first, with Undo, and are listed in the daily digest [Replaced by 0184 §7 note].
 2. **High-risk territories** (0180 §4) go to their Tier 4 executive, not to him: money to the CFO (4), private data to the
    CIO (6), 0066 to its guard (25) with the existing access and 0066 code check. He sees only true Tier 5 (0180 §3).
    **Real money moving** (a refund, a real charge) goes to the CFO (4) by the decisions' rules (0178's note of
@@ -296,7 +296,7 @@ Outside services are used as fast as they allow: within their limits, cached, ba
 **R38 note (2026-12-03, the ADR manager, under CLAUDE.md R38 and Jason's ruling of that date):** every fixed wait in this
 decision acts on its event; the timer is only a fallback. `releases_tick`'s 10-minute run, `LATE_MINUTES` (60),
 `GIVE_UP_MINUTES` (120) and `NOSTART_MINUTES` (3, note of 2026-12-03) are the fallbacks behind the verdict ping, the
-release-ping and a look's run starting or finishing, each of which moves a release at once. The daily summary and digest
+release-ping and a look's run starting or finishing, each of which moves a release at once. The daily summary [Replaced by 0184 §7 note] and digest
 are reports, not waits; alarms stay immediate (order 6). GitHub Actions' own pacing (DB4's minutes) is an outside service:
 as fast as it allows.
 
