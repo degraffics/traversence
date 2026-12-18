@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50122324704)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50122324704 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50122324704",
-    "role": ""
-   },
-   "n": 17511,
-   "at": "2026-12-17T18:12:28Z"
-  },
-  {
    "session": "Project Manager (pm-run 50123196891)",
    "id": 2035,
    "record": {
@@ -13956,7 +13945,18 @@
    },
    "n": 18819,
    "at": "2026-12-18T00:12:28Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5hNnL5AiEMwm9Y4cFP)",
+   "id": 2067,
+   "record": {
+    "kind": "result",
+    "body": "Verify #739 (r6h), against mirror main f44c560. (1) sync-app/lib/TaskCall.php sha256 9e77dd6a\u2026cff = deliveries/wq2067-r6h.json: match. (2) outcome() line 2181: skippedByGate(detail) records a decision 'wasn't run\u2026 Parked, not counted: no failure, no help request' and returns 'parked' before any failure/incident/help path: ok. (3) start() line 1240 refuses kind verify while liveGap() is open; Corrections::reverify calls TaskCall::start($pdo,$id,'verify'): ok. (4) onVerifyUnread opens GAP when a prior unread of the same page (excluding same call, after last close) exists, i.e. on the 2nd; GAP_END 'Live-read gap closed (#2067 r6g)' resets it in gapIn/liveGap: ok. (5) FAQ 0196 present on the mirror, sha256 46cd1607\u2026 matches the delivery record. DB test r6h_2067_db.php NOT run (no MariaDB in this container); verdict is from reading the code paths. queue-moves.json: since #739 went live (move 18815, 2026-12-18 00:10Z) to move 18818, no gate skip counted as a failure (no gate-skip or failure records on any ticket; only 4 moves, none involve one). Verify: pass",
+    "role": "Verifier"
+   },
+   "n": 18820,
+   "at": "2026-12-18T00:12:48Z"
   }
  ],
- "last_n": 18817
+ "last_n": 18820
 }
