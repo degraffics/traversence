@@ -1,128 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50216831960)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50216831960 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50216831960",
-    "role": ""
-   },
-   "n": 19209,
-   "at": "2026-12-18T03:25:19Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket",
-    "why": "pm-run 50216831960 (dispatched 03:23 UTC with mode deliver, tickets=2162,2160,2174, groups 3, after PR #2616 made named and expedited tickets candidates) ended in about a minute with deliver skipped and plan skipped. Earlier named runs for #2172 did the same (50205340112, 50205785723, 50206221904). #2162 has been expedited since 00:15, #2160 since 01:22 and #2174 since 01:47, all still at Planning",
-    "source": "Senior CEO's rule, 2026-12-18 03:23 UTC; pm-run 50216831960",
-    "goal": "Live harm: expedited tickets on Jason's direction are never planned or delivered, even when named",
-    "goal_words": "Live harm: expedited tickets on Jason's direction are never planned or delivered, even when named",
-    "level": "critical",
-    "type": "issue",
-    "words": "ADR check: already set. Blueprint Step 3 order (expedited first) and Step 4 (the PM plans every do ticket); #2616 already added named and expedited candidates to do_groups. So this repairs a set rule. The run writes no reason on the tickets, so the cause is unseen: do-groups' skipped map goes only to dg.txt in the run. Done when: a named test where do-groups with --tickets naming an unplanned expedited ticket sends it to the plan step (plans) and the plan job runs; and each named ticket a run doesn't take gets a one-line reason on its History.",
-    "refs": []
-   },
-   "n": 19210,
-   "at": "2026-12-18T03:25:49Z"
-  },
-  {
-   "session": "Builder (pm-run 50216046479, group 000)",
-   "id": 737,
-   "release": "v12-roster-737.zip",
-   "n": 19211,
-   "at": "2026-12-18T03:26:01Z"
-  },
-  {
-   "session": "Builder (pm-run 50216046479, group 000)",
-   "id": 737,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50216046479: done \u00b7 v12-roster-737.zip (send.py sent it; the call ended at its max turns before its RESULT line) \u00b7 cost $0.47 (the builder's call, for the group #737). https://github.com/degraffics/traversence/actions/runs/50216046479",
-    "role": "Builder"
-   },
-   "n": 19212,
-   "at": "2026-12-18T03:26:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50216046479)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50216046479 group 000 (#737): done (#737 done) \u00b7 v12-roster-737.zip (send.py sent it; the call ended at its max turns before its RESULT line); cost $0.47",
-    "role": "Project Manager"
-   },
-   "n": 19213,
-   "at": "2026-12-18T03:26:32Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo; escalation: the plan step is held by its ",
-   "id": 2160,
-   "done_when": "verify-repeat-gate-2160-test passes",
-   "n": 19214,
-   "at": "2026-12-18T03:26:55Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo; escalation: the plan step is held by its ",
-   "id": 2162,
-   "done_when": "audit-route-2162-test passes",
-   "n": 19215,
-   "at": "2026-12-18T03:26:58Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo; escalation: the plan step is held by its ",
-   "id": 2174,
-   "done_when": "site-batch-lane-2174-test passes",
-   "n": 19216,
-   "at": "2026-12-18T03:27:00Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2160,
-   "record": {
-    "kind": "answer",
-    "body": "Tier 4 answer: the open question (its verifier can't read the Done when written at intake) is answered by a readable Done when, a named test the release adds (moves 19214-19216). The plan step goes on now with its scope and brief. Escalated by the CEO because the question held the very plan step that was meant to answer it (pm-run 50216831960: 'its question waits for its answer').",
-    "role": "CEO"
-   },
-   "n": 19217,
-   "at": "2026-12-18T03:27:07Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2162,
-   "record": {
-    "kind": "answer",
-    "body": "Tier 4 answer: the open question (its verifier can't read the Done when written at intake) is answered by a readable Done when, a named test the release adds (moves 19214-19216). The plan step goes on now with its scope and brief. Escalated by the CEO because the question held the very plan step that was meant to answer it (pm-run 50216831960: 'its question waits for its answer').",
-    "role": "CEO"
-   },
-   "n": 19218,
-   "at": "2026-12-18T03:27:09Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2174,
-   "record": {
-    "kind": "answer",
-    "body": "Tier 4 answer: the open question (its verifier can't read the Done when written at intake) is answered by a readable Done when, a named test the release adds (moves 19214-19216). The plan step goes on now with its scope and brief. Escalated by the CEO because the question held the very plan step that was meant to answer it (pm-run 50216831960: 'its question waits for its answer').",
-    "role": "CEO"
-   },
-   "n": 19219,
-   "at": "2026-12-18T03:27:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50216046479)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50216046479 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50216046479",
-    "role": ""
-   },
-   "n": 19220,
-   "at": "2026-12-18T03:27:29Z"
-  },
-  {
    "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
    "id": 2035,
    "record": {
@@ -7314,7 +7192,18 @@
    },
    "n": 19900,
    "at": "2026-12-18T09:25:09Z"
+  },
+  {
+   "session": "PM task call (2084-261218091657)",
+   "id": 2084,
+   "record": {
+    "kind": "start",
+    "body": "verify start",
+    "role": "PM task call"
+   },
+   "n": 19901,
+   "at": "2026-12-18T09:28:06Z"
   }
  ],
- "last_n": 19900
+ "last_n": 19901
 }
