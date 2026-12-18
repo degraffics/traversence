@@ -1,78 +1,6 @@
 {
  "moves": [
   {
-   "session": "project-manager",
-   "id": 736,
-   "goal": "Staff and sessions create a ticket in one place: four intents, references kept, conflicts shown, an approved draft becomes a Planning ticket, a session's draft below Tier 5 queues to its lane, and a session can withdraw its own draft.",
-   "n": 18366,
-   "at": "2026-12-17T21:07:34Z"
-  },
-  {
-   "session": "project-manager",
-   "id": 736,
-   "scope": "tools/page-audit/queue.py, tools/create-new-ticket-tests/queue-discard.php, app/lib/TicketIntake.php, website/admin/api.php",
-   "n": 18367,
-   "at": "2026-12-17T21:07:36Z"
-  },
-  {
-   "session": "project-manager",
-   "id": 736,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 queue.py has no discard command yet (TicketIntake::discard exists, api.php:269 idiscard); intake, intents, session tier queuing already live (TicketIntake INTENTS, settle()); scope is the discard command plus checks; 0180 G11",
-    "role": "project-manager"
-   },
-   "n": 18368,
-   "at": "2026-12-17T21:07:38Z"
-  },
-  {
-   "session": "project-manager",
-   "id": 736,
-   "done_when": "/admin/control shows 'Create new ticket'; intake-test passes; queue-discard-test passes",
-   "n": 18369,
-   "at": "2026-12-17T21:07:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50157373090, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50157373090 plan 000 (#736): done \u00b7 1 planned, 0 asked \u00b7 cost $0.20",
-    "role": ""
-   },
-   "n": 18370,
-   "at": "2026-12-17T21:07:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50157373090)",
-   "id": 82,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended refused with no release, so pm-run 50157373090 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 18371,
-   "at": "2026-12-17T21:07:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50157373090)",
-   "id": 82,
-   "stage": "building",
-   "n": 18372,
-   "at": "2026-12-17T21:08:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50157373090)",
-   "id": 82,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50157373090 delivers it now, group \"path checker\", P2, team: builder, verifier; with #82. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18373,
-   "at": "2026-12-17T21:08:02Z"
-  },
-  {
    "session": "PM task call (2067-261217210348)",
    "id": 2067,
    "record": {
@@ -8727,7 +8655,18 @@
    },
    "n": 19176,
    "at": "2026-12-18T03:07:18Z"
+  },
+  {
+   "session": "PM task call (2172-261218030215)",
+   "id": 2172,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 2172-261218030215: done \u00b7 lost-verify-2172-test passes (7/7) and the live Report lists #2090 under Done; release #748 is live and byte-checked. (cost $0.11) (limit five_hour allowed, resets 2026-12-18T08:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50214013776",
+    "role": "PM task call"
+   },
+   "n": 19177,
+   "at": "2026-12-18T03:08:13Z"
   }
  ],
- "last_n": 19176
+ "last_n": 19177
 }
