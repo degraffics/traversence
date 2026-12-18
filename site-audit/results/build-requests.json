@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:24:43.237Z",
+ "at": "2026-12-18T04:27:24.157Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6452,7 +6452,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Waiting on approval",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6570,7 +6570,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Escalated",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6649,7 +6649,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Escalated",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9428,39 +9428,6 @@
    "late": false
   },
   {
-   "id": 2062,
-   "at_utc": "2026-12-17T02:23:11Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "/admin/resource-guides.php: Colours from the brand palette (css-theme-brand.md): new colours #7a5a00, #7a6348, #fff4cc",
-   "what": "/admin/resource-guides.php: Colours from the brand palette (css-theme-brand.md): new colours #7a5a00, #7a6348, #fff4cc",
-   "was": "task",
-   "why": "Found by the release check on release #638, which didn't cause it (older, or caused elsewhere: #7a5a00 is in sync-storage/admin/helper.php on the live site already; #7a6348 is in sync-storage/admin/helper.php on the live site already; #fff4cc is in sync-storage/admin/helper.php on the live site already; none of it in the lines this release changes), so it never blocked that release. Fix it at its ",
-   "source": "the daily audit (ba-audit:8de0cf54613e852e)",
-   "owner": "system · release check",
-   "release": "",
-   "ticket": "audit",
-   "stage": "found",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Audit · Found",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2067,
    "at_utc": "2026-12-17T04:39:45Z",
    "gauge": "area:control-board",
@@ -10727,7 +10694,7 @@
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "The behaviour already shipped off-process: r6g, tools/pm-task/gate.py (PR #2605, independent pass move 18763), and r6h, TaskCall::GAP, skippedByGate and onVerifyUnread (release #739, independent pass move 18820). Don't rebuild it. Write tools/pm-run-tests/verify-repeat-gate-2160-test.py: (a) gate.py skips a verify after 2 verify-unread on one page with nothing changed (#139's history) and lifts on 'Live-read gap closed'; (b) gate.py skips a scope/collect/approve call whose newest question is answered (#99, #151 style); (c) TaskCall's skip line parks uncounted. Fix only what the test shows is wrong.",
    "done_when": "verify-repeat-gate-2160-test passes",
    "session": "",
    "returned": "",
@@ -10746,6 +10713,8 @@
     }
    ],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Next up",
@@ -10799,7 +10768,7 @@
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Blueprint Step 11 (Jason 00:12: the audit team reads like a person). (1) TaskCall::onVerifyUnread: when it opens a live-read gap (the 2nd unread of one page), it also starts the account advocate's walk (TeamRunner) for the account type the Done when names (Business owner for a listing/kit page, Staff views for /admin/, Guest otherwise). The walk's result goes on the ticket; its pass records 'Live-read gap closed (#2067 r6g)', which lifts the gap so the verify runs again with the walk as evidence. (2) live-read.mjs saves the ticket's thread (from /api/queue-read.php) beside the pages for every verify, so records on the thread (a CFO record, an Editor review) can be judged. (3) tools/pm-run-tests/audit-route-2162-test.py covers both, from #139's and #2144's histories.",
    "done_when": "audit-route-2162-test passes",
    "session": "",
    "returned": "",
@@ -10818,6 +10787,8 @@
     }
    ],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Next up",
@@ -11284,6 +11255,45 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2187 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2188,
+   "at_utc": "2026-12-18T04:26:20Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Replace #7a5a00, #7a6348, #fff4cc in resource-guides.php with brand-palette colours (css-theme-brand.md)",
+   "what": "Replace #7a5a00, #7a6348, #fff4cc in resource-guides.php with brand-palette colours (css-theme-brand.md)",
+   "was": "task",
+   "why": "Opened from Audit #2062 (at found) by the plan step: /admin/resource-guides.php: Colours from the brand palette (css-theme-brand.md): new colours #7a5a00, #7a6348, #fff4cc",
+   "source": "task #2062 (Audit)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "/admin/resource-guides.php shows 'Resource guides'; the release check on /admin/resource-guides.php reports no off-palette colours on live",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2188 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11870,11 +11880,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17619,
+   "agent": 17620,
    "escalation": 241,
    "substitution": 567,
-   "person": 3021,
-   "governance": 198
+   "person": 3035,
+   "governance": 199
   },
   "agent_share": 0.956,
   "days": [
@@ -11984,11 +11994,11 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 451,
+    "agent": 452,
     "escalation": 7,
     "substitution": 13,
-    "person": 328,
-    "governance": 3
+    "person": 342,
+    "governance": 4
    }
   ],
   "roles": [
@@ -12061,8 +12071,8 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1035,
-    "governance": 21
+    "person": 1039,
+    "governance": 22
    },
    {
     "role": "Guard rails",
@@ -12090,10 +12100,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14661,
+    "agent": 14662,
     "escalation": 167,
     "substitution": 369,
-    "person": 1122,
+    "person": 1129,
     "governance": 106
    },
    {
@@ -12101,7 +12111,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 69,
-    "person": 370,
+    "person": 373,
     "governance": 24
    },
    {
@@ -13054,8 +13064,8 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 167,
-    "governance": 2
+    "person": 171,
+    "governance": 3
    },
    {
     "day": "2026-12-18",
@@ -13069,10 +13079,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 290,
+    "agent": 291,
     "escalation": 7,
     "substitution": 9,
-    "person": 96,
+    "person": 103,
     "governance": 1
    },
    {
@@ -13081,7 +13091,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 3,
-    "person": 48,
+    "person": 51,
     "governance": 0
    },
    {
@@ -13325,6 +13335,6 @@
   "implementation": 0,
   "confirmation": 75,
   "stuck": 45,
-  "done": 967
+  "done": 968
  }
 }
