@@ -8,8 +8,10 @@ The map is handoffs/<ticket>-map.json (fixed template; `--template` prints one):
                  manifest  "<module>/<section>"  (a section key in app/admin/manifests.php, live or zip)
                  route/render/endpoint/library/file   a site path (app/..., website/..., trvgo/...), optionally "path:function"
                  table     a table name: must be created by code live keeps (a CREATE TABLE outside app/migrations/, live or zip)
-  data[]       {"kind": "table"|"file", "name", "access": "read"|"write", "where": "live-code"|"zip"} where it lives on live: live keeps no
-                 app/migrations/, so a table whose only CREATE is in a migration is a No-go (the Support page blank of releases #789-#791)
+  data[]       {"kind": "table"|"file", "name", "access": "read"|"write", "where": "live-code"|"zip"|"migration", "migration": "app/migrations/<file>.sql"}
+                 where it lives on live. A table counts when code live keeps creates it, or a delivered migration (a deliveries/*.json record,
+                 status live, that carried the named file) created it: migrations run at release, so the table is in live's database though live
+                 keeps no app/migrations/. The Support blank page was not a missing table: code read the migration FILE at run time (the lint refuses that)
   reuse[]      "path:function" that exists on live or in the zip
   new[]        "path:function" that must exist in the zip
   done_when[]  {"page","account","width","element","expected","stage","tool"}; tool is in tools/page-audit/check-tools.json
@@ -112,6 +114,20 @@ def table_where(tree, name):
     return cache[key]
 
 
+def delivered_migration(docs, path):
+    """The delivery record (deliveries/*.json, status live) that carried this migration file, '' when none: migrations run at release, so a
+    table a delivered migration created is in live's database even though live keeps no app/migrations/."""
+    import glob
+    for f in glob.glob(os.path.join(docs, 'deliveries', '*.json')):
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and d.get('status') == 'live' and path in (d.get('files') or {}):
+            return os.path.basename(f)
+    return ''
+
+
 def judge(m, tree, tools_reg, docs=DOCS):
     """[(item, ok, reason)] for a loaded map."""
     out = []
@@ -137,8 +153,9 @@ def judge(m, tree, tools_reg, docs=DOCS):
         elif k == 'table':
             w, f = table_where(tree, n)
             if w == 'code': add(item, True, 'created by %s' % f)
-            elif w == 'migration-only': add(item, False, 'its only CREATE is in %s: live keeps no app/migrations/ (migrations run at release and go), so code that expects the table can\'t rely on the file; create it in code live keeps (an ensure/DDL in a library)' % f)
-            else: add(item, False, 'no CREATE TABLE `%s` on live or in the zip' % n)
+            elif (dm := delivered_migration(docs, str(s.get('migration', '')))) and s.get('migration'): add(item, True, 'created by delivered migration %s (%s): in live\'s database' % (s['migration'], dm))
+            elif w == 'migration-only': add(item, False, 'its only CREATE is in %s, a migration this release carries and no delivery has run yet: name a delivered one in "migration", or create the table in code live keeps' % f)
+            else: add(item, False, 'no CREATE TABLE `%s` on live or in the zip, and no delivered "migration" named for it' % n)
         else:
             p, fn = split_ref(n)
             text, where = tree.read(p)
@@ -148,12 +165,14 @@ def judge(m, tree, tools_reg, docs=DOCS):
     for d in m.get('data') or []:
         k, n = (d.get('kind'), str(d.get('name', '')).strip()) if isinstance(d, dict) else (None, '')
         item = 'data %s %s %s' % (k, n, (d or {}).get('access') if isinstance(d, dict) else '')
-        if k not in ('table', 'file') or not n or d.get('access') not in ('read', 'write') or d.get('where') not in ('live-code', 'zip'):
+        if k not in ('table', 'file') or not n or d.get('access') not in ('read', 'write') or d.get('where') not in ('live-code', 'zip', 'migration'):
             add(item, False, 'data needs kind table|file, a name, access read|write and where live-code|zip (where it lives on live)'); continue
         if k == 'table':
             w, f = table_where(tree, n)
-            if w == 'migration-only': add(item, False, 'lives only in a migration (%s); live keeps no migrations' % f)
-            elif w is None: add(item, False, 'no CREATE TABLE `%s` on live or in the zip' % n)
+            dm = delivered_migration(docs, str(d.get('migration', ''))) if d.get('migration') else ''
+            if dm and w != 'code': add(item, True, 'created by delivered migration %s (%s): in live\'s database' % (d['migration'], dm))
+            elif w == 'migration-only': add(item, False, 'lives only in a migration (%s) that no delivery has run yet: name a delivered one in "migration", or create it in code live keeps' % f)
+            elif w is None: add(item, False, 'no CREATE TABLE `%s` on live or in the zip, and no delivered "migration" named for it' % n)
             else:
                 lf = tree.live_file(f); lt = open(lf, encoding='utf-8', errors='replace').read() if lf and os.path.isfile(lf) else ''
                 on_live = bool(re.search(r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?%s`?\s*\(' % re.escape(n), lt, re.I))   # live's own copy of that file, before the zip

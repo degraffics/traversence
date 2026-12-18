@@ -68,6 +68,17 @@ class MapCheck(unittest.TestCase):
         self.assertEqual(len(bad(r)), 2)
         self.assertTrue(all('migration' in w for _i, ok, w in r if not ok and w))
 
+    def test_a_table_a_delivered_migration_created_is_go(self):
+        # comms_messages-style: created by a migration that ran at release; live keeps the table, not the file
+        docs = mk({'deliveries/x.json': json.dumps({'status': 'live', 'files': {'app/migrations/0900_comms.sql': {'live': True}}}),
+                   'deliveries/y.json': json.dumps({'status': 'staged', 'files': {'app/migrations/0901_not_yet.sql': {}}})})
+        m = with_(path=[{'kind': 'table', 'name': 'comms_messages', 'migration': 'app/migrations/0900_comms.sql'}],
+                  data=[{'kind': 'table', 'name': 'comms_messages', 'access': 'read', 'where': 'migration', 'migration': 'app/migrations/0900_comms.sql'}])
+        self.assertEqual(bad(map_check.judge(m, map_check.Tree(MIRROR), REG, docs)), [])
+        for mig in ('app/migrations/0901_not_yet.sql', 'app/migrations/none.sql', ''):   # not delivered, unknown, unnamed: No-go
+            m2 = with_(data=[{'kind': 'table', 'name': 'comms_messages', 'access': 'read', 'where': 'migration', 'migration': mig}], path=[{'kind': 'table', 'name': 'support_tickets'}])
+            self.assertEqual(len(bad(map_check.judge(m2, map_check.Tree(MIRROR), REG, docs))), 1, mig)
+
     def test_the_same_table_created_by_code_in_the_zip_is_go(self):
         m = with_(path=[{'kind': 'table', 'name': 'support_notes'}], data=[{'kind': 'table', 'name': 'support_notes', 'access': 'read', 'where': 'zip'}])
         self.assertEqual(bad(run(m, {'app/lib/Notes.php': "<?php const DDL='CREATE TABLE IF NOT EXISTS `support_notes` (id INT)';"})), [])
