@@ -155,6 +155,39 @@ class Start(unittest.TestCase):
         self.assertEqual(align.start({}, {}, ROOT), (0, ''))
 
 
+class RoleParameters(unittest.TestCase):
+    """Move 20507, h1: every hook reads a role's parameters from role_params() and falls back to the generic gates; h2 adds releases/roles.json."""
+    def roles_root(self, roles):
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'releases'))
+        for f in ('rules.json',):
+            open(os.path.join(d, 'releases', f), 'w').write(open(os.path.join(ROOT, 'releases', f)).read())
+        json.dump({'roles': roles}, open(os.path.join(d, 'releases', 'roles.json'), 'w'))
+        return d
+
+    def test_no_role_or_an_unknown_role_or_no_roles_file_is_the_generic_gates(self):
+        g = align.role_params('')
+        self.assertEqual((g['role'], g['tools'], g['areas']), ('generic', None, None))
+        self.assertEqual(align.role_params('Builder', tempfile.mkdtemp())['role'], 'generic')     # no roles file yet (h1)
+        self.assertEqual(align.role_params('Nobody', self.roles_root({'Builder': {'tools': ['python3']}}))['role'], 'generic')
+
+    def test_a_roles_entry_overrides_only_the_keys_it_names(self):
+        root = self.roles_root({'Builder': {'tier': 4, 'tools': ['python3', 'git'], 'outputs': ['release record', 'evidence'], 'bogus': 1}})
+        p = align.role_params('Builder', root)
+        self.assertEqual((p['role'], p['tier'], p['tools'], p['outputs']), ('Builder', 4, ['python3', 'git'], ['release record', 'evidence']))
+        self.assertEqual(p['escalation'], align.GENERIC['escalation']); self.assertNotIn('bogus', p)
+
+    def test_the_role_s_tools_gate_pre_tool_use_and_its_outputs_are_named_by_stop(self):
+        root = self.roles_root({'Builder': {'tools': ['python3', 'git'], 'outputs': ['release record on the ticket']}})
+        env = {**CLOUD, 'QUEUE_ROLE': 'Builder'}
+        code, msg = align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'curl https://example.org'}, 'cwd': REPO}, env, root)
+        self.assertEqual(code, 2); self.assertIn("`curl` is not one of the Builder role's tools (python3, git)", msg)
+        self.assertEqual(align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'python3 x.py'}, 'cwd': REPO}, env, root)[0], 0)
+        c, o = repo(); open(os.path.join(c, 'a.txt'), 'w').write('x')
+        code, msg = align.stop({}, env, c)   # (the roles file is read from the module's own root: Builder is generic there)
+        self.assertEqual(code, 2); self.assertIn('Required before it ends (generic role): a record on the ticket (queue.py record)', msg)
+        self.assertIn('Your role: generic', align.start({}, CLOUD, ROOT)[1])
+
+
 class Settings(unittest.TestCase):
     def test_the_three_hooks_are_registered_and_keep_the_existing_permissions(self):
         s = json.load(open(os.path.join(ROOT, '.claude', 'settings.json')))
