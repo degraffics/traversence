@@ -4,17 +4,6 @@
    "session": "Project Manager (pm-run 50123196891, plan 000)",
    "id": 2067,
    "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50123196891 plans its scope and Done when (with #2067).",
-    "role": "project-manager"
-   },
-   "n": 17514,
-   "at": "2026-12-17T18:14:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50123196891, plan 000)",
-   "id": 2067,
-   "record": {
     "kind": "question",
     "body": "PM plan (#2035): not rewriting #2067's Done when: the CEO restored it as opened (move 14809, note of 16223) after pm-run 50046986049's rewrite named tests that don't exist, and stage A's order (record 17444, decisions/0183 \u00a72 Plan row: terms lock at exit; a later change is a recorded change by the ticket's owner) bars a mid-flight rewrite by the PM. Missing, for the CEO (ticket owner) to decide: (a) the decision attached to #2067 (0183 \u00a72, 0182, or 'No decision applies'); (b) a per-part staging check for each of r2e, r3, r4, r5, written as existing tests (tools/deciding-pm-tests/r2e_b_2067_db.php, r3_2067_db.php, r3b_2067_db.php; tools/page-audit/test_audit_plan_2067.py for r5; r4: tools/*/r4.php, r4a-f.php) or --adds, or --live-only for the live-only clauses (2)(3). Goal and scope are set; Done when stays as restored until the owner records the change.",
     "role": ""
@@ -14054,7 +14043,23 @@
    },
    "n": 18831,
    "at": "2026-12-18T00:14:22Z"
+  },
+  {
+   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "A verify that can't read its page, or a question already answered, isn't run again until something changes",
+    "why": "From 17:46 to 23:46 UTC on 2026-12-17 there were 16 verify-unread failures (#139 nine times, #2144 three) and repeated COO answers (#99, #151), at about $0.15 of plan each, with no progress.",
+    "source": "CEO/PM session_01CXLi5mM77PWuhiT35XmXdo; #2067 moves 18748, 18831",
+    "goal": "Live harm: verifies loop on pages they can't read and repeat answered questions, which spends the plan and keeps work from Done",
+    "goal_words": "Live harm: verifies loop on pages they can't read and repeat answered questions, which spends the plan and keeps work from Done",
+    "type": "issue",
+    "words": "ADR check: already set. claude-docs/ticket-blueprint.md Step 11 ('a page it can't read is re-read twice, then goes to the verifier's lane, never passed unread') and Step 12 ('two failures in a stage' start escalation). So this implements a set rule; no new policy. Already built off-process and independently verified (incident move 18831): r6g, tools/pm-task/gate.py (PR #2605, Verify: pass, move 18763); r6h, TaskCall.php (release #739, Verify: pass, move 18820). The PM's plan should cite these and confirm them on live, not rebuild them. Open: whether the plan's terms differ from what shipped.",
+    "refs": []
+   },
+   "n": 18832,
+   "at": "2026-12-18T00:15:02Z"
   }
  ],
- "last_n": 18824
+ "last_n": 18832
 }
