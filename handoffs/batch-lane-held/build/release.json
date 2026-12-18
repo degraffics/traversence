@@ -1,0 +1,12 @@
+{
+ "title": "Batch lane works again: the site-AI cap's trip no longer holds Batch",
+ "ticket": "2263",
+ "why": "Jason, 2026-12-18 ~22:35 UTC: \"we still need batch to work, so what is needed to get that working?\" Cause (live, Batch (site) incident on #2263 at 21:51 UTC): 'Paused by the system (a trip): Anthropic (Claude) is out of budget (since Dec 18, 7:15 AM UTC)'. That trip is the site-AI month cap (Operations ops:cap:anthropic, Thresholds ai_month_usd $40), which pauses service:anthropic; BatchRun asked Automation::provider('claude') and ServiceHealth::allowed (which answers that pause first), so every submit and every status look was held: no batch sent since 06:43 UTC and about 30 rows left 'sent'. 0183 §5: a trip pauses only the offender. Now BatchRun::laneOff: a person's pause, any other system pause, a ServiceHealth hold and an open issue still hold Batch; the cap's 'out of budget' trip does not. Batch stays under its own limits (batch_month_usd, console_month_usd, the usage-limit hold), checked at every send. The site's AI features stay paused at their cap.",
+ "switch": "",
+ "proposals": [],
+ "scope": ["app/lib/BatchRun.php"],
+ "tests": ["tools/batch-tests/test_batch_lane_off.php"],
+ "evidence": "test_batch_lane_off.php: 5 checks pass (open; cap trip not holding; open issue under the trip holds; person's pause holds; ServiceHealth hold holds). batchrun_test, batchrun_limit_test, batchrun_cache_test, batch_feeder_test pass; batchrun_run_test and auditclock_batch_test give the same result as the live copy (1 failing / setup error before and after). php -l clean.",
+ "changes": [{"what": "Batch sends and collects again while the site-AI cap is tripped", "where": "batch_tick (no page)"}],
+ "done_when_live": "Within ~11 minutes of a new request in releases/batch-requests.json, ai_batches shows a new row 'sent' for it, and the stuck 'sent' rows start settling (done/failed)."
+}

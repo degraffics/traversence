@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `batch-lane-trigger.zip` | 8cf4de8 Sync: 2026-12-18 21:44 UTC | pending |  | `app/lib/BatchRun.php` | Batch lane trigger (#2263): sessions' requests on main sent by the site's lane; built on Sync: 2026-12-18 21:44 UTC Sent through git (releases/inbox). |
+| `batch-lane-held.zip` | c03203e Sync: 2026-12-18 21:52 UTC | pending |  | `app/lib/BatchRun.php` | Batch lane held only by its own causes (#2263); built on Sync: 2026-12-18 21:52 UTC Sent through git (releases/inbox). |
+| `batch-lane-trigger.zip` | 8cf4de8 Sync: 2026-12-18 21:44 UTC | live | Release #813 (byte-checked by the site, sync c03203e) |  | Batch lane trigger (#2263): sessions' requests on main sent by the site's lane; built on Sync: 2026-12-18 21:44 UTC Sent through git (releases/inbox). |
 | `support-step5-r5h.zip` | 98fa2d5 Sync: 2026-12-18 21:21 UTC | live | Release #812 (byte-checked by the site, sync b26b7e4) |  | r5h built on Sync: 2026-12-18 21:21 UTC Sent through git (releases/inbox). |
 | `releases-recheck-2300.zip` | 91a62a6 Sync: 2026-12-18 21:04 UTC | live | Release #811 (byte-checked by the site, sync 98fa2d5) |  | re-check clears pause; built on Sync: 2026-12-18 21:04 UTC Sent through git (releases/inbox). |
 | `push-fix-2290.zip` | 7c9ab2c Sync: 2026-12-18 20:59 UTC | live | Release #810 (byte-checked by the site, sync 91a62a6) |  | push fix; built on Sync: 2026-12-18 20:59 UTC Sent through git (releases/inbox). |
