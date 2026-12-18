@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `push-fix-2290.zip` | 7c9ab2c Sync: 2026-12-18 20:59 UTC | pending |  | `app/admin/comms-console.php`, `app/lib/CommsSetup.php`, `app/lib/FounderMail.php`, `app/lib/Notify.php`, `app/lib/WebPush.php` | push fix; built on Sync: 2026-12-18 20:59 UTC Sent through git (releases/inbox). |
 | `support-step5-r5t.zip` | 1750af5 Sync: 2026-12-18 20:43 UTC | pending |  | `app/admin/support-ticket-console.php`, `app/data/support-queue-playbooks.json`, `app/lib/SupportIntake.php`, `app/lib/SupportQueue.php`, `app/lib/SupportRun.php` … | r5t: the status follows the work (playbook steps pulled on each status, derived on every task, release and Verify event); built on Sync: 2026-12-18 20:43 UTC Sent through git (releases/inbox). |
 | `support-step5-r5f3.zip` | f187a19 Sync: 2026-12-18 20:24 UTC | live | Release #808 (byte-checked by the site, sync 1750af5) |  | r5f3: the Support ticket page fills the phone's width, shows its number and subject in full, no sideways scroll at 1280; built on Sync: 2026-12-18 20:50 UTC Sent through git (releases/inbox). |
 | `push-nodevice-2290.zip` | 248e37c Sync: 2026-12-18 19:57 UTC | live | Release #807 (byte-checked by the site, sync f187a19) |  | no-device push route; built on Sync: 2026-12-18 19:57 UTC Sent through git (releases/inbox). |
