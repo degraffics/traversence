@@ -6,7 +6,7 @@
     "zip": "new-work-710.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -34,9 +34,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-18T01:36:54+00:00",
+        "at": "2026-12-18T01:40:29+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -52,9 +52,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "1 problem: Done when: what the ticket asked for: A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (ops-staff, /admin/config/control, phone) · https://github.com/degraffics/traversence/actions/runs/50202615399"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 1 problem: Done when: what the ticket asked for: A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (ops-staff, /admin/config/control, phone) · https://github.com/degraffics/traversence/actions/runs/50202615399"
     },
     "log": [
         {
@@ -86,6 +91,21 @@
             "at": "2026-12-18T01:36:54+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T01:36:56+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T01:40:29+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (ops-staff, /admin/config/control, phone)"
+        },
+        {
+            "at": "2026-12-18T01:40:29+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (/admin/config/control, phone) (the report: https://github.com/degraffics/traversence/actions/runs/50202615399). Nothing on the live site changed; task #710 goes back to its agent for a fixed build (2 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
