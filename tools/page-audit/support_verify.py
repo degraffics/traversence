@@ -86,7 +86,12 @@ def one(zipname, gh=None, record=False, out='live-read', docs=DOCS):
     url = next((r.get('url') for r in res if r.get('url')), '')
     line = 'Support live read for %s (#2263 r5i): %s · per item: %s · run: %s' % (zipname, v, per, url or 'none')
     if record and ticket:
-        subprocess.run([sys.executable, os.path.join(HERE, 'queue.py'), 'record', str(ticket), 'decision', '--role', 'verifier', '--note', line[:1900]], check=False)
+        # #2263 r5i2: queue.py refuses a record without --as (run 50376763174's Go was never recorded); a refused record turns the run red
+        who = 'support-live-read (workflow run %s)' % (os.environ.get('GITHUB_RUN_ID') or 'by hand')
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'queue.py'), 'record', str(ticket), 'decision', '--role', 'verifier', '--as', who, '--note', line[:1900]], capture_output=True, text=True)
+        if r.returncode != 0 or 'Move ' not in (r.stdout or ''):
+            print('RECORD REFUSED for %s on #%s: %s' % (zipname, ticket, ((r.stdout or '') + (r.stderr or '')).strip()[:300]))
+            return 'Unread', line + ' · NOT RECORDED: ' + ((r.stdout or '') + (r.stderr or '')).strip()[:200], url
     return v, line, url
 
 
