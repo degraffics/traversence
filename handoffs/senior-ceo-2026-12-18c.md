@@ -25,3 +25,13 @@ Open, in order:
 5. Founder message delay ticket (move 20477).
 6. #784 paused checks: no code path; gap on #2258 (move 20469), decide by 2026-12-19 12:00 UTC.
 7. Outgoing senior CEO session_01CXLi5kA6JpMyJQpuzZMb8K still monitoring at Jason's request; docs session_01CXLi5mJhFzxzYyt6wifw6Y and playbook session_01CXLi5hcc9iMgQ8iHDVhAL3 report to the senior CEO.
+
+## 4. Update at ~19:40 UTC (hand-off: my context ~350k was the largest cost; Jason asked "are you wasting usage and slowing things down")
+Lessons (Jason's words recorded on #2263/#2276): tasks are run by agents, never by Jason; fix causes, no session stand-ins; intake is the only way in; follow R3 (search, reuse) and the playbooks as code, not hand-written prose briefs; one release at a time on the CEO's go; an independent verifier, never the builder; keep chat to verified results and Tier V; send Founder messages through releases/batch.json (now event-driven, #2283) — session PushNotification doesn't reach his phone.
+Live today since -18c §3: #801 r5f (tasks run on events; truthful Agent column; ticket number once; smaller text), #802 scheduler call back to every minute (#2285), #803 Founder messages on push (#2283). Independent verifier on #801/#802 was running at hand-off: re-run it if no result is recorded on #2263.
+Running sessions (titles "Builder HH:MM · …"):
+- session_01CXLi5mK2r1JHdFVYRCDLUX: r5g (false 'requester confirmed' label; closed_by_ruling) built and held; r5h (TaskCall::briefFrom extended for support tickets from playbook steps) mapped and held. Order: r5g go now, then r5h.
+- session_01CXLi5h7Thz8PNSeDJmprFA: #2283 live test (a merged batch.json message shows in Sent within 5 min), then fold founder-ping.yml into queue-ping.yml.
+- session_01CXLi5jUdV7xpMSeYTGRr2M: #2276 NEW-NEEDS-SEARCH and FAILURE-IS-A-TICKET in map_check/rules_check, plus the failure inventory (repo-side only).
+- Then r5e (#2263): 'system' intake source + SupportIntake::failure; then #2285's follow-up (drift alarm through intake; line edits logged) — its builder is archived, the scope is on #2285.
+Cost: default effort for builders unless a release needs more; archive each builder at its release's verify.
