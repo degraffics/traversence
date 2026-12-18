@@ -1,0 +1,133 @@
+# 0184: The support queue: a ticket is the request; development is one kind of task
+
+Status: **accepted** (Jason, 2026-12-18, approving the concept in the Claude Doc "Support queue design"; its repo copy is
+`claude-docs/support-queue-design.md`). Written under the session ordered in that doc's "Order of work", step 2: documents
+only, nothing on the live site changes. Where this decision and an older rule differ, this one governs; each older rule it
+replaces is marked "Replaced by 0184" in its own file, its text kept (R3).
+
+ADR check (R3, R20), done first by `git grep` over `decisions/` and `faq.md`: no decision sets a support queue, a ticket
+number format, a channel or category field, the nine statuses, the badge, claims as a task, or a direct upload route. 0102
+covers roles and support access only. Everything below that is not marked "kept" is new.
+
+Builds on, and keeps: **0180** (the five tiers, roster, money line), **0183** (tiers, guard rails §5, claims §6, capacity §4,
+Delayed §4.5, escalation §7, learning §8; converted by its note of 2026-12-18), **0182** (the system runs the work; code
+moves status), **0179** (publish authority), `claude-docs/ticket-blueprint.md` (the decision tree, kept).
+
+## Decision
+
+### 1. The queue and the fields
+
+Every request lands in one **support queue**. A ticket is the request; its **status** shows where it stands. Building a change
+is one kind of resolution task, beside replying, correcting data, changing a setting and getting a decision. The development
+Work queue is converted into it (its tickets and data migrate; nothing is deleted).
+
+| Field | Holds | Set by |
+|---|---|---|
+| Ticket # | `TRV-YYYYMMDD-NNNNN` | Code, at intake |
+| Channel | Founder, Staff, Customer, Business, Audit, System, Agent | Code, at intake |
+| Category | Issue, Request, Question, Correction, Account, Billing, Report, Decision, Alert | The channel or requester; confirmed in Diagnosing |
+| Area | Admin module and section from `app/admin/manifests.php` | The page or source; confirmed in Diagnosing |
+| Badge | Priority (Critical, Urgent, Due, Routine) plus tier I–V, e.g. "Critical III" | At intake; the tier rises on escalation |
+| Status | One of the nine below | Code, on events |
+| Assigned | The owning agent | Open (Jason works the queue himself at first) |
+| Date / Due | Received; due by priority | Code |
+
+A ticket can't enter without a category and an area. A channel whose category Diagnosing keeps correcting gets its intake form
+or mapping fixed. A playbook is one per category. Priority keeps 0183's note of 2026-12-12 (§1) definitions; the tier is the
+0180 tier of whoever holds authority, and escalation raises the numeral (Tier V is Jason). The queue sorts Critical first,
+then highest tier first.
+
+### 2. Statuses
+
+Only code changes a status, on the event, and each change writes a line to the thread (time, agent, reason). A ticket past its
+time allowed escalates one tier (0183 §7).
+
+| Status | Leaves when (goes to) | Time allowed C / U / D / R |
+|---|---|---|
+| Incoming | An owner picks it up (Diagnosing) | 1 min / 15 min / 4 h / 1 day |
+| Diagnosing | Cause found (Evaluating); duplicate or already set (Closed, with reason) | 15 min / 1 h / 4 h / 1 day |
+| Evaluating | Tasks set (Resolving); higher tier needed (Escalated) | 15 min / 1 h / 4 h / 1 day |
+| Resolving | All tasks done (Verifying); a named action (Pending); higher tier (Escalated) | 45 min / 2 h / by due date / 1 day |
+| Escalated | The higher tier acts (back to where it was) | 30 min / 2 h / 1 day / 1 day, then up another tier |
+| Pending · action | The action is done (back to where it was) | By sub-class |
+| Verifying | Pass (Resolved); fail (Resolving, the gap named) | 5 min / 15 min / 1 h / 4 h |
+| Resolved | Requester confirms or 3 days (Closed); "not fixed" (Diagnosing) | 3-day window |
+| Closed | Reopens only if the same problem is reported again | none |
+
+**Pending sub-classes** (none enters Pending without one and its detail): *Requester reply* (reminder at 2 days, closed with a
+note at 7); *Other ticket* (its number, linked; ends when it closes); *Outside service* (provider and request; flagged if no
+reply when expected); *Scheduled date* (resumes by itself). 0183's condition **Delayed** (capacity, claim, named event) is kept
+and maps to Pending: *Other ticket* for a claim, *Scheduled date* or *Outside service* for a named event; a capacity wait stays
+Delayed within the status it was in, counted as no failure (0183 §4.5).
+
+### 3. Stage checks (replaces 0183 §2's table; its tiers and gates' principle kept)
+
+Each check runs as early as it can; a release receives valid files and only applies them. Each item below is a go/no-go with
+evidence (§5).
+
+| Stage | Checks | Go/no-go to move on |
+|---|---|---|
+| Planning | ADR and governance check (cited); rulings obtained, Tier V included; scope; each Done-when item written as a defined check (page, account, element, expected value); files claimed (reserved) | Every decision settled and cited; nothing enters Design with a ruling pending |
+| Design | Mockup at 1280 and 390, every state; wording, brand, simplicity, each account type's view, privacy and held names | Approved, plus the Tier IV sign-off for a high-risk territory |
+| Build | Render the changed pages against the mockup at 1280 and 390; named tests and access tests; migrations safe twice; from the newest live copy | Every test passes; evidence attached to the package |
+| Package | Code check at the door: files in scope, nothing removed, tests and evidence present, approvals present, newest live base | Refusal with the reason; nothing invalid reaches staging |
+| Release | Environment pre-check; apply; migrations; smoke check (changed pages load without a server error); publish; sync; byte check | Live and byte-checked; a failed smoke check rolls back automatically |
+| Verifying | Each Done-when item, Go or No-go with evidence; the audit team's watch | Go: Resolved. No-go: Resolving, the item named |
+
+**The before-and-after look on staging is retired** (0179 rule 2, 0183 §2's BEFORE and AFTER checks): its work moves to Design
+(how it should look) and Build (that it does). The harm checks (access, 0066's held names, server errors, the phone) run in
+Build's tests and Release's smoke check. Only pages a release changes can block it; a fault already there is an Audit ticket.
+An environment failure is "couldn't check", never "failed"; an alert from it escalates the ticket it affects and never opens
+a new one.
+
+### 4. Claims as a task
+
+Approving the plan creates a **Claim files** task listing each part (code by function, `faq.md` by section, a page by section;
+0183 §6). Parts are **reserved** at plan approval (others may plan against them, not build) and **locked** at Build start
+(only the holder writes). A new plan needing reserved parts joins the holder's release when the changes fit, else goes to
+Pending · Other ticket. A Critical ticket may take a reservation (the holder re-plans), never a lock. Claims return at live
+plus the byte check, and at once on cancel, escalation past the plan, or close; one held past its stage's time allowed escalates.
+Controls: release part, release all, lock to reserve, transfer, extend, add part, each with the guard in the action catalogue
+(`claude-docs/support-queue-actions.md`). Allowed to the ticket's owner and the PM, the Tier IV executive for high-risk
+territories, and Jason. Every use writes who, what and why to the thread; a release can be undone in a short window if no one
+has taken the part.
+
+### 5. Every process has a method
+
+Each action has a trigger, inputs, steps, who runs it, limits, a go/no-go output with evidence, and a failure rule
+(`claude-docs/support-queue-actions.md`, `releases/support-queue-actions.json`). Code runs each process to its method; agents
+are given access to those tools; agent logic is added one agent at a time later. **Verify** is a fixed code procedure; until it
+has passed 10 tickets, Jason or a session following the same procedure confirms each result. **Reply** is Go only once
+delivered (the site's email and the requester's account inbox); a bounce is No-go and escalates; no ticket reaches Resolved
+without a delivered reply. **Decision Brief** has a fixed four-part format enforced by code (area or rule; options and
+trade-offs; recommendation; Jason's choices as buttons), answered by a button.
+
+### 6. The direct upload route
+
+For a rare urgent fix, Jason (or a session on his recorded direction) may send files straight to live through the release path
+(`send.py`), bypassing staging and Verifying. It is logged as a delivery so the sync keeps it, byte-checked, and recorded on its
+ticket (who, why, files). It never skips the code check's refusals on dropped files, secrets or `bootstrap-super-admin.php`
+(R10), and the ticket still goes to Verifying afterwards.
+
+### 7. Pulse, ownership and intake
+
+Pulse becomes an inbox for receiving and managing communications, not for processing tasks (its redesign is deferred; R22's
+"a step doable from the case is a button" holds until then). Jason works the queue himself first; default ownership by an
+area's lane waits until the PM is proven. Intake is mostly buttons, actions and form submits with predefined datasets; forms
+are defined once the basic system can receive data. The blueprint's Step 1 routes are kept as the intake map.
+
+## Replaced (each marked in its own file)
+
+| Older rule | Where | Replaced by |
+|---|---|---|
+| The development Work queue as the only lane; tickets moved planned, built, implemented, confirmed | CLAUDE.md box and R3a/R6/R20; 0183 §2; blueprint | §1–§3 |
+| Stages Plan, Build, Implement, Confirm and the BEFORE/AFTER checks | 0183 §2; 0179 rule 2 | §3 |
+| Condition Moving/Delayed/Escalated as its own field | 0183 note of 2026-12-12 item 1 | §2 (status) |
+
+## Consequences
+
+- Nothing on the live site changes with this decision; the build follows the doc's "Order of work" (release-path fixes, mockup,
+  direct release of the queue, migration map, removal of the old Work queue page).
+- The old `pm-run` and `pm-task` workflows were disabled on 2026-12-18; until the queue is built, tooling that names the Work
+  queue (`ticket.py`, `queue.py`) keeps working and CLAUDE.md's "ticket" means a queue ticket.
+- Open: Assigned; the intake forms; the migration map; minimising Jason's manual work (design doc §3).
