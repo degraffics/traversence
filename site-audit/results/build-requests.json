@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:01:26.114Z",
+ "at": "2026-12-18T02:06:42.085Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -709,7 +709,7 @@
    "owner": "system · System Architect",
    "release": "diagnose-4.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "done_when": "Opens from any issue · first failing step offers its fix",
@@ -728,9 +728,9 @@
    "offered_utc": "2026-12-17T12:45:03Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -12091,10 +12091,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17425,
+   "agent": 17429,
    "escalation": 239,
    "substitution": 555,
-   "person": 2833,
+   "person": 2844,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12205,10 +12205,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 257,
+    "agent": 261,
     "escalation": 5,
     "substitution": 1,
-    "person": 140,
+    "person": 151,
     "governance": 1
    }
   ],
@@ -12282,7 +12282,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 940,
+    "person": 949,
     "governance": 19
    },
    {
@@ -12319,10 +12319,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14517,
+    "agent": 14520,
     "escalation": 165,
     "substitution": 360,
-    "person": 1068,
+    "person": 1069,
     "governance": 106
    },
    {
@@ -12330,7 +12330,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 344,
+    "person": 345,
     "governance": 24
    },
    {
@@ -12399,7 +12399,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 630,
+    "agent": 631,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13266,7 +13266,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 72,
+    "person": 81,
     "governance": 0
    },
    {
@@ -13281,10 +13281,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 146,
+    "agent": 149,
     "escalation": 5,
     "substitution": 0,
-    "person": 42,
+    "person": 43,
     "governance": 1
    },
    {
@@ -13293,7 +13293,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 22,
+    "person": 23,
     "governance": 0
    },
    {
@@ -13335,7 +13335,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 38,
+    "agent": 39,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13525,8 +13525,8 @@
   "planning": 177,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 1,
-  "confirmation": 76,
+  "implementation": 0,
+  "confirmation": 77,
   "stuck": 42,
   "done": 983
  }
