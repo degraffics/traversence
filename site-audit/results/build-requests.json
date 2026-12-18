@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T19:01:32.704Z",
+ "at": "2026-12-18T19:06:52.920Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -11751,28 +11751,28 @@
    "late": false
   },
   {
-   "id": 2282,
-   "at_utc": "2026-12-18T18:42:59Z",
-   "gauge": "area:alarms",
+   "id": 2283,
+   "at_utc": "2026-12-18T19:01:59Z",
+   "gauge": "area:records",
    "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "item": "Founder messages reach Jason within minutes, not up to an hour: FounderMail reads releases/batch.json 'messages' through gauges.json, which the site keeps for an hour; read messages on the push's ping instead (R38: events, not timers).",
+   "what": "Founder messages reach Jason within minutes, not up to an hour: FounderMail reads releases/batch.json 'messages' through gauges.json, which the site keeps for an hour; read messages on the push's ping instead (R38: events, not timers).",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 18:39 UTC: a new ticket #2281) ended and the same work waits, unchanged: #85, #311, #754, #889, #891, #1115, #1159, #1579, #1686, #2050, #2106, #2112, #2113, #2123, #2129, #2158, #2164, #2169, #2171, #2197 and 13 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "why": "Jason, 2026-12-18 ~19:00 UTC: 'Never got the push'. Session pushes don't reach his phone (no Remote Control); the site's route is the standing one (R19) but lags up to an hour. Tier IV, decided by the senior CEO; Prior Ruling Check: R19, R38, 0184 §7 note (Tier V notifies him by the site's push and email).",
+   "source": "",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "done_when": "A message merged to releases/batch.json reaches the Founder's email and push within 5 minutes; tools/notify-founder-tests/founder.php passes",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -11780,6 +11780,45 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2285,
+   "at_utc": "2026-12-18T19:06:12Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "The one scheduler call fires every 15 minutes on live, not every minute: dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01 (live-read runs 50365716696, 50366130955); Scheduled tasks reads 'The one scheduler call: Every 15 minutes' (r",
+   "what": "The one scheduler call fires every 15 minutes on live, not every minute: dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01 (live-read runs 50365716696, 50366130955); Scheduled tasks reads 'The one scheduler call: Every 15 minutes' (run 50366661862) while Scheduler::JOBS['scheduler_call'] preset is 'minute'. Also dispatch run 4674 (18:00:01): all 8 fast jobs 'crash' in 0 s. Fi",
+   "was": "task",
+   "why": "Every fast job (support_tick, releases_tick, founder_mail_tick, control_tick, notify_release) runs at 1/15th of its designed cadence; the support clock's time allowed and Jason's notices lag. Jason stated the schedule is 1-minute checks (2026-12-18). Tier IV, senior CEO; Prior Ruling Check: Scheduler::JOBS preset 'minute' (#1200, decisions/0183 §9), R38.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "/admin/config/scheduler?panel=1, Test Executive: 'The one scheduler call: Every minute'; dispatch_runs shows fast-class rows each minute for 10 minutes; the 18:00 crash explained with evidence",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2285 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -12177,7 +12216,7 @@
    }
   ],
   "untyped": {
-   "count": 272,
+   "count": 269,
    "last_day": [
     {
      "record": 39346,
@@ -12329,11 +12368,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20118,
+   "agent": 20120,
    "escalation": 241,
    "substitution": 623,
    "person": 3777,
-   "governance": 215
+   "governance": 218
   },
   "agent_share": 0.959,
   "days": [
@@ -12443,11 +12482,11 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2950,
+    "agent": 2952,
     "escalation": 7,
     "substitution": 69,
     "person": 1084,
-    "governance": 20
+    "governance": 23
    }
   ],
   "roles": [
@@ -12561,7 +12600,7 @@
     "escalation": 25,
     "substitution": 106,
     "person": 479,
-    "governance": 32
+    "governance": 35
    },
    {
     "role": "Sales Director",
@@ -12637,7 +12676,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 873,
+    "agent": 875,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13577,7 +13616,7 @@
     "escalation": 0,
     "substitution": 40,
     "person": 157,
-    "governance": 8
+    "governance": 11
    },
    {
     "day": "2026-12-18",
@@ -13645,7 +13684,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 281,
+    "agent": 283,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13841,12 +13880,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 167,
+  "planning": 168,
   "briefs_being_completed": 9,
   "building": 1,
   "implementation": 0,
   "confirmation": 99,
   "stuck": 44,
-  "done": 988
+  "done": 990
  }
 }
