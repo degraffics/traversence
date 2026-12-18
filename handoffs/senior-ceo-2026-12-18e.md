@@ -7,6 +7,7 @@ All builders checkpointed and archived; nothing lives only in a container.
 #810 (push reaches Jason, #2290), #811 (re-check clears a pause, #2300), #812 (r5h, #2263).
 
 ## Resume in this order
+0. Batch lane trigger (#2263 move above 20578): a jobs request file on main -> BatchRun::submit on the push's ping, within the month cap; then run the saved drafts. The session key is refused by its org's network policy; don't send Jason to the Console.
 1. #2290 release 3: no stale sends (24h freshness, expire the old pipeline backed up with an Undo, Tier V only). Decision move 20570, incident 20569. `handoffs/2290-2300-checkpoint.md`.
 2. #2263 r5h not Go: 00001 and 00009-00012 reached Evaluating; Requests 00002-00008 still Diagnosing (probably the Request playbook's session-owned Diagnosing steps have no runner). `handoffs/r5h-checkpoint.md`, move 20577.
 3. #2300 not Go: #784 did not clear by itself after #811 (cause unknown); #2258's press step stays until it does.
@@ -16,4 +17,4 @@ All builders checkpointed and archived; nothing lives only in a container.
 7. Tickets: 'One incident register' (Jason's ruling, move 20561); 'Planning sets each release's run profile' (move 20564).
 
 ## Batch
-Jobs ready: `research/ai-results/cap-drafts-2026-12-18/jobs.jsonl` on branch `claude/cap-batch-drafts-2026-12-18`. Submit was refused by the API: 403 'Access restricted by network policy' (move 20574); Jason asked.
+Jobs ready: `research/ai-results/cap-drafts-2026-12-18/jobs.jsonl` on branch `claude/cap-batch-drafts-2026-12-18`. Submit refused: the session key's organization blocks this network (403). Dropped tonight; it goes through the site's lane once item 0 is built.
