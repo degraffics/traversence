@@ -37,6 +37,16 @@ or mapping fixed. A playbook is one per category. Priority keeps 0183's note of 
 0180 tier of whoever holds authority, and escalation raises the numeral (Tier V is Jason). The queue sorts Critical first,
 then highest tier first.
 
+**Note, 2026-12-18 (Tier IV decision, senior CEO, ticket #2263 r5t; PR #2762):** 0184 §1 names the nine categories but does not define them. The meanings for the other eight are adopted as written in [claude-docs/support-queue-playbooks.md](../claude-docs/support-queue-playbooks.md), "The other eight categories" (the old text above is kept; Issue is defined by its own playbook there). Each category's playbook is its meaning in practice. A change to a meaning is "Suggest a change to 0184 §1: …", decided by its tier (R3). The meanings, copied from that file:
+- **Request:** The Direct upload ticket TRV-20261218-00002: send these files straight to live (0184 §6). The same playbook carries a setting change or a new capability.
+- **Question:** A member or staff member asks how something works or what a rule is: the answer is cited from what is already set (R3, R20), never invented.
+- **Correction:** A person's record is wrong (a listing's details, a profile field): corrected at the source, backed up, with Undo. Money records are Billing, not this.
+- **Account:** Access, a role or a sign-in: a member can't sign in, a staff role needs granting, an account needs changing. Never a lock-out (R26).
+- **Billing:** A charge, invoice, credit or refund question. Every refund waits for Jason's OK (0178); an admin only prepares it; no test moves real money (R29).
+- **Report:** Something seen and reported (an audit or advocate finding, a staff note) that isn't yet a confirmed problem. Confirm it, then it becomes an Issue or Correction, or is closed with an explanation.
+- **Decision:** A ticket whose result is a ruling. Tiers 3-4 decide in their lane; only a Founder ruling (Tier 5) goes to Jason, as a Decision Brief (R20). The ruling ends as the system's knowledge (R0).
+- **Alert:** A system-raised notice (a guard rail trip, a drift or health finding). An alert from the environment escalates the ticket it affects and opens no new one (0184 §3); this playbook is for an alert with no such ticket.
+
 ### 2. Statuses
 
 Only code changes a status, on the event, and each change writes a line to the thread (time, agent, reason). A ticket past its
