@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:35:03.581Z",
+ "at": "2026-12-18T08:40:55.151Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8521,7 +8521,7 @@
    "owner": "system · Project Manager",
    "release": "batch-look-budget-1488.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Cause: batch_tick is class fast (45s kill, 2 strikes then set aside) but BatchRun::raw uses a 120s curl timeout and tick() makes up to 20 calls, so one slow call overruns and the job shows late. Thresholds.php: add GATES keys batch_look_timeout (number, default 30, 5-45, seconds; a look or fetch call must end inside the 45s kill) and batch_tick_budget (number, default 35, 10-44, seconds; the tick stops taking rows past it); defaults ruled by Tier 4; read with Thresholds::get (tick has a PDO). BatchRun.php: raw takes a per-call timeout (look/answers use batch_look_timeout, submit keeps 120); a look timeout is a reach failure handled by trouble() (backoff). tick(): monotonic start (hrtime), stop taking new rows once batch_tick_budget used, rows left stay due and are taken next minute (claim guards overlaps), LIMIT 10 stays. Dispatcher.php needs no change (class stays fast). Test: apply session adds tools/batch-tests/test_batch_tick_budget.py (budget stop, per-call timeout, thresholds keys present). Follow-up: none.",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
@@ -8538,9 +8538,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -9197,7 +9197,7 @@
    "tier": null,
    "build_brief": "Task #2071: Alarm: Releases keeps flapping\nWhy: It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 17, 7:45 AM UTC (Last looked 2026-12-17 07:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://traver (source: The system: an alarm (rel:job:quiet))\nGoal: Releases runs without its alarm (decisions/0171 §5, §7).\nDone when: Its alarm clears and is not raised again for a day; the ticket closes by itself.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "PM task call (2071-261218083352)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11141,45 +11141,6 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2201,
-   "at_utc": "2026-12-18T08:30:52Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guides on demand (job) stays down",
-   "what": "Alarm: Guides on demand (job) stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 18, 07:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 18, 8:05 AM UTC · last started Dec 18, 8:00 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/",
-   "source": "The system: an alarm (joblate:guide_ondemand_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2201 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -11590,8 +11551,14 @@
    }
   ],
   "untyped": {
-   "count": 265,
+   "count": 264,
    "last_day": [
+    {
+     "record": 36419,
+     "ticket": 2071,
+     "kind": "outcome",
+     "words": "Task call 2071-261218083352: failed · not yet observable: waits on 24 hours after release #775's Live (08:32 UTC, 2026-…"
+    },
     {
      "record": 36390,
      "ticket": 721,
@@ -11705,12 +11672,6 @@
      "ticket": 139,
      "kind": "outcome",
      "words": "Task call 139-261218044538: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trave…"
-    },
-    {
-     "record": 35856,
-     "ticket": 742,
-     "kind": "incident",
-     "words": "0182: PM task call (742-261218044544) · task #742 · 2026-12-18 04:47 UTC · its check failed or it gave no verdict: the …"
     }
    ]
   },
@@ -11742,10 +11703,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17960,
+   "agent": 17972,
    "escalation": 241,
    "substitution": 587,
-   "person": 3308,
+   "person": 3318,
    "governance": 202
   },
   "agent_share": 0.956,
@@ -11856,10 +11817,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 792,
+    "agent": 804,
     "escalation": 7,
     "substitution": 33,
-    "person": 615,
+    "person": 625,
     "governance": 7
    }
   ],
@@ -11933,12 +11894,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1161,
+    "person": 1167,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1057,
+    "agent": 1061,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11962,10 +11923,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14845,
+    "agent": 14852,
     "escalation": 167,
     "substitution": 380,
-    "person": 1210,
+    "person": 1213,
     "governance": 108
    },
    {
@@ -11973,7 +11934,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 408,
+    "person": 409,
     "governance": 25
    },
    {
@@ -12050,7 +12011,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 737,
+    "agent": 738,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12953,13 +12914,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 293,
+    "person": 299,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 35,
+    "agent": 39,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12968,10 +12929,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 474,
+    "agent": 481,
     "escalation": 7,
     "substitution": 20,
-    "person": 184,
+    "person": 187,
     "governance": 3
    },
    {
@@ -12980,7 +12941,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 86,
+    "person": 87,
     "governance": 1
    },
    {
@@ -13040,7 +13001,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 145,
+    "agent": 146,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13236,12 +13197,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 154,
+  "planning": 153,
   "briefs_being_completed": 9,
   "building": 7,
-  "implementation": 2,
-  "confirmation": 87,
+  "implementation": 1,
+  "confirmation": 88,
   "stuck": 45,
-  "done": 966
+  "done": 967
  }
 }
