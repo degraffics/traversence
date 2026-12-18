@@ -76,3 +76,6 @@ The list and header work, the escaping and the wireframe match were confirmed ri
 
 ### r5: unchanged (plan Done-when r5)
 `SupportQueue::tick()` (time allowed `ALLOWED` → `time_exceeded`; Pending reminders at 2 days and close at 7 for Requester reply via `closed_no_reply`; Scheduled date resumes by `action_done`; `resumeWaiters` retry for waits), `Scheduler::JOBS` + `AUTO` (R35, R38: events first, the job as backstop), then the one proof ticket on live through every status (channel System, category Request, subject "Support queue live check"; use a verifier name that is not the owner or the Mark Done agent). Live-site actions only the release and the read of its pages.
+
+## After r4b (2026-12-18)
+r4b is built and sent (see `handoffs/support-step5-r4b.md`; map `handoffs/2263-r4b-map.json`). Next: r5 with its own map `handoffs/2263-r5-map.json` (map_check.py must pass it before sending; the zip's release.json names `"map"`). Build and test on `python3 tools/page-audit/layover.py <zip> --mirror <checkout> --out <dir>`.

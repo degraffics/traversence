@@ -10,7 +10,7 @@ $user = getenv('MYSQL_TEST_USER') ?: 'root';
 $tmp = sys_get_temp_dir() . '/sq-api-' . bin2hex(random_bytes(3)); mkdir($tmp . '/website/api', 0777, true); mkdir($tmp . '/app/lib', 0777, true); mkdir($tmp . '/app/admin', 0777, true); mkdir($tmp . '/app/migrations', 0777, true);
 copy($web . '/api/support.php', $tmp . '/website/api/support.php');
 foreach (['SupportQueue.php', 'ControlLog.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);
-copy($app . '/migrations/2026-12-18_support_queue.sql', $tmp . '/app/migrations/2026-12-18_support_queue.sql'); copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
+if (is_file($app . '/migrations/2026-12-18_support_queue.sql')) copy($app . '/migrations/2026-12-18_support_queue.sql', $tmp . '/app/migrations/2026-12-18_support_queue.sql'); copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');
 file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public static function canOpen(string $m): bool { return getenv("T_CAN") === "1"; } }');
 file_put_contents($tmp . '/app/lib/Workspaces.php', '<?php final class Workspaces {}');
@@ -106,6 +106,19 @@ $r = $call(['act' => 'task_done', 'id' => $d1, 'task_id' => $tid, 'evidence' => 
 $r = $call(['act' => 'mark_done', 'id' => $d1]); $ok('api: mark_done with every task done moves Resolving → Verifying, by the signed-in name', ($r['ok'] ?? false) && $r['data']['message'] === 'Moved: Resolving → Verifying.' && (string) $pdo->query("SELECT status FROM support_tickets WHERE id = $d1")->fetchColumn() === 'Verifying', $r);
 foreach (['diagnose', 'escalate', 'task_add', 'task_done', 'mark_done'] as $act) { $r = $call(['act' => $act, 'id' => $d1, 'reason' => 'x', 'task' => 'x', 'task_id' => $tid, 'evidence' => 'x'], ['T_CAN' => '0']); if (!(!($r['ok'] ?? true) && ($r['http'] ?? 0) === 403)) { $ok('api: ' . $act . ' without Back-Office is 403', false, $r); } }
 $ok('api: every r4a act is 403 without Back-Office', true);
+// r4b: reply and inbound. A reply's send needs Notify, which this tree doesn't carry: the refusals before the send, and inbound, are the endpoint's to test here (r4b.php tests the send)
+$nr = SupportQueue::open($pdo, ['channel' => 'System', 'category' => 'Request', 'area' => 'backoffice/orders', 'subject' => 'No account ticket', 'request' => 'x'], 'T');
+$wr = SupportQueue::open($pdo, ['channel' => 'Customer', 'category' => 'Issue', 'area' => 'backoffice/orders', 'subject' => 'Has account', 'request' => 'x', 'sender_uid' => 7, 'sent_by' => 'Maria'], 'T');
+$tl = fn (int $i) => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $i")->fetchColumn();
+$r = $call(['act' => 'reply', 'id' => $wr, 'body' => '  ']); $ok('api: reply with nothing written is refused in words', !($r['ok'] ?? true) && $r['error']['message'] === 'Write the reply first.', $r);
+$r = $call(['act' => 'reply', 'id' => $nr, 'body' => 'Hello']); $ok('api: reply on a ticket with no account says so and what to do instead', !($r['ok'] ?? true) && strpos($r['error']['message'], 'no account to write to') !== false && $tl($nr) === 1, $r);
+$t0 = $tl($wr); $r = $call(['act' => 'reply', 'id' => $wr, 'body' => 'Write to jo@gmail.com about it']);
+$ok('api: a reply with another person\'s email is refused by the privacy check, nothing written', !($r['ok'] ?? true) && strpos($r['error']['message'], 'email address') !== false && $tl($wr) === $t0, $r);
+$r = $call(['act' => 'inbound', 'id' => $wr, 'body' => '  ']); $ok('api: inbound with nothing written is refused', !($r['ok'] ?? true));
+SupportQueue::apply($pdo, $wr, 'picked_up', ['owner' => 'Maria', 'reason' => 'mine'], 'Maria'); SupportQueue::apply($pdo, $wr, 'pend', ['kind' => 'requester', 'detail' => 'Which listing?'], 'Maria');
+$r = $call(['act' => 'inbound', 'id' => $wr, 'body' => 'The Sunrise Cafe one.', 'from' => 'Maria']);
+$ok('api: inbound on a ticket Pending · Requester reply records the line and puts it back where it was', ($r['ok'] ?? false) && strpos($r['data']['message'], 'back in Diagnosing') !== false && (string) $pdo->query("SELECT status FROM support_tickets WHERE id = $wr")->fetchColumn() === 'Diagnosing' && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $wr AND kind = 'inbound'")->fetchColumn() === 1, $r);
+foreach (['reply', 'inbound'] as $act) { $r = $call(['act' => $act, 'id' => $wr, 'body' => 'x'], ['T_CAN' => '0']); $ok('api: ' . $act . ' without Back-Office is 403', !($r['ok'] ?? true) && ($r['http'] ?? 0) === 403, $r); }
 $ok('api: the endpoint file names no SQL and writes no status itself', !preg_match('/UPDATE|INSERT|DELETE/', (string) file_get_contents($web . '/api/support.php')));
 foreach (glob($tmp . '/{*,*/*,*/*/*}', GLOB_BRACE) as $f) if (is_file($f)) unlink($f);
 echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);
