@@ -154,9 +154,12 @@ def judge(m, tree, tools_reg, docs=DOCS):
             w, f = table_where(tree, n)
             if w == 'migration-only': add(item, False, 'lives only in a migration (%s); live keeps no migrations' % f)
             elif w is None: add(item, False, 'no CREATE TABLE `%s` on live or in the zip' % n)
-            elif d['where'] == 'zip' and f not in tree.zip: add(item, False, 'says it lives in the zip but %s is live\'s' % f)
-            elif d['where'] == 'live-code' and f in tree.zip: add(item, False, 'says it is already on live but %s is in the zip (new)' % f)
-            else: add(item, True, 'created by %s' % f)
+            else:
+                lf = tree.live_file(f); lt = open(lf, encoding='utf-8', errors='replace').read() if lf and os.path.isfile(lf) else ''
+                on_live = bool(re.search(r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?%s`?\s*\(' % re.escape(n), lt, re.I))   # live's own copy of that file, before the zip
+                if d['where'] == 'zip' and on_live: add(item, False, 'says it is new in the zip but live\'s %s already creates it' % f); continue
+                if d['where'] == 'live-code' and not on_live: add(item, False, 'says live already creates it but only the zip\'s %s does (new): say where "zip"' % f); continue
+                add(item, True, 'created by %s' % f)
         else:
             text, where = tree.read(n)
             if text is None: add(item, False, '%s is not on live or in the zip' % n)
