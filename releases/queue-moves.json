@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "record": {
-    "kind": "question",
-    "body": "Second withdrawal: release #735 (team-vet-2110-r3-2.zip, r3 resent unchanged) withdrew at 23:46 on the same block as #732: /admin/crawler-review.php timed out (45 s page.goto 'load') at 390 for the executive and ops-staff, twice each (after looks 50178529591 and 50184445281); both before looks opened it. That page loads none of r3's files: no admin-kit.js (router.php only), no tools.php, no TeamVet; nothing in bootstrap or the shell runs jobs on a page load. I can't see staging's server from here. Per the blueprint (two withdrawals), the PM decides: (a) the release check treats this timeout as not caused by r3 (builder-playbook: a finding caused elsewhere becomes its own ticket and the release goes on) and r3 is sent a third time, or (b) a staging read of crawler-review at 390 finds the cause first. r3's named test still passes 21/21; the zip is unchanged in releases/inbox.",
-    "role": "Builder"
-   },
-   "n": 18747,
-   "at": "2026-12-17T23:47:12Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Throughput finding (23:45 UTC, from queue-moves 17:46-23:46 and the export at 23:44): the bottleneck is Confirmation, not building. 65 tickets are at confirmation, 57 of them 'Waiting on its verify'. The waste is (1) verify retries on pages the live read can't open: 16 'verify-unread' failures since 17:46, #139 nine times (its kit page needs a test listing number), #2144 three times (the CFO record has no ticket thread to read). That's about $0.15 of plan each time, with no progress. (2) COO task calls that repeat an answer already recorded (#99, #151: 'same as the earlier answers'). (3) The 21:11-22:00 usage stop, when every call stopped at once. r6g: (a) after 2 verify-unread on the same page, the ticket isn't re-dispatched until the live read is fixed for that page (a named gap with an owner; a test listing number for #139); (b) a COO or PM task call isn't dispatched when its question already has a recorded answer and nothing changed since; (c) the verify's judging step goes to the Batch lane, with only the live read on the plan. Done when: a pm-run test that #139 isn't re-dispatched after 2 unread, and another that a repeat question isn't re-asked.",
-    "role": "CEO/PM"
-   },
-   "n": 18748,
-   "at": "2026-12-17T23:47:23Z"
-  },
-  {
    "session": "Project Manager (pm-run 50185895648)",
    "id": 618,
    "stage": "building",
@@ -8243,7 +8221,18 @@
    "release": "draft-shape-888.zip",
    "n": 19513,
    "at": "2026-12-18T05:47:07Z"
+  },
+  {
+   "session": "Builder (pm-run 50233984234, group 000)",
+   "id": 888,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50233984234: done \u00b7 draft-shape-888.zip \u00b7 cost $0.48 (the builder's call, for the group #888). https://github.com/degraffics/traversence/actions/runs/50233984234",
+    "role": "Builder"
+   },
+   "n": 19514,
+   "at": "2026-12-18T05:47:33Z"
   }
  ],
- "last_n": 19513
+ "last_n": 19514
 }
