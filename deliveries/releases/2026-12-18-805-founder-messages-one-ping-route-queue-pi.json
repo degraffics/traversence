@@ -1,0 +1,39 @@
+{
+    "id": 805,
+    "title": "Founder messages: one ping route (queue-ping), every message sent at once, none held",
+    "why": "The senior CEO's directions of 2026-12-18 (19:28, 19:32; Jason: the digest is no longer his channel, 0184 §7 note; one ping workflow, not a second): a message in releases/batch.json is sent at once by email and push with or without an action ('link' read as 'url'; an 'Open' button when it has a link and no action); the push of batch.json pings through queue-ping.yml to queue-pull.php, which calls FounderMail::onPush; website/api/founder-pull.php and founder-ping.yml are removed (Prior Ruling Check on #2283, move 20495). A failed send is still a ticket event with its next step.",
+    "proposals": "",
+    "zip": "founder-fold-2283.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/FounderMail.php": {
+            "sha": "12d8fa98e65f403fbd0f173777db3528a8461ec2bf7cf3b237cd229f2ce41c99",
+            "size": 16869,
+            "live_was": "879b5c9b81dbd1d501c21b4fbef0cae693d9032af2bf59c3cb1c2026ef33496f"
+        },
+        "website/api/queue-pull.php": {
+            "sha": "c392de488b600dbad1c3bc7b26b1034fa696bb6d872e1c9cde50feb70c0f7eb7",
+            "size": 3867,
+            "live_was": "963b31851738fc2578540ba326087a9490f060e5c6f1d6f90b0a611dea0de81e"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T19:47:03+00:00",
+            "by": 0,
+            "msg": "Uploaded founder-fold-2283.zip: 2 files."
+        }
+    ]
+}
