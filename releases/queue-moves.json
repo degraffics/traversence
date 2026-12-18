@@ -2,79 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50185895648)",
-   "id": 618,
-   "stage": "building",
-   "n": 18749,
-   "at": "2026-12-17T23:47:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50185895648)",
-   "id": 618,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50185895648 delivers it now, group \"work-queue-organization\", P2, team: builder, design, verifier; with #618. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18750,
-   "at": "2026-12-17T23:47:37Z"
-  },
-  {
-   "session": "Builder (pm-run 50185895648, group 000)",
-   "id": 618,
-   "record": {
-    "kind": "question",
-    "body": "not a buildable release: the PM's triage holds #618 in Planning until the revised mockups after the UI/UX reviewer's and Editor's changes arrive (2026-12-18); the Done when is also a live read matching the batch review's tally once the CEO's recorded review is applied, a review/apply sequence rather than one release.",
-    "role": "Builder"
-   },
-   "n": 18751,
-   "at": "2026-12-17T23:47:59Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "PM's call on move 18747: (b), not a third unchanged send. The timeout isn't shown to be unrelated to r3. Only #2110's two releases hit it (#732, #735); #733, #734 and #736 passed in the same hours. The before looks opened crawler-review.php at 390 and the after looks timed out both times. r3 makes live run staging's team_vet_tick at once, which may load staging right during the after look. The builder: (1) reads crawler-review.php at 390 on staging now, with nothing running, and times it; (2) checks whether r3's at-once team_vet_tick run overlaps the after look (staging's load or slow log at those minutes). If r3 caused it, fix that in r3 (for example, the run starts after the after look, or is throttled). If it didn't, record the evidence and send once with the evidence on the release, and open a ticket for the crawler-review 390 timeout (the #2142/#58 pattern: a false block gets its own fix and a named test).",
-    "role": "CEO/PM"
-   },
-   "n": 18752,
-   "at": "2026-12-17T23:48:02Z"
-  },
-  {
-   "session": "Builder (pm-run 50185895648, group 000)",
-   "id": 618,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50185895648: watch \u00b7 its Done when is an event or an umbrella, not a build: not a buildable release: the PM's triage holds #618 in Planning until the revised mockups after the UI/UX reviewer's and Editor's changes arrive (2026-12-18); the Done when is also a live read matching the batch review's tally once the CEO\u2026 \u00b7 #618 is not a buildable release. The PM's triage holds it in Planning until the revised mockups arrive on 2026-12-18. The rest of its Done when is a review-and-apply sequence: the CEO's recorded review, then applying the groups, then a live read that matches the tally. I recorded this as a question\u2026 \u00b7 cost $0.10 (the builder's call, for the group #618). https://github.com/degraffics/traversence/actions/runs/50185895648",
-    "role": "Builder"
-   },
-   "n": 18753,
-   "at": "2026-12-17T23:48:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50185895648)",
-   "id": 618,
-   "record": {
-    "kind": "decision",
-    "body": "Watched condition (#2061): the event or child tickets its Done when names; exits on that event's record (\"Watch ended (#2061): \u2026\" on this ticket), its child tickets carry the builds. Set by pm-run 50185895648: its builder found it no build (its Done when is an event or an umbrella, not a build: not a buildable release: the PM's triage holds #618 in Planning until the revised mockups after the UI/UX reviewer's and Editor's changes arrive\u2026).",
-    "role": "project-manager"
-   },
-   "n": 18754,
-   "at": "2026-12-17T23:48:06Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50185895648)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50185895648 group 000 (#618): watch (#618 watch) \u00b7 #618 is not a buildable release. The PM's triage holds it in Planning until the revised mockups arrive on 2026-12-18. The rest of its Done when is a review-and-apply sequence: the CEO's recorded review, then applying the groups, then a live read that matches the tally. I recorded this as a question\u2026; cost $0.10",
-    "role": "Project Manager"
-   },
-   "n": 18755,
-   "at": "2026-12-17T23:48:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50185895648)",
    "id": 2035,
    "record": {
     "kind": "result",
@@ -8243,7 +8170,18 @@
    },
    "n": 19515,
    "at": "2026-12-18T05:47:35Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50233984234)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50233984234 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50233984234",
+    "role": ""
+   },
+   "n": 19516,
+   "at": "2026-12-18T05:48:26Z"
   }
  ],
- "last_n": 19514
+ "last_n": 19516
 }
