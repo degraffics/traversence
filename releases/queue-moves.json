@@ -1,84 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50185895648)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50185895648 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50185895648",
-    "role": ""
-   },
-   "n": 18756,
-   "at": "2026-12-17T23:49:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "Builder (session_01CXLi5kBdZvaRs23jnFrHST) r6g: (a)(b) in tools; (c) needs site code.",
-    "role": ""
-   },
-   "n": 18757,
-   "at": "2026-12-17T23:49:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "Done (a)(b): https://github.com/degraffics/traversence/pull/2605 merged; test_gate_2067.py; pm-run 106/106. (c) not built (site code).",
-    "role": ""
-   },
-   "n": 18758,
-   "at": "2026-12-17T23:49:31Z"
-  },
-  {
-   "session": "PM task call (678-261217234545)",
-   "id": 678,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live mirror and live-read",
-    "role": "PM task call"
-   },
-   "n": 18759,
-   "at": "2026-12-17T23:50:03Z"
-  },
-  {
-   "session": "PM task call (678-261217234545)",
-   "id": 678,
-   "record": {
-    "kind": "result",
-    "body": "Release 691 live 2026-12-17 13:56Z, byte-checked (live-read/ticket.json). Mirror: TaskCall.php parses 'not yet observable: waits on <event>' (l.764-770), records it as non-failure not counted toward 2-failure escalation (l.2207-2216), onEvent starts next verify; staging_night_tick.php l.37 calls TaskCall::onEvent on the pass. tools/task-call-tests/verify_not_observable_678.php run against mirror: all passed.",
-    "role": "PM task call"
-   },
-   "n": 18760,
-   "at": "2026-12-17T23:50:14Z"
-  },
-  {
-   "session": "PM task call (678-261217234545)",
-   "id": 678,
-   "record": {
-    "kind": "end",
-    "body": "pass",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 18761,
-   "at": "2026-12-17T23:50:16Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50186669545)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50186669545 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 18762,
-   "at": "2026-12-17T23:50:22Z"
-  },
-  {
    "session": "Verifier (session_01CXLi5imDrUfb15XWqLrNZP)",
    "id": 2067,
    "record": {
@@ -8181,7 +8103,18 @@
    },
    "n": 19516,
    "at": "2026-12-18T05:48:26Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50235045882)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50235045882 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19517,
+   "at": "2026-12-18T05:50:24Z"
   }
  ],
- "last_n": 19516
+ "last_n": 19517
 }
