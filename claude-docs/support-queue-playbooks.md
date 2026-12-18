@@ -19,6 +19,8 @@ One playbook per category (0184 §1: Issue, Request, Question, Correction, Accou
 | On No-go | What code does with a No-go: close, rework, pend, Decision Brief or escalate |
 | On time exceeded | Always escalate one tier (0184 §2; 0183 §7) |
 
+**Every plan step starts with the R3 reuse search** (git grep over decisions/, tools/, .github/ and the live mirror, cited) as an input, and returns `reuse[]` cited and, for each `new[]`, the search that found nothing; the check refuses a plan step without both.
+
 **The check** (`python3 tools/page-audit/playbook_check.py`) refuses a step with no tool, no output check, no time, an action not in the catalogue, or an owner not on the roster; it lists every "to build" tool as a gap. Steps that use live code (not in this repo) are listed "not checked here".
 
 ## The Issue playbook, walked with Jason's example

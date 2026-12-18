@@ -6,7 +6,7 @@
 Refuses (exit 1) a step with: no tool or an unknown tool kind; no output check (fields, Go/No-go, evidence kind); no time allowed per
 priority C/U/D/R, or one over its status's allowance (0184 §2); an action not in releases/support-queue-actions.json; an owner not on the
 roster (releases/support-queue-playbooks.json's roster, names found in decisions/0180); no on-No-go or on-time-exceeded rule (escalate);
-a depends_on that is unknown or later; code_only that disagrees with the owner's kind.
+a plan step without the R3 reuse search (input and output field); a depends_on that is unknown or later; code_only that disagrees with the owner's kind.
 Lists each 'to_build' tool as a gap and each 'live_code' tool as not checked here (exit 0 when nothing is refused). Pure: reads this repo only.
 """
 import fnmatch, glob, json, os, re, sys
@@ -16,6 +16,8 @@ import next_step
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 PRIOS = ('C', 'U', 'D', 'R')
+REUSE_IN = 'Existing tools, functions and workflows found by git grep over decisions/, tools/, .github/ and the live mirror, cited'
+REUSE_OUT = 'reuse[] cited; each new[] with the search that found nothing'
 EVIDENCE = ('page_read', 'screenshot', 'record', 'query_result', 'test_output', 'delivery_log', 'citation')
 NO_GO = ('close', 'escalate', 'rework', 'pending', 'decision-brief')
 SUB_CLASSES = ('Requester reply', 'Other ticket', 'Outside service', 'Scheduled date')
@@ -137,6 +139,11 @@ def check(pb, root=ROOT):
             out = st.get('output') or {}
             if not out.get('fields') or out.get('go_no_go') is not True or out.get('evidence') not in EVIDENCE:
                 e('no output check: fields, go_no_go true and an evidence kind (%s) are required' % ', '.join(EVIDENCE))
+            if st.get('action') == 'plan':  # R3: the reuse search comes first, and its result is part of the output
+                if REUSE_IN not in (st.get('inputs') or []):
+                    e('a plan step needs the R3 reuse search as an input')
+                if REUSE_OUT not in (out.get('fields') or []):
+                    e('a plan step needs "%s" as an output field' % REUSE_OUT)
             # time
             tm = st.get('time') or {}
             stat = st.get('status')

@@ -81,6 +81,15 @@ class T(unittest.TestCase):
         def m(s): s[0]['depends_on'] = ['issue.v2']
         self.assertTrue(any('not an earlier step' in e for e in refused(m)))
 
+    def test_plan_steps_need_reuse_search(self):
+        plans = [i for i, s in enumerate(DOC['playbooks'][0]['steps']) if s['action'] == 'plan']
+        self.assertTrue(plans)
+        for i in plans:
+            def m(s, i=i): s[i]['inputs'].remove(pc.REUSE_IN)
+            self.assertTrue(any('reuse search as an input' in e for e in refused(m)))
+            def n(s, i=i): s[i]['output']['fields'].remove(pc.REUSE_OUT)
+            self.assertTrue(any('reuse[]' in e for e in refused(n)))
+
     def test_hub_example_steps_are_present(self):
         ids = [s['id'] for s in DOC['playbooks'][0]['steps']]
         self.assertEqual(ids, ['issue.d1', 'issue.d2', 'issue.d3', 'issue.e1', 'issue.e2', 'issue.r0', 'issue.r1', 'issue.r2', 'issue.r3', 'issue.v1', 'issue.v2'])
