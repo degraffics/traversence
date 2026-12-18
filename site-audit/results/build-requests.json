@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:00:42.025Z",
+ "at": "2026-12-18T01:04:04.655Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -4853,11 +4853,11 @@
    "owner": "system · System Architect",
    "release": "rules-699.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Part 1 of 0182 builds 4/5 (site side). app/data/rules.json (new): the rules as [id, words, source, kinds] seeded from TaskCall::RULES, plus 'check' (the test that enforces it, or '' = ticket needed). app/lib/TaskCall.php: rules(kind) reads rules.json (falls back to RULES if missing/invalid), scoped by kind; briefFrom uses it for section 3; new ruleGaps() lists rules with no check. app/lib/ReleaseWatch.php::onLive: on the Live event also run the delivery verify and the release-live claim return (what checkout.py release-live does), recorded on the ticket; failure recorded, no retry loop (0182 2.4). Tests (apply session adds): tools/pm-task/test_rules_json.py (rules.json schema, every RULES id present) and a task-call-test.php case for scoped briefs. Follow-ups, own releases: (a) tools-only: tools/page-audit/rules_gen.py generating rules.json from CLAUDE.md+decisions, and send.py reading it; (b) Tier 4 reviews as batch jobs (TeamRunner/BatchRun); (c) build 7: retire session manager, open items to tickets (handoffs/session-manager.md). Q: mirror files checked: TaskCall.php, ReleaseWatch.php, PmCommand.php.",
    "done_when": "rules.json is generated in the repo from CLAUDE.md and the decisions and read by send.py (and scoped into each Task Brief); delivery verify, release-live and Tier 4 reviews run on events or as batch jobs; the session manager is retired with its open items as tickets (0182 build 4, 5, 7; Settled 6).",
-   "session": "PM task call (699-261218010012)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4870,9 +4870,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -5086,9 +5086,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11185,7 +11185,9 @@
    "done_when": "",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (Waiting on a session, the CEO's lane): the Decision Brief step: route: session, because its brief is still missing why it needs you, its high-risk territory, option a, a: pros, a: cons, option b, b: pros, b: cons, recommended, impact if delayed an hour after it reached Brief; the CEO's lane completes it so it reaches Needs Founder (#735). A session takes it, does that step only, and records \"Escalation done: …\" on this ticket; the PM's runs go on with the rest."
+   ],
    "lane": "",
    "ready": false,
    "priority": 4,
@@ -11935,10 +11937,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17304,
+   "agent": 17313,
    "escalation": 239,
    "substitution": 554,
-   "person": 2778,
+   "person": 2779,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12049,10 +12051,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 136,
+    "agent": 145,
     "escalation": 5,
     "substitution": 0,
-    "person": 85,
+    "person": 86,
     "governance": 0
    }
   ],
@@ -12131,7 +12133,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1026,
+    "agent": 1028,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12163,10 +12165,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14457,
+    "agent": 14464,
     "escalation": 165,
     "substitution": 360,
-    "person": 1052,
+    "person": 1053,
     "governance": 105
    },
    {
@@ -13116,7 +13118,7 @@
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 4,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13125,10 +13127,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 86,
+    "agent": 93,
     "escalation": 5,
     "substitution": 0,
-    "person": 26,
+    "person": 27,
     "governance": 0
    },
    {
@@ -13348,11 +13350,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 172,
+  "planning": 171,
   "briefs_being_completed": 4,
-  "building": 4,
-  "implementation": 2,
-  "confirmation": 74,
+  "building": 5,
+  "implementation": 1,
+  "confirmation": 75,
   "stuck": 42,
   "done": 982
  }
