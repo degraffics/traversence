@@ -1,0 +1,80 @@
+{
+ "ticket": 2283,
+ "release": "push-reopen",
+ "checked_against": "degraffics/traverse-3way-sync main 248e37c (sync-app/, sync-storage/); live push_subs rows NOT read: live-read 'rows' prints no table data to the run log and its artifact host is blocked from the builder session",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/FounderMail.php:once"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:send"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:pushOn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:deliverPush"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/WebPush.php:sendToUser"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "push_subs",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-20_comms_engine.sql"
+  },
+  {
+   "kind": "table",
+   "name": "comms_route",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-20_comms_engine.sql"
+  },
+  {
+   "kind": "table",
+   "name": "comms_prefs",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-20_comms_engine.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/Notify.php:send",
+  "app/lib/Notify.php:pushOn",
+  "app/lib/Notify.php:deliverPush",
+  "app/lib/Notify.php:route",
+  "app/lib/WebPush.php:sendToUser",
+  "app/lib/WebPush.php:test",
+  "app/lib/FounderMail.php:report",
+  "website/js/tv-push.js:turnOn",
+  "app/lib/WebPush.php:subscribe",
+  "app/ui/comms-setting.php:tv_comms_setting"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/api/comms.php?lazy=sent",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Sent log row of a founder.message",
+   "expected": "a push route 'sent: Pushed to 1 device' beside the email route",
+   "stage": "Verify",
+   "tool": "live-read:sent"
+  }
+ ],
+ "finding": {
+  "channel": "Notify has a push channel (CHANNELS pulse/email/push) and WebPush with our own VAPID keys; founder.message and founder.batch are level 'alert' (push default on), founder.decision and founder.critical 'urgent' (push default on). Nothing needs inventing.",
+  "why_no_push": "Notify::pushOn returns false unless the person has a push_subs row with failed_at NULL (hasDevice). On false, send() writes NO comms_route row for push, so the Sent log shows email only and cannot say why. A push needs a device registration made by Jason in a browser via tv-push.js, offered only in the Communications setting.",
+  "verdict": "device-side first, with one code-side gap: (1) device: Jason (Founder login) opens https://traversence.com/user/dashboard.php#comms on his phone (iPhone: Add to Home Screen first), taps 'Turn on push on this device', allows notifications, taps the test button; (2) code: when pushOn is false only for want of a device, write comms_route 'push' 'skipped' 'No device for this person: turn push on at /user/dashboard.php' so the Sent log and FounderMail::report show it (extends Notify::send, no new tool).",
+  "unverified": "whether Jason already has a push_subs row (failed or live). Needs a read of push_subs for the Founder's user_id; live-read 'rows' here printed nothing readable."
+ }
+}
