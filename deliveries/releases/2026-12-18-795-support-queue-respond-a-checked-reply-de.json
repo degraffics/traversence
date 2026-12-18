@@ -1,0 +1,54 @@
+{
+    "id": 795,
+    "title": "Support queue: Respond (a checked reply, delivered only when Pulse has it and the email went) and the requester's inbound reply",
+    "why": "Support queue step 5, r4b (decisions/0184 §5; claude-docs/support-queue-actions.md 'Reply'; integration map handoffs/2263-r4b-map.json). Respond on the ticket page opens a composer (in place at 1280, a bottom sheet at 390, closing with ×, Esc, Cancel and on the phone a click outside). The reply is checked first (nothing private or held: another person's email or phone, a password or key, a link into the admin, a place held under decisions/0066), then sent through Notify::send as the new member-facing kind support.reply to the requester's Pulse and email; the thread says 'Delivered.' only when Pulse delivered AND the email was sent (read back from the message's route), 'Not yet delivered' when the email is held, and 'Not delivered.' on a failure, which is a No-go that escalates the ticket (tier +1). A ticket with no account to write to has Respond greyed with the reason and what to do instead. A ticket can't reach Resolved without a delivered reply (already in the engine; now tested end to end). 'They replied to us' in the composer records what the requester wrote on the thread and puts a Pending · Requester reply ticket back where it was (no inbound channel exists yet: named as a gap in the map, with suggestions).",
+    "proposals": "",
+    "zip": "support-step5-r4b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "36c19a4eb596f40765d0b6143891c387cf63ee7fbc26bbcd9e25a5353a34cd8e",
+            "size": 46434,
+            "live_was": "b29902219e50e8cee66339824061ae0c18ec234bbd18f4a7a5804e0097f241a2"
+        },
+        "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md": {
+            "sha": "28225fa60e831488c7e775c63e99b749d4b01bc85dfe19c09b15fa01c240a6b9",
+            "size": 1242,
+            "live_was": "64e9124341f5e2b581c322535dc3ceb92944d2d29683bc6d0508c4fde3e8a4ea"
+        },
+        "app/lib/Notify.php": {
+            "sha": "6b66b4e7698b8f7f4b87e9fe5e4711cb5b621b74b8ecf220062395dc360021f7",
+            "size": 64537,
+            "live_was": "028fb1d218f04d339ac6dd09540289ab26712b76a5944460771efb5682250e78"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "94acfdb54a5bb71943f1a0d5bf660ea24c965de29d6774a342d0d006646449b7",
+            "size": 68328,
+            "live_was": "6ca40a348bdc56175c3e61f44e5eb5aeb539e0967e0e993782e38c0ee6a71b44"
+        },
+        "website/api/support.php": {
+            "sha": "95dd9e684ca6cf0ab7e6c95c6b33acdd9dcd69a38fb103ceddf0a91a49c9c3dc",
+            "size": 7217,
+            "live_was": "f07e8b56afcc349b36124aaed1be6bc9aa83e2fcd82c1d089d535cce2fc9914b"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T17:47:23+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r4b.zip: 5 files."
+        }
+    ]
+}
