@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50230408860)",
-   "id": 692,
-   "stage": "building",
-   "n": 19456,
-   "at": "2026-12-18T05:16:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50230408860)",
-   "id": 692,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50230408860 delivers it now, group \"r38-timing\", P3, team: builder, verifier; with #692. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19457,
-   "at": "2026-12-18T05:16:29Z"
-  },
-  {
    "session": "Builder (pm-run 50230408860, group 000)",
    "id": 692,
    "release": "r38-timing-692.zip",
@@ -6817,7 +6799,18 @@
    },
    "n": 20100,
    "at": "2026-12-18T11:16:25Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50283841810)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM triage run 50283841810: 1 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
+    "role": ""
+   },
+   "n": 20101,
+   "at": "2026-12-18T11:16:36Z"
   }
  ],
- "last_n": 20100
+ "last_n": 20101
 }
