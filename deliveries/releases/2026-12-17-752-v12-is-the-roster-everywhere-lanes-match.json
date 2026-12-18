@@ -6,47 +6,56 @@
     "zip": "v12-roster-737.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 03:30:49",
     "staged_at": "2026-12-18 03:30:51",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 03:38:54",
+    "live_at": "2026-12-18 03:38:54",
     "files": {
         "app/ui/faq/170-team/0040-is-there-an-it-manager-on-the-team.md": {
             "sha": "3e91bef739fa6e392c89a017037085a694eb0c87f951d965817a6b4acef1524d",
             "size": 372,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/TeamRunner.php": {
             "sha": "31cb2842bc092cec0690b522d5604cc2b8d7663e8dbdc6a457e24836ea67e2f4",
             "size": 279989,
-            "live_was": "639a135093b1242d84fa8be95942047239341c14bae2e06142069fa9c477d048"
+            "live_was": "639a135093b1242d84fa8be95942047239341c14bae2e06142069fa9c477d048",
+            "existed": true,
+            "old_sha": "639a135093b1242d84fa8be95942047239341c14bae2e06142069fa9c477d048"
         },
         "app/lib/SiteHealth.php": {
             "sha": "f66a697c5ca9cd9c910f38f4c1477cc724e7d538dbc85c8c98a7ec9583f89c5e",
             "size": 23562,
-            "live_was": "23cbd528a40381f31364c14f898f4f9e2997344716f8757dd976a55ad85e9785"
+            "live_was": "23cbd528a40381f31364c14f898f4f9e2997344716f8757dd976a55ad85e9785",
+            "existed": true,
+            "old_sha": "23cbd528a40381f31364c14f898f4f9e2997344716f8757dd976a55ad85e9785"
         },
         "app/lib/TeamRoster.php": {
             "sha": "72f47104e7c01a87bbaeb0f9594d54f30c277dd7fbe8713e64e50ce398271a39",
             "size": 25145,
-            "live_was": "24dbcc6ec3e34596af038c73f34050cf3165dcb9196f4d89c2d54b18a15b4d54"
+            "live_was": "24dbcc6ec3e34596af038c73f34050cf3165dcb9196f4d89c2d54b18a15b4d54",
+            "existed": true,
+            "old_sha": "24dbcc6ec3e34596af038c73f34050cf3165dcb9196f4d89c2d54b18a15b4d54"
         },
         "app/lib/BeforeAfter.php": {
             "sha": "9a4204b10b0f7c74e702cf30d6cc15fcd2ebc1adad19676dbdfa1049a66caafc",
             "size": 58530,
-            "live_was": "94fc54b5c73de6d76c513d43f8281d6d6ea2febae63aef18ef48802cb8f31c66"
+            "live_was": "94fc54b5c73de6d76c513d43f8281d6d6ea2febae63aef18ef48802cb8f31c66",
+            "existed": true,
+            "old_sha": "94fc54b5c73de6d76c513d43f8281d6d6ea2febae63aef18ef48802cb8f31c66"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T03:30:51+00:00",
+        "where": "live",
+        "at": "2026-12-18T03:38:57+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +65,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +105,41 @@
             "at": "2026-12-18T03:30:51+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T03:30:54+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T03:35:48+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T03:35:52+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #737's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #737 (queue.py record 737 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #752: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T03:38:54+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0180 note of 2026-12-03 item 1 (G1/V12 roster of record, IT Manager retired, lane split to Release & QA lead and Data & Trust lead), 0180 lines 109/196 superseded markers), 2026-12-18 03:38:54 UTC, ticket #737."
+        },
+        {
+            "at": "2026-12-18T03:38:54+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T03:38:54+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T03:38:57+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
