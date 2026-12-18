@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:18:46.028Z",
+ "at": "2026-12-18T01:22:49.620Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -648,6 +648,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-17T13:15:26Z"
+  },
+  {
+   "id": 2172,
+   "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T01:22:08Z"
   }
  ],
  "requests": [
@@ -3271,7 +3279,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Next up",
+   "status": "Queued",
    "late": false
   },
   {
@@ -3491,7 +3499,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Next up",
+   "status": "Ready",
    "late": false
   },
   {
@@ -11228,9 +11236,9 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"A verify that can't read its page, or a question already answered, isn't run again until …\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "expedited_utc": "2026-12-18T01:22:00Z",
+   "expedited_why": "Jason, 2026-12-18 ~00:57 UTC in the CEO session: '0 done is driving me crazy!'; with his 2026-12-17 ~12:20 direction on #2035 that no ticket sits unattended. Expedited by the CEO within its authority (senior CEO, 01:21 UTC): the verify bottleneck keeps hi",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11241,7 +11249,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -11267,14 +11275,14 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A verify's judging step runs on the Batch lane\": it names no page, quoted words, test or live-read read the verifier can read; \"the live read and named tests stay on the plan: its check passes on live and stays passing\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the ",
+   "expedited_utc": "2026-12-18T01:22:04Z",
+   "expedited_why": "Jason, 2026-12-18 ~00:57 UTC in the CEO session: '0 done is driving me crazy!'; with his 2026-12-17 ~12:20 direction on #2035 that no ticket sits unattended. Expedited by the CEO within its authority (senior CEO, 01:21 UTC): the verify bottleneck keeps hi",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -11389,84 +11397,6 @@
    "late": false
   },
   {
-   "id": 2167,
-   "at_utc": "2026-12-18T01:15:48Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: The batches' look stays down",
-   "what": "Alarm: The batches' look stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 18, 00:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look set aside by the scheduler (4 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5872. Opened by the system; it closes by i",
-   "source": "The system: an alarm (dispatch:batch_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2167 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2168,
-   "at_utc": "2026-12-18T01:15:53Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: The Team's runner stays down",
-   "what": "Alarm: The Team's runner stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 17, 23:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 12:20 AM UTC · last started Dec 18, 12:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5870. Opened by the system; it clo",
-   "source": "The system: an alarm (joblate:team_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2168 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2169,
    "at_utc": "2026-12-18T01:15:57Z",
    "gauge": "area:records",
@@ -11496,45 +11426,6 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2170,
-   "at_utc": "2026-12-18T01:16:29Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
-   "was": "task",
-   "why": "The deciding PM's triage run (asked at 01:16 UTC: a change on #699: a incident record) ended and the same work waits, unchanged: #2167, #2168, #2169. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2170 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   },
@@ -11575,6 +11466,39 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2172,
+   "at_utc": "2026-12-18T01:22:08Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
+   "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
+   "was": "task",
+   "why": "ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:22 UTC · Create new ticket, draft #27",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
    "late": false
   }
  ],
@@ -11700,6 +11624,29 @@
     "reopened": 0
    },
    {
+    "type": "session-rule",
+    "label": "A session broke a working rule (its rule code on the incident)",
+    "step": "session",
+    "role": "project-manager",
+    "total": 6,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "builder session (release #476, #609)": 1,
+     "CEO": 1,
+     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
+     "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
+     "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1
+    },
+    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
+    "ticket": {
+     "id": 1115,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1115"
+    },
+    "reopened": 0
+   },
+   {
     "type": "review-unverified-cause",
     "label": "A cause named and fixed before it was verified",
     "step": "review",
@@ -11717,28 +11664,6 @@
      "id": 1114,
      "state": "building",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1114"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "session-rule",
-    "label": "A session broke a working rule (its rule code on the incident)",
-    "step": "session",
-    "role": "project-manager",
-    "total": 5,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "builder session (release #476, #609)": 1,
-     "CEO": 1,
-     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
-     "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1
-    },
-    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
-    "ticket": {
-     "id": 1115,
-     "state": "building",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-1115"
     },
     "reopened": 0
    },
@@ -11920,6 +11845,7 @@
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1,
    "CEO": 1,
+   "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
    "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
    "the reader, fixed: folded sections opened (#2067 r2j)": 1,
    "Builder (r3)": 1,
@@ -12142,8 +12068,8 @@
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
+   "session-rule (6): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
-   "session-rule (5): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
@@ -12163,10 +12089,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17334,
+   "agent": 17337,
    "escalation": 239,
    "substitution": 554,
-   "person": 2785,
+   "person": 2795,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12277,17 +12203,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 166,
+    "agent": 169,
     "escalation": 5,
     "substitution": 0,
-    "person": 92,
+    "person": 102,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 16,
+    "agent": 17,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12354,7 +12280,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 914,
+    "person": 919,
     "governance": 19
    },
    {
@@ -12391,10 +12317,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14480,
+    "agent": 14481,
     "escalation": 165,
     "substitution": 360,
-    "person": 1055,
+    "person": 1059,
     "governance": 105
    },
    {
@@ -12434,7 +12360,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 113,
+    "person": 114,
     "governance": 10
    },
    {
@@ -12471,7 +12397,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 618,
+    "agent": 619,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13326,7 +13252,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 4,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13338,7 +13264,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 46,
+    "person": 51,
     "governance": 0
    },
    {
@@ -13353,10 +13279,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 109,
+    "agent": 110,
     "escalation": 5,
     "substitution": 0,
-    "person": 29,
+    "person": 33,
     "governance": 0
    },
    {
@@ -13374,7 +13300,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
     "governance": 0
    },
    {
@@ -13398,7 +13324,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 26,
+    "agent": 27,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13585,12 +13511,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 178,
+  "planning": 176,
   "briefs_being_completed": 5,
   "building": 3,
   "implementation": 1,
   "confirmation": 76,
   "stuck": 42,
-  "done": 982
+  "done": 984
  }
 }
