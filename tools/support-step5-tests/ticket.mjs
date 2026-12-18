@@ -42,13 +42,22 @@ for (const w of [1280, 390]) {
     await p.locator('#st-status').selectOption('action_done');
     ok('1280: choosing a status opens the panel asking only for a reason (the engine needs nothing more); Cancel closes it', await p.locator('#st-mvp.on').count() === 1 && await p.locator('#mv-reason').isVisible() && !(await p.locator('[data-need=kind]').isVisible()) && !(await p.locator('[data-need=owner]').isVisible()));
     await p.locator('[data-st=cancel]').click(); ok('1280: Cancel closes the panel and puts the control back', await p.locator('#st-mvp.on').count() === 0 && (await p.locator('#st-status').inputValue()) === '');
-    ok('1280: tasks and thread are open; the third and later thread rows are hidden until "Show all"', await p.locator('#st-tasks[open]').count() === 1 && await p.locator('.more-r.hid').count() > 0);
-    await p.locator('[data-st=all]').click(); ok('1280: Show all reveals every row', await p.locator('.more-r.hid').count() === 0);
+    const nrow = await p.locator('#st-thread tr.hrow').count();
+    ok('1280: tasks and thread are open; only the latest 3 thread rows show, and "Show all (n)" is drawn because entries are hidden', await p.locator('#st-tasks[open]').count() === 1 && await p.locator('#st-thread[open]').count() === 1 && await p.locator('#st-thread tr.hrow:visible').count() === 3 && nrow > 3 && await p.locator('[data-st=all]').isVisible() && /Show all \(\d+\)/.test(await p.locator('[data-st=all]').innerText()));
+    ok('1280: the "Latest:" line of the folded bar is not shown on desktop', !(await p.locator('#st-thread .latest').isVisible()));
+    await p.locator('[data-st=all]').click(); ok('1280: Show all reveals every row and the link goes', await p.locator('#st-thread tr.hrow:visible').count() === nrow && !(await p.locator('[data-st=all]').isVisible()));
     await p.locator('#st-sum > summary').click(); ok('1280: a panel folds (Details closes)', await p.locator('#st-sum[open]').count() === 0);
   } else {
     ok('390: the phone header shows the number, badge and status; the desktop title and top row are not shown', await p.locator('.st-mh').isVisible() && await p.locator('.st-mh b').isVisible() && !(await p.locator('.st-ttl').isVisible()) && !(await p.locator('#st-status').isVisible()));
     ok('390: Details is folded and runs the full width; Request, tasks and thread are full-width panels', await p.locator('#st-sum[open]').count() === 0 && (await p.locator('#st-sum > summary').boundingBox()).width > 380 && (await p.locator('#st-tasks').boundingBox()).width > 380);
-    ok('390: the sticky bar has Respond and Save (two buttons)', await p.locator('#st-sbar').isVisible() && await p.locator('#st-sbar .st-b').count() === 2);
+    ok('390: the sticky bar has two buttons (Save, Mark Done) and a ⋯ menu (Escalate, Respond), each 44px tall', await p.locator('#st-sbar').isVisible() && await p.locator('#st-sbar > .st-b').count() === 2 && await p.locator('#st-sbar details.more').count() === 1 && await p.locator('#st-sbar > .st-b').evaluateAll((a) => a.every((x) => Math.round(x.getBoundingClientRect().height) >= 44)) && Math.round((await p.locator('#st-sbar details.more > summary').boundingBox()).height) >= 44);
+    {
+      const nr = await p.locator('#st-thread tr.hrow').count();
+      ok('390: the thread is folded and its bar shows only the latest entry ("Latest: …")', await p.locator('#st-thread[open]').count() === 0 && await p.locator('#st-thread .latest').isVisible() && /^Latest: /.test(await p.locator('#st-thread .latest').innerText()));
+      await p.locator('#st-thread > summary').click(); await p.waitForTimeout(250);
+      ok('390: opened, only the latest entry shows, with "Show all (n)" because the rest are hidden', await p.locator('#st-thread tr.hrow:visible').count() === 1 && nr > 1 && await p.locator('[data-st=all]').isVisible() && (await p.locator('[data-st=all]').innerText()) === 'Show all (' + nr + ')' && !(await p.locator('#st-thread .latest').isVisible()) && await sw());
+      await p.locator('[data-st=all]').click(); ok('390: Show all reveals every entry; no sideways scroll', await p.locator('#st-thread tr.hrow:visible').count() === nr && await sw());
+    }
     await p.locator('[data-st=mvopen]').click(); await p.locator('#st-status-m').selectOption('action_done');
     ok('390: Change status opens the panel with its own select; no sideways scroll', await p.locator('#st-mvp.on').count() === 1 && await p.locator('#st-status-m').isVisible() && await sw());
     await p.locator('#st-sum > summary').click(); ok('390: Details opens; Category and Area selects fit; no sideways scroll', await p.locator('#st-sum[open]').count() === 1 && await sw());

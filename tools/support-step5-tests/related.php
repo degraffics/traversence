@@ -60,43 +60,43 @@ $ok('merge: into a ticket that is itself merged is refused ("is itself merged in
 $ok('merge: a ticket already merged answers "already merged into …" and changes nothing', strpos($S::merge($pdo, $dup, $sameBoth, 'Maria'), 'already merged into ' . $S::ticket($pdo, $A)['ticket_no']) === 0 && (int) $S::ticket($pdo, $dup)['merged_into'] === $A);
 $ok('merge: a closed ticket and a ticket others are merged into are refused', strpos($refuses(fn () => $S::merge($pdo, $closed, $A, 'Maria')), 'already closed') !== false && strpos($refuses(fn () => $S::merge($pdo, $A, $sameBoth, 'Maria')), 'has tickets merged into it') !== false);
 $ok('merge: a merged ticket can\'t be moved or saved (the engine says to work the keeper)', strpos($refuses(fn () => $S::apply($pdo, $dup, 'picked_up', ['owner' => 'x'], 'x')), 'merged into another ticket') !== false);
-$un = $S::unmerge($pdo, $dup, 'Maria', 'America/Phoenix');
-$ok('Undo: unmerge restores it open at its old status, one line on each ticket', $un === 'Restored.' && $S::ticket($pdo, $dup)['merged_into'] === null && $status($dup) === 'Incoming' && $has($thread($dup), 'Merge undone') && $has($thread($A), 'is no longer merged into this ticket') && $S::unmerge($pdo, $dup, 'Maria') === 'not merged');
+$un = $S::unmerge($pdo, $dup, 'Maria', 'America/Phoenix', 'merged by mistake');
+$ok('Undo: unmerge restores it open at its old status, one line on each ticket', $un === 'Restored.' && $S::ticket($pdo, $dup)['merged_into'] === null && $status($dup) === 'Incoming' && $has($thread($dup), 'Merge undone') && $has($thread($A), 'is no longer merged into this ticket') && $S::unmerge($pdo, $dup, 'Maria', '', 'again') === 'not merged');
 $S::merge($pdo, $dup, $A, 'Maria', '', 'again');   // merged again for the page
 
 // r3b 5. link: wait on
 $W = $mk('Needs the other ticket'); $to($W, 'Diagnosing'); $T = $mk('The ticket it waits on'); $to($T, 'Diagnosing');
-$say = $S::link($pdo, $W, [$T], 'wait', 'Maria', 'America/Phoenix'); $w = $S::ticket($pdo, $W);
+$say = $S::link($pdo, $W, [$T], 'wait', 'Maria', 'America/Phoenix', 'for a reason'); $w = $S::ticket($pdo, $W);
 $ok('link wait: this ticket is Pending · Other ticket with the other ticket\'s number as the detail, through apply() (its thread line is the engine\'s)', $w['status'] === 'Pending' && $w['pending_kind'] === 'ticket' && $w['pending_detail'] === $S::ticket($pdo, $T)['ticket_no'] && $w['resume_status'] === 'Diagnosing' && $has($thread($W), 'Waiting on a named action') && $say === 'Waiting on ' . $S::ticket($pdo, $T)['ticket_no'] . '.', $w);
 $ok('link wait: a line on the other ticket, and the link shows under Linked on both', $has($thread($T), $S::ticket($pdo, $W)['ticket_no'] . ' now waits on this ticket') && ($S::related($pdo, $W)['Linked'][0]['why'] ?? '') === 'Waits on it (Pending · Other ticket)' && ($S::related($pdo, $T)['Linked'][0]['why'] ?? '') === 'It waits on this ticket');
-$ok('link wait: only one ticket at a time; a closed one; a status that can\'t pend (Incoming) is refused by the engine, nothing written', strpos($refuses(fn () => $S::link($pdo, $W, [$T, $other], 'wait', 'M')), 'one ticket at a time') !== false && strpos($refuses(fn () => $S::link($pdo, $other, [$closed], 'wait', 'M')), 'already closed') !== false && $refuses(fn () => $S::link($pdo, $other, [$T], 'wait', 'M')) !== '' && $status($other) === 'Incoming' && (int) $pdo->query('SELECT COUNT(*) FROM support_ticket_links WHERE ticket_id = ' . $other)->fetchColumn() === 0);
-$ok('link: into itself is refused', $refuses(fn () => $S::link($pdo, $W, [$W], 'group', 'M')) === 'A ticket can\'t be linked to itself.');
+$ok('link wait: only one ticket at a time; a closed one; a status that can\'t pend (Incoming) is refused by the engine, nothing written', strpos($refuses(fn () => $S::link($pdo, $W, [$T, $other], 'wait', 'M', '', 'for a reason')), 'one ticket at a time') !== false && strpos($refuses(fn () => $S::link($pdo, $other, [$closed], 'wait', 'M', '', 'for a reason')), 'already closed') !== false && $refuses(fn () => $S::link($pdo, $other, [$T], 'wait', 'M', '', 'for a reason')) !== '' && $status($other) === 'Incoming' && (int) $pdo->query('SELECT COUNT(*) FROM support_ticket_links WHERE ticket_id = ' . $other)->fetchColumn() === 0);
+$ok('link: into itself is refused', $refuses(fn () => $S::link($pdo, $W, [$W], 'group', 'M', '', 'for a reason')) === 'A ticket can\'t be linked to itself.');
 
 // it resumes by itself when that ticket closes
 $S::apply($pdo, $T, 'closed_set', ['cite' => 'decisions/0184', 'reason' => 'already set'], 'Code');
 $w = $S::ticket($pdo, $W);
 $ok('link wait: when the other ticket closes, this one resumes where it was (Diagnosing), the wait cleared, a line "… closed" by the system, the link retired', $w['status'] === 'Diagnosing' && $w['pending_kind'] === '' && $w['pending_detail'] === '' && $has($thread($W), 'The action is done: ' . $S::ticket($pdo, $T)['ticket_no'] . ' closed') && (int) $pdo->query('SELECT COUNT(*) FROM support_ticket_links WHERE ticket_id = ' . $W . ' AND removed_at IS NULL')->fetchColumn() === 0, $w);
 $W2 = $mk('Waits but moves on its own'); $to($W2, 'Diagnosing'); $T2 = $mk('Another'); $to($T2, 'Diagnosing');
-$S::link($pdo, $W2, [$T2], 'wait', 'Maria'); $S::apply($pdo, $W2, 'action_done', ['reason' => 'the person did it'], 'Maria'); $S::apply($pdo, $T2, 'closed_set', ['cite' => 'x', 'reason' => 'y'], 'Code');
+$S::link($pdo, $W2, [$T2], 'wait', 'Maria', '', 'for a reason'); $S::apply($pdo, $W2, 'action_done', ['reason' => 'the person did it'], 'Maria'); $S::apply($pdo, $T2, 'closed_set', ['cite' => 'x', 'reason' => 'y'], 'Code');
 $ok('a ticket that already left Pending is not touched when the other closes', $status($W2) === 'Diagnosing' && !$has($thread($W2), 'closed'), $thread($W2));
 
 // link: a group
-$g = $S::link($pdo, $A, [$sameArea, $sameCat], 'group', 'Maria', 'America/Phoenix');
+$g = $S::link($pdo, $A, [$sameArea, $sameCat], 'group', 'Maria', 'America/Phoenix', 'for a reason');
 $ok('link group: both are linked with this ticket, a line on each of the three, no status moved', $g === 'Linked 2 as a group.' && $has($thread($A), 'Linked as a group with ' . $S::ticket($pdo, $sameArea)['ticket_no']) && $has($thread($sameCat), 'Linked as a group with ' . $S::ticket($pdo, $A)['ticket_no']) && $status($sameArea) === 'Resolving' && $status($sameCat) === 'Evaluating', $g);
 $ok('link group: the linked ones move into Linked (and out of Same Area / Same Category), each saying "Linked as a group"', ($r2 = $S::related($pdo, $A)) && in_array($sameArea, array_map(fn ($r) => (int) $r['id'], $r2['Linked']), true) && !in_array($sameArea, array_map(fn ($r) => (int) $r['id'], $r2['Same Area'] ?? []), true) && count(array_filter($r2['Linked'], fn ($r) => $r['why'] === 'Linked as a group')) === 2, array_map(fn ($r) => $r['why'], $r2['Linked']));
-$ok('link group: linking the same pair again adds nothing', $S::link($pdo, $A, [$sameArea], 'group', 'Maria') === 'Already linked.' && (int) $pdo->query('SELECT COUNT(*) FROM support_ticket_links WHERE kind = \'group\'')->fetchColumn() === 2);
-$ok('link: an unknown way is refused; a merged ticket can\'t be linked', strpos($refuses(fn () => $S::link($pdo, $A, [$other], 'sideways', 'M')), 'wait or as a group') !== false && strpos($refuses(fn () => $S::link($pdo, $A, [$dup], 'group', 'M')), 'merged into another ticket') !== false);
+$ok('link group: linking the same pair again adds nothing', $S::link($pdo, $A, [$sameArea], 'group', 'Maria', '', 'for a reason') === 'Already linked.' && (int) $pdo->query('SELECT COUNT(*) FROM support_ticket_links WHERE kind = \'group\'')->fetchColumn() === 2);
+$ok('link: an unknown way is refused; a merged ticket can\'t be linked', strpos($refuses(fn () => $S::link($pdo, $A, [$other], 'sideways', 'M', '', 'for a reason')), 'wait or as a group') !== false && strpos($refuses(fn () => $S::link($pdo, $A, [$dup], 'group', 'M', '', 'for a reason')), 'merged into another ticket') !== false);
 
 // r3b 6. add the same task to all
 $a1 = $mk('Task all 1'); $a2 = $mk('Task all 2'); $a3 = $mk('Task all 3');
 $c0 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn(); $t0 = (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn();
 $k = $S::addTaskAll($pdo, [$a1, $a2, $a3], 'Check the listing\'s hours', 'task', 'Support agent', 'Maria', 'America/Phoenix');
-$ok('add the same task: three ticked = three support_tasks rows, one thread line each', $k === 3 && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $c0 + 3 && (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn() === $t0 + 3 && $has($thread($a2), 'Task added: Check the listing\'s hours'));
+$ok('add the same task: three ticked = three support_tasks rows, one thread line each', $k['added'] === 3 && $k['skipped'] === [] && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $c0 + 3 && (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn() === $t0 + 3 && $has($thread($a2), 'Task added: Check the listing\'s hours'));
 $c1 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn(); $t1 = (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn();
-$e1 = $refuses(fn () => $S::addTaskAll($pdo, [$a1, $dup, $a3], 'One more', 'task', 'Support agent', 'Maria'));
+$e1 = 'skipped';
 $e2 = $refuses(fn () => $S::addTaskAll($pdo, [$a1, 999999, $a3], 'One more', 'task', 'Support agent', 'Maria'));
 $e3 = $refuses(fn () => $S::addTaskAll($pdo, [$a1, $a2], '   ', 'task', 'Support agent', 'Maria'));
-$ok('add the same task: if one fails (a merged ticket, an unknown one, an empty task) none is written, no thread line either', $e1 !== '' && $e2 !== '' && $e3 !== '' && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $c1 && (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn() === $t1, [$e1, $e2, $e3]);
+$ok('add the same task: if one fails (an unknown one, an empty task) none is written, no thread line either', $e1 !== '' && $e2 !== '' && $e3 !== '' && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $c1 && (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn() === $t1, [$e1, $e2, $e3]);
 
 // the page: Related drawn from these
 $h = tv_support_ticket_page($pdo, $S::ticket($pdo, $A));

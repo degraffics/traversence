@@ -72,9 +72,9 @@ $prep = function (string $st, string $event) use ($pdo, $new, $S) {   // a ticke
     $id = $new(); $resume = ''; $pk = ''; $pd = '';
     if ($st === 'Escalated') $resume = 'Resolving';
     if ($st === 'Pending') { $resume = 'Resolving'; $pk = $event === 'closed_no_reply' ? 'requester' : 'ticket'; $pd = 'TRV-20261218-00001'; }
-    $pdo->prepare('UPDATE support_tickets SET status = ?, resume_status = ?, pending_kind = ?, pending_detail = ? WHERE id = ?')->execute([$st, $resume, $pk, $pd, $id]);
     if (in_array($event, ['tasks_set'], true)) $S::addTask($pdo, $id, 'a task', 'reply', 'Tester', 'Tester');
     if ($event === 'all_tasks_done') { $tk = $S::addTask($pdo, $id, 'a task', 'reply', 'Tester', 'Tester'); $S::taskDone($pdo, $tk, 'seen', 'Tester'); }
+    $pdo->prepare('UPDATE support_tickets SET status = ?, resume_status = ?, pending_kind = ?, pending_detail = ? WHERE id = ?')->execute([$st, $resume, $pk, $pd, $id]);
     if ($event === 'verify_pass') $S::line($pdo, $id, 'reply', 'Tester', 'Fixed', '', '', '', 1, 'email and inbox');
     return $id;
 };
@@ -163,7 +163,7 @@ $ok('r3: save on a missing ticket is refused', $refused(fn () => $S::save($pdo, 
 
 // ---- the full life, by code only -------------------------------------------------------------------------------------------------------
 $id = $new(['priority' => 2]); $seq = [];
-$step = function (string $ev, array $ctx) use ($S, $pdo, $id, &$seq) { $seq[] = $S::apply($pdo, $id, $ev, $ctx + ['reason' => 'step'], 'Tester')['to']; };
+$step = function (string $ev, array $ctx) use ($S, $pdo, $id, &$seq) { $seq[] = $S::apply($pdo, $id, $ev, $ctx + ['reason' => 'step'], $ev === 'verify_pass' ? 'Verifier' : 'Tester')['to']; };
 $step('picked_up', ['owner' => 'Jason']); $step('cause_found', []); $S::addTask($pdo, $id, 'fix it', 'reply', 'Jason', 'Jason'); $step('tasks_set', []);
 $step('escalate', []); $step('higher_tier_acted', []); $step('pend', ['kind' => 'requester', 'detail' => 'asked for the URL']); $step('action_done', []);
 $S::taskDone($pdo, (int) $pdo->query("SELECT id FROM support_tasks WHERE ticket_id = $id")->fetchColumn(), 'seen', 'Jason'); $step('all_tasks_done', []);
