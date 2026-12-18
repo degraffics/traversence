@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50293172913)",
    "id": 5,
-   "stage": "building",
-   "n": 20185,
-   "at": "2026-12-18T12:18:25Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50293172913)",
-   "id": 5,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50293172913 delivers it now, group \"after-launch\", P3, team: builder, verifier; with #5. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -4398,7 +4391,18 @@
    },
    "n": 20584,
    "at": "2026-12-18T23:19:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "what": "Site down: admin, login, search and health return 500 (a .env line with no name)",
+   "record": {
+    "kind": "result",
+    "body": "Recovered at 23:31 UTC. Confirmed cause (Jason): a comment line in .env had lost its leading '#'. A comment containing '=' parsed as a setting with an invalid name, putenv threw, and every page that loads .env failed (Database::loadEnv). Probed 200 again: /admin/login.php, /api/search.php, /. Still open: the hardening (skip a bad line, raise it through SupportIntake::failure) and a signed-in support live-read before close.",
+    "role": "Senior CEO"
+   },
+   "n": 20585,
+   "at": "2026-12-18T23:31:22Z"
   }
  ],
- "last_n": 20584
+ "last_n": 20585
 }
