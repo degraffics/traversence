@@ -115,7 +115,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 
 # Part 4. How we know it works
 
-- **Measured daily:** Jason's requests at Resolved within their time allowed (every one), Verify passing on the first run (70% or more, rising), and zero tickets without a visible status and reason, zero undelivered replies, and zero work outside a ticket task (the full list, with open tickets falling, is in decisions/0184 §8).
+- **Success comes in three steps.** First it works: a ticket goes from start to finish fast and accurately, without the system breaking. Then it's consistent: every ticket goes the same way. Then it's productive. Each manual task is replaced by an autonomous agent that proves it is reliable and productive (decisions/0184 §8). *[Replaces the 2026-12-18 six-measure list.]*
 - **Until the queue page is built:** tickets are made with the existing tools, one session per task is started from its ticket, and the gates are applied by hand and recorded.
 - **Done-when items** use the fixed form in the design: page, account, width, element, expected value, stage.
 - **The repo is the source of truth:** `claude-docs` and decisions/0184. The Claude Doc is a working view of it.

@@ -118,9 +118,12 @@ are defined once the basic system can receive data. The blueprint's Step 1 route
 
 ### 8. Making it run (Jason, 2026-12-18, added to the design doc's "Making it run")
 
-**Success measures,** read daily on the queue page's header: Jason's requests at Resolved within their time allowed (every
-one); Verify passes on the first run (70% or more, rising); tickets with no visible status and reason (zero); replies not
-delivered (zero); work not tied to a ticket task (zero); open tickets (falling week on week).
+**Success comes in three steps, each built on the one before** (Jason, 2026-12-18): **Works** (a ticket is started and taken
+from start to finish fast and accurately, without the system breaking); **Consistent** (every ticket goes through the same
+way, every time); **Productive** (more tickets go through, faster, with less of Jason's time). *[Replaces the six-measure
+table of this section's first text (Jason's requests at Resolved within time allowed; Verify first-run pass 70% or more;
+no ticket without a visible status; no undelivered reply; no work outside a ticket task; open tickets falling), kept in git.
+Those remain useful checks of "Works" and "Consistent", not the targets.]*
 
 **Until the queue page is built:** tickets are made and moved with `queue.py` and `ticket.py`, using the new fields and
 statuses in their notes; one session per task, started from its ticket with the ticket number, the task, the expected result
@@ -141,9 +144,9 @@ publishes. Nothing else is judged there (§3: the before-and-after look stays re
 `claude-docs/ticket-blueprint.md`, `claude-docs/support-queue-actions.md` and this decision. The Claude Docs are working views;
 a change agreed there is written to the repo the same day, and each change is recorded on its ticket.
 
-**Jason's workload:** he owns tickets by hand at first. Two weeks after the queue page goes live the load is reviewed; then
-the first playbooks earn their auto switch after 10 tickets in a row pass Verify on the first run, and default owners start one
-category at a time (replaces §7's open "default ownership waits until the PM is proven" with this order).
+**Jason's workload:** he does tasks by hand at first. Each manual task is then replaced by an autonomous agent that proves it
+is reliable and productive, one task at a time. *[Replaces the two-week review and the 10-ticket auto switch of the earlier
+text; the 10-ticket proof for Verify (§5) stands.]*
 
 ## Replaced (each marked in its own file)
 
