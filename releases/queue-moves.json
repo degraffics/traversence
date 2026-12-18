@@ -1,36 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kBdZvaRs23jnFrHST)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "r6d (blueprint stage A, the CEO/PM's brief): (a) a verify call's done that names a Done-when item 'not shown' or 'not yet observable' is no pass and goes into r6b's event wait (GaugeTasks::verifyPassed, TaskCall::lastVerifyFailed, DecidingPm::verifyCallPass; #2033 call 2033-261217201827, move 18212); (b) an independent 'Verify: fail' since the call started holds the Done (#2033 move 18208); (c) a verifier's records on a ticket closed in the last 30 minutes are accepted onto its History (#2030, 20:49 UTC). Built on Sync 21:02 UTC (14cbd6a). Incident move 18321.",
-    "role": "builder"
-   },
-   "n": 18499,
-   "at": "2026-12-17T22:18:31Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kBdZvaRs23jnFrHST)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (r6d): already set, nothing new decided. decisions/0183 \u00a72, Confirm: 'Done is set by code, only on a pass \u2026 live-only Done-when items wait for their named events'; \u00a72's conditions table, 'Delayed: named event \u2026 leaves on that event'; \u00a72: the builder never verifies its own work; R7 (end to end, verified); r6b's event wait (TaskCall::notObservable / verifyWait, #678) is the named-event wait r6d routes a 'not shown' done into. (c) rests on R0 (every finding ends as the system's knowledge, on its ticket) and R20 (every session's work documented on its ticket).",
-    "role": "builder"
-   },
-   "n": 18500,
-   "at": "2026-12-17T22:18:44Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kBdZvaRs23jnFrHST)",
-   "id": 2067,
-   "stage": "building",
-   "note": "r6d: back to Building for its machinery release (a 'not shown' done and an independent fail hold the Done; verifier records on a just-closed ticket accepted), as r6c did (move 18254)",
-   "n": 18501,
-   "at": "2026-12-17T22:18:47Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
    "id": 2033,
    "release": "batch-limit-2033-r3.zip",
@@ -8971,7 +8941,18 @@
    },
    "n": 19332,
    "at": "2026-12-18T04:18:31Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50223702435)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50223702435 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19333,
+   "at": "2026-12-18T04:19:14Z"
   }
  ],
- "last_n": 19332
+ "last_n": 19333
 }
