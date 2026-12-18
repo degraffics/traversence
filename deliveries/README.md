@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `support-step5-r3b.zip` | b36bd62 Sync: 2026-12-18 16:47 UTC | pending |  | `app/admin/support-ticket-console.php`, `app/lib/SupportQueue.php`, `website/api/support.php`, `website/js/tv-time.js` | Support queue step 5 r3b: Related tickets panel and the four r3 fixes, built on Sync: 2026-12-18 16:47 UTC Sent through git (releases/inbox). |
+| `support-step5-r3c.zip` | 1f7ce4b Sync: 2026-12-18 17:02 UTC | pending |  | `app/admin/support-console.php`, `app/lib/SupportQueue.php` | Support queue: fix the blank Support page (tables made without a migration file), built on Sync: 2026-12-18 17:02 UTC Sent through git (releases/inbox). |
+| `support-step5-r3b.zip` | b36bd62 Sync: 2026-12-18 16:47 UTC | live | Release #791 (byte-checked by the site, sync 1f7ce4b) |  | Support queue step 5 r3b: Related tickets panel and the four r3 fixes, built on Sync: 2026-12-18 16:47 UTC Sent through git (releases/inbox). |
 | `support-step5-r3.zip` | 8710c32 Sync: 2026-12-18 16:36 UTC | live | Release #790 (byte-checked by the site, sync b36bd62) |  | support queue step 5 r3: ticket page, built on Sync: 2026-12-18 16:36 UTC Sent through git (releases/inbox). |
 | `support-step5-r2.zip` | 9d31a4e Sync: 2026-12-18 16:23 UTC | live | Release #789 (byte-checked by the site, sync 8710c32) |  | support queue step 5 r2: the list, built on Sync: 2026-12-18 16:23 UTC Sent through git (releases/inbox). |
 | `direct-upload-fallback-2261-r2.zip` | e7f21ef Sync: 2026-12-18 16:18 UTC | live | Release #788 (byte-checked by the site, sync 9d31a4e) |  | Direct upload as the Release step's fallback (ticket 2261), resent: the console keeps its Access::can (release #786 was withdrawn by the access check). Built on Sync: 2026-12-18 16:18 UTC Sent through git (releases/inbox). |
