@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:33:15.675Z",
+ "at": "2026-12-18T08:35:03.581Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8486,7 +8486,7 @@
    "owner": "system · Project Manager",
    "release": "alarms-1381-2071.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Cause: sales_tick starts at :17 with the pile-up of other hourly jobs (board-phone.md: only 4 starts in a month); ControlAlarms flags a job late at 65 min (hourly+5), so one slow cron start raises/clears joblate:sales_tick repeatedly. Fix = take it off the :17 pile-up, as daily_report does. Scheduler.php: JOBS['sales_tick'] preset 'hourly' -> 'hourly2' (:02, PRESETS already has it; late limit 180 unchanged); add 'sales_tick' to PACED so keepPace() rewrites its live cron line to :02 once (a person's Change on Scheduled tasks still stands). sales_tick.php: header comment cron line 17 -> 2. No change to ControlAlarms (late rule is right) or Leads. Follow-up (not in scope): decisions/0113 table row says :17, update with the release note; the 0108 daily-score rule is unchanged. Test the apply session adds: tools/scheduler-tests/test_sales_tick_pace.py checking JOBS preset is hourly2, sales_tick in PACED, presetOf matches PRESETS['hourly2']. Confirm: job_runs shows sales_tick started at :02 within the hour, joblate:sales_tick cleared and not raised for a day.",
    "done_when": "The Lead scores alarm (joblate:sales_tick) has cleared on /admin/config/control#cb-alarm-4385 and is not raised again for a day (0171 §7 note); sales_tick shows a run within its hourly cadence.",
@@ -9193,11 +9193,11 @@
    "owner": "system · System Architect",
    "release": "alarms-1381-2071.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #2071: Alarm: Releases keeps flapping\nWhy: It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 17, 7:45 AM UTC (Last looked 2026-12-17 07:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://traver (source: The system: an alarm (rel:job:quiet))\nGoal: Releases runs without its alarm (decisions/0171 §5, §7).\nDone when: Its alarm clears and is not raised again for a day; the ticket closes by itself.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
+   "session": "PM task call (2071-261218083352)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11742,10 +11742,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17952,
+   "agent": 17960,
    "escalation": 241,
    "substitution": 587,
-   "person": 3306,
+   "person": 3308,
    "governance": 202
   },
   "agent_share": 0.956,
@@ -11856,10 +11856,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 784,
+    "agent": 792,
     "escalation": 7,
     "substitution": 33,
-    "person": 613,
+    "person": 615,
     "governance": 7
    }
   ],
@@ -11962,10 +11962,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14839,
+    "agent": 14845,
     "escalation": 167,
     "substitution": 380,
-    "person": 1208,
+    "person": 1210,
     "governance": 108
    },
    {
@@ -12050,7 +12050,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 735,
+    "agent": 737,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12968,10 +12968,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 468,
+    "agent": 474,
     "escalation": 7,
     "substitution": 20,
-    "person": 182,
+    "person": 184,
     "governance": 3
    },
    {
@@ -13040,7 +13040,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 143,
+    "agent": 145,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
