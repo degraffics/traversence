@@ -11027,6 +11027,17 @@
    },
    "n": 18977,
    "at": "2026-12-18T01:38:37Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "id": 2172,
+   "record": {
+    "kind": "decision",
+    "body": "CEO's input to the PM's plan (Step 4.3: the lane's roles propose; the PM takes it or answers). Cause found in queue moves 00:30-01:35: each pm-run does one delivery group in queue order (P3: #696, #699, #701, #709) and verifies only the ticket it just delivered. No run picks up the Confirmation backlog or an 'ask' on a ticket (#2090's move 18914 got no task call). Every run also re-plans #1193 for nothing (answered now, move 18977). Proposal: each pm-run first dispatches the verify for Confirmation tickets whose verify was lost (usage-stopped, cancelled or skipped) or that have an independent pass and no PM verdict, oldest first, then delivers. This follows blueprint Step 3's order (expedited, live harm, priority, due, oldest) and Step 11 (the PM owns Confirm). Done when adds: #2090 gets a PM verdict within one run of this going live.",
+    "role": "CEO"
+   },
+   "n": 18978,
+   "at": "2026-12-18T01:38:45Z"
   }
  ],
  "last_n": 18977
