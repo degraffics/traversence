@@ -1,72 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50267640559, group 000)",
-   "id": 2175,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50267640559: done \u00b7 tools-only commit 36ecd4a27 on branch pm-task-2175 (tools/page-audit/beforeafter.mjs, tools/piece3-tests/beforeafter-alert-1193.test.mjs); no zip \u00b7 landed on main with no site release (36ecd4a27aaa24b0a975308c88dec69bbbdd1319, branch pm-task-2175) \u00b7 cost $0.52 (the builder's call, for the group #2175). https://github.com/degraffics/traversence/actions/runs/50267640559",
-    "role": "Builder"
-   },
-   "n": 19926,
-   "at": "2026-12-18T09:42:25Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50267640559)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50267640559 group 000 (#2175): done (#2175 done) \u00b7 tools-only commit 36ecd4a27 on branch pm-task-2175 (tools/page-audit/beforeafter.mjs, tools/piece3-tests/beforeafter-alert-1193.test.mjs); no zip \u00b7 landed on main with no site release (36ecd4a27aaa24b0a975308c88dec69bbbdd1319, branch pm-task-2175); cost $0.52",
-    "role": "Project Manager"
-   },
-   "n": 19927,
-   "at": "2026-12-18T09:42:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50267640559)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50267640559 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50267640559",
-    "role": ""
-   },
-   "n": 19928,
-   "at": "2026-12-18T09:43:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50268930009)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50268930009 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19929,
-   "at": "2026-12-18T09:44:34Z"
-  },
-  {
-   "session": "PM task call (1381-261218093704)",
-   "id": 1381,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 1381-261218093704 \u00b7 verify: pass, 1 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50268160572). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 19930,
-   "at": "2026-12-18T09:45:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50268930009, plan 000)",
-   "id": 18,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50268930009 plans its scope and Done when (with #18); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19931,
-   "at": "2026-12-18T09:45:33Z"
-  },
-  {
    "session": "Project Manager (pm-run 50268930009)",
    "id": 2185,
    "stage": "building",
@@ -5025,7 +4959,18 @@
    },
    "n": 20398,
    "at": "2026-12-18T15:41:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+   "id": 2258,
+   "record": {
+    "kind": "result",
+    "body": "Verifying (independent Sonnet verifier, not the builder), 2026-12-18 ~15:50 UTC. r1 = release #784: Go: 11 files byte-match zip/mirror 83f0df7/delivery record; /api/direct-upload.php 401 JSON; BeforeAfter::on() false; autoRollBack wired; package_gate 15 OK. Open: #784 paused by one live 'Pages answer' timeout at 15:20:29 on / or /faq.php (both 200 since); clearing is Jason's call. r2 = release #785: Go: 6 files byte-match zip/mirror c43dd94/delivery record; manifests.php:190 directupload; step-up code removed (no PURPOSE/begin/context/StepUpAuth, no 'code' action); Access::isFounder + can('releases.direct_upload'); no browser dialogs, TvAsk.gate; live /admin/config/directupload 302, API 401; checks ok; page.php 16/16, gate.php 71/72 (the 1 fail is the mirror's sync-storage folder name vs website/, conditions rechecked by hand). Jason's first real upload is his call.",
+    "role": "ceo"
+   },
+   "n": 20399,
+   "at": "2026-12-18T15:46:41Z"
   }
  ],
- "last_n": 20398
+ "last_n": 20399
 }
