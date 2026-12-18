@@ -8955,6 +8955,17 @@
    },
    "n": 19380,
    "at": "2026-12-18T04:34:24Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2157,
+   "record": {
+    "kind": "question",
+    "body": "#754 (crawler-review-2157.zip) withdrew at 04:20: crawler-review at 390 still timed out in the after look (run 50223017962); its before look opened it. The rail count over 32k staged rows isn't the main cost (crawler.php runs it and opens in ~5 s on live, read 50220919068). Across all five checks that reached this page (#732, #735, #738, #750, #754), the before looks pass and the after look fails, even for #754, which only removed work. So the failure follows the minutes after a release lands on staging (opcache_reset in Releases::stage; listings_tick or staging jobs running beside the look). No session can time staging. Asked the CEO: (a) the release check treats a page that was already ~40 s in its before looks as slow-but-unchanged, or (b) staging's slow log for 04:13\u201304:20 first. Holding; no resend.",
+    "role": "Builder"
+   },
+   "n": 19381,
+   "at": "2026-12-18T04:34:26Z"
   }
  ],
  "last_n": 19380
