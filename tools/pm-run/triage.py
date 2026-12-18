@@ -1254,8 +1254,8 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         if i not in vs and (i in (only or ()) or str(t.get('level') or '').lower() == 'critical' or t.get('expedited')) and not at_confirmation(t):
             vs[i] = {'id': i, 'verdict': 'do', 'priority': 'P1' if str(t.get('level') or '').lower() == 'critical' or t.get('expedited') else 'P3',
                      'scope': 'ok' if scoped(t) else 'missing', 'done_when': 'ok' if str(t.get('done_when') or '').strip() else 'missing', 'why': 'no triage verdict yet (#2172)'}
-    for i, w in lost_verifies(q):   # #2172: first, before any new delivery; the site (TaskCall::redispatchLost) starts the verify on this move's event
-        acts.append({'id': i, 'kind': 'decision', 'note': LOST_TAKE + w + ': its verify is asked again now, ahead of new delivery (oldest first, Critical and expedited first); once per event, never past a live-read gap (#2172).'})
+    # #2172: a lost verify is started again by the site itself (TaskCall::lostVerifySweep, on the drain and when capacity frees); lost_verifies()
+    # stays a read-only list (the lost-verifies command), never a move each run, so a ticket's History isn't written to on every run
     for i, v in vs.items():
         t = live.get(i)
         w = watch_of(t) if t else ''

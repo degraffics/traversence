@@ -58,10 +58,13 @@ def test_critical_ticket_asked_by_number_is_a_do_candidate_with_no_verdict():   
     assert ids[0] == 2172 and 7 in ids, ids   # Critical before P3
 
 
-def test_do_groups_records_the_retake_before_delivery():
+def test_do_groups_writes_no_retake_move_the_site_restarts_it():
+    # the site's TaskCall::lostVerifySweep restarts a lost verify; a run never writes a move per run on its History
     d = tempfile.mkdtemp(); acts = []
-    T.do_groups({'tickets': [tk(2090, [CALL, STOP, PASS])]}, d, most=0, acts=acts)
-    assert acts and acts[0]['id'] == 2090 and acts[0]['note'].startswith(T.LOST_TAKE)
+    q = {'tickets': [tk(2090, [CALL, STOP, PASS])]}
+    T.do_groups(q, d, most=0, acts=acts)
+    assert not [a for a in acts if a['note'].startswith(T.LOST_TAKE)]
+    assert [i for i, _ in T.lost_verifies(q)] == [2090]
 
 
 if __name__ == '__main__':
