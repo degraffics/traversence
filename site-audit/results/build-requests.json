@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T13:45:42.773Z",
+ "at": "2026-12-18T13:47:47.487Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -1484,7 +1484,7 @@
    "tier": null,
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a ⓘ button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest ↗' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/…-tests check that the rules sit in client-order.php (class names, ⓘ, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
    "done_when": "Order details, Files and Shipping pass at 390",
-   "session": "",
+   "session": "PM task call (48-261218134744)",
    "returned": "Returned to the queue Dec 18, 12:03 UTC: PM task call (48-261217133009) was silent on it.",
    "help": [
     "Help request: task call 48-261217094651 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11185,39 +11185,6 @@
    "late": false
   },
   {
-   "id": 2252,
-   "at_utc": "2026-12-18T13:23:49Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "Replace white-on-#C85A17 text (99+ badge) with a pairing at 4.5:1 or better (css-theme-brand.md); live's badge uses --tv-btn-inv, so fix the staged build's change",
-   "what": "Replace white-on-#C85A17 text (99+ badge) with a pairing at 4.5:1 or better (css-theme-brand.md); live's badge uses --tv-btn-inv, so fix the staged build's change",
-   "was": "task",
-   "why": "Opened from Audit #898 (at found) by the plan step: Release #505 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17:",
-   "source": "task #898 (Audit)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "/admin/config/thresholds shows 'Thresholds & gates' with no white text on #c85a17 (4.26:1) in the before-and-after contrast check",
-   "session": "PM task call (2252-261218133646)",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "In progress",
-   "late": false
-  },
-  {
    "id": 2253,
    "at_utc": "2026-12-18T13:35:14Z",
    "gauge": "area:audit",
@@ -11253,7 +11220,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -11293,6 +11260,45 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2255,
+   "at_utc": "2026-12-18T13:46:12Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2192: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the s",
+   "what": "Split from task #2192: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the s",
+   "was": "task",
+   "why": "Trimmed from task #2192 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the T; \"I'm on the Traversence team. Does the release check tes",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2192)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2255 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Waiting on approval",
    "late": false
   }
  ],
@@ -11851,10 +11857,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 19256,
+   "agent": 19268,
    "escalation": 241,
    "substitution": 588,
-   "person": 3703,
+   "person": 3706,
    "governance": 204
   },
   "agent_share": 0.959,
@@ -11965,10 +11971,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2088,
+    "agent": 2100,
     "escalation": 7,
     "substitution": 34,
-    "person": 1010,
+    "person": 1013,
     "governance": 9
    }
   ],
@@ -12042,12 +12048,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1374,
+    "person": 1375,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1087,
+    "agent": 1090,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12071,7 +12077,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 15927,
+    "agent": 15936,
     "escalation": 167,
     "substitution": 381,
     "person": 1284,
@@ -12082,7 +12088,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 458,
+    "person": 460,
     "governance": 25
    },
    {
@@ -13062,13 +13068,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 506,
+    "person": 507,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 65,
+    "agent": 68,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13086,7 +13092,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 1556,
+    "agent": 1565,
     "escalation": 7,
     "substitution": 21,
     "person": 258,
@@ -13098,7 +13104,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 136,
+    "person": 138,
     "governance": 1
    },
    {
@@ -13354,7 +13360,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 153,
+  "planning": 154,
   "briefs_being_completed": 9,
   "building": 6,
   "implementation": 0,
