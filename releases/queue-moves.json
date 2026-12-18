@@ -1,35 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50229620949)",
-   "id": 265,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its tools-only delivery ended done but never landed on main, so pm-run 50229620949 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 19444,
-   "at": "2026-12-18T05:09:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50229620949)",
-   "id": 265,
-   "stage": "building",
-   "n": 19445,
-   "at": "2026-12-18T05:09:19Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50229620949)",
-   "id": 265,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50229620949 delivers it now, group \"site-audit\", P3, team: builder, verifier; with #265. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19446,
-   "at": "2026-12-18T05:09:21Z"
-  },
-  {
    "session": "Builder (pm-run 50229620949, group 000)",
    "id": 265,
    "record": {
@@ -6828,7 +6799,18 @@
    },
    "n": 20089,
    "at": "2026-12-18T11:08:40Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50282041284)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50282041284 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50282041284",
+    "role": ""
+   },
+   "n": 20090,
+   "at": "2026-12-18T11:09:32Z"
   }
  ],
- "last_n": 20087
+ "last_n": 20090
 }
