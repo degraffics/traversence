@@ -1,0 +1,29 @@
+{
+  "ticket": 2271,
+  "path": [
+    {"kind": "library", "name": "app/lib/Releases.php:checks"},
+    {"kind": "library", "name": "app/lib/Releases.php:fetch"},
+    {"kind": "library", "name": "app/lib/Releases.php:smokeItem"},
+    {"kind": "library", "name": "app/lib/ReleaseGate.php:items"},
+    {"kind": "manifest", "name": "config/releases"},
+    {"kind": "table", "name": "site_releases"}
+  ],
+  "data": [
+    {"kind": "table", "name": "site_releases", "access": "write", "where": "live-code"}
+  ],
+  "reuse": [
+    "app/lib/Releases.php:checks",
+    "app/lib/Releases.php:fetch",
+    "app/lib/Releases.php:pages",
+    "app/lib/StagingGate.php:hold",
+    "app/lib/ReleaseGate.php:items"
+  ],
+  "new": [
+    "app/lib/Releases.php:smokeItem"
+  ],
+  "done_when": [
+    {"page": "/admin/backoffice/support", "account": "none", "width": 1280, "element": "the smoke check's 'Pages answer' line", "expected": "a redirect to sign-in is null (couldn't check), never a pass", "stage": "Build", "tool": "tools/release-tests/smoke-signin-2271.php"},
+    {"page": "/admin/backoffice/support", "account": "executive", "width": 390, "element": "the Support list", "expected": "the signed-in read finds the page with text, not blank", "stage": "Verify", "tool": "live-read:support"}
+  ],
+  "note": "Item 5 reads no sign-in on live: the test accounts' logins are shown once and never kept on the server (TestAccounts), so the site's own smoke check cannot sign in; it now reports a redirect to sign-in as couldn't check, and the signed-in read is live-read support."
+}

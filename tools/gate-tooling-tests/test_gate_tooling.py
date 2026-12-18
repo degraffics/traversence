@@ -72,6 +72,12 @@ class MapCheck(unittest.TestCase):
         m = with_(path=[{'kind': 'table', 'name': 'support_notes'}], data=[{'kind': 'table', 'name': 'support_notes', 'access': 'read', 'where': 'zip'}])
         self.assertEqual(bad(run(m, {'app/lib/Notes.php': "<?php const DDL='CREATE TABLE IF NOT EXISTS `support_notes` (id INT)';"})), [])
 
+    def test_a_table_live_already_creates_is_live_code_even_when_the_zip_edits_that_file(self):
+        z = {'app/lib/SupportQueue.php': LIB + '\n// edited'}
+        self.assertEqual(bad(run(MAP, z)), [])
+        m = with_(data=[{'kind': 'table', 'name': 'support_tickets', 'access': 'read', 'where': 'zip'}])
+        self.assertEqual(len(bad(run(m, z))), 1)
+
     def test_reuse_must_exist_and_new_must_be_in_the_zip(self):
         self.assertEqual(len(bad(run(with_(reuse=['app/lib/SupportQueue.php:gone'])))), 1)
         self.assertEqual(len(bad(run(with_(new=['app/lib/New.php:go'])))), 1)
