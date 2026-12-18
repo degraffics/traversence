@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:45:39.218Z",
+ "at": "2026-12-18T02:48:58.026Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -252,14 +252,6 @@
   {
    "id": 725,
    "what": "Marketplace card payments: each charge matches exactly one order record, never twice, never unrecorded",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-12-10T08:26:47Z"
-  },
-  {
-   "id": 726,
-   "what": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
    "owner": "system · System Architect",
    "tier": 4,
    "offered_utc": "2026-12-18T00:30:46Z",
@@ -5551,39 +5543,6 @@
    "late": false
   },
   {
-   "id": 724,
-   "at_utc": "2026-12-10T08:26:47Z",
-   "gauge": "area:gate-money",
-   "build": "",
-   "item": "A refunded order is marked refunded: its tickets stop admitting and its downloads stop",
-   "what": "A refunded order is marked refunded: its tickets stop admitting and its downloads stop",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #240, #251.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
-   "release": "market-724-refunded.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 4,
-   "build_brief": "",
-   "done_when": "A full Stripe (charge.refunded) or Square (refund) webhook on a paid test order sets market_orders.status to refunded, once, a retried event changing nothing; KindCheckout::checkIn on that order's ticket returns 'isn't paid (refunded)'; market/download.php?t=<token> for that order shows 'This order isn't paid.'; a partly refunded order stays paid; re-checks of KindCheckout.php:273 and :289 and MarketCheckout.php:518,574,810 find the defects gone",
-   "session": "PM task call (724-261218024216)",
-   "returned": "",
-   "help": [],
-   "lane": "accounting-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 725,
    "at_utc": "2026-12-10T08:26:47Z",
    "gauge": "area:gate-money",
@@ -5631,17 +5590,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "AiCredits.php: pots() stops swallowing errors; state() wraps pots, spent query and Thresholds::get, on a DB error returns no pots, next=null, why='error', cover=0 (never full credits); count() rethrows and counts status IN ('done','working'); funded() false on error; cover counted ONCE per shared business pot, spending summed by ai_jobs.charged_to='listing:<id>' (CFO #13027), a member's own pot and free asks by created_by.\nAiClient.php: add reserve(kind,uid,charged) inserting an ai_jobs row with the existing status 'working' (no new enum value, so no migration; Q answered: status is already written as queued/working/done/failed, and charged_to is cut to 20 chars, so 'listing:<id>' holds for ids up to 11 digits) and settle(id,done|failed,real cost); failed asks settle to cost 0.\nAiAssist.php::ask and ItemWriter.php::can,write: under GET_LOCK('aicredits:'.pot,5) re-run AiCredits::state(), refuse on why='error' or no credit, reserve the row, RELEASE_LOCK; call Claude outside the lock; settle the row, failed on error/exception.\nTest the apply session adds: tools/ai-credits-tests (DB error returns no credits and cover 0; two parallel asks on one credit, second refused; co-owner cover counted once across two owners; failed ask frees its reserve).\nFollow-up: other AiClient callers (Topics, Dossier, CardScan...) keep their path until a later ticket.",
    "done_when": "A DB error never shows full credits or lets the spend backstop pass; parallel asks can't spend past the credits left; co-owner cover is counted as the CFO confirms it is meant; re-checks of AiCredits.php:88, :56-57,63, :87 and :7,42,55,57,59 find the defects gone",
-   "session": "",
+   "session": "PM task call (726-261218024631)",
    "returned": "",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
+   "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5650,9 +5607,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Delayed",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12013,10 +11970,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17494,
+   "agent": 17502,
    "escalation": 241,
    "substitution": 559,
-   "person": 2893,
+   "person": 2898,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12127,10 +12084,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 326,
+    "agent": 334,
     "escalation": 7,
     "substitution": 5,
-    "person": 200,
+    "person": 205,
     "governance": 1
    }
   ],
@@ -12148,7 +12105,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 202,
+    "person": 205,
     "governance": 23
    },
    {
@@ -12204,12 +12161,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 973,
+    "person": 975,
     "governance": 19
    },
    {
     "role": "Guard rails",
-    "agent": 1032,
+    "agent": 1033,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12241,7 +12198,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14575,
+    "agent": 14579,
     "escalation": 167,
     "substitution": 363,
     "person": 1082,
@@ -12321,7 +12278,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 640,
+    "agent": 643,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13188,7 +13145,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 9,
     "governance": 0
    },
    {
@@ -13197,13 +13154,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 105,
+    "person": 107,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 10,
+    "agent": 11,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13212,7 +13169,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 204,
+    "agent": 208,
     "escalation": 7,
     "substitution": 3,
     "person": 56,
@@ -13266,7 +13223,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 48,
+    "agent": 51,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13453,12 +13410,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 175,
+  "planning": 174,
   "briefs_being_completed": 5,
   "building": 2,
   "implementation": 1,
   "confirmation": 73,
   "stuck": 45,
-  "done": 982
+  "done": 981
  }
 }
