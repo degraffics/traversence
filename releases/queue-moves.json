@@ -5,28 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "PM triage run 50132436129: 2 tickets (0 stale, taken again); route: session, because a session call per batch (the default lane).",
-    "role": ""
-   },
-   "n": 17747,
-   "at": "2026-12-17T18:59:23Z"
-  },
-  {
-   "session": "PM task call (2102-261217185522)",
-   "id": 2102,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2102-261217185522 \u00b7 verify: pass, 1 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50131980332). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 17748,
-   "at": "2026-12-17T18:59:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50132436129)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
     "body": "PM triage run 50132436129 (the deciding PM, Part 1): 2 tickets: 0 do, 1 merge, 1 close, 0 done, 0 tier5; the executives agreed with 2 of 2 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50132436129/ on main; applied as triage-2035-50132436129. Undo: queue.py undo-review 2035 triage-2035-50132436129",
     "role": ""
    },
@@ -12479,7 +12457,18 @@
    "ask": "To the Project Manager: #2090 has an independent 'Verify: pass' on all four Done-when items (move 18521, 22:31 UTC). The PM's own verify (2090-261217211334) was stopped by the usage limit at 21:23 and hasn't run again since, so #2090 has been at Confirmation for 3.5 hours with its evidence complete. Please run the PM verify now, or record what it waits on.",
    "n": 18914,
    "at": "2026-12-18T00:59:16Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50197069154, plan 000)",
+   "id": 1193,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: agent, because an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g). pm-run 50197069154 plans its scope and Done when (with #1193).",
+    "role": "project-manager"
+   },
+   "n": 18915,
+   "at": "2026-12-18T00:59:48Z"
   }
  ],
- "last_n": 18914
+ "last_n": 18915
 }
