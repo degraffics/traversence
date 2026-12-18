@@ -4,46 +4,6 @@
    "session": "PM task call (996-261218022225)",
    "id": 996,
    "record": {
-    "kind": "start",
-    "body": "verify #996",
-    "role": "PM task call"
-   },
-   "n": 19070,
-   "at": "2026-12-18T02:27:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50208877559)",
-   "id": 724,
-   "stage": "building",
-   "n": 19071,
-   "at": "2026-12-18T02:27:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50208877559)",
-   "id": 724,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50208877559 delivers it now, group \"billing\", P1, team: builder, tier4, verifier (Tier 4: CFO); with #724. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19072,
-   "at": "2026-12-18T02:27:34Z"
-  },
-  {
-   "session": "PM task call (996-261218022225)",
-   "id": 996,
-   "record": {
-    "kind": "result",
-    "body": "Release #521 (release-watch-g26-g27-628.zip) Live 2026-12-10 21:51:42Z, byte-checked vs sync 5b6f55c (Sync 21:53 UTC) (live-read/ticket.json). Mirror: sync-storage/api/releases-pull.php:45 runs ReleaseWatch::tick. tools/release-watch-tests/watch.php: 47/47 pass incl G27 lock. tools/piece3-tests/tickverdict.php G27 cases pass: endpoint runs the watch, drifted */21 line read and put back to every minute; its other (b) cases failed only from my symlinked harness root (bootstrap.php path), not the code. No sandbox check written for #996.",
-    "role": "PM task call"
-   },
-   "n": 19073,
-   "at": "2026-12-18T02:27:38Z"
-  },
-  {
-   "session": "PM task call (996-261218022225)",
-   "id": 996,
-   "record": {
     "kind": "end",
     "body": "verify done: pass",
     "role": "PM task call",
@@ -7552,7 +7512,18 @@
    },
    "n": 19781,
    "at": "2026-12-18T08:26:27Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50256529584, plan 000)",
+   "id": 18,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50256529584 plans its scope and Done when (with #18, #20); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 19782,
+   "at": "2026-12-18T08:27:39Z"
   }
  ],
- "last_n": 19780
+ "last_n": 19782
 }
