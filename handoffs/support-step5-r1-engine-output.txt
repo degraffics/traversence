@@ -1,0 +1,62 @@
+# engine.php, run 2026-12-18T16:34:02Z on MariaDB 10.11.14-MariaDB-0ubuntu0.24.04.1 with r1's build laid over the live mirror (Sync 15:45 UTC); r1's SupportQueue.php as sent
+PASS migration: runs twice without error and leaves the same columns
+PASS migration: no DELIMITER, ALTER, UPDATE, DELETE or IF NOT EXISTS inside an ALTER (R11, R34)
+PASS migration: every statement is CREATE TABLE IF NOT EXISTS
+PASS ensure(): makes the same tables as the migration, safe twice
+PASS old queue: control_gauge_tasks has the same columns and definition
+PASS old queue: GaugeTasks::queue() reads the same
+PASS old queue: no SQL in SupportQueue.php touches control_gauge*
+PASS number: 20 in a loop are unique, match TRV-YYYYMMDD-NNNNN, count from 00001
+PASS number: the first of a new UTC day is -00001
+PASS number: 4 processes taking 8 each at once get 32 different numbers
+PASS intake: no category is refused
+PASS intake: an unknown category is refused
+PASS intake: no area is refused
+PASS intake: an area not in the manifests is refused
+PASS intake: an unknown channel, no subject, no request, priority 9, tier 9 are refused
+PASS intake: Incoming, a Received line on the thread, Critical III
+PASS intake: due by priority (Critical today, Urgent +1, Due +3, Routine +7)
+PASS transitions: all 28 allowed (status, event) pairs move the ticket and write exactly one thread line (from, to, agent, time)
+PASS transitions: all 134 other (status, event) pairs are refused in words, with the status and thread unchanged
+PASS transitions: the table is the 0184 §2 list (9 statuses, each in the table, no event leads to an unknown status)
+PASS transitions: an unknown event and a missing ticket are refused
+PASS guard: picked_up needs an owner
+PASS guard: pend with no kind or no detail is refused (requester)
+PASS guard: pend (requester) with its detail goes to Pending, remembering Resolving
+PASS guard: action_done (requester) goes back to Resolving and clears the pending fields
+PASS guard: pend with no kind or no detail is refused (ticket)
+PASS guard: pend (ticket) with its detail goes to Pending, remembering Resolving
+PASS guard: action_done (ticket) goes back to Resolving and clears the pending fields
+PASS guard: pend with no kind or no detail is refused (service)
+PASS guard: pend (service) with its detail goes to Pending, remembering Resolving
+PASS guard: action_done (service) goes back to Resolving and clears the pending fields
+PASS guard: pend with no kind or no detail is refused (date)
+PASS guard: pend (date) with its detail goes to Pending, remembering Resolving
+PASS guard: action_done (date) goes back to Resolving and clears the pending fields
+PASS guard: pend with a bad kind, or "date" with no date, or "ticket" with no number, is refused
+PASS guard: verify_pass with no delivered reply is refused
+PASS guard: a bounced reply is not delivered
+PASS guard: verify_pass with an item that has no evidence, or is not Go, is refused
+PASS guard: verify_pass with a delivered reply and every item Go with evidence reaches Resolved
+PASS guard: all_tasks_done with an open task is refused, naming the count
+PASS guard: a task is done only with evidence
+PASS guard: all_tasks_done with no tasks is refused
+PASS guard: tasks_set with no task is refused
+PASS guard: cause_found with no category is refused; with no area too
+PASS guard: closed_duplicate needs what it duplicates and a reason
+PASS guard: closed_set keeps the citation
+PASS guard: Closed reopens only with a reason, to Diagnosing
+PASS escalate: needs a reason
+PASS escalate: Critical III becomes Critical IV, Escalated, remembering Diagnosing
+PASS time_exceeded from Escalated raises the tier again and stays; resume is kept
+PASS escalate: refused at Tier V (Jason decides)
+PASS higher_tier_acted goes back to Diagnosing
+PASS closed_no_reply: only for a ticket waiting on the requester
+PASS Resolved → "not fixed" goes back to Diagnosing
+PASS merged tickets take no event
+PASS life: Incoming → … → Closed through Escalated and Pending, by code
+PASS life: every move wrote its thread line, in order
+PASS badge: the four shapes and the title
+PASS PHP 8.0: no readonly, enum or first-class callable syntax in SupportQueue.php
+
+59 checks, 0 failed
