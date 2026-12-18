@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:28:06.435Z",
+ "at": "2026-12-18T06:29:55.146Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -320,14 +320,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T22:32:26Z"
-  },
-  {
-   "id": 1114,
-   "what": "Make this a check or rule: A cause named and fixed before it was verified",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-11T13:13:01Z"
   },
   {
    "id": 1115,
@@ -7358,9 +7350,9 @@
    "why": "Corrected 5 times (on #628, #1014; made by CEO (session_01CXLi5ikaekh9wqHbiZfE3e) 3, CEO review 1, GaugeTasks::advance 1). Points to: R7 in the review and incident steps: a fix names the record that proves its cause. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (it",
    "source": "The system: the daily audit's corrections tally (item 9, #612): review-unverified-cause",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "1114-cause-proof.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
@@ -7368,7 +7360,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7377,8 +7369,8 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "In progress",
    "late": false
   },
@@ -11237,7 +11229,7 @@
     "logic": "R7 in the review and incident steps: a fix names the record that proves its cause",
     "ticket": {
      "id": 1114,
-     "state": "building",
+     "state": "implementation",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1114"
     },
     "reopened": 0
@@ -11482,8 +11474,14 @@
    }
   ],
   "untyped": {
-   "count": 309,
+   "count": 310,
    "last_day": [
+    {
+     "record": 36131,
+     "ticket": 1061,
+     "kind": "outcome",
+     "words": "Task call 1061-261218062314: failed · not yet observable: waits on a full day after release #765 went Live (2026-12-18 …"
+    },
     {
      "record": 36099,
      "ticket": 1047,
@@ -11597,12 +11595,6 @@
      "ticket": 1010,
      "kind": "incident",
      "words": "R6: PM task call (1010-261217143005) · task #1010 · 2026-12-18 04:01 UTC · claim held with no sign of work since Dec 17…"
-    },
-    {
-     "record": 35615,
-     "ticket": 1010,
-     "kind": "incident",
-     "words": "0182: ticket #1010 · task #1010 · 2026-12-18 04:01 UTC · No activity for 6.8 hours at Confirmation (Priority 2: its sta…"
     }
    ]
   },
@@ -11614,7 +11606,7 @@
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
    "session-rule (7): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
-   "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
+   "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 implementation",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
@@ -11634,10 +11626,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17836,
+   "agent": 17841,
    "escalation": 241,
    "substitution": 577,
-   "person": 3189,
+   "person": 3192,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11748,10 +11740,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 668,
+    "agent": 673,
     "escalation": 7,
     "substitution": 23,
-    "person": 496,
+    "person": 499,
     "governance": 4
    }
   ],
@@ -11825,7 +11817,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1104,
+    "person": 1106,
     "governance": 22
    },
    {
@@ -11854,10 +11846,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14762,
+    "agent": 14766,
     "escalation": 167,
     "substitution": 370,
-    "person": 1183,
+    "person": 1184,
     "governance": 106
    },
    {
@@ -11942,7 +11934,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 708,
+    "agent": 709,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12836,7 +12828,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 236,
+    "person": 238,
     "governance": 3
    },
    {
@@ -12851,10 +12843,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 391,
+    "agent": 395,
     "escalation": 7,
     "substitution": 10,
-    "person": 157,
+    "person": 158,
     "governance": 1
    },
    {
@@ -12923,7 +12915,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 116,
+    "agent": 117,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13121,8 +13113,8 @@
   "needs": 0,
   "planning": 156,
   "briefs_being_completed": 7,
-  "building": 7,
-  "implementation": 0,
+  "building": 6,
+  "implementation": 1,
   "confirmation": 82,
   "stuck": 45,
   "done": 969
