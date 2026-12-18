@@ -217,6 +217,28 @@ ok(str_contains(ReleaseWatch::check($pdo, Releases::get($pdo, 9464), $root), 'Li
 $pdo->prepare('DELETE FROM control_ticket_sessions WHERE task_id IN (?, ?)')->execute([$own, $named]);
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'wqticket:94%'");
 
+// #2263 (R38): a Live event of a release that touches Scheduler's JOBS/AUTO or app/scripts/ calls Scheduler::sync(now), once; one touching neither doesn't
+$syncCalls = []; ReleaseWatch::$syncFake = function ($p, $nowFlag) use (&$syncCalls) { $syncCalls[] = $nowFlag; };
+ok(ReleaseWatch::touchesScheduler(['files' => ['app/scripts/x_tick.php' => []]]) && ReleaseWatch::touchesScheduler(['files' => ['app/lib/Scheduler.php' => []]]) && !ReleaseWatch::touchesScheduler(['files' => ['app/lib/Notify.php' => [], 'website/index.php' => [], 'app/scripts_notes.txt' => []]]) && !ReleaseWatch::touchesScheduler([]), 'sync: touchesScheduler is true for Scheduler.php and anything in app/scripts/, false for other files and for no files');
+$pdo->exec("DELETE FROM site_release_settings WHERE k = 'sw:asked'");
+$rs = mk($pdo, 9490, 'live', 0, ['app/scripts/x_tick.php' => ['sha' => 'a']], [], 0); $syncCalls = [];
+ReleaseWatch::onLive($pdo, $rs);
+ok($syncCalls === [true], 'sync: a release with app/scripts/x_tick.php goes live: Scheduler::sync is called once, with now = true');
+ReleaseWatch::onLive($pdo, $rs);
+ok($syncCalls === [true], 'sync: the same release live again does not call it again (once per release)');
+$pdo->exec("DELETE FROM site_release_settings WHERE k = 'sw:asked'"); $syncCalls = [];
+$rs2 = mk($pdo, 9491, 'live', 0, ['app/lib/Scheduler.php' => ['sha' => 'b']], [], 0); ReleaseWatch::onLive($pdo, $rs2);
+ok($syncCalls === [true], 'sync: a release with Scheduler.php (JOBS, AUTO, NOT_ON_STAGING) calls it');
+$syncCalls = []; $rs3 = mk($pdo, 9492, 'live', 0, ['app/lib/Notify.php' => ['sha' => 'c'], 'website/index.php' => ['sha' => 'd']], [], 0); ReleaseWatch::onLive($pdo, $rs3);
+ok($syncCalls === [], 'sync: a release touching neither does not call it');
+$syncCalls = []; putenv('STAGING=1'); $rs4 = mk($pdo, 9493, 'live', 0, ['app/scripts/y_tick.php' => ['sha' => 'e']], [], 0); ReleaseWatch::onLive($pdo, $rs4); putenv('STAGING=0');
+ok($syncCalls === [], 'sync: on staging (safe mode, NOT_ON_STAGING) the Live event does not call it');
+ReleaseWatch::$syncFake = function () { throw new RuntimeException('cPanel down'); };
+$rs5 = mk($pdo, 9494, 'live', 0, ['app/scripts/z_tick.php' => ['sha' => 'f']], [], 0); $pdo->exec("DELETE FROM site_release_settings WHERE k = 'sw:asked'");
+$l5 = ReleaseWatch::onLive($pdo, $rs5);
+ok(str_starts_with($l5, 'Live:'), 'sync: a failing Scheduler::sync is logged and never stops the Live event: ' . $l5);
+ReleaseWatch::$syncFake = null;
+
 // help plan G27: the sync's ping (releases-pull.php) and releases_tick can run the watch at once: one at a time, the second does nothing
 $other = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost'), (string) getenv('DB_USERNAME'), (string) getenv('DB_PASSWORD'));
 $other->query("SELECT GET_LOCK('tv_release_watch', 0)");

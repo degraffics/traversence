@@ -9,7 +9,7 @@ sys.path.insert(0, PA)
 import map_check, layover, package_gate, send, support_live  # noqa: E402
 
 TEST_FILE = 'tools/gate-tooling-tests/test_gate_tooling.py'
-MANIFEST = "<?php return ['backoffice' => ['sections' => ['support' => 1]]];"
+MANIFEST = "<?php return ['dashboard' => ['sections' => ['support' => 1]]];"
 LIB = "<?php class SupportQueue { const DDL = 'CREATE TABLE IF NOT EXISTS `support_tickets` (id INT)'; public static function merge() {} }"
 
 
@@ -31,13 +31,13 @@ def mkzip(files, plan=None):
 
 MIRROR = mk({'sync-app/admin/manifests.php': MANIFEST, 'sync-app/lib/SupportQueue.php': LIB, 'sync-app/admin/support.php': '<?php // page',
              'sync-storage/api/support.php': '<?php // endpoint'})
-MAP = {'ticket': 1, 'path': [{'kind': 'manifest', 'name': 'backoffice/support'}, {'kind': 'render', 'name': 'app/admin/support.php'},
+MAP = {'ticket': 1, 'path': [{'kind': 'manifest', 'name': 'dashboard/support'}, {'kind': 'render', 'name': 'app/admin/support.php'},
                             {'kind': 'endpoint', 'name': 'website/api/support.php'}, {'kind': 'library', 'name': 'app/lib/SupportQueue.php:merge'},
                             {'kind': 'table', 'name': 'support_tickets'}],
        'data': [{'kind': 'table', 'name': 'support_tickets', 'access': 'write', 'where': 'live-code'}], 'reuse': ['app/lib/SupportQueue.php:merge'], 'new': [],
-       'done_when': [{'page': '/admin/backoffice/support', 'account': 'executive', 'width': 390, 'element': 'table', 'expected': 'rows', 'stage': 'Verify', 'tool': 'live-read:support'}]}
+       'done_when': [{'page': '/admin/dashboard/support', 'account': 'executive', 'width': 390, 'element': 'table', 'expected': 'rows', 'stage': 'Verify', 'tool': 'live-read:support'}]}
 REG = json.load(open(os.path.join(PA, 'check-tools.json')))
-PLACEMENT = {'module': 'backoffice', 'aos_workspace': 9, 'quote': 'Inventory ledgers, COGS accounting'}   # a fixture, not a ruling on where Support belongs
+PLACEMENT = {'module': 'dashboard', 'aos_workspace': 1, 'quote': 'Real-time operational task queues'}   # a fixture
 
 
 def run(m, zfiles=None, mirror=MIRROR):
@@ -109,7 +109,7 @@ class MapCheck(unittest.TestCase):
         self.assertEqual(len(bad(run(with_(done_when=[])))), 1)
 
     def test_a_manifest_section_that_is_not_there(self):
-        self.assertEqual(len(bad(run(with_(path=[{'kind': 'manifest', 'name': 'backoffice/ghost'}])))), 1)
+        self.assertEqual(len(bad(run(with_(path=[{'kind': 'manifest', 'name': 'dashboard/ghost'}])))), 1)
 
     def test_cli_prints_go_no_go(self):
         f = os.path.join(tempfile.mkdtemp(), 'm.json'); json.dump(MAP, open(f, 'w'))
@@ -205,7 +205,9 @@ class Registry(unittest.TestCase):
 
     def test_live_read_support_reads_the_two_pages_and_keeps_html(self):
         js = open(os.path.join(PA, 'live-read.mjs')).read()
-        self.assertIn('support:', js); self.assertIn('/admin/backoffice/support', js); self.assertIn('.html', js)
+        self.assertIn('support:', js); self.assertIn('/admin/dashboard/support?sq_st=all', js); self.assertNotIn('/admin/backoffice/support', js)
+        self.assertIn('Math.max(', js)   # the newest ticket (highest id) of the list read with every status
+        self.assertIn('.html', js)
 
 
 class SupportLive(unittest.TestCase):

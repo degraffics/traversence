@@ -1,7 +1,7 @@
 # The Support pages' live read, started by the release's Live event (ticket #2271, gate tooling item 4; decisions/0184 §3's note).
 # When the site marks a delivery live and byte-checked it commits deliveries/<zip>.json to main ("Delivery <zip>: live (release #N, byte-checked)").
 # That push is the Live event this listens to: a delivery that just became live and whose files include a Support page, endpoint or library starts
-# live-read.yml with read=support (the test Executive reads /admin/backoffice/support and one ticket at 1280 and 390, keeping screenshots and
+# live-read.yml with read=support (the test Executive reads /admin/dashboard/support?sq_st=all (every status) and its newest ticket at 1280 and 390, keeping screenshots and
 # HTML for one day as the run's artifact). Reads only; nothing on the site changes. The decision of which files count is tools/page-audit/support_live.py.
 name: Support live read
 

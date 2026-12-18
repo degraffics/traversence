@@ -53,7 +53,7 @@ $bad = [
     'another person\'s email' => ['Please write to jo.neighbour@gmail.com about it', 'email address'],
     'a phone number' => ['Call them on (480) 555-0142 to sort it out', 'phone number'],
     'a key' => ['Your api key: sk-live-4f9a8c7d6e5b4a3c2d1e0f9a8b7c6d5e', 'password, key or token'],
-    'an admin link' => ['We changed it at /admin/backoffice/support/12', 'admin'],
+    'an admin link' => ['We changed it at /admin/dashboard/support/12', 'admin'],
     'a held place (0066)' => ['The photo is of the sacred kiva near the village', 'hold back'],
 ];
 foreach ($bad as $name => [$text, $needle]) {

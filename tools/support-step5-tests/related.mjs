@@ -39,7 +39,7 @@ for (const w of [1280, 390]) {
   ok(`${w}: every row without a reason line is one line (<= 56px); a long subject is cut with …`, nr >= 6 && tall === 0 && wide === 0, [nr, tall, wide]);
   ok(`${w}: no sideways scroll with Related and its groups open`, await sw());
   await shot('related-open');
-  const href = await p.locator('#st-rel a').first().getAttribute('href'); ok(`${w}: a row's ticket # opens /admin/backoffice/support/<id>`, /^\/admin\/backoffice\/support\/\d+$/.test(href), href);
+  const href = await p.locator('#st-rel a').first().getAttribute('href'); ok(`${w}: a row's ticket # opens /admin/dashboard/support/<id>`, /^\/admin\/dashboard\/support\/\d+$/.test(href), href);
   const mergedLi = p.locator('#st-rel li.merged').first();
   ok(`${w}: the merged row is struck through, its checkbox disabled`, (await mergedLi.locator('input').isDisabled()) && (await mergedLi.locator('.rs').evaluate((e) => getComputedStyle(e).textDecorationLine)) === 'line-through');
   // ticking
