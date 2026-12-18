@@ -1,6 +1,14 @@
 {
- "at": "2026-12-18T12:03:04.340Z",
+ "at": "2026-12-18T12:08:15.451Z",
  "ready_to_run": [
+  {
+   "id": 2182,
+   "what": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T03:26:01Z"
+  },
   {
    "id": 2199,
    "what": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
@@ -1474,8 +1482,8 @@
    "tier": null,
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a ⓘ button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest ↗' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/…-tests check that the rules sit in client-order.php (class names, ⓘ, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
    "done_when": "Order details, Files and Shipping pass at 390",
-   "session": "PM task call (48-261217133009)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 12:03 UTC: PM task call (48-261217133009) was silent on it.",
    "help": [
     "Help request: task call 48-261217094651 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -3035,7 +3043,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -10618,7 +10626,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 2,
    "build_brief": "",
    "done_when": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket: its check passes on live and stays passing.",
@@ -10626,16 +10634,16 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 1,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Next up",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11287,45 +11295,6 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2247,
-   "at_utc": "2026-12-18T12:02:25Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
-   "was": "task",
-   "why": "The deciding PM's triage run (asked at 11:54 UTC: a change on #2110: a result record (and 9 more changes)) ended and the same work waits, unchanged: #2244, #2245, #2246. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and reso",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2247 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -11736,8 +11705,14 @@
    }
   ],
   "untyped": {
-   "count": 283,
+   "count": 284,
    "last_day": [
+    {
+     "record": 37342,
+     "ticket": 48,
+     "kind": "incident",
+     "words": "R6: PM task call (48-261217133009) · task #48 · 2026-12-18 12:03 UTC · claim held with no sign of work since Dec 18, 00…"
+    },
     {
      "record": 37322,
      "ticket": 41,
@@ -11851,12 +11826,6 @@
      "ticket": 1207,
      "kind": "outcome",
      "words": "Task call 1207-261218101521: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
-    },
-    {
-     "record": 36858,
-     "ticket": 86,
-     "kind": "incident",
-     "words": "0182: PM task call (86-261218101514) · task #86 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: the jo…"
     }
    ]
   },
@@ -11888,10 +11857,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18493,
+   "agent": 18513,
    "escalation": 241,
    "substitution": 588,
-   "person": 3590,
+   "person": 3595,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -12002,10 +11971,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1325,
+    "agent": 1345,
     "escalation": 7,
     "substitution": 34,
-    "person": 897,
+    "person": 902,
     "governance": 9
    }
   ],
@@ -12079,7 +12048,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1313,
+    "person": 1315,
     "governance": 22
    },
    {
@@ -12108,10 +12077,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 15201,
+    "agent": 15220,
     "escalation": 167,
     "substitution": 381,
-    "person": 1274,
+    "person": 1277,
     "governance": 110
    },
    {
@@ -12196,7 +12165,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 813,
+    "agent": 814,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13099,7 +13068,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 445,
+    "person": 447,
     "governance": 3
    },
    {
@@ -13123,10 +13092,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 830,
+    "agent": 849,
     "escalation": 7,
     "substitution": 21,
-    "person": 248,
+    "person": 251,
     "governance": 5
    },
    {
@@ -13195,7 +13164,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 221,
+    "agent": 222,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13391,12 +13360,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 156,
+  "planning": 154,
   "briefs_being_completed": 9,
-  "building": 6,
+  "building": 7,
   "implementation": 0,
   "confirmation": 93,
   "stuck": 45,
-  "done": 997
+  "done": 998
  }
 }
