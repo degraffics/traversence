@@ -5,50 +5,6 @@
    "id": 2067,
    "record": {
     "kind": "start",
-    "body": "Builder started r6e: stage order gate.",
-    "role": ""
-   },
-   "n": 18663,
-   "at": "2026-12-17T23:04:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Already set: 0183 note of 2026-12-17 (stages A-D). Gate in ticket.stage_blocker, read by pm-run do_groups and queue.py take/start; until_hold makes 'hold until #N closes' a hold. Tools-only, in main via PR 2598.",
-    "role": ""
-   },
-   "n": 18664,
-   "at": "2026-12-17T23:04:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "Done: PR 2598 merged; test_stage_order_2067.py 5/5, 3 fail on main. Handoffs/2067-r6e-stage-order.md.",
-    "role": ""
-   },
-   "n": 18665,
-   "at": "2026-12-17T23:04:24Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "r6e is in main (PR #2598, 4a4375b; tools only, no release). Found while checking it: 4 pm-run tests already failed on main before r6e (checked at 4a4375b~1). They are test_audit_plan_2067 (test_684_open_work_moves, test_open_work_refusals, test_done_when_command_refuses_the_673_form) and test_plan_slot_2067 (test_queue_py_carries_the_why_of_a_terms_change). Stage A's machinery tests must pass before #2067 closes, so these go to r6f: fix the cause, whether in the test or in queue.py, never by skipping a test. The independent verify of r6e comes next.",
-    "role": "CEO/PM"
-   },
-   "n": 18666,
-   "at": "2026-12-17T23:04:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
     "body": "Builder (session_01CXLi5kBdZvaRs23jnFrHST) r6f: fix the 4 failing pm-run tests at the cause.",
     "role": ""
    },
@@ -8360,7 +8316,18 @@
    },
    "n": 19438,
    "at": "2026-12-18T05:03:32Z"
+  },
+  {
+   "session": "Builder (pm-run 50228884997, group 000)",
+   "id": 265,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50228884997: done \u00b7 tools-only change on branch pm-task-pm-50228884997-000 (no zip) \u00b7 not landed on main: the branch pm-task-pm-50228884997-000 changes site-audit/stray-pages.md, outside tools/, .github/ and workers/: a site file goes through a release (send.py) \u00b7 cost $0.38 (the builder's call, for the group #265). https://github.com/degraffics/traversence/actions/runs/50228884997",
+    "role": "Builder"
+   },
+   "n": 19439,
+   "at": "2026-12-18T05:05:09Z"
   }
  ],
- "last_n": 19436
+ "last_n": 19439
 }
