@@ -187,6 +187,16 @@ class RoleParameters(unittest.TestCase):
         self.assertEqual(code, 2); self.assertIn('Required before it ends (generic role): a record on the ticket (queue.py record)', msg)
         self.assertIn('Your role: generic', align.start({}, CLOUD, ROOT)[1])
 
+    def test_h2_an_alias_finds_the_role_and_its_scripts_gate_python(self):
+        root = self.roles_root({'Project Manager': {'aliases': ['project-manager'], 'tier': 3, 'tools': ['python3'], 'scripts': ['map_check.py']}})
+        self.assertEqual(align.role_params('project-manager', root)['tier'], 3)
+        env = {**CLOUD, 'QUEUE_ROLE': 'project-manager'}
+        ev = lambda c: align.pre({'tool_name': 'Bash', 'tool_input': {'command': c}, 'cwd': REPO}, env, root)
+        self.assertEqual(ev('python3 tools/page-audit/map_check.py m.json')[0], 0)
+        self.assertEqual(ev('python3 tools/page-audit/queue.py record 1')[0], 0)
+        code, msg = ev('python3 tools/page-audit/land.py')
+        self.assertEqual(code, 2); self.assertIn('`land.py` is not one of the project-manager role\'s scripts (map_check.py)', msg)
+
 
 class Settings(unittest.TestCase):
     def test_the_three_hooks_are_registered_and_keep_the_existing_permissions(self):

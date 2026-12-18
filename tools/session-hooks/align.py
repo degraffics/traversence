@@ -47,8 +47,11 @@ def git(root, *a, timeout=20):
 # One place for a role's parameters (move 20507, h1/h2): every hook reads them here and falls back to the generic gates. h2 adds the merged role
 # source (the playbook roster, TaskCall::RULES, TeamRunner::ruleData and DesignGate::ROLES) at releases/roles.json; nothing else changes.
 ROLES_FILE = os.path.join('releases', 'roles.json')
-GENERIC = {'role': 'generic', 'tier': None, 'tools': None, 'areas': None, 'budget': None,
+GENERIC = {'role': 'generic', 'tier': None, 'tools': None, 'scripts': None, 'areas': None, 'budget': None,
            'outputs': ['a record on the ticket (queue.py record)'], 'escalation': 'the Project Manager, on the ticket\'s thread'}
+
+
+ALWAYS_SCRIPTS = ('queue.py', 'send.py', 'support_move.py')   # the gated tools every role may run
 
 
 def role_of(env):
@@ -63,9 +66,12 @@ def role_params(role, root=ROOT):
     if not role:
         return p
     try:
-        r = (json.load(open(os.path.join(root, ROLES_FILE), encoding='utf-8')).get('roles') or {}).get(role)
+        roles = json.load(open(os.path.join(root, ROLES_FILE), encoding='utf-8')).get('roles') or {}
     except (OSError, ValueError):
-        r = None
+        roles = {}
+    r = roles.get(role)
+    if r is None:   # the roster name is the key; the slugs of TeamRunner and DesignGate are its aliases (roles_gen.py)
+        r = next((v for v in roles.values() if isinstance(v, dict) and role in (v.get('aliases') or [])), None)
     if isinstance(r, dict):
         p.update({k: v for k, v in r.items() if k in p})
         p['role'] = role
@@ -243,6 +249,11 @@ def pre(event, env, root=ROOT):
         if rp['tools'] is not None and cmd not in rp['tools']:
             return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s). Next: do it through the role that owns it, or '
                        'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), rp['escalation']))
+        if rp['scripts'] is not None and cmd in ('python3', 'python') and len(tk) > 1 and not tk[1].startswith('-'):
+            sc = os.path.basename(tk[1])
+            if sc not in rp['scripts'] and sc not in ALWAYS_SCRIPTS:
+                return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s scripts (%s). Next: do it through the role that owns it, or '
+                           'escalate to %s; owner this session, now.' % (sc, rp['role'], ', '.join(sorted(rp['scripts'])), rp['escalation']))
         if cmd == 'git' and 'push' in tk:
             why = push_problem(tk, event.get('cwd') or root, c)
             if why:
