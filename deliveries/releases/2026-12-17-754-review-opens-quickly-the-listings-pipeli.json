@@ -1,0 +1,39 @@
+{
+    "id": 754,
+    "title": "Review opens quickly: the listings pipeline's pass runs in its job, not in the page's load",
+    "why": "#2157. Admin → Crawler → Review took ~40–60 s to open on live (live reads 50186616565, 50220919068), past the release check's 45 s, and withdrew #2110 r3 three times. On every load the page ran the listings pipeline's pass itself (AutoImport::advance: a JSON scan and sort over every staged row, 32,083 today). listings_tick already runs that same pass every 15 minutes. Review now wakes that job (it starts at once) instead of running the pass while it opens. Nothing else changes: the window, the counts and every card stay as they are. Only the 'merged on opening' line goes, since no pass runs in the load. New FAQ 0405.",
+    "proposals": "",
+    "zip": "crawler-review-2157.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/admin/crawler-review.php": {
+            "sha": "093013267033b3b629120cb98077784d03125233760a18b4533f86737582e4da",
+            "size": 56063,
+            "live_was": "cfe28e7357e69f4b3b04f0a10623f7bbc2eab1b4b4eec2be723a1f20e5b44f83"
+        },
+        "app/ui/faq/030-the-directory-get-local/0405-i-m-on-the-traversence-team-when-does-review-merge-the-obvio.md": {
+            "sha": "4cfc352d9baf369f3b4d0ea02894687061d98996577b37736909d4f10a410fd0",
+            "size": 685,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T04:03:06+00:00",
+            "by": 0,
+            "msg": "Uploaded crawler-review-2157.zip: 2 files."
+        }
+    ]
+}
