@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:17:26.658Z",
+ "at": "2026-12-18T01:18:46.028Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4857,7 +4857,7 @@
    "tier": 3,
    "build_brief": "Part 1 of 0182 builds 4/5 (site side). app/data/rules.json (new): the rules as [id, words, source, kinds] seeded from TaskCall::RULES, plus 'check' (the test that enforces it, or '' = ticket needed). app/lib/TaskCall.php: rules(kind) reads rules.json (falls back to RULES if missing/invalid), scoped by kind; briefFrom uses it for section 3; new ruleGaps() lists rules with no check. app/lib/ReleaseWatch.php::onLive: on the Live event also run the delivery verify and the release-live claim return (what checkout.py release-live does), recorded on the ticket; failure recorded, no retry loop (0182 2.4). Tests (apply session adds): tools/pm-task/test_rules_json.py (rules.json schema, every RULES id present) and a task-call-test.php case for scoped briefs. Follow-ups, own releases: (a) tools-only: tools/page-audit/rules_gen.py generating rules.json from CLAUDE.md+decisions, and send.py reading it; (b) Tier 4 reviews as batch jobs (TeamRunner/BatchRun); (c) build 7: retire session manager, open items to tickets (handoffs/session-manager.md). Q: mirror files checked: TaskCall.php, ReleaseWatch.php, PmCommand.php.",
    "done_when": "rules.json is generated in the repo from CLAUDE.md and the decisions and read by send.py (and scoped into each Task Brief); delivery verify, release-live and Tier 4 reviews run on events or as batch jobs; the session manager is retired with its open items as tickets (0182 build 4, 5, 7; Settled 6).",
-   "session": "PM task call (699-261218010510)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 699-261218010510 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11537,6 +11537,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2171,
+   "at_utc": "2026-12-18T01:18:19Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Staging (staging.trvgo.us) didn't answer from about 00:27 to 00:45 UTC on 2026-12-18",
+   "what": "Staging (staging.trvgo.us) didn't answer from about 00:27 to 00:45 UTC on 2026-12-18",
+   "was": "task",
+   "why": "Evidence: release #738's after look, run https://github.com/degraffics/traversence/actions/runs/50192463700 (from 00:27, cancelled at its 45 min limit). The guest's / and /faq.php timed out on staging at both widths, with net::ERR_CONNECTION_TIMED_OUT at https://staging.trvgo.us/, and the staff sign-in TRV-0002 couldn't reach the site 3 of 3. The check counted 30 'could sign in before and can't af",
+   "source": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy), in Create new ticket, 2026-12-18 01:18 UTC · Create new ticket, draft #26",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "Staging (staging.trvgo.us) didn't answer from about 00:27 to 00:45 UTC on 2026-12-18: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now?",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2171 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11972,7 +12011,7 @@
    }
   ],
   "untyped": {
-   "count": 401,
+   "count": 399,
    "last_day": [
     {
      "record": 35040,
@@ -12124,10 +12163,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17333,
+   "agent": 17334,
    "escalation": 239,
    "substitution": 554,
-   "person": 2783,
+   "person": 2785,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12238,17 +12277,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 165,
+    "agent": 166,
     "escalation": 5,
     "substitution": 0,
-    "person": 90,
+    "person": 92,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 15,
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12315,7 +12354,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 912,
+    "person": 914,
     "governance": 19
    },
    {
@@ -13287,7 +13326,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13299,7 +13338,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 44,
+    "person": 46,
     "governance": 0
    },
    {
@@ -13546,7 +13585,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 177,
+  "planning": 178,
   "briefs_being_completed": 5,
   "building": 3,
   "implementation": 1,
