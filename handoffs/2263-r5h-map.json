@@ -14,10 +14,6 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/SupportRun.php:briefFor"
-  },
-  {
-   "kind": "library",
    "name": "app/lib/TaskCall.php:briefRules"
   },
   {
@@ -27,6 +23,10 @@
   {
    "kind": "file",
    "name": "app/data/support-queue-playbooks.json"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:briefFrom"
   }
  ],
  "data": [
@@ -44,13 +44,14 @@
   }
  ],
  "reuse": [
-  "app/lib/TaskCall.php:briefRules",
   "app/lib/SupportIntake.php:tasksFor",
+  "app/lib/SupportQueue.php:ticket",
   "app/lib/SupportRun.php:toSession",
-  "app/lib/SupportQueue.php:ticket"
+  "app/lib/TaskCall.php:briefFrom",
+  "app/lib/TaskCall.php:briefRules"
  ],
  "new": [
-  "app/lib/SupportRun.php:briefFor"
+  "app/lib/TaskCall.php:briefSupport"
  ],
  "r3_search": {
   "searched": [
@@ -62,13 +63,13 @@
    "TaskCall::briefRules($kind) returns the rules for a kind from rules.json (the '*' rules apply to every kind): reusable as it is for section 3.",
    "SupportIntake::tasksFor reads each category's steps (id, action, owner, inputs, tool, output.fields, time {C,U,D,R}, on_no_go) from the playbook file: reusable to find the step."
   ],
-  "decision": "Reuse briefRules and the 0182 \u00a72.2 format (header, sections 1 The ticket, 2 Scope, 3 Rules, then the step's contract); build the support sections in a new SupportRun::briefFor from the playbook step. No change to TaskCall (a Work-queue builder), no prose directive."
+  "decision": "Extend in place (Senior CEO, R3): TaskCall::briefFrom takes a support ticket and its playbook step as a new branch (briefSupport, the one helper it calls for the support sections), keeping the fixed 0182 \u00a72.2 format and briefRules; SupportRun::toSession calls it. No second brief builder, no SupportRun::briefFor, no prose directive."
  },
  "gaps": [
   {
    "name": "TaskCall::briefFrom is Work-queue only",
    "what": "It takes a Work ticket row and KINDS; a support task has neither.",
-   "suggest": "SupportRun::briefFor builds the same fixed format from the support ticket and its playbook step, calling TaskCall::briefRules; a Suggest a change to 0182 \u00a72.2 to name the support brief as the same format."
+   "suggest": "Extended in place: a support ticket plus its playbook step in the same fixed format; a Suggest a change to 0182 \u00a72.2 to name it."
   }
  ],
  "done_when": [
