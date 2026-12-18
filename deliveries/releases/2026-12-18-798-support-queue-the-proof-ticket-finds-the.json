@@ -1,0 +1,34 @@
+{
+    "id": 798,
+    "title": "Support queue: the proof ticket finds the test member (check+member@) and says so when it can't",
+    "why": "Support queue step 5, r5b (#2263; the Senior CEO's No-go on r5's proof, ~18:38 UTC: the clock ran every 5 minutes since 18:05 and the list showed no proof ticket). Cause, from the code: SupportQueue::proof() looked up a user with email check@traversence.com, the shared mailbox; the site's test members are check+member@traversence.com (TestAccounts.php l.131), so it found none and returned without a word. r5's test fixture inserted a user at check@, so it passed. Fix: it looks up check+member@traversence.com, and when the member is missing or suspended it writes one Control log line (proc 'support proof') naming the next step (with the URL), once, and the clock's output says 'no proof: …'. Nothing else changes.",
+    "proposals": "",
+    "zip": "support-step5-r5b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportQueue.php": {
+            "sha": "496382bc81b31c19bb00da84a34e5f6047eaf0f7cfe3f5167a2f7c3ee4ebf40a",
+            "size": 90522,
+            "live_was": "85d5960747da0551d304b246d0940dbc8b982b38a6e09ec15304cda9437da2f7"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T18:41:00+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5b.zip: 1 files."
+        }
+    ]
+}
