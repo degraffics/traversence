@@ -21,6 +21,7 @@ import checkout  # noqa: E402
 import rules_gen  # noqa: E402
 import package_gate  # noqa: E402
 import map_check  # noqa: E402
+import rules_check  # noqa: E402
 import ticket as ticket_rule  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -159,7 +160,10 @@ def map_problems(plan, files, zpath, mirror):
     if not f.startswith(DOCS + os.sep) or not os.path.isfile(f):
         return ['release.json\'s "map" is %s, which isn\'t a file in this working tree (handoffs/<ticket>-map.json)' % named]
     go, res = map_check.check(f, mirror, zpath, DOCS)
-    return [] if go else ['the integration map %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in res if not ok)[:900]]
+    if not go:
+        return ['the integration map %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in res if not ok)[:900]]
+    rgo, rres, _gaps = rules_check.check(f, zpath, DOCS)   # the rules registry (#2276): every rule that applies to this map's kinds of change
+    return [] if rgo else ['the rules check on %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in rres if not ok)[:900]]
 
 
 def tree_tests(docs):

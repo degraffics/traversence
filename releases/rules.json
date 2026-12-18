@@ -1,0 +1,1020 @@
+{
+ "_about": "The rules registry (queue ticket #2276; Jason 2026-12-18). Every build-governing rule: id, source (file, section, exact quote), applies_to (change kinds), enforcement: {code:[check names in tools/page-audit/check-tools.json \"checks\"]} and/or {cite:{field,quote}}, or \"memory\" (a gap). rules_check.py reads it; test_rules.py keeps each quote in its source file and each CLAUDE.md rule in here. harm_rank orders the gaps (1 = worst: what failed today first, then privacy, money and data harm). decisions_no_rule {decisions/<file>.md: reason} records a decision read and found to hold no build rule; rules_drift.py refuses a changed decision that has neither a rule here nor an entry there.",
+ "kinds": [
+  "admin_section",
+  "public_page",
+  "endpoint",
+  "migration",
+  "data_fix",
+  "email",
+  "worker",
+  "content"
+ ],
+ "placement": {
+  "source": "decisions/0109-admin-engine.md (modules) and master-aos.md §8; manifests.php keys",
+  "workspaces": {
+   "1": [
+    "dashboard"
+   ],
+   "2": [
+    "dashboard",
+    "pulse"
+   ],
+   "3": [
+    "local"
+   ],
+   "4": [
+    "explore"
+   ],
+   "5": [
+    "market"
+   ],
+   "6": [
+    "social"
+   ],
+   "7": [
+    "growth"
+   ],
+   "8": [
+    "concierge"
+   ],
+   "9": [
+    "backoffice"
+   ],
+   "10": [
+    "insights"
+   ],
+   "11": [
+    "config"
+   ]
+  },
+  "note": "AOS §8 has 11 workspaces; 0109 (2026-11-12) merged Pulse (workspace 2) into the dashboard module, so 2 maps to dashboard (its Pulse sections) or the pulse module (tools and API).",
+  "menus": [
+   "compass",
+   "tools",
+   "none"
+  ]
+ },
+ "rules": [
+  {
+   "id": "R0",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R0",
+    "quote": "Agents support the platform (Jason, 2026-12-02; 0180's top):"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Agents support the platform; no check reads whether a session did what the code should.",
+   "harm_rank": 32
+  },
+  {
+   "id": "R1",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R1",
+    "quote": "Pushing from a cloud session:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "The proxy refuses an unauthorised push; nothing checks the session recorded its options.",
+   "harm_rank": 33
+  },
+  {
+   "id": "R2",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R2",
+    "quote": "One copy: all work ends up in `main` (Jason, 2026-11-01): every session:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Whether work reached main is checked by hand (git merge-base).",
+   "harm_rank": 8
+  },
+  {
+   "id": "R3",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R3",
+    "quote": "Build on what's there (Jason, 2026-11-10): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "email",
+    "worker"
+   ],
+   "enforcement": {
+    "code": [
+     "zip_drops",
+     "package_gate"
+    ]
+   },
+   "note": "The zip check refuses dropped functions, constants and FAQ questions; package_gate refuses a removal with no prior_ruling."
+  },
+  {
+   "id": "R3a",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R3a",
+    "quote": "Stages (Jason, 2026-12-02; converted 2026-12-18, 0184 §3):"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "ticket_gate"
+    ]
+   },
+   "note": "Stage go/no-go is code on the queue (ticket.py, queue.py); planning cites are not read."
+  },
+  {
+   "id": "R4",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R4",
+    "quote": "Work silently (Jason, 2026-11-27): every session:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Chat silence is not measured.",
+   "harm_rank": 34
+  },
+  {
+   "id": "R5",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R5",
+    "quote": "Launch first: no checklist item, no build (Jason, 2026-11-27, 2026-12-03; 0181 §2 and its note of 2026-12-03): every session, until the Launch Checklist is complete:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "No code reads a ticket for the checklist item it ticks.",
+   "harm_rank": 9
+  },
+  {
+   "id": "R6",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R6",
+    "quote": "The session manager (Jason, 2026-11-13; handoff points and what the system learned 2026-12-03): every session:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "The session manager is a session, not a check.",
+   "harm_rank": 35
+  },
+  {
+   "id": "R7",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R7",
+    "quote": "End to end, verified, before anything ships (Jason, 2026-11-21): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint"
+   ],
+   "enforcement": {
+    "code": [
+     "integration_map",
+     "signed_in_live",
+     "phone_390"
+    ]
+   },
+   "note": "Boundaries and state are not judged; the map, a signed-in live read and a 390 check are required."
+  },
+  {
+   "id": "R8",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R8",
+    "quote": "Build sessions follow the playbook (Jason, 2026-11-18): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "The playbook is read by sessions; no check reads that it was.",
+   "harm_rank": 29
+  },
+  {
+   "id": "R9",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R9",
+    "quote": "Keep this file lean:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "File leanness is not measured.",
+   "harm_rank": 36
+  },
+  {
+   "id": "R10",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R10",
+    "quote": "The 3-way sync: server ⇄ OneDrive, recorded in GitHub (Jason, 2026-10-28): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "email",
+    "worker"
+   ],
+   "enforcement": {
+    "code": [
+     "package_gate",
+     "claims"
+    ]
+   },
+   "note": "Stale base and claim before writing are code; byte-for-byte differ is send.py."
+  },
+  {
+   "id": "R11",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R11",
+    "quote": "Files used once, and the archive (Jason, 2026-10-28): every build:"
+   },
+   "applies_to": [
+    "migration",
+    "data_fix"
+   ],
+   "enforcement": "memory",
+   "note": "package_gate lints runtime reads of app/migrations/ only; migration safety and data_reason are not read here.",
+   "harm_rank": 5
+  },
+  {
+   "id": "R12",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R12",
+    "quote": "The crawler, research and guides: decisions/0164 rules: every build:"
+   },
+   "applies_to": [
+    "worker",
+    "content",
+    "data_fix"
+   ],
+   "enforcement": "memory",
+   "note": "No check reads a crawler change against decisions/0164.",
+   "harm_rank": 11
+  },
+  {
+   "id": "R13",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R13",
+    "quote": "Folders: website/, app/, trvgo/ (decisions/0069, 0094):"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "email",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "Folder placement is not checked at the door.",
+   "harm_rank": 16
+  },
+  {
+   "id": "R14",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R14",
+    "quote": "The admin (decisions/0109): every build:"
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": {
+    "code": [
+     "manifest_only",
+     "placement"
+    ]
+   },
+   "note": "The map must name a manifest step that exists in app/admin/manifests.php; its module must match the AOS workspace."
+  },
+  {
+   "id": "R15",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R15",
+    "quote": "Record pages: the command strip (decisions/0129): every admin record page:"
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": "memory",
+   "note": "design-rules.mjs measures folds on rendered pages after release; tv_command_strip() use is not checked.",
+   "harm_rank": 14
+  },
+  {
+   "id": "R16",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R16",
+    "quote": "Keep the FAQ current (decisions/0057): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page"
+   ],
+   "enforcement": "memory",
+   "note": "No check reads that FAQ entries were added or updated.",
+   "harm_rank": 13
+  },
+  {
+   "id": "R17",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R17",
+    "quote": "Phone layout and visual standard (decisions/0058 §11): every page:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page"
+   ],
+   "enforcement": {
+    "code": [
+     "phone_390",
+     "brand_design"
+    ]
+   },
+   "note": "The map must name a 390 check; page-check.mjs and design-rules.mjs read scroll, edges and emoji on rendered pages."
+  },
+  {
+   "id": "R18",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R18",
+    "quote": "Content pages (decisions/0058 §20, §21): every build:"
+   },
+   "applies_to": [
+    "public_page"
+   ],
+   "enforcement": "memory",
+   "note": "Content-page anatomy is not checked.",
+   "harm_rank": 27
+  },
+  {
+   "id": "R19",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R19",
+    "quote": "Standing OKs: never asked again (Jason, 2026-11-25): every session:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Standing OKs are a permission list, not a build check.",
+   "harm_rank": 31
+  },
+  {
+   "id": "R20",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R20",
+    "quote": "Asking Jason (Jason, 2026-11-18; routed through the CEO, 2026-11-27): every session:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Asking Jason goes through the CEO session; the ADR check before a question is a session step.",
+   "harm_rank": 10
+  },
+  {
+   "id": "R21",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R21",
+    "quote": "A link for every place Jason acts (Jason, 2026-11-16): every reply:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Links for Jason are not checked.",
+   "harm_rank": 30
+  },
+  {
+   "id": "R22",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R22",
+    "quote": "Pulse (Jason, 2026-11-01): every build:"
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": "memory",
+   "note": "Pulse buttons are not checked.",
+   "harm_rank": 25
+  },
+  {
+   "id": "R23",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R23",
+    "quote": "Every action is a task: see it, do it, confirmed, next (Jason, 2026-11-23): every page:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page"
+   ],
+   "enforcement": "memory",
+   "note": "Task-line actions and Undo rules are not checked.",
+   "harm_rank": 15
+  },
+  {
+   "id": "R24",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R24",
+    "quote": "No browser dialogs; one look for notices (`js/tv-ask.js`): every page:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint"
+   ],
+   "enforcement": {
+    "code": [
+     "no_dialogs"
+    ]
+   },
+   "note": "alert(), confirm() and prompt() in the files a zip changes are refused; page-check.mjs also reads rendered pages."
+  },
+  {
+   "id": "R25",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R25",
+    "quote": "Words and lists (decisions/0144, Jason, 2026-11-04): every form:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page"
+   ],
+   "enforcement": "memory",
+   "note": "data-spell is not checked.",
+   "harm_rank": 26
+  },
+  {
+   "id": "R26",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R26",
+    "quote": "Never a dead end (Jason, 2026-11-09): every page:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "email"
+   ],
+   "enforcement": "memory",
+   "note": "Dead-end flows are not checked.",
+   "harm_rank": 19
+  },
+  {
+   "id": "R27",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R27",
+    "quote": "Times where they happened (Jason, 2026-11-10): every page that shows a time:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "email"
+   ],
+   "enforcement": "memory",
+   "note": "Time-zone display is not checked.",
+   "harm_rank": 20
+  },
+  {
+   "id": "R28",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R28",
+    "quote": "Places in search (Jason, 2026-11-10): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Search places are not checked.",
+   "harm_rank": 21
+  },
+  {
+   "id": "R29",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R29",
+    "quote": "No test moves real money (Jason, 2026-11-10): every build:"
+   },
+   "applies_to": [
+    "endpoint",
+    "migration",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "QuickBooksPay::guardReal() use is not checked.",
+   "harm_rank": 4
+  },
+  {
+   "id": "R30",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R30",
+    "quote": "Password boxes (`js/tv-password.js`, Jason, 2026-10-16): every page:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page"
+   ],
+   "enforcement": "memory",
+   "note": "Password-box script use is not checked.",
+   "harm_rank": 22
+  },
+  {
+   "id": "R31",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R31",
+    "quote": "One uploader (decisions/0127): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint"
+   ],
+   "enforcement": "memory",
+   "note": "Upload path is not checked.",
+   "harm_rank": 23
+  },
+  {
+   "id": "R32",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R32",
+    "quote": "Links past Bluehost's ModSecurity: every request:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint"
+   ],
+   "enforcement": "memory",
+   "note": "ModSecurity wrapping is not checked.",
+   "harm_rank": 24
+  },
+  {
+   "id": "R33",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R33",
+    "quote": "Tribal nations' land (decisions/0066): every build:"
+   },
+   "applies_to": [
+    "public_page",
+    "endpoint",
+    "data_fix",
+    "content",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "Landmarks::visibleSql() use is not checked (decisions/0066).",
+   "harm_rank": 3
+  },
+  {
+   "id": "R34",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R34",
+    "quote": "Migrations for Bluehost's MySQL: every build:"
+   },
+   "applies_to": [
+    "migration"
+   ],
+   "enforcement": "memory",
+   "note": "Bluehost migration syntax is not linted.",
+   "harm_rank": 6
+  },
+  {
+   "id": "R35",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R35",
+    "quote": "cPanel through its API (`app/lib/CPanel.php`, Jason, 2026-10-28): every build:"
+   },
+   "applies_to": [
+    "endpoint",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "cPanel boundary is enforced in AccountBoundary on the server, not at the door.",
+   "harm_rank": 7
+  },
+  {
+   "id": "R36",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R36",
+    "quote": "No income, no expense (Jason, 2026-11-03): every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": "memory",
+   "note": "Spend is capped by the AI cap in code on the site; no build check.",
+   "harm_rank": 28
+  },
+  {
+   "id": "R37",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R37",
+    "quote": "The live server's PHP version: every build:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "email",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "PHP 8.0 syntax is not linted at the door.",
+   "harm_rank": 17
+  },
+  {
+   "id": "R38",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R38",
+    "quote": "Instant inside, fast and polite outside (Jason, 2026-12-03): every build:"
+   },
+   "applies_to": [
+    "endpoint",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "Event-driven versus polling is not checked.",
+   "harm_rank": 18
+  },
+  {
+   "id": "Q-LANE",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "The support queue is the only lane",
+    "quote": "Nothing is built, batched or sent without its ticket"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "ticket_gate"
+    ]
+   },
+   "note": "send.py refuses a send with no ticket (test_send_ticket.py)."
+  },
+  {
+   "id": "AOS-8",
+   "source": {
+    "file": "master-aos.md",
+    "section": "§8 Comprehensive Workspaces",
+    "quote": "Real-time operational task queues, urgent platform alerts, adaptive navigation shortcuts, and manual order processing terminals."
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": {
+    "code": [
+     "placement"
+    ],
+    "cite": {
+     "field": "placement",
+     "quote": "the workspace line of master-aos.md §8 this section belongs to"
+    }
+   },
+   "note": "The Support queue sat in Back-Office although workspace 1 (Dashboard) is the home of task queues; the plan now cites a §8 line and its module must be that workspace's."
+  },
+  {
+   "id": "AOS-9A",
+   "source": {
+    "file": "master-aos.md",
+    "section": "§9A department table (Service)",
+    "quote": "the support queue, SLAs and Tier-1/2/3 support"
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": "memory",
+   "note": "Department-to-workspace homes are read by the planner; the placement check ties module to the cited §8 workspace only.",
+   "harm_rank": 1
+  },
+  {
+   "id": "D0109",
+   "source": {
+    "file": "decisions/0109-admin-engine.md",
+    "section": "Modules",
+    "quote": "the 11 workspaces of the Master AOS §8"
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": {
+    "code": [
+     "placement"
+    ]
+   },
+   "note": "The module-to-workspace table in rules.json comes from here and from manifests.php."
+  },
+  {
+   "id": "D0109-manifests",
+   "source": {
+    "file": "decisions/0109-admin-engine.md",
+    "section": "Note 2026-11-12",
+    "quote": "No admin page outside the manifests"
+   },
+   "applies_to": [
+    "admin_section"
+   ],
+   "enforcement": {
+    "code": [
+     "manifest_only"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "D0114",
+   "source": {
+    "file": "decisions/0114-navigation-where-and-what.md",
+    "section": "The rule",
+    "quote": "Nothing is listed in both."
+   },
+   "applies_to": [
+    "public_page"
+   ],
+   "enforcement": {
+    "code": [
+     "placement"
+    ],
+    "cite": {
+     "field": "public_page.menu",
+     "quote": "one of the two menus 0114 defines: compass (where), tools (what) or none"
+    }
+   },
+   "note": "A public page names its 0114 menu."
+  },
+  {
+   "id": "PAGES",
+   "source": {
+    "file": "site-audit/pages.md",
+    "section": "Intro",
+    "quote": "A release that adds, moves or removes a page updates this file in the same release."
+   },
+   "applies_to": [
+    "public_page"
+   ],
+   "enforcement": {
+    "code": [
+     "placement"
+    ],
+    "cite": {
+     "field": "public_page.pages_entry",
+     "quote": "the page's row in site-audit/pages.md"
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "D0066",
+   "source": {
+    "file": "decisions/0066-public-data-funnel-and-organic-expansion.md",
+    "section": "Decision 3",
+    "quote": "A clear line between public and private data. This is the standard."
+   },
+   "applies_to": [
+    "public_page",
+    "endpoint",
+    "data_fix",
+    "content",
+    "worker"
+   ],
+   "enforcement": "memory",
+   "note": "Same as R33.",
+   "harm_rank": 2
+  },
+  {
+   "id": "D0164",
+   "source": {
+    "file": "decisions/0164-the-knowledge-engine-rule-book-phases-workflows-and-sources.md",
+    "section": "R2",
+    "quote": "Traversence curates the record; it doesn't control what people may know."
+   },
+   "applies_to": [
+    "worker",
+    "content",
+    "data_fix"
+   ],
+   "enforcement": "memory",
+   "note": "The crawler rule book; no check.",
+   "harm_rank": 12
+  },
+  {
+   "id": "D0184-3-map",
+   "source": {
+    "file": "decisions/0184-the-support-queue.md",
+    "section": "§3 note 2026-12-18",
+    "quote": "Planning's Go requires an integration map"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint"
+   ],
+   "enforcement": {
+    "code": [
+     "integration_map"
+    ]
+   },
+   "note": "map_check.py; send.py refuses a send with no map."
+  },
+  {
+   "id": "D0184-3-signed-in",
+   "source": {
+    "file": "decisions/0184-the-support-queue.md",
+    "section": "§3 note 2026-12-18",
+    "quote": "no gate ever loaded the page signed in on live is not acceptable"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page"
+   ],
+   "enforcement": {
+    "code": [
+     "signed_in_live"
+    ]
+   },
+   "note": "The blank Support page, releases #789 to #791."
+  },
+  {
+   "id": "D0184-5",
+   "source": {
+    "file": "decisions/0184-the-support-queue.md",
+    "section": "§5",
+    "quote": "A result without evidence is never a Go."
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "playbook"
+    ]
+   },
+   "note": "playbook_check.py reads the playbooks; a session's own result is not read."
+  }
+ ],
+ "decisions_no_rule": {}
+}

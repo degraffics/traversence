@@ -2,7 +2,7 @@
 
 # Support queue: the action catalogue
 
-Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go/no-go output with evidence, and a failure rule (Jason, 2026-12-18; `claude-docs/support-queue-design.md` §2). Code runs each process to its method; agents are given access to these tools, and agent logic is deferred. Times are Critical / Urgent / Due / Routine. Only code changes a ticket's status (decisions/0184 §2). **Standard for every action (Jason, 2026-12-18):** Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. Each output below therefore includes its evidence.
+Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go/no-go output with evidence, and a failure rule (Jason, 2026-12-18; `claude-docs/support-queue-design.md` §2). Code runs each process to its method; agents are given access to these tools, and agent logic is deferred. Times are Critical / Urgent / Due / Routine. Only code changes a ticket's status (decisions/0184 §2). **Standard for every action (Jason, 2026-12-18):** Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. Each output below therefore includes its evidence. Each action's "On failure" lists every No-go, "couldn't check" and time-exceeded case with its next step, an owner (a 0180 role or code) and a time, from 0184 §2's allowances and 0183 §7's escalation; where the source doesn't settle the owner, it is the action's "Who runs it". **No dead ends (Jason, 2026-12-18 ~18:20 UTC):** every No-go, "couldn't check" and time-exceeded result names its next step, with an owner and a time: rework with the gap named, Pending with its sub-class, or escalate with the route. A result with no next step is refused by code (playbook_check, the gate tools). This is R26 (never a dead end) extended to process.
 
 ## Diagnose
 
@@ -26,7 +26,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: cause found and cited, category and area confirmed. No-go: cause not found, which escalates one tier with what was tried. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Not found in time: Escalated, badge tier +1, thread line with the reason; environment failure is 'couldn't check', not failed
+**On failure** (each case: next step, owner, time):
+- **When:** Cause not found, or Diagnosing time exceeded (15 min / 1 h / 4 h / 1 day). **Next step:** Code moves the ticket to Escalated, raises the badge one tier, and writes what was tried to the thread; the next tier's role (decision tree, Q2-Q3) takes it. **Owner:** code (status); the role at the next tier (0183 §7). **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
+- **When:** Can't be reproduced. **Next step:** Pending · Requester reply: the question is asked in the thread. **Owner:** the owner who picked the ticket up; code sends the reminders. **Time:** Reminder at 2 days, closed with a note at 7 (0184 §2).
+- **When:** Couldn't check (environment down). **Next step:** Code retries the pre-check; still down, it raises an alert that escalates this ticket and never opens a new one. **Owner:** code; then Who runs it (the source doesn't settle the owner). **Time:** Retry within the Diagnosing allowance; then the Escalated allowance.
 
 *Sources:* decisions/0183 §5, §7; ticket-blueprint Steps 2-3, 13; 0184 §1-§2
 
@@ -55,7 +58,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved, and the integration map complete. No-go: names the missing ruling, the undefined item, or a Done-when with no tool to run it on live. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** A question not set is recorded once in the thread and the ticket waits Pending · Requester reply or Other ticket; a clash on parts goes Pending · Other ticket (not a failure)
+**On failure** (each case: next step, owner, time):
+- **When:** A ruling or fact isn't set. **Next step:** One precise question is recorded in the thread; the ticket waits Pending · Requester reply for the role with authority at that tier (Tier V: a Decision Brief). **Owner:** the deciding PM asks; the role with authority at the tier answers (decision tree); Tier V via the CEO. **Time:** Reminder at 2 days, closed with a note at 7; the ticket escalates one tier on the Evaluating allowance (15 min / 1 h / 4 h / 1 day).
+- **When:** A Done-when is undefined, has no tool to run it on live, or the integration map is incomplete (No-go at Planning). **Next step:** Rework with the gap named in the thread; nothing enters Design. **Owner:** the deciding PM (Who runs it (the source doesn't settle the owner)). **Time:** Evaluating allowance: 15 min / 1 h / 4 h / 1 day; two failures in the stage escalate (0183 §7).
+- **When:** Parts clash with another ticket's claim. **Next step:** Pending · Other ticket, naming the holder; or the plan joins the holder's release. **Owner:** code (status); the deciding PM chooses to join. **Time:** The holder's own times; resumes by itself when the claim is returned (0184 §2).
 
 *Sources:* decisions/0183 §2, §6; 0180 tiers; ticket-blueprint Steps 2, 4, 5; design doc 'Checks move to the stage where they belong'; decisions/0184 §3 note of 2026-12-18 (~17:25 UTC)
 
@@ -81,7 +87,9 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer, or the design does not match the integration map (back to Planning). Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Round 3 unresolved: Escalated one tier; a Tier V question becomes a Decision Brief
+**On failure** (each case: next step, owner, time):
+- **When:** A reviewer returns changes. **Next step:** Rework: the changes are listed per reviewer in the thread and the designer revises. **Owner:** the designer (Who runs it (the source doesn't settle the owner)). **Time:** Review 15 min per round, 25 min to produce; up to 3 rounds.
+- **When:** Round 3 unresolved, or the design doesn't match the integration map. **Next step:** A map mismatch goes back to Planning with the gap named; otherwise Escalated one tier; a Tier V question becomes a Decision Brief. **Owner:** code (status); the PM, then the Tier IV executive for a high-risk territory; the CEO for Tier V. **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
 
 *Sources:* ticket-blueprint Step 5; decisions/0058; R7, R17, R33
 
@@ -109,7 +117,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: every test passes, render matches the mockup, evidence attached. No-go: failing test, mismatch with the mockup, or mismatch with the integration map named. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Rework in the same call; two failures in the stage escalate; short capacity is Delayed and resumes by itself (0183 §4.5)
+**On failure** (each case: next step, owner, time):
+- **When:** A test fails, the render doesn't match the mockup, or the build doesn't match the integration map. **Next step:** Rework in the same call, with the failing item named; two failures in the stage escalate. **Owner:** the builder (Who runs it (the source doesn't settle the owner)). **Time:** Build limit: 15 min / 30 min / 2 h / 8 h; Escalated allowance after two failures.
+- **When:** Capacity is short. **Next step:** Delayed (not a failure): the ticket keeps its status and resumes by itself on the event that frees capacity (0183 §4.5). **Owner:** code. **Time:** Measured norm, no seed (0183 §4.5).
+- **When:** Time exceeded or a runaway loop (guard rail). **Next step:** The guard rail pauses only the offender, records why, and opens a ticket for the cause; the ticket escalates. **Owner:** code; the offender's lane manager (0183 §5). **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
 
 *Sources:* decisions/0183 §2, §4.5, §6, §10; R6-R8, R10, R16
 
@@ -135,7 +146,9 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: accepted into releases/inbox/. No-go: a refusal naming the file or missing item; nothing reaches staging. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Fix at the cause and send again; never a workaround; two refusals in a stage escalate
+**On failure** (each case: next step, owner, time):
+- **When:** The code check at the door refuses the package. **Next step:** Fix at the cause and send again (never a workaround, R8); the refusal names the file or missing item. **Owner:** the builder who sent it (Who runs it (the source doesn't settle the owner)). **Time:** Within the Build limit; two refusals in the stage escalate (0183 §7).
+- **When:** Couldn't check (newest live copy can't be fetched). **Next step:** Code retries the fetch; still failing, an alert escalates this ticket. **Owner:** code; then Who runs it (the source doesn't settle the owner). **Time:** Retry at once; Escalated allowance.
 
 *Sources:* R10, R8; tools/page-audit/send.py; 0184 §3
 
@@ -160,7 +173,11 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: live and byte-checked. No-go: smoke check or byte check failed. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** A failed smoke check rolls back automatically and returns the ticket to Resolving with the reason; an environment failure is 'couldn't check'; after two withdrawals the PM splits, rescopes or closes
+**On failure** (each case: next step, owner, time):
+- **When:** The smoke check fails. **Next step:** Automatic rollback; the ticket returns to Resolving with the reason named. **Owner:** code (rollback); the builder reworks. **Time:** At once; then the Resolving allowance (45 min / 2 h / by due date / 1 day).
+- **When:** Couldn't check (environment down). **Next step:** Wait and retry; no connection, an alert that escalates this ticket (never a new one); Staging & Release Workers propose the next step. **Owner:** code; then Staging & Release Workers (blueprint, Release). **Time:** Within the Release limit 15 min / 30 min / 2 h / 8 h; then the Escalated allowance.
+- **When:** The byte check or sync fails. **Next step:** Roll back by the delivery log and escalate. **Owner:** code (rollback); the CTO's lane for releases (0183 note, item 7). **Time:** At once; Escalated allowance.
+- **When:** Two withdrawals. **Next step:** The PM splits, rescopes or closes the ticket. **Owner:** the deciding PM. **Time:** Escalated allowance.
 
 *Sources:* decisions/0159, 0165, 0179, 0183 §12-13; R10; design doc 'How the staging checks fail'
 
@@ -185,7 +202,11 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go (per item, with evidence): the ticket moves to Resolved once a Reply is delivered. No-go: names which item failed and why. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** No-go: back to Resolving with the gap; 'couldn't check': Escalated; roll back first if leaving it causes harm (money, data, privacy, nations' land, a broken page)
+**On failure** (each case: next step, owner, time):
+- **When:** A Done-when item is No-go. **Next step:** Back to Resolving with the failed item named in the thread. **Owner:** code (status); the owner of the failed task. **Time:** Resolving allowance: 45 min / 2 h / by due date / 1 day.
+- **When:** Couldn't check (environment, or a page can't be read). **Next step:** The page is re-read twice, then the ticket is Escalated (never passed unread); an alert escalates this ticket. **Owner:** code; then the escalation role (0183 §7). **Time:** Verifying allowance 5 min / 15 min / 1 h / 4 h; then the Escalated allowance.
+- **When:** Leaving the change live causes harm (money, data, privacy, nations' land, a broken page). **Next step:** Roll back first, then rework. **Owner:** code (rollback); the Tier IV executive for the territory. **Time:** At once; Escalated allowance.
+- **When:** Verifying time exceeded. **Next step:** Escalated one tier. **Owner:** code. **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
 
 *Sources:* ticket-blueprint Step 11; design doc 'Concept approved'; 0183 §2
 
@@ -209,7 +230,9 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go only once delivered (email and account inbox). No-go: a bounce or failure. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** A bounce escalates the ticket; a ticket can't reach Resolved without a delivered Reply; never a dead end (R26)
+**On failure** (each case: next step, owner, time):
+- **When:** The reply bounces or fails to deliver. **Next step:** No-go: the ticket can't reach Resolved; code tries the other path (account inbox, or email) and the ticket escalates. **Owner:** code; the Customer Service lane (Who runs it (the source doesn't settle the owner)). **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
+- **When:** A question to the requester goes unanswered. **Next step:** Pending · Requester reply: reminder, then closed with a note. **Owner:** code. **Time:** Reminder at 2 days, closed with a note at 7 (0184 §2).
 
 *Sources:* design doc 'Concept approved'; decisions/0167; R19, R26
 
@@ -235,7 +258,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: after-value read back equals the corrected value. No-go: mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Restore from the backup; a major data change goes to the CIO; escalate on two failures
+**On failure** (each case: next step, owner, time):
+- **When:** The read-back after the change doesn't equal the corrected value. **Next step:** Restore from the backup (Undo) and rework; money records never Undo: the CFO under 0178 (R23). **Owner:** code (restore); the owner reworks; the CFO for money. **Time:** At once; then the Resolving allowance.
+- **When:** A major data change or high-risk territory isn't yet reviewed. **Next step:** No change is made: the ticket is Escalated to the Tier IV executive (the CIO for data). **Owner:** code (status); the CIO. **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
+- **When:** Two failures in the stage. **Next step:** Escalated one tier (0183 §7). **Owner:** code. **Time:** Escalated allowance.
 
 *Sources:* R5, R11, R29, R33; decisions/0066, 0178, 0164
 
@@ -260,7 +286,9 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: new value read back live. No-go: unchanged or different. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Revert to the old value; escalate
+**On failure** (each case: next step, owner, time):
+- **When:** The read-back shows the setting unchanged or different. **Next step:** Revert to the old value (Undo, or Edit for entered values) and rework. **Owner:** code (revert); the owner reworks (Who runs it (the source doesn't settle the owner)). **Time:** At once; then the Resolving allowance.
+- **When:** A new setting outside an approved plan, or in a high-risk territory, isn't confirmed. **Next step:** No change is made: the ticket goes to the Tier IV executive for confirmation (R3a); Tier V via the CEO. **Owner:** code (status); the Tier IV executive. **Time:** Escalated allowance.
 
 *Sources:* R3, R3a, R14, R23; decisions/0109
 
@@ -285,7 +313,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: 'Escalation done: ...' recorded and the ticket returned to where it was. No-go: time passes and the tier rises again. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Tier V goes to the CEO, then a Decision Brief; never to Jason below Tier V
+**On failure** (each case: next step, owner, time):
+- **When:** No 'Escalation done: ...' within the time. **Next step:** The ticket rises another tier and the thread records why. **Owner:** code. **Time:** Escalated allowance per tier: 30 min / 2 h / 1 day / 1 day.
+- **When:** Nothing cited settles the route (decision tree, Q5). **Next step:** It goes to Tier V: the CEO answers within its authority or sends a Decision Brief. **Owner:** the CEO. **Time:** Escalated allowance.
+- **When:** A Tier V question is unanswered. **Next step:** Pending · Requester reply (Jason); never auto-approved. **Owner:** code sends the reminders. **Time:** Reminder at 2 days, closed with a note at 7 (0184 §2).
 
 *Sources:* decisions/0183 §7; ticket-blueprint Steps 2, 12; R20
 
@@ -312,7 +343,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: the brief passes the four-part check and is delivered. No-go: a missing part, refused by code. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Reworded and resent; an unanswered brief leaves the ticket Pending · Requester reply (Jason), never auto-approved
+**On failure** (each case: next step, owner, time):
+- **When:** Code refuses the brief (a part of the four is missing). **Next step:** The Executive Translator rewrites it and sends again; nothing reaches Jason incomplete. **Owner:** the Executive Translator & Briefing Lead. **Time:** Before sending; the ticket's Escalated allowance.
+- **When:** The brief is unanswered. **Next step:** Pending · Requester reply (Jason); never auto-approved. **Owner:** code sends the reminders. **Time:** Reminder at 2 days, closed with a note at 7 (0184 §2).
+- **When:** The email doesn't deliver. **Next step:** The brief is resent once with its full link; a second failure is escalated to the CEO. **Owner:** code; then the CEO. **Time:** Escalated allowance.
 
 *Sources:* R20, R21; decisions/0180, 0183 §1.1; design doc 'Concept approved'
 
@@ -339,7 +373,10 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: the part's state changed and the claims view shows it. No-go: a guard refused, naming it. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Refused control leaves the claim as it was and says why; claims return at live plus the byte check, and on cancel, escalation past the plan or close
+**On failure** (each case: next step, owner, time):
+- **When:** A guard refuses the control (e.g. the part is mid-build). **Next step:** The claim stays as it was and the refusal names the guard; pause the build task first, then use the control. **Owner:** the control's user: the ticket's owner or the PM (Who runs it (the source doesn't settle the owner)). **Time:** At once; then the Resolving allowance.
+- **When:** A part is taken, or the undo window has passed. **Next step:** Add part joins the holder's release, or the ticket goes Pending · Other ticket, naming the holder. **Owner:** code (status); the PM chooses to join. **Time:** The holder's own times (0184 §2).
+- **When:** A claim is held past its stage's time allowed. **Next step:** The ticket escalates one tier; Extend needs a reason and escalates one tier (0183 §6). **Owner:** code; the PM. **Time:** Escalated allowance: 30 min / 2 h / 1 day / 1 day.
 
 *Sources:* decisions/0183 §6; design doc 'File claims'; tools/page-audit/checkout.py
 
@@ -364,6 +401,9 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Go/no-go output:** Go: live, logged, byte-checked and recorded. No-go: a refusal or a byte mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
-**On failure:** Roll back by the delivery log; escalate to the CTO
+**On failure** (each case: next step, owner, time):
+- **When:** The code check refuses the files. **Next step:** Fix the cause and send again; the same refusals apply (R10). **Owner:** Jason, or a session on his recorded direction (Who runs it (the source doesn't settle the owner)). **Time:** At once; within the Resolving allowance.
+- **When:** The byte check fails after the upload. **Next step:** Roll back by the delivery log and escalate. **Owner:** code (rollback); the CTO's lane for releases (0183 note, item 7). **Time:** At once; Escalated allowance.
+- **When:** Staging was down or 'couldn't check' (the reason for the upload). **Next step:** A linked ticket is opened to fix what forced the bypass; this ticket goes to Verifying afterwards. **Owner:** code opens the linked ticket; the owner of the linked ticket is the PM's choice. **Time:** The linked ticket's own times (0184 §2).
 
 *Sources:* R10, R2; 0184 §6; design doc 'Hand uploads'

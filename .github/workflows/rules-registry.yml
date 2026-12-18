@@ -1,0 +1,20 @@
+# The rules registry can't drift (queue ticket #2276 part 4; Jason, 2026-12-18): a PR that changes a decision or CLAUDE.md must leave
+# releases/rules.json whole (every CLAUDE.md rule has its entry, every quote is in its source) and give a changed decision its rules
+# (or a "decisions_no_rule" reason). Reads this repo only; changes nothing.
+name: Rules registry
+on:
+  pull_request:
+    paths: ['decisions/**', 'CLAUDE.md', 'master-aos.md', 'releases/rules.json', 'site-audit/pages.md', 'tools/page-audit/rules_*.py', 'tools/rules-tests/**']
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The registry and the files this PR changes
+        run: python3 tools/page-audit/rules_drift.py --base origin/${{ github.base_ref }}
+      - name: The registry's tests
+        run: pip install pytest -q && python3 -m pytest -q tools/rules-tests

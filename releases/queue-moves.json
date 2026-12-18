@@ -1,72 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50279546723)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50279546723.json",
-    "sha1": "3bf473ce70a62a850a0ee7bfd391b2fb24fddafc"
-   },
-   "n": 20056,
-   "at": "2026-12-18T10:52:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50279546723)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50279546723 sent to the site as triage-2035-50279546723: 2 tickets: 0 do, 1 merge, 1 close, 0 done, 0 tier5; the executives agreed with 2 of 2 spot-checked; cost $0.22 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50279546723",
-    "role": ""
-   },
-   "n": 20057,
-   "at": "2026-12-18T10:52:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50279546723)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50279546723 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50279546723",
-    "role": ""
-   },
-   "n": 20058,
-   "at": "2026-12-18T10:53:37Z"
-  },
-  {
-   "session": "PM task call (741-261218104324)",
-   "id": 741,
-   "record": {
-    "kind": "start",
-    "body": "Verify #741 after Live (release #780).",
-    "role": "PM task call"
-   },
-   "n": 20059,
-   "at": "2026-12-18T10:53:54Z"
-  },
-  {
-   "session": "PM task call (741-261218104324)",
-   "id": 741,
-   "record": {
-    "kind": "result",
-    "body": "Release #780 live 2026-12-18 10:41Z, byte-checked (live-read/ticket.json). Mirror has PmAsk.php, api.php qask action, admin-control.js ask handler, control-console.php and TaskThread.php ask box. tools/pm-ask-tests/pm_ask_db.php on the mirror's files against the test DB: 16 checks, 0 failed (overnight and why-is-#X-stuck answered from records; direction recorded as a decision on the ticket; refusals work). Not shown on the live page: /admin/config/work-queue landed on /admin/config/control in the read (dw-admin-config-work-queue-1280.txt has no ask box), and a typed question wasn't asked there (needs a POST); the 'within seconds' timing on live is not shown.",
-    "role": "PM task call"
-   },
-   "n": 20060,
-   "at": "2026-12-18T10:53:56Z"
-  },
-  {
-   "session": "PM task call (741-261218104324)",
-   "id": 741,
-   "record": {
-    "kind": "end",
-    "body": "Verified from the mirror and the test DB; live box not seen.",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 20061,
-   "at": "2026-12-18T10:53:58Z"
-  },
-  {
    "session": "Project Manager (pm-run 50280320137)",
    "id": 2035,
    "record": {
@@ -4277,7 +4211,78 @@
    },
    "n": 20455,
    "at": "2026-12-18T18:03:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
+   "id": 2263,
+   "record": {
+    "kind": "start",
+    "body": "r5a, the intake door: SupportIntake::receive, releases/support-intake-map.json, source work_queue. The mapping table and the 12 ids go to the Senior CEO before anything runs on live.",
+    "role": "Builder (r5a)"
+   },
+   "n": 20456,
+   "at": "2026-12-18T18:09:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Rules enforced by code, for every session, agent and gate: (1) releases/rules.json, a registry of every build-governing rule (CLAUDE.md R-rules, Master AOS sections, decisions), each with id, source file + section + quote, applies_to (kinds of change: admin page, public page, endpoint, migration, data fix, email, worker, content), and enforcement: a named code check, or a required cited field in t",
+    "why": "Jason, 2026-12-18 ~18:15 UTC: 'so if we have rules and ADR's but we dont follow them why have them?' and 'can we make this a tool for all to use. as set process coded to eliminate this problem once and for all.' Cases: the Support queue placed in Back-Office against Master AOS \u00a78 workspace 1; the blank page; R0.",
+    "source": "",
+    "goal": "Support queue",
+    "goal_words": "Support queue",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "rules_check.py refuses a map for an admin section with no AOS \u00a78 citation (test) and one whose module doesn't match the citation; send.py runs it; a decision file change without rules.json entries is refused (test); the inventory is merged with every CLAUDE.md rule classified"
+   },
+   "n": 20457,
+   "at": "2026-12-18T18:12:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "r5a map sent to the Senior CEO for approval before anything runs on live: handoffs/2263-intake-map.md, releases/support-intake-map.json on branch claude/2263-r5a-intake. 12 tickets; 10 flagged needs mapping; test r5a.php 49/49. Waiting for the OK.",
+    "role": "Builder (r5a)"
+   },
+   "n": 20458,
+   "at": "2026-12-18T18:18:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-18 ~18:15 UTC (via the Senior CEO): 'Move to Dashboard': the support queue moves from Back-Office > Support to Dashboard as 'Support queue' (Master AOS \u00a78 workspace 1), next to Support inbox, /admin/dashboard/support[/<id>], old addresses redirect; through Design first (0184 \u00a73), screenshots at 1280 and 390 from the real manifests before building. Also: r5 proof not yet confirmable: clock's cron line is added by Scheduler::sync (hourly at most) after release #796 live 18:04 UTC.",
+    "role": "Builder (r5a)"
+   },
+   "n": 20459,
+   "at": "2026-12-18T18:18:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "r5a paused for answers: intake map approval and the Dashboard-move Design screenshots (handoffs/support-step5-r5a/). State and next steps: handoffs/support-step5-r5a.md on branch claude/2263-r5a-intake. Nothing sent or live.",
+    "role": "Builder (r5a)"
+   },
+   "n": 20460,
+   "at": "2026-12-18T18:21:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Prior Ruling Check (Senior CEO, Tier 4), 2026-12-18 ~18:25 UTC, on r5a's intake map (handoffs/2263-intake-map.md on claude/2263-r5a-intake) and the Dashboard move's design. Intake map: implements 0184 \u00a71 (fields and lists; 'a ticket can't enter without a category and an area'; category 'confirmed in Diagnosing') and \u00a72 (enters Incoming); R3 (old record kept). Its four points (flagged provisional values, build/change ticket -> Request, no tier -> I flagged, set (b) by asked_by) carry these out; no ADR amended, no new policy. Result: pass, approved at Tier 4, in the daily summary. Dashboard move: implements Master AOS \u00a78 workspace 1 and Jason's ruling 'Move to Dashboard'; design rendered from the real manifests; approved, with the priority badge colours to be fixed before release. Jason, 2026-12-18: 'if we follow the rules we dont have to entertain excuses.'",
+    "role": "ceo"
+   },
+   "n": 20461,
+   "at": "2026-12-18T18:21:56Z"
   }
  ],
- "last_n": 20455
+ "last_n": 20461
 }
