@@ -2,39 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50151031541)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50151031541 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 18238,
-   "at": "2026-12-17T20:32:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50151031541)",
-   "id": 618,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/QueueReview.php held by session_01CXLi5mBF3BsA79D9Z8Ua9X for #2030: its release queue-cleanup-2030-3.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18239,
-   "at": "2026-12-17T20:32:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50151031541)",
-   "id": 735,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/admin/control-console.php::tv_cb_wq_ev held by session_01CXLi5hMES5sTiuFfcG1SnL: its release wq-true-735-3.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18240,
-   "at": "2026-12-17T20:32:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50151031541)",
    "id": 612,
    "record": {
     "kind": "decision",
@@ -9191,7 +9158,18 @@
    },
    "n": 19094,
    "at": "2026-12-18T02:32:37Z"
+  },
+  {
+   "session": "PM task call (744-261218022229)",
+   "id": 744,
+   "record": {
+    "kind": "result",
+    "body": "FAIL. Seen: dispatcher live since release 491 (2026-12-10, byte-checked); one scheduler call on (live-read/verify-scheduler-1280.txt) running fast/routine/heavy with expiring locks, fastest-first ageing, crash recording, 2-strike breaker raising an alarm and a ticket (mirror app/lib/Dispatcher.php). Not true: (1) run budget, kill timers and STRIKES are hard-coded constants (Dispatcher::CLASSES, STRIKES), not Thresholds settings: the Thresholds page (dw-admin-config-thresholds-1280.txt) has only per-job alarm-class rows, no budget/timeout/strike setting; (2) old cron lines not all removed: '8 with no class keep their own line'; (3) jobs run past kill timers: queue_drain_tick 46s/45, staging_carry_tick 1151s/300, staging_night_tick 1801s/1800; 6-7 stopped per day for fast jobs; several not measured. Verifier live read passed (run 50209077171) for pages only.",
+    "role": "PM task call"
+   },
+   "n": 19095,
+   "at": "2026-12-18T02:32:55Z"
   }
  ],
- "last_n": 19092
+ "last_n": 19095
 }
