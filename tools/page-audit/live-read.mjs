@@ -28,6 +28,7 @@ const TABLE = String(process.env.TABLE || '').trim();
 const TICKET = /^\d{1,7}$/.test(String(process.env.TICKET || '').trim()) ? +process.env.TICKET : 0;   // verify: the call's ticket (its releases and sandbox checks)
 const Q = String(process.env.ORDER_ID || '').trim();   // for rows: the search, in the order/run field
 const OUT = process.env.OUT || 'live-read';
+const SUPPORT_LIST = '/admin/dashboard/support?sq_st=all';   // the queue's list, every status (its filter is sq_st; the default shows only open tickets)
 const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1,9}$/.test(ID) ? [`/admin/backoffice/orders/${ID}`] : null),
   // IR-0001 (the session manager, 2026-11-24: confirm on live data before building loads-reply.zip): the ledger's calls to the
   // load endpoint (their time and answer), the crawler run's page, and the alarms (W1's trip after Check and start again)
@@ -75,7 +76,7 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // support (ticket #2271, the blank Support page of releases #789-#791): the Support queue as the test Executive reads it, the list and one ticket
   // (the number in the order/run field; with none, the first ticket the list links to), at 1280 and 390, each page's HTML kept with its text and picture;
   // a page with next to no text is an error, never a pass (a blank page answers 200)
-  support: () => ['/admin/backoffice/support', ...(/^\d{1,9}$/.test(ID) ? [`/admin/backoffice/support/${ID}`] : [])],
+  support: () => [SUPPORT_LIST, ...(/^\d{1,9}$/.test(ID) ? [`/admin/dashboard/support/${ID}`] : [])],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
@@ -125,9 +126,10 @@ try {
       writeFileSync(`${OUT}/${name}.txt`, read.text);
       if (READ === 'support') {
         writeFileSync(`${OUT}/${name}.html`, await p.content());
-        if (!ID && path === '/admin/backoffice/support' && !paths.some((x) => x !== path)) {   // no ticket named: the first one the list links to
-          const first = (read.links || []).map((l) => l[1]).find((h) => /^\/admin\/backoffice\/support\/\d+/.test(h));
-          if (first) paths.push(first.replace(/[?#].*$/, ''));
+        if (!ID && path === SUPPORT_LIST && !paths.some((x) => x !== path)) {   // no ticket named: the newest one the list links to (all statuses, so a closed one counts; the queue moved to the Dashboard, #2263 r5a)
+          const ids = (read.links || []).map((l) => /^\/admin\/dashboard\/support\/(\d+)(?:[?#].*)?$/.exec(l[1])).filter(Boolean).map((m) => +m[1]);
+          const first = ids.length ? `/admin/dashboard/support/${Math.max(...ids)}` : '';
+          if (first) paths.push(first);
           else console.log('support: the list links to no ticket, so only the list is read');
         }
         if (read.text.trim().length < 150) fail(`${path} at ${w}px shows next to nothing (${read.text.trim().length} characters): a blank page, not a pass.`);

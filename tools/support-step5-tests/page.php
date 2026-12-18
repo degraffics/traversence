@@ -19,10 +19,10 @@ $mk = fn (array $o) => $S::open($pdo, $o + ['channel' => 'Staff', 'category' => 
 $shell = fn (string $body) => '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}.tv-bleed{margin:0}.wrap{max-width:1240px;margin:0 auto;padding:12px 16px}@media(max-width:767px){.wrap{padding:6px 3px}}</style></head><body><div class="wrap">' . $body . '</div></body></html>';
 
 // ---- the wiring ---------------------------------------------------------------------------------------------------------------------------
-$m = require $app . '/admin/manifests.php'; $sec = $m['backoffice']['sections']['support'] ?? null;
-$ok('manifest: Back-Office has the section "Support", live, drawn by tv_admin_mod_support', $sec && $sec['label'] === 'Support' && $sec['status'] === 'live' && $sec['widgets'] === [['html', 'tv_admin_mod_support']] && function_exists('tv_admin_mod_support'));
-$ok('manifest: the existing first Back-Office section is still Orders (the module still opens on it)', array_key_first($m['backoffice']['sections']) === 'orders');
-$ok('manifest: the area "backoffice/support" is one a ticket can name', in_array('backoffice/support', $S::areas(), true));
+$m = require $app . '/admin/manifests.php'; $sec = $m['dashboard']['sections']['support'] ?? null;
+$ok('manifest: the Dashboard has the section "Support queue", live, drawn by tv_admin_mod_support', $sec && $sec['label'] === 'Support queue' && $sec['status'] === 'live' && $sec['widgets'] === [['html', 'tv_admin_mod_support']] && function_exists('tv_admin_mod_support'));
+$ok('manifest: Back-Office no longer has a Support section and still opens on Orders', !isset($m['backoffice']['sections']['support']) && array_key_first($m['backoffice']['sections']) === 'orders');
+$ok('manifest: the area "dashboard/support" is one a ticket can name', in_array('dashboard/support', $S::areas(), true));
 $ok('sections.php requires the console', strpos((string) file_get_contents($app . '/admin/sections.php'), "support-console.php") !== false);
 
 // ---- empty --------------------------------------------------------------------------------------------------------------------------------
@@ -41,8 +41,9 @@ $ok('headers (r3): every one of the 8 has a filter funnel and a sort control (th
 $ok('headers (r3): the default order has no arrow; the Priority header says "Sorted Critical first, then the highest tier"', strpos($th[1], 'class="ar"') === false && strpos($th[1], 'title="Sorted Critical first, then the highest tier"') !== false);
 $exp = $page(['sq_sort' => 'badge', 'sq_dir' => 'desc']); preg_match('/<thead>(.*?)<\/thead>/s', $exp, $th2);
 $ok('headers (r3): a sort the person chose shows its arrow (▼ for reverse) and aria-sort', substr_count($th2[1], 'class="ar"') === 1 && strpos($th2[1], '▼') !== false && strpos($th2[1], 'aria-sort="descending"') !== false && strpos($th2[1], 'Sorted Critical first') === false);
-$ok('columns: the ticket number is a link to /admin/backoffice/support/<id>', strpos($h, 'href="/admin/backoffice/support/' . $c4 . '"') !== false);
+$ok('columns: the ticket number is a link to /admin/dashboard/support/<id>', strpos($h, 'href="/admin/dashboard/support/' . $c4 . '"') !== false);
 $ok('badge: Critical is a hexagon with the word and numeral ("Critical IV"), title "Critical, tier IV"', strpos($h, 'aria-label="Critical IV" title="Critical, tier IV"') !== false && strpos($h, 'M12 2l9 5v10l-9 5-9-5V7z') !== false && strpos($h, '<text x="12" y="15.5">IV</text>') !== false);
+$ok('badge: the fill of the lower priorities is a solid colour, never var(--sq-card) (the shell\'s --tv-card is a gradient, and an SVG fill can\'t take one: the icons drew black)', strpos($h, '.sq-b2 svg{fill:var(--tv-card-a,#F6F1E4)') !== false && strpos($h, 'fill:var(--sq-card)') === false);
 $ok('badge: Urgent diamond, Due rounded square, Routine circle', strpos($h, 'M12 2l10 10-10 10L2 12z') !== false && strpos($page(['sq_st' => 'all']), 'aria-label="Routine I"') !== false);
 $ok('escaping: markup in a subject or request is text', strpos($h, '<script>alert') === false && strpos($h, '&lt;script&gt;alert(1)') !== false && strpos($h, '<b>x</b>') === false);
 $ok('times: Date and Due carry data-tv-time and a datetime (R27)', substr_count($h, 'data-tv-time') >= 8 && preg_match('/<time datetime="\d{4}-\d\d-\d\dT[\d:]+Z" data-tv-time>/', $h) === 1);

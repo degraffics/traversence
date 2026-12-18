@@ -14,7 +14,7 @@ SupportQueue::reset();
 $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 300) : '') . "\n"; if (!$c) $fails++; };
 $ok('the site root is laid like the live mirror: no app/migrations folder', !is_dir($app . '/migrations'));
-$m = Modules::module('backoffice'); $ok('Back-Office has the Support section drawn by an html widget', isset($m['sections']['support']) && ($m['sections']['support']['widgets'][0][0] ?? '') === 'html');
+$m = Modules::module('dashboard'); $ok('the Dashboard has the Support queue section drawn by an html widget', isset($m['sections']['support']) && ($m['sections']['support']['widgets'][0][0] ?? '') === 'html');
 $_GET = [];
 $h = ''; $err = '';
 try { $h = tv_w_section($pdo, $m, 'support'); } catch (Throwable $x) { $err = $x->getMessage(); }

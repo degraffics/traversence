@@ -1,0 +1,70 @@
+{
+ "title": "Support queue: the intake door, the queue under Dashboard & Pulse, and a job's cron line at its release's Live event",
+ "ticket": "2263",
+ "more": "the Work queue's cutover, and removing SupportQueue::proof() once the Senior CEO confirms the proof ticket",
+ "why": "Support queue step 5, r5a (decisions/0184 §1, §7; integration map handoffs/2263-r5a-map.json; Tier 4 approvals on #2263, queue move 20461). (1) SupportIntake::receive(source, payload) is the one door: a written map (app/data/support-intake-map.json) says how each source's fields become a ticket's; a value no rule decides is never defaulted silently: the ticket enters at Incoming flagged 'needs mapping: <field>' with a task to confirm it and the raw record as its first thread line. The first source is the Work queue; the clock's script imports the 12 tickets the Founder asked for, once, now that the map names its approver. (2) The Support queue moved from Back-Office to Dashboard & Pulse (AOS 8, workspace 1): /admin/dashboard/support; the old address redirects. (3) The priority badges' icons drew black in the shell (its card token is a gradient, which an SVG fill can't take); they now use a solid fill. (4) support_tick is under Automation::JOBS so pausing automation pauses the clock. (5) R38: a release that touches Scheduler.php or app/scripts/ calls Scheduler::sync at its Live event, so a new job's cron line is made at once, not up to an hour later.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/admin/support-console.php",
+  "app/admin/support-ticket-console.php",
+  "app/admin/manifests.php",
+  "app/scripts/support_tick.php",
+  "app/data/support-intake-map.json",
+  "app/data/support-queue-playbooks.json",
+  "app/lib/ReleaseWatch.php",
+  "app/lib/SupportIntake.php",
+  "app/lib/Automation.php",
+  "app/lib/SupportQueue.php",
+  "website/admin/router.php",
+  "website/admin/support-ticket.php",
+  "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+  "app/ui/faq/180-work-queue/0030-support-queue-where-and-intake.md"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5a.php",
+  "tools/support-step5-tests/r5.php",
+  "tools/support-step5-tests/r4b.php",
+  "tools/support-step5-tests/r4b.mjs",
+  "tools/support-step5-tests/r4a.php",
+  "tools/support-step5-tests/r4a.mjs",
+  "tools/support-step5-tests/route.php",
+  "tools/support-step5-tests/engine.php",
+  "tools/support-step5-tests/api.php",
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/page.mjs",
+  "tools/support-step5-tests/ticket.php",
+  "tools/support-step5-tests/ticket.mjs",
+  "tools/support-step5-tests/related.php",
+  "tools/support-step5-tests/related.mjs",
+  "tools/release-watch-tests/watch.php"
+ ],
+ "evidence": "Built on a mirror-only tree (live mirror Sync 18:05 UTC + this zip, no app/migrations), MariaDB: r5a.php 61/61 (the map validates against 0184's lists and the manifests; the 12 Work tickets land at Incoming, 10 flagged; a second run adds nothing; nothing runs until the map names its approver; support_tick under Automation::JOBS); page 36 + page.mjs 32, ticket 27 + ticket.mjs 38, related 34 + 51, r4a 33 + 58, r4b 39 + 48, r5 45, api 49, engine 71, route 8 + 4, all on the new /admin/dashboard/support paths; the badge fill is checked in page and ticket; release-watch watch.php: the 7 new checks pass (a release touching app/scripts/ or Scheduler.php calls sync(now) once, one touching neither or on staging does not, a failing sync never stops the Live event; its 10 other failures are the same on the unmodified mirror in this bench, which lacks tables). gate-tooling 23 pass. The badge fix was read in Chromium in the real admin shell with its CSS at 1280 and 390 (handoffs/support-step5-r5a/queue-under-dashboard-*.png). Not run here: the import and the Live sync call on live (the Senior CEO checks).",
+ "changes": [
+  {
+   "what": "The Support queue is under Dashboard & Pulse",
+   "where": "/admin/dashboard/support"
+  },
+  {
+   "what": "Requests enter through one mapped door; the Work tickets are imported once, flagged where no rule decides",
+   "where": "/admin/dashboard/support"
+  },
+  {
+   "what": "Priority badge icons show their colours",
+   "where": "/admin/dashboard/support"
+  },
+  {
+   "what": "Pausing automation pauses the Support clock; a new job's cron line is made when its release goes Live",
+   "where": "System Configuration → Scheduled tasks"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "shows": "Support queue",
+   "what": "the Support queue draws under the Dashboard"
+  }
+ ],
+ "done_when_live": "The live-read `support` run (starts by itself after the release) reads /admin/dashboard/support?sq_st=all and its newest ticket signed in at 1280 and 390: 12 imported tickets on the list (10 flagged needs mapping), priority icons in colour, the ticket's thread opening 'Imported from Work-queue ticket #N as received'.",
+ "map": "handoffs/2263-r5a-map.json"
+}

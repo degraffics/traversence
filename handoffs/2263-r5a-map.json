@@ -1,0 +1,160 @@
+{
+ "ticket": 2263,
+ "release": "r5a",
+ "checked_against": "degraffics/traverse-3way-sync main, Sync: 2026-12-18 18:05 UTC (sync-app/, sync-storage/); live keeps no app/migrations",
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_admin_mod_support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:runApproved"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:open"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:syncScheduler"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-intake-map.json",
+   "access": "read",
+   "where": "zip"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-queue-playbooks.json",
+   "access": "read",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:open",
+  "app/lib/SupportQueue.php:areas",
+  "app/lib/Scheduler.php:sync",
+  "app/lib/Scheduler.php:run",
+  "app/lib/ReleaseWatch.php:onLive"
+ ],
+ "new": [
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:conform",
+  "app/lib/SupportIntake.php:runApproved",
+  "app/lib/SupportIntake.php:fromWorkQueue",
+  "app/lib/ReleaseWatch.php:syncScheduler",
+  "app/lib/ReleaseWatch.php:touchesScheduler"
+ ],
+ "gaps": [
+  {
+   "name": "Where the 'needs mapping' value is stored",
+   "what": "A ticket can't be stored without a channel, category, area, priority and tier (0184 §1), so a field no rule decides takes the map's provisional value and is flagged on the thread and by a Diagnosing task; never silent.",
+   "suggest": "Suggest a change to 0184 §7: say whether intake may hold a ticket out until a person names the field."
+  },
+  {
+   "name": "SupportQueue::proof() still in the library",
+   "what": "Stays until the Senior CEO confirms the proof ticket on live (queue move, r5 notes); then removed with its call in support_tick.php.",
+   "suggest": "Remove it in the release after the confirmation."
+  },
+  {
+   "name": "The Work queue's own 12 records are untouched",
+   "what": "The support copies carry legacy_task_id; closing the originals is the later cutover ticket.",
+   "suggest": "The cutover ticket."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support queue list, status all",
+   "expected": "12 imported tickets listed, 10 of them with 'needs mapping' on their thread; the priority icons drawn in their colours",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same list and the newest ticket's page",
+   "expected": "readable at 390 with no sideways scroll; the ticket's thread first line is 'Imported from Work-queue ticket #N as received'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "SupportIntake::receive on the 12 Work tickets",
+   "expected": "each lands at Incoming, flagged needs mapping where no rule decides, a second run adds nothing",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5a.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a release touching app/scripts/ or Scheduler.php going Live",
+   "expected": "Scheduler::sync is called once with now = true; a release touching neither does not call it",
+   "stage": "Build",
+   "tool": "tools/release-watch-tests/watch.php"
+  }
+ ]
+}
