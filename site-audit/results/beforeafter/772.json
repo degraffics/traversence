@@ -1,9 +1,58 @@
 {
  "release": "772",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T08:04:59.596Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "'wrong-stage' cases pass: flag raised, shown on the row, cleared; the type's repeat reopens its ticket",
+   "test": "tools/corrections-tests/corrections_db.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "PmCommand::reconcile raises a pm_flags row for a ticket whose recorded stage disagrees with its records, shown on the Work queue's live row and cleared when fixed",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "tools/corrections-tests/corrections_db.php has a passing 'wrong-stage' case (N of N) named on this ticket",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a later 'wrong-stage' correction after the ticket is done reopens it (Corrections::REPEAT, Corrections.php:44)",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 88,
- "run": "https://github.com/degraffics/traversence/actions/runs/50252416596",
- "signins_failed": {}
+ "seconds": 297,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50253011770",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/772/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/772/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/772/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/772/faq-php-390-after.jpg"
+  }
+ ]
 }
