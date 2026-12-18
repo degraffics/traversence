@@ -1,72 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50240355693, plan 000)",
-   "id": 17,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50240355693 plans its scope and Done when (with #17); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19601,
-   "at": "2026-12-18T06:30:47Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "The release check's brand-colour rule counts a third-party stylesheet's own colours (leaflet.css on /directory/) as new colours",
-    "why": "Release #764 (#2110 r3, team-vet-2110-r3-5.zip) withdrew at 06:19 UTC on 'Colours from the brand palette: new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)', after look https://github.com/degraffics/traversence/actions/runs/50238095851. Those are Leaflet's own stylesheet colours (its attribution and link blue, #333 text, #ddd borders). They show when the directory map's controls ",
-    "source": "#2110 r3 (CEO, 2026-12-18)",
-    "goal": "",
-    "type": "issue",
-    "words": "Release #764 (#2110 r3, team-vet-2110-r3-5.zip) withdrew at 06:19 UTC on 'Colours from the brand palette: new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)', after look https://github.com/degraffics/traversence/actions/runs/50238095851. Those are Leaflet's own stylesheet colours (its attribution and link blue, #333 text, #ddd borders). They show when the directory map's controls draw within one look and not the other, so a release that touches no public page or stylesheet is blocked. Fix (the CEO's ask, 2026-12-18 06:29; the #2142/#58 pattern): in design-rules.mjs's palette reading, a colour that comes only from a third-party stylesheet the page loads (leaflet.css) isn't a new colour, with a named test. It's built at once if r3 withdraws on this again; otherwise it waits for the PM's order.",
-    "refs": []
-   },
-   "n": 19602,
-   "at": "2026-12-18T06:30:49Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "record": {
-    "kind": "release",
-    "body": "Sent team-vet-2110-r3-6.zip (PR #2640, in main), files unchanged, built on Sync 06:23 UTC, on the CEO's answer (move 19600). The Leaflet colour check fix is opened through intake.",
-    "role": "Builder"
-   },
-   "n": 19603,
-   "at": "2026-12-18T06:30:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50240355693)",
-   "id": 1123,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended failed with no release, so pm-run 50240355693 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 19604,
-   "at": "2026-12-18T06:32:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50240355693)",
-   "id": 1123,
-   "stage": "building",
-   "n": 19605,
-   "at": "2026-12-18T06:32:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50240355693)",
-   "id": 1123,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50240355693 delivers it now, group \"release pipeline\", P2, team: builder, verifier; with #1123. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19606,
-   "at": "2026-12-18T06:32:12Z"
-  },
-  {
    "session": "Builder (pm-run 50240355693, group 000)",
    "id": 1123,
    "record": {
@@ -6440,7 +6374,18 @@
    },
    "n": 20209,
    "at": "2026-12-18T12:30:41Z"
+  },
+  {
+   "session": "Builder (pm-run 50295105786, group 000)",
+   "id": 7,
+   "record": {
+    "kind": "question",
+    "body": "Cannot start: ticket #7 is at hold, and checkout.py refuses claims on a held ticket (work goes on a ticket at Planning, Building or Implementation). Needs the PM to unhold #7 (or move it to Building) and confirm the hold, which may be deliberate under R5 (after launch), is lifted; #9 is the same group and was not tried. Nothing was written or claimed.",
+    "role": "Builder"
+   },
+   "n": 20210,
+   "at": "2026-12-18T12:32:15Z"
   }
  ],
- "last_n": 20206
+ "last_n": 20210
 }
