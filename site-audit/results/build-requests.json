@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:29:55.146Z",
+ "at": "2026-12-18T06:31:47.221Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -7319,7 +7319,7 @@
    "tier": null,
    "build_brief": "Cause: ClaudeCalls::evaluate (alarm svc:claude:calls, proc svc:anthropic) runs only after a call, and summary()'s streak counts consecutive 'fail' rows with no age limit, so once calls stop (held/paused, or all refused) the alarm can never re-read and stays open though nothing is calling. Refused 27 in a row also means Anthropic's key/credit is refused: a person's fix at the register, not code (follow-up, outside this release).\n1) app/lib/ClaudeCalls.php::summary: count the streak only over fail rows inside the last RATE_HOURS (add the window to the recent query), so an old streak ages out.\n2) app/lib/ClaudeCalls.php::judge: keep bands; when streak is 0 and calls are 0 return 'none' so evaluate clears.\n3) app/lib/ClaudeCalls.php::evaluate: treat 'none' like 'good' (clear the open alarm with a reason 'No failing calls in the window'); it already clears on good.\n4) app/lib/Operations.php::alarms: call ClaudeCalls::evaluate($pdo) once per run (5-minute control_tick and Pulse read) so the alarm is re-judged without a call (R38: event plus watch).\nTested by the apply session adding tools/ test claude-calls-tests/test_alarm_ages_out.py (streak older than 24h and no calls = band none and alarm cleared; 5 fresh fails = poor; one ok after fails = good). No FAQ change (internal).",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "PM task call (1061-261218062314)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 1061-261211144006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -8691,7 +8691,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 18, 5:50 AM UTC · last started Dec 18, 5:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5951. Opened by the system; it closes by",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5952. Opened by the system; it closes by itself w",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9866,8 +9866,8 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Delayed",
    "late": false
   },
@@ -11067,6 +11067,84 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2191,
+   "at_utc": "2026-12-18T06:30:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Guide weather and roads keeps flapping",
+   "what": "Alarm: Guide weather and roads keeps flapping",
+   "was": "task",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5962. Opened by the system; it closes by its",
+   "source": "The system: an alarm (dispatch:guide_live_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2191 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2192,
+   "at_utc": "2026-12-18T06:31:17Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The release check's brand-colour rule counts a third-party stylesheet's own colours (leaflet.css on /directory/) as new colours",
+   "what": "The release check's brand-colour rule counts a third-party stylesheet's own colours (leaflet.css on /directory/) as new colours",
+   "was": "task",
+   "why": "Release #764 (#2110 r3, team-vet-2110-r3-5.zip) withdrew at 06:19 UTC on 'Colours from the brand palette: new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)', after look https://github.com/degraffics/traversence/actions/runs/50238095851. Those are Leaflet's own stylesheet colours (its attribution and link blue, #333 text, #ddd borders). They show when the directory map's controls",
+   "source": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy), in Create new ticket, 2026-12-18 06:31 UTC · Create new ticket, draft #33",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "The release check's brand-colour rule counts a third-party stylesheet's own colours (leaflet.css on /directory/) as new colours: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2192 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11474,7 +11552,7 @@
    }
   ],
   "untyped": {
-   "count": 310,
+   "count": 306,
    "last_day": [
     {
      "record": 36131,
@@ -11626,10 +11704,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17841,
+   "agent": 17844,
    "escalation": 241,
-   "substitution": 577,
-   "person": 3192,
+   "substitution": 580,
+   "person": 3194,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11740,17 +11818,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 673,
+    "agent": 676,
     "escalation": 7,
-    "substitution": 23,
-    "person": 499,
+    "substitution": 26,
+    "person": 501,
     "governance": 4
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 22,
+    "agent": 23,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11761,7 +11839,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 207,
+    "person": 208,
     "governance": 23
    },
    {
@@ -11817,7 +11895,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1106,
+    "person": 1107,
     "governance": 22
    },
    {
@@ -11846,9 +11924,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14766,
+    "agent": 14768,
     "escalation": 167,
-    "substitution": 370,
+    "substitution": 373,
     "person": 1184,
     "governance": 106
    },
@@ -12789,7 +12867,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 10,
+    "agent": 11,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12801,7 +12879,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 11,
+    "person": 12,
     "governance": 0
    },
    {
@@ -12828,7 +12906,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 238,
+    "person": 239,
     "governance": 3
    },
    {
@@ -12843,9 +12921,9 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 395,
+    "agent": 397,
     "escalation": 7,
-    "substitution": 10,
+    "substitution": 13,
     "person": 158,
     "governance": 1
    },
@@ -12932,6 +13010,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T06:31:27Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T06:30:31Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T06:29:59Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2110,
     "at_utc": "2026-12-18T05:58:48Z",
@@ -13085,37 +13184,16 @@
     "who": "Builder (session_01CXLi5iiNhgGfT7N5n7EgV9)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 1193,
-    "at_utc": "2026-12-18T01:38:45Z",
-    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "answer",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2127,
-    "at_utc": "2026-12-17T22:20:34Z",
-    "who": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "move:hold",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2126,
-    "at_utc": "2026-12-17T22:20:34Z",
-    "who": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "move:hold",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 156,
+  "planning": 158,
   "briefs_being_completed": 7,
   "building": 6,
-  "implementation": 1,
-  "confirmation": 82,
+  "implementation": 2,
+  "confirmation": 81,
   "stuck": 45,
   "done": 969
  }
