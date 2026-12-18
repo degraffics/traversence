@@ -8878,6 +8878,23 @@
    },
    "n": 19148,
    "at": "2026-12-18T02:53:50Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once",
+    "why": "Jason (relayed 02:53 UTC): 'the session ceo stopped monitoring the PM, so that is an incident as well.' The PM's plan slot went to #1193 for 8 runs (23:39-01:28), and Critical #2172 sat unplanned with its level dropped; nobody noticed for about 3 h.",
+    "source": "Jason via the senior CEO, 2026-12-18 ~02:53 UTC; incident on #2035",
+    "goal": "Live harm: when nobody watches the PM, Critical work and the Confirm backlog stall unseen (#2172, #2090 on 2026-12-17/18)",
+    "goal_words": "Live harm: when nobody watches the PM, Critical work and the Confirm backlog stall unseen (#2172, #2090 on 2026-12-17/18)",
+    "level": "urgent",
+    "type": "issue",
+    "words": "ADR check: already set. R6 (the session manager watches the others), blueprint Step 12 (escalation starts on 'a ticket past its expected time'; Critical within 30 min), R38 (events, not timers). This makes the watch a code check so it doesn't depend on a session. Suggested Done when: a named test where (a) a Critical ticket at Planning or Building with no plan past its expected time, and (b) the same ticket taking the PM's plan slot in 3+ consecutive runs with no plan written, each open one ticket (guarded, one per cause) owned by the CEO lane on the event that crosses the line; plus a check that a Critical level set at intake survives (#2172's was dropped to 4).",
+    "refs": []
+   },
+   "n": 19149,
+   "at": "2026-12-18T02:53:52Z"
   }
  ],
  "last_n": 19148
