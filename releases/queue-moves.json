@@ -8845,6 +8845,23 @@
    },
    "n": 19144,
    "at": "2026-12-18T02:52:36Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery",
+    "why": "Jason hand-uploaded lost-verify-2172.zip (app/lib/TaskCall.php) at ~02:13 UTC on 2026-12-18 at the CEO's direction. It had no delivery record, so the 02:42 sync put the mirror's copy back (SYNC_HOME=git) and filed his file under conflicts/2026-12-18/app/lib/TaskCall.php.ftp, with no warning to him. It had already let #2090 reach Done at 02:33.",
+    "source": "Senior CEO, 2026-12-18 ~02:47 UTC; #2172 moves 19025 and the 02:42 sync",
+    "goal": "Live harm: a fix the Founder uploads by hand is silently undone, with no word to him",
+    "goal_words": "Live harm: a fix the Founder uploads by hand is silently undone, with no word to him",
+    "level": "urgent",
+    "type": "issue",
+    "words": "ADR check: already set. R10 says every build goes through git (send.py, delivery log), and the sync byte-checks. A hand upload falls outside that, and the sync handles it by reverting it. Nothing sets that the person is told, so this is a gap under R26 (never a dead end) and R23 (each action confirmed by a real check). Suggested Done when: a hand-uploaded file that differs from the mirror with no delivery record opens a Pulse case or notice to the Founder naming the file and the conflicts/ copy, before or at the revert; named test.",
+    "refs": []
+   },
+   "n": 19145,
+   "at": "2026-12-18T02:52:38Z"
   }
  ],
  "last_n": 19144
