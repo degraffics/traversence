@@ -81,7 +81,8 @@ for ($i = 0; $i < 3; $i++) { [$why, $pdo] = $run(fn () => [400, $limit]); }
 $t($incidents() === 0 && $GLOBALS['calls'] === 0 && !str_contains($pdo->sqls(), 'INSERT INTO') && str_contains($why, 'Batch API refused'), 'later submits return the hold\'s line: no call, no ledger row, no new incident');
 [$why] = $run(fn () => [400, $limit], 0, 2028);
 $t($incidents() === 0 && str_contains($why, 'wait until'), 'the hold covers every ticket (#2028 too)');
-$t(str_contains(BatchRun::submitDraft(new StubPDO(), 1918, ['id' => 'draft-1918', 'ticket' => 1918, 'prompt' => 'x'], 1.0), 'wait until'), 'a PM draft batch waits on the same hold');
+$dw = BatchRun::submitDraft(new StubPDO(), 1918, ['id' => 'draft-1918', 'ticket' => 1918, 'prompt' => 'x'], 1.0);   // since 2026-12-18 the old queue's drafts are stopped first (BatchRun::$oldQueueOff)
+$t(str_contains($dw, 'wait until') || (property_exists('BatchRun', 'oldQueueOff') && BatchRun::$oldQueueOff !== '' && $dw === BatchRun::$oldQueueOff), 'a PM draft batch waits on the same hold, or is stopped with the old queue');
 
 // 3. its way back: changing the setting lifts it; it ends by itself at its moment
 $t(BatchRun::held(new StubPDO()) !== null && (float) ($h['console'] ?? 0) === 109.0, 'the hold keeps the Console limit it was set under');

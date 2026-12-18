@@ -1,0 +1,12 @@
+{
+ "title": "Old Work-queue agent calls no longer go to Batch",
+ "ticket": "2263",
+ "why": "Jason, 2026-12-18 ~23:10 UTC: \"Stop old queue work going to batch\" (with ~21:35 UTC: agents work the Support queue only; decisions/0184 the one lane). Seen on live after #814 opened the lane: ai_batches rows 505-515 (site:task-58, 2067, 2199, 722, 7, 9, 48, 1241, 1257, 2110, 2244) sent from 22:55 UTC by the old queue's agents, spending the account's remaining balance. Their only senders are TaskCall's batch lane (BatchRun::submitTask) and TeamRunner's drafts (BatchRun::submitDraft); the Support queue uses neither. Now both return BatchRun::$oldQueueOff before anything is sent; their callers Delay the ticket with that line. Sessions' requests (releases/batch-requests.json -> submit) are unchanged. Undo: OLD_QUEUE_OFF to ''.",
+ "switch": "",
+ "proposals": [],
+ "scope": ["app/lib/BatchRun.php"],
+ "tests": ["tools/batch-tests/test_batch_old_queue_off.php", "tools/batch-tests/batchrun_limit_test.php"],
+ "evidence": "test_batch_old_queue_off.php 3 pass (TaskCall call and TeamRunner draft not sent, the line says Not sent with its way forward). batchrun_limit_test updated for the stopped draft and passes; batchrun_test, batchrun_cache_test, batch_feeder_test pass; batchrun_run_test same as live (1 failing before and after). php -l clean.",
+ "changes": [{"what": "The old Work queue's agents send no batches", "where": "batch_tick / TaskCall (no page)"}],
+ "done_when_live": "After Live, no new ai_batches row labelled site:task-* or site:draft-* appears (live-read rows ai_batches)."
+}
