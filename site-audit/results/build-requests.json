@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:16:20.074Z",
+ "at": "2026-12-18T10:17:48.146Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -1834,7 +1834,8 @@
    "session": "PM task call (86-261218101514)",
    "returned": "",
    "help": [
-    "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 86-261218101514 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
    "ready": false,
@@ -6283,7 +6284,9 @@
    "done_when": "open-load-batch-test passes; /admin/config/ledger shows '/api/crawl/loads'; live: the next overture_bulk run succeeds and W1's alarm stays clear for a day",
    "session": "PM task call (842-261218101517)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 842-261218101517 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -7790,7 +7793,9 @@
    "done_when": "pipeline-repairs-lost-call-test passes (tools/pipeline-repairs-tests/lost-call.php: a call with no outcome past its kind's minutes plus QueueDispatch::CADENCE_MIN is marked call-lost, not counted against the ticket, its kind restarted once, a second in a row goes to a help request); /admin/queue/corrections shows 'A task call came back with no outcome'",
    "session": "PM task call (1207-261218101521)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 1207-261218101521 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -11789,8 +11794,44 @@
    }
   ],
   "untyped": {
-   "count": 280,
+   "count": 286,
    "last_day": [
+    {
+     "record": 36869,
+     "ticket": 842,
+     "kind": "incident",
+     "words": "0182: PM task call (842-261218101517) · task #842 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 36868,
+     "ticket": 842,
+     "kind": "outcome",
+     "words": "Task call 842-261218101517: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trave…"
+    },
+    {
+     "record": 36863,
+     "ticket": 1207,
+     "kind": "incident",
+     "words": "0182: PM task call (1207-261218101521) · task #1207 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 36862,
+     "ticket": 1207,
+     "kind": "outcome",
+     "words": "Task call 1207-261218101521: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
+    {
+     "record": 36858,
+     "ticket": 86,
+     "kind": "incident",
+     "words": "0182: PM task call (86-261218101514) · task #86 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: the jo…"
+    },
+    {
+     "record": 36857,
+     "ticket": 86,
+     "kind": "outcome",
+     "words": "Task call 86-261218101514: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/traver…"
+    },
     {
      "record": 36813,
      "ticket": 1207,
@@ -11874,42 +11915,6 @@
      "ticket": 2084,
      "kind": "outcome",
      "words": "Task call 2084-261218091657: failed · the three panel texts are live on /admin/config/thresholds at 1280 and 390, but c…"
-    },
-    {
-     "record": 36613,
-     "ticket": 1381,
-     "kind": "outcome",
-     "words": "Task call 1381-261218091013: failed · not yet observable: waits on the one-day window after the fix went live (release …"
-    },
-    {
-     "record": 36607,
-     "ticket": 714,
-     "kind": "incident",
-     "words": "0182: PM task call (714-261218090336) · task #714 · 2026-12-18 09:17 UTC · its check failed or it gave no verdict: 1A s…"
-    },
-    {
-     "record": 36606,
-     "ticket": 714,
-     "kind": "outcome",
-     "words": "Task call 714-261218090336: failed · 1A scorecard not green: 93 town guides written, 6 live, 0 at the score of 70; visi…"
-    },
-    {
-     "record": 36571,
-     "ticket": 748,
-     "kind": "incident",
-     "words": "0182: ticket #748 · task #748 · 2026-12-18 09:15 UTC · At Planning with its release public-lock-748.zip already named: …"
-    },
-    {
-     "record": 36570,
-     "ticket": 748,
-     "kind": "incident",
-     "words": "0182: ticket #748 · task #748 · 2026-12-18 09:15 UTC · No activity for 19.8 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 36569,
-     "ticket": 736,
-     "kind": "incident",
-     "words": "0182: ticket #736 · task #736 · 2026-12-18 09:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -11941,10 +11946,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18202,
+   "agent": 18221,
    "escalation": 241,
    "substitution": 588,
-   "person": 3444,
+   "person": 3447,
    "governance": 204
   },
   "agent_share": 0.956,
@@ -12055,10 +12060,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1034,
+    "agent": 1053,
     "escalation": 7,
     "substitution": 34,
-    "person": 751,
+    "person": 754,
     "governance": 9
    }
   ],
@@ -12132,7 +12137,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1239,
+    "person": 1241,
     "governance": 22
    },
    {
@@ -12161,7 +12166,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14935,
+    "agent": 14953,
     "escalation": 167,
     "substitution": 381,
     "person": 1233,
@@ -12172,7 +12177,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 438,
+    "person": 439,
     "governance": 25
    },
    {
@@ -12249,7 +12254,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 793,
+    "agent": 794,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13152,7 +13157,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 371,
+    "person": 373,
     "governance": 3
    },
    {
@@ -13176,7 +13181,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 564,
+    "agent": 582,
     "escalation": 7,
     "substitution": 21,
     "person": 207,
@@ -13188,7 +13193,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 116,
+    "person": 117,
     "governance": 1
    },
    {
@@ -13248,7 +13253,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 201,
+    "agent": 202,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
