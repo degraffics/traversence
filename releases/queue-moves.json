@@ -7658,6 +7658,17 @@
    },
    "n": 19762,
    "at": "2026-12-18T08:18:46Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2110,
+   "record": {
+    "kind": "result",
+    "body": "Release #769 (team-vet-2110-r3-7.zip) is held on staging, unpublished. Its verdict was incomplete, not withdrawn: 0 blocks over 191 views, and /directory/ passed with #2192's fix. The named test tools/team-vet-tests/standin_2110_r3.php couldn't run in the check: it connected to localhost's socket (SQLSTATE[HY000] [2002]), while the check's database is a MariaDB at DB_HOST 127.0.0.1 (tv/tv). The site then sent #769 for review on staging (UI, UX and Functional, then Publish). Fixed the test (PR #2649, 0ee0736, in main): it reads DB_HOST, DB_USERNAME and DB_PASSWORD from the environment. Run as the check runs it (DB_HOST=127.0.0.1, tv/tv, the zip laid over the live mirror): 21/21.",
+    "role": "Builder"
+   },
+   "n": 19763,
+   "at": "2026-12-18T08:18:53Z"
   }
  ],
  "last_n": 19762
