@@ -1,0 +1,43 @@
+{
+ "tickets": [
+  {
+   "id": 2251,
+   "verdict": "close",
+   "why": "Guard/alarm ticket (ops:cap:google): Jason 2026-12-16 ruled a guard's trip is a state on its own alarm (/admin/config/control#cb-alarm-6064), never a new ticket; decisions/0171 §5."
+  },
+  {
+   "id": 898,
+   "verdict": "do",
+   "why": "Release #505 withdrawn for 4.26:1 #fff on #c85a17 contrast (css-theme-brand.md); group ticket, #900 replaced by it (Builder 2026-12-17). Fix and resend the build.",
+   "group": "contrast #c85a17 withdrawn releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name the page and check: /admin/config/thresholds passes the before-and-after contrast rule with no 4.26:1 #ffffff on #c85a17",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  },
+  {
+   "id": 902,
+   "verdict": "merge",
+   "into": 898,
+   "why": "Release #507 is #505's build sent again, same 4.26:1 #ffffff on #c85a17 failure; #900 is no longer open, so #898 (group ticket) keeps the work."
+  },
+  {
+   "id": 912,
+   "verdict": "do",
+   "why": "Release #514 withdrawn for different contrast failures (1.91:1 #a62b2b on #3e2b1f, 4.36:1 #8a7355 on #fffbf2); not the same colours as #898, so kept separate (css-theme-brand.md).",
+   "group": "contrast withdrawn releases",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name the page(s) and check: the before-and-after check passes Text contrast 4.5:1 for those two colour pairs",
+   "team": [
+    "builder",
+    "verifier",
+    "design"
+   ]
+  }
+ ]
+}
