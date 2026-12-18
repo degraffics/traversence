@@ -1,0 +1,30 @@
+{
+ "tickets": [
+  {
+   "id": 2174,
+   "verdict": "do",
+   "why": "Wanted: Jason 2026-12-18 'use the site's Batch lane'; decisions/0183 note 8 and #2033 set that lane (release #731). Money it protects: plan usage. Done when needs a checkable read.",
+   "group": "batch-lane",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: name a read, e.g. ai_batches shows a pm-run triage batch with route 'batch' under #2033's cap, and pm-run.yml no longer reads BATCH_API_KEY (committed test passes)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2172,
+   "verdict": "do",
+   "why": "Real: Confirmation tickets whose verify was lost are never re-dispatched (CEO's cause, 01:39); ticket-blueprint Step 12 'a lost call'. Distinct from #2160 (unread loops). Not done on live.",
+   "group": "verify-redispatch",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: name the job/test, e.g. a committed test passes where a Confirmation ticket with a lost verify gets a new verify dispatch on the next event",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
