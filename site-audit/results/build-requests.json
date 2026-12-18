@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T17:15:45.202Z",
+ "at": "2026-12-18T17:28:35.347Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -11464,6 +11464,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2271,
+   "at_utc": "2026-12-18T17:28:00Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Gate tooling so the integration map is checked by code, not reviewed by a session: (1) a fixed map template per ticket (handoffs/<ticket>-map.json: path, data, reuse, new, done_when[] with tool) and tools/page-audit/map_check.py that checks it against the",
+   "what": "Gate tooling so the integration map is checked by code, not reviewed by a session: (1) a fixed map template per ticket (handoffs/<ticket>-map.json: path, data, reuse, new, done_when[] with tool) and tools/page-audit/map_check.py that checks it against the live mirror (every path element and runtime-read file exists on live or in the zip; each Done-when names a tool from a registry); (2) a build la",
+   "was": "task",
+   "why": "Jason, 2026-12-18 ~17:25 UTC: scope must understand integration, data and structures, and existing vs new tools; and ~17:30 UTC: outline the process per agent and phase so it doesn't cost usage. Case: the blank Support page, releases #789-#791, fixed in #792; decisions/0184 §3 note (PR #2704).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests); live-read support run shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); a live smoke check of an admin page with no sign-in reports couldn't check (test)",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2271 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11869,7 +11908,7 @@
    }
   ],
   "untyped": {
-   "count": 278,
+   "count": 276,
    "last_day": [
     {
      "record": 39269,
@@ -12021,10 +12060,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20106,
+   "agent": 20107,
    "escalation": 241,
-   "substitution": 608,
-   "person": 3769,
+   "substitution": 610,
+   "person": 3770,
    "governance": 205
   },
   "agent_share": 0.959,
@@ -12135,10 +12174,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2938,
+    "agent": 2939,
     "escalation": 7,
-    "substitution": 54,
-    "person": 1076,
+    "substitution": 56,
+    "person": 1077,
     "governance": 10
    }
   ],
@@ -12251,8 +12290,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 91,
-    "person": 471,
+    "substitution": 93,
+    "person": 472,
     "governance": 25
    },
    {
@@ -12329,7 +12368,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 862,
+    "agent": 863,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13267,8 +13306,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 25,
-    "person": 149,
+    "substitution": 27,
+    "person": 150,
     "governance": 1
    },
    {
@@ -13337,7 +13376,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 270,
+    "agent": 271,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13354,6 +13393,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T17:24:08Z",
+    "who": "Session (session_01CXLi5jSAuDK7zhhUgEiC85)",
+    "step": "release",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T17:21:51Z",
+    "who": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-18T17:12:09Z",
@@ -13514,31 +13567,17 @@
     "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2110,
-    "at_utc": "2026-12-18T08:19:05Z",
-    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2162,
-    "at_utc": "2026-12-18T08:08:25Z",
-    "who": "Verifier (session_01CXLi5kkDPdyQgvt98yUacB)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 158,
+  "planning": 159,
   "briefs_being_completed": 9,
   "building": 4,
   "implementation": 0,
   "confirmation": 97,
   "stuck": 44,
-  "done": 1006
+  "done": 1007
  }
 }
