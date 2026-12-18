@@ -1,0 +1,39 @@
+# Support queue step 5: hand-off after r3 (2026-12-18 ~16:50 UTC)
+
+Ticket #2263 ("Support queue step 5", queue move 20407). A fresh session takes r3b next. Plan: `handoffs/support-step5-plan.md` (Go, Senior CEO; r3b added). Context handoff at a release boundary: r1 #787, r2 #789, r3 #790 are live.
+
+## State
+| Release | What | Live | Notes |
+|---|---|---|---|
+| r1 | `SupportQueue` data model and status engine, migration, staging classes | #787, delivery verified | `handoffs/support-step5-r1.md` (+ engine output, sources of extra transitions) |
+| r2 | queue list `/admin/backoffice/support` | #789 | `handoffs/support-step5-r2.md`, screenshots `handoffs/support-step5-r2/` |
+| r3 | ticket page `/admin/backoffice/support/<id>`, `/api/support.php`, header filter/sort, Pending from Diagnosing | #790 | `handoffs/support-step5-r3.md`, screenshots `handoffs/support-step5-r3/` |
+| r3b | Related tickets panel | not built | mockup APPROVED by Jason 2026-12-18 ~16:40 UTC ("Approve Related panel"): `design/support-queue-related.html`, `handoffs/support-step5-r3b-mockup.md`, screenshots `handoffs/support-step5-related/` |
+| r4a | Diagnostic, Escalate, add task / task done, Mark Done (into Verifying) | not built | plan's Done-when r4a |
+| r4b | Respond (delivered reply via `Notify::send`), requester's inbound reply | not built | plan's Done-when r4b |
+| r5 | `SupportQueue::tick()` clock + `Scheduler::JOBS`/`AUTO`; one ticket through every status by code, live | not built | master Done-when |
+Each release.json: `"ticket": "2263"`, `"more": "<the later parts>"` (e.g. r3b: "r4a, r4b, r5"; the ticket does not jump to Confirmation), `done_when` (a `{"page","shows"}` check; named tests in `done_when` run with no DB, so DB tests go in `tests` only), `done_when_live`.
+
+## Before r3b: the Senior CEO's fix
+At 390 the Related fold icon in the mockup screenshot (`related-390-open.png`) is a stray mark: it is the chevron caught mid-rotation (150ms transition) in the screenshot, not a different glyph; in the build use the same `.ch` chevron as the other panels and take screenshots after the transition (wait 300ms or `animations: 'disabled'`); add a test that the Related summary's chevron svg is the same path as the Details one.
+
+## r3b notes (from the approved mockup and the plan)
+- `SupportQueue::merge()/unmerge()` on `support_tickets.merged_into` (`QueueReview::consolidate` is keyed to `control_gauge_tasks`: follow its guards and wording, don't call or change it; the Work queue's consolidate test must pass unchanged); `support_ticket_links` (`waits_on`, `opened`, `group`) already exists (r1 migration). Link "wait on" = `apply(pend, kind=ticket)`; resumes when that ticket closes (r5's tick or an event on close). "Add the same task to all" in one transaction. Thread line on both tickets. Merged rows struck through, checkbox disabled; Undo line after a merge.
+- The panel goes in `tv_support_ticket_page()` (`app/admin/support-ticket-console.php`), left column under Details; at 390 the left column is `order:6` and Details/Related are folded by the script; mockup CSS in `design/support-queue-related.html`.
+- Done-when: the plan's r3b list (8 checks).
+
+## How to work (the session's environment is not kept)
+- Add the repos, sparse: `degraffics/traverse-3way-sync` (clone to `/home/user/traverse-3way-sync`, sparse paths `sync-app/`, `sync-storage/admin/`, `sync-storage/api/`, `sync-storage/js/`); fetch `--depth 1 origin main` before each build.
+- The build is the live mirror with your files laid over it: `mkdir lay; cp -r traverse-3way-sync/sync-app lay/app; cp -r traverse-3way-sync/sync-storage lay/website; cp -r build/app/* lay/app/; cp -r build/website/* lay/website/`. Start every file from the newest live copy (R10).
+- MariaDB for the tests: `apt-get update && apt-get install -y mariadb-server`; `mariadb-install-db --user=root --datadir=$S/db`; `nohup mariadbd --user=root --datadir=$S/db --socket=$S/m.sock --pid-file=$S/m.pid --skip-networking &`; `CREATE DATABASE t`; `MYSQL_TEST_DSN="mysql:unix_socket=$S/m.sock;dbname=t" php tools/support-step5-tests/<test>.php <lay>/app [<lay>/website|<out dir>]` (see each file's header); `node page.mjs|ticket.mjs <out dir>` for Chromium (Playwright is installed).
+- Send: `python3 tools/page-audit/send.py handoffs/support-step5-rN.zip --mirror /home/user/traverse-3way-sync --note "... built on Sync: YYYY-MM-DD HH:MM UTC"`; then commit, PR, merge (on a merge conflict in `deliveries/README.md`: merge `origin/main`, then `python3 -c "import sys;sys.path.insert(0,'tools/page-audit');import deliveries as d;d.write_readme()"`). Record start/decision/result on #2263 with `queue.py record 2263 …`.
+- Known gap (ticketed, move 20418): `ReleaseWatch::markDelivery` skips deliveries that carry a migration; a release with no migration (r2–r5) is marked live by the site itself.
+
+## Decisions on #2263 to keep
+Due dates C same day / U 1d / D 3d / R 7d; the number's day is UTC; new tables, not columns on `control_gauge_tasks`; wireframe layout under "Suggest a change to 0129"; access is `Access::canOpen('backoffice')` only (0102 sets the Support role; no new permission row); r2's server-rendered links, not an extension of `admin-kit.js`'s List.
+
+## What the system learned (this session)
+- Test on the real database (a reserved word `delayed` only failed on MariaDB). Test the page function, write its HTML to files, and read it in Chromium at both widths, in every state (open row, filter open, popover open) and look at the screenshots.
+- A reviewer's comparison against the wireframe found what my tests did not (no header icons): re-read the wireframe against the built page, header by header, before sending.
+- Name an unchanged default in a test (no arrow in the default order; an arrow only for a chosen sort).
+- Gates: a ticket carrying several releases needs `"more"` in each release.json; `done_when` needs a `{"page","shows"}` check; the R14 zip check wants new tables classed in `staging-tables.php` and new admin pages in `site-audit/pages.md`.
