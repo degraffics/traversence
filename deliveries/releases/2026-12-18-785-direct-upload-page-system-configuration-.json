@@ -6,52 +6,63 @@
     "zip": "support-step3-r2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 15:43:07",
     "staged_at": "2026-12-18 15:43:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 15:43:12",
+    "live_at": "2026-12-18 15:43:12",
     "files": {
         "app/admin/direct-upload-console.php": {
             "sha": "a8e69d4c7396e7facfb3cddba7d1a97946c68847073f954063c0aa9401584684",
             "size": 7747,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/admin/sections.php": {
             "sha": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129",
             "size": 284328,
-            "live_was": "472e98c728ce8cfb939aba0d19524ee70867543d785a6b1338bef3135f7c874f"
+            "live_was": "472e98c728ce8cfb939aba0d19524ee70867543d785a6b1338bef3135f7c874f",
+            "existed": true,
+            "old_sha": "472e98c728ce8cfb939aba0d19524ee70867543d785a6b1338bef3135f7c874f"
         },
         "app/admin/manifests.php": {
             "sha": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f",
             "size": 24633,
-            "live_was": "a48899069621352c2a862e78ac4edbb53dd5ce245cc945dfb2db5dcda3f9e3e7"
+            "live_was": "a48899069621352c2a862e78ac4edbb53dd5ce245cc945dfb2db5dcda3f9e3e7",
+            "existed": true,
+            "old_sha": "a48899069621352c2a862e78ac4edbb53dd5ce245cc945dfb2db5dcda3f9e3e7"
         },
         "app/lib/upload-targets.php": {
             "sha": "37c7d607341c35b0f9116d1d81afd462084cced1ac7833a28d09c31bdc50d542",
             "size": 45940,
-            "live_was": "a2b3fa4e3c54101ed8c3dc38181e1de719434f0890cdba392992fa2d96898332"
+            "live_was": "a2b3fa4e3c54101ed8c3dc38181e1de719434f0890cdba392992fa2d96898332",
+            "existed": true,
+            "old_sha": "a2b3fa4e3c54101ed8c3dc38181e1de719434f0890cdba392992fa2d96898332"
         },
         "app/lib/DirectUpload.php": {
             "sha": "9c4596e51eb93017eb07325742c3d12d926d68df157a15cfc56bcf6cac0c1789",
             "size": 15977,
-            "live_was": "58b9c2c30a798f6b31e38b647b25ac825b99a015562f1d154069270fe8dfdaa0"
+            "live_was": "58b9c2c30a798f6b31e38b647b25ac825b99a015562f1d154069270fe8dfdaa0",
+            "existed": true,
+            "old_sha": "58b9c2c30a798f6b31e38b647b25ac825b99a015562f1d154069270fe8dfdaa0"
         },
         "website/api/direct-upload.php": {
             "sha": "7044311d8d673b32da1c9202d6ca0068707a86fa3f6dd0615b1ecf6b4a1fd002",
             "size": 1758,
-            "live_was": "046aac3c45d66aa50ef15b92fe80f8c954f3f713a210ba4118677c9691db3754"
+            "live_was": "046aac3c45d66aa50ef15b92fe80f8c954f3f713a210ba4118677c9691db3754",
+            "existed": true,
+            "old_sha": "046aac3c45d66aa50ef15b92fe80f8c954f3f713a210ba4118677c9691db3754"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T15:43:10+00:00",
+        "where": "live",
+        "at": "2026-12-18T15:43:15+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,27 +72,12 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "4 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "6 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -106,6 +102,21 @@
             "at": "2026-12-18T15:43:10+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T15:43:12+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T15:43:12+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T15:43:14+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
