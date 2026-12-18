@@ -1,91 +1,76 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mockup: Direct upload as the Release step's fallback (ticket 2261, r3)</title>
+<title>Mockup v2: Direct upload (#2261)</title>
 <style>
-:root{--line:#d9dde3;--ink:#1c2430;--mut:#5b6674;--bg:#f5f6f8;--card:#fff;--warn:#fff4e0;--warnline:#e3a64a;--btn:#1f5fbf;--bad:#b3261e;--ok:#1d7a3e}
-*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:900px;margin:0 auto;padding:12px 0}
-.ak-card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem;margin:0 0 .75rem}
-@media (max-width:767px){.ak-card{margin:0 3px .75rem;border-radius:.5rem}}
-h1{font-size:1.25rem;margin:.2rem 1rem .6rem}h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:1rem 1rem .4rem}h3{margin:0 0 .3rem;font-size:1.05rem}
-.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:.5rem;padding:.6rem .8rem;font-size:.92rem}
-label{display:block;font-weight:600;margin:.7rem 0 .2rem}select,textarea,input{width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.4rem;background:#fff}
-input[readonly]{background:#eef0f3}
-button{font:inherit;padding:.55rem .9rem;border-radius:.4rem;border:1px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer}
-button.alt{background:#fff;color:var(--btn)}button[disabled]{opacity:.45;cursor:not-allowed}
-.state{font-size:.9rem;color:var(--mut);margin:.5rem 0}.state b{color:var(--ink)}
-ul.chk{list-style:none;margin:.3rem 0;padding:0}ul.chk li{display:flex;gap:.6rem;padding:.45rem 0;border-top:1px solid var(--line);align-items:flex-start}
-.dot{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#fff;background:var(--ok)}.dot.no{background:var(--bad)}
-.t{flex:1;min-width:0;overflow-wrap:anywhere}.t small{display:block;color:var(--mut)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}@media (max-width:767px){.two{grid-template-columns:1fr}}
-.two .ak-card{margin:0}@media (max-width:767px){.two .ak-card{margin:0 3px .5rem}}
-table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{text-align:left;overflow-wrap:break-word;word-break:normal;padding:.35rem .3rem;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-.tag{white-space:nowrap;font-size:.75rem;border-radius:1rem;padding:.05rem .5rem;border:1px solid var(--line)}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.ok{color:var(--ok);border-color:var(--ok)}
-.note{font-size:.8rem;color:var(--mut);margin:.5rem 1rem}
-.way{border:1px solid var(--line);border-radius:.5rem;padding:.8rem}
-.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-grid;place-items:center;color:var(--bad)}
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--edge:#CFC4A6;--ink:#2A1D14;--mut:#7A6A52;--copper:#C85A17;--sage:#92BEA5;--sagedk:#2F6B4A;--amber:#8f5600;--amberbg:#F3E4C2;--bar:#3E2B1F}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+.wrap{max-width:920px;margin:0 auto;padding:10px 0}
+h1{font:700 1.3rem Merriweather,Georgia,serif;margin:.3rem 1rem .5rem}
+h3{font:700 1rem Merriweather,Georgia,serif;margin:0}
+.tabs{display:flex;gap:.3rem;margin:0 1rem .6rem;overflow-x:auto}.tabs button{flex:0 0 auto;font:inherit;font-size:.85rem;padding:.3rem .7rem;border-radius:1rem;border:1px solid var(--edge);background:var(--sec);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bar);color:#fff;border-color:var(--bar)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:.75rem;padding:.8rem 1rem;margin:0 0 .5rem}
+@media (max-width:767px){.card{margin:0 3px .4rem;border-radius:.5rem}.tabs{margin:0 .5rem .5rem}h1{margin-left:.5rem}}
+.line{margin:.3rem 0 0;font-size:.92rem;color:var(--mut)}.line b{color:var(--ink)}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.trunc.open{white-space:normal}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem}details>summary::-webkit-details-marker{display:none}
+summary .car{margin-left:auto;color:var(--mut);transition:transform .15s ease-out}details[open] summary .car{transform:rotate(180deg)}
+.pill{font-size:.78rem;border-radius:1rem;padding:.05rem .55rem;white-space:nowrap}.ok{background:#DCEBE1;color:var(--sagedk)}.hold{background:var(--amberbg);color:var(--amber)}
+.warn{border-color:var(--amber);background:var(--amberbg)}
+button.b{font:inherit;padding:.5rem .9rem;border-radius:.4rem;border:1px solid var(--copper);background:var(--copper);color:#fff;cursor:pointer}
+button.b.alt{background:transparent;color:var(--copper)}button.b[disabled]{opacity:.45;cursor:not-allowed}
+select,textarea{width:100%;font:inherit;padding:.45rem;border:1px solid var(--edge);border-radius:.4rem;background:var(--card);color:var(--ink);margin-top:.4rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 .5rem}.two .card{margin:0}
+@media (max-width:767px){.two{grid-template-columns:1fr;gap:.4rem;margin:0}.two .card{margin:0 3px}}
+.row{display:flex;gap:.6rem;align-items:center;padding:.4rem 0;border-top:1px solid var(--edge);font-size:.9rem}.row .t{flex:1;min-width:0}
+.ic{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid var(--edge);background:var(--card);display:grid;place-items:center;color:var(--copper)}
+.pane{display:none}.pane.on{display:block}
 </style></head><body><div class="wrap">
-
-<h2>A · Opened from a ticket that qualifies · /admin/config/directupload?ticket=2305</h2>
 <h1>Direct upload</h1>
-<div class="ak-card" id="du-ticket">
- <h3>Ticket <a href="#">#2305</a> · Fix TaskCall.php start after the sync reverted it</h3>
- <p class="state">The number comes with the link from the ticket's view. It is never typed here and this page never makes a ticket.</p>
- <label for="du-why">Why the normal release path can't carry this</label>
- <select id="du-why"><option>Choose the reason…</option><option selected>Staging is down or "couldn't check"</option><option>The fix is to the release path itself</option><option>Staging can't reproduce the issue</option><option>A known-good file must be restored (sync revert, failed rollback)</option></select>
- <label for="du-r">In a sentence (kept on the ticket)</label><textarea id="du-r" rows="2" data-spell>Release #790 sits at "couldn't check" and staging's front door has not answered since 15:20 UTC.</textarea>
- <p class="state" data-tv-status><b>Next: fix the one thing left under Before you send</b> (a file held by another ticket), then pick a way to send.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-p="ready">Ready</button><button role="tab" data-p="blocked">Blocked</button><button role="tab" data-p="sent">Sent</button><button role="tab" data-p="none">No ticket</button><button role="tab" data-p="nf">Not the Founder</button></div>
+
+<div class="pane on" id="ready">
+ <div class="card"><h3>#2305 · <span class="trunc" style="display:inline">Fix TaskCall.php start after the sync reverted it</span></h3>
+  <select aria-label="Reason"><option>Staging is down or "couldn't check"</option></select>
+  <textarea rows="1" data-spell aria-label="In a sentence">Release #790 at "couldn't check"; staging's door silent since 15:20 UTC.</textarea></div>
+ <div class="card"><details><summary><h3>Before you send</h3><span class="pill ok">Ready · 4 of 4</span><span class="car">▾</span></summary>
+  <div class="row"><div class="t">Open · past Evaluating · Done-when set · reason chosen</div></div></details></div>
+ <div class="card"><details><summary><h3>Files</h3><span class="pill ok">3 held by this ticket</span><span class="car">▾</span></summary>
+  <div class="row"><div class="t trunc">app/lib/TaskCall.php</div></div><div class="row"><div class="t trunc">app/lib/QueueDispatch.php</div></div><div class="row"><div class="t trunc">app/lib/Releases.php</div></div></details></div>
+ <div class="two">
+  <div class="card"><h3>Ticket's package</h3><p class="line" data-tv-status>Next: send fix-taskcall-start.zip (3 files).</p><p style="margin:.5rem 0 0"><button class="b" type="button">Put it live</button></p></div>
+  <div class="card"><h3>Upload manually</h3><p class="line" data-tv-status>Next: choose a zip or files.</p><p style="margin:.5rem 0 0"><button class="b alt" type="button">Choose…</button></p></div></div>
 </div>
 
-<div class="ak-card" id="du-pre"><h3>Before you send</h3>
- <ul class="chk">
-  <li><span class="dot">✓</span><div class="t">The ticket is open<small>At Building, held by this builder.</small></div></li>
-  <li><span class="dot">✓</span><div class="t">Past Evaluating, Done-when items set<small>Planning is complete; 4 Done-when items.</small></div></li>
-  <li><span class="dot">✓</span><div class="t">A reason is chosen and written<small>Staging is down or "couldn't check".</small></div></li>
-  <li><span class="dot no">!</span><div class="t">Its files are reserved by this ticket<small>1 of 3 is held by another ticket. See below; the way forward is named, nothing is locked out.</small></div></li>
- </ul>
+<div class="pane" id="blocked">
+ <div class="card"><h3>#2305 · <span class="trunc" style="display:inline">Fix TaskCall.php start after the sync reverted it</span></h3>
+  <select aria-label="Reason"><option>Staging is down or "couldn't check"</option></select></div>
+ <div class="card warn"><details open><summary><h3>Before you send</h3><span class="pill hold">3 of 4</span><span class="car">▾</span></summary>
+  <div class="row"><div class="t"><b>Releases.php</b> is held by #2291 (Builder …k9Q2, until 18:40 UTC).<br><span class="line">Next: ask #2291 to fold it in or return it, or drop the file.</span></div><button class="b alt" type="button">Open #2291</button></div></details></div>
+ <div class="two">
+  <div class="card"><h3>Ticket's package</h3><p class="line" data-tv-status>Next: clear the file above.</p><p style="margin:.5rem 0 0"><button class="b" type="button" disabled title="Releases.php is held by #2291">Put it live</button></p></div>
+  <div class="card"><h3>Upload manually</h3><p class="line" data-tv-status>Next: clear the file above.</p><p style="margin:.5rem 0 0"><button class="b alt" type="button" disabled>Choose…</button></p></div></div>
 </div>
 
-<div class="ak-card" id="du-claims"><h3>Files and who holds them <span class="note" style="margin:0">(read from the claims in git; taken at planning with <code>checkout.py</code>)</span></h3>
- <table><tr><th>File</th><th>Held by</th><th></th></tr>
-  <tr><td>app/lib/TaskCall.php</td><td>#2305 (this ticket)</td><td><span class="tag ok">yours</span></td></tr>
-  <tr><td>app/lib/QueueDispatch.php</td><td>#2305 (this ticket)</td><td><span class="tag ok">yours</span></td></tr>
-  <tr><td>app/lib/Releases.php</td><td>#2291, Builder (session_…k9Q2), until 18:40 UTC</td><td><span class="tag bad">held</span></td></tr>
- </table>
- <p class="state"><b>Way forward:</b> ask #2291's holder to fold your change in or return the file (open its thread), or drop <code>Releases.php</code> from this send. Nothing here takes the claim for you.</p>
- <p><button class="alt" type="button">Open #2291's thread</button></p>
+<div class="pane" id="sent">
+ <div class="card"><h3>#2305 · <span class="trunc" style="display:inline">Fix TaskCall.php start after the sync reverted it</span></h3>
+  <p class="line" data-tv-status><b>Next: the byte check runs (under a minute),</b> then the ticket moves to Verifying and the claims return.</p></div>
+ <div class="card"><h3>3 files live</h3>
+  <div class="row"><div class="t trunc">direct-20261218-161500-a1b2 · logged as a delivery</div><span class="ic" title="Undo: put the previous copies back" role="img" aria-label="Undo">↶</span></div>
+  <div class="row"><div class="t trunc">Linked ticket <a href="#" style="color:var(--copper)">#2306</a> Fix: staging couldn't check release #790</div></div></div>
 </div>
 
-<div class="two">
- <div class="ak-card way" id="du-pkg"><h3>Send the ticket's package</h3>
-  <p class="state">The release zip that already passed the <code>send.py</code> door: <b>fix-taskcall-start.zip</b>, 3 files, built on Sync 15:45 UTC. No file to choose.</p>
-  <p class="state" data-tv-status>Next: the claim above has to be yours; then the button wakes.</p>
-  <button type="button" disabled title="Releases.php is held by #2291">Put the package on the live site</button></div>
- <div class="ak-card way" id="du-man"><h3>Upload files manually</h3>
-  <p class="state">A zip, or individual files. Same refusals as a release: migrations, dropped files, secrets, <code>bootstrap-super-admin.php</code>, paths outside <code>app/</code>, <code>website/</code>, <code>trvgo/</code>.</p>
-  <p class="state" data-tv-status>Next: say why (above), then choose files.</p>
-  <button class="alt" type="button" disabled title="Needs the claim to be yours">Choose a zip or files…</button></div>
-</div>
-<p class="note">After either: the files go live now, a delivery is logged so the sync keeps them, the site byte-checks them, the ticket moves to Verifying, and a linked ticket opens to fix what forced the bypass (<b>"Fix: staging couldn't check release #790"</b>, citing the reason). Undo stays in the history below.</p>
-
-<div class="ak-card" id="du-after"><h3>State after sending (same page, second look)</h3>
- <p class="state" data-tv-status><b>Next: wait for the byte check</b> (the files are live; it runs within a minute). The ticket then moves to Verifying and your claims return.</p>
- <ul class="chk"><li><span class="dot">✓</span><div class="t">3 files live · delivery direct-20261218-161500-a1b2 logged</div></li>
-  <li><span class="dot" style="background:#9aa3ae">…</span><div class="t">Byte check<small>running</small></div></li>
-  <li><span class="dot" style="background:#9aa3ae">…</span><div class="t">Linked ticket <a href="#">#2306</a> "Fix: staging couldn't check release #790" opened</div></li></ul>
- <p><span class="ic" title="Undo: put the previous copies back">↶</span> <span class="state">Undo puts the previous copies back and returns the claims at once.</span></p>
+<div class="pane" id="none">
+ <div class="card"><h3>Tickets that qualify</h3><p class="line" data-tv-status>Next: open the ticket this is for.</p>
+  <div class="row"><div class="t trunc"><a href="#" style="color:var(--copper)">#2305</a> Fix TaskCall.php start</div><span class="pill ok">Building</span></div>
+  <div class="row"><div class="t trunc"><a href="#" style="color:var(--copper)">#2299</a> Restore Releases.php after sync revert</div><span class="pill ok">Implementation</span></div></div>
 </div>
 
-<h2>B · Opened with no ticket · /admin/config/directupload</h2>
-<div class="ak-card" id="du-list"><h3>Your open tickets that qualify</h3>
- <table><tr><th>Ticket</th><th>Stage</th><th>Why</th><th></th></tr>
-  <tr><td><a href="#">#2305</a> Fix TaskCall.php start</td><td style="white-space:nowrap">Building</td><td>Its release is at "couldn't check"</td><td><button class="alt" type="button" style="white-space:nowrap">Open</button></td></tr>
-  <tr><td><a href="#">#2299</a> Restore Releases.php after sync revert</td><td style="white-space:nowrap">Impl.</td><td>A file was put back by the sync</td><td><button class="alt" type="button" style="white-space:nowrap">Open</button></td></tr>
- </table>
- <p class="state" data-tv-status><b>Next: open the ticket this is for.</b> A ticket not listed isn't past Planning or has no Done-when; open it from its own view to see what is missing.</p>
+<div class="pane" id="nf">
+ <div class="card warn"><h3>Direct upload</h3><p class="line">Only Jason (the Founder), signed in on the Founder's own staff login.</p>
+  <p style="margin:.5rem 0 0"><button class="b" type="button" disabled>Put it live</button></p></div>
 </div>
-
-<h2>C · Everyone but the Founder</h2>
-<div class="ak-card"><h3>Direct upload</h3><p class="state">Only Jason (the Founder), signed in on the Founder's own staff login. Every control is greyed with that reason.</p>
- <button type="button" disabled title="Only Jason (the Founder), signed in on the Founder's own staff login">Put the package on the live site</button></div>
-<p class="note">Mockup only; text stand-ins for icons (the build uses the brand's flat SVGs, R17). History list (Undo) stays as in r2 below this.</p>
-</div></body></html>
+</div><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)})}});
+document.querySelectorAll('.trunc').forEach(function(t){t.onclick=function(){t.classList.toggle('open')}});
+</script></body></html>
