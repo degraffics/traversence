@@ -32,9 +32,29 @@
       "who": "Code first (checks, guard); the owner (Jason, then the PM) for judgement; a session mirrors the role (R0)",
       "limits": "Time allowed 15 min / 1 h / 4 h / 1 day (C/U/D/R); cost cap per call kind (0183 §5)",
       "go_no_go": "Go: cause found and cited, category and area confirmed. No-go: cause not found, which escalates one tier with what was tried. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Not found in time: Escalated, badge tier +1, thread line with the reason; environment failure is 'couldn't check', not failed",
+      "on_failure": "Cause not found, or Diagnosing time exceeded (15 min / 1 h / 4 h / 1 day): Code moves the ticket to Escalated, raises the badge one tier, and writes what was tried to the thread; the next tier's role (decision tree, Q2-Q3) takes it (owner: code (status); the role at the next tier (0183 §7); time: Escalated allowance: 30 min / 2 h / 1 day / 1 day); Can't be reproduced: Pending · Requester reply: the question is asked in the thread (owner: the owner who picked the ticket up; code sends the reminders; time: Reminder at 2 days, closed with a note at 7 (0184 §2)); Couldn't check (environment down): Code retries the pre-check; still down, it raises an alert that escalates this ticket and never opens a new one (owner: code; then Who runs it (the source doesn't settle the owner); time: Retry within the Diagnosing allowance; then the Escalated allowance)",
       "sources": "decisions/0183 §5, §7; ticket-blueprint Steps 2-3, 13; 0184 §1-§2",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "Cause not found, or Diagnosing time exceeded (15 min / 1 h / 4 h / 1 day)",
+          "next_step": "Code moves the ticket to Escalated, raises the badge one tier, and writes what was tried to the thread; the next tier's role (decision tree, Q2-Q3) takes it",
+          "owner": "code (status); the role at the next tier (0183 §7)",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        },
+        {
+          "when": "Can't be reproduced",
+          "next_step": "Pending · Requester reply: the question is asked in the thread",
+          "owner": "the owner who picked the ticket up; code sends the reminders",
+          "time": "Reminder at 2 days, closed with a note at 7 (0184 §2)"
+        },
+        {
+          "when": "Couldn't check (environment down)",
+          "next_step": "Code retries the pre-check; still down, it raises an alert that escalates this ticket and never opens a new one",
+          "owner": "code; then Who runs it (the source doesn't settle the owner)",
+          "time": "Retry within the Diagnosing allowance; then the Escalated allowance"
+        }
+      ]
     },
     {
       "id": "plan",
@@ -58,9 +78,29 @@
       "who": "The deciding PM (an agent or a session mirroring it); the lane's roles propose; Tier IV executive for high-risk territory",
       "limits": "Time 5 min / 15 min / 60 min / 4 h; terms lock at approval; a later change is a recorded change by the owner (0183 §1.4)",
       "go_no_go": "Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved, and the integration map complete. No-go: names the missing ruling, the undefined item, or a Done-when with no tool to run it on live. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "A question not set is recorded once in the thread and the ticket waits Pending · Requester reply or Other ticket; a clash on parts goes Pending · Other ticket (not a failure)",
+      "on_failure": "A ruling or fact isn't set: One precise question is recorded in the thread; the ticket waits Pending · Requester reply for the role with authority at that tier (Tier V: a Decision Brief) (owner: the deciding PM asks; the role with authority at the tier answers (decision tree); Tier V via the CEO; time: Reminder at 2 days, closed with a note at 7; the ticket escalates one tier on the Evaluating allowance (15 min / 1 h / 4 h / 1 day)); A Done-when is undefined, has no tool to run it on live, or the integration map is incomplete (No-go at Planning): Rework with the gap named in the thread; nothing enters Design (owner: the deciding PM (Who runs it (the source doesn't settle the owner)); time: Evaluating allowance: 15 min / 1 h / 4 h / 1 day; two failures in the stage escalate (0183 §7)); Parts clash with another ticket's claim: Pending · Other ticket, naming the holder; or the plan joins the holder's release (owner: code (status); the deciding PM chooses to join; time: The holder's own times; resumes by itself when the claim is returned (0184 §2))",
       "sources": "decisions/0183 §2, §6; 0180 tiers; ticket-blueprint Steps 2, 4, 5; design doc 'Checks move to the stage where they belong'; decisions/0184 §3 note of 2026-12-18 (~17:25 UTC)",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "A ruling or fact isn't set",
+          "next_step": "One precise question is recorded in the thread; the ticket waits Pending · Requester reply for the role with authority at that tier (Tier V: a Decision Brief)",
+          "owner": "the deciding PM asks; the role with authority at the tier answers (decision tree); Tier V via the CEO",
+          "time": "Reminder at 2 days, closed with a note at 7; the ticket escalates one tier on the Evaluating allowance (15 min / 1 h / 4 h / 1 day)"
+        },
+        {
+          "when": "A Done-when is undefined, has no tool to run it on live, or the integration map is incomplete (No-go at Planning)",
+          "next_step": "Rework with the gap named in the thread; nothing enters Design",
+          "owner": "the deciding PM (Who runs it (the source doesn't settle the owner))",
+          "time": "Evaluating allowance: 15 min / 1 h / 4 h / 1 day; two failures in the stage escalate (0183 §7)"
+        },
+        {
+          "when": "Parts clash with another ticket's claim",
+          "next_step": "Pending · Other ticket, naming the holder; or the plan joins the holder's release",
+          "owner": "code (status); the deciding PM chooses to join",
+          "time": "The holder's own times; resumes by itself when the claim is returned (0184 §2)"
+        }
+      ]
     },
     {
       "id": "design",
@@ -81,9 +121,23 @@
       "who": "Public UI/UX designers; the Design reviewer; Simplicity Guardian; Editorial Director; Privacy & 0066 Guards; account advocates",
       "limits": "Review 15 min per round, 25 min to produce; 3 rounds, then the PM splits or escalates",
       "go_no_go": "Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer, or the design does not match the integration map (back to Planning). Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Round 3 unresolved: Escalated one tier; a Tier V question becomes a Decision Brief",
+      "on_failure": "A reviewer returns changes: Rework: the changes are listed per reviewer in the thread and the designer revises (owner: the designer (Who runs it (the source doesn't settle the owner)); time: Review 15 min per round, 25 min to produce; up to 3 rounds); Round 3 unresolved, or the design doesn't match the integration map: A map mismatch goes back to Planning with the gap named; otherwise Escalated one tier; a Tier V question becomes a Decision Brief (owner: code (status); the PM, then the Tier IV executive for a high-risk territory; the CEO for Tier V; time: Escalated allowance: 30 min / 2 h / 1 day / 1 day)",
       "sources": "ticket-blueprint Step 5; decisions/0058; R7, R17, R33",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "A reviewer returns changes",
+          "next_step": "Rework: the changes are listed per reviewer in the thread and the designer revises",
+          "owner": "the designer (Who runs it (the source doesn't settle the owner))",
+          "time": "Review 15 min per round, 25 min to produce; up to 3 rounds"
+        },
+        {
+          "when": "Round 3 unresolved, or the design doesn't match the integration map",
+          "next_step": "A map mismatch goes back to Planning with the gap named; otherwise Escalated one tier; a Tier V question becomes a Decision Brief",
+          "owner": "code (status); the PM, then the Tier IV executive for a high-risk territory; the CEO for Tier V",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        }
+      ]
     },
     {
       "id": "build",
@@ -106,9 +160,29 @@
       "who": "A builder session or agent, on the cheapest model that does it well; never the one who verifies (0183 §1.4, §10)",
       "limits": "Time 15 min / 30 min / 2 h / 8 h; 200k context handoff at a handoff point (R6); cost over 2x the kind's norm trips a guard rail",
       "go_no_go": "Go: every test passes, render matches the mockup, evidence attached. No-go: failing test, mismatch with the mockup, or mismatch with the integration map named. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Rework in the same call; two failures in the stage escalate; short capacity is Delayed and resumes by itself (0183 §4.5)",
+      "on_failure": "A test fails, the render doesn't match the mockup, or the build doesn't match the integration map: Rework in the same call, with the failing item named; two failures in the stage escalate (owner: the builder (Who runs it (the source doesn't settle the owner)); time: Build limit: 15 min / 30 min / 2 h / 8 h; Escalated allowance after two failures); Capacity is short: Delayed (not a failure): the ticket keeps its status and resumes by itself on the event that frees capacity (0183 §4.5) (owner: code; time: Measured norm, no seed (0183 §4.5)); Time exceeded or a runaway loop (guard rail): The guard rail pauses only the offender, records why, and opens a ticket for the cause; the ticket escalates (owner: code; the offender's lane manager (0183 §5); time: Escalated allowance: 30 min / 2 h / 1 day / 1 day)",
       "sources": "decisions/0183 §2, §4.5, §6, §10; R6-R8, R10, R16",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "A test fails, the render doesn't match the mockup, or the build doesn't match the integration map",
+          "next_step": "Rework in the same call, with the failing item named; two failures in the stage escalate",
+          "owner": "the builder (Who runs it (the source doesn't settle the owner))",
+          "time": "Build limit: 15 min / 30 min / 2 h / 8 h; Escalated allowance after two failures"
+        },
+        {
+          "when": "Capacity is short",
+          "next_step": "Delayed (not a failure): the ticket keeps its status and resumes by itself on the event that frees capacity (0183 §4.5)",
+          "owner": "code",
+          "time": "Measured norm, no seed (0183 §4.5)"
+        },
+        {
+          "when": "Time exceeded or a runaway loop (guard rail)",
+          "next_step": "The guard rail pauses only the offender, records why, and opens a ticket for the cause; the ticket escalates",
+          "owner": "code; the offender's lane manager (0183 §5)",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        }
+      ]
     },
     {
       "id": "send",
@@ -129,9 +203,23 @@
       "who": "Code (tools/page-audit/send.py)",
       "limits": "Instant; refusal is final until fixed at the cause (R8)",
       "go_no_go": "Go: accepted into releases/inbox/. No-go: a refusal naming the file or missing item; nothing reaches staging. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Fix at the cause and send again; never a workaround; two refusals in a stage escalate",
+      "on_failure": "The code check at the door refuses the package: Fix at the cause and send again (never a workaround, R8); the refusal names the file or missing item (owner: the builder who sent it (Who runs it (the source doesn't settle the owner)); time: Within the Build limit; two refusals in the stage escalate (0183 §7)); Couldn't check (newest live copy can't be fetched): Code retries the fetch; still failing, an alert escalates this ticket (owner: code; then Who runs it (the source doesn't settle the owner); time: Retry at once; Escalated allowance)",
       "sources": "R10, R8; tools/page-audit/send.py; 0184 §3",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "The code check at the door refuses the package",
+          "next_step": "Fix at the cause and send again (never a workaround, R8); the refusal names the file or missing item",
+          "owner": "the builder who sent it (Who runs it (the source doesn't settle the owner))",
+          "time": "Within the Build limit; two refusals in the stage escalate (0183 §7)"
+        },
+        {
+          "when": "Couldn't check (newest live copy can't be fetched)",
+          "next_step": "Code retries the fetch; still failing, an alert escalates this ticket",
+          "owner": "code; then Who runs it (the source doesn't settle the owner)",
+          "time": "Retry at once; Escalated allowance"
+        }
+      ]
     },
     {
       "id": "release",
@@ -151,9 +239,35 @@
       "who": "Code (Releases, ReleaseWatch); Staging & Release Workers propose next steps on a stop",
       "limits": "Time 15 min / 30 min / 2 h / 8 h; one release at a time until parallel releases are live (R10)",
       "go_no_go": "Go: live and byte-checked. No-go: smoke check or byte check failed. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "A failed smoke check rolls back automatically and returns the ticket to Resolving with the reason; an environment failure is 'couldn't check'; after two withdrawals the PM splits, rescopes or closes",
+      "on_failure": "The smoke check fails: Automatic rollback; the ticket returns to Resolving with the reason named (owner: code (rollback); the builder reworks; time: At once; then the Resolving allowance (45 min / 2 h / by due date / 1 day)); Couldn't check (environment down): Wait and retry; no connection, an alert that escalates this ticket (never a new one); Staging & Release Workers propose the next step (owner: code; then Staging & Release Workers (blueprint, Release); time: Within the Release limit 15 min / 30 min / 2 h / 8 h; then the Escalated allowance); The byte check or sync fails: Roll back by the delivery log and escalate (owner: code (rollback); the CTO's lane for releases (0183 note, item 7); time: At once; Escalated allowance); Two withdrawals: The PM splits, rescopes or closes the ticket (owner: the deciding PM; time: Escalated allowance)",
       "sources": "decisions/0159, 0165, 0179, 0183 §12-13; R10; design doc 'How the staging checks fail'",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "The smoke check fails",
+          "next_step": "Automatic rollback; the ticket returns to Resolving with the reason named",
+          "owner": "code (rollback); the builder reworks",
+          "time": "At once; then the Resolving allowance (45 min / 2 h / by due date / 1 day)"
+        },
+        {
+          "when": "Couldn't check (environment down)",
+          "next_step": "Wait and retry; no connection, an alert that escalates this ticket (never a new one); Staging & Release Workers propose the next step",
+          "owner": "code; then Staging & Release Workers (blueprint, Release)",
+          "time": "Within the Release limit 15 min / 30 min / 2 h / 8 h; then the Escalated allowance"
+        },
+        {
+          "when": "The byte check or sync fails",
+          "next_step": "Roll back by the delivery log and escalate",
+          "owner": "code (rollback); the CTO's lane for releases (0183 note, item 7)",
+          "time": "At once; Escalated allowance"
+        },
+        {
+          "when": "Two withdrawals",
+          "next_step": "The PM splits, rescopes or closes the ticket",
+          "owner": "the deciding PM",
+          "time": "Escalated allowance"
+        }
+      ]
     },
     {
       "id": "verify",
@@ -173,9 +287,35 @@
       "who": "Fixed code procedure. The builder never verifies its own work. [Replaced 2026-12-18: 'until proven on 10 tickets, Jason or a session following the same procedure confirms each result'.]",
       "limits": "Time 5 min / 15 min / 1 h / 4 h; a cost cap",
       "go_no_go": "Go (per item, with evidence): the ticket moves to Resolved once a Reply is delivered. No-go: names which item failed and why. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "No-go: back to Resolving with the gap; 'couldn't check': Escalated; roll back first if leaving it causes harm (money, data, privacy, nations' land, a broken page)",
+      "on_failure": "A Done-when item is No-go: Back to Resolving with the failed item named in the thread (owner: code (status); the owner of the failed task; time: Resolving allowance: 45 min / 2 h / by due date / 1 day); Couldn't check (environment, or a page can't be read): The page is re-read twice, then the ticket is Escalated (never passed unread); an alert escalates this ticket (owner: code; then the escalation role (0183 §7); time: Verifying allowance 5 min / 15 min / 1 h / 4 h; then the Escalated allowance); Leaving the change live causes harm (money, data, privacy, nations' land, a broken page): Roll back first, then rework (owner: code (rollback); the Tier IV executive for the territory; time: At once; Escalated allowance); Verifying time exceeded: Escalated one tier (owner: code; time: Escalated allowance: 30 min / 2 h / 1 day / 1 day)",
       "sources": "ticket-blueprint Step 11; design doc 'Concept approved'; 0183 §2",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "A Done-when item is No-go",
+          "next_step": "Back to Resolving with the failed item named in the thread",
+          "owner": "code (status); the owner of the failed task",
+          "time": "Resolving allowance: 45 min / 2 h / by due date / 1 day"
+        },
+        {
+          "when": "Couldn't check (environment, or a page can't be read)",
+          "next_step": "The page is re-read twice, then the ticket is Escalated (never passed unread); an alert escalates this ticket",
+          "owner": "code; then the escalation role (0183 §7)",
+          "time": "Verifying allowance 5 min / 15 min / 1 h / 4 h; then the Escalated allowance"
+        },
+        {
+          "when": "Leaving the change live causes harm (money, data, privacy, nations' land, a broken page)",
+          "next_step": "Roll back first, then rework",
+          "owner": "code (rollback); the Tier IV executive for the territory",
+          "time": "At once; Escalated allowance"
+        },
+        {
+          "when": "Verifying time exceeded",
+          "next_step": "Escalated one tier",
+          "owner": "code",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        }
+      ]
     },
     {
       "id": "reply",
@@ -194,9 +334,23 @@
       "who": "The owner or the lane's Customer Service role; code sends",
       "limits": "Immediate; reminder at 2 days and closed with a note at 7 for a question",
       "go_no_go": "Go only once delivered (email and account inbox). No-go: a bounce or failure. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "A bounce escalates the ticket; a ticket can't reach Resolved without a delivered Reply; never a dead end (R26)",
+      "on_failure": "The reply bounces or fails to deliver: No-go: the ticket can't reach Resolved; code tries the other path (account inbox, or email) and the ticket escalates (owner: code; the Customer Service lane (Who runs it (the source doesn't settle the owner)); time: Escalated allowance: 30 min / 2 h / 1 day / 1 day); A question to the requester goes unanswered: Pending · Requester reply: reminder, then closed with a note (owner: code; time: Reminder at 2 days, closed with a note at 7 (0184 §2))",
       "sources": "design doc 'Concept approved'; decisions/0167; R19, R26",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "The reply bounces or fails to deliver",
+          "next_step": "No-go: the ticket can't reach Resolved; code tries the other path (account inbox, or email) and the ticket escalates",
+          "owner": "code; the Customer Service lane (Who runs it (the source doesn't settle the owner))",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        },
+        {
+          "when": "A question to the requester goes unanswered",
+          "next_step": "Pending · Requester reply: reminder, then closed with a note",
+          "owner": "code",
+          "time": "Reminder at 2 days, closed with a note at 7 (0184 §2)"
+        }
+      ]
     },
     {
       "id": "correct-data",
@@ -217,9 +371,29 @@
       "who": "Code, called by the owner; money records only by the CFO under 0178 (never Undo for money)",
       "limits": "Within the area's access; high-risk territory needs the Tier IV review first",
       "go_no_go": "Go: after-value read back equals the corrected value. No-go: mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Restore from the backup; a major data change goes to the CIO; escalate on two failures",
+      "on_failure": "The read-back after the change doesn't equal the corrected value: Restore from the backup (Undo) and rework; money records never Undo: the CFO under 0178 (R23) (owner: code (restore); the owner reworks; the CFO for money; time: At once; then the Resolving allowance); A major data change or high-risk territory isn't yet reviewed: No change is made: the ticket is Escalated to the Tier IV executive (the CIO for data) (owner: code (status); the CIO; time: Escalated allowance: 30 min / 2 h / 1 day / 1 day); Two failures in the stage: Escalated one tier (0183 §7) (owner: code; time: Escalated allowance)",
       "sources": "R5, R11, R29, R33; decisions/0066, 0178, 0164",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "The read-back after the change doesn't equal the corrected value",
+          "next_step": "Restore from the backup (Undo) and rework; money records never Undo: the CFO under 0178 (R23)",
+          "owner": "code (restore); the owner reworks; the CFO for money",
+          "time": "At once; then the Resolving allowance"
+        },
+        {
+          "when": "A major data change or high-risk territory isn't yet reviewed",
+          "next_step": "No change is made: the ticket is Escalated to the Tier IV executive (the CIO for data)",
+          "owner": "code (status); the CIO",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        },
+        {
+          "when": "Two failures in the stage",
+          "next_step": "Escalated one tier (0183 §7)",
+          "owner": "code",
+          "time": "Escalated allowance"
+        }
+      ]
     },
     {
       "id": "change-setting",
@@ -239,9 +413,23 @@
       "who": "Code; the owner or the lane's role within authority",
       "limits": "A high-risk setting needs the Tier IV executive; money rules the CFO",
       "go_no_go": "Go: new value read back live. No-go: unchanged or different. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Revert to the old value; escalate",
+      "on_failure": "The read-back shows the setting unchanged or different: Revert to the old value (Undo, or Edit for entered values) and rework (owner: code (revert); the owner reworks (Who runs it (the source doesn't settle the owner)); time: At once; then the Resolving allowance); A new setting outside an approved plan, or in a high-risk territory, isn't confirmed: No change is made: the ticket goes to the Tier IV executive for confirmation (R3a); Tier V via the CEO (owner: code (status); the Tier IV executive; time: Escalated allowance)",
       "sources": "R3, R3a, R14, R23; decisions/0109",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "The read-back shows the setting unchanged or different",
+          "next_step": "Revert to the old value (Undo, or Edit for entered values) and rework",
+          "owner": "code (revert); the owner reworks (Who runs it (the source doesn't settle the owner))",
+          "time": "At once; then the Resolving allowance"
+        },
+        {
+          "when": "A new setting outside an approved plan, or in a high-risk territory, isn't confirmed",
+          "next_step": "No change is made: the ticket goes to the Tier IV executive for confirmation (R3a); Tier V via the CEO",
+          "owner": "code (status); the Tier IV executive",
+          "time": "Escalated allowance"
+        }
+      ]
     },
     {
       "id": "escalate",
@@ -261,9 +449,29 @@
       "who": "Code picks the route; the escalation role judges",
       "limits": "Critical 30 min, Urgent 2 h, Due and Routine 1 day, then up another tier",
       "go_no_go": "Go: 'Escalation done: ...' recorded and the ticket returned to where it was. No-go: time passes and the tier rises again. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Tier V goes to the CEO, then a Decision Brief; never to Jason below Tier V",
+      "on_failure": "No 'Escalation done: ...' within the time: The ticket rises another tier and the thread records why (owner: code; time: Escalated allowance per tier: 30 min / 2 h / 1 day / 1 day); Nothing cited settles the route (decision tree, Q5): It goes to Tier V: the CEO answers within its authority or sends a Decision Brief (owner: the CEO; time: Escalated allowance); A Tier V question is unanswered: Pending · Requester reply (Jason); never auto-approved (owner: code sends the reminders; time: Reminder at 2 days, closed with a note at 7 (0184 §2))",
       "sources": "decisions/0183 §7; ticket-blueprint Steps 2, 12; R20",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "No 'Escalation done: ...' within the time",
+          "next_step": "The ticket rises another tier and the thread records why",
+          "owner": "code",
+          "time": "Escalated allowance per tier: 30 min / 2 h / 1 day / 1 day"
+        },
+        {
+          "when": "Nothing cited settles the route (decision tree, Q5)",
+          "next_step": "It goes to Tier V: the CEO answers within its authority or sends a Decision Brief",
+          "owner": "the CEO",
+          "time": "Escalated allowance"
+        },
+        {
+          "when": "A Tier V question is unanswered",
+          "next_step": "Pending · Requester reply (Jason); never auto-approved",
+          "owner": "code sends the reminders",
+          "time": "Reminder at 2 days, closed with a note at 7 (0184 §2)"
+        }
+      ]
     },
     {
       "id": "decision-brief",
@@ -285,9 +493,29 @@
       "who": "Executive Translator & Briefing Lead; the CEO sends; code enforces the format",
       "limits": "One brief per decision; no reminder loops",
       "go_no_go": "Go: the brief passes the four-part check and is delivered. No-go: a missing part, refused by code. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Reworded and resent; an unanswered brief leaves the ticket Pending · Requester reply (Jason), never auto-approved",
+      "on_failure": "Code refuses the brief (a part of the four is missing): The Executive Translator rewrites it and sends again; nothing reaches Jason incomplete (owner: the Executive Translator & Briefing Lead; time: Before sending; the ticket's Escalated allowance); The brief is unanswered: Pending · Requester reply (Jason); never auto-approved (owner: code sends the reminders; time: Reminder at 2 days, closed with a note at 7 (0184 §2)); The email doesn't deliver: The brief is resent once with its full link; a second failure is escalated to the CEO (owner: code; then the CEO; time: Escalated allowance)",
       "sources": "R20, R21; decisions/0180, 0183 §1.1; design doc 'Concept approved'",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "Code refuses the brief (a part of the four is missing)",
+          "next_step": "The Executive Translator rewrites it and sends again; nothing reaches Jason incomplete",
+          "owner": "the Executive Translator & Briefing Lead",
+          "time": "Before sending; the ticket's Escalated allowance"
+        },
+        {
+          "when": "The brief is unanswered",
+          "next_step": "Pending · Requester reply (Jason); never auto-approved",
+          "owner": "code sends the reminders",
+          "time": "Reminder at 2 days, closed with a note at 7 (0184 §2)"
+        },
+        {
+          "when": "The email doesn't deliver",
+          "next_step": "The brief is resent once with its full link; a second failure is escalated to the CEO",
+          "owner": "code; then the CEO",
+          "time": "Escalated allowance"
+        }
+      ]
     },
     {
       "id": "claim-controls",
@@ -309,9 +537,29 @@
       "who": "The ticket's owner and the PM; the Tier IV executive for high-risk territory; Jason always (code enforces)",
       "limits": "A Critical ticket may take a reservation, never a lock; claims lapse after 12 h silent (R6)",
       "go_no_go": "Go: the part's state changed and the claims view shows it. No-go: a guard refused, naming it. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Refused control leaves the claim as it was and says why; claims return at live plus the byte check, and on cancel, escalation past the plan or close",
+      "on_failure": "A guard refuses the control (e.g. the part is mid-build): The claim stays as it was and the refusal names the guard; pause the build task first, then use the control (owner: the control's user: the ticket's owner or the PM (Who runs it (the source doesn't settle the owner)); time: At once; then the Resolving allowance); A part is taken, or the undo window has passed: Add part joins the holder's release, or the ticket goes Pending · Other ticket, naming the holder (owner: code (status); the PM chooses to join; time: The holder's own times (0184 §2)); A claim is held past its stage's time allowed: The ticket escalates one tier; Extend needs a reason and escalates one tier (0183 §6) (owner: code; the PM; time: Escalated allowance: 30 min / 2 h / 1 day / 1 day)",
       "sources": "decisions/0183 §6; design doc 'File claims'; tools/page-audit/checkout.py",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "A guard refuses the control (e.g. the part is mid-build)",
+          "next_step": "The claim stays as it was and the refusal names the guard; pause the build task first, then use the control",
+          "owner": "the control's user: the ticket's owner or the PM (Who runs it (the source doesn't settle the owner))",
+          "time": "At once; then the Resolving allowance"
+        },
+        {
+          "when": "A part is taken, or the undo window has passed",
+          "next_step": "Add part joins the holder's release, or the ticket goes Pending · Other ticket, naming the holder",
+          "owner": "code (status); the PM chooses to join",
+          "time": "The holder's own times (0184 §2)"
+        },
+        {
+          "when": "A claim is held past its stage's time allowed",
+          "next_step": "The ticket escalates one tier; Extend needs a reason and escalates one tier (0183 §6)",
+          "owner": "code; the PM",
+          "time": "Escalated allowance: 30 min / 2 h / 1 day / 1 day"
+        }
+      ]
     },
     {
       "id": "direct-upload",
@@ -331,11 +579,32 @@
       "who": "Jason (or a session on his recorded direction)",
       "limits": "Rare; one release at a time; never for data changes needing a backup first",
       "go_no_go": "Go: live, logged, byte-checked and recorded. No-go: a refusal or a byte mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
-      "on_failure": "Roll back by the delivery log; escalate to the CTO",
+      "on_failure": "The code check refuses the files: Fix the cause and send again; the same refusals apply (R10) (owner: Jason, or a session on his recorded direction (Who runs it (the source doesn't settle the owner)); time: At once; within the Resolving allowance); The byte check fails after the upload: Roll back by the delivery log and escalate (owner: code (rollback); the CTO's lane for releases (0183 note, item 7); time: At once; Escalated allowance); Staging was down or 'couldn't check' (the reason for the upload): A linked ticket is opened to fix what forced the bypass; this ticket goes to Verifying afterwards (owner: code opens the linked ticket; the owner of the linked ticket is the PM's choice; time: The linked ticket's own times (0184 §2))",
       "sources": "R10, R2; 0184 §6; design doc 'Hand uploads'",
-      "evidence": "what was checked, how, and the raw proof"
+      "evidence": "what was checked, how, and the raw proof",
+      "failures": [
+        {
+          "when": "The code check refuses the files",
+          "next_step": "Fix the cause and send again; the same refusals apply (R10)",
+          "owner": "Jason, or a session on his recorded direction (Who runs it (the source doesn't settle the owner))",
+          "time": "At once; within the Resolving allowance"
+        },
+        {
+          "when": "The byte check fails after the upload",
+          "next_step": "Roll back by the delivery log and escalate",
+          "owner": "code (rollback); the CTO's lane for releases (0183 note, item 7)",
+          "time": "At once; Escalated allowance"
+        },
+        {
+          "when": "Staging was down or 'couldn't check' (the reason for the upload)",
+          "next_step": "A linked ticket is opened to fix what forced the bypass; this ticket goes to Verifying afterwards",
+          "owner": "code opens the linked ticket; the owner of the linked ticket is the PM's choice",
+          "time": "The linked ticket's own times (0184 §2)"
+        }
+      ]
     }
   ],
   "standard": "Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go.",
-  "no_dead_ends": "every No-go, \"couldn't check\" and time-exceeded result names its next step, with an owner and a time: rework with the gap named, Pending with its sub-class, or escalate with the route. A result with no next step is refused by code (playbook_check, the gate tools). This is R26 (never a dead end) extended to process."
+  "no_dead_ends": "every No-go, \"couldn't check\" and time-exceeded result names its next step, with an owner and a time: rework with the gap named, Pending with its sub-class, or escalate with the route. A result with no next step is refused by code (playbook_check, the gate tools). This is R26 (never a dead end) extended to process.",
+  "failure_template": "Every failure entry has: when (the No-go, couldn't check or time-exceeded case), next_step, owner (a 0180 role or code) and time (0184 §2's allowances; escalation per 0183 §7). Where the source doesn't settle the owner, it is the action's 'Who runs it'."
 }
