@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50284790504)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50284790504 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20110,
-   "at": "2026-12-18T11:22:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50284790504)",
    "id": 1241,
    "record": {
     "kind": "question",
@@ -4314,7 +4303,18 @@
    },
    "n": 20509,
    "at": "2026-12-18T20:01:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jUdV7xpMSeYTGRr2M)",
+   "id": 2276,
+   "record": {
+    "kind": "result",
+    "body": "h1 and the h2 mapping merged. PR #2755 (h1): the hooks read a role's parameters from role_params(role, root) in tools/session-hooks/align.py, generic when no role or no releases/roles.json; rules-tests 94 pass. PR #2756: handoffs/roles-h2-mapping-2276.md maps the four sources (playbook roster, TaskCall::RULES/KINDS, TeamRunner::ruleData/CHARTERS, DesignGate::ROLES) to the role entry, lists six mismatches (role keys, no per-role tools, budget per kind, QUEUE_ROLE unset, tier 5, live PHP not in the repo) and a four-step h2 plan (roles_gen.py, scripts field, tests, r5h reads the file). Not yet: h2 itself.",
+    "role": ""
+   },
+   "n": 20510,
+   "at": "2026-12-18T20:04:36Z"
   }
  ],
- "last_n": 20509
+ "last_n": 20510
 }
