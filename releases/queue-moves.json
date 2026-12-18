@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "PM run 50289983447 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20161,
-   "at": "2026-12-18T11:55:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50289983447)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
     "body": "PM triage run 50289983447: 4 tickets (1 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
     "role": ""
    },
@@ -4363,7 +4352,18 @@
    },
    "n": 20560,
    "at": "2026-12-18T21:19:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "what": "One incident register: the single source the system learns from",
+   "record": {
+    "kind": "decision",
+    "body": "Jason's ruling (~21:20): 'combined into one, remove the three previous routes and collections.' This replaces 'feeders'. One register is the only route and the only store for rule breaks, agent corrections and system trips. Ticket incidents (QueueDispatch.php:471), Corrections' tallies and control_incidents stop writing their own stores. Records are migrated with their ids kept (IR-####, T-/W-), backed up first with an Undo, then the old stores are retired. Prior Ruling Check (R3 drop): carried out under Jason's words above. The repeat -> rules-brief.json loop reads it. After #2263 r5h.",
+    "role": "Senior CEO"
+   },
+   "n": 20561,
+   "at": "2026-12-18T21:22:50Z"
   }
  ],
- "last_n": 20560
+ "last_n": 20561
 }
