@@ -112,8 +112,8 @@
   "app/lib/SupportRun.php:runCode",
   "app/lib/SupportRun.php:agentLine",
   "app/lib/SupportRun.php:fromGit",
-  "app/lib/SupportRun.php:noRunner",
-  "app/lib/SupportQueue.php:ensureTaskColumns"
+  "app/lib/SupportQueue.php:ensureTaskColumns",
+  "app/lib/SupportRun.php:noRunnerLine"
  ],
  "gaps": [
   {
@@ -130,6 +130,11 @@
    "name": "pm-task.yml is disabled on GitHub",
    "what": "The workflow stays disabled for the Work queue; enabling it runs every kind.",
    "suggest": "A first step skips every kind except support-task, then it is enabled with gh api .../workflows/pm-task.yml/enable and undone by disable."
+  },
+  {
+   "name": "correct-data has no runner",
+   "what": "The Chief Information Officer's correct-data action has no runner today.",
+   "suggest": "r5f shows its task as No-go with a runner ticket opened through SupportIntake (the system source arrives in r5e); build the runner under that ticket."
   }
  ],
  "done_when": [
@@ -160,5 +165,59 @@
    "stage": "Build",
    "tool": "tools/support-step5-tests/r5f.php"
   }
- ]
+ ],
+ "roles": [
+  {
+   "role": "Project Manager",
+   "actions": [
+    "diagnose",
+    "plan"
+   ],
+   "runner": "code for diagnose (SupportRun::runCode: category/area check, then SupportQueue::diagnose); session task via TaskCall::send kind support-task for plan"
+  },
+  {
+   "role": "Data & Ingestion Quality Specialist",
+   "actions": [
+    "diagnose"
+   ],
+   "runner": "routed to the diagnose code runner (no role of its own is needed to check category and area)"
+  },
+  {
+   "role": "Chief Information Officer",
+   "actions": [
+    "plan",
+    "correct-data"
+   ],
+   "runner": "plan: session task (support-task); correct-data: NO RUNNER, built after r5f"
+  },
+  {
+   "role": "Build & QA Sessions",
+   "actions": [
+    "build"
+   ],
+   "runner": "session task via TaskCall apply + pm-task.yml (existing)"
+  },
+  {
+   "role": "Release & QA Engineering Lead",
+   "actions": [
+    "release"
+   ],
+   "runner": "code: send.py / land.py path (existing); the task is Done only on the byte-checked Live event"
+  },
+  {
+   "role": "Customer Support Specialists",
+   "actions": [
+    "reply"
+   ],
+   "runner": "code: SupportQueue::reply, only where the reply text exists; otherwise the task shows No-go"
+  },
+  {
+   "role": "Operations & Reconciliation Manager",
+   "actions": [
+    "verify"
+   ],
+   "runner": "session task via TaskCall verify + live-read (existing)"
+  }
+ ],
+ "no_runner_rule": "Jason, move 20484: nothing falls back to a manual or session stand-in and nothing escalates to the senior CEO. A role with no runner is built in r5f or routed to one that has it; one that cannot fit shows 'No-go: no runner for <role> \u00b7 Next: <runner ticket, opened through intake>, owner, time'."
 }
