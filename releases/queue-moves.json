@@ -1,104 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50144341469, plan 000)",
-   "id": 694,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/Releases.php, app/lib/ReleaseWatch.php, app/admin/sections.php, tools/scheduler-tests/job_audit_test.php, tools/scheduler-tests/releases_event_test.php, handoffs/timed-jobs-audit.md",
-   "n": 18086,
-   "at": "2026-12-17T20:01:00Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gktChW7eYsFnNsyX5)",
-   "id": 2033,
-   "done_when": "/admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month'; batchrun_limit_test passes; On live, Thresholds shows console_month_usd 109 as the standing Console limit (no 'December' figure) and batch_month_usd 69, settable 0 to 109 and never above the Console limit; a site batch submits past 50 USD of month spend and is refused when batches plus the site's AI (its spend or its 40 USD cap) would pass the Console limit; a Batch spend-limit refusal shows one hold line, not repeated incidents; the words 'the batch's $50' are gone from BatchRun, and FAQ 0890 says the same; from the moment it is live, batch jobs for #2030's classification, Planning tickets' ADR checks and ready Building tickets' drafts run continuously until the promotional balance reads 0 (no waiting dates: work starts at once, R38)",
-   "terms_why": "The reopen (Tier 4 'changes', 2026-12-17) approved by the CFO at move 15172 changes the terms: (1) batches plus the site's AI under the shared Console limit (batch_month_usd 69 = 109-40), (2) its max 109, (3) 109 standing, not 'for December', (4) the $50 wording. The old clause 'Thresholds shows batch_month_usd 109' and the staging read of the reopen's quoted 'for December' contradict items (1) an",
-   "n": 18087,
-   "at": "2026-12-17T20:01:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469, plan 000)",
-   "id": 694,
-   "done_when": "/admin/config/scheduler shows 'The jobs that keep the site running on time'; job_audit_test passes; releases_event_test passes; Live: the Scheduled tasks page shows no job Late for 7 days",
-   "n": 18088,
-   "at": "2026-12-17T20:01:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469)",
-   "id": 2132,
-   "stage": "building",
-   "n": 18089,
-   "at": "2026-12-17T20:01:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469)",
-   "id": 2132,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50144341469 delivers it now, group \"restore dropped admin content\", P2, team: builder, design, verifier; with #2132, #2133. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18090,
-   "at": "2026-12-17T20:01:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469, plan 000)",
-   "id": 694,
-   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/Releases.php, app/lib/ReleaseWatch.php, app/admin/sections.php, tools/scheduler-tests/job_audit_test.php, tools/scheduler-tests/releases_event_test.php, handoffs/timed-jobs-audit.md",
-   "n": 18091,
-   "at": "2026-12-17T20:01:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469, plan 000)",
-   "id": 694,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (scheduler page text, job_audit_test naming every Scheduler::JOBS key, releases_event_test for delivery records going live on each sync, 7 days no job Late) and scope written from app/lib/Scheduler.php JOBS and decisions/0183 \u00a79, R38; no new setting invented.",
-    "role": "project-manager"
-   },
-   "n": 18092,
-   "at": "2026-12-17T20:01:21Z"
-  },
-  {
-   "session": "PM task call (139-261217194516)",
-   "id": 139,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 139-261217194516: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the second look still read the kit page with an empty listing number (`&listing=`), so the page ran none of the five checks. It only showed \"Enter a listing's number to run the five checks.\" (cost $0.12) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50141857154",
-    "role": "PM task call"
-   },
-   "n": 18093,
-   "at": "2026-12-17T20:01:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469)",
-   "id": 2133,
-   "stage": "building",
-   "n": 18094,
-   "at": "2026-12-17T20:01:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469)",
-   "id": 2133,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50144341469 delivers it now, group \"restore dropped admin content\", P2, team: builder, design, verifier; with #2132, #2133. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18095,
-   "at": "2026-12-17T20:01:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50144341469, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50144341469 plan 000 (#694): done \u00b7 1 planned, 0 asked \u00b7 cost $0.26",
-    "role": ""
-   },
-   "n": 18096,
-   "at": "2026-12-17T20:01:32Z"
-  },
-  {
    "session": "Builder (session_01CXLi5k42g8UDaWzS3izP4g)",
    "id": 2110,
    "record": {
@@ -9850,7 +9752,18 @@
    },
    "n": 19009,
    "at": "2026-12-18T02:01:00Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50205785723)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50205785723 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50205785723",
+    "role": ""
+   },
+   "n": 19010,
+   "at": "2026-12-18T02:01:56Z"
   }
  ],
- "last_n": 19009
+ "last_n": 19010
 }
