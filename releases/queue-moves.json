@@ -1,95 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2030-261217203827)",
-   "id": 2030,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2030-261217203827: done \u00b7 queue cleanup live: 0 guard-rail tickets, no Unstick targets an Unstick, proving-set hold gone, 295 open, cleanup test 47/47. (cost $0.14) (limit five_hour allowed_warning 93%, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50152291143",
-    "role": "PM task call"
-   },
-   "n": 18313,
-   "at": "2026-12-17T20:49:06Z"
-  },
-  {
-   "session": "PM task call (998-261217204504)",
-   "id": 998,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call: ADR check on overdue #998",
-    "role": "PM task call"
-   },
-   "n": 18314,
-   "at": "2026-12-17T20:49:19Z"
-  },
-  {
-   "session": "PM task call (747-261217204509)",
-   "id": 747,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 747-261217204509: done \u00b7 COO answer recorded on #747 as move 18301: it stays whole, and the watched event is a Builder release applying the batch draft. No tier 5. (cost $0.11) (limit five_hour allowed_warning 92%, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50153580417",
-    "role": "PM task call"
-   },
-   "n": 18315,
-   "at": "2026-12-17T20:49:27Z"
-  },
-  {
-   "session": "PM task call (998-261217204504)",
-   "id": 998,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set and built, so no replan. Evidence: PR #2213 merged (queue.py new writes goal_words); tools/batch-tests/test_queue_new_goal.py prints OK; releases/help-plan.json G29 state 'done' with goal and stage moves 3730-3735 for #921, #924, #925; the batch draft (msgbatch_0163t3DvwRjGDaKSWFJBFmFG) asked for no further change. Decision: route #998 to the Project Manager to move it Confirm to done on that evidence (tests pass; Live is the data-only queue.py change on main, no site release); I do not move the stage (R0, 0182 \u00a72.5). Residual check for the PM: #921/#924/#925 read as live and out of Planning on /admin/work-queue; if any still holds, open a new G29 follow-up rather than re-taking #998. R5 link: already set (Jason 2026-12-10, #628 move 1990 (3); help plan G18).",
-    "role": "PM task call"
-   },
-   "n": 18316,
-   "at": "2026-12-17T20:49:38Z"
-  },
-  {
-   "session": "PM task call (998-261217204504)",
-   "id": 998,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 18317,
-   "at": "2026-12-17T20:49:41Z"
-  },
-  {
-   "session": "PM task call (998-261217204504)",
-   "id": 998,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 998-261217204504: done \u00b7 #998 is already built (PR #2213; test_queue_new_goal.py prints OK; G29 done), so the answer routes it to the Project Manager to Confirm on that evidence. (cost $0.11) (limit five_hour allowed_warning 94%, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50153555300",
-    "role": "PM task call"
-   },
-   "n": 18318,
-   "at": "2026-12-17T20:50:33Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r6c decisions: (1) 'no site files' = the plan (DraftCheck::scopeFor) names no app/, website/ or trvgo/ path, the ticket names no release, no .zip release record and no release.json naming it, and its verifier names no live release; any of those and the release path decides as before. (2) Its verifier's pass is the newer of a verifier session's record and its verify call's 'Task call <call>: done' (#2124 had only the call). (3) Evidence = a commit ('commit <sha>', 'in main (<sha>)', 'Landed on main: <sha>') or PR ('PR #<n>') named on its records that GitHub's compare says main holds (DraftCheck::onMain / new prOnMain; R2's merge-base --is-ancestor); GitHub silent = never guessed, asked on the next event; not in main = said once. (4) Its pre-build sketch step (#2109's step 277) is confirmed as no screen to sketch. (5) A final verdict line counts only at a line start or after a sentence end, 'pass' ending the record, 'fail' with reasons. GaugeTasks::advance's own 'Done: confirmed' path for release-less tickets is left as it is (a counted already-done site change legitimately has no release).",
-    "role": "Builder"
-   },
-   "n": 18319,
-   "at": "2026-12-17T20:50:46Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
-   "id": 2067,
-   "record": {
-    "kind": "release",
-    "body": "wq2067-r6c.zip in releases/inbox (PR #2583, merged into main): app/lib/DecidingPm.php, app/lib/DraftCheck.php, FAQ 0190; built on Sync 08284f1 (20:39 UTC). Test tools/deciding-pm-tests/r6c_2067_db.php: 26/26 on the build, 15 fail on the live copy; deciding-pm, task-call, queue and other DecidingPm/DraftCheck suites (52) the same on live and the build; e2e chain 34/36, its 7 checks failing on live too.",
-    "role": "Builder"
-   },
-   "n": 18320,
-   "at": "2026-12-17T20:50:48Z"
-  },
-  {
    "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
    "id": 2067,
    "record": {
@@ -8870,7 +8781,18 @@
    },
    "n": 19137,
    "at": "2026-12-18T02:48:46Z"
+  },
+  {
+   "session": "PM task call (726-261218024631)",
+   "id": 726,
+   "record": {
+    "kind": "start",
+    "body": "verify call started",
+    "role": "PM task call"
+   },
+   "n": 19138,
+   "at": "2026-12-18T02:51:31Z"
   }
  ],
- "last_n": 19136
+ "last_n": 19138
 }
