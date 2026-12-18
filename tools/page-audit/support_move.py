@@ -5,7 +5,9 @@ Refuses empty evidence; n is never reused. The site applies it on the push's pin
 """
 import argparse, json, os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'support-moves.json')
+REL = 'releases/support-moves.json'
 
 
 def add(path, task, ticket, evidence, session):
@@ -20,6 +22,38 @@ def add(path, task, ticket, evidence, session):
         json.dump(d, f, indent=1)
         f.write('\n')
     return n
+
+
+def add_event(d, event, work, evidence, session, go=None):
+    """#2263 r5t: a move about a Work-queue ticket's release (event 'release_live', or 'verify' with go true/false). The support tickets made
+    from that Work ticket follow it (SupportRun::onWork). Pure: edits d, returns n."""
+    if event not in ('release_live', 'verify'):
+        raise SystemExit('refused: event is release_live or verify')
+    if not str(evidence).strip() or not str(session).strip():
+        raise SystemExit('refused: a move carries its evidence and names its session')
+    n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
+    m = {'n': n, 'event': event, 'work': int(work), 'evidence': str(evidence).strip(), 'session': str(session).strip()}
+    if event == 'verify':
+        m['go'] = bool(go)
+    d['moves'].append(m)
+    return n
+
+
+def send_event(event, work, evidence, session, go=None, local=False):
+    """Writes the move to releases/support-moves.json on main (one commit, retried when another push wins; as queue.py does), or the local file."""
+    if local:
+        d = json.load(open(FILE)) if os.path.exists(FILE) else {'moves': []}
+        n = add_event(d, event, work, evidence, session, go)
+        with open(FILE, 'w') as f:
+            json.dump(d, f, indent=1); f.write('\n')
+        return n
+    import checkout
+    old, checkout.REL = checkout.REL, REL
+    old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) and isinstance(d.get('moves'), list) else {'moves': []})
+    try:
+        return checkout.commit_to_main(lambda d: add_event(d, event, work, evidence, session, go), 'Support move: %s on Work #%s (%s)' % (event, work, session[:40]))
+    finally:
+        checkout.REL, checkout.norm = old, old_norm
 
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@ if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php r5f.php
 $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $info = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . ($c || $info === null ? '' : ' ' . json_encode($info)) . "\n"; if (!$c) $fails++; };
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
-putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php';
+putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php'; SupportQueue::$follow = false;   // r5t: this test is SupportRun's one task at a time; r5t.php tests the status following the work
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 SupportQueue::reset();

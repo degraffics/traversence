@@ -7,7 +7,7 @@ declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); if (!is_file($app . '/lib/SupportQueue.php')) { fwrite(STDERR, "usage: php engine.php <site root>/app\n"); exit(2); }
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1');
-require_once $app . '/lib/SupportQueue.php'; require_once $app . '/lib/GaugeTasks.php';
+require_once $app . '/lib/SupportQueue.php'; require_once $app . '/lib/GaugeTasks.php'; SupportQueue::$follow = false;   // r5t: this test walks one engine move at a time; r5t.php tests the status following the work
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'control_gauge_tasks', 'control_log'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 $fails = 0; $n = 0;

@@ -8,7 +8,7 @@ $app = rtrim($argv[1] ?? '', '/');
 if (!is_file($app . '/lib/SupportQueue.php')) { fwrite(STDERR, "usage: php r5.php <site root>/app\n"); exit(2); }
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1');
-require_once $app . '/lib/SupportQueue.php';
+require_once $app . '/lib/SupportQueue.php'; SupportQueue::$follow = false;   // r5t: this test walks one engine move at a time; r5t.php tests the status following the work
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'comms_messages', 'comms_route', 'comms_prefs', 'comms_quiet', 'users'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 $pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
@@ -27,7 +27,10 @@ $status = fn (int $i) => (string) $row($i)['status'];
 $tierOf = fn (int $i) => (int) $row($i)['tier'];
 $lines = fn (int $i, string $k = '') => array_values(array_filter($S::thread($pdo, $i), fn ($r) => $k === '' || $r['kind'] === $k));
 $has = fn (int $i, string $needle) => count(array_filter($S::thread($pdo, $i), fn ($r) => strpos((string) $r['body'], $needle) !== false)) > 0;
-$back = fn (int $i, int $minutes) => $pdo->exec("UPDATE support_tickets SET status_at = '" . gmdate('Y-m-d H:i:s', time() - $minutes * 60) . "' WHERE id = $i");
+$back = function (int $i, int $minutes) use ($pdo) {   // r5t: the clock counts the last activity, so a ticket made old is made old all through
+    $at = gmdate('Y-m-d H:i:s', time() - $minutes * 60);
+    $pdo->exec("UPDATE support_tickets SET status_at = '$at' WHERE id = $i"); $pdo->exec("UPDATE support_thread SET at = '$at' WHERE ticket_id = $i"); $pdo->exec("UPDATE support_tasks SET done_at = '$at' WHERE ticket_id = $i AND done_at IS NOT NULL");
+};
 $to = function (int $i, string $st) use ($S, $pdo) {
     $path = ['Diagnosing' => [['picked_up', ['owner' => 'Maria']]], 'Evaluating' => [['picked_up', ['owner' => 'Maria']], ['cause_found', []]]];
     foreach ($path[$st] ?? [] as [$ev, $c]) $S::apply($pdo, $i, $ev, $c + ['reason' => 'step'], 'Walker');
