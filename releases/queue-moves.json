@@ -1,53 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5k42g8UDaWzS3izP4g)",
-   "id": 2110,
-   "record": {
-    "kind": "release",
-    "body": "Release #717 (team-vet-standin-2110.zip) withdrew itself at the staging check. The only miss was the Done when's page check \"/admin/config/team shows 'Passed'\", which only the test tickets' run (this release's job) can make true. Resent as team-vet-standin-2110-2.zip (PR #2574, eee9fd6, in main) with replaces and done_when_live, and no other change (the resend fast path).",
-    "role": ""
-   },
-   "n": 18186,
-   "at": "2026-12-17T20:18:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
-   "id": 2142,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (R3, R3a): set by decisions/0165 \u00a71 (staging carries a CSP; what it blocks is listed in Held), #237/release #586 (stg-csp.php writes Held only behind Staging::viewing(), kept), CLAUDE.md R32 and js/tv-ask.js tvSafe()/Response::unwrap (Bluehost's ModSecurity refuses a body with bare links; wrap as tvb64:), R37 (PHP 8.0), R16 (FAQ 0360 'What does staging hold'). Live code read on the mirror (Sync 2026-12-17 20:17): website/api/stg-csp.php answers only 404, 401 or 204, so the 406 is the host's firewall before PHP; StagingGate::csp() ended in report-uri /api/stg-csp.php, so the browser posted its own report (the page, the blocked address, the whole policy as bare https:// addresses), refused every time: Held never received a CSP report. The board's page blocks something only on some looks (by its data), so the refused report showed up as 'an error on a view that worked' in some after looks (tools/page-audit/page-check.mjs counts our own 4xx requests; the CSP console line itself is dropped when its source is another site's script, so the finding named only the reporter). The check's counting is right (a failed own request); the cause is on the site, fixed there. Nothing new decided: the fix carries out 0165 \u00a71 and R32.",
-    "role": ""
-   },
-   "n": 18187,
-   "at": "2026-12-17T20:19:32Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
-   "id": 2142,
-   "record": {
-    "kind": "decision",
-    "body": "Fix at the cause, staging only: StagingGate::csp() drops report-uri (the same blocking otherwise); Staging::cspReporter() is put first in <head> of every staging page by the ribbon (top of <body> when the part has no head; a card page's nonce kept) and posts each blocked address once per page as JSON with every string tvb64:-wrapped; StagingGate::cspReport() reads it back (the browser's format still read); stg-csp.php reads through it after Staging::viewing() (#237 kept). Named test tools/staging-tests/csp-report-2142.php: 9 of 11 fail on the old code, 16 of 16 pass on the fix; csp-gate.php (9) and unit.php (65) still pass. Not verified by me (Step 11 is the audit team's). Note for the auditors: card pages' own policy (app/ui/csp.php) still uses report-uri to /api/csp-report.php, which may meet the same 406 on live; not in this ticket's scope.",
-    "role": ""
-   },
-   "n": 18188,
-   "at": "2026-12-17T20:19:35Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
-   "id": 2142,
-   "release": "stg-csp-2142.zip",
-   "n": 18189,
-   "at": "2026-12-17T20:19:38Z"
-  },
-  {
-   "session": "Builder (pm-run 50146656587, group 000)",
-   "id": 721,
-   "release": "claims-721-rep-visit.zip",
-   "n": 18190,
-   "at": "2026-12-17T20:19:57Z"
-  },
-  {
    "session": "Builder (pm-run 50146656587, group 000)",
    "id": 721,
    "record": {
@@ -9164,7 +9117,18 @@
    },
    "n": 19041,
    "at": "2026-12-18T02:18:44Z"
+  },
+  {
+   "session": "PM task call (924-261218021525)",
+   "id": 924,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read/ and mirror",
+    "role": "PM task call"
+   },
+   "n": 19042,
+   "at": "2026-12-18T02:20:08Z"
   }
  ],
- "last_n": 19040
+ "last_n": 19042
 }
