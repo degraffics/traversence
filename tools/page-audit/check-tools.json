@@ -109,6 +109,12 @@
       "file": "tools/page-audit/rules_drift.py",
       "stage": "Hand-off",
       "does": "a changed handoffs/senior-ceo-*.md that carries a procedure (steps to run) instead of state and pointers is refused, unless the line points to the catalogue or a playbook (rules_check.handoff_problems)"
+    },
+    "session_hooks": {
+      "in": "session_hooks",
+      "file": "tools/session-hooks/align.py",
+      "stage": "Session",
+      "does": "cloud sessions on this repo: SessionStart loads the ticket and rules from code; PreToolUse refuses a push outside a claude/ branch PR and a live-site write outside the gated tools; Stop refuses to end a turn that changed something unrecorded on its ticket"
     }
   }
 }

@@ -4,7 +4,7 @@
 
 Each rule is enforced in one of three ways: **code** (a named check refuses the build), **cite** (the plan must fill a map field with the rule's quote), or **memory** (nothing checks it: a gap).
 
-57 rules: 20 enforced by code, 3 with a required citation (some both), 37 gaps.
+58 rules: 21 enforced by code, 3 with a required citation (some both), 37 gaps.
 
 ## Gaps, worst harm first
 
@@ -74,6 +74,7 @@ What failed on 2026-12-18 is first.
 | NEW-NEEDS-SEARCH | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: new_needs_search | Every new[] item in a map carries the grep terms it ran over decisions/, tools/, .github/ and the live mirror and what they returned; map_check refuses a new item whose kind (a ping workflow, a dispatcher or sender, an intake path, an overlapping scheduler job) already exists, naming it. #2283's founder-ping.yml against queue-ping.yml is the test case. |
 | FAILURE-IS-A-TICKET | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: failure_is_ticket | A failure path a release adds that writes only ControlLog::add, ControlAlarms::raise or error_log, with no SupportIntake::receive('system', ...) or failure(), or escalation or task on the ticket, is refused (file:line, the replacement filled in, Next: rework in Build). Code live already has is never refused retroactively; handoffs/failure-inventory-2276.md ranks what is there. SupportIntake::failure arrives with r5e (#2263). |
 | HANDOFF-NO-PROCEDURE | content | code: handoff_no_procedure | A procedure in a hand-off is how a session re-runs by hand what the catalogue's fixed procedure does (the 19:48 session verifier). A changed handoffs/senior-ceo-*.md that carries steps to run is refused unless the line points to the catalogue or a playbook; rules_drift.py runs it on the PR. |
+| SESSION-ALIGNMENT | worker | code: session_hooks | Repo hooks in .claude/settings.json run for every cloud session: SessionStart loads the ticket and the rules from code, PreToolUse refuses a push or live-site action outside the gated tools, Stop refuses to end a turn that changed something with no record on the ticket. GitHub Actions runs are exempt (the PM's runs have their own gates). |
 
 ## Every rule and its quote
 
@@ -136,6 +137,7 @@ What failed on 2026-12-18 is first.
 | NEW-NEEDS-SEARCH | decisions/0184-the-support-queue.md, §5 note 2026-12-18 (NEW-NEEDS-SEARCH) | Anything new must cite an R3 search first |
 | FAILURE-IS-A-TICKET | decisions/0184-the-support-queue.md, §5 note 2026-12-18 (FAILURE-IS-A-TICKET) | So a failure is never a log line alone |
 | HANDOFF-NO-PROCEDURE | releases/queue-moves.json, #2276 move 20500 | hand-offs carry only state and pointers, never procedures |
+| SESSION-ALIGNMENT | releases/queue-moves.json, #2276 move 20505 | alignment is enforced by the harness and the site, not by memory |
 
 ## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)
 

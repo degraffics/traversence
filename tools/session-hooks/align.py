@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Session alignment hooks (queue ticket #2276, move 20505; the senior CEO, 2026-12-18: "alignment is enforced by the harness and the site, not by memory").
+
+Run by .claude/settings.json for every cloud session on this repo:
+
+    align.py start   SessionStart: the session's ticket and the rules it works under, read from code (the ticket list, releases/rules.json,
+                     tools/page-audit/rules-brief.json), printed into its context.
+    align.py pre     PreToolUse (Bash): refuses a push or a live-site action outside the gated tools. Allowed: send.py, queue.py, support_move.py
+                     (and the other tools/page-audit scripts), and `git push` of a claude/ branch for a PR. Refused: a push to main or any
+                     other branch, a write to main through the GitHub API (contents, git refs, merges), a mutating request to the live site.
+    align.py stop    Stop: refuses to end a turn that changed something (a dirty tree, or commits not in origin/main) unless this session recorded
+                     on its ticket (releases/queue-moves.json on origin/main, by queue.py record) after the change.
+
+Only cloud sessions are held to it (CLAUDE_CODE_REMOTE=true, not GitHub Actions: the PM's runs have their own gates). The words and lists are in
+releases/rules.json "session_hooks". A hook that breaks fails open and says so on stderr: it never leaves a session stuck.
+Hook input is JSON on stdin; a refusal is exit 2 with the reason on stderr (the harness shows it to the session). Tests: tools/rules-tests/test_session_hooks.py.
+"""
+import json, os, re, shlex, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'page-audit'))
+
+
+def cfg(root=ROOT):
+    try:
+        return json.load(open(os.path.join(root, 'releases', 'rules.json'), encoding='utf-8')).get('session_hooks') or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def held(env):
+    """Only a cloud session, not a GitHub Actions run, is held to the hooks."""
+    return env.get('CLAUDE_CODE_REMOTE') == 'true' and not env.get('GITHUB_ACTIONS')
+
+
+def session_id(env, given=''):
+    s = (env.get('CLAUDE_CODE_REMOTE_SESSION_ID') or given or '').replace('cse_', 'session_')
+    return s
+
+
+def git(root, *a, timeout=20):
+    r = subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, timeout=timeout)
+    return r.returncode, r.stdout.strip()
+
+
+# --------------------------------------------------------------------------------------------------------------- PreToolUse
+def segments(command):
+    """The simple commands in a shell line: heredoc bodies dropped, split on ; && || | & and newlines outside quotes, $( ), backticks and
+    bash -c "..." bodies read as commands of their own."""
+    lines, skip, out = command.split('\n'), None, []
+    for ln in lines:
+        if skip is not None:
+            if ln.strip() == skip:
+                skip = None
+            continue
+        m = re.search(r"<<-?\s*(['\"]?)([A-Za-z_][\w]*)\1", ln)
+        if m:
+            skip = m.group(2)
+            ln = ln[:m.start()]
+        out.append(ln)
+    text, segs, cur, q, i = '\n'.join(out), [], [], '', 0
+    while i < len(text):
+        c = text[i]
+        if q:
+            cur.append(c)
+            if c == q and text[i - 1] != '\\':
+                q = ''
+        elif c in '\'"':
+            q = c; cur.append(c)
+        elif c == '&' and (text[i - 1:i] == '>' or text[i + 1:i + 2] == '>'):
+            cur.append(c)   # 2>&1, &>file: a redirection, not a command separator
+        elif c in ';\n' or (c in '&|' and text[i:i + 2] in ('&&', '||')) or c in '|&':
+            segs.append(''.join(cur)); cur = []
+            if text[i:i + 2] in ('&&', '||'):
+                i += 1
+        else:
+            cur.append(c)
+        i += 1
+    segs.append(''.join(cur))
+    more = []
+    for s in segs:
+        more += re.findall(r'\$\(([^()]*)\)', s) + re.findall(r'`([^`]*)`', s)
+    res = []
+    for s in segs + more:
+        s = s.strip().lstrip('(').rstrip(')').strip()
+        if s:
+            res.append(s)
+            try:
+                tk = shlex.split(s)
+            except ValueError:
+                continue
+            if len(tk) >= 3 and os.path.basename(tk[0]) in ('bash', 'sh', 'zsh') and tk[1] in ('-c', '-lc'):
+                res += segments(tk[2])
+    return res
+
+
+def words(seg):
+    try:
+        tk = shlex.split(seg)
+    except ValueError:
+        tk = seg.split()
+    clean, k = [], 0
+    while k < len(tk):   # redirections (2>&1, > file, >> file, &>x) are not arguments
+        if re.match(r'^(\d*|&)>>?(&\d+|\S*)$', tk[k]) and tk[k] not in ('>', '>>'):
+            pass
+        elif tk[k] in ('>', '>>', '<', '2>', '&>') and k + 1 < len(tk):
+            k += 1
+        else:
+            clean.append(tk[k])
+        k += 1
+    tk = clean
+    while tk and (re.match(r'^[A-Za-z_]\w*=', tk[0]) or os.path.basename(tk[0]) in ('sudo', 'time', 'env', 'nohup', 'command', 'exec')):
+        tk = tk[1:]
+    return tk
+
+
+def current_branch(root, cwd_arg=None):
+    rc, out = git(cwd_arg or root, 'rev-parse', '--abbrev-ref', 'HEAD')
+    return out if rc == 0 else ''
+
+
+def push_problem(tk, root, c):
+    """A reason when this `git push` is not a claude/ branch for a PR; '' when it is."""
+    i = tk.index('push') if 'push' in tk else len(tk)
+    where, k = root, 0
+    while k < i:   # git -C <dir> -c k=v push ...
+        if tk[k] == '-C' and k + 1 < len(tk):
+            where = tk[k + 1]; k += 1
+        k += 1
+    args = tk[i + 1:]
+    flags = [a for a in args if a.startswith('-')]
+    pos = [a for a in args if not a.startswith('-')]
+    if any(f in ('--all', '--mirror') or f.startswith('--mirror') for f in flags):
+        return 'git push %s pushes every branch' % ' '.join(f for f in flags if f in ('--all', '--mirror'))
+    prefix = c.get('claude_branch_prefix', 'claude/')
+    refspecs = pos[1:] if len(pos) > 1 else []
+    if not pos or (len(pos) == 1):   # no refspec: the current branch (plain `git push`, `git push origin`, `git push -u origin`)
+        b = current_branch(root, where)
+        refspecs = [b] if b and b != 'HEAD' else ['HEAD']
+    dsts = []
+    for r in refspecs:
+        r = r.lstrip('+')
+        d = r.split(':', 1)[1] if ':' in r else r
+        if d == 'HEAD' or d == '':
+            d = current_branch(root, where) or 'HEAD'
+        dsts.append(d.replace('refs/heads/', ''))
+    bad = [d for d in dsts if not d.startswith(prefix)]
+    if bad:
+        return 'git push to %s' % ', '.join(bad)
+    return ''
+
+
+def gh_problem(tk, c):
+    if 'api' not in tk:
+        return ''
+    a = tk[tk.index('api') + 1:]
+    method, path, fields = '', '', False
+    k = 0
+    while k < len(a):
+        x = a[k]
+        if x in ('-X', '--method') and k + 1 < len(a):
+            method = a[k + 1].upper(); k += 1
+        elif x.startswith('--method='):
+            method = x.split('=', 1)[1].upper()
+        elif x in ('-f', '-F', '--field', '--raw-field', '--input'):
+            fields = True; k += 1
+        elif x == '-X':
+            pass
+        elif not x.startswith('-') and not path:
+            path = x
+        k += 1
+    method = method or ('POST' if fields else 'GET')
+    if method == 'GET':
+        return ''
+    p = path.strip('/')
+    for pat in c.get('gh_api_refused', []):
+        if re.search(pat, p):
+            return 'gh api %s %s writes to the repository outside a claude/ PR (%s)' % (method, p, pat)
+    return ''
+
+
+def site_problem(tk, c):
+    cmd = os.path.basename(tk[0]) if tk else ''
+    hosts = c.get('live_hosts', [])
+    line = ' '.join(tk)
+    if not any(h in line for h in hosts):
+        return ''
+    if cmd in ('ssh', 'scp', 'sftp', 'ftp', 'rsync', 'lftp'):
+        return '%s to the live host' % cmd
+    if cmd in ('curl', 'wget', 'http', 'https', 'xh'):
+        mutating = any(t in ('-d', '-F', '-T', '--data', '--data-raw', '--data-binary', '--data-urlencode', '--form', '--upload-file', '--post-data', '--post-file') or t.startswith(('--data', '--form', '--post-'))
+                       for t in tk)
+        for j, t in enumerate(tk):
+            if t in ('-X', '--request') and j + 1 < len(tk) and tk[j + 1].upper() in ('POST', 'PUT', 'PATCH', 'DELETE'):
+                mutating = True
+        if mutating:
+            return 'a %s request that writes to the live site' % cmd
+    return ''
+
+
+def pre(event, env, root=ROOT):
+    """(code, message): 2 refuses the Bash command."""
+    if not held(env) or event.get('tool_name') != 'Bash':
+        return 0, ''
+    c = cfg(root)
+    command = str((event.get('tool_input') or {}).get('command') or '')
+    for seg in segments(command):
+        tk = words(seg)
+        if not tk:
+            continue
+        cmd = os.path.basename(tk[0])
+        why = ''
+        if cmd == 'git' and 'push' in tk:
+            why = push_problem(tk, event.get('cwd') or root, c)
+            if why:
+                nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; a release goes through send.py, a ticket move through queue.py'
+        elif cmd == 'gh':
+            why = gh_problem(tk, c)
+            nxt = 'change files on a claude/<topic> branch and open a PR (R2); a release goes through send.py, a ticket move through queue.py'
+        else:
+            why = site_problem(tk, c)
+            nxt = 'send a change as a release with send.py, move a ticket with queue.py or support_move.py, read the live site with live-read.yml'
+        if why:
+            return 2, ('Refused by the session-alignment hook (#2276 move 20505): %s, in `%s`. Work reaches main and the live site only through the gated tools '
+                       '(send.py, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (why, seg[:120], nxt))
+    return 0, ''
+
+
+# --------------------------------------------------------------------------------------------------------------- Stop
+def iso_epoch(s):
+    import calendar
+    try:
+        return calendar.timegm(time.strptime(str(s).replace('T', ' ').rstrip('Z')[:19], '%Y-%m-%d %H:%M:%S'))
+    except ValueError:
+        return 0
+
+
+def changed_at(root):
+    """The newest moment something changed here (epoch), 0 when nothing did: a dirty file's mtime, or the commit time of a commit not in origin/main."""
+    t = 0
+    rc, out = git(root, 'status', '--porcelain')
+    if rc == 0:
+        for ln in out.splitlines():
+            p = ln[3:].split(' -> ')[-1].strip().strip('"')
+            try:
+                t = max(t, int(os.path.getmtime(os.path.join(root, p))))
+            except OSError:
+                t = max(t, int(time.time()))   # a deleted file: changed now
+    rc, out = git(root, 'log', 'origin/main..HEAD', '--format=%ct')
+    if rc == 0 and out:
+        t = max([t] + [int(x) for x in out.split() if x.isdigit()])
+    return t
+
+
+def moves(root, fetch=True):
+    if fetch:
+        try:
+            git(root, 'fetch', '-q', 'origin', 'main', timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    rc, out = git(root, 'show', 'origin/main:releases/queue-moves.json')
+    try:
+        return json.loads(out if rc == 0 and out else open(os.path.join(root, 'releases', 'queue-moves.json'), encoding='utf-8').read()).get('moves') or []
+    except (OSError, ValueError):
+        return []
+
+
+def recorded_since(moves_, sid, t):
+    """The moves this session made at or after t (epoch): its records on its tickets."""
+    tail = sid.replace('session_', '')
+    return [m for m in moves_ if tail and tail in str(m.get('session', '')) and iso_epoch(m.get('at', '')) >= t - 1]
+
+
+def stop(event, env, root=ROOT, fetch=True):
+    """(code, message): 2 refuses to let the turn end."""
+    if not held(env):
+        return 0, ''
+    if event.get('stop_hook_active'):
+        return 0, ''   # already asked once this stop: never a loop
+    sid = session_id(env, event.get('session_id', ''))
+    if not sid:
+        return 0, ''
+    t = changed_at(root)
+    if not t:
+        return 0, ''
+    if recorded_since(moves(root, fetch), sid, t):
+        return 0, ''
+    tk = env.get('QUEUE_TICKET') or (re.search(r'-(\d{3,5})$', current_branch(root)) or [None, '<ticket>'])[1]
+    return 2, ('Refused by the session-alignment hook (#2276 move 20505): this session changed something (%s) and has not recorded it on its ticket since. '
+               'Record what changed and where it is: python3 tools/page-audit/queue.py record %s result --note "<what is done, its link, what is needed>"'
+               ' (a failure: kind incident). Next: record it on the ticket, then end the turn; owner this session, now.' % (
+                   time.strftime('%H:%M UTC', time.gmtime(t)), tk))
+
+
+# --------------------------------------------------------------------------------------------------------------- SessionStart
+def start(event, env, root=ROOT):
+    if not held(env):
+        return 0, ''
+    out = ['Session alignment (#2276 move 20505): read from code, not memory.']
+    tk = env.get('QUEUE_TICKET') or (re.search(r'-(\d{3,5})$', current_branch(root)) or [None, ''])[1]
+    line = ''
+    if tk:
+        try:
+            import ticket as tkt
+            t = tkt.listed(root).get(int(tk))
+            line = '#%s %s (stage %s)' % (tk, t['what'][:200], t['stage']) if t else ''
+        except Exception:   # noqa: BLE001 - the list may not be readable here
+            line = ''
+    out.append('Your ticket: ' + (line or ('#%s (not on the open list: ask the Project Manager on its thread)' % tk if tk else 'none named. Take one from the queue (python3 tools/page-audit/queue.py); no ticket, no work (R5, 0184).')))
+    try:
+        brief = json.load(open(os.path.join(root, 'tools', 'page-audit', 'rules-brief.json'), encoding='utf-8'))
+        out.append('Rules every task works under (tools/page-audit/rules-brief.json):')
+        out += ['- %s: %s' % (r['id'], r['words']) for r in brief if '*' in r.get('kinds', [])]
+    except (OSError, ValueError):
+        pass
+    c = cfg(root)
+    out.append('The gates (enforced by hooks and code, not memory): ' + (c.get('start_text') or 'work reaches main through send.py, queue.py, support_move.py and a claude/ branch PR.'))
+    out.append('Every rule and what enforces it: claude-docs/rules-enforcement.md (generated from releases/rules.json).')
+    return 0, '\n'.join(out)
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    mode = argv[0] if argv else ''
+    try:
+        event = json.loads(sys.stdin.read() or '{}')
+    except ValueError:
+        event = {}
+    try:
+        code, msg = {'start': start, 'pre': pre, 'stop': stop}[mode](event, dict(os.environ), ROOT)
+    except KeyError:
+        print('align.py start|pre|stop', file=sys.stderr); return 0
+    except Exception as e:   # noqa: BLE001 - fail open, say so
+        print('session-alignment hook (%s) could not run: %s: the session continues; tell the session manager' % (mode, str(e)[:160]), file=sys.stderr)
+        return 0
+    if msg:
+        print(msg, file=sys.stderr if code == 2 else sys.stdout)
+    return code
+
+
+if __name__ == '__main__':
+    sys.exit(main())
