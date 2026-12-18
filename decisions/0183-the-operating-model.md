@@ -237,7 +237,7 @@ built (#1126).*
 
 **7. No operational reports to the Founder** (move 10368: reporting operational events to him "folds him back into the
 system"). Spinning (§9), escalations and guard-rail trips are handled and recorded by their tier (the COO's lane for flow,
-the CFO's for money, the CTO's for releases) and shown on Operations and in the daily digest; only a Tier 5 ruling reaches
+the CFO's for money, the CTO's for releases) and shown on Operations and in the daily digest [Replaced by 0184 §7 note]; only a Tier 5 ruling reaches
 him (§1.1). Replaces §9's "the CEO tells the Founder in one line". *Live as the rule from move 10368; the Operations and
 digest view, being built (#1126).*
 

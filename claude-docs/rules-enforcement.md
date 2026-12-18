@@ -4,7 +4,7 @@
 
 Each rule is enforced in one of three ways: **code** (a named check refuses the build), **cite** (the plan must fill a map field with the rule's quote), or **memory** (nothing checks it: a gap).
 
-53 rules: 17 enforced by code, 3 with a required citation (some both), 36 gaps.
+54 rules: 17 enforced by code, 3 with a required citation (some both), 37 gaps.
 
 ## Gaps, worst harm first
 
@@ -48,6 +48,7 @@ What failed on 2026-12-18 is first.
 | 34 | R4 | CLAUDE.md R4 | Chat silence is not measured. |
 | 35 | R6 | CLAUDE.md R6 | The session manager is a session, not a check. |
 | 36 | R9 | CLAUDE.md R9 | File leanness is not measured. |
+| 37 | D0184-7 | decisions/0184-the-support-queue.md §7 note 2026-12-18 | Tier V notifies Jason on its ticket (push and email, R19); the daily summary is not his channel. A gap until the escalation to Tier V is checked to notify on the ticket. |
 
 ## Enforced
 
@@ -128,6 +129,7 @@ What failed on 2026-12-18 is first.
 | D0184-3-signed-in | decisions/0184-the-support-queue.md, §3 note 2026-12-18 | no gate ever loaded the page signed in on live is not acceptable |
 | D0184-5 | decisions/0184-the-support-queue.md, §5 | A result without evidence is never a Go. |
 | NO-DEAD-END | decisions/0184-the-support-queue.md, §5 note 2026-12-18 | no gos have steps included to resolve failed instances. no deadends! |
+| D0184-7 | decisions/0184-the-support-queue.md, §7 note 2026-12-18 | Only Tier V reaches Jason, and it reaches him on its ticket. |
 
 ## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)
 

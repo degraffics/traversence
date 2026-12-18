@@ -123,6 +123,12 @@ Pulse becomes an inbox for receiving and managing communications, not for proces
 area's lane waits until the PM is proven. Intake is mostly buttons, actions and form submits with predefined datasets; forms
 are defined once the basic system can receive data. The blueprint's Step 1 routes are kept as the intake map.
 
+**Note, 2026-12-18 (Jason, ~18:30 UTC; the text above is kept):** "Daily summary is ineffective, so really the only issues that I need are Tier 5 which our rules and escalation process should always get my attention. If I need to address an Tier 5 issue I open the ticket and from there I do like all others, address and proceed, per the outlined process." So:
+- **Only Tier V reaches Jason, and it reaches him on its ticket.** The escalation to Tier V notifies him (the site's push and email, R19), and he acts on the ticket page like any owner.
+- **Tiers I to IV decide and record on the ticket.** The daily summary is not his channel and nothing waits on it.
+- **The Decision Brief (§5) is the ticket's escalation content,** not a separate message.
+- The daily-summary mentions this replaces are marked "Replaced by 0184 §7 note" in 0179, 0183, the blueprint and CLAUDE.md R5, their text kept.
+
 ### 8. Making it run (Jason, 2026-12-18, added to the design doc's "Making it run")
 
 **Success comes in three steps, each built on the one before** (Jason, 2026-12-18): **Works** (a ticket is started and taken
