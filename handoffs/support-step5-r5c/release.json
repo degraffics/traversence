@@ -1,0 +1,32 @@
+{
+ "title": "Support queue: a failed import or clock part is a recorded No-go and never stops the rest",
+ "ticket": "2263",
+ "more": "removing SupportQueue::proof() once the proof ticket is seen Resolved on live; the Work queue's cutover",
+ "why": "Support queue step 5, r5c (#2263; the Senior CEO, ~18:40 UTC: Jason's 12 and the proof are not on the list). The clock's script ran the import, the proof and the clock one after the other with nothing caught: one Work ticket the door refused made runApproved throw and ended the script before the proof and the clock, with nothing recorded (a silent stop, 0184 §5's note). Now each Work ticket, and each of the three parts, is its own try; a refused or missing Work ticket, or a part that stops, is recorded once as 'No-go: … Owner: … Next step: …' in the Control log (proc 'support intake', its time is the log's) and named in the script's output. The proof's missing-member line is r5b's. Whether the import was already working is for the verifier's live read: this release does not change what a working import makes.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/SupportIntake.php",
+  "app/scripts/support_tick.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5c.php",
+  "tools/support-step5-tests/r5a.php"
+ ],
+ "evidence": "r5c.php 9/9 on MariaDB (a refused Work ticket does not stop two good ones; refused and missing are named and recorded once with owner and next step; the script wraps import, proof and clock each with a recorded No-go); r5a.php still passes. The live cause is not read from live rows (no live shell here).",
+ "changes": [
+  {
+   "what": "A failed Work-ticket import, proof or clock part is recorded with its owner and next step, and the others still run",
+   "where": "/admin/dashboard/support"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "shows": "Support queue",
+   "what": "the Support queue still draws"
+  }
+ ],
+ "done_when_live": "The live-read `support` reads /admin/dashboard/support?sq_st=all signed in at 1280 and 390: the 12 imported tickets listed (10 flagged), or the Control log carries a 'No-go: Intake …' line with owner and next step.",
+ "map": "handoffs/2263-r5c-map.json"
+}

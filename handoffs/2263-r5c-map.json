@@ -1,0 +1,109 @@
+{
+ "ticket": 2263,
+ "release": "r5c",
+ "checked_against": "degraffics/traverse-3way-sync main, Sync: 2026-12-18 18:35 UTC (sync-app/, sync-storage/); live keeps no app/migrations",
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:runApproved"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:noGo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:open"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_log",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:fromWorkQueue",
+  "app/lib/SupportQueue.php:proof",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/ControlLog.php:add",
+  "app/lib/ControlLog.php:ensure"
+ ],
+ "new": [
+  "app/lib/SupportIntake.php:noGo"
+ ],
+ "gaps": [
+  {
+   "name": "The live cause of a missing import is not read from live rows",
+   "what": "No session here has a live shell or database read. From the code the import could stop whole: runApproved threw uncaught on one Work ticket and ended the clock's script before the proof and the clock ran, with nothing recorded. This release makes each part independent and records every stop; whether that was the live cause the verifier's read will show (the Control log 'support intake' lines).",
+   "suggest": "Read the Control log for proc 'support intake' after the release."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support queue list, status all",
+   "expected": "the 12 imported tickets listed (10 flagged needs mapping), or the Control log carries a 'No-go: Intake …' line with its owner and next step",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the newest ticket",
+   "expected": "reads at 390 with no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "SupportIntake::runApproved with one refused, one missing and two good Work tickets",
+   "expected": "the two good are made; the others are named and recorded once as No-go with owner and next step",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5c.php"
+  }
+ ]
+}

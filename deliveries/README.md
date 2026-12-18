@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `support-step5-r5c.zip` | c842835 Sync: 2026-12-18 18:35 UTC | pending |  | `app/lib/SupportIntake.php`, `app/scripts/support_tick.php` | r5c: import/proof/clock failures recorded as No-go, never stop the rest; built on Sync: 2026-12-18 18:35 UTC Sent through git (releases/inbox). |
 | `support-step5-r5b.zip` | c842835 Sync: 2026-12-18 18:35 UTC | pending |  | `app/lib/SupportQueue.php` | r5b: proof finds check+member@ and says when it can't; built on Sync: 2026-12-18 18:35 UTC Sent through git (releases/inbox). |
 | `support-step5-r5a.zip` | 176e305 Sync: 2026-12-18 18:05 UTC | live | Release #797 (byte-checked by the site, sync c842835) |  | r5a: intake door, queue under Dashboard, badge fix, Live-event sync; built on Sync: 2026-12-18 18:05 UTC Sent through git (releases/inbox). |
 | `support-step5-r5.zip` | edd0b92 Sync: 2026-12-18 17:49 UTC | live | Release #796 (byte-checked by the site, sync 176e305) |  | Support step 5 r5 (#2263): truthful delivery, the time-allowed clock, the live proof ticket; built on Sync: 2026-12-18 17:49 UTC Sent through git (releases/inbox). |
