@@ -1,0 +1,39 @@
+{
+    "id": 758,
+    "title": "Review opens quickly: no pipeline pass in its load, each part timed, the window bounded",
+    "why": "#2157 r2, on the CEO's answer (2026-12-18 04:36). Admin → Crawler → Review took ~40–60 s to open on live (live reads 50186616565, 50220919068), past the release check's 45 s, and withdrew #2110 r3 three times. (1) Its load no longer runs the listings pipeline's pass (AutoImport::advance: a JSON read and sort over 32,083 staged rows). listings_tick runs that same pass every 15 minutes. Unlike #754, the page doesn't wake the job either, so that scan can't run beside the next page loads. (2) Each part of the load is timed and kept server-side (page_cache 'timing:crawler-review', a day), even when a load is stopped, so a live read shows what is slow. (3) The window's finds are read for at most 10 s; any left are counted and said on the page ('Not read yet:') and show on the next open. Only the 'merged on opening' line goes, since no pass runs in the load. New FAQ 0405. Replaces #754.",
+    "proposals": "",
+    "zip": "crawler-review-2157-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/admin/crawler-review.php": {
+            "sha": "7f59a881543fac699fc751257735ff311466d2ca9e97f007565946db64744e98",
+            "size": 57447,
+            "live_was": "cfe28e7357e69f4b3b04f0a10623f7bbc2eab1b4b4eec2be723a1f20e5b44f83"
+        },
+        "app/ui/faq/030-the-directory-get-local/0405-i-m-on-the-traversence-team-when-does-review-merge-the-obvio.md": {
+            "sha": "12eb02af72fd89067a94f9bcfff7de107feb08ace7f4e8896d8c99e1fabc0d82",
+            "size": 779,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T04:38:51+00:00",
+            "by": 0,
+            "msg": "Uploaded crawler-review-2157-2.zip: 2 files."
+        }
+    ]
+}
