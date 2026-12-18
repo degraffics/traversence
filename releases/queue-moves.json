@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50293172913)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50293172913 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20182,
-   "at": "2026-12-18T12:15:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50293172913)",
    "id": 1241,
    "record": {
     "kind": "question",
@@ -4386,7 +4375,24 @@
    },
    "n": 20581,
    "at": "2026-12-18T21:50:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "new": {
+    "gauge": "area:costs",
+    "what": "Anthropic's own usage and cost in the operations register (Admin API key)",
+    "why": "Jason converted the Claude Console to a team organization on 2026-12-18 ~22:59 UTC (now 'Traversence.com', same organization ID). That removes decisions/0163 \u00a77's blocker ('No Admin API key: the Console is an individual account'). Plan already set: future-considerations.md 'The Claude Console as an organization': ANTHROPIC_ADMIN_KEY in .env, read-only use for usage and cost, kept only in the passw",
+    "source": "decisions/0163 \u00a77; future-considerations.md; OutsideServices.php:28; Operations.php:56,356",
+    "goal": "",
+    "level": "due",
+    "done_when": "Jason enters the key through the site; the Anthropic row shows Anthropic's own usage and cost beside the site's count; the existing ANTHROPIC_API_KEY is unchanged and AI features still answer.",
+    "type": "issue",
+    "words": "Jason converted the Claude Console to a team organization on 2026-12-18 ~22:59 UTC (now 'Traversence.com', same organization ID). That removes decisions/0163 \u00a77's blocker ('No Admin API key: the Console is an individual account'). Plan already set: future-considerations.md 'The Claude Console as an organization': ANTHROPIC_ADMIN_KEY in .env, read-only use for usage and cost, kept only in the password manager and .env. Money it protects: the 0 monthly API limit and the site's AI cap (R36). Release: add ANTHROPIC_ADMIN_KEY to Operations::KEYS so the Founder enters it through EnvSettings::setKey; read /v1/organizations/analytics/usage and /cost (beta analytics-usage-cost-2026-08-24) within rate limits and cached (R38); show it beside 'our count only'; update 0163 \u00a77, future-considerations and the OutsideServices 'anthropic' entry (Admin keys link https://platform.claude.com/settings/admin-keys). Not for Batch (an Admin key can't send messages).",
+    "refs": []
+   },
+   "n": 20582,
+   "at": "2026-12-18T22:59:43Z"
   }
  ],
- "last_n": 20581
+ "last_n": 20582
 }
