@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50281579345)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50281579345 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20079,
-   "at": "2026-12-18T11:02:32Z"
-  },
-  {
    "session": "PM task call (2188-261218105255)",
    "id": 2188,
    "record": {
@@ -4295,7 +4284,18 @@
    },
    "n": 20478,
    "at": "2026-12-18T19:03:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Senior CEO, 19:15 UTC (Jason: 'How to actually run tasks?', screenshot of TRV-20261218-00003's task 'Confirm category and area', agent Project Manager, Evidence None yet). Finding from the live code (sync-app/admin/support-ticket-console.php:141,225): a task runs only by hand on the page (tick \u2192 evidence prompt \u2192 task_done; Mark Done \u2192 Verifying). The agent named on a task executes nothing: the agent pipeline is off (0184 \u00a78) and no session can act on a support ticket (live-read refuses writes; queue.py moves reach only the old Work queue). Gap: R0 'sessions mirror the agents' has no route on the new queue. Decision (Tier IV; 0184 \u00a75, \u00a78, R0, R23): r5f, after r5d/r5e: (1) a repo-side move file for support tickets (releases/support-moves.json, applied by the site on the push's ping like queue-moves.json) with the same engine actions and refusals (task_done needs evidence, apply() decides status); (2) each task row gets a Run button that starts the task's agent role (until agents exist: offers the session hand-off for that ticket and task); (3) the thread shows who ran it. Also flagged: the clock escalates the imported tickets one tier per time allowed (Incoming Urgent 15 min; Escalated +1 tier per 120 min, to Tier V) while nothing works them; r5f's plan must settle whether imported tickets start their clock at import or when a worker exists, cited, before Tier V notify (move 20464) ships.",
+    "role": "ceo"
+   },
+   "n": 20479,
+   "at": "2026-12-18T19:05:29Z"
   }
  ],
- "last_n": 20478
+ "last_n": 20479
 }
