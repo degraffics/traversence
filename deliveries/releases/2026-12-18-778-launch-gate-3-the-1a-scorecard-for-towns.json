@@ -6,47 +6,55 @@
     "zip": "team-714-gate3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 08:56:09",
     "staged_at": "2026-12-18 08:56:11",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 09:01:38",
+    "live_at": "2026-12-18 09:01:38",
     "files": {
         "app/admin/tools.php": {
             "sha": "a985f564c4f59e5c9e22d27fd029e16eb73656eae59e6e8a68dfd6f0b66317de",
             "size": 293012,
-            "live_was": "5157437c7d90f153c3e2f68ce98bab41ea0682cb957534e0a81fcb44d3195871"
+            "live_was": "5157437c7d90f153c3e2f68ce98bab41ea0682cb957534e0a81fcb44d3195871",
+            "existed": true,
+            "old_sha": "5157437c7d90f153c3e2f68ce98bab41ea0682cb957534e0a81fcb44d3195871"
         },
         "app/ui/faq/160-guides/0020-how-do-we-know-a-town-s-guide-is-ready-for-launch.md": {
             "sha": "da435b9b0827c759e9d747ad5d548ec5acef4a2baad3898bf638265aeae1e814",
             "size": 371,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Thresholds.php": {
             "sha": "d54ba4bb231ac22d79055b69d88b3e2bd868bcc10e0be21f22b910a4b1612495",
             "size": 51067,
-            "live_was": "eb4b8fb1d4469d126b2d07cffba6fe20d0063fb0f7ace6d7c3a8551ad0d495aa"
+            "live_was": "eb4b8fb1d4469d126b2d07cffba6fe20d0063fb0f7ace6d7c3a8551ad0d495aa",
+            "existed": true,
+            "old_sha": "eb4b8fb1d4469d126b2d07cffba6fe20d0063fb0f7ace6d7c3a8551ad0d495aa"
         },
         "app/lib/LaunchData.php": {
             "sha": "10fffa89d00502a8af165fda6898676aa3fca83a0eff18c54e616eeeb647d075",
             "size": 3099,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Guides.php": {
             "sha": "5b6c8915c15f8de88f4fdb250de819640294273d6deb27626a45aab9c2603c89",
             "size": 140417,
-            "live_was": "2c1defdef5909e3fd57d4e77bce185ecc8018893eeeede64ef2ccd8e3b2658f0"
+            "live_was": "2c1defdef5909e3fd57d4e77bce185ecc8018893eeeede64ef2ccd8e3b2658f0",
+            "existed": true,
+            "old_sha": "2c1defdef5909e3fd57d4e77bce185ecc8018893eeeede64ef2ccd8e3b2658f0"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T08:56:11+00:00",
+        "where": "live",
+        "at": "2026-12-18T09:02:31+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -55,8 +63,8 @@
             ],
             [
                 "Pages answer",
-                true,
-                "2 pages answered on staging.trvgo.us"
+                null,
+                "The server couldn't reach traversence.com to ask (not counted as a failure; the error logs below still are)"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +104,41 @@
             "at": "2026-12-18T08:56:11+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T08:56:13+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T08:59:05+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T08:59:08+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #714's build: Held: it touches ticket-tier, so it waits for the Editorial Director's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #714 (queue.py record 714 decision --as \"Editorial Director (<session>)\" --note \"Tier 4 review of release #778: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T09:01:38+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Editorial Director passed it (Prior Ruling Check: decisions/0181 §1 gate 3 and its note on gate 3 (70, person's read); 0181 C7 note (guides self-publish at 70; Editorial Director's lane works drafts under 70; no person publishes a), 2026-12-18 09:01:38 UTC, ticket #714."
+        },
+        {
+            "at": "2026-12-18T09:01:38+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T09:01:38+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T09:01:41+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
