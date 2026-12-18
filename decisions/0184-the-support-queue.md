@@ -116,6 +116,35 @@ Pulse becomes an inbox for receiving and managing communications, not for proces
 area's lane waits until the PM is proven. Intake is mostly buttons, actions and form submits with predefined datasets; forms
 are defined once the basic system can receive data. The blueprint's Step 1 routes are kept as the intake map.
 
+### 8. Making it run (Jason, 2026-12-18, added to the design doc's "Making it run")
+
+**Success measures,** read daily on the queue page's header: Jason's requests at Resolved within their time allowed (every
+one); Verify passes on the first run (70% or more, rising); tickets with no visible status and reason (zero); replies not
+delivered (zero); work not tied to a ticket task (zero); open tickets (falling week on week).
+
+**Until the queue page is built:** tickets are made and moved with `queue.py` and `ticket.py`, using the new fields and
+statuses in their notes; one session per task, started from its ticket with the ticket number, the task, the expected result
+and its limits; the stage gates are applied by hand and recorded on the ticket; the old agent pipeline stays off.
+
+**Playbooks** start from the roles' existing rules (`TeamRunner::ruleData`, `handoffs/team-agents-rules.md`,
+`TaskCall::RULES`, `DesignGate::ROLES`), regrouped by category; each step becomes a task with an action from the catalogue, an
+owner and a Done when. Issue, Request and Question come first.
+
+**A Done-when item is one defined check in a fixed form:** page or endpoint; account; width (1280 and 390); element or data;
+expected value; stage (Build test, or live in Verifying). A sentence that can't be put in this form is rewritten in Planning,
+before Design starts. This is §3's "defined check", and the action catalogue's Plan and Verify inputs.
+
+**Staging's role:** a release lands on staging first; staging runs the environment pre-check and the smoke check, then
+publishes. Nothing else is judged there (§3: the before-and-after look stays retired; access and held-names checks still block).
+
+**One source of truth:** the repo is the authority: `claude-docs/support-queue-design.md`,
+`claude-docs/ticket-blueprint.md`, `claude-docs/support-queue-actions.md` and this decision. The Claude Docs are working views;
+a change agreed there is written to the repo the same day, and each change is recorded on its ticket.
+
+**Jason's workload:** he owns tickets by hand at first. Two weeks after the queue page goes live the load is reviewed; then
+the first playbooks earn their auto switch after 10 tickets in a row pass Verify on the first run, and default owners start one
+category at a time (replaces §7's open "default ownership waits until the PM is proven" with this order).
+
 ## Replaced (each marked in its own file)
 
 | Older rule | Where | Replaced by |

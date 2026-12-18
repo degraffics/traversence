@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 15), 2026-12-18. The doc is the live copy; this is the repo's record (Jason, 2026-12-18: the support queue replaces the development Work queue; see decisions/0184). -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 16), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
 
 # Support queue design
 
@@ -23,7 +23,6 @@ This replaces the development Work queue as the place where requests are taken i
 | Assigned | The owning agent | Still to settle |
 | Date / Due | Received, and due by priority | Code |
 
-
 **Channel** decides who is answered and how the ticket starts. Founder tickets start expedited. Customer and Business tickets are answered in the thread, with a confirmation step.
 
 **Category** is the type of ticket, which sets the playbook. **Area** is where it sits in the system, which sets the owning lane.
@@ -38,7 +37,6 @@ One icon shows how urgent a ticket is and who has authority over it, for example
 |---|---|---|
 | Priority | Critical, Urgent, Due, Routine | Colour and shape (Critical is a red hexagon) |
 | Tier | I–V: specialists; specialists under their manager; lane manager; executive; Founder | Roman numeral |
-
 
 Escalating raises the numeral, for example Critical III to Critical IV, and the thread records why. Tier V means Jason decides. The queue sorts by the badge: Critical first, and the highest tier first within each priority.
 
@@ -58,7 +56,6 @@ Status is where the ticket sits right now, based on its condition. Only code cha
 | Resolved | Fixed and verified; the requester is told | The requester confirms, or 3 days pass (Closed); “not fixed” sends it back (Diagnosing) | 3-day window |
 | Closed | Finished | Reopens only if the same problem is reported again | — |
 
-
 **Pending sub-classes.** A ticket can’t enter Pending without one of these and its detail.
 
 | Pending · action | Must show | Ends when | Time rule |
@@ -68,20 +65,15 @@ Status is where the ticket sits right now, based on its condition. Only code cha
 | Outside service | The provider and what was asked | The service responds | Checked when expected; flagged if no reply |
 | Scheduled date | The date | The date arrives | Resumes by itself |
 
-
 ## The ticket page
 
 The layout follows Jason’s mockup of 2026-12-18.
 
-**Summary panel:** ticket #, sent by, channel, category, area, assigned, status, date, due and badge.
-
-**Request:** the original request as received: who sent it, what happened, the URL, and any attachments.
-
-**Resolution tasks:** the steps decided during Evaluating, each with its agent and status and a count of how many are complete. Building a change is one kind of task; its release progress shows inside that task, not as the ticket’s status.
-
-**Activity and response thread:** every status change, action and reply, timestamped, with the agent. Replies to the requester are sent from here.
-
-**Buttons:** Diagnostic (starts or reruns the diagnosis), Escalate (raises the tier, with a reason), Respond (replies to the requester), Save, and Mark Done (only when every task is complete; it starts Verifying).
+- **Summary panel:** ticket #, sent by, channel, category, area, assigned, status, date, due and badge.
+- **Request:** the original request as received: who sent it, what happened, the URL, and any attachments.
+- **Resolution tasks:** the steps decided during Evaluating, each with its agent and status and a count of how many are complete. Building a change is one kind of task; its release progress shows inside that task, not as the ticket’s status.
+- **Activity and response thread:** every status change, action and reply, timestamped, with the agent. Replies to the requester are sent from here.
+- **Buttons:** Diagnostic (starts or reruns the diagnosis), Escalate (raises the tier, with a reason), Respond (replies to the requester), Save, and Mark Done (only when every task is complete; it starts Verifying).
 
 ## Decided (Jason, 2026-12-18)
 
@@ -93,7 +85,6 @@ The layout follows Jason’s mockup of 2026-12-18.
 | Intake | Most intake comes from buttons, actions and form submits with predefined datasets. The intake forms are defined once the basic system can receive data. |
 | Playbooks | One per category. The actions a ticket’s playbook calls on are redefined for this queue rather than carried over from the old pipeline. |
 | First build | 1. A visual mockup of the queue and ticket page. 2. A migration plan for the existing system and its data. 3. Implemented as a direct release by a session through the release path, bypassing the broken agent pipeline, so it goes online and works. 4. The old development Work queue page is then removed. |
-
 
 ## What the queue doesn’t fix on its own, and how we fix it
 
@@ -108,7 +99,6 @@ Jason’s direction (2026-12-18): every process has a specific way of being done
 | Verification | Verifying is a task with a fixed method and a go/no-go result. Each Done-when item is either Go, with its evidence (the page, the account, what was seen), or No-go, naming which item failed and why |
 | Hand uploads | Jason has a direct upload route for the rare urgent fix. It bypasses staging and verification, is logged as a delivery so the sync keeps it, and is recorded on its ticket |
 
-
 ### How the staging checks fail
 
 When a release reaches staging, the site runs these checks before it can publish:
@@ -120,7 +110,6 @@ When a release reaches staging, the site runs these checks before it can publish
 | Harm checks | Access (no one sees what they shouldn’t), nations’ held names, server errors, sideways scroll on the phone |
 | Staging Done-when items | The ticket’s success criteria that can be shown on staging |
 
-
 This week’s false blocks came from five causes:
 
 | Cause | Example | The process fix |
@@ -130,7 +119,6 @@ This week’s false blocks came from five causes:
 | Pages the release didn’t touch, or problems that were already there | Map colours on /directory/ | Only pages the release changes can block. Problems that were already there go to the audit as tickets |
 | The environment, not the release | Database drops, a 45-second page | Pre-check the environment first; if it fails, the result is “couldn’t check”, not “failed” |
 | Tests missing from the release | #677 and #678 | The code check refuses the release before it reaches staging |
-
 
 ### Checks move to the stage where they belong
 
@@ -144,7 +132,6 @@ Jason’s direction (2026-12-18): each check runs as early as it can. A release 
 | **Package (at send)** | Code check only: files in scope, nothing removed, tests and evidence present, design approval and sign-offs present, built on the newest live copy | A refusal at the door with the reason. Nothing invalid reaches staging |
 | **Release** | Its one task: confirm the environment is up, apply the files, run migrations, smoke-check that the changed pages load without a server error, publish, sync, byte check | Live and byte-checked. A failed smoke check rolls back automatically |
 | **Verifying (live)** | Each Done-when item as a defined check, Go or No-go with evidence, plus the audit team’s watch for anything unexpected | Go: Resolved. No-go: back to Resolving with the item named |
-
 
 The before-and-after look on staging is retired. Its work happens at Design (how it should look) and at Build (that it does look that way). Release keeps only a smoke check, so a broken file can’t reach live.
 
@@ -165,7 +152,6 @@ Jason’s direction (2026-12-18): when a plan is approved, its files are checked
 | **Visible on the queue** | A claims view shows every held part, its ticket, its strength and its expected release time |
 | **Hot files get split** | Files that are often contended (such as TaskCall.php, GaugeTasks.php and faq.md) are measured and split into smaller files over time |
 
-
 **The claim is a task on the ticket.** Approving the plan creates a “Claim files” task, listing each claimed part with its strength. The claim is controlled from that task, like any other action:
 
 | Control | What it does | Guard |
@@ -177,12 +163,9 @@ Jason’s direction (2026-12-18): when a plan is approved, its files are checked
 | Extend | Keeps the claim past its stage’s time allowed | A reason is required, and it escalates one tier |
 | Add part | Adds a part found during Design or Build | Only if it’s free, or it joins the holder’s release |
 
-
-**Who may use them:** the ticket’s owner and the PM, the Tier IV executive for high-risk territories, and Jason always.
-
-**Every use writes to the thread:** who, what, and why.
-
-**Undo:** a release can be undone within a short window, if no other ticket has taken the part in the meantime.
+- **Who may use them:** the ticket’s owner and the PM, the Tier IV executive for high-risk territories, and Jason always.
+- **Every use writes to the thread:** who, what, and why.
+- **Undo:** a release can be undone within a short window, if no other ticket has taken the part in the meantime.
 
 ### 2. Every session, agent, process and task has set parameters
 
@@ -197,34 +180,80 @@ When we plan, design, build, implement or verify, each run follows established r
 | Output: the go/no-go result and its evidence | Go or No-go per item, written to the thread |
 | On failure | No-go goes back to Resolving with the item named; “couldn’t check” escalates the ticket |
 
-
 ### 3. Minimising Jason’s manual work
 
 Still to define in detail. The direction is that playbooks pre-fill tasks, trusted playbooks run by themselves, and Jason sees only what needs him.
 
+## Making it run
+
+### How we know it works
+
+The approach is succeeding when these hold, measured daily on the queue page’s header:
+
+| Measure | Target |
+|---|---|
+| Jason’s requests at Resolved within their time allowed | Every one |
+| Verify passes on the first run | 70% or more, rising |
+| Tickets with no visible status and reason | Zero |
+| Replies not delivered | Zero |
+| Work not tied to a ticket task | Zero |
+| Open tickets | Falling week on week |
+
+### Until the queue page is built
+
+- Tickets are made and moved with the existing tools (`queue.py`, `ticket.py`), using the new fields and statuses in their notes.
+- One session per task, started from its ticket with the ticket number, the task, the expected result and its limits.
+- The stage gates are applied by hand and recorded on the ticket.
+- The old agent pipeline stays off.
+
+### Playbooks start from the agents’ existing rules
+
+Each role already has defined steps: the Team page’s role steps (`TeamRunner::ruleData`, handoffs/team-agents-rules.md), the agents’ tool rules (`TaskCall::RULES`) and the design reviewers (`DesignGate::ROLES`). These are regrouped by category into playbooks. Each step becomes a task with an action from the catalogue, an owner and a Done when. Issue, Request and Question come first.
+
+### How a Done-when item is written
+
+Each item is one defined check, in a fixed form:
+
+| Part | Example |
+|---|---|
+| Page or endpoint | /admin/market/orders |
+| Account | Test Executive (staff) |
+| Width | 1280 and 390 |
+| Element or data | The order row’s status chip |
+| Expected | Shows “Paid” within 5 seconds of payment |
+| Stage | Build (test), or live (Verifying) |
+
+A sentence that can’t be put in this form is rewritten in Planning, before Design starts.
+
+### Staging’s role
+
+A release lands on staging first. Staging runs the environment pre-check and the smoke check, then publishes. Nothing else is judged there.
+
+### One source of truth
+
+The repo is the authority: claude-docs/support-queue-design.md, claude-docs/ticket-blueprint.md, claude-docs/support-queue-actions.md and decisions/0184. These Claude Docs are working views. A change agreed here is written to the repo the same day, and each change is recorded on its ticket.
+
+### Jason’s workload
+
+Jason owns tickets by hand at first. Two weeks after the queue page goes live, the load is reviewed. Then the first playbooks earn their auto switch, after 10 tickets in a row pass Verify on the first run, and default owners start one category at a time.
+
 ## Concept approved (Jason, 2026-12-18)
 
-**Agents:** code runs each process to its specific method, and agents are given access to those tools. Agent logic is added one agent at a time later, deferred until the basic support-ticket framework is running.
-
-**Audit and Verify:** Verify is a fixed code procedure with a go/no-go result per item. Until it has been proven on 10 tickets, Jason or a session following the same procedure confirms each result.
-
-**Reply:** Go only once delivered (by the site’s email and the requester’s account inbox). A bounce or failure is No-go and escalates the ticket. A ticket can’t reach Resolved without a delivered reply.
-
-**Escalate:** runs the decision tree to pick the next tier and role, and records the path in the thread.
-
-**Decision Brief:** a fixed four-part format enforced by code (the area or rule; the options and their trade-offs; the recommendation; Jason’s choices as buttons). Written in plain words by the Executive Translator, delivered by the Tier V filter and one email with a link, and answered with a button.
-
-**Migration map:** defined after the new page is built. Until then, nothing is lost: the old data is backed up, kept readable, and never deleted.
-
-**Governance:** modify, not replace. 0183 gets a dated conversion note, the blueprint is updated, and CLAUDE.md is changed in place. A new decision only for what is genuinely new.
-
-**Old pipeline:** switched off. The pm-run and pm-task workflows were disabled on 2026-12-18. The sync, site audit, live read, release inbox and site stay on.
+- **Agents:** code runs each process to its specific method, and agents are given access to those tools. Agent logic is added one agent at a time later, deferred until the basic support-ticket framework is running.
+- **Audit and Verify:** Verify is a fixed code procedure with a go/no-go result per item. Until it has been proven on 10 tickets, Jason or a session following the same procedure confirms each result.
+- **Reply:** Go only once delivered (by the site’s email and the requester’s account inbox). A bounce or failure is No-go and escalates the ticket. A ticket can’t reach Resolved without a delivered reply.
+- **Escalate:** runs the decision tree to pick the next tier and role, and records the path in the thread.
+- **Decision Brief:** a fixed four-part format enforced by code (the area or rule; the options and their trade-offs; the recommendation; Jason’s choices as buttons). Written in plain words by the Executive Translator, delivered by the Tier V filter and one email with a link, and answered with a button.
+- **Migration map:** defined after the new page is built. Until then, nothing is lost: the old data is backed up, kept readable, and never deleted.
+- **Governance:** modify, not replace. 0183 gets a dated conversion note, the blueprint is updated, and CLAUDE.md is changed in place. A new decision only for what is genuinely new.
+- **Old pipeline:** switched off. The pm-run and pm-task workflows were disabled on 2026-12-18. The sync, site audit, live read, release inbox and site stay on.
 
 ## Order of work
 
-1. Switch off the old agent pipeline.
-2. Governance conversion and the action catalogue (documents only, one session).
-3. Release-path fixes as one release: environment pre-check, alerts that escalate, the direct upload route, the package check at the door. Proven with one small test release.
-4. Mockup of the queue and ticket page at 1280 and 390, reviewed by Jason.
-5. Build the queue and ticket page as a direct release; then define the migration map and migrate.
-6. Remove the old Work queue page.
+- [x] Switch off the old agent pipeline.
+- [x] Governance conversion and the action catalogue (documents only, one session; PR #2668).
+- [ ] Release-path fixes as one release: environment pre-check, alerts that escalate, the direct upload route, the package check at the door. Proven with one small test release.
+- [ ] Mockup of the queue and ticket page at 1280 and 390, reviewed by Jason.
+- [ ] Build the queue and ticket page as a direct release; then define the migration map and migrate.
+- [ ] Remove the old Work queue page.
+
