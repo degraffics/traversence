@@ -1,51 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (724-261218023658)",
-   "id": 724,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 review of release #746: pass \u2014 Prior Ruling Check: decisions/0098 \u00a72 (status follows the money: paid, part_refunded, refunded) and \u00a73-4 (a refunded order's items switch off); decisions/0098 'Built 2026-10-16' (idempotent, a retry never repeats an effect); decisions/0166 (a refund goes through the original provider; nothing here refunds). The change only reads the gateway (GET) to confirm a full refund before UPDATE ... WHERE status='paid' (once; retries change nothing); partial refunds stay paid; no money moves (R29); KindCheckout.php:291/:307 already refuse non-paid orders. No new money policy.",
-    "role": "CFO"
-   },
-   "n": 19112,
-   "at": "2026-12-18T02:39:08Z"
-  },
-  {
-   "session": "PM task call (724-261218023658)",
-   "id": 724,
-   "record": {
-    "kind": "result",
-    "body": "CFO review of #746 recorded: pass. Diff of zip vs live mirror read; before/after 746.json verdict pass, no visitor change.",
-    "role": "PM task call"
-   },
-   "n": 19113,
-   "at": "2026-12-18T02:39:10Z"
-  },
-  {
-   "session": "PM task call (724-261218023658)",
-   "id": 724,
-   "record": {
-    "kind": "end",
-    "body": "CFO Tier 4 review recorded: pass",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 19114,
-   "at": "2026-12-18T02:39:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50210750856, plan 000)",
-   "id": 1253,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50210750856 plans its scope and Done when (with #1253); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19115,
-   "at": "2026-12-18T02:39:18Z"
-  },
-  {
    "session": "Project Manager (pm-run 50210750856)",
    "id": 710,
    "stage": "building",
@@ -7272,7 +7227,18 @@
    },
    "n": 19797,
    "at": "2026-12-18T08:39:06Z"
+  },
+  {
+   "session": "PM task call (2071-261218083352)",
+   "id": 2071,
+   "record": {
+    "kind": "result",
+    "body": "Release #775 live 08:32 UTC, byte-checked (live-read/ticket.json). Alarms page (verify-alarms-1280.txt): 36 open, no 'Releases keeps flapping' text in page 1 of 4 or the json; Scheduled tasks (verify-scheduler-1280.txt): Releases last ran 7 min ago. 'Not raised again for a day' not shown: needs 24h after Live, i.e. after 2026-12-19 08:32 UTC. RESULT: fail \u2014 not yet observable",
+    "role": "PM task call"
+   },
+   "n": 19798,
+   "at": "2026-12-18T08:39:25Z"
   }
  ],
- "last_n": 19796
+ "last_n": 19798
 }
