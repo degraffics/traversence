@@ -1,0 +1,49 @@
+{
+    "id": 746,
+    "title": "A refunded order is marked refunded: its tickets stop admitting and its downloads stop",
+    "why": "Stripe charge.refunded and Square refund events mark a fully refunded paid order refunded (gateway asked again, once, a part refund stays paid), so KindCheckout's checkIn and download refuse it.",
+    "proposals": "",
+    "zip": "market-724-refunded.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/100-buying-and-selling-the-marketplace/0530-what-happens-to-my-tickets-and-downloads-if-my-order-is-refu.md": {
+            "sha": "2e7bdfed95889cad76ef4b91c7ba9af97b8b635b7906687f7c6ab825ab9f0ec5",
+            "size": 463,
+            "live_was": null
+        },
+        "app/lib/MarketCheckout.php": {
+            "sha": "89bcb0501fedf47d0018cde48255311f497f8bd64d2aba25aef031b99030d9a3",
+            "size": 73237,
+            "live_was": "955ac4d9c317badb9da51f4a5ff9baa533c594c0bd4a9f4b878fe80a63abf790"
+        },
+        "app/lib/MarketPay.php": {
+            "sha": "cb39c4d54fa7c96a730c344d39333ef9a9619e5bf6b5db529c7c2b696a636e84",
+            "size": 35347,
+            "live_was": "6943579b234bd58893e062d03d0c7ffe9b842348f08b8453e9ecdd003938fd1f"
+        },
+        "website/api/market-webhook.php": {
+            "sha": "0cfd8cf3d85b3ca8e224c647422c236a7d121b7da4e09cb9e8b7955a01b28cc9",
+            "size": 6347,
+            "live_was": "e46c8782a9dab0277067105353a89c19a7ca0537ff3bf5ebb980e95b7b6b8e0c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T02:30:02+00:00",
+            "by": 0,
+            "msg": "Uploaded market-724-refunded.zip: 4 files."
+        }
+    ]
+}
