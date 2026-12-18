@@ -39,8 +39,35 @@ sys.path.insert(0, HERE)
 import queue as q  # noqa: E402  (tools/page-audit/queue.py: HERE first on the path)
 assert hasattr(q, 'move_of'), q.__file__
 
+import ticket as tk  # noqa: E402
 made = []
+_commit = q.commit
 q.commit = lambda f, msg, local=False: (made.append(msg), {'n': len(made)})[1]
+
+
+# Shared state, fixed 2026-12-18 (#2276, FAILURE-IS-A-TICKET; the cause is ticket.py, now `_docs_now`): ticket.DOCS is read once at import and TICKET_DOCS is overwritten by other tests'
+# setUp (test_checkout, test_r12_sends), so in a full page-audit run this module's records went to another test's docs and #2030 read as
+# "isn't open". Each class pins both for its own tests, and the module puts back the queue's commit and the environment it found.
+_env, _docs = os.environ.get('TICKET_DOCS'), tk.DOCS
+
+
+def setUpModule():
+    pin()
+
+
+def pin():
+    os.environ['TICKET_DOCS'] = DOCS
+    tk.DOCS = DOCS
+    q.commit = lambda f, msg, local=False: (made.append(msg), {'n': len(made)})[1]
+
+
+def tearDownModule():
+    q.commit = _commit
+    tk.DOCS = _docs
+    if _env is None:
+        os.environ.pop('TICKET_DOCS', None)
+    else:
+        os.environ['TICKET_DOCS'] = _env
 
 
 def record(i, as_, role=None, kind='result'):
@@ -53,6 +80,9 @@ def record(i, as_, role=None, kind='result'):
 
 
 class VerifierOnClosed(unittest.TestCase):
+    def setUp(self):
+        pin()   # another test file may have changed them since the module was set up
+
     def test_verifier_record_on_a_ticket_closed_minutes_ago_is_kept(self):
         self.assertEqual(record(2030, 'Verifier (session_01CXLi5jAudoh3zw1VHmAGi1)'), '', '#2030 at 20:49 UTC: refused before r6d')
         self.assertEqual(record(2030, 'Session (s1)', role='verifier', kind='outcome'), '', 'a session recording as role verifier')
