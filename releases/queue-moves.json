@@ -1,82 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50120520799)",
-   "id": 82,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended refused with no release, so pm-run 50120520799 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 17495,
-   "at": "2026-12-17T18:02:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50120520799)",
-   "id": 82,
-   "stage": "building",
-   "n": 17496,
-   "at": "2026-12-17T18:03:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50120520799)",
-   "id": 82,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50120520799 delivers it now, group \"path checker\", P2, team: builder, verifier; with #82. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17497,
-   "at": "2026-12-17T18:03:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Restore the System Control Board's missing rows (release #405 dropped 241 to 216)",
-    "why": "#215 stuck at Confirmation, so its plan can't apply (PM question, move 17408).",
-    "source": "",
-    "goal": "The control page shows all its rows again",
-    "goal_words": "The control page shows all its rows again",
-    "level": "urgent",
-    "done_when": "/admin/config/control shows 'System Control Board'; control-row-count-test passes (tools/control-board-tests/control-row-count-test.php): row count not lower than 241",
-    "replaces": [
-     215
-    ]
-   },
-   "n": 17498,
-   "at": "2026-12-17T18:03:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "new": {
-    "gauge": "area:config",
-    "what": "Restore the identity console's missing cards (release #408 dropped 67 to 3)",
-    "why": "#274 stuck at Confirmation, so its plan can't apply (PM question, move 17409).",
-    "source": "",
-    "goal": "The identity page shows all 67 cards again",
-    "goal_words": "The identity page shows all 67 cards again",
-    "level": "urgent",
-    "done_when": "/admin/config/identity shows 'Employer Identification Number (EIN)'; identity-cards-test passes (tools/identity-tests/identity-cards-test.php): 67 cards",
-    "replaces": [
-     274
-    ]
-   },
-   "n": 17499,
-   "at": "2026-12-17T18:03:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Gap (stage A): a ticket stopped at Confirmation by the before-and-after check can't go back to Planning (stage move 17370 on #1121 didn't take; --replaces didn't close #1121), so the PM keeps planning it and asks the session manager each run (#215, #274, #1121; moves 17176, 17408-17410), wasting plan slots. Fix: a stopped release's ticket returns to Planning by itself (or the PM's open-work opens its replacement), and the plan step skips Confirmation tickets. Handled by hand: #1121 \u2192 #2123, #215 and #274 replaced now.",
-    "role": "CEO"
-   },
-   "n": 17500,
-   "at": "2026-12-17T18:03:27Z"
-  },
-  {
    "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
    "id": 1121,
    "withdraw": "Replaced by #2123 (CEO as session manager): stuck at Confirmation after release #528 was stopped; its plan lives on #2123.",
@@ -13922,7 +13846,18 @@
    },
    "n": 18799,
    "at": "2026-12-18T00:02:47Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50188184528)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50188184528 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50188184528",
+    "role": ""
+   },
+   "n": 18800,
+   "at": "2026-12-18T00:03:28Z"
   }
  ],
- "last_n": 18798
+ "last_n": 18800
 }
