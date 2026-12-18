@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:31:18.974Z",
+ "at": "2026-12-18T08:33:15.675Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -392,14 +392,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-13T12:15:02Z"
-  },
-  {
-   "id": 1488,
-   "what": "Alarm: The batches' look keeps flapping",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-14T00:00:04Z"
   },
   {
    "id": 1510,
@@ -8511,9 +8503,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -8527,9 +8519,9 @@
    "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 3:46 AM UTC · last started Dec 18, 3:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5920. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "batch-look-budget-1488.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Cause: batch_tick is class fast (45s kill, 2 strikes then set aside) but BatchRun::raw uses a 120s curl timeout and tick() makes up to 20 calls, so one slow call overruns and the job shows late. Thresholds.php: add GATES keys batch_look_timeout (number, default 30, 5-45, seconds; a look or fetch call must end inside the 45s kill) and batch_tick_budget (number, default 35, 10-44, seconds; the tick stops taking rows past it); defaults ruled by Tier 4; read with Thresholds::get (tick has a PDO). BatchRun.php: raw takes a per-call timeout (look/answers use batch_look_timeout, submit keeps 120); a look timeout is a reach failure handled by trouble() (backoff). tick(): monotonic start (hrtime), stop taking new rows once batch_tick_budget used, rows left stay due and are taken next minute (claim guards overlaps), LIMIT 10 stays. Dispatcher.php needs no change (class stays fast). Test: apply session adds tools/batch-tests/test_batch_tick_budget.py (budget stop, per-call timeout, thresholds keys present). Follow-up: none.",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
@@ -8537,7 +8529,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -8546,8 +8538,8 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "In progress",
    "late": false
   },
@@ -9218,9 +9210,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11750,10 +11742,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17950,
+   "agent": 17952,
    "escalation": 241,
    "substitution": 587,
-   "person": 3303,
+   "person": 3306,
    "governance": 202
   },
   "agent_share": 0.956,
@@ -11864,10 +11856,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 782,
+    "agent": 784,
     "escalation": 7,
     "substitution": 33,
-    "person": 610,
+    "person": 613,
     "governance": 7
    }
   ],
@@ -11941,7 +11933,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1159,
+    "person": 1161,
     "governance": 22
    },
    {
@@ -11970,10 +11962,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14838,
+    "agent": 14839,
     "escalation": 167,
     "substitution": 380,
-    "person": 1207,
+    "person": 1208,
     "governance": 108
    },
    {
@@ -12058,7 +12050,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 734,
+    "agent": 735,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12961,7 +12953,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 291,
+    "person": 293,
     "governance": 3
    },
    {
@@ -12976,10 +12968,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 467,
+    "agent": 468,
     "escalation": 7,
     "substitution": 20,
-    "person": 181,
+    "person": 182,
     "governance": 3
    },
    {
@@ -13048,7 +13040,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 142,
+    "agent": 143,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13246,9 +13238,9 @@
   "needs": 0,
   "planning": 154,
   "briefs_being_completed": 9,
-  "building": 8,
-  "implementation": 3,
-  "confirmation": 85,
+  "building": 7,
+  "implementation": 2,
+  "confirmation": 87,
   "stuck": 45,
   "done": 966
  }
