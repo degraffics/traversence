@@ -149,7 +149,7 @@ try {
       let r = await readDw(pg, d, w, SITE, OUT);
       if (!r.read) { await pg.waitForTimeout(20000); const again = await readDw(pg, d, w, SITE, OUT); r = { ...again, reread: true, first_why: r.why }; }   // read again once
       out.push({ page: d.page, who: d.who, width: w, what: d.what, ...r });
-      const line = `Done when ${w}px ${d.page} (${d.who === 'executive' ? 'test Executive' : 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}`;
+      const line = `Done when ${w}px ${d.page} (${d.who === 'executive' ? 'test Executive' : 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}${r.read ? `; page ${r.scrollW} wide in a ${r.viewW} window (${r.wide ? 'no sideways scroll' : 'SIDEWAYS SCROLL' + ((r.sticksOut || []).length ? ', past the edge: ' + r.sticksOut.join('; ') : '')}); font size: body ${r.fonts?.body || '?'}, ticket number ${r.fonts?.ticketNumber || 'not on the page'}` : ''}`;
       summary.push(line); console.log(line);
     }
     const unread = [...new Set(out.filter((x) => !x.read).map((x) => `${x.page} at ${x.width} (${x.why})`))];

@@ -9,7 +9,14 @@ export const look = () => {
   const ctl = [...document.querySelectorAll('button, [role=button], input[type=submit], input[type=button], a[title], a[aria-label]')].map((el) => [name(el), el.getAttribute('title') || el.getAttribute('aria-label') || '', el.disabled ? 'greyed' : ''].filter(Boolean).join(' · ')).filter(Boolean);
   return { url: location.pathname + location.search, title: document.title, text: document.body ? document.body.innerText : '', controls: [...new Set(ctl)].slice(0, 400),
     links: [...document.querySelectorAll('a[href]')].map((a) => [a.textContent.trim().replace(/\s+/g, ' ').slice(0, 80), a.getAttribute('href')]).filter((x) => x[1].startsWith('/admin/')),
-    wide: document.documentElement.scrollWidth <= window.innerWidth + 1 };
+    wide: document.documentElement.scrollWidth <= window.innerWidth + 1,
+    // #2263 r5f2: the numbers behind `wide`, the elements that stick out past the right edge, and computed font sizes (body, and the
+    // smallest and the ticket number's own when the page has one), so a width or font-size Done-when is read, not guessed
+    scrollW: document.documentElement.scrollWidth, viewW: window.innerWidth,
+    sticksOut: [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && el.getBoundingClientRect().width > 0).slice(0, 8)
+      .map((el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''} right ${Math.round(el.getBoundingClientRect().right)}`),
+    fonts: { body: document.body ? getComputedStyle(document.body).fontSize : '',
+      ticketNumber: (() => { const el = [...document.querySelectorAll('h1, h2, h3, a, span, strong, td, dd, div')].find((e) => e.children.length === 0 && /^TRV-\d{8}-\d+$/.test((e.textContent || '').trim())); return el ? getComputedStyle(el).fontSize : ''; })() } };
 };
 export const fileOf = (path, w) => `dw${path.replace(/[?#].*$/, '').replace(/\//g, '-')}-${w}`.replace(/[^A-Za-z0-9._-]+/g, '_');
 // one Done-when page at one width: never throws; read false says why (an unread page is never the release's failure)
@@ -30,6 +37,6 @@ export async function readDw(p, d, w, SITE, OUT) {
   try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch {}
   const why = status >= 400 || status === 0 ? `HTTP ${status}` : /\/admin\/login\.php/.test(r.url) ? 'sent to sign in' : r.text.trim().length < 40 ? 'the page showed almost nothing' : '';
   const hay = (r.text + '\n' + r.controls.join('\n')).toLowerCase();
-  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })) };
+  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })) };
 }
 
