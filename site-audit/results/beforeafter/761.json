@@ -1,9 +1,69 @@
 {
  "release": "761",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T05:41:24.873Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212) ((test), tools/dispatcher-tests/late-grace.php, -)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "test",
+   "who": "(test)",
+   "page": "tools/dispatcher-tests/late-grace.php",
+   "size": "-",
+   "what": "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212)",
+   "before": "",
+   "after": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   throw",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 1,
+ "done_when": [
+  {
+   "what": "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start",
+   "test": "tools/dispatcher-tests/late-grace.php",
+   "where": "staging",
+   "ok": false,
+   "why": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212"
+  },
+  {
+   "what": "Its alarm clears and is not raised again for a day",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the ticket closes by itself",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212) (tools/dispatcher-tests/late-grace.php)"
+ ],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 82,
- "run": "https://github.com/degraffics/traversence/actions/runs/50233258020",
- "signins_failed": {}
+ "seconds": 284,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50233777394",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/761/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/761/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/761/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/761/faq-php-390-after.jpg"
+  }
+ ]
 }
