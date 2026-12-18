@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T05:57:18.108Z",
+ "at": "2026-12-18T06:04:31.253Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -304,14 +304,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T13:13:02Z"
-  },
-  {
-   "id": 950,
-   "what": "Unstick task #696: One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T20:40:23Z"
   },
   {
    "id": 1012,
@@ -813,7 +805,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -2034,7 +2026,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -6522,9 +6514,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -6711,41 +6703,6 @@
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Escalated",
-   "late": false
-  },
-  {
-   "id": 888,
-   "at_utc": "2026-12-10T13:13:02Z",
-   "gauge": "area:corrections",
-   "build": "",
-   "item": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
-   "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
-   "was": "task",
-   "why": "Corrected 3 times (on #6, #8; made by batch draft 3). Points to: DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (",
-   "source": "The system: the daily audit's corrections tally (item 9, #612): draft-data-shape",
-   "owner": "system · Project Manager",
-   "release": "draft-shape-888.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Type draft-data-shape (Corrections::TYPES names the logic: DraftCheck's collect carries called signatures; a check uses them as typed).\n1. DraftCheck.php: new const SHAPE_RULE and one more RULES entry ['R7 shape', 'A value is used as its signature types it: a function returning an array or ?type is never read as a string, and null is never read as empty (check null, and use count/foreach for lists)', 'decisions/0182 §2.1, Corrections draft-data-shape'].\n2. collect: new helper calledSignatures(text, read) next to collect finds each Class::method( call in the carried files, reads app/lib/Class.php through the mirror, and stores that method's declaration line and its @return docblock line in ctx['sigs'] (capped by draft_excerpt_lines; a class that can't be read is listed as unread, not guessed).\n3. prompt: adds a SIGNATURES CALLED section (class::method, params, return type) before the files; formatWords tells the drafter to use them as typed and to put any unseen signature under PLAN as Assumes.\n4. check: new helper shapeMisuse(changes, sigs) flags NEW text that casts (string), implodes-as-scalar, trim()s or concatenates a call whose signature returns array, or tests empty() on a call that returns ?type, and returns ['questions', 'file: Class::method returns array/null, read as a string/empty'] so the draft goes back with the reason.\nTest (added by the apply session, tools/draft-tests/): shapeMisuse flags (string)Class::list() on an array return and empty() on a nullable return, passes the typed use; collect's ctx carries the signature; prompt shows it. Done-when: named on #888 with that test.\nFollow-up (not here): other task-call steps (review, apply) reading signatures.",
-   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -7043,11 +7000,11 @@
    "tier": null,
    "build_brief": "Only site file: app/lib/TeamRoster.php (0180 line 194 already marks the 32-role appendix superseded by G1 (V12): confirmed, no change). lane(): a stored lane, the parent's, the audit fallback and laneOf() can still return it-manager (retired, read-only): pass every return through RETIRED_LANES so no ticket lands in it (release-qa-lead holds it). laneOf(): the LANE_ROUTES it-manager row's territories data/address/nations/privacy go to data-trust-lead (Data & Trust Governance Lead, as ApprovalMatrix::MANAGERS); the rest of that row (libs, paths, jobs, words) go to release-qa-lead; add data-trust-lead to LANES and LANE_NAMES if absent. areaLane() keeps its guard. Test the apply session adds: tools test that an audit ticket and one touching /admin/releases get release-qa-lead, a data-territory ticket gets data-trust-lead, and none returns it-manager. Follow-ups, no site file: close incidents #272, #276, #277, #278 with corrections via queue.py; the CEO brief cites 0179 for in-tier data fixes. No draft question needs Jason.",
    "done_when": "0180's 32-role appendix is marked superseded by G1 (V12) (decisions/0180 line 194 already carries it; confirm). Queue lanes match G1 with it-manager read-only, so no new ticket lands in its lane. Incidents #272, #276, #277, #278 are each closed with their correction recorded. The CEO's brief cites 0179 for in-tier data fixes.",
-   "session": "",
+   "session": "PM task call (950-261218060009)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7056,9 +7013,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8544,7 +8501,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 18, 4:15 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5924. Opened by the system; it closes by itself",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 18, 4:15 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5924. Opened by the system; it closes by itself",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8647,7 +8604,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 05:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 5:40 AM UTC · last started Dec 18, 5:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5949. Opened by the system; it cl",
+   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:40 AM UTC · last started Dec 18, 5:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5949. Opened by the system; it closes ",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8682,7 +8639,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 17, 10:30 PM UTC · last started Dec 17, 9:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5856. Opened by the system; it closes by its",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 17, 10:30 PM UTC · last started Dec 17, 9:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5856. Opened by the system; it closes by its",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8723,7 +8680,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 17, 11:45 PM UTC · last started Dec 17, 10:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5879. Opened by the system; it closes by itsel",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 17, 11:45 PM UTC · last started Dec 17, 10:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5879. Opened by the system; it closes by itsel",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8793,7 +8750,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 18, 2:05 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5894. Opened by the system; it closes by ",
+   "why": "It stays down: open since Dec 18, 06:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Mailboxes in Pulse is late (due Dec 18, 5:50 AM UTC · last started Dec 18, 5:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5951. Opened by the system; it clos",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8994,7 +8951,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 05:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 5:35 AM UTC · last started Dec 18, 5:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5947. Opened by the system; it close",
+   "why": "It stays down: open since Dec 18, 05:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 5:50 AM UTC · last started Dec 18, 5:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5947. Opened by the system; it close",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -9016,9 +8973,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -9968,8 +9925,8 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Delayed",
    "late": false
   },
@@ -11392,7 +11349,7 @@
     "logic": "DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given",
     "ticket": {
      "id": 888,
-     "state": "confirmation",
+     "state": "done",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-888"
     },
     "reopened": 0
@@ -11576,8 +11533,14 @@
    }
   ],
   "untyped": {
-   "count": 316,
+   "count": 311,
    "last_day": [
+    {
+     "record": 36051,
+     "ticket": 2071,
+     "kind": "incident",
+     "words": "0182: ticket #2071 · task #2071 · 2026-12-18 06:04 UTC · A fetched batch answer (Dec 18, 00:00 UTC) not applied: no fil…"
+    },
     {
      "record": 36006,
      "ticket": 842,
@@ -11691,12 +11654,6 @@
      "ticket": 744,
      "kind": "incident",
      "words": "0182: PM task call (744-261218022229) · task #744 · 2026-12-18 02:34 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 35359,
-     "ticket": 744,
-     "kind": "outcome",
-     "words": "Task call 744-261218022229: failed · the run budget and timeouts are fixed in code, not Thresholds settings; 8 jobs kee…"
     }
    ]
   },
@@ -11711,7 +11668,7 @@
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
-   "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 confirmation",
+   "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
   ]
@@ -11728,10 +11685,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17781,
+   "agent": 17792,
    "escalation": 241,
-   "substitution": 576,
-   "person": 3157,
+   "substitution": 577,
+   "person": 3166,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11842,10 +11799,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 613,
+    "agent": 624,
     "escalation": 7,
-    "substitution": 22,
-    "person": 464,
+    "substitution": 23,
+    "person": 473,
     "governance": 4
    }
   ],
@@ -11919,12 +11876,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1091,
+    "person": 1095,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1042,
+    "agent": 1045,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11948,10 +11905,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14728,
+    "agent": 14734,
     "escalation": 167,
-    "substitution": 369,
-    "person": 1172,
+    "substitution": 370,
+    "person": 1177,
     "governance": 106
    },
    {
@@ -12036,7 +11993,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 696,
+    "agent": 698,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12930,13 +12887,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 223,
+    "person": 227,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 20,
+    "agent": 23,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12945,10 +12902,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 357,
+    "agent": 363,
     "escalation": 7,
-    "substitution": 9,
-    "person": 146,
+    "substitution": 10,
+    "person": 151,
     "governance": 1
    },
    {
@@ -13008,7 +12965,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 104,
+    "agent": 106,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13025,6 +12982,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T05:58:48Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2157,
     "at_utc": "2026-12-18T05:23:32Z",
@@ -13192,22 +13156,15 @@
     "who": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
     "step": "move:hold",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 58,
-    "at_utc": "2026-12-17T20:57:43Z",
-    "who": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
-    "step": "release",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 161,
+  "planning": 160,
   "briefs_being_completed": 7,
-  "building": 5,
-  "implementation": 2,
+  "building": 6,
+  "implementation": 1,
   "confirmation": 79,
   "stuck": 45,
   "done": 970
