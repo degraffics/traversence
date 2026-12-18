@@ -1,0 +1,36 @@
+{
+ "tickets": [
+  {
+   "id": 2201,
+   "verdict": "merge",
+   "into": 1220,
+   "why": "Same job: guide_ondemand_tick (decisions/0147 §, 0148) running late/past its limit is #1220's fix; the alarm is a state on that ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 2199,
+   "verdict": "do",
+   "why": "ADR check: already set (Blueprint Step 11, R0: code does routine work); this repairs a set rule so Done needs no session. Named test is the check.",
+   "group": "PM verify to Done",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: a named test on live behavior: a Confirmation ticket whose PM verify ended done gets one Verifier call dispatched",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2200,
+   "verdict": "do",
+   "why": "Real, still open: /api/crawl/identity received 4 but counted 1; the endpoint's counting needs a fix (W2 keeping listings current). No other open ticket covers it.",
+   "group": "Crawler counting",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: /api/crawl/identity counts every received item and the alarm clears on live",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "key": "triage-2035-50257803154",
+ "ticket": 2035,
+ "review_move": 19792,
+ "groups": [
+  {
+   "anchor": 1220,
+   "replaces": [
+    2201
+   ]
+  }
+ ],
+ "done": [],
+ "retire": [],
+ "keep": [
+  2199,
+  2200
+ ],
+ "notes": [
+  {
+   "id": 2199,
+   "note": "PM triage (#2035): Do: ADR check: already set (Blueprint Step 11, R0: code does routine work); this repairs a set rule so Done needs no session. Named test is the check. · group: PM verify to Done · P3 · scope: ok · Done when: missing: a named test on live behavior: a Confirmation ticket whose PM verify ended done gets one Verifier call dispatched · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50257803154"
+  },
+  {
+   "id": 2200,
+   "note": "PM triage (#2035): Do: Real, still open: /api/crawl/identity received 4 but counted 1; the endpoint's counting needs a fix (W2 keeping listings current). No other open ticket covers it. · group: Crawler counting · P3 · scope: ok · Done when: missing: /api/crawl/identity counts every received item and the alarm clears on live · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50257803154"
+  },
+  {
+   "id": 2201,
+   "note": "PM triage (#2035): Merge into #1220: Same job: guide_ondemand_tick (decisions/0147 §, 0148) running late/past its limit is #1220's fix; the alarm is a state on that ticket (Jason, 2026-12-16). · spot-checked by the COO: agreed (Alarm for guide_ondemand_tick is a symptom of the job overrunning; #1220 is the open Do ticket for that same job. One c…) · Undo: queue.py undo-review 2035 triage-2035-50257803154"
+  }
+ ]
+}
