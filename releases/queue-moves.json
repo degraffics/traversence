@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2067-261217230105)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2067-261217230105 \u00b7 expected: pass, the expected-time summary read: 290 open, 198 on time, 84 late (run: https://github.com/degraffics/traversence/actions/runs/50178991245). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18660,
-   "at": "2026-12-17T23:02:41Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50179013618)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50179013618 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 18661,
-   "at": "2026-12-17T23:03:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50179013618)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50179013618: 1 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
-    "role": ""
-   },
-   "n": 18662,
-   "at": "2026-12-17T23:03:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
    "id": 2067,
    "record": {
@@ -8364,7 +8331,18 @@
    },
    "n": 19435,
    "at": "2026-12-18T05:02:34Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50228884997)",
+   "id": 265,
+   "record": {
+    "kind": "answer",
+    "body": "PM delivery (#2035) answer: its tools-only delivery ended done but never landed on main, so pm-run 50228884997 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
+    "role": "project-manager"
+   },
+   "n": 19436,
+   "at": "2026-12-18T05:03:28Z"
   }
  ],
- "last_n": 19432
+ "last_n": 19436
 }
