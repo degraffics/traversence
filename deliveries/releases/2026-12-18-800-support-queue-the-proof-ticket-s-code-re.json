@@ -1,0 +1,49 @@
+{
+    "id": 800,
+    "title": "Support queue: the proof ticket's code removed and the ticket closed once",
+    "why": "Support queue step 5, r5d (#2263; the Senior CEO, ~18:45 UTC: r5b Go on live, TRV-20261218-00013 'Test ticket: new support queue' Resolved with a delivered reply, live-read run 50363659877). R11: one-off self-running code is removed once it has run. SupportQueue::proof(), PROOF_SUBJECT and the call and output line in app/scripts/support_tick.php are deleted; the ticket stays. The import and the clock are untouched. Also (the Senior CEO's Tier IV ruling, recording on #2263): the proof ticket TRV-20261218-00013 is closed once through SupportQueue::apply ('confirmed', reason 'test ticket, proof done', a thread line, nothing deleted, safe twice) by SupportIntake::closeProofOnce, so the Founder's open list shows his 12. The shipped playbooks copy is brought equal to releases/support-queue-playbooks.json again (it changed on main in #2723).",
+    "proposals": "",
+    "zip": "support-step5-r5d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/scripts/support_tick.php": {
+            "sha": "19123080e21ab2abf22cb9be09fe73263c3aaba7cb0ffb72377fb350fa9bfd1d",
+            "size": 3251,
+            "live_was": "afdefd2097937300f2970ce8975fc7e1bedc93facef62373dfe4929ff552161e"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "283a18fad327fdb48fc8cd26696cf57a85dcf02e36e4b3d3a93ef6306373a86b",
+            "size": 81520,
+            "live_was": "496382bc81b31c19bb00da84a34e5f6047eaf0f7cfe3f5167a2f7c3ee4ebf40a"
+        },
+        "app/data/support-queue-playbooks.json": {
+            "sha": "47f58a1a6aaf23e36dabe7c6ac75c697eb30158fe95e1f88d6bd469b3451e50f",
+            "size": 33838,
+            "live_was": "7ff2d0d2372a8debc89b41d884dc7a05da8d74942801a10306a48a87d0fbd720"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "bb69426dbad5052244bae4f4f1712af56681c923e1a38169ba043cf84e5b1b7b",
+            "size": 16609,
+            "live_was": "42bd0061c697fb41c6c789eb658e9bc8ac5cec160226f687bd531aaa333647d6"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T19:08:17+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5d.zip: 4 files."
+        }
+    ]
+}
