@@ -1,81 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1070-261218062045)",
-   "id": 1070,
-   "record": {
-    "kind": "result",
-    "body": "Done when already met by live code, no change needed: traverse-3way-sync/sync-app/lib/TaskCall.php:94 MACHINERY has apply-send-blocked; :1680 matches \"another session's zip, not live yet\" \u2192 apply-send-blocked; :2249 (#822) records apply/verify refused this way as 'waiting' (no incident, no help, not counted); :2302 + onSendBlocked (:2573) say 'not counted and no help request' and restart the apply; the incident type is never counted toward MAX_FAILS. Unit test: tools/batch-tests/e2e_chain_test.php (r15 cases #51/#222: helpOpen===0, failures===0, apply restarts). No release or live page applies (live-read/ticket.json: no releases; donewhen.json: no pages). I did not run the test (needs the site's full harness).",
-    "role": "PM task call"
-   },
-   "n": 19587,
-   "at": "2026-12-18T06:26:22Z"
-  },
-  {
-   "session": "PM task call (1070-261218062045)",
-   "id": 1070,
-   "record": {
-    "kind": "end",
-    "body": "verify: pass, already covered",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19588,
-   "at": "2026-12-18T06:26:24Z"
-  },
-  {
-   "session": "PM task call (1070-261218062045)",
-   "id": 1070,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1070-261218062045: done \u00b7 the zipcheck \"not live yet\" refusal is already recorded as a wait (TaskCall.php:1680, 2249, 2302): no incident, no failure counted, no help request, covered by e2e_chain_test.php r15. (cost $0.16) (limit five_hour allowed, resets 2026-12-18T08:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50239223607",
-    "role": "PM task call"
-   },
-   "n": 19589,
-   "at": "2026-12-18T06:27:12Z"
-  },
-  {
-   "session": "PM task call (1061-261218062314)",
-   "id": 1061,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ for alarm Anthropic (Claude)",
-    "role": "PM task call"
-   },
-   "n": 19590,
-   "at": "2026-12-18T06:27:38Z"
-  },
-  {
-   "session": "Builder (pm-run 50239331940, group 000)",
-   "id": 1114,
-   "release": "1114-cause-proof.zip",
-   "n": 19591,
-   "at": "2026-12-18T06:27:43Z"
-  },
-  {
-   "session": "PM task call (1061-261218062314)",
-   "id": 1061,
-   "record": {
-    "kind": "result",
-    "body": "Release #765 Live 2026-12-18 06:21Z, byte-checked (live-read/ticket.json). live-read/verify-alarms-1280.txt: no 'Anthropic (Claude) stays down' alarm listed; only the separate cap warning 'Anthropic (Claude) at 99%: $39.95 of $40.00' (raised Dec 11, count 1), which is budget-driven. 'Not raised again for a day' not shown: Live was <1 day before this read; needs 2026-12-19 06:21Z. 'Ticket closes by itself' not shown (still in Confirmation).",
-    "role": "PM task call"
-   },
-   "n": 19592,
-   "at": "2026-12-18T06:27:49Z"
-  },
-  {
-   "session": "PM task call (1061-261218062314)",
-   "id": 1061,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: not yet observable",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 19593,
-   "at": "2026-12-18T06:27:51Z"
-  },
-  {
    "session": "Builder (pm-run 50239331940, group 000)",
    "id": 1114,
    "record": {
@@ -6456,7 +6381,18 @@
    "asked_by": "CEO (senior CEO's order 12:26 UTC: Critical never goes to Batch)",
    "n": 20196,
    "at": "2026-12-18T12:26:15Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50295105786)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50295105786 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20197,
+   "at": "2026-12-18T12:27:57Z"
   }
  ],
- "last_n": 20196
+ "last_n": 20197
 }
