@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:06:18.207Z",
+ "at": "2026-12-18T08:07:55.124Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -448,6 +448,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-17T13:15:26Z"
+  },
+  {
+   "id": 2199,
+   "what": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T08:07:16Z"
   }
  ],
  "requests": [
@@ -7883,7 +7891,7 @@
    "tier": null,
    "build_brief": "PmCommand::mismatches: add a 'stage-evidence' mismatch, so a ticket whose stage disagrees with its own evidence is flagged by code at once, never found later as a wrong-stage correction: stage implementation or confirmation with no release named and no 'Landed on main' record (a tools-only ticket's evidence), or stage building with a named release already live and byte-checked. Pure on its inputs (the ticket row and records, as mismatches is now). PmCommand::reconcile: add the kind to its $act map and FLAG_WORDS so it raises one incident on the ticket and clears itself once the stage and evidence agree (the existing open/cleared flag logic needs no other change). GaugeTasks::move already refuses skipped and system-only moves, so it is left as is. Tests: the apply session adds a case to tools/corrections-tests/test_queue_corrections.py (or beside the PmCommand tests) for each mismatch and for the clear. Follow-up, not this release: have Corrections wrong-stage point to the new check by name.",
    "done_when": "PmCommand::reconcile raises a pm_flags row for a ticket whose recorded stage disagrees with its records, shown on the Work queue's live row and cleared when fixed; tools/corrections-tests/corrections_db.php has a passing 'wrong-stage' case (N of N) named on this ticket; a later 'wrong-stage' correction after the ticket is done reopens it (Corrections::REPEAT, Corrections.php:44)",
-   "session": "",
+   "session": "PM task call (1209-261218080733)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11159,6 +11167,39 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2199,
+   "at_utc": "2026-12-18T08:07:16Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
+   "what": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
+   "was": "task",
+   "why": "ADR check: already set. Blueprint Step 11: the PM calls the audit team after Publish, the Verifier member checks each Done-when item, and only the team's pass sets Done; R0: code does the routine work. This repairs a set rule. Suggested Done when: a named test where a ticket at Confirmation whose PM verify ended done (passHeld empty) gets one Verifier call dispatched (a task call kind 'independent",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 08:07 UTC · Create new ticket, draft #34",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
+   "late": false
   }
  ],
  "corrections": {
@@ -11726,11 +11767,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17925,
+   "agent": 17929,
    "escalation": 241,
    "substitution": 583,
-   "person": 3274,
-   "governance": 199
+   "person": 3277,
+   "governance": 200
   },
   "agent_share": 0.956,
   "days": [
@@ -11840,17 +11881,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 757,
+    "agent": 761,
     "escalation": 7,
     "substitution": 29,
-    "person": 581,
-    "governance": 4
+    "person": 584,
+    "governance": 5
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 23,
+    "agent": 24,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11917,7 +11958,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1143,
+    "person": 1145,
     "governance": 22
    },
    {
@@ -11946,11 +11987,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14821,
+    "agent": 14823,
     "escalation": 167,
     "substitution": 376,
-    "person": 1199,
-    "governance": 106
+    "person": 1200,
+    "governance": 107
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -12034,7 +12075,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 728,
+    "agent": 729,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12889,7 +12930,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12937,7 +12978,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 275,
+    "person": 277,
     "governance": 3
    },
    {
@@ -12952,11 +12993,11 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 450,
+    "agent": 452,
     "escalation": 7,
     "substitution": 16,
-    "person": 173,
-    "governance": 1
+    "person": 174,
+    "governance": 2
    },
    {
     "day": "2026-12-18",
@@ -13024,7 +13065,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 136,
+    "agent": 137,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13220,7 +13261,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 155,
+  "planning": 156,
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 2,
