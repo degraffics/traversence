@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:34:24.028Z",
+ "at": "2026-12-18T02:42:38.461Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -248,14 +248,6 @@
    "tier": 2,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:40Z"
-  },
-  {
-   "id": 710,
-   "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 725,
@@ -5069,9 +5061,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #378, #382.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "new-work-710-3.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
@@ -5079,7 +5071,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5088,9 +5080,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on its release",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -5571,11 +5563,11 @@
    "owner": "system · Project Manager",
    "release": "market-724-refunded.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "",
    "done_when": "A full Stripe (charge.refunded) or Square (refund) webhook on a paid test order sets market_orders.status to refunded, once, a retried event changing nothing; KindCheckout::checkIn on that order's ticket returns 'isn't paid (refunded)'; market/download.php?t=<token> for that order shows 'This order isn't paid.'; a partly refunded order stays paid; re-checks of KindCheckout.php:273 and :289 and MarketCheckout.php:518,574,810 find the defects gone",
-   "session": "",
+   "session": "PM task call (724-261218024216)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -5586,9 +5578,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -5660,7 +5652,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Escalated",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -6101,10 +6093,11 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "Every scheduled job runs through the dispatcher in fast, routine and heavy classes, each locked, fastest first with ageing. A run budget, outside-call timeouts, a circuit breaker that alarms and opens a ticket, and crash recording are in place. The old cron lines are removed. The budget and timeouts are Thresholds settings, suggested for Tier 4 on #618.",
-   "session": "PM task call (744-261218022229)",
+   "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 744-261210180614 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 744-261210180614 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 744-261218022229 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "project-manager",
    "ready": false,
@@ -11829,8 +11822,20 @@
    }
   ],
   "untyped": {
-   "count": 408,
+   "count": 410,
    "last_day": [
+    {
+     "record": 35360,
+     "ticket": 744,
+     "kind": "incident",
+     "words": "0182: PM task call (744-261218022229) · task #744 · 2026-12-18 02:34 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 35359,
+     "ticket": 744,
+     "kind": "outcome",
+     "words": "Task call 744-261218022229: failed · the run budget and timeouts are fixed in code, not Thresholds settings; 8 jobs kee…"
+    },
     {
      "record": 35355,
      "ticket": 767,
@@ -11938,18 +11943,6 @@
      "ticket": 701,
      "kind": "outcome",
      "words": "Task call 701-261218005705: failed · the built stylesheet is in the mirror, but no layout-shift setting is on the live …"
-    },
-    {
-     "record": 34988,
-     "ticket": 696,
-     "kind": "incident",
-     "words": "0182: PM task call (696-261218004757) · task #696 · 2026-12-18 00:57 UTC · its check failed or it gave no verdict: inci…"
-    },
-    {
-     "record": 34987,
-     "ticket": 696,
-     "kind": "outcome",
-     "words": "Task call 696-261218004757: failed · incidents #272/#276/#277/#278 closure and the CEO brief's 0179 cite are not shown;…"
     }
    ]
   },
@@ -11981,10 +11974,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17482,
+   "agent": 17493,
    "escalation": 241,
    "substitution": 559,
-   "person": 2880,
+   "person": 2890,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12095,10 +12088,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 314,
+    "agent": 325,
     "escalation": 7,
     "substitution": 5,
-    "person": 187,
+    "person": 197,
     "governance": 1
    }
   ],
@@ -12116,7 +12109,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 199,
+    "person": 202,
     "governance": 23
    },
    {
@@ -12172,7 +12165,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 967,
+    "person": 971,
     "governance": 19
    },
    {
@@ -12209,10 +12202,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14567,
+    "agent": 14575,
     "escalation": 167,
     "substitution": 363,
-    "person": 1079,
+    "person": 1081,
     "governance": 106
    },
    {
@@ -12220,7 +12213,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 348,
+    "person": 349,
     "governance": 24
    },
    {
@@ -12289,7 +12282,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 636,
+    "agent": 639,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13156,7 +13149,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 3,
+    "person": 6,
     "governance": 0
    },
    {
@@ -13165,7 +13158,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 99,
+    "person": 103,
     "governance": 0
    },
    {
@@ -13180,10 +13173,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 196,
+    "agent": 204,
     "escalation": 7,
     "substitution": 3,
-    "person": 53,
+    "person": 55,
     "governance": 1
    },
    {
@@ -13192,7 +13185,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 26,
+    "person": 27,
     "governance": 0
    },
    {
@@ -13234,7 +13227,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 44,
+    "agent": 47,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13421,11 +13414,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 174,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 0,
-  "confirmation": 72,
+  "implementation": 1,
+  "confirmation": 73,
   "stuck": 45,
   "done": 982
  }
