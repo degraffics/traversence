@@ -1,62 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50130972670, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50130972670 plan 000 (#2132, #2133): done \u00b7 0 planned, 2 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 17731,
-   "at": "2026-12-17T18:54:01Z"
-  },
-  {
-   "session": "PM task call (2102-261217184940)",
-   "id": 2102,
-   "record": {
-    "kind": "start",
-    "body": "verify call: running parallel_752_db and reading pm-run.yml, pm-locks.json",
-    "role": "PM task call"
-   },
-   "n": 17732,
-   "at": "2026-12-17T18:54:04Z"
-  },
-  {
-   "session": "PM task call (2102-261217184940)",
-   "id": 2102,
-   "record": {
-    "kind": "result",
-    "body": "parallel_752_db passed 39/39 on MariaDB against traverse-3way-sync/sync-app (one triage beside N-1 deliveries, never two triage runs; N=3). pm-run.yml (repo copy) has per-run concurrency group for deliver, 'pm-run' for triage. Release 710 live 18:42:46Z, byte-checked. NOT SHOWN: 3 pm-run runs in progress at once: gh run list since Live shows one in_progress at a time (latest 50130972670), runs 18:41-18:51 sequential; releases/pm-locks.json has 0 active locks, so no-shared-ticket/scope check can't be seen live yet. test_lock_752.py not run (no pytest here). Waits on the next PM kick with triage and deliveries both pending.",
-    "role": "PM task call"
-   },
-   "n": 17733,
-   "at": "2026-12-17T18:54:19Z"
-  },
-  {
-   "session": "PM task call (2102-261217184940)",
-   "id": 2102,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: fail, not yet observable",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 17734,
-   "at": "2026-12-17T18:54:21Z"
-  },
-  {
-   "session": "Session (Project Manager \u00b7 apply)",
-   "id": 2110,
-   "record": {
-    "kind": "release",
-    "body": "Release team-vet-2110.zip in main (PR #2555, 897d58f): TeamVet::runAll in staging's daily team_audit_tick runs each active role's test ticket until it passes; the PM's gate test (#415) fixed where the test ticket is made. Test tools/team-vet-tests/runall_stub.php passes; zip check clean. No new job, account or permission.",
-    "role": "Project Manager \u00b7 apply"
-   },
-   "n": 17735,
-   "at": "2026-12-17T18:54:29Z"
-  },
-  {
    "session": "PM task call (2102-261217184940)",
    "id": 2102,
    "record": {
@@ -12491,7 +12435,18 @@
    },
    "n": 18899,
    "at": "2026-12-18T00:53:58Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50196382268, plan 000)",
+   "id": 1193,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: agent, because an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g). pm-run 50196382268 plans its scope and Done when (with #1193).",
+    "role": "project-manager"
+   },
+   "n": 18900,
+   "at": "2026-12-18T00:55:02Z"
   }
  ],
- "last_n": 18899
+ "last_n": 18900
 }
