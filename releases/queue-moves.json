@@ -7669,6 +7669,17 @@
    },
    "n": 19741,
    "at": "2026-12-18T08:08:12Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "id": 2162,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 review: changes. The independent Verifier failed it (move 19741): the release's bytes match and audit-route-2162-test passes 5/5, but onVerifyUnread only records an 'Audit route' line. It never starts the account advocate's walk (TeamRunner), and nothing writes 'Live-read gap closed', so a person still has to lift the gap. Plan item 1 (move 19347) is unbuilt, and the test doesn't cover it. Rework: start the walk on the gap's opening, write the gap close on the walk's pass, and add both to audit-route-2162-test so it fails on #757's code.",
+    "role": "CEO"
+   },
+   "n": 19742,
+   "at": "2026-12-18T08:08:29Z"
   }
  ],
  "last_n": 19736
