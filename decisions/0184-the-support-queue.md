@@ -96,8 +96,7 @@ has taken the part.
 
 Each action has a trigger, inputs, steps, who runs it, limits, a go/no-go output with evidence, and a failure rule
 (`claude-docs/support-queue-actions.md`, `releases/support-queue-actions.json`). Code runs each process to its method; agents
-are given access to those tools; agent logic is added one agent at a time later. **Verify** is a fixed code procedure; until it
-has passed 10 tickets, Jason or a session following the same procedure confirms each result. **Reply** is Go only once
+are given access to those tools; agent logic is added one agent at a time later. **Verify** is a fixed code procedure. **The standard for every action (Jason, 2026-12-18):** Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. *[Replaces "until it has passed 10 tickets, Jason or a session following the same procedure confirms each result".]* **Reply** is Go only once
 delivered (the site's email and the requester's account inbox); a bounce is No-go and escalates; no ticket reaches Resolved
 without a delivered reply. **Decision Brief** has a fixed four-part format enforced by code (area or rule; options and
 trade-offs; recommendation; Jason's choices as buttons), answered by a button.
@@ -146,7 +145,7 @@ a change agreed there is written to the repo the same day, and each change is re
 
 **Jason's workload:** he does tasks by hand at first. Each manual task is then replaced by an autonomous agent that proves it
 is reliable and productive, one task at a time. *[Replaces the two-week review and the 10-ticket auto switch of the earlier
-text; the 10-ticket proof for Verify (§5) stands.]*
+text; the 10-ticket proof for Verify (§5) is also dropped (Jason, 2026-12-18): the evidence standard replaces it.]*
 
 ## Replaced (each marked in its own file)
 

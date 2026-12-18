@@ -31,9 +31,10 @@
       ],
       "who": "Code first (checks, guard); the owner (Jason, then the PM) for judgement; a session mirrors the role (R0)",
       "limits": "Time allowed 15 min / 1 h / 4 h / 1 day (C/U/D/R); cost cap per call kind (0183 §5)",
-      "go_no_go": "Go: cause found and cited, category and area confirmed. No-go: cause not found, which escalates one tier with what was tried",
+      "go_no_go": "Go: cause found and cited, category and area confirmed. No-go: cause not found, which escalates one tier with what was tried. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Not found in time: Escalated, badge tier +1, thread line with the reason; environment failure is 'couldn't check', not failed",
-      "sources": "decisions/0183 §5, §7; ticket-blueprint Steps 2-3, 13; 0184 §1-§2"
+      "sources": "decisions/0183 §5, §7; ticket-blueprint Steps 2-3, 13; 0184 §1-§2",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "plan",
@@ -54,9 +55,10 @@
       ],
       "who": "The deciding PM (an agent or a session mirroring it); the lane's roles propose; Tier IV executive for high-risk territory",
       "limits": "Time 5 min / 15 min / 60 min / 4 h; terms lock at approval; a later change is a recorded change by the owner (0183 §1.4)",
-      "go_no_go": "Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved. No-go: names the missing ruling or undefined item",
+      "go_no_go": "Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved. No-go: names the missing ruling or undefined item. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "A question not set is recorded once in the thread and the ticket waits Pending · Requester reply or Other ticket; a clash on parts goes Pending · Other ticket (not a failure)",
-      "sources": "decisions/0183 §2, §6; 0180 tiers; ticket-blueprint Steps 2, 4, 5; design doc 'Checks move to the stage where they belong'"
+      "sources": "decisions/0183 §2, §6; 0180 tiers; ticket-blueprint Steps 2, 4, 5; design doc 'Checks move to the stage where they belong'",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "design",
@@ -74,9 +76,10 @@
       ],
       "who": "Public UI/UX designers; the Design reviewer; Simplicity Guardian; Editorial Director; Privacy & 0066 Guards; account advocates",
       "limits": "Review 15 min per round, 25 min to produce; 3 rounds, then the PM splits or escalates",
-      "go_no_go": "Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer",
+      "go_no_go": "Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Round 3 unresolved: Escalated one tier; a Tier V question becomes a Decision Brief",
-      "sources": "ticket-blueprint Step 5; decisions/0058; R7, R17, R33"
+      "sources": "ticket-blueprint Step 5; decisions/0058; R7, R17, R33",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "build",
@@ -96,9 +99,10 @@
       ],
       "who": "A builder session or agent, on the cheapest model that does it well; never the one who verifies (0183 §1.4, §10)",
       "limits": "Time 15 min / 30 min / 2 h / 8 h; 200k context handoff at a handoff point (R6); cost over 2x the kind's norm trips a guard rail",
-      "go_no_go": "Go: every test passes, render matches the mockup, evidence attached. No-go: failing test or mismatch named",
+      "go_no_go": "Go: every test passes, render matches the mockup, evidence attached. No-go: failing test or mismatch named. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Rework in the same call; two failures in the stage escalate; short capacity is Delayed and resumes by itself (0183 §4.5)",
-      "sources": "decisions/0183 §2, §4.5, §6, §10; R6-R8, R10, R16"
+      "sources": "decisions/0183 §2, §4.5, §6, §10; R6-R8, R10, R16",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "send",
@@ -118,9 +122,10 @@
       ],
       "who": "Code (tools/page-audit/send.py)",
       "limits": "Instant; refusal is final until fixed at the cause (R8)",
-      "go_no_go": "Go: accepted into releases/inbox/. No-go: a refusal naming the file or missing item; nothing reaches staging",
+      "go_no_go": "Go: accepted into releases/inbox/. No-go: a refusal naming the file or missing item; nothing reaches staging. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Fix at the cause and send again; never a workaround; two refusals in a stage escalate",
-      "sources": "R10, R8; tools/page-audit/send.py; 0184 §3"
+      "sources": "R10, R8; tools/page-audit/send.py; 0184 §3",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "release",
@@ -139,9 +144,10 @@
       ],
       "who": "Code (Releases, ReleaseWatch); Staging & Release Workers propose next steps on a stop",
       "limits": "Time 15 min / 30 min / 2 h / 8 h; one release at a time until parallel releases are live (R10)",
-      "go_no_go": "Go: live and byte-checked. No-go: smoke check or byte check failed",
+      "go_no_go": "Go: live and byte-checked. No-go: smoke check or byte check failed. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "A failed smoke check rolls back automatically and returns the ticket to Resolving with the reason; an environment failure is 'couldn't check'; after two withdrawals the PM splits, rescopes or closes",
-      "sources": "decisions/0159, 0165, 0179, 0183 §12-13; R10; design doc 'How the staging checks fail'"
+      "sources": "decisions/0159, 0165, 0179, 0183 §12-13; R10; design doc 'How the staging checks fail'",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "verify",
@@ -158,11 +164,12 @@
         "Record evidence per item (the page, the account, what was seen)",
         "Audit team's watch for anything unexpected; a finding not caused by the release opens an Audit ticket and does not block"
       ],
-      "who": "Fixed code procedure; until proven on 10 tickets, Jason or a session following the same procedure confirms each result",
+      "who": "Fixed code procedure. The builder never verifies its own work. [Replaced 2026-12-18: 'until proven on 10 tickets, Jason or a session following the same procedure confirms each result'.]",
       "limits": "Time 5 min / 15 min / 1 h / 4 h; a cost cap",
-      "go_no_go": "Go (per item, with evidence): the ticket moves to Resolved once a Reply is delivered. No-go: names which item failed and why",
+      "go_no_go": "Go (per item, with evidence): the ticket moves to Resolved once a Reply is delivered. No-go: names which item failed and why. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "No-go: back to Resolving with the gap; 'couldn't check': Escalated; roll back first if leaving it causes harm (money, data, privacy, nations' land, a broken page)",
-      "sources": "ticket-blueprint Step 11; design doc 'Concept approved'; 0183 §2"
+      "sources": "ticket-blueprint Step 11; design doc 'Concept approved'; 0183 §2",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "reply",
@@ -180,9 +187,10 @@
       ],
       "who": "The owner or the lane's Customer Service role; code sends",
       "limits": "Immediate; reminder at 2 days and closed with a note at 7 for a question",
-      "go_no_go": "Go only once delivered (email and account inbox). No-go: a bounce or failure",
+      "go_no_go": "Go only once delivered (email and account inbox). No-go: a bounce or failure. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "A bounce escalates the ticket; a ticket can't reach Resolved without a delivered Reply; never a dead end (R26)",
-      "sources": "design doc 'Concept approved'; decisions/0167; R19, R26"
+      "sources": "design doc 'Concept approved'; decisions/0167; R19, R26",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "correct-data",
@@ -202,9 +210,10 @@
       ],
       "who": "Code, called by the owner; money records only by the CFO under 0178 (never Undo for money)",
       "limits": "Within the area's access; high-risk territory needs the Tier IV review first",
-      "go_no_go": "Go: after-value read back equals the corrected value. No-go: mismatch",
+      "go_no_go": "Go: after-value read back equals the corrected value. No-go: mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Restore from the backup; a major data change goes to the CIO; escalate on two failures",
-      "sources": "R5, R11, R29, R33; decisions/0066, 0178, 0164"
+      "sources": "R5, R11, R29, R33; decisions/0066, 0178, 0164",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "change-setting",
@@ -223,9 +232,10 @@
       ],
       "who": "Code; the owner or the lane's role within authority",
       "limits": "A high-risk setting needs the Tier IV executive; money rules the CFO",
-      "go_no_go": "Go: new value read back live. No-go: unchanged or different",
+      "go_no_go": "Go: new value read back live. No-go: unchanged or different. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Revert to the old value; escalate",
-      "sources": "R3, R3a, R14, R23; decisions/0109"
+      "sources": "R3, R3a, R14, R23; decisions/0109",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "escalate",
@@ -244,9 +254,10 @@
       ],
       "who": "Code picks the route; the escalation role judges",
       "limits": "Critical 30 min, Urgent 2 h, Due and Routine 1 day, then up another tier",
-      "go_no_go": "Go: 'Escalation done: ...' recorded and the ticket returned to where it was. No-go: time passes and the tier rises again",
+      "go_no_go": "Go: 'Escalation done: ...' recorded and the ticket returned to where it was. No-go: time passes and the tier rises again. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Tier V goes to the CEO, then a Decision Brief; never to Jason below Tier V",
-      "sources": "decisions/0183 §7; ticket-blueprint Steps 2, 12; R20"
+      "sources": "decisions/0183 §7; ticket-blueprint Steps 2, 12; R20",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "decision-brief",
@@ -267,9 +278,10 @@
       ],
       "who": "Executive Translator & Briefing Lead; the CEO sends; code enforces the format",
       "limits": "One brief per decision; no reminder loops",
-      "go_no_go": "Go: the brief passes the four-part check and is delivered. No-go: a missing part, refused by code",
+      "go_no_go": "Go: the brief passes the four-part check and is delivered. No-go: a missing part, refused by code. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Reworded and resent; an unanswered brief leaves the ticket Pending · Requester reply (Jason), never auto-approved",
-      "sources": "R20, R21; decisions/0180, 0183 §1.1; design doc 'Concept approved'"
+      "sources": "R20, R21; decisions/0180, 0183 §1.1; design doc 'Concept approved'",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "claim-controls",
@@ -290,9 +302,10 @@
       ],
       "who": "The ticket's owner and the PM; the Tier IV executive for high-risk territory; Jason always (code enforces)",
       "limits": "A Critical ticket may take a reservation, never a lock; claims lapse after 12 h silent (R6)",
-      "go_no_go": "Go: the part's state changed and the claims view shows it. No-go: a guard refused, naming it",
+      "go_no_go": "Go: the part's state changed and the claims view shows it. No-go: a guard refused, naming it. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Refused control leaves the claim as it was and says why; claims return at live plus the byte check, and on cancel, escalation past the plan or close",
-      "sources": "decisions/0183 §6; design doc 'File claims'; tools/page-audit/checkout.py"
+      "sources": "decisions/0183 §6; design doc 'File claims'; tools/page-audit/checkout.py",
+      "evidence": "what was checked, how, and the raw proof"
     },
     {
       "id": "direct-upload",
@@ -311,9 +324,11 @@
       ],
       "who": "Jason (or a session on his recorded direction)",
       "limits": "Rare; one release at a time; never for data changes needing a backup first",
-      "go_no_go": "Go: live, logged, byte-checked and recorded. No-go: a refusal or a byte mismatch",
+      "go_no_go": "Go: live, logged, byte-checked and recorded. No-go: a refusal or a byte mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.",
       "on_failure": "Roll back by the delivery log; escalate to the CTO",
-      "sources": "R10, R2; 0184 §6; design doc 'Hand uploads'"
+      "sources": "R10, R2; 0184 §6; design doc 'Hand uploads'",
+      "evidence": "what was checked, how, and the raw proof"
     }
-  ]
+  ],
+  "standard": "Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go."
 }
