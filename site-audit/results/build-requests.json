@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:42:38.461Z",
+ "at": "2026-12-18T02:45:39.218Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -6786,7 +6786,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 1:15 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5890. Opened by the system; it closes b",
+   "why": "It stays down: open since Dec 18, 02:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 2:30 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5906. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -7617,7 +7617,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 1:15 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5888. Opened by the system; it closes by ",
+   "why": "It stays down: open since Dec 18, 02:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 2:30 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5903. Opened by the system; it close",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8536,7 +8536,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 1:10 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5880. Opened by the system; i",
+   "why": "It stays down: open since Dec 18, 02:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Takedowns and the guide audit is late (due Dec 18, 2:25 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5907. Opened by the syst",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9817,7 +9817,7 @@
    "item": "Alarm: Releases keeps flapping",
    "what": "Alarm: Releases keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 18, 12:45 AM UTC (Last looked 2026-12-18 00:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://trave",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 18, 12:45 AM UTC (Last looked 2026-12-18 00:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://trave",
    "source": "The system: an alarm (rel:job:quiet)",
    "owner": "system · System Architect",
    "release": "",
@@ -11385,6 +11385,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2177,
+   "at_utc": "2026-12-18T02:45:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: The Team's runner stays down",
+   "what": "Alarm: The Team's runner stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 18, 01:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 1:50 AM UTC · last started Dec 18, 1:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5892. Opened by the system; it close",
+   "source": "The system: an alarm (joblate:team_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2177 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11822,7 +11861,7 @@
    }
   ],
   "untyped": {
-   "count": 410,
+   "count": 405,
    "last_day": [
     {
      "record": 35360,
@@ -11974,10 +12013,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17493,
+   "agent": 17494,
    "escalation": 241,
    "substitution": 559,
-   "person": 2890,
+   "person": 2893,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12088,10 +12127,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 325,
+    "agent": 326,
     "escalation": 7,
     "substitution": 5,
-    "person": 197,
+    "person": 200,
     "governance": 1
    }
   ],
@@ -12165,7 +12204,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 971,
+    "person": 973,
     "governance": 19
    },
    {
@@ -12205,7 +12244,7 @@
     "agent": 14575,
     "escalation": 167,
     "substitution": 363,
-    "person": 1081,
+    "person": 1082,
     "governance": 106
    },
    {
@@ -12282,7 +12321,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 639,
+    "agent": 640,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13158,7 +13197,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 103,
+    "person": 105,
     "governance": 0
    },
    {
@@ -13176,7 +13215,7 @@
     "agent": 204,
     "escalation": 7,
     "substitution": 3,
-    "person": 55,
+    "person": 56,
     "governance": 1
    },
    {
@@ -13227,7 +13266,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 47,
+    "agent": 48,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13414,7 +13453,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 174,
+  "planning": 175,
   "briefs_being_completed": 5,
   "building": 2,
   "implementation": 1,
