@@ -1,92 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50175276760, group 000)",
-   "id": 41,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50175276760: question \u00b7 #41 can't ship as one release. Deleting `website/user/api/notices.php` is a drop, so it needs the Tier 4 Prior Ruling Check on the ticket, or a decision that replaces 0137 \u00a76, which names it as the Notices off-switch endpoint. Nothing on the live mirror calls the file. The other item-6 entries (S3 \u2026 \u00b7 cost $0.19 (the builder's call, for the group #41). https://github.com/degraffics/traversence/actions/runs/50175276760",
-    "role": "Builder"
-   },
-   "n": 18614,
-   "at": "2026-12-17T22:44:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50175276760)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50175276760 group 000 (#41): question (#41 question) \u00b7 #41 can't ship as one release. Deleting `website/user/api/notices.php` is a drop, so it needs the Tier 4 Prior Ruling Check on the ticket, or a decision that replaces 0137 \u00a76, which names it as the Notices off-switch endpoint. Nothing on the live mirror calls the file. The other item-6 entries (S3 \u2026; cost $0.19",
-    "role": "Project Manager"
-   },
-   "n": 18615,
-   "at": "2026-12-17T22:44:14Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
-   "id": 2033,
-   "record": {
-    "kind": "result",
-    "body": "Release batch-limit-2033-r3.zip (#731, PR https://github.com/degraffics/traversence/pull/2591, main 8f42ed3) went live 2026-12-17 22:42:21 UTC. Sync 2ff11ff (22:44 UTC) byte-matches all 7 files. On the mirror, batch_feeder_test.php passes 21/21. Built: (1) BatchFeeder: while the promotional balance is above 0, scope calls (the ADR check) and approve calls go by the Batch lane first (TaskCall), and so do drafts of ready Building tickets, with no fast lane, so the site's AI pool is never drawn (TeamRunner). (2) A batch's end feeds the next submit (BatchRun::tick), with at most 3 out; the drain is the backstop; there is no timer. (3) At $0 it says one hold line on #2033. (4) health.php's claude_capacity.batch_first routes pm-run's triage and plan to the Batch lane (triage.py, pm-run.yml). FAQ 0890 updated. Not in r3: verify stays a session step because it needs live reads. Hand-off: handoffs/2033-batch-limit.md (r3).",
-    "role": ""
-   },
-   "n": 18616,
-   "at": "2026-12-17T22:44:33Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
-   "id": 2033,
-   "stage": "confirmation",
-   "note": "r3 live and byte-checked (release #731); ready for an independent verify",
-   "n": 18617,
-   "at": "2026-12-17T22:44:35Z"
-  },
-  {
-   "session": "PM task call (139-261217223014)",
-   "id": 139,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/",
-    "role": "PM task call"
-   },
-   "n": 18618,
-   "at": "2026-12-17T22:44:47Z"
-  },
-  {
-   "session": "PM task call (2132-261217223951)",
-   "id": 2132,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2132-261217223951 \u00b7 verify: pass, 1 page(s) read at 1280 and 390, every quoted word on them (2 checks) (run: https://github.com/degraffics/traversence/actions/runs/50175349023). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18619,
-   "at": "2026-12-17T22:44:51Z"
-  },
-  {
-   "session": "PM task call (139-261217223014)",
-   "id": 139,
-   "record": {
-    "kind": "result",
-    "body": "Meeting kit page exists on live (dw-admin-promotions.php-1280.txt: title, intro, listing-number form) but the read had no test listing number, so none of the five pass/fail rows rendered; none of the five parts could be judged.",
-    "role": "PM task call"
-   },
-   "n": 18620,
-   "at": "2026-12-17T22:44:56Z"
-  },
-  {
-   "session": "PM task call (139-261217223014)",
-   "id": 139,
-   "record": {
-    "kind": "end",
-    "body": "unread: five rows need a listing number",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 18621,
-   "at": "2026-12-17T22:44:58Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
    "id": 2033,
    "record": {
@@ -8444,7 +8358,18 @@
    },
    "n": 19397,
    "at": "2026-12-18T04:44:09Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50226906308)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50226906308 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19398,
+   "at": "2026-12-18T04:45:05Z"
   }
  ],
- "last_n": 19397
+ "last_n": 19398
 }
