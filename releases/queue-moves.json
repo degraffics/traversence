@@ -1,86 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50235045882 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19517,
-   "at": "2026-12-18T05:50:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882, plan 000)",
-   "id": 2171,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50235045882 plans its scope and Done when (with #2171); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19518,
-   "at": "2026-12-18T05:51:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 857,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its release ses-team-late-857.zip (release #761) was withdrawn by its checks on staging: the rework, sent again as a fixed build (a new name, \"replaces\": [\"ses-team-late-857.zip\"]); the checks found: its Done when isn't met on staging: a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fat\u2026, so pm-run 50235045882 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 19519,
-   "at": "2026-12-18T05:52:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 857,
-   "stage": "building",
-   "n": 19520,
-   "at": "2026-12-18T05:52:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 857,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50235045882 delivers it now, group \"control-alarms\", P3, team: builder, verifier; with #857, #2028. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19521,
-   "at": "2026-12-18T05:52:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 2028,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its release ses-team-late-857.zip (release #761) was withdrawn by its checks on staging: the rework, sent again as a fixed build (a new name, \"replaces\": [\"ses-team-late-857.zip\"]); the checks found: its Done when isn't met on staging: a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fat\u2026, so pm-run 50235045882 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 19522,
-   "at": "2026-12-18T05:52:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 2028,
-   "stage": "building",
-   "n": 19523,
-   "at": "2026-12-18T05:52:39Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235045882)",
-   "id": 2028,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50235045882 delivers it now, group \"control-alarms\", P3, team: builder, verifier; with #857, #2028. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19524,
-   "at": "2026-12-18T05:52:41Z"
-  },
-  {
    "session": "Builder (pm-run 50235045882, group 000)",
    "id": 857,
    "release": "ses-team-late-857-2.zip",
@@ -6744,7 +6664,14 @@
    },
    "n": 20154,
    "at": "2026-12-18T11:49:39Z"
+  },
+  {
+   "session": "Builder (pm-run 50288262351, group 000)",
+   "id": 2110,
+   "release": "team-vet-2110-r4.zip",
+   "n": 20155,
+   "at": "2026-12-18T11:53:24Z"
   }
  ],
- "last_n": 20150
+ "last_n": 20155
 }
