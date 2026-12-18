@@ -223,6 +223,16 @@ require_once $app . '/lib/GaugeTasks.php'; $rp = new ReflectionProperty('GaugeTa
 $qq = DirectUpload::qualifying($sq);
 $ok('list: only open tickets past planning with a Done-when qualify, newest first', array_column($qq, 'id') === [13, 10], $qq);
 
+// ---- 4c. the access check's own count, run here (release #786 was withdrawn: the console's only Access::can sat in a comment, and the rewrite dropped it) ----------
+$gc = fn (string $rel) => ReleaseGate::guardCounts((string) file_get_contents($app . '/../' . $rel));
+$minima = ['app/admin/direct-upload-console.php' => ['Access::can(' => 1], 'app/admin/control-console.php' => ['Access::can(' => 5, 'Access::isFounder(' => 4],
+    'website/api/direct-upload.php' => ['Access::can(' => 1, 'Auth::currentUser(' => 1, 'requireCsrf(' => 1, 'requireMethod(' => 1]];
+foreach ($minima as $rel => $min) { $c = $gc($rel); $bad = []; foreach ($min as $g => $k) if (($c[$g] ?? 0) < $k) $bad[] = $g . ' ' . $k . ' → ' . ($c[$g] ?? 0); $ok('guards: ' . $rel . ' keeps at least the live copy\'s guard counts', !$bad, $bad); }
+$ok('guards: the console\'s Access::can is a real call, not only a comment', preg_match('/^\s*\[\$okA, \$whyA\] = Access::can\(DirectUpload::ACTION/m', (string) file_get_contents($app . '/admin/direct-upload-console.php')) === 1);
+$lm = getenv('LIVE_MIRROR') ?: '';
+if ($lm !== '' && is_dir($lm)) foreach (['app/admin/direct-upload-console.php' => 'sync-app/admin/direct-upload-console.php', 'app/admin/control-console.php' => 'sync-app/admin/control-console.php', 'website/api/direct-upload.php' => 'sync-storage/api/direct-upload.php'] as $mine => $theirs) {
+    [$g] = ReleaseGate::access([$mine => (string) file_get_contents($app . '/../' . $mine)], fn (string $p) => is_file($lm . '/' . $theirs) ? (string) file_get_contents($lm . '/' . $theirs) : null); $ok('guards: ' . $mine . ' passes ReleaseGate::access against the live mirror', $g); }
+
 // ---- 5. the wiring (the database-bound call sites, read as source: MariaDB runs them on staging) ---------------------------------------------
 $src = fn (string $f) => (string) file_get_contents($app . '/lib/' . $f);
 $rel = $src('Releases.php');
