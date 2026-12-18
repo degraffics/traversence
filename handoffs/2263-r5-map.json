@@ -1,0 +1,174 @@
+{
+ "ticket": 2263,
+ "release": "r5",
+ "checked_against": "degraffics/traverse-3way-sync main, Sync: 2026-12-18 17:49 UTC (sync-app/, sync-storage/); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "backoffice/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Mailer.php:send"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:deliverEmail"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:retryEmail"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:routeOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:reply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:proof"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php:run"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:wake"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_ticket_links",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/Notify.php:send",
+  "app/lib/Notify.php:ready",
+  "app/lib/Notify.php:pausedFor",
+  "app/lib/Staging.php:holdMail",
+  "app/lib/TestAccounts.php:isTestEmail",
+  "app/lib/SupportQueue.php:open",
+  "app/lib/SupportQueue.php:diagnose",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:taskDone",
+  "app/lib/SupportQueue.php:markDone",
+  "app/lib/SupportQueue.php:escalate",
+  "app/lib/SupportQueue.php:escalateWhy",
+  "app/lib/SupportQueue.php:resumeWaiters",
+  "app/lib/SupportQueue.php:hasDeliveredReply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:sendReal"
+ ],
+ "new": [
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportQueue.php:proof",
+  "app/lib/SupportQueue.php:deliveredWords",
+  "app/lib/SupportQueue.php:remind",
+  "app/lib/Notify.php:retryEmail",
+  "app/lib/Notify.php:isPolicyHold"
+ ],
+ "reads_not_listed_as_data": {
+  "comms_messages / comms_route / users": "through Notify only (as r4b); the clock re-reads a held reply's email route by its message id (SupportQueue::routeDetail) and Notify::retryEmail",
+  "env STAGING / TEST_MAIL": "read by Staging::here and TestAccounts::isTestEmail, which Mailer already asks"
+ },
+ "gaps": [
+  {
+   "name": "Inbound mail and a bounce after SMTP accept",
+   "what": "Not built here: separate tickets (the Senior CEO's gaps 1 and 2). A reply the clock reminds about can only be answered by mail or by 'They replied to us' until they land.",
+   "suggest": "The gaps 1 and 2 ticket."
+  },
+  {
+   "name": "The clock runs even while automation is paused",
+   "what": "The plan said Automation::JOBS skips it when automation is off. Automation::JOBS lists content-gathering jobs only ('Jobs not in JOBS always run'); the clock moves tickets and writes lines, gathers nothing, so it is not listed.",
+   "suggest": "Suggest a change to 0184 \u00a72: say whether the clock pauses with automation."
+  },
+  {
+   "name": "The proof is self-running code in the library",
+   "what": "SupportQueue::proof is called by the clock's script and makes one Founder ticket once. R11 keeps one-off scripts out of app/; a migration can't call PHP and the session has no live shell.",
+   "suggest": "Remove proof() and its call in a later release once the independent check has read the ticket (the ticket stays)."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support list and the proof ticket 'Test ticket: new support queue'",
+   "expected": "the list shows the ticket; its page, signed in, shows its thread from Received to Resolved with a Diagnostic, two tasks done, Mark Done, a reply 'In their Pulse; email held: test account' and a verified line by 'Verifier (fixed procedure)'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket's page",
+   "expected": "the thread reads at 390 with no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "SupportQueue::tick on a Critical ticket past 15 minutes in Diagnosing",
+   "expected": "Escalated, tier +1, thread line 'Time allowed passed'; a Routine one within its time untouched",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5.php"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a reply to the test account",
+   "expected": "route email 'held' with 'held: test account', never 'sent'; the thread says exactly that",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5.php"
+  }
+ ]
+}
