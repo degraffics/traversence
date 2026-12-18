@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `support-step5-r4b.zip` | 4876b36 Sync: 2026-12-18 17:42 UTC | pending |  | `app/admin/support-ticket-console.php`, `app/lib/Notify.php`, `app/lib/SupportQueue.php`, `app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md`, `website/api/support.php` | Support queue step 5 r4b: Respond (checked, delivered only when Pulse and email both went; a bounce escalates) and the requester's inbound reply, built on Sync: 2026-12-18 17:42 UTC Sent through git (releases/inbox). |
 | `smoke-signin-2271.zip` | 3137ff3 Sync: 2026-12-18 17:26 UTC | pending |  | `app/lib/Releases.php` | Gate tooling item 5: smoke check sign-in redirect is couldn't check, built on Sync: 2026-12-18 17:26 UTC Sent through git (releases/inbox). |
 | `support-step5-r4a.zip` | 7cbf246 Sync: 2026-12-18 17:13 UTC | live | Release #793 (byte-checked by the site, sync 3137ff3) |  | Support queue r4a: Diagnostic, Escalate, add task / task done, Mark Done and the #791 check fixes, built on Sync: 2026-12-18 17:13 UTC Sent through git (releases/inbox). |
 | `support-step5-r3c.zip` | 1f7ce4b Sync: 2026-12-18 17:02 UTC | live | Release #792 (byte-checked by the site, sync 7cbf246) |  | Support queue: fix the blank Support page (tables made without a migration file), built on Sync: 2026-12-18 17:02 UTC Sent through git (releases/inbox). |

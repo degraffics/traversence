@@ -1,0 +1,187 @@
+{
+ "ticket": 2263,
+ "release": "r4b",
+ "checked_against": "degraffics/traverse-3way-sync main, Sync: 2026-12-18 17:42 UTC (sync-app/, sync-storage/); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "backoffice/support"
+  },
+  {
+   "kind": "route",
+   "name": "website/admin/support-ticket.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:reply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:privacy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Landmarks.php:isProtected"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:send"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:routeOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Mailer.php:send"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/user/api/pulse-msg.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/user/dashboard.php"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/Notify.php:send",
+  "app/lib/Notify.php:routeOf",
+  "app/lib/Notify.php:ready",
+  "app/lib/Notify.php:emailOn",
+  "app/lib/Mailer.php:send",
+  "app/lib/Landmarks.php:isProtected",
+  "app/lib/Landmarks.php:loadPeoples",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:escalate",
+  "app/lib/SupportQueue.php:escalateWhy",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:hasDeliveredReply",
+  "app/lib/SupportQueue.php:ticket",
+  "app/admin/support-ticket-console.php:tv_support_ticket_page",
+  "website/js/tv-ask.js:say"
+ ],
+ "new": [
+  "app/lib/SupportQueue.php:reply",
+  "app/lib/SupportQueue.php:inbound",
+  "app/lib/SupportQueue.php:replyWhy",
+  "app/lib/SupportQueue.php:privacy",
+  "app/lib/SupportQueue.php:sendReal",
+  "app/lib/Notify.php:KINDS",
+  "app/admin/support-ticket-console.php:rpopen"
+ ],
+ "reads_not_listed_as_data": {
+  "comms_messages / comms_route": "written and read only through Notify::send / Notify::routeOf; live has them from a past release's migration (the mirror has no CREATE in code), so they are not claimed as a table this release creates or depends on a file for: reply() asks Notify::ready() first and answers 'the message tables are not on this site' (a No-go) when they are missing; r4b.php tests that case in a fresh process",
+  "users": "read by Notify::addressOf (email, is_suspended); same reasoning",
+  "env SMTP_*": "read by Mailer::send on the server's .env, never in git"
+ },
+ "gaps": [
+  {
+   "name": "No inbound channel",
+   "what": "Nothing reads a requester's emailed reply into the queue (SesInbound.php, MailImap.php and Mailboxes.php exist for other flows; none is routed to support). r4b records an inbound reply through the staff act 'inbound' ('They replied to us' in the composer) and SupportQueue::inbound.",
+   "suggest": "Suggest a change to 0184 §5: route support@ through Mailboxes to SupportQueue::inbound keyed by the 'support:<ticket_no>' thread token; the requester can also answer inside their own Pulse."
+  },
+  {
+   "name": "A bounce after SMTP accept is not known for system mail",
+   "what": "Notify's 'system' engine (Bluehost SMTP) writes email 'sent' when the SMTP server accepts; a later bounce is not read back (only SesMail reads bounce events). A failure known at once (no address, SMTP refusal) writes 'failed' and is a No-go that escalates.",
+   "suggest": "Suggest a change to 0184 §5: send support.reply by the 'ses' engine, or read Bluehost bounce mail into comms_route."
+  },
+  {
+   "name": "Mailer drops mail for staging and test accounts but Notify writes 'sent'",
+   "what": "Mailer::send returns silently for Staging::holdMail and TestAccounts::isTestEmail (check@traversence.com), so the route reads 'sent' with nothing sent. That is what keeps R29's spirit (no test emails a real person); it also means a test account's 'delivered' is the route's word.",
+   "suggest": "Suggest a change to Notify: write email 'held' (detail 'test account') when Mailer skips."
+  },
+  {
+   "name": "A held email is not delivered and nothing re-reads it",
+   "what": "If the email is held (message control) the reply stays 'Not yet delivered'; nothing re-reads the route later to flip it to delivered.",
+   "suggest": "r5's tick() re-reads the route of undelivered replies."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a reply with the delivery seam returning delivered, then bounced",
+   "expected": "thread line 'Delivered.' only when Pulse delivered and email sent; a bounce shows 'Not delivered.', status Escalated, tier +1",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r4b.php"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "verify_pass on a ticket with no delivered reply",
+   "expected": "refused: 'A reply must be delivered first'",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r4b.php"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the reply body checked before sending",
+   "expected": "another person's details, a secret, an admin link or a held (0066) name blocks the send with the reason; nothing sent, nothing written",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r4b.php"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "an inbound message on a Pending · Requester reply ticket",
+   "expected": "the ticket goes back to where it was and the thread has an inbound line",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r4b.php"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the Respond composer (bottom sheet)",
+   "expected": "closes with x, Esc and an outside click; document.scrollWidth <= 390",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r4b.mjs"
+  },
+  {
+   "page": "/admin/backoffice/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the Support list",
+   "expected": "after Live the signed-in read finds the page with text, not blank (Respond itself is read on the r5 proof ticket: a ticket's page needs a ticket)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "note": "The endpoint's two new acts ('reply', 'inbound') are switch branches in website/api/support.php, not functions: tools/support-step5-tests/api.php tests them."
+}
