@@ -1,0 +1,100 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "release": "r5i",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:smokeItem"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:http"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:onLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:checks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/Releases.php:smokeItem",
+  "app/lib/Releases.php:checks",
+  "app/lib/ReleaseWatch.php:http",
+  "app/lib/ReleaseWatch.php:onLive",
+  "app/lib/ReleaseWatch.php:runSince"
+ ],
+ "new": [
+  "app/lib/ReleaseWatch.php:supportRead"
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep 'smokeItem|Pages answer|support-live-read|live-read.yml' on the mirror (sync-app/lib) and the repository (.github/workflows, tools/page-audit, tools/release-tests)",
+   "ReleaseWatch (onLive, runSince, http), Releases::smokeItem and ::checks, #2271's smoke-signin-2271.php, support-live-read.yml and tools/page-audit/support_live.py"
+  ],
+  "found": [
+   "Releases::smokeItem (pure) already turns a page sent to sign-in into null 'Couldn't check N pages (...)', and its line already says the signed-in read of them (live-read support) judges them, but names no run and no verdict: the line is a promise, not evidence.",
+   "support-live-read.yml (#2271) starts live-read.yml read=support on a delivery's Live event; support_live.py decides which deliveries.",
+   "ReleaseWatch already talks to GitHub Actions (http, runSince for the sync's runs); nothing reads live-read.yml's runs."
+  ],
+  "decision": "Extend in place: ReleaseWatch::supportRead (new, one function) finds the live-read.yml run support-live-read.yml started for this delivery and returns its link and Go/No-go (running, Go, No-go, or none started); Releases::smokeItem takes it as one more argument and puts it in the couldn't-check line: \"... judged by the automatic support-live-read.yml run (#2271): <run link> \u00b7 Go|No-go|running\". Releases::checks passes it only when a page was gated. No second check, no prose."
+ },
+ "gaps": [
+  {
+   "name": "The couldn't-check line is a promise",
+   "what": "#804's \"/admin/dashboard/support/2 (302)\" names no run and no verdict.",
+   "suggest": "The line carries the run and its verdict; when no run was started (the delivery has no Support file by support_live.py) it says so."
+  },
+  {
+   "name": "live-read.yml's run is not tied to a delivery",
+   "what": "supportRead must tell which run belongs to which release.",
+   "suggest": "live-read.yml's run-name already carries inputs.call: support-live-read.yml passes the delivery's zip name as -f call=<zip> (one flag); supportRead matches the run by it."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the release's Pages answer line on the Releases page, for a release that touches a Support page",
+   "expected": "names the support-live-read.yml run and reads Go, No-go or running",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the same line, no sideways scroll",
+   "expected": "the line wraps; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "ReleaseWatch::supportRead and smokeItem",
+   "expected": "a gated page names the run and its verdict; no run says none started; a pass is unchanged",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5i.php"
+  }
+ ],
+ "roles": []
+}
