@@ -1,0 +1,40 @@
+{
+ "tickets": [
+  {
+   "id": 2167,
+   "verdict": "merge",
+   "into": 1488,
+   "why": "Same alarm (the batches' look) as open #1488, escalated from flapping to down; the cause (overruns) is ticketed in #2040. One ticket per alarm, its state on that ticket."
+  },
+  {
+   "id": 2168,
+   "verdict": "merge",
+   "into": 2028,
+   "why": "Same alarm (the Team's runner) as open #2028, escalated from flapping to down; the overrun cause is ticketed in #2106. One ticket per alarm."
+  },
+  {
+   "id": 2169,
+   "verdict": "do",
+   "why": "control_tick overruns its 10 s limit and the scheduler set it aside; a live scheduler fault with no other open ticket (#608 dispatcher).",
+   "group": "scheduler overruns",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: name a scheduled job by key, e.g. 'control_tick runs and is not set aside for a day'",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2170,
+   "verdict": "close",
+   "why": "Guard-rail trip: a state on its ticket, never a new ticket (Jason, 2026-12-16); the run's cause is recorded on #2035 and the work it names (#2167-#2169) is triaged here."
+  },
+  {
+   "id": 2166,
+   "verdict": "tier5",
+   "question": "Approve task #47, M3's first fix: make the order tests green again (m1, collect-balance, complete-owed, m1b vendor-bill steps)?",
+   "why": "A Resolution Brief waiting for Jason (decisions/0182 Settled 3, Tier 5); it cannot be closed or merged."
+  }
+ ]
+}
