@@ -3,9 +3,9 @@ calling gauges.py, which looked only at the session's /home/user/traverse-3way-s
   python3 tools/page-audit/test_gauges_mirror.py [source mirror]   (default /home/user/traverse-3way-sync)
 Copies the four files the generators read into a fixture folder and runs gauges.py there with --mirror, then with TV_MIRROR;
 a path with no mirror is refused, naming the path."""
-import os, shutil, subprocess, sys, tempfile
+import os, shutil, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = sys.argv[1] if len(sys.argv) > 1 else '/home/user/traverse-3way-sync'
+SRC = sys.argv[1] if __name__ == '__main__' and len(sys.argv) > 1 else (os.environ.get('TV_MIRROR') or '/home/user/traverse-3way-sync')   # under unittest, argv is the runner's
 FILES = ['sync-app/admin/manifests.php', 'sync-app/lib/Automation.php', 'sync-app/lib/Preflight.php', 'sync-app/lib/service-defs.php']
 ok = fail = 0
 def t(name, good, got=''):
@@ -13,7 +13,10 @@ def t(name, good, got=''):
     if good: ok += 1; print('  ok  ' + name)
     else: fail += 1; print('FAIL  ' + name + (' — ' + str(got)[:400] if got else ''))
 if not all(os.path.isfile(os.path.join(SRC, f)) for f in FILES):
-    print(f'skipped: no mirror at {SRC} with {", ".join(FILES)}'); sys.exit(0)
+    why = f'no mirror at {SRC} with {", ".join(FILES)}'
+    if __name__ != '__main__':
+        raise unittest.SkipTest(why)   # a discover run (FAILURE-IS-A-TICKET, #2276): skipped with its reason, never an error at import
+    print('skipped: ' + why); sys.exit(0)
 d = tempfile.mkdtemp(prefix='gauges-mirror-')
 try:
     fx = os.path.join(d, 'fixture mirror')   # a space in the path, as a checkout's could have
@@ -39,4 +42,11 @@ for f in sorted(os.listdir(SRC_DIR)):
     for n, line in enumerate(open(os.path.join(SRC_DIR, f)), 1):
         if '/home/user/traversence' in line: bad.append(f'{f}:{n}')
 t('no generator hard-codes the repo\'s path (each finds it from its own file)', not bad, bad)
-print(f'{ok} of {ok + fail} checks pass'); sys.exit(1 if fail else 0)
+print(f'{ok} of {ok + fail} checks pass')
+if __name__ == '__main__':
+    sys.exit(1 if fail else 0)
+
+
+class GaugesMirror(unittest.TestCase):   # under discover the checks above ran at import; this reports them
+    def test_every_check_passes(self):
+        self.assertEqual(fail, 0, f'{fail} of {ok + fail} checks failed (see the FAIL lines above)')
