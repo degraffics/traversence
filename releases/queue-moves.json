@@ -4,49 +4,6 @@
    "session": "Project Manager (pm-run 50206509582)",
    "id": 2035,
    "record": {
-    "kind": "decision",
-    "body": "PM triage run 50206509582 (the deciding PM, Part 1): 7 tickets: 7 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50206509582/ on main; applied as triage-2035-50206509582. Undo: queue.py undo-review 2035 triage-2035-50206509582",
-    "role": ""
-   },
-   "n": 19020,
-   "at": "2026-12-18T02:09:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50206509582)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50206509582.json",
-    "sha1": "501e2552f0e565a9f0d3a94d716e2f4aad12da18"
-   },
-   "n": 19021,
-   "at": "2026-12-18T02:09:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50206509582)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50206509582 sent to the site as triage-2035-50206509582: 7 tickets: 7 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked; cost $0.15 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50206509582",
-    "role": ""
-   },
-   "n": 19022,
-   "at": "2026-12-18T02:09:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iiNhgGfT7N5n7EgV9)",
-   "id": 2172,
-   "record": {
-    "kind": "decision",
-    "body": "Stopped on the CEO's order; nothing sent, claims returned. Why do-groups skipped #2172 with --tickets 2172 (runs 50205340112, 50205785723, 50206221904): triage.py do_groups only considers tickets with a Do verdict in committed triage runs (do_verdicts); #2172 was made after, so it was never a candidate and not even counted in 'skipped' (all jobs skipped, 'deliver' skipped). Fix drafted in the working tree only (not pushed): a ticket named by --tickets, or Critical/expedited, with no verdict becomes a Do candidate on its own words. Also drafted: triage.lost_verifies/lost_verify (Confirmation tickets with a lost verify or an independent 'Verify: pass' with no PM verdict, Critical/expedited first, then oldest), TaskCall::markVerifyLost/redispatchLost/lostFrom (mark on usage-stopped/cancelled/skipped verify; redispatch once per event, never past GAP), and tools/pm-run-tests/lost-verify-2172-test.py (7 pass; tools/pm-run 106 pass). send.py refused: the pipeline e2e chain test needs a MariaDB (none here; I had just installed one). Files: /home/user/traversence (triage.py, pm-run-tests/) and zip build dir in my scratchpad.",
-    "role": "builder"
-   },
-   "n": 19023,
-   "at": "2026-12-18T02:10:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50206509582)",
-   "id": 2035,
-   "record": {
     "kind": "result",
     "body": "PM run 50206509582 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50206509582",
     "role": ""
@@ -7719,7 +7676,18 @@
    },
    "n": 19746,
    "at": "2026-12-18T08:09:44Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50253492317)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50253492317 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50253492317",
+    "role": ""
+   },
+   "n": 19747,
+   "at": "2026-12-18T08:10:22Z"
   }
  ],
- "last_n": 19736
+ "last_n": 19747
 }
