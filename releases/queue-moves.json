@@ -1,25 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5k42g8UDaWzS3izP4g)",
-   "id": 2110,
-   "record": {
-    "kind": "release",
-    "body": "Release team-vet-standin-2110.zip in main (PR #2565, 08b9483): team_audit_tick's scoped stand-in team_vet_tick (Dispatcher::STAND_IN, askStandIn; TeamVet::standInLive/standInStaging/tally). A verify's ask is passed from live to staging's database; staging runs TeamVet::runAll only (30 s a run until none left); live records staging's tally as its run, which jobWait counts. Chain test tools/team-vet-tests/standin_2110.php: 7/7 fail on live, 35/35 pass on the build with the TaskCall patch. TaskCall::jobWait's one-line caller change (askScoped -> askStandIn) is under #2067 r6b's change claim (session_01CXLi5gZikdzkyPxQVyvXt4): a guarded patch was offered for it to fold in (handoffs/team-vet-standin-2110/taskcall-2110.patch). Recorded: team_settings vet:* reach live only at a Publish of staging (staging-tables.php:45, class records); no faster path is set, so none was added (R3). Hand-off: handoffs/team-vet-standin-2110.md.",
-    "role": ""
-   },
-   "n": 18097,
-   "at": "2026-12-17T20:02:00Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k42g8UDaWzS3izP4g)",
-   "id": 2110,
-   "done_when": "/admin/config/team shows no role on standby; /admin/config/team shows 'Passed' under Test ticket for each role made active; team_audit_tick's test tickets have run, its scoped stand-in's run on live giving the tally; each role whose test failed has its own ticket with the failure; the count active / failed / why is recorded on this ticket",
-   "terms_why": "Move 17970: the Done when named pages only, so TaskCall::jobWait (0183 note 6's run-at-once) could never be asked for the role tests. Naming team_audit_tick lets the verify run its scoped stand-in team_vet_tick (release team-vet-standin-2110.zip) at once, instead of waiting for staging's Heavy window. The other clauses are unchanged.",
-   "n": 18098,
-   "at": "2026-12-17T20:02:15Z"
-  },
-  {
    "session": "PM task call (2109-261217195724)",
    "id": 2109,
    "record": {
@@ -9763,7 +9744,18 @@
    },
    "n": 19010,
    "at": "2026-12-18T02:01:56Z"
+  },
+  {
+   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo, on Jason's 01:50 directio",
+   "id": 2172,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): planned \u2014 goal, Done when (lost-verify-2172-test passes; the Report shows '#2090' under Done) and scope (TaskCall.php, triage.py, pm-run.yml, the test) written in moves 18983, 18999 and 19000, on Jason's direct order at ~01:50 UTC. Delivery skipped #2172 three times because this plan line was missing (triage.planned).",
+    "role": "Project Manager"
+   },
+   "n": 19011,
+   "at": "2026-12-18T02:02:27Z"
   }
  ],
- "last_n": 19010
+ "last_n": 19011
 }
