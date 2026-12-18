@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T09:30:43.833Z",
+ "at": "2026-12-18T09:32:20.341Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -436,8 +436,8 @@
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
    "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "session": "PM task call (3-261217140002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 09:30 UTC: PM task call (3-261217140002) was silent on it.",
    "help": [
     "Help request: task call 3-261217084906 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -544,8 +544,8 @@
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
    "done_when": "https://traversence.com/admin/config/register (Modules), Ledger tab, shows one row per paid account (every service the register marks paid, incl. Claude, email, Twilio and the paid backups held by override) with cap, month-to-date spend, bills and source columns; each row's spend equals its source ledger (crawl_costs, ai_jobs, SES, plan bills) read live; a paid service with no row, or a row with no source, fails the check; the count of rows equals the count of paid services in the register",
-   "session": "PM task call (6-261217133003)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 09:30 UTC: PM task call (6-261217133003) was silent on it.",
    "help": [
     "Help request: task call 6-261217083446 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -1407,8 +1407,8 @@
    "tier": null,
    "build_brief": "service-defs.php + OutsideServices.php: gemini card says Paid tier (prepaid balance), drops 'Not called yet'; caps add gemini_balance_usd; keep quota_reset (daily request limits still renew midnight Pacific).\nThresholds.php: new gemini_balance_usd (dollars, default 10, Tier 4 confirms); gemini_daily/per_minute labels drop 'free tier', described as pace limits.\nOperations.php: CAPS['gemini'] gains the balance; usage() adds 'Paid tier: balance used' (money true, unit dollars) from Gemini::monthUsd vs cap, shown on the Ledger.\nGemini.php: MODELS labels/header say paid tier; limits() adds the balance; room() refuses once balance spent (R36); read() records micros from usageMetadata x price constants (verify at ai.google.dev/pricing); new monthUsd(). safe()/refused() logic unchanged (0164 §0.8).\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; its monthUsd already sums ai_jobs micros.\nTest: apply session adds tools/ test checking register/cap text, balance refusal and micros recording. No prior questions open; real top-ups stay a person's check (R29).",
    "done_when": "Service register's Gemini card says Paid tier (no 'free tier' wording) and names the prepaid balance as its cap (Thresholds gemini_balance_usd, $20 as funded by Jason's Cloud Prepay top-up; R36 covers it as a top-up first, and the setting's note says Tier 4 confirms); Operations usage and the Ledger show Gemini's counted spend in dollars against that balance; Gemini calls stop (work waits, no Claude fallback) when the month's counted spend reaches the balance; staging hold and 0164 §0.8 public-only routing unchanged",
-   "session": "PM task call (43-261217133008)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 09:30 UTC: PM task call (43-261217133008) was silent on it.",
    "help": [
     "Help request: task call 43-261211160503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 43-261217090348 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -9446,7 +9446,9 @@
    "done_when": "/admin/config/control shows 'Each gauge'; /admin/config/control shows 'read'; control-gauge-age-test passes",
    "session": "PM task call (2085-261218091703)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 2085-261218091703 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -9457,7 +9459,7 @@
    "offered_utc": "",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11220,6 +11222,39 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2228,
+   "at_utc": "2026-12-18T09:31:06Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A check on each session event trips the R6 200k handoff and the 0183 §5 cost guard (2x its kind's norm) on the session itself",
+   "what": "A check on each session event trips the R6 200k handoff and the 0183 §5 cost guard (2x its kind's norm) on the session itself",
+   "was": "task",
+   "why": "ADR check: already set. R6 (hand off at 200k at a handoff point; a cost over 2x its kind's norm trips a guard that pauses only it) and 0183 §5 (guard rails). This repairs a set rule with code (R0: code does the routine work). Lane: CFO (money), with the session manager. Suggested Done when: a named test where a session event (a check-in, a send_message, a queue move carrying its session id) with c",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 09:31 UTC · Create new ticket, draft #35",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "A check on each session event trips the R6 200k handoff and the 0183 §5 cost guard (2x its kind's norm) on the session itself: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11630,8 +11665,38 @@
    }
   ],
   "untyped": {
-   "count": 277,
+   "count": 282,
    "last_day": [
+    {
+     "record": 36644,
+     "ticket": 2085,
+     "kind": "incident",
+     "words": "0182: PM task call (2085-261218091703) · task #2085 · 2026-12-18 09:31 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 36643,
+     "ticket": 2085,
+     "kind": "outcome",
+     "words": "Task call 2085-261218091703: failed · the Control Board shows 'Each gauge' and 'read', but control-gauge-age-test doesn…"
+    },
+    {
+     "record": 36635,
+     "ticket": 3,
+     "kind": "incident",
+     "words": "R6: PM task call (3-261217140002) · task #3 · 2026-12-18 09:30 UTC · claim held with no sign of work since Dec 17, 21:3…"
+    },
+    {
+     "record": 36634,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "R6: PM task call (6-261217133003) · task #6 · 2026-12-18 09:30 UTC · claim held with no sign of work since Dec 17, 21:3…"
+    },
+    {
+     "record": 36633,
+     "ticket": 43,
+     "kind": "incident",
+     "words": "R6: PM task call (43-261217133008) · task #43 · 2026-12-18 09:30 UTC · claim held with no sign of work since Dec 17, 21…"
+    },
     {
      "record": 36624,
      "ticket": 2084,
@@ -11721,36 +11786,6 @@
      "ticket": 2033,
      "kind": "incident",
      "words": "0182: ticket #2033 · task #2033 · 2026-12-18 09:00 UTC · No activity for 4.3 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 36508,
-     "ticket": 734,
-     "kind": "incident",
-     "words": "0182: ticket #734 · task #734 · 2026-12-18 09:00 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 36503,
-     "ticket": 2110,
-     "kind": "incident",
-     "words": "0182: PM task call (2110-261218084727) · task #2110 · 2026-12-18 08:58 UTC · its check failed or it gave no verdict: /a…"
-    },
-    {
-     "record": 36502,
-     "ticket": 2110,
-     "kind": "outcome",
-     "words": "Task call 2110-261218084727: failed · /admin/config/team shows \"On standby (0)\", but only 6 of 43 active roles show \"Te…"
-    },
-    {
-     "record": 36465,
-     "ticket": 1381,
-     "kind": "outcome",
-     "words": "Task call 1381-261218084511: failed · not yet observable: waits on a full day (to 2026-12-19 08:32 UTC) with no new job…"
-    },
-    {
-     "record": 36447,
-     "ticket": 1488,
-     "kind": "outcome",
-     "words": "Task call 1488-261218084146: failed · not yet observable: waits on the batches' look (batch_tick) running after release…"
     }
    ]
   },
@@ -11782,11 +11817,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18067,
+   "agent": 18072,
    "escalation": 241,
    "substitution": 588,
-   "person": 3387,
-   "governance": 203
+   "person": 3389,
+   "governance": 204
   },
   "agent_share": 0.956,
   "days": [
@@ -11896,17 +11931,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 899,
+    "agent": 904,
     "escalation": 7,
     "substitution": 34,
-    "person": 694,
-    "governance": 8
+    "person": 696,
+    "governance": 9
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 24,
+    "agent": 25,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11973,7 +12008,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1210,
+    "person": 1212,
     "governance": 22
    },
    {
@@ -12002,11 +12037,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14904,
+    "agent": 14908,
     "escalation": 167,
     "substitution": 381,
     "person": 1222,
-    "governance": 109
+    "governance": 110
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -12945,7 +12980,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12993,7 +13028,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 342,
+    "person": 344,
     "governance": 3
    },
    {
@@ -13017,11 +13052,11 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 533,
+    "agent": 537,
     "escalation": 7,
     "substitution": 21,
     "person": 196,
-    "governance": 4
+    "governance": 5
    },
    {
     "day": "2026-12-18",
@@ -13285,7 +13320,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 153,
+  "planning": 154,
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 0,
