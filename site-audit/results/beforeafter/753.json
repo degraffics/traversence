@@ -1,9 +1,58 @@
 {
  "release": "753",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T03:52:29.308Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "chain status reads 'passed' only when all four chain: records exist, else 'waiting' at the first missing step; the test opens on staging only",
+   "test": "tools/team-tests/chain-test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "The Work queue page on live shows the team_runner switch state (On/Off, read from Switches) in a visible line",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a test ticket flagged 'the chain test (staging)' on staging shows chain:pm-gate, chain:tier4-verdict, chain:publish and chain:sync records each with role and time on the ticket thread",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "the chain test status reads 'passed' only when all four records exist, else 'waiting' at the first missing step",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 93,
- "run": "https://github.com/degraffics/traversence/actions/runs/50219503029",
- "signins_failed": {}
+ "seconds": 301,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50220018623",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/753/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/753/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/753/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/753/faq-php-390-after.jpg"
+  }
+ ]
 }
