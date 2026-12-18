@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1229-261218081612)",
-   "id": 1229,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 1229-261218081612 \u00b7 verify: pass, 1 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50255448188). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 19770,
-   "at": "2026-12-18T08:21:58Z"
-  },
-  {
    "session": "Builder (pm-run 50255342327, group 000)",
    "id": 1381,
    "release": "alarms-1381-2071.zip",
@@ -6395,7 +6384,18 @@
    },
    "n": 20371,
    "at": "2026-12-18T14:21:14Z"
+  },
+  {
+   "session": "Builder (pm-run 50313771719, group 000)",
+   "id": 7,
+   "record": {
+    "kind": "question",
+    "body": "Builder (PM delivery #2035, pm-run 50313771719): checkout.py refuses every claim for #7: build-requests.json (exported 2026-12-18 14:00Z) still shows #7 at stage hold, though a prior builder recorded the same refusal at 11:48Z. Nothing built or sent. The PM must move #7 to Building (or unhold it) and re-deliver; design when it does: Find box in System Configuration ('/' opens it, scope=config in find.php: workflows, keys, settings, alarms; fix its services link, which points at a section that no longer exists (register); jump to the exact card by anchor).",
+    "role": "Builder"
+   },
+   "n": 20372,
+   "at": "2026-12-18T14:22:48Z"
   }
  ],
- "last_n": 20370
+ "last_n": 20372
 }
