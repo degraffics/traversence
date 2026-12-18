@@ -1,0 +1,96 @@
+{
+ "ticket": 2263,
+ "release": "r5d",
+ "checked_against": "degraffics/traverse-3way-sync main, Sync: 2026-12-18 18:46 UTC (sync-app/, sync-storage/); live keeps no app/migrations",
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:runApproved"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:closeProofOnce"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportQueue.php:open",
+  "app/lib/SupportIntake.php:runApproved",
+  "app/lib/SupportIntake.php:noGo",
+  "app/lib/SupportQueue.php:apply"
+ ],
+ "new": [
+  "app/lib/SupportIntake.php:closeProofOnce"
+ ],
+ "gaps": [
+  {
+   "name": "Closing is one-off code",
+   "what": "closeProofOnce is a one-time step (Senior CEO's Tier IV ruling, #2263: close TRV-20261218-00013 so Jason's open list shows his 12); safe twice (only a Resolved proof ticket is touched).",
+   "suggest": "Remove closeProofOnce and its call in a later release once the ticket reads Closed on live."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support queue list, status all",
+   "expected": "the list says 12 open; the proof ticket TRV-20261218-00013 is Closed (status=all)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the newest ticket",
+   "expected": "reads at 390 with no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "SupportQueue and the clock's script",
+   "expected": "no proof() and no call to it; the import and the clock still run",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5d.php"
+  }
+ ]
+}

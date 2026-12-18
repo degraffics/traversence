@@ -1,7 +1,7 @@
 <?php
 // Support queue step 5, r5c (#2263): the clock's script no longer stops whole when the Work-ticket import fails, and every silent stop becomes a
 // recorded No-go with its owner and next step (0184 §5's note, R26): one Control log line, once. A failing Work ticket never stops the others;
-// a missing one is named; the clock's script wraps the import, the proof and the clock each on its own. Real SupportIntake on MariaDB.
+// a missing one is named; the clock's script wraps the import and the clock each on its own. Real SupportIntake on MariaDB.
 //   MYSQL_TEST_DSN=… php r5c.php <site root>/app <repo root>
 //   MYSQL_TEST_DSN=… php r5c.php <site root>/app <repo root> [<table out file>]
 declare(strict_types=1);
@@ -36,7 +36,7 @@ $I::noGo($pdo, 'x', 'y'); $I::noGo($pdo, 'x', 'y'); $ok('noGo: the same words on
 
 $I::useMap(null);
 $sc = (string) file_get_contents($app . '/scripts/support_tick.php');
-$ok('the clock\'s script runs the import, the proof and the clock each in its own try, so one that fails never stops the rest', preg_match('/try \{ \$in = SupportIntake::runApproved.*catch \(Throwable/', $sc) === 1 && preg_match('/try \{ \$p = SupportQueue::proof.*catch \(Throwable/', $sc) === 1 && preg_match('/try \{ \$r = SupportQueue::tick.*catch \(Throwable/', $sc) === 1);
-$ok('... and each failure is a recorded No-go (SupportIntake::noGo), not only a line of output', substr_count($sc, 'SupportIntake::noGo(') === 3);
+$ok('the clock\'s script runs the import and the clock each in its own try, so one that fails never stops the other', preg_match('/try \{ \$in = SupportIntake::runApproved.*catch \(Throwable/', $sc) === 1 && preg_match('/try \{ \$r = SupportQueue::tick.*catch \(Throwable/', $sc) === 1);
+$ok('... and each failure is a recorded No-go (SupportIntake::noGo), not only a line of output', substr_count($sc, 'SupportIntake::noGo(') >= 2);
 $ok('the script is clean PHP', (string) shell_exec('php -l ' . escapeshellarg($app . '/scripts/support_tick.php') . ' 2>&1') !== '' && strpos((string) shell_exec('php -l ' . escapeshellarg($app . '/scripts/support_tick.php') . ' 2>&1'), 'No syntax errors') === 0);
 echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);
