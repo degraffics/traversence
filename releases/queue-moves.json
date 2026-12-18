@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50242403537, group 000)",
-   "id": 57,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50242403537: done \u00b7 b57-6-13-jobs.zip \u00b7 cost $0.48 (the builder's call, for the group #57). https://github.com/degraffics/traversence/actions/runs/50242403537",
-    "role": "Builder"
-   },
-   "n": 19639,
-   "at": "2026-12-18T06:51:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50242403537)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50242403537 group 000 (#57): done (#57 done) \u00b7 b57-6-13-jobs.zip; cost $0.48",
-    "role": "Project Manager"
-   },
-   "n": 19640,
-   "at": "2026-12-18T06:51:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50242403537)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50242403537 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50242403537",
-    "role": ""
-   },
-   "n": 19641,
-   "at": "2026-12-18T06:52:24Z"
-  },
-  {
    "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
    "id": 2192,
    "take": true,
@@ -6358,7 +6325,18 @@
    },
    "n": 20240,
    "at": "2026-12-18T12:51:18Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50299114844)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50299114844 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20241,
+   "at": "2026-12-18T12:53:08Z"
   }
  ],
- "last_n": 20240
+ "last_n": 20241
 }
