@@ -5,5 +5,85 @@
   "tests_glob": "tools/*-tests/*",
   "stages": ["Plan", "Design", "Build", "Send", "Release", "Verify"],
   "accounts": ["executive", "staff", "member", "owner", "guest", "none"],
-  "widths": [1280, 390]
+  "widths": [1280, 390],
+  "checks": {
+    "_about": "The code checks releases/rules.json's enforcement may name (tools/page-audit/rules_check.py). 'in' is rules_check when it runs the check itself against a map (and a zip), else the tool that enforces it elsewhere; 'file' must exist.",
+    "placement": {
+      "status": "to_build",
+      "in": "rules_check",
+      "file": "tools/page-audit/rules_check.py",
+      "stage": "Planning",
+      "does": "admin_section: map.placement {module, aos_workspace, quote} with the module 0109 maps to that AOS §8 workspace; public_page: map.public_page names its pages.md row and its 0114 menu"
+    },
+    "manifest_only": {
+      "status": "to_build",
+      "in": "rules_check",
+      "file": "tools/page-audit/rules_check.py",
+      "stage": "Planning",
+      "does": "an admin_section map has a manifest step (no admin page outside the manifests; map_check proves the section exists)"
+    },
+    "signed_in_live": {
+      "status": "to_build",
+      "in": "rules_check",
+      "file": "tools/page-audit/rules_check.py",
+      "stage": "Planning",
+      "does": "an admin_section or public_page map has a Done-when run by a live-read tool, signed in for admin pages, signed in or out for public ones"
+    },
+    "phone_390": {
+      "status": "to_build",
+      "in": "rules_check",
+      "file": "tools/page-audit/rules_check.py",
+      "stage": "Planning",
+      "does": "a page map has a Done-when at width 390"
+    },
+    "no_dialogs": {
+      "status": "to_build",
+      "in": "rules_check",
+      "file": "tools/page-audit/rules_check.py",
+      "stage": "Package",
+      "does": "no alert(), confirm() or prompt() in the files the zip changes (needs the zip)"
+    },
+    "integration_map": {
+      "in": "map_check",
+      "file": "tools/page-audit/map_check.py",
+      "stage": "Planning",
+      "does": "the integration map is Go (send.py refuses a page or endpoint release without one)"
+    },
+    "zip_drops": {
+      "in": "zipcheck",
+      "file": "tools/page-audit/zipcheck.py",
+      "stage": "Package",
+      "does": "no function, constant or FAQ question on live is dropped"
+    },
+    "package_gate": {
+      "in": "package_gate",
+      "file": "tools/page-audit/package_gate.py",
+      "stage": "Package",
+      "does": "scope, removals with a prior ruling, tests, evidence, runtime-path reads, stale base"
+    },
+    "claims": {
+      "in": "checkout",
+      "file": "tools/page-audit/checkout.py",
+      "stage": "Package",
+      "does": "files claimed before writing"
+    },
+    "ticket_gate": {
+      "in": "ticket",
+      "file": "tools/page-audit/ticket.py",
+      "stage": "Package",
+      "does": "send.py names an open ticket; stage moves are code"
+    },
+    "brand_design": {
+      "in": "design-rules",
+      "file": "tools/page-audit/design-rules.mjs",
+      "stage": "Verify",
+      "does": "emoji, palette, tables, folds, contrast on rendered pages"
+    },
+    "playbook": {
+      "in": "playbook_check",
+      "file": "tools/page-audit/playbook_check.py",
+      "stage": "Planning",
+      "does": "every playbook step has a tool, a Go/No-go output with evidence kind, a time and a failure rule"
+    }
+  }
 }
