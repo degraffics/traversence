@@ -6,15 +6,15 @@
     "zip": "get-local-filter-10k-86.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 07:38:02",
     "staged_at": "2026-12-18 07:38:04",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 07:42:33",
+    "live_at": "2026-12-18 07:42:34",
     "files": {
         "app/migrations/2026-12-10_directory_filter_indexes.sql": {
             "sha": "21cbe16d0a3f9cdc2061a80f51508db3c6d0bcbf080c53bcaf6f5871ac930485",
@@ -24,12 +24,15 @@
         "app/ui/faq/030-the-directory-get-local/3080-does-get-local-stay-quick-when-it-lists-thousands-of-busines.md": {
             "sha": "e6960b55f7ee39a3491cfd34eb3055f57c70a4de0c02e59ad4e0a6b36079da71",
             "size": 288,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/api/search_listings.php": {
             "sha": "4f96ec394a7172e25af60d64f8e523da77d541f7cc53f7c5b6065b68dd369394",
             "size": 39600,
-            "live_was": "7d038a806ee0a92c39318f649c5e2188fe4a28139c8c1f14bec5dff8a198cb19"
+            "live_was": "7d038a806ee0a92c39318f649c5e2188fe4a28139c8c1f14bec5dff8a198cb19",
+            "existed": true,
+            "old_sha": "7d038a806ee0a92c39318f649c5e2188fe4a28139c8c1f14bec5dff8a198cb19"
         }
     },
     "migrations": [
@@ -37,8 +40,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T07:38:06+00:00",
+        "where": "live",
+        "at": "2026-12-18T07:42:38+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,19 +49,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-10_directory_filter_indexes.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -103,6 +96,31 @@
             "at": "2026-12-18T07:38:06+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T07:38:08+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T07:42:33+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (60 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T07:42:33+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T07:42:34+00:00",
+            "by": 0,
+            "msg": "Published: 2 files, after its 1 migration ran first (2026-12-10_directory_filter_indexes.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T07:42:38+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
