@@ -1,69 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (842-261218052618)",
-   "id": 842,
-   "record": {
-    "kind": "start",
-    "body": "verify #842 from live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 19507,
-   "at": "2026-12-18T05:42:53Z"
-  },
-  {
-   "session": "PM task call (842-261218052618)",
-   "id": 842,
-   "record": {
-    "kind": "result",
-    "body": "open-load-batch-test not in repo (no tools/crawler-tests/; not shown). Ledger page live-read/dw-admin-config-ledger-1280.txt lacks '/api/crawl/loads' (false). Alarm 'overture_bulk failed in its own code (run #1290)' still open, live-read/verify-alarms-1280.txt. No release for #842 (live-read/ticket.json). loads.php exists in mirror but public read 404.",
-    "role": "PM task call"
-   },
-   "n": 19508,
-   "at": "2026-12-18T05:42:55Z"
-  },
-  {
-   "session": "PM task call (842-261218052618)",
-   "id": 842,
-   "record": {
-    "kind": "end",
-    "body": "verify: fail",
-    "role": "PM task call",
-    "cost_usd": 0.1
-   },
-   "n": 19509,
-   "at": "2026-12-18T05:42:57Z"
-  },
-  {
-   "session": "PM task call (842-261218052618)",
-   "id": 842,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 842-261218052618: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): #842 has no release, and none of the three Done-when parts is true. `open-load-batch-test` isn't in the repo (there is no `tools/crawler-tests/`). The ledger page doesn't show `/api/crawl/loads`. The W1 alarm \"overture_bulk failed in its own code (run #1290)\" is still open. (cost $0.11) (limit five_hour allowed, resets 2026-12-18T08:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50232235214",
-    "role": "PM task call"
-   },
-   "n": 19510,
-   "at": "2026-12-18T05:43:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50233984234)",
-   "id": 888,
-   "stage": "building",
-   "n": 19511,
-   "at": "2026-12-18T05:43:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50233984234)",
-   "id": 888,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50233984234 delivers it now, group \"Corrections become checks\", P3, team: builder, verifier; with #888. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19512,
-   "at": "2026-12-18T05:43:58Z"
-  },
-  {
    "session": "Builder (pm-run 50233984234, group 000)",
    "id": 888,
    "release": "draft-shape-888.zip",
@@ -6763,7 +6700,18 @@
    },
    "n": 20146,
    "at": "2026-12-18T11:42:04Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50288262351)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50288262351 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20147,
+   "at": "2026-12-18T11:44:31Z"
   }
  ],
- "last_n": 20144
+ "last_n": 20147
 }
