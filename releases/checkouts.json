@@ -15,19 +15,6 @@
    "callers": {}
   },
   {
-   "path": "app/data/support-queue-playbooks.json",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kVDk453XcvFHPAehQ",
-   "why": "release support-step5-r5d.zip",
-   "since": "2026-12-18T19:06:41Z",
-   "expires": "2026-12-18T23:07:16Z",
-   "release": "support-step5-r5d.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportIntake.php",
    "functions": [],
    "kind": "add",
@@ -308,14 +295,88 @@
     "tv_support_ticket_page"
    ],
    "kind": "change",
-   "session": "session_01CXLi5iu49NQhNimF4AYfNH",
-   "why": "release support-step5-r5f3.zip",
-   "since": "2026-12-18T20:39:41Z",
-   "expires": "2026-12-19T00:39:41Z",
-   "release": "support-step5-r5f3.zip",
+   "session": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "why": "release support-step5-r5t.zip",
+   "since": "2026-12-18T20:55:42Z",
+   "expires": "2026-12-19T00:55:42Z",
+   "release": "support-step5-r5t.zip",
    "callers": {
     "tv_support_ticket_page": [
      "website/admin/support-ticket.php"
+    ]
+   }
+  },
+  {
+   "path": "app/scripts/support_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "why": "release support-step5-r5t.zip",
+   "since": "2026-12-18T20:55:42Z",
+   "expires": "2026-12-19T00:55:42Z",
+   "release": "support-step5-r5t.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/data/support-queue-playbooks.json",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "why": "release support-step5-r5t.zip",
+   "since": "2026-12-18T20:55:42Z",
+   "expires": "2026-12-19T00:55:42Z",
+   "release": "support-step5-r5t.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportIntake.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "why": "release support-step5-r5t.zip",
+   "since": "2026-12-18T20:55:42Z",
+   "expires": "2026-12-19T00:55:42Z",
+   "release": "support-step5-r5t.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "fromGit",
+    "runCode"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "why": "release support-step5-r5t.zip",
+   "since": "2026-12-18T20:55:42Z",
+   "expires": "2026-12-19T00:55:42Z",
+   "release": "support-step5-r5t.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "diagnose",
+    "reply"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "why": "release support-step5-r5t.zip",
+   "since": "2026-12-18T20:55:42Z",
+   "expires": "2026-12-19T00:55:42Z",
+   "release": "support-step5-r5t.zip",
+   "callers": {
+    "diagnose": [
+     "website/api/support.php"
+    ],
+    "reply": [
+     "website/api/support.php"
     ]
    }
   }
@@ -1063,6 +1124,42 @@
   }
  ],
  "freed": [
+  {
+   "path": "app/data/support-queue-playbooks.json",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kVDk453XcvFHPAehQ",
+   "why": "release support-step5-r5d.zip",
+   "since": "2026-12-18T19:06:41Z",
+   "expires": "2026-12-18T23:07:16Z",
+   "release": "support-step5-r5d.zip",
+   "callers": {},
+   "freed_why": "its release support-step5-r5d.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "freed_at": "2026-12-18T20:55:42Z"
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iu49NQhNimF4AYfNH",
+   "why": "release support-step5-r5f3.zip",
+   "since": "2026-12-18T20:39:41Z",
+   "expires": "2026-12-19T00:39:41Z",
+   "release": "support-step5-r5f3.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   },
+   "freed_why": "its release support-step5-r5f3.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5hc1SnCnVugFufyHkS",
+   "freed_at": "2026-12-18T20:55:42Z"
+  },
   {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
