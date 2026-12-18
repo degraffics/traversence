@@ -20,6 +20,7 @@ import argparse, json, os, re, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rules_registry as rr  # noqa: E402
+import next_step  # noqa: E402
 
 DOCS = rr.ROOT
 PAGES = ('admin_section', 'public_page')
@@ -232,6 +233,7 @@ def judge(m, zip_files, docs=DOCS, strict=False):
                 res.append((rid, False, '"%s".quote is not in %s' % (ci['field'], r['source']['file'])))
             else:
                 res.append((rid, True, 'cite "%s" filled' % ci['field']))
+    res = [(i, ok, w if ok else next_step.add('%s: %s' % (i, w), 'rules_check').split(': ', 1)[1]) for i, ok, w in res]   # no dead ends
     return all(ok for _i, ok, _w in res), res, gaps
 
 

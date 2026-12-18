@@ -9,20 +9,65 @@ roster (releases/support-queue-playbooks.json's roster, names found in decisions
 a depends_on that is unknown or later; code_only that disagrees with the owner's kind.
 Lists each 'to_build' tool as a gap and each 'live_code' tool as not checked here (exit 0 when nothing is refused). Pure: reads this repo only.
 """
-import fnmatch, glob, json, os, sys
+import fnmatch, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import next_step
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 PRIOS = ('C', 'U', 'D', 'R')
 EVIDENCE = ('page_read', 'screenshot', 'record', 'query_result', 'test_output', 'delivery_log', 'citation')
 NO_GO = ('close', 'escalate', 'rework', 'pending', 'decision-brief')
+SUB_CLASSES = ('Requester reply', 'Other ticket', 'Outside service', 'Scheduled date')
+BARE = {'stop', 'fail', 'failed', 'failure', 'manual', 'manually', 'none', 'n/a', 'tbd', 'retry', 'error', 'abort', 'halt'}
+DEAD_END_KEYS = {'on_no_go': NO_GO, 'on_time_exceeded': ('escalate',), 'on_couldnt_check': ('escalate', 'pending', 'rework')}
 KINDS = ('live_read', 'smoke', 'test', 'repo_tool', 'live_code', 'to_build')
 
 
 def load(p):
     with open(p, encoding='utf-8') as f:
         return json.load(f)
+
+
+def dead_end(st, ids, e):
+    """No dead ends (decisions/0184 §5's note, Jason 2026-12-18): a No-go, a time-exceeded and a "couldn't check" each name a next step with an
+    owner and a time: rework back to a step with the gap named, Pending with its sub-class and what ends it, or escalate to a tier with its route.
+    "stop", "fail" or "manual" alone is refused."""
+    for key, allowed in DEAD_END_KEYS.items():
+        r = st.get(key)
+        if not isinstance(r, dict):
+            e('dead end: no %s (a next step with its owner and time)' % key); continue
+        a = r.get('action')
+        if a not in allowed:
+            e('dead end: %s action "%s" is not a next step (%s)' % (key, a, ', '.join(allowed))); continue
+        words = [w for w in re.findall(r"[a-z/']+", str(r.get('detail', '')).lower())]
+        if len(str(r.get('detail', '')).strip()) < 20 or all(w in BARE for w in words):
+            e('dead end: %s detail must say the next step, not just "%s"' % (key, str(r.get('detail', ''))[:30]))
+        if len(str(r.get('owner', '')).strip()) < 3 or str(r.get('owner', '')).strip().lower() in BARE:
+            e('dead end: %s needs an owner for its next step' % key)
+        if not str(r.get('time', '')).strip() or str(r.get('time', '')).strip().lower() in BARE:
+            e('dead end: %s needs a time for its next step' % key)
+        if a == 'rework' and r.get('back_to') not in ids + [st.get('id')]:
+            e('dead end: %s rework needs back_to, a step of this playbook (the gap is named in detail)' % key)
+        if a == 'pending' and (r.get('sub_class') not in SUB_CLASSES or not str(r.get('ends_when', '')).strip()):
+            e('dead end: %s pending needs a sub_class (%s) and ends_when, what ends it' % (key, ', '.join(SUB_CLASSES)))
+        if a in ('escalate', 'decision-brief') and (r.get('tier') in (None, '') or not str(r.get('route', '')).strip()):
+            e('dead end: %s %s needs a tier and a route (the Decision Brief route for Tier 5)' % (key, a))
+
+
+def action_dead_ends(root=ROOT):
+    """The action catalogue (releases/support-queue-actions.json): every action's "failures" names, per case, the next step, its owner and its time."""
+    errs = []
+    for a in load(os.path.join(root, 'releases', 'support-queue-actions.json'))['actions']:
+        fl = a.get('failures')
+        if not isinstance(fl, list) or not fl:
+            errs.append('dead end: action %s has no "failures" (each On failure names its next step, owner and time)' % a.get('id')); continue
+        for i, f in enumerate(fl):
+            for k in ('when', 'next_step', 'owner', 'time'):
+                v = str(f.get(k, '')).strip() if isinstance(f, dict) else ''
+                if len(v) < 3 or v.lower() in BARE:
+                    errs.append('dead end: action %s failures[%d] needs a real "%s" (not empty, "stop", "fail" or "manual")' % (a.get('id'), i, k))
+    return errs
 
 
 def check(pb, root=ROOT):
@@ -110,11 +155,13 @@ def check(pb, root=ROOT):
                 e('on_no_go needs an action (%s) and a detail' % ', '.join(NO_GO))
             if (st.get('on_time_exceeded') or {}).get('action') != 'escalate':
                 e('on_time_exceeded must be escalate (0184 §7)')
+            dead_end(st, ids, e)
             ids.append(sid)
         for (stat, p), tot in sorted(per_status.items()):
             if tot > allow[stat][p]:
                 errs.append('%s: steps in %s total %d for %s, over its allowance %d' % (cat, stat, tot, p, allow[stat][p]))
-    return errs, gaps, unchecked
+    errs += action_dead_ends(root)
+    return [next_step.add(e, 'playbook_check') for e in errs], gaps, unchecked   # no dead ends
 
 
 def main(argv):
@@ -122,7 +169,7 @@ def main(argv):
     errs, gaps, unchecked = check(load(path))
     import rules_registry   # the rules registry (#2276): refusals and gaps print beside the playbooks'
     for e in rules_registry.registry_errors():
-        errs.append('rules.json: ' + e)
+        errs.append(next_step.add('rules.json: ' + e, 'rules_check'))
     reg = rules_registry.load()
     gaps += ['rule %s: %s' % (r['id'], r['source']['quote'][:80]) for r in sorted((r for r in reg['rules'] if r['enforcement'] == 'memory'), key=lambda r: r['harm_rank'])]
     for g in gaps:

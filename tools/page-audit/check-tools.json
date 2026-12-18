@@ -8,6 +8,18 @@
   "widths": [1280, 390],
   "checks": {
     "_about": "The code checks releases/rules.json's enforcement may name (tools/page-audit/rules_check.py). 'in' is rules_check when it runs the check itself against a map (and a zip), else the tool that enforces it elsewhere; 'file' must exist.",
+    "dead_ends": {
+      "in": "playbook_check",
+      "file": "tools/page-audit/playbook_check.py",
+      "stage": "Planning",
+      "does": "every playbook No-go, time-exceeded and couldn't-check result, and every action-catalogue failure, names its next step with an owner and a time"
+    },
+    "next_lines": {
+      "in": "next_step",
+      "file": "tools/page-audit/next_step.py",
+      "stage": "Package",
+      "does": "every refusal from send.py, package_gate, map_check, rules_check, playbook_check, checkout and layover ends with \"Next:\" and the step that resolves it"
+    },
     "placement": {
       "in": "rules_check",
       "file": "tools/page-audit/rules_check.py",

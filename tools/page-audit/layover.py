@@ -10,6 +10,8 @@ design/. app/migrations/ is left out even when the zip carries it (a test that n
 what it left out. `build()` is used by donewhen.run_tests (strict) and by tests.
 """
 import argparse, os, shutil, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import next_step  # noqa: E402
 
 SITE = (('sync-app', 'app'), ('sync-storage', 'website'), ('sync-trvgo', 'trvgo'))
 NOT_KEPT = ('app/migrations/',)
@@ -44,7 +46,7 @@ def main(argv=None):
     ap.add_argument('zip'); ap.add_argument('--mirror', required=True); ap.add_argument('--out', required=True)
     a = ap.parse_args(argv)
     if os.path.exists(a.out) and os.listdir(a.out):
-        sys.exit('--out must be an empty or new directory')
+        sys.exit(next_step.add('--out must be an empty or new directory', 'layover'))
     os.makedirs(a.out, exist_ok=True)
     r = build(a.mirror, a.zip, a.out)
     print('Test tree at %s: %d files (%d from the zip). Left out (live doesn\'t keep them): %s' % (a.out, r['files'], r['zip_laid'], ', '.join(r['left_out']) or 'nothing'))

@@ -106,6 +106,9 @@ def inventory(root=ROOT):
     out += ['', '## Every rule and its quote', '', '| Rule | Source | Quote |', '|---|---|---|']
     for r in rules:
         out.append('| %s | %s, %s | %s |' % (r['id'], r['source']['file'], r['source']['section'], norm(r['source']['quote']).replace('|', '/')))
+    if reg.get('dead_ends_found'):
+        out += ['', '## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)', '', '| Where | It was | Fixed |', '|---|---|---|']
+        out += ['| %s | %s | %s |' % (x['where'], x['was'], x['fixed']) for x in reg['dead_ends_found']]
     return '\n'.join(out) + '\n'
 
 

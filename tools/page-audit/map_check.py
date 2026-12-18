@@ -18,6 +18,8 @@ The map is handoffs/<ticket>-map.json (fixed template; `--template` prints one):
 Output: Go/No-go with the reason per item; exit 0 only for Go. Pure: reads the mirror and the zip, never the network.
 """
 import argparse, fnmatch, json, os, re, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import next_step  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -214,7 +216,7 @@ def judge(m, tree, tools_reg, docs=DOCS):
         elif t in tools_reg['smoke']: add(item, True, 'tool %s (the site\'s smoke check)' % t)
         elif fnmatch.fnmatch(t, tools_reg['tests_glob']) and os.path.isfile(os.path.join(docs, t)): add(item, True, 'tool %s (test file)' % t)
         else: add(item, False, 'tool %r is not in tools/page-audit/check-tools.json (live-read:<option>, smoke, or an existing tools/*-tests/ file)' % t)
-    return out
+    return [(i, ok, w if ok else next_step.add('%s: %s' % (i, w), 'map_check').split(': ', 1)[1]) for i, ok, w in out]   # no dead ends: each No-go ends with its Next step
 
 
 def check(map_path, mirror, zpath=None, docs=DOCS):
