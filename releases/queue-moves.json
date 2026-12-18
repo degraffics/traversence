@@ -1,83 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2067-261217194341)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read/ and running the named db-tests",
-    "role": "PM task call"
-   },
-   "n": 18012,
-   "at": "2026-12-17T19:48:33Z"
-  },
-  {
-   "session": "PM task call (2125-261217194518)",
-   "id": 2125,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2125-261217194518 \u00b7 verify: pass, 1 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50142059791). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18013,
-   "at": "2026-12-17T19:49:07Z"
-  },
-  {
-   "session": "PM task call (2067-261217194341)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "Tests on the live mirror (test DB): r2e_b 22/22, r3 27/27, expected 53/53, r5_audit_path 5/5 pass. Live: releases #703-#714 live, byte-checked (live-read/ticket.json); r4 Overdue records on late tickets (live-read/verifier/expected/queue.json, 81 late of 304; run 50141802290 pass); r5 'Live read for the verify' record on this call (live-read/verify-control-1280.txt:573). r2e/r3 no stuck release/errors in queue.json. NOT SHOWN: five consecutive Do-to-Done tickets with zero session touches, and two clean hours - no counter on any page read.",
-    "role": "PM task call"
-   },
-   "n": 18014,
-   "at": "2026-12-17T19:49:10Z"
-  },
-  {
-   "session": "PM task call (2067-261217194341)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: unread (counters)",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 18015,
-   "at": "2026-12-17T19:49:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50141711803)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50141711803 (the deciding PM, Part 1): 6 tickets: 6 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50141711803/ on main; applied as triage-2035-50141711803. Undo: queue.py undo-review 2035 triage-2035-50141711803",
-    "role": ""
-   },
-   "n": 18016,
-   "at": "2026-12-17T19:49:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50141711803)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50141711803.json",
-    "sha1": "5209226f80561200fa53c906251856acc75924f3"
-   },
-   "n": 18017,
-   "at": "2026-12-17T19:49:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50141711803)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50141711803 sent to the site as triage-2035-50141711803: 6 tickets: 6 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked; cost $0.15 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50141711803",
-    "role": ""
-   },
-   "n": 18018,
-   "at": "2026-12-17T19:49:28Z"
-  },
-  {
    "id": 2110,
    "stage": "building",
    "note": "Rework on the verify's finding (move 17970, the CEO's ruling: never wait for a timer): team_audit_tick gets a scoped stand-in so Confirm runs the test tickets at once",
@@ -10350,7 +10273,15 @@
    "level": "critical",
    "n": 18982,
    "at": "2026-12-18T01:48:17Z"
+  },
+  {
+   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo, on Jason's 01:50 directio",
+   "id": 2172,
+   "scope": "app/lib/TaskCall.php, tools/pm-run/triage.py, .github/workflows/pm-run.yml, tools/pm-run/test_lost_verify_2172.py",
+   "build_brief": "1) TaskCall.php: a verify call whose outcome is usage-stopped, cancelled or skipped (no verdict) leaves its ticket marked 'verify lost'; on the next capacity event (UsageMeter release, or the next pm-run start), the verify is dispatched again, at most once per event, never past r6h's live-read gap. 2) triage.py do_groups and the pm-run deliver order: before new delivery, each run takes Confirmation tickets with a lost verify, or an independent 'Verify: pass' and no PM verdict, oldest first, and dispatches their verify; Critical and expedited tickets come before P3 (blueprint Step 3 order). 3) tools/pm-run/test_lost_verify_2172.py: #2090's history (move 18414 usage-stopped, 18521 independent pass) gets a verify dispatched first; a Critical ready ticket is delivered before a P3 one. Prior evidence: CEO input move 18978.",
+   "n": 18983,
+   "at": "2026-12-18T01:49:34Z"
   }
  ],
- "last_n": 18981
+ "last_n": 18983
 }
