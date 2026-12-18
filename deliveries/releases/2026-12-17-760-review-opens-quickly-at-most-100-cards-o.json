@@ -6,32 +6,35 @@
     "zip": "crawler-review-2157-3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 05:23:25",
     "staged_at": "2026-12-18 05:23:26",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 05:27:31",
+    "live_at": "2026-12-18 05:27:31",
     "files": {
         "website/admin/crawler-review.php": {
             "sha": "10a522444fb768cc5ba1914492967b0b395cc2b37a6349dfb6e11d69ac0e6e48",
             "size": 58967,
-            "live_was": "cfe28e7357e69f4b3b04f0a10623f7bbc2eab1b4b4eec2be723a1f20e5b44f83"
+            "live_was": "cfe28e7357e69f4b3b04f0a10623f7bbc2eab1b4b4eec2be723a1f20e5b44f83",
+            "existed": true,
+            "old_sha": "cfe28e7357e69f4b3b04f0a10623f7bbc2eab1b4b4eec2be723a1f20e5b44f83"
         },
         "app/ui/faq/030-the-directory-get-local/0405-i-m-on-the-traversence-team-when-does-review-merge-the-obvio.md": {
             "sha": "12d7b9efd2c6d578ea88b79e37166ac73fdc44df1128415652d849f80fe01977",
             "size": 1092,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T05:23:27+00:00",
+        "where": "live",
+        "at": "2026-12-18T05:27:35+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +79,36 @@
             "at": "2026-12-18T05:23:27+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T05:23:29+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check rechecks it now (resend fast path: release #758's before look reused, no new one)."
+        },
+        {
+            "at": "2026-12-18T05:24:46+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 05:23 UTC: https://github.com/degraffics/traversence/actions/runs/50231874933."
+        },
+        {
+            "at": "2026-12-18T05:27:31+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (70 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T05:27:31+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T05:27:31+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T05:27:35+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
