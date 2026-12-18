@@ -387,36 +387,6 @@
    "callers": {}
   },
   {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
-   "why": "release support-step5-r3b.zip",
-   "since": "2026-12-18T16:57:48Z",
-   "expires": "2026-12-18T20:57:48Z",
-   "release": "support-step5-r3b.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   }
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
-   "why": "release support-step5-r3b.zip",
-   "since": "2026-12-18T16:57:48Z",
-   "expires": "2026-12-18T20:57:48Z",
-   "release": "support-step5-r3b.zip",
-   "callers": {}
-  },
-  {
    "path": "website/js/tv-time.js",
    "functions": [
     "fmt",
@@ -472,14 +442,77 @@
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "(top)",
-    "ensure"
+    "addTask",
+    "addTaskAll",
+    "apply",
+    "ensure",
+    "link",
+    "taskDone",
+    "unmerge"
    ],
    "kind": "change",
    "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
    "why": "release support-step5-r3c.zip",
    "since": "2026-12-18T17:10:34Z",
-   "expires": "2026-12-18T21:10:34Z",
-   "release": "support-step5-r3c.zip",
+   "expires": "2026-12-18T21:23:12Z",
+   "release": "support-step5-r4a.zip",
+   "callers": {
+    "addTaskAll": [
+     "website/api/support.php"
+    ],
+    "apply": [
+     "app/admin/support-ticket-console.php",
+     "website/api/support.php"
+    ],
+    "link": [
+     "website/api/support.php"
+    ],
+    "unmerge": [
+     "website/api/support.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "(top)",
+    "tv_support_ticket_page",
+    "undoIds"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
+   "why": "release support-step5-r4a.zip",
+   "since": "2026-12-18T17:23:12Z",
+   "expires": "2026-12-18T21:23:12Z",
+   "release": "support-step5-r4a.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
+   "why": "release support-step5-r4a.zip",
+   "since": "2026-12-18T17:23:12Z",
+   "expires": "2026-12-18T21:23:12Z",
+   "release": "support-step5-r4a.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
+   "why": "release support-step5-r4a.zip",
+   "since": "2026-12-18T17:23:12Z",
+   "expires": "2026-12-18T21:23:12Z",
+   "release": "support-step5-r4a.zip",
    "callers": {}
   }
  ],
@@ -1226,6 +1259,42 @@
   }
  ],
  "freed": [
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
+   "why": "release support-step5-r3b.zip",
+   "since": "2026-12-18T16:57:48Z",
+   "expires": "2026-12-18T20:57:48Z",
+   "release": "support-step5-r3b.zip",
+   "callers": {},
+   "freed_why": "its release support-step5-r3b.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jSAuDK7zhhUgEiC85",
+   "freed_at": "2026-12-18T17:23:12Z"
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
+   "why": "release support-step5-r3b.zip",
+   "since": "2026-12-18T16:57:48Z",
+   "expires": "2026-12-18T20:57:48Z",
+   "release": "support-step5-r3b.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   },
+   "freed_why": "its release support-step5-r3b.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jSAuDK7zhhUgEiC85",
+   "freed_at": "2026-12-18T17:23:12Z"
+  },
   {
    "path": "app/lib/SupportQueue.php",
    "functions": [
