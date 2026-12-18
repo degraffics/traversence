@@ -195,17 +195,31 @@
    "path": "app/lib/BatchRun.php",
    "functions": [
     "fromGit",
+    "laneOff",
+    "raw",
+    "submit",
+    "submitDraft",
+    "submitTask",
     "tick"
    ],
    "kind": "change",
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "why": "#2263 \u00b7 #2263 batch lane trigger",
+   "why": "#2263 \u00b7 #2263 batch lane held by the site-AI cap trip",
    "since": "2026-12-18T21:45:38Z",
-   "expires": "2026-12-19T01:45:38Z",
-   "release": "batch-lane-trigger.zip",
+   "expires": "2026-12-19T02:42:18Z",
+   "release": "batch-lane-held.zip",
    "callers": {
     "tick": [
      "app/scripts/batch_tick.php"
+    ],
+    "submitDraft": [
+     "app/lib/TeamRunner.php"
+    ],
+    "submitTask": [
+     "app/lib/TaskCall.php"
+    ],
+    "submit": [
+     "app/lib/AuditClock.php"
     ]
    }
   },
