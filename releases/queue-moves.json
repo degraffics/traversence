@@ -4524,6 +4524,17 @@
    "release": "direct-upload-fallback-2261-r2.zip",
    "n": 20415,
    "at": "2026-12-18T16:19:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
+   "id": 2261,
+   "record": {
+    "kind": "result",
+    "body": "Release #786 (direct-upload-fallback-2261.zip) was withdrawn on staging at 16:14:53 UTC by the access check: app/admin/direct-upload-console.php Access::can 1 \u2192 0 (live's only Access::can sat in the header comment; my rewrite dropped it). Fixed in place: a real Access::can(DirectUpload::ACTION\u2026) call beside DirectUpload::may(); gate.php now runs the access check's own counts (103 pass; against the live mirror when LIVE_MIRROR is set). Resent as direct-upload-fallback-2261-r2.zip (replaces the first), built on Sync 16:18 UTC; PR #2688 squash-merged (b781f88). The zip holds release.json plus 5 files.",
+    "role": "Builder"
+   },
+   "n": 20416,
+   "at": "2026-12-18T16:19:55Z"
   }
  ],
  "last_n": 20415
