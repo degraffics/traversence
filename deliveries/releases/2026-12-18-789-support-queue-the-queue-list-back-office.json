@@ -6,42 +6,49 @@
     "zip": "support-step5-r2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 16:34:15",
     "staged_at": "2026-12-18 16:34:17",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 16:34:20",
+    "live_at": "2026-12-18 16:34:20",
     "files": {
         "app/admin/support-console.php": {
             "sha": "fb03bce5cee665480151afa92a549133c79c42a75a39a6b776bf7813db29f67f",
             "size": 17445,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/admin/manifests.php": {
             "sha": "a1783a20fadcac2ce020ddcec361d188f09f11d27cb44e2d79f71afd1f19d0a4",
             "size": 24871,
-            "live_was": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f"
+            "live_was": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f",
+            "existed": true,
+            "old_sha": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f"
         },
         "app/admin/sections.php": {
             "sha": "4964d23d9fe42a3eb070e02e0f8d767e94d719cdeda4923dcb33e814ce9140d5",
             "size": 284472,
-            "live_was": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129"
+            "live_was": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129",
+            "existed": true,
+            "old_sha": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129"
         },
         "app/lib/SupportQueue.php": {
             "sha": "e94eddfb9a5f90eacb399842c24fa9f155e6f9cda07c42b7b14ae21b6761fb1a",
             "size": 25001,
-            "live_was": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac"
+            "live_was": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac",
+            "existed": true,
+            "old_sha": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T16:34:18+00:00",
+        "where": "live",
+        "at": "2026-12-18T16:34:23+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +58,12 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "3 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +88,21 @@
             "at": "2026-12-18T16:34:18+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T16:34:20+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T16:34:20+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T16:34:22+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
