@@ -36,9 +36,9 @@ export const THIRD_PARTY = [
   ['MarkerCluster(\\.Default)?\\.css', '.marker-cluster'],
 ];
 
-/** The brand palette's named colours (design/css-theme-brand.md, with the note of 2026-11-19), plus white and black. */
+/** The brand palette's named colours (design/css-theme-brand.md, with the note of 2026-11-19), plus white and black; #b45309 is the icons' colour (decisions/0138 §1, #2187). */
 export const PALETTE = ['#a62b2b', '#8f5600', '#92bea5', '#c85a17', '#efe3c8', '#3e2b1f', '#231d17', '#e6d8b5', '#d8c79d', '#e4dcc5',
-  '#ede6d5', '#f6f1e4', '#2a1d14', '#7a6a52', '#7d6b8d', '#3b5a6b', '#6b7f62', '#8c3a23', '#ffffff', '#000000'];
+  '#ede6d5', '#f6f1e4', '#2a1d14', '#7a6a52', '#7d6b8d', '#3b5a6b', '#6b7f62', '#8c3a23', '#b45309', '#ffffff', '#000000'];
 
 /** The readings on one loaded page (run inside the browser by pageCheck). */
 export function readInPage(arg) {
