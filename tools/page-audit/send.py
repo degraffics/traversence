@@ -19,6 +19,7 @@ import glob, json, argparse, os, re, shutil, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
 import rules_gen  # noqa: E402
+import package_gate  # noqa: E402
 import ticket as ticket_rule  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -373,6 +374,11 @@ def main():
         if len(files) > MAX_FILES:   # the site takes at most 400 files a release (#2035 r3d2's 653 were "not taken" after it was merged)
             sys.exit('Refused (nothing was claimed, nothing sent): %d files; a release carries at most %d (the site refuses more). Split it '
                      'into releases that each fit, the later ones naming what comes next in release.json\'s "more".' % (len(files), MAX_FILES))
+        # the package check at the door (the support queue, step 3, 2026-12-18): out of scope, removals, missing tests, missing evidence, a stale
+        # base: each refused here, before anything is claimed or staged, with its reason (package_gate.py; test_package_gate.py)
+        door = package_gate.problems(plan, [n for n in files if n != 'release.json'], a.note, a.mirror, tree_tests(DOCS))
+        if door:
+            sys.exit('Refused at the door (nothing was claimed, nothing sent), %d reason%s:\n - ' % (len(door), '' if len(door) == 1 else 's') + '\n - '.join(door))
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
