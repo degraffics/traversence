@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 16), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 17), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
 
 # Support queue design
 
@@ -188,16 +188,11 @@ Still to define in detail. The direction is that playbooks pre-fill tasks, trust
 
 ### How we know it works
 
-The approach is succeeding when these hold, measured daily on the queue page’s header:
+Success comes in three steps, each built on the one before (Jason, 2026-12-18):
 
-| Measure | Target |
-|---|---|
-| Jason’s requests at Resolved within their time allowed | Every one |
-| Verify passes on the first run | 70% or more, rising |
-| Tickets with no visible status and reason | Zero |
-| Replies not delivered | Zero |
-| Work not tied to a ticket task | Zero |
-| Open tickets | Falling week on week |
+1. **Works:** we can start a ticket and take it from start to finish fast and accurately, without the system breaking.
+2. **Consistent:** every ticket goes through the same way, every time.
+3. **Productive:** from there, more tickets go through, faster, with less of Jason’s time.
 
 ### Until the queue page is built
 
@@ -235,7 +230,7 @@ The repo is the authority: claude-docs/support-queue-design.md, claude-docs/tick
 
 ### Jason’s workload
 
-Jason owns tickets by hand at first. Two weeks after the queue page goes live, the load is reviewed. Then the first playbooks earn their auto switch, after 10 tickets in a row pass Verify on the first run, and default owners start one category at a time.
+Jason does tasks by hand at first. Each manual task is then replaced by an autonomous agent that proves it is reliable and productive, one task at a time.
 
 ## Concept approved (Jason, 2026-12-18)
 
@@ -256,4 +251,3 @@ Jason owns tickets by hand at first. Two weeks after the queue page goes live, t
 - [ ] Mockup of the queue and ticket page at 1280 and 390, reviewed by Jason.
 - [ ] Build the queue and ticket page as a direct release; then define the migration map and migrate.
 - [ ] Remove the old Work queue page.
-
