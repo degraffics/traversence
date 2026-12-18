@@ -1,0 +1,34 @@
+{
+    "id": 815,
+    "title": "Old Work-queue agent calls no longer go to Batch",
+    "why": "Jason, 2026-12-18 ~23:10 UTC: \"Stop old queue work going to batch\" (with ~21:35 UTC: agents work the Support queue only; decisions/0184 the one lane). Seen on live after #814 opened the lane: ai_batches rows 505-515 (site:task-58, 2067, 2199, 722, 7, 9, 48, 1241, 1257, 2110, 2244) sent from 22:55 UTC by the old queue's agents, spending the account's remaining balance. Their only senders are TaskCall's batch lane (BatchRun::submitTask) and TeamRunner's drafts (BatchRun::submitDraft); the Support queue uses neither. Now both return BatchRun::OLD_QUEUE_OFF before anything is sent; their callers Delay the ticket with that line. Sessions' requests (releases/batch-requests.json -> submit) are unchanged. Undo: OLD_QUEUE_OFF to ''.",
+    "proposals": "",
+    "zip": "batch-old-queue-off.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BatchRun.php": {
+            "sha": "6aa8681e8ea4dd0cd83877c006ed42d223833ab5d6f97c2970793aed9e266e46",
+            "size": 67123,
+            "live_was": "3300851cc446d7f97468c9e085aa7ddb28ad2c1ba305fce042b7236a5e92029e"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T23:31:08+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-old-queue-off.zip: 1 files."
+        }
+    ]
+}
