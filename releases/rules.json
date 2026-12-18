@@ -1,5 +1,5 @@
 {
- "_about": "The rules registry (queue ticket #2276; Jason 2026-12-18). Every build-governing rule: id, source (file, section, exact quote), applies_to (change kinds), enforcement: {code:[check names in tools/page-audit/check-tools.json \"checks\"]} and/or {cite:{field,quote}}, or \"memory\" (a gap). rules_check.py reads it; test_rules.py keeps each quote in its source file and each CLAUDE.md rule in here. harm_rank orders the gaps (1 = worst: what failed today first, then privacy, money and data harm). decisions_no_rule {decisions/<file>.md: reason} records a decision read and found to hold no build rule; rules_drift.py refuses a changed decision that has neither a rule here nor an entry there.",
+ "_about": "The rules registry (queue ticket #2276; Jason 2026-12-18). Every build-governing rule: id, source (file, section, exact quote), applies_to (change kinds), enforcement: {code:[check names in tools/page-audit/check-tools.json \"checks\"]} and/or {cite:{field,quote}}, or \"memory\" (a gap). rules_check.py reads it; test_rules.py keeps each quote in its source file and each CLAUDE.md rule in here. harm_rank orders the gaps (1 = worst: what failed today first, then privacy, money and data harm). decisions_no_rule {decisions/<file>.md: reason} records a decision read and found to hold no build rule; rules_drift.py refuses a changed decision that has neither a rule here nor an entry there. dead_ends_found lists the places that were dead ends on 2026-12-18 and how each was fixed.",
  "kinds": [
   "admin_section",
   "public_page",
@@ -1014,7 +1014,54 @@
     ]
    },
    "note": "playbook_check.py reads the playbooks; a session's own result is not read."
+  },
+  {
+   "id": "NO-DEAD-END",
+   "source": {
+    "file": "decisions/0184-the-support-queue.md",
+    "section": "§5 note 2026-12-18",
+    "quote": "no gos have steps included to resolve failed instances. no deadends!"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "dead_ends",
+     "next_lines"
+    ]
+   },
+   "note": "R26 extended from pages to process: every playbook No-go, time-exceeded and couldn't-check result, every action-catalogue failure and every gate-tool refusal names its next step, owner and time."
   }
  ],
- "decisions_no_rule": {}
+ "decisions_no_rule": {},
+ "dead_ends_found": [
+  {
+   "where": "releases/support-queue-playbooks.json: on_no_go and on_time_exceeded",
+   "was": "an action and a sentence, no owner and no time; no case for \"couldn't check\"",
+   "fixed": "every step has owner, time, back_to / sub_class + ends_when / tier + route, and on_couldnt_check (playbook_check.dead_end)"
+  },
+  {
+   "where": "releases/support-queue-actions.json: On failure",
+   "was": "a single string with no owner or time",
+   "fixed": "the docs session's \"failures\" arrays (PR #2719); action_dead_ends refuses an action without them"
+  },
+  {
+   "where": "send.py: about 25 refusals",
+   "was": "a reason, often no step that resolves it",
+   "fixed": "refuse() adds \"Next:\" (next_step.py)"
+  },
+  {
+   "where": "package_gate, map_check, rules_check, playbook_check, layover, checkout refusals",
+   "was": "a reason only, or a generic fix",
+   "fixed": "each refusal ends \"Next: <step>\" (next_step.add)"
+  }
+ ]
 }

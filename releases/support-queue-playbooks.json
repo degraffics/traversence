@@ -281,14 +281,28 @@
      },
      "on_no_go": {
       "action": "close",
-      "detail": "Duplicate: merged into the open ticket. Already set: Closed with the citation (0184 §2, Diagnosing leaves to Closed)."
+      "detail": "Duplicate: merged into the open ticket. Already set: Closed with the citation (0184 §2, Diagnosing leaves to Closed).",
+      "owner": "Project Manager (code runs the step; the role is accountable)",
+      "time": "at once (the status change is code, 0184 §2)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2; 0183 §7)"
+      "detail": "One tier up (0184 §2; 0183 §7)",
+      "owner": "code escalates; the role one tier above Project Manager acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [],
-     "code_only": true
+     "code_only": true,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Project Manager retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.d2",
@@ -333,16 +347,32 @@
      },
      "on_no_go": {
       "action": "escalate",
-      "detail": "Cause not found: one tier up, with what was tried (Diagnose failure rule)."
+      "detail": "Cause not found: one tier up, with what was tried (Diagnose failure rule).",
+      "owner": "the role one tier above Data & Ingestion Quality Specialist",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2; 0183 §7)"
+      "detail": "One tier up (0184 §2; 0183 §7)",
+      "owner": "code escalates; the role one tier above Data & Ingestion Quality Specialist acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.d1"
      ],
-     "code_only": false
+     "code_only": false,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Data & Ingestion Quality Specialist retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.d3",
@@ -385,16 +415,32 @@
      },
      "on_no_go": {
       "action": "escalate",
-      "detail": "Category or area can't be confirmed: one tier up."
+      "detail": "Category or area can't be confirmed: one tier up.",
+      "owner": "the role one tier above Project Manager",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Project Manager acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.d2"
      ],
-     "code_only": true
+     "code_only": true,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Project Manager retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.e1",
@@ -436,16 +482,32 @@
      },
      "on_no_go": {
       "action": "decision-brief",
-      "detail": "A true Tier V ruling: ADR manager first, then the CEO's Decision Brief (R20); nothing enters Design with a ruling pending."
+      "detail": "A true Tier V ruling: ADR manager first, then the CEO's Decision Brief (R20); nothing enters Design with a ruling pending.",
+      "owner": "Chief Executive Officer session (R20), then Jason",
+      "tier": 5,
+      "route": "ADR manager check first, then the CEO session sends the Decision Brief to Jason (R20)",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Chief Information Officer acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.d3"
      ],
-     "code_only": false
+     "code_only": false,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Chief Information Officer retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.e2",
@@ -490,16 +552,32 @@
      },
      "on_no_go": {
       "action": "pending",
-      "detail": "Missing ruling or undefined item: Pending · Requester reply or Other ticket (0184 §2); a Done-when with no tool is a No-go (0184 §3 note)."
+      "detail": "Missing ruling or undefined item: Pending · Requester reply or Other ticket (0184 §2); a Done-when with no tool is a No-go (0184 §3 note).",
+      "owner": "Project Manager",
+      "sub_class": "Requester reply",
+      "ends_when": "the requester answers, or the ticket it waits on closes (reminder at 2 days, closed with a note at 7: 0184 §2)",
+      "time": "Requester reply: reminder at 2 days, closed with a note at 7 (0184 §2)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Project Manager acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.e1"
      ],
-     "code_only": false
+     "code_only": false,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Project Manager retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.r0",
@@ -543,16 +621,31 @@
      },
      "on_no_go": {
       "action": "rework",
-      "detail": "Rework in the same call; two failures in the stage escalate. It goes through the full change process (Build, Package, Release) as its own release, possibly on a child ticket: this ticket then waits Pending · Other ticket."
+      "detail": "Rework in the same call; two failures in the stage escalate. It goes through the full change process (Build, Package, Release) as its own release, possibly on a child ticket: this ticket then waits Pending · Other ticket.",
+      "owner": "Build & QA Sessions",
+      "back_to": "issue.r0",
+      "time": "the step's own time allowed (12/40/400/400 min at C/U/D/R)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Build & QA Sessions acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.e2"
      ],
-     "code_only": false
+     "code_only": false,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Build & QA Sessions retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.r1",
@@ -594,17 +687,32 @@
      },
      "on_no_go": {
       "action": "rework",
-      "detail": "Rework in the same call; two failures in the stage escalate (Build failure rule)."
+      "detail": "Rework in the same call; two failures in the stage escalate (Build failure rule).",
+      "owner": "Build & QA Sessions",
+      "back_to": "issue.r1",
+      "time": "the step's own time allowed (10/25/120/300 min at C/U/D/R)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2). While a child ticket carries the build, this ticket waits Pending · Other ticket."
+      "detail": "One tier up (0184 §2). While a child ticket carries the build, this ticket waits Pending · Other ticket.",
+      "owner": "code escalates; the role one tier above Build & QA Sessions acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.r0"
      ],
      "code_only": false,
-     "condition": "only while the two tools are not built"
+     "condition": "only while the two tools are not built",
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Build & QA Sessions retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.r2",
@@ -647,17 +755,32 @@
      },
      "on_no_go": {
       "action": "rework",
-      "detail": "A failed smoke check rolls back and returns the ticket to Resolving with the reason (Release failure rule)."
+      "detail": "A failed smoke check rolls back and returns the ticket to Resolving with the reason (Release failure rule).",
+      "owner": "Release & QA Engineering Lead (code runs the step; the role is accountable)",
+      "back_to": "issue.r1",
+      "time": "the step's own time allowed (10/25/120/300 min at C/U/D/R)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Release & QA Engineering Lead acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.r1"
      ],
      "code_only": true,
-     "condition": "only while the two tools are not built"
+     "condition": "only while the two tools are not built",
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Release & QA Engineering Lead retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.r3",
@@ -703,17 +826,32 @@
      },
      "on_no_go": {
       "action": "rework",
-      "detail": "Restore from the backup; a major data change goes to the CIO; two failures escalate (Correct data failure rule)."
+      "detail": "Restore from the backup; a major data change goes to the CIO; two failures escalate (Correct data failure rule).",
+      "owner": "Chief Information Officer (code runs the step; the role is accountable)",
+      "back_to": "issue.r3",
+      "time": "the step's own time allowed (5/25/300/300 min at C/U/D/R)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Chief Information Officer acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.r0",
       "issue.r2"
      ],
-     "code_only": true
+     "code_only": true,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Chief Information Officer retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.v1",
@@ -755,16 +893,31 @@
      },
      "on_no_go": {
       "action": "rework",
-      "detail": "Back to Resolving with the gap named; 'couldn't check' is Escalated (Verify failure rule)."
+      "detail": "Back to Resolving with the gap named; 'couldn't check' is Escalated (Verify failure rule).",
+      "owner": "Operations & Reconciliation Manager (code runs the step; the role is accountable)",
+      "back_to": "issue.r1",
+      "time": "the step's own time allowed (3/10/45/180 min at C/U/D/R)"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Operations & Reconciliation Manager acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.r3"
      ],
-     "code_only": true
+     "code_only": true,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Operations & Reconciliation Manager retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     },
     {
      "id": "issue.v2",
@@ -806,16 +959,32 @@
      },
      "on_no_go": {
       "action": "escalate",
-      "detail": "A bounce escalates; no ticket reaches Resolved without a delivered reply (0184 §5)."
+      "detail": "A bounce escalates; no ticket reaches Resolved without a delivered reply (0184 §5).",
+      "owner": "the role one tier above Customer Support Specialists",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day"
      },
      "on_time_exceeded": {
       "action": "escalate",
-      "detail": "One tier up (0184 §2)"
+      "detail": "One tier up (0184 §2)",
+      "owner": "code escalates; the role one tier above Customer Support Specialists acts",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status: the next tier's role takes it (0183 §7); Tier 5 only by Decision Brief"
      },
      "depends_on": [
       "issue.v1"
      ],
-     "code_only": true
+     "code_only": true,
+     "on_couldnt_check": {
+      "action": "escalate",
+      "detail": "Couldn't check (the environment or a tool is down) is never a fail and never a pass: the check is tried once more, then the ticket is Escalated with the check named (0184 §3).",
+      "owner": "Customer Support Specialists retries; code escalates",
+      "time": "Escalated allowance (0184 §2): 30 min / 2 h / 1 day / 1 day",
+      "tier": "+1",
+      "route": "Escalated status with the check named; an alert from the environment escalates this ticket and opens no new one (0184 §3)"
+     }
     }
    ]
   }

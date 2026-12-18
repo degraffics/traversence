@@ -13,7 +13,9 @@ staging sees it, a release package that has any of:
 Each refusal states its reason and what fixes it; `problems()` returns them all so one send names every cause. Pure: no network, the
 mirror read only through `git log`. Test: tools/page-audit/test_package_gate.py.
 """
-import re, subprocess
+import os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import next_step  # noqa: E402
 from datetime import datetime, timezone
 
 SITE_DIRS = {'sync-app/': 'app/', 'sync-storage/': 'website/', 'sync-trvgo/': 'trvgo/'}
@@ -148,4 +150,5 @@ def runtime_reads(plan, contents):
 def problems(plan, names, note, mirror, tree_tests, log=sync_log, contents=None):
     """Every reason the door refuses this package: [] when it may go on. `names`: the zip's files except release.json, as site paths.
     `contents`: {site path: text} for the runtime-path lint (send.py passes the zip's code)."""
-    return out_of_scope(plan, names) + removals(plan) + missing_tests(plan, tree_tests) + evidence(plan) + runtime_reads(plan, contents) + stale_base(note, names, mirror, log)
+    found = out_of_scope(plan, names) + removals(plan) + missing_tests(plan, tree_tests) + evidence(plan) + runtime_reads(plan, contents) + stale_base(note, names, mirror, log)
+    return [next_step.add(f, 'package_gate') for f in found]   # no dead ends: every refusal says what resolves it

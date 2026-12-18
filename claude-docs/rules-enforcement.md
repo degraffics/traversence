@@ -4,7 +4,7 @@
 
 Each rule is enforced in one of three ways: **code** (a named check refuses the build), **cite** (the plan must fill a map field with the rule's quote), or **memory** (nothing checks it: a gap).
 
-52 rules: 16 enforced by code, 3 with a required citation (some both), 36 gaps.
+53 rules: 17 enforced by code, 3 with a required citation (some both), 36 gaps.
 
 ## Gaps, worst harm first
 
@@ -69,6 +69,7 @@ What failed on 2026-12-18 is first.
 | D0184-3-map | admin_section, public_page, endpoint | code: integration_map | map_check.py; send.py refuses a send with no map. |
 | D0184-3-signed-in | admin_section, public_page | code: signed_in_live | The blank Support page, releases #789 to #791. |
 | D0184-5 | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: playbook | playbook_check.py reads the playbooks; a session's own result is not read. |
+| NO-DEAD-END | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: dead_ends, next_lines | R26 extended from pages to process: every playbook No-go, time-exceeded and couldn't-check result, every action-catalogue failure and every gate-tool refusal names its next step, owner and time. |
 
 ## Every rule and its quote
 
@@ -126,3 +127,13 @@ What failed on 2026-12-18 is first.
 | D0184-3-map | decisions/0184-the-support-queue.md, §3 note 2026-12-18 | Planning's Go requires an integration map |
 | D0184-3-signed-in | decisions/0184-the-support-queue.md, §3 note 2026-12-18 | no gate ever loaded the page signed in on live is not acceptable |
 | D0184-5 | decisions/0184-the-support-queue.md, §5 | A result without evidence is never a Go. |
+| NO-DEAD-END | decisions/0184-the-support-queue.md, §5 note 2026-12-18 | no gos have steps included to resolve failed instances. no deadends! |
+
+## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)
+
+| Where | It was | Fixed |
+|---|---|---|
+| releases/support-queue-playbooks.json: on_no_go and on_time_exceeded | an action and a sentence, no owner and no time; no case for "couldn't check" | every step has owner, time, back_to / sub_class + ends_when / tier + route, and on_couldnt_check (playbook_check.dead_end) |
+| releases/support-queue-actions.json: On failure | a single string with no owner or time | the docs session's "failures" arrays (PR #2719); action_dead_ends refuses an action without them |
+| send.py: about 25 refusals | a reason, often no step that resolves it | refuse() adds "Next:" (next_step.py) |
+| package_gate, map_check, rules_check, playbook_check, layover, checkout refusals | a reason only, or a generic fix | each refusal ends "Next: <step>" (next_step.add) |
