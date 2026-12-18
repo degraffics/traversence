@@ -6,37 +6,42 @@
     "zip": "work-queue-new-710.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 03:03:10",
     "staged_at": "2026-12-18 03:03:11",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 03:07:50",
+    "live_at": "2026-12-18 03:07:50",
     "files": {
         "app/admin/control-console.php": {
             "sha": "325a2e14d4fc25c9cfe2185014a0c8030c008741670dc912f10321dc15bb00a1",
             "size": 390790,
-            "live_was": "0e54d55105709cc1968823d0bd1763067d0da55963c3701ac0d5bb07d389fc67"
+            "live_was": "0e54d55105709cc1968823d0bd1763067d0da55963c3701ac0d5bb07d389fc67",
+            "existed": true,
+            "old_sha": "0e54d55105709cc1968823d0bd1763067d0da55963c3701ac0d5bb07d389fc67"
         },
         "app/ui/faq/170-team/0030-how-do-i-see-new-work-in-the-work-queue.md": {
             "sha": "97bcc8d22c22437d1cac51b0b18ca3dc461014e886fd8d7e26e01f59c822204b",
             "size": 305,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/js/admin-control.js": {
             "sha": "aba93291c1789b0a26aaf7c2654fc05338bb6171b8a5f2e8f86f6ad31d937484",
             "size": 125807,
-            "live_was": "121de644a695170641cc181803b1c624caf5e749af4a6fc0e60d40311f216e55"
+            "live_was": "121de644a695170641cc181803b1c624caf5e749af4a6fc0e60d40311f216e55",
+            "existed": true,
+            "old_sha": "121de644a695170641cc181803b1c624caf5e749af4a6fc0e60d40311f216e55"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T03:03:12+00:00",
+        "where": "live",
+        "at": "2026-12-18T03:07:53+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,31 @@
             "at": "2026-12-18T03:03:12+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T03:03:13+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T03:07:50+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T03:07:50+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T03:07:50+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T03:07:53+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
