@@ -1,32 +1,68 @@
-// Support queue step 3 r2: the Founder's Direct upload page in a browser at 1280 and 390 (the HTML page.php writes), with the site's TvAsk/TvUpload
-// stood in for: the submit wakes only on ticket + why, asks once (TvAsk.gate), opens the zip chooser, the uploader gets ticket and reason in its ctx,
-// Undo asks first; no sideways scroll at 390, cards 3px from the edges, times in the viewer's zone is the site's TvTime (not run here).
-//   php tools/support-step3-tests/page.php <app> /tmp/p.html && node tools/support-step3-tests/page.mjs /tmp/p.html
+// Direct upload r3 (#2261): the page's states in a browser at 1280 and 390 (the HTML page.php writes), with the site's TvAsk / TvUpload and its two
+// endpoints stood in for: the buttons wake on the reason, the package asks once and posts act package, the sent card replaces the send cards, a
+// refusal stays on the card with its next step, manual files go to the uploader with the reason key and their reserved path; the two cards sit side
+// by side at 1280 and stack at 390; nothing scrolls sideways at 390, cards sit 3px from the edges, long text truncates to one line and opens on tap.
+//   php tools/support-step3-tests/page.php <app> /tmp/pg && node tools/support-step3-tests/page.mjs /tmp/pg
 import { createRequire } from 'module'; const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const file = process.argv[2]; let fails = 0, n = 0;
+const dir = process.argv[2]; let fails = 0, n = 0;
 const ok = (name, c, got) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + name + (!c && got !== undefined ? ' — ' + JSON.stringify(got).slice(0, 300) : '')); if (!c) fails++; };
 const b = await chromium.launch();
-for (const w of [1280, 390]) {
+const open = async (w, name, answer) => {
   const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage();
-  await p.addInitScript(() => { window.__calls = []; window.TvAsk = { gate: (el, m, o) => { window.__calls.push(['gate', m]); return true; }, busy() {}, say: (m) => window.__calls.push(['say', m]) };
+  await p.addInitScript(() => { window.__calls = []; window.__posts = [];
+    window.TvAsk = { gate: (el, m, o) => { window.__calls.push(['gate', m]); return true; }, busy() {}, say: (m, o) => window.__calls.push(['say', m, !!(o && o.bad)]) };
     window.TvUpload = { bind: (el, o) => { window.__bound = o; }, reloadHere() {} }; });
-  await p.goto('file://' + file);
-  const sub = p.locator('[data-du=submit]');
-  ok(w + ': the submit starts disabled', await sub.isDisabled());
-  await p.fill('#du-t', '2171'); ok(w + ': a ticket alone does not wake it', await sub.isDisabled());
-  await p.fill('#du-r', 'short'); ok(w + ': a too-short why does not wake it', await sub.isDisabled());
-  await p.fill('#du-r', 'The sync reverted a hand upload.'); ok(w + ': ticket + why wake it (no code asked)', !(await sub.isDisabled()));
-  await p.fill('#du-t', 'abc'); ok(w + ': a ticket that is not a number puts it back to sleep', await sub.isDisabled()); await p.fill('#du-t', '#2171');
-  let opened = false; await p.evaluate(() => { document.querySelector('[data-du-file]').addEventListener('click', () => { window.__opened = true; }); });
-  await sub.click(); opened = await p.evaluate(() => !!window.__opened);
-  const calls = await p.evaluate(() => window.__calls);
-  ok(w + ': it asks once through TvAsk.gate, then opens the zip chooser', calls.some(c => c[0] === 'gate' && /without staging/.test(c[1])) && opened, calls);
-  const ctx = await p.evaluate(() => window.__bound && window.__bound.ctx());
-  ok(w + ': the uploader gets target site_zip_direct and the ticket and reason', await p.evaluate(() => window.__bound.target) === 'site_zip_direct' && ctx.ticket === 2171 && ctx.reason === 'The sync reverted a hand upload.', ctx);
-  await p.locator('[data-du-undo]').click(); ok(w + ': Undo asks through TvAsk.gate first', (await p.evaluate(() => window.__calls)).filter(c => c[0] === 'gate').length === 2);
-  const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cards: [...document.querySelectorAll('.ak-card')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(innerWidth - r.right)]; }), ic: (() => { const r = document.querySelector('.du-ic').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })() }));
-  ok(w + ': no sideways scroll', m.sw <= w, m);
-  ok(w + ': the Undo icon is 30px round', m.ic[0] === 30 && m.ic[1] === 30, m.ic);
+  const fs = require('fs'); await p.route('http://t.test/**', r => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(dir + '/' + name + '.html', 'utf8') }));
+  await p.route('**/api/auth/session.php', r => r.fulfill({ contentType: 'application/json', body: '{"csrf_token":"t"}' }));
+  await p.route('**/api/direct-upload.php', async r => { const body = JSON.parse(r.request().postData()); await p.evaluate(x => window.__posts.push(x), body);
+    r.fulfill({ contentType: 'application/json', body: JSON.stringify(answer || { ok: true, data: { message: 'Next: the byte check runs within a minute, then the ticket is at Verifying. 3 files are live.' } }) }); });
+  await p.goto('http://t.test/' + name); return p;
+};
+for (const w of [1280, 390]) {
+  // READY
+  let p = await open(w, 'ready'); const pk = p.locator('[data-du=package]'), mn = p.locator('[data-du=manual]');
+  ok(w + ' ready: both buttons start asleep', await pk.isDisabled() && await mn.isDisabled());
+  ok(w + ' ready: before the reason, the lines say to choose it', /Next: choose the reason/.test(await p.locator('[data-du-pstatus]').innerText()));
+  await p.selectOption('#du-k', 'staging'); ok(w + ' ready: a reason alone does not wake them', await pk.isDisabled());
+  await p.fill('#du-r', 'Release #790 sits at "couldn\'t check".'); ok(w + ' ready: reason and sentence wake both', !(await pk.isDisabled()) && !(await mn.isDisabled()));
+  ok(w + ' ready: the package line reads as a next step', /^Next: put the package/.test(await p.locator('[data-du-pstatus]').innerText()));
+  const geo = await p.evaluate(() => { const c = [...document.querySelectorAll('.du-two > .ak-card')].map(e => e.getBoundingClientRect()); return { sameRow: Math.abs(c[0].top - c[1].top) < 2, stacked: c[1].top >= c[0].bottom - 1, sw: document.documentElement.scrollWidth, m: [...document.querySelectorAll('.ak-card')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(innerWidth - r.right)]; }) }; });
+  ok(w + ' ready: the send cards sit ' + (w >= 768 ? 'side by side' : 'stacked'), w >= 768 ? geo.sameRow : geo.stacked, geo);
+  ok(w + ' ready: no sideways scroll', geo.sw <= w, geo.sw);
+  ok(w + ' ready: every card carries tv-bleed, the site\'s 3px edge-to-edge rule below 768px (R17; the stylesheet is the site\'s)', await p.evaluate(() => [...document.querySelectorAll('.ak-card')].every(e => e.classList.contains('tv-bleed'))));
+  const fold = await p.evaluate(() => [...document.querySelectorAll('details')].map(d => [d.querySelector('h3').textContent, d.open]));
+  ok(w + ' ready: every fold starts closed when nothing fails', fold.every(f => !f[1]), fold);
+  const tr = await p.evaluate(() => { const e = document.querySelector('#du-log .du-tr'); e.closest('details').open = true; const h0 = e.getBoundingClientRect().height; e.click(); return [h0, e.getBoundingClientRect().height, getComputedStyle(e).textOverflow]; });
+  ok(w + ' ready: long history text is one line with … and opens on tap', tr[2] === 'clip' || tr[2] === 'ellipsis' ? tr[0] < 40 && tr[1] >= tr[0] : false, tr);
+  await pk.click(); await p.waitForTimeout(150);
+  const posts = await p.evaluate(() => window.__posts), calls = await p.evaluate(() => window.__calls);
+  ok(w + ' ready: the package asks once, then posts act package with the ticket, reason key and reason', calls.filter(c => c[0] === 'gate').length === 1 && posts.length === 1 && posts[0].act === 'package' && posts[0].ticket === 2305 && posts[0].reason_key === 'staging' && /sits at/.test(posts[0].reason), { calls, posts });
+  const sent = await p.evaluate(() => ({ send: getComputedStyle(document.getElementById('du-send')).display, sent: getComputedStyle(document.querySelector('[data-du-sent]')).display, line: document.querySelector('[data-du-sentline]').textContent }));
+  ok(w + ' ready: the sent card replaces the send cards, and says the next step, not "Success"', sent.send === 'none' && sent.sent === 'block' && /^Next: the byte check runs/.test(sent.line) && !/Success/.test(sent.line), sent);
+  // manual
+  p = await open(w, 'ready'); await p.selectOption('#du-k', 'restore'); await p.fill('#du-r', 'A known-good file must be put back.');
+  await p.evaluate(() => { document.querySelector('[data-du-file]').addEventListener('click', () => { window.__opened = true; }); });
+  await p.locator('[data-du=manual]').click();
+  ok(w + ' manual: it asks once, then opens the chooser', (await p.evaluate(() => window.__calls)).filter(c => c[0] === 'gate').length === 1 && await p.evaluate(() => !!window.__opened));
+  const cx = await p.evaluate(() => ({ t: window.__bound.target, z: window.__bound.ctx({ name: 'x.zip' }), l: window.__bound.ctx({ name: 'TaskCall.php' }), u: window.__bound.ctx({ name: 'Other.php' }) }));
+  ok(w + ' manual: the uploader gets target, ticket, reason key; a loose file gets its reserved path, an unknown one none', cx.t === 'site_zip_direct' && cx.l.ticket === 2305 && cx.l.reason_key === 'restore' && cx.l.path === 'app/lib/TaskCall.php' && cx.z.path === '' && cx.u.path === '', cx);
+  // a refusal stays on the card
+  p = await open(w, 'ready', { ok: false, error: { message: 'Not applied, nothing changed: app/lib/Releases.php is held by #2291. Ask the holder to return it.' } });
+  await p.selectOption('#du-k', 'staging'); await p.fill('#du-r', 'Staging has not answered since 15:20.'); await p.locator('[data-du=package]').click(); await p.waitForTimeout(150);
+  ok(w + ' ready: a refusal stays on the package card with its way forward and is said as bad, the send cards stay', /held by #2291/.test(await p.locator('[data-du-pstatus]').innerText()) && (await p.evaluate(() => window.__calls)).some(c => c[0] === 'say' && c[2]) && await p.locator('#du-send').isVisible());
+  // BLOCKED
+  p = await open(w, 'blocked');
+  const bl = await p.evaluate(() => ({ open: [...document.querySelectorAll('details')].map(d => [d.querySelector('h3').textContent, d.open]), sw: document.documentElement.scrollWidth, text: document.querySelector('details[open]').innerText }));
+  ok(w + ' blocked: "Before you send" and "Files" open by themselves, the history stays folded', bl.open.filter(x => x[1]).map(x => x[0]).join() === 'Before you send,Files' && !/Past planning|Done-when is set/.test(bl.text.split('Files')[0]), bl.open);
+  ok(w + ' blocked: no sideways scroll', bl.sw <= w, bl.sw);
+  await p.selectOption('#du-k', 'staging'); await p.fill('#du-r', 'Staging has not answered since 15:20.');
+  ok(w + ' blocked: the package stays asleep with the reason; manual can wake (its files are judged when chosen)', await p.locator('[data-du=package]').isDisabled() && !(await p.locator('[data-du=manual]').isDisabled()));
+  // NO TICKET
+  p = await open(w, 'none'); const nt = await p.evaluate(() => ({ rows: document.querySelectorAll('.du-row a[href*="?ticket="]').length, inputs: document.querySelectorAll('input,select').length, sw: document.documentElement.scrollWidth, line: document.querySelector('[data-tv-status]').textContent }));
+  ok(w + ' no ticket: the qualifying tickets are links, no field to type a number, no sideways scroll, next step said', nt.rows === 2 && nt.inputs === 0 && nt.sw <= w && /^Next: open the ticket/.test(nt.line), nt);
+  // NOT THE FOUNDER
+  p = await open(w, 'nf'); const nf = await p.evaluate(() => ({ dis: [...document.querySelectorAll('button')].every(x => x.disabled), titles: [...document.querySelectorAll('button')].every(x => /Only the Founder/.test(x.title)), sw: document.documentElement.scrollWidth }));
+  ok(w + ' other staff: every button is disabled with the reason as its title, no sideways scroll', nf.dis && nf.titles && nf.sw <= w, nf);
 }
 await b.close(); console.log(fails ? fails + ' of ' + n + ' FAILED' : 'all ' + n + ' passed'); process.exit(fails ? 1 : 0);
