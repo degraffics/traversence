@@ -1,0 +1,49 @@
+{
+    "id": 793,
+    "title": "Support queue: Diagnostic, Escalate, add task / task done and Mark Done, and the four fixes from the Senior CEO's check",
+    "why": "Support queue step 5, r4a (decisions/0184 §5; claude-docs/support-queue-actions.md; plan handoffs/support-step5-plan.md). The ticket page's buttons come alive where the engine would take them (greyed with the reason where not): Diagnostic runs the ADR check and the duplicate check by code, each its own thread line with its evidence, rerunnable; Escalate asks why in a TvAsk panel, raises the tier, sets Escalated and writes the route; the + adds a task in place, a task is ticked done with its evidence (asked in a TvAsk panel), and Mark Done moves Resolving to Verifying once every task is done. Verifying can't be done by whoever did the work. Fixes from the #791 check: addTaskAll skips merged and Closed tickets and says so per ticket; link 'wait on' and its link row are one transaction; unmerge and link record a reason on both tickets' threads (asked in a TvAsk panel / in place); the thread at 390 is folded and shows only its latest entry, at 1280 the latest 3, and Show all (n) appears only when entries are hidden; the status move panel closes with Esc and on an outside click (R24). Also: the page's empty status placeholders were turned into stray 'Success' notes by tv-ask.js and the move panel's failure path wrote to one of them; failures are now said with TvAsk.say.",
+    "proposals": "",
+    "zip": "support-step5-r4a.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "b29902219e50e8cee66339824061ae0c18ec234bbd18f4a7a5804e0097f241a2",
+            "size": 42386,
+            "live_was": "b9f7f2676ca6bcf155608fb459d15591b516c289806039c31ea34d1d5e966676"
+        },
+        "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md": {
+            "sha": "64e9124341f5e2b581c322535dc3ceb92944d2d29683bc6d0508c4fde3e8a4ea",
+            "size": 628,
+            "live_was": null
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "6ca40a348bdc56175c3e61f44e5eb5aeb539e0967e0e993782e38c0ee6a71b44",
+            "size": 59372,
+            "live_was": "e30008a77d5c517fb396671f1e8b8b3de0316c1c970544a37dbd25a74c0b008e"
+        },
+        "website/api/support.php": {
+            "sha": "f07e8b56afcc349b36124aaed1be6bc9aa83e2fcd82c1d089d535cce2fc9914b",
+            "size": 6611,
+            "live_was": "9a3116c5bbfd3afc28d2f92e3b63fda4d2000226acd7c8692b804d37467b131f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T17:24:20+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r4a.zip: 4 files."
+        }
+    ]
+}
