@@ -1,35 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2133-261217200301)",
-   "id": 2133,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2133-261217200301: done \u00b7 /admin/config/identity shows \"Employer Identification Number (EIN)\" at 1280 and 390, and identity-cards-test passes 8/8 on the live mirror. (cost $0.10) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50145333271",
-    "role": "PM task call"
-   },
-   "n": 18148,
-   "at": "2026-12-17T20:12:28Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gZikdzkyPxQVyvXt4)",
-   "id": 2067,
-   "release": "wq2067-r6b.zip",
-   "n": 18149,
-   "at": "2026-12-17T20:12:43Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gZikdzkyPxQVyvXt4)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r6b decisions (cited): (1) the Plan gate's verifier-read rule sits beside doneWhenJob (#1126 r6) and the terms lock (0183 \u00a72): readable = a page with its words, a committed test, a scheduled job by its key (jobWait, #1126 r5), or a live-read read (verifier_read.py's report/expected; live-read.yml rows); collapsed detail and <placeholder> pages refused; an event clause accepted and recorded as its watched condition at Confirmation. Stated assumption: a repo file alone (e.g. releases/pm-locks.json) is not a read; write it as a test. (2) the not-observable wait reuses #678's verifyevent and #2061's Watched condition record; it ends on 'Watch ended (#2061)', a new byte check, or onEvent (R38). (3) an answer asking 're-take verify' starts the verify via TaskCall::retakeVerify, after the answer call ends (afterAnswer); a verify already running counts as the re-take. Release wq2067-r6b.zip, PR #2570 merged (16230135).",
-    "role": "Builder"
-   },
-   "n": 18150,
-   "at": "2026-12-17T20:12:46Z"
-  },
-  {
    "session": "Project Manager (pm-run 50146656587, plan 000)",
    "id": 731,
    "record": {
@@ -9407,7 +9378,18 @@
    },
    "n": 19027,
    "at": "2026-12-18T02:12:24Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50207311359, plan 000)",
+   "id": 1214,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50207311359 plans its scope and Done when (with #1214); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 19028,
+   "at": "2026-12-18T02:12:54Z"
   }
  ],
- "last_n": 19027
+ "last_n": 19028
 }
