@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50293172913)",
-   "id": 1241,
-   "record": {
-    "kind": "question",
-    "body": "PM review route (#2061): this ticket is a review's record, not a build: its Tier 4 review records the verdicts (the executive over its lane, with the Prior Ruling Check), never a builder (#637, run 49969130394).",
-    "role": "Project Manager"
-   },
-   "n": 20183,
-   "at": "2026-12-18T12:16:01Z"
-  },
-  {
    "session": "Project Manager (pm-run 50293172913, plan 000)",
    "id": 102,
    "record": {
@@ -4392,7 +4381,24 @@
    },
    "n": 20582,
    "at": "2026-12-18T22:59:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "new": {
+    "gauge": "area:support",
+    "what": "Site down: admin, login, search and health return 500 (a .env line with no name)",
+    "why": "Live harm 23:17 UTC: /admin/, /admin/login.php, /api/search.php and /api/health.php return 500 with 0 bytes; / and /faq.php return 200. No code changed after the 22:46 sync, so the probable cause is the .env edit at ~23:09 (the Admin key line I sent Jason to make). Mechanism, tested: Database::loadEnv() (sync-app/lib/Database.php) runs putenv('<name>=<value>') for each line; a line whose name is e",
+    "source": "sync-app/lib/Database.php loadEnv; probes 23:17-23:25 UTC",
+    "goal": "",
+    "level": "critical",
+    "done_when": "Every probed page answers again (admin 200/302, health 401/503, search 200); loadEnv skips a line with an empty or invalid name and logs it instead of failing, with a test; the Service register's key entry stays the only writer of .env secrets.",
+    "type": "issue",
+    "words": "Live harm 23:17 UTC: /admin/, /admin/login.php, /api/search.php and /api/health.php return 500 with 0 bytes; / and /faq.php return 200. No code changed after the 22:46 sync, so the probable cause is the .env edit at ~23:09 (the Admin key line I sent Jason to make). Mechanism, tested: Database::loadEnv() (sync-app/lib/Database.php) runs putenv('<name>=<value>') for each line; a line whose name is empty (starts with '=') makes PHP 8 throw 'ValueError: putenv(): Argument #1 must have a valid syntax', a fatal on every page that loads .env (health.php calls readEnv first). A hyphenated or spaced name doesn't fail. Not yet confirmed against the live file.",
+    "refs": []
+   },
+   "n": 20583,
+   "at": "2026-12-18T23:19:30Z"
   }
  ],
- "last_n": 20582
+ "last_n": 20583
 }
