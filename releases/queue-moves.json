@@ -1,91 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2035,
-   "record": {
-    "kind": "incident",
-    "body": "R6: the session manager watches the others; the CEO session's mandate covered the PM. Who: the CEO session_01CXLi5mM77PWuhiT35XmXdo, from its takeover at 22:18 UTC on 2026-12-17 until ~01:35 UTC on 2026-12-18 (about 3 h 15 min), when it first read the PM's runs. Not watched: the PM's plan slot and its Confirm backlog. Evidence: the plan slot went to #1193 eight runs in a row (23:39, 00:13, 00:24, 00:30, 00:43, 00:55, 01:00, 01:28), each 'not planned' on an unanswered Tier 4 question (move 18733), about $0.10 each. #2172 (Critical) was opened at 01:22, lost its Critical level at intake, and sat unplanned until 01:49. The Confirm backlog had no verify: #2090 waited from its usage stop at 21:23 until 02:33, with 71 tickets at Confirmation, 70 of them late. Delivery took P3 work (#696, #699, #701, #709, #710, #4) throughout. Action: Jason flagged it (relayed by the senior CEO, 02:53). #1193 was answered (move 18977), #2172 was planned and fixed (#2090 Done 02:33), and an alarm that fails when nobody watches goes through intake. The CEO watches the PM again and reports its state in each check-in.",
-    "role": "CEO",
-    "etype": "session-rule",
-    "eby": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)"
-   },
-   "n": 19148,
-   "at": "2026-12-18T02:53:50Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once",
-    "why": "Jason (relayed 02:53 UTC): 'the session ceo stopped monitoring the PM, so that is an incident as well.' The PM's plan slot went to #1193 for 8 runs (23:39-01:28), and Critical #2172 sat unplanned with its level dropped; nobody noticed for about 3 h.",
-    "source": "Jason via the senior CEO, 2026-12-18 ~02:53 UTC; incident on #2035",
-    "goal": "Live harm: when nobody watches the PM, Critical work and the Confirm backlog stall unseen (#2172, #2090 on 2026-12-17/18)",
-    "goal_words": "Live harm: when nobody watches the PM, Critical work and the Confirm backlog stall unseen (#2172, #2090 on 2026-12-17/18)",
-    "level": "urgent",
-    "type": "issue",
-    "words": "ADR check: already set. R6 (the session manager watches the others), blueprint Step 12 (escalation starts on 'a ticket past its expected time'; Critical within 30 min), R38 (events, not timers). This makes the watch a code check so it doesn't depend on a session. Suggested Done when: a named test where (a) a Critical ticket at Planning or Building with no plan past its expected time, and (b) the same ticket taking the PM's plan slot in 3+ consecutive runs with no plan written, each open one ticket (guarded, one per cause) owned by the CEO lane on the event that crosses the line; plus a check that a Critical level set at intake survives (#2172's was dropped to 4).",
-    "refs": []
-   },
-   "n": 19149,
-   "at": "2026-12-18T02:53:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50212854276)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50212854276 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19150,
-   "at": "2026-12-18T02:54:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50212854276)",
-   "id": 737,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php::resume,reworkSweep held by session_01CXLi5mM77PWuhiT35XmXdo: its release lost-verify-2172-2.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 19151,
-   "at": "2026-12-18T02:54:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50212854276)",
-   "id": 1207,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php::resume,reworkSweep held by session_01CXLi5mM77PWuhiT35XmXdo: its release lost-verify-2172-2.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 19152,
-   "at": "2026-12-18T02:54:25Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50212854276)",
-   "id": 1047,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php::resume,reworkSweep held by session_01CXLi5mM77PWuhiT35XmXdo: its release lost-verify-2172-2.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 19153,
-   "at": "2026-12-18T02:54:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50212854276)",
-   "id": 1070,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php::resume,reworkSweep held by session_01CXLi5mM77PWuhiT35XmXdo: its release lost-verify-2172-2.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 19154,
-   "at": "2026-12-18T02:54:28Z"
-  },
-  {
    "session": "Project Manager (pm-run 50212854276, plan 000)",
    "id": 1323,
    "record": {
@@ -7152,7 +7067,18 @@
    },
    "n": 19823,
    "at": "2026-12-18T08:53:43Z"
+  },
+  {
+   "session": "PM task call (1381-261218084511)",
+   "id": 1381,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read for Lead scores alarm",
+    "role": "PM task call"
+   },
+   "n": 19824,
+   "at": "2026-12-18T08:54:53Z"
   }
  ],
- "last_n": 19821
+ "last_n": 19824
 }
