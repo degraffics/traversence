@@ -1,10 +1,69 @@
 {
  "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
  "release": "r5f3",
- "finding": "Confirmed by live-read run 50379697983: /admin/dashboard/support/13 (TRV-20261218-00013) at 1280 is 1772px wide in a 1280 window (sideways scroll); at 390 it fits (390 in 390). Computed font size: body 16px, ticket number 16px at both widths (the 'font size couldn't be checked' item is answered). Cause: in sync-app/admin/support-ticket-console.php the Resolution tasks table (table.g) sets white-space:nowrap on td.ag (line ~59, min-width 8.5rem) and SupportRun::agentLine() returns 'Done · <evidence>' for a Done task, a long sentence, so the Agent column cannot wrap and pushes thead, tr and the table to 1772px (th.ag right 1658, th right 1727, table.g right 1772). Evidence text grew by 59 characters with r5g/r5f (6401 to 6460 chars). The 390 layout (grid rows) is unaffected.",
- "path": [{"kind": "file", "name": "app/admin/support-ticket-console.php"}],
- "change": ".st table.g td.ag{white-space:nowrap;min-width:8.5rem} becomes .st table.g td.ag{min-width:8.5rem;max-width:28rem;white-space:normal;overflow-wrap:anywhere}, and .st table.g{width:100%;border-collapse:collapse} gains table-layout:auto kept with the wrapped cell; the stt and ts columns stay nowrap. No markup, data or library change; extends the existing rule in place.",
- "done_when": "/admin/dashboard/support/13 at 1280 shows no sideways scroll (scroll width equals window width) and at 390 none; body and ticket-number font size 16px at both; the Agent cell's full evidence text is still on the page.",
- "pages": ["/admin/dashboard/support/13"],
- "verify": "support-live-read.yml dispatched with the new zip's name; the line 'page N wide in M' per width (live-read.mjs, r5f2)."
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/support-ticket-console.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/admin/support-ticket-console.php"
+ ],
+ "new": [],
+ "gaps": [
+  {
+   "name": "Shortcuts float narrows the ticket page at 390",
+   "what": "ui/admin-hub.php sets .ab{float:right}; on the ticket page the Shortcuts details floats beside the flex .st-t, which shrinks to 224px (57%) of 390 (live-read run 50383389727, layout read).",
+   "suggest": "Clear the float on .st-t below 768px (R17 edge to edge); a Suggest a change to the shell so every admin page clears it is left to the Project Manager."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the page's width",
+   "expected": "no sideways scroll (page width equals window width); the Agent column wraps",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket page's main column",
+   "expected": "at least 95% of the screen width, nothing beside it, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket number and the subject",
+   "expected": "shown in full, the subject wrapping, no ellipsis",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "roles": []
 }

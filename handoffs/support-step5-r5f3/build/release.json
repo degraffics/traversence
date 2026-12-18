@@ -1,0 +1,30 @@
+{
+ "title": "Support queue: the ticket page fills the phone's width, shows its number and subject in full, and fits at 1280",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "why": "Support step 5, r5f3 (#2263; the Senior CEO, Jason's phone screenshot, move 20516, and the 1280 regression, live-read run 50379697983). At 390 the ticket page ran as two columns: the floated Shortcuts (.ab{float:right}) narrowed .st-t to 224px (57%); the number and subject were cut with an ellipsis. At 1280 the Resolution tasks table was 1772px wide: the Agent column was nowrap around a Done task's evidence. The page's CSS now clears the float below 768px, wraps the Agent cell, the subject and the number. Layout checks (no sideways scroll; at 390 main column at least 95%, nothing beside it, number and subject not cut) are in live-read-dw.mjs so Verify fails on them.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/admin/support-ticket-console.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5f3.php"
+ ],
+ "evidence": "r5f3.php checks the four rules in the built file; the live layout is the verifier's read.",
+ "changes": [
+  {
+   "what": "The ticket page fills the screen at 390 with the full number and a wrapping subject; no sideways scroll at 1280",
+   "where": "/admin/dashboard/support/2"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "shows": "Resolution tasks",
+   "what": "the ticket page draws; the layout checks (scroll, 95% column, nothing beside, number and subject uncut) run with it"
+  }
+ ],
+ "done_when_live": "support-live-read for this zip: /admin/dashboard/support/2 at 1280 and 390 are Go including the layout checks.",
+ "map": "handoffs/2263-r5f3-map.json"
+}
