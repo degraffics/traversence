@@ -1,226 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50123196891, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50123196891 plan 000 (#2067): done \u00b7 0 planned, 1 asked \u00b7 cost $0.15",
-    "role": ""
-   },
-   "n": 17516,
-   "at": "2026-12-17T18:15:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50123196891)",
-   "id": 2110,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended question with no release, so pm-run 50123196891 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 17517,
-   "at": "2026-12-17T18:16:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50123196891)",
-   "id": 2110,
-   "stage": "building",
-   "n": 17518,
-   "at": "2026-12-17T18:16:12Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50123196891)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50123196891 delivers it now, group \"team-roles\", P2, team: builder, tier4, verifier (Tier 4: COO); with #2110. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17519,
-   "at": "2026-12-17T18:16:14Z"
-  },
-  {
-   "session": "PM task call (2090-261217181505)",
-   "id": 2090,
-   "record": {
-    "kind": "start",
-    "body": "COO answering overdue-verify escalation (#32525)",
-    "role": "PM task call"
-   },
-   "n": 17520,
-   "at": "2026-12-17T18:16:17Z"
-  },
-  {
-   "session": "PM task call (8-261217181514)",
-   "id": 8,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call for #32533",
-    "role": "PM task call"
-   },
-   "n": 17521,
-   "at": "2026-12-17T18:16:22Z"
-  },
-  {
-   "session": "PM task call (82-261217181522)",
-   "id": 82,
-   "record": {
-    "kind": "start",
-    "body": "answering #32505",
-    "role": "PM task call"
-   },
-   "n": 17522,
-   "at": "2026-12-17T18:16:25Z"
-  },
-  {
-   "session": "PM task call (1033-261217181511)",
-   "id": 1033,
-   "record": {
-    "kind": "start",
-    "body": "COO answering overdue escalation #32530",
-    "role": "PM task call"
-   },
-   "n": 17523,
-   "at": "2026-12-17T18:16:28Z"
-  },
-  {
-   "session": "PM task call (2090-261217181505)",
-   "id": 2090,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: re-take verify, don't replan or split. Already set: #2090's build is live (release #692/#695/#702, byte-checked; handoffs/2090-report/handoff.md 'How it ended'); report-test, report-numbers-test, report-founder-late-2090 and test_queue_report.py pass; Done when (1) is read on live (live-read dw-admin-config-control-1280). The only gap is evidence for (2)-(4): the Report body loads lazily so the page read lacks it, and queue.py report gets 403 from a session. The event it waits on: a .github/workflows/live-read.yml run with read=report (curls /api/report.php?format=text with the audit token, prints between REPORT BEGIN/END, no browser; workflow line 47-60), whose text is compared with queue.py report and the live records the same minute. The Project Manager dispatches that run, then re-takes verify against its artifact, not the page read. No new rule or money involved (R29 n/a); the R5 link is set by Jason 2026-12-10, #628 move 1990 (3). Nothing for Tier 5.",
-    "role": "PM task call"
-   },
-   "n": 17524,
-   "at": "2026-12-17T18:16:31Z"
-  },
-  {
-   "session": "PM task call (2090-261217181505)",
-   "id": 2090,
-   "record": {
-    "kind": "end",
-    "body": "answered: re-take verify via live-read read=report",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17525,
-   "at": "2026-12-17T18:16:33Z"
-  },
-  {
-   "session": "PM task call (8-261217181514)",
-   "id": 8,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set, the replan stands (moves 16488, 16940 answer; scoring 16680): no split, rescope or close. ADR check: no decision names FixFollow; R5 link already set (Jason 2026-12-10, #628 move 1990 (3)); overdue handling is decisions/0183 \u00a77 and Jason's rulings on #2035 (moves 14102, 14104). State re-read now: code is live (traverse-3way-sync/sync-app/lib/FixFollow.php) but tools/fixfollow-tests/ and its FAQ file under app/ui/faq/ are still absent from this repo, and no Builder has taken it since 14:03 UTC. Route: the PM hands #8 to a Builder (the Builder lane) to add tools/fixfollow-tests/test_fixfollow.py and the FAQ entry in one release (R16, R7), citing the batch draft research/ai-results/site-draft-8-r3/draft-8.md; then Confirm waits on the event: the next Live event with an open request row (a watched condition), where Requests clear by themselves is re-read live. A call cannot lane or take it (R0), so the PM must do the take. Nothing here touches money (R29).",
-    "role": "PM task call"
-   },
-   "n": 17526,
-   "at": "2026-12-17T18:16:34Z"
-  },
-  {
-   "session": "PM task call (8-261217181514)",
-   "id": 8,
-   "record": {
-    "kind": "result",
-    "body": "answered: Builder to add missing test and FAQ; Confirm waits on next Live with an open request",
-    "role": "PM task call"
-   },
-   "n": 17527,
-   "at": "2026-12-17T18:16:37Z"
-  },
-  {
-   "session": "PM task call (8-261217181514)",
-   "id": 8,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.15
-   },
-   "n": 17528,
-   "at": "2026-12-17T18:16:38Z"
-  },
-  {
-   "session": "PM task call (1033-261217181511)",
-   "id": 1033,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: not Tier 5, no replan. Already set: Jason's ruling of 2026-12-10, #628 move 1990 (3) (agents process any ticket under their role; R5 link in the goal, help plan G18); the goal/Done when are the ticket's own (R3); paragraph stays within decisions/0180 \u00a78's note. Finding: batch fast-1033-261211013427's build is already in the live mirror (traverse-3way-sync/sync-app/lib/TaskCall.php lines ~1200 and ~1946, '#1033 help plan G34', the 'earlier|' line in designAsk). So nothing to re-take or re-build: the PM re-runs the verify on that live code and confirms on evidence; the one thing it waits on is the Done when check (re-reviews on #201 and #837 settle within one more round), a watched condition on their next re-review.",
-    "role": "PM task call"
-   },
-   "n": 17529,
-   "at": "2026-12-17T18:16:42Z"
-  },
-  {
-   "session": "PM task call (82-261217181522)",
-   "id": 82,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 1 answer: split, once, not another delivery of the same words. ADR check: decisions/0145 \u00a73 and research/launch-plan-jan1-2026-11-26.md \u00a74 C.2 set the repair; the code part is met (SIGN_IN selector in paths.mjs, staffIn in check-kit.mjs, staff-in.mjs 4 of 4). Evidence read: site-audit/results/paths-history.json, run 2026-12-17T10:06Z (actions run 50018462220): sign-in/member passed, sign-out passed, claim/member passed, sign-up/guest FAILED (it was skipped 12-16), no staff row at all (the staff paths in paths.mjs ~l.429-432 are run: null, so no staff sign-in is recorded). So two separate gaps remain, neither is in #82's three files: (1) guest sign-up fails in a real run: child ticket, scope paths.mjs sign-up runner, Done when: sign-up/guest passes in paths-history.json; (2) a staff sign-in row in the run record on every run: child ticket, scope paths.mjs/site-checks.yml, Done when: a staff-* row with status passed in paths-history.json. #82 then closes on the code (its tests) and Joining leaves 'Not measured' in research/launch-plan-jan1-2026-11-26.md line 80 when (1) and (2) are passed in a run record. R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Nothing new set; no tier 5.",
-    "role": "PM task call"
-   },
-   "n": 17530,
-   "at": "2026-12-17T18:16:44Z"
-  },
-  {
-   "session": "PM task call (82-261217181522)",
-   "id": 82,
-   "record": {
-    "kind": "result",
-    "body": "answered by split; read-only",
-    "role": "PM task call"
-   },
-   "n": 17531,
-   "at": "2026-12-17T18:16:46Z"
-  },
-  {
-   "session": "PM task call (82-261217181522)",
-   "id": 82,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17532,
-   "at": "2026-12-17T18:16:48Z"
-  },
-  {
-   "session": "PM task call (1033-261217181511)",
-   "id": 1033,
-   "record": {
-    "kind": "result",
-    "body": "Answer recorded; no file changed; G34 code present in live mirror.",
-    "role": "PM task call"
-   },
-   "n": 17533,
-   "at": "2026-12-17T18:16:51Z"
-  },
-  {
-   "session": "Builder (pm-run 50123196891, group 000)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035) step: route: session, because the Done when is live/staging data, not code: making each standby role active is the Team page's switch (TeamRoster::setStatus, a live-site action), and 'Passed' under Test ticket exists only after a person presses Run a test ticket on the staging copy for each role (TeamVet::run is staging-only, and roles with no runner step or advocates can't be tested). No file change in app/admin/tools.php, TeamVet.php or TeamRunner.php produces it; the active/failed/why count is recorded by whoever runs them.",
-    "role": "project-manager"
-   },
-   "n": 17534,
-   "at": "2026-12-17T18:16:54Z"
-  },
-  {
-   "session": "PM task call (1033-261217181511)",
-   "id": 1033,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17535,
-   "at": "2026-12-17T18:16:57Z"
-  },
-  {
    "session": "Builder (pm-run 50123196891, group 000)",
    "id": 2110,
    "record": {
@@ -14127,7 +13907,18 @@
    },
    "n": 18838,
    "at": "2026-12-18T00:15:34Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50189988082)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50189988082 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50189988082",
+    "role": ""
+   },
+   "n": 18839,
+   "at": "2026-12-18T00:16:59Z"
   }
  ],
- "last_n": 18838
+ "last_n": 18839
 }
