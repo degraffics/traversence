@@ -1,6 +1,6 @@
 # Decision register
 
-Decision 0145 §1a. Generated on 2026-12-17 19:01 UTC from `decisions/` and the live mirror (`18b28b0`). Don't edit by hand:
+Decision 0145 §1a. Generated on 2026-12-18 07:16 UTC from `decisions/` and the live mirror (`6070bb0`). Don't edit by hand:
 edit the decision, and this follows. "Missing files" are files a decision names that the site no longer has: the
 decision may be stale, or the file moved.
 
