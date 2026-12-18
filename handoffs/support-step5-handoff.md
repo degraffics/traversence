@@ -51,3 +51,10 @@ The list and header work, the escaping and the wireframe match were confirmed ri
 - Shell tip: a Bash command containing long inline Python edits was once refused by the rm-safety check; write the script with Write and run it.
 - Message the Senior CEO with `mcp__claude-code-remote__send_message` (session_01CXLi5kA6JpMyJQpuzZMb8K); SendMessage gives 401.
 - Next: r4a (plan Done-when r4a: Diagnostic, Escalate with reason via TvAsk.gate, add task / task done, Mark Done into Verifying; buttons are currently greyed "Comes in the next release"), then r4b, r5. `"more"` in each release.json.
+
+## Senior CEO's items for r4a's zip (received 2026-12-18 ~17:05 UTC, #791 independent check = Go), each with a test
+1. Test that the Status move popover/panel closes with Esc and with an outside click (R24), as the filter popovers do (#790 check couldn't confirm it).
+2. Thread at 390 is folded per v3 and shows only the latest entry; desktop shows the latest 3; the "Show all (n)" link appears only when entries are actually hidden (today 390 shows all 12 under "Show all (12)").
+3. `SupportQueue::addTaskAll`: skip merged and Closed tickets and say so per ticket in the result, instead of throwing on merged and silently adding to Closed (guard in the library; the API takes any ids). Update the "none written if one fails" test accordingly (unknown id still fails all).
+4. Link 'wait': `apply()` and the link insert must be one transaction (a failed insert must not leave the ticket Pending with no link). `apply()` owns its own transaction, so this needs an inner-transaction-aware path.
+5. Unmerge and link record a reason (0184 §4: who, what, why): unmerge takes a required reason; link takes a reason; both write it on the thread; the page asks for it in place (no dialogs).
