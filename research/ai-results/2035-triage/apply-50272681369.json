@@ -1,0 +1,48 @@
+{
+ "key": "triage-2035-50272681369",
+ "ticket": 2035,
+ "review_move": 19970,
+ "groups": [
+  {
+   "anchor": 1061,
+   "replaces": [
+    2234
+   ]
+  },
+  {
+   "anchor": 2164,
+   "replaces": [
+    2231,
+    2232,
+    2233
+   ]
+  }
+ ],
+ "done": [],
+ "retire": [],
+ "keep": [
+  2235
+ ],
+ "notes": [
+  {
+   "id": 2231,
+   "note": "PM triage (#2035): Merge into #2164: Same work as #2164: the W0 Indexer last checked in 11 h ago; the pre-flight line is a state on that alarm ticket, not a new ticket. · spot-checked by the COO: agreed (W0 Indexer not checking in is exactly the alarm on #2164; the pre-flight line is a symptom, so merging is right.) · Undo: queue.py undo-review 2035 triage-2035-50272681369"
+  },
+  {
+   "id": 2232,
+   "note": "PM triage (#2035): Merge into #2164: Same cause as #2164 (W0 Indexer down): the pre-flight line reads red because W0 is not checking in; one ticket tracks it (decisions/0163 §10). · spot-checked by the COO: agreed (Pre-flight W0 line is a state of the W0 Indexer alarm tracked on #2164; a second ticket for the same red line adds no w…) · Undo: queue.py undo-review 2035 triage-2035-50272681369"
+  },
+  {
+   "id": 2233,
+   "note": "PM triage (#2035): Merge into #2164: Route of W0 is red only because the W0 Indexer worker is absent: same cause as #2164. · spot-checked by the CTO: agreed (The W0 route reads red only because the W0 Indexer is absent; fixing the worker on #2164 clears it. No separate route f…) · Undo: queue.py undo-review 2035 triage-2035-50272681369"
+  },
+  {
+   "id": 2234,
+   "note": "PM triage (#2035): Merge into #1061: Anthropic at its cap until January 1 is the cause already on #1061 (Alarm: Anthropic stays down, in Confirmation); R36 sets the AI cap. · spot-checked by the COO: agreed (Anthropic down/at cap is the cause #1061 already tracks (Claude alarm, usage-limit refusals handled in release #765); p…) · Undo: queue.py undo-review 2035 triage-2035-50272681369"
+  },
+  {
+   "id": 2235,
+   "note": "PM triage (#2035): Do: Pre-flight run stopped at 153 of 196 and the alarm flaps 3 times a day; a separate stop from #1673's time-limit, so keep it to find the cause (decisions/0163 §10). · group: pre-flight · P3 · scope: ok · Done when: missing: name the live read: /admin/config/preflight shows a completed run and alarm stage:preflight is not raised for a day · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50272681369"
+  }
+ ]
+}

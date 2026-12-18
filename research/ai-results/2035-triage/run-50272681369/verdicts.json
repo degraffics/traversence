@@ -1,0 +1,41 @@
+{
+ "tickets": [
+  {
+   "id": 2232,
+   "verdict": "merge",
+   "into": 2164,
+   "why": "Same cause as #2164 (W0 Indexer down): the pre-flight line reads red because W0 is not checking in; one ticket tracks it (decisions/0163 §10)."
+  },
+  {
+   "id": 2231,
+   "verdict": "merge",
+   "into": 2164,
+   "why": "Same work as #2164: the W0 Indexer last checked in 11 h ago; the pre-flight line is a state on that alarm ticket, not a new ticket."
+  },
+  {
+   "id": 2233,
+   "verdict": "merge",
+   "into": 2164,
+   "why": "Route of W0 is red only because the W0 Indexer worker is absent: same cause as #2164."
+  },
+  {
+   "id": 2234,
+   "verdict": "merge",
+   "into": 1061,
+   "why": "Anthropic at its cap until January 1 is the cause already on #1061 (Alarm: Anthropic stays down, in Confirmation); R36 sets the AI cap."
+  },
+  {
+   "id": 2235,
+   "verdict": "do",
+   "why": "Pre-flight run stopped at 153 of 196 and the alarm flaps 3 times a day; a separate stop from #1673's time-limit, so keep it to find the cause (decisions/0163 §10).",
+   "group": "pre-flight",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name the live read: /admin/config/preflight shows a completed run and alarm stage:preflight is not raised for a day",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
