@@ -1,69 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
-   "id": 2033,
-   "release": "batch-limit-2033-r3.zip",
-   "n": 18502,
-   "at": "2026-12-17T22:19:56Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2125,
-   "record": {
-    "kind": "incident",
-    "body": "R3a/0183 stage order: who and why #2125 shipped before stage A closed (hand-off ceo-2026-12-17-night item 4). Who: PM delivery pm-run 50134400417 delivered #2125 at 19:11 (move 17788, group 'blueprint', with #2126) while #2067 (stage A) was open. Its builder (pm-run 50134400417 group 000) built it and sent blueprint-b-catcher-2125.zip (move 17830). It went live as release #713 at 19:30. Why: the PM's own Tier 2 answers at 18:41 and 18:46 (task calls 2125-261217184038 and 2125-261217184500) said to hold #2125 until #2067 is Done. That hold was a note, not a queue hold, and PM delivery doesn't check decisions/0183's stage order, so the next delivery run took the ticket. The 18:39 builder refused on that rule; the 19:11 builder didn't. The fix belongs to stage A (#2067): PM delivery and the builder refuse a later blueprint stage while an earlier one is open, with a named test. What stays: release #713 is live and byte-checked, and nothing is rolled back (R3, no drops). #2125 stays at confirmation until #2067 closes.",
-    "role": "CEO/PM",
-    "etype": "wrong-stage",
-    "eby": "PM delivery (pm-run 50134400417)"
-   },
-   "n": 18503,
-   "at": "2026-12-17T22:20:00Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r6e (after r6d, stage A machinery): PM delivery and the builder's start refuse a ticket from a later blueprint stage (#2125 B, #2126 C, #2127 D) while an earlier stage's ticket is open (decisions/0183 note of 2026-12-17; claude-docs/ticket-blueprint.md). The PM's 'hold until #2067 closes' answer becomes a queue hold, never just a note (as with #2102). Cause: #2125 was delivered at 19:11 against the PM's own 18:46 answer (incident move 18503). Done when: a named test where delivering #2126 is refused while #2125 is open, and passes once #2125 is Done.",
-    "role": "CEO/PM"
-   },
-   "n": 18504,
-   "at": "2026-12-17T22:20:07Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2126,
-   "hold": "Stage order (decisions/0183 note 2026-12-17): held until the earlier blueprint stages are Done (A #2067, then B #2125). This is a hold, not a note, so PM delivery can't take it early as it took #2125 (move 18503). Unhold when the stage before it closes.",
-   "n": 18505,
-   "at": "2026-12-17T22:20:13Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2127,
-   "hold": "Stage order (decisions/0183 note 2026-12-17): held until the earlier blueprint stages are Done (A #2067, then B #2125). This is a hold, not a note, so PM delivery can't take it early as it took #2125 (move 18503). Unhold when the stage before it closes.",
-   "n": 18506,
-   "at": "2026-12-17T22:20:15Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2033,
-   "expedite": "Jason, 2026-12-17 ~22:19 UTC, relayed by the senior CEO session_01CXLi5i9BvotZMgLbweXvpN: plan weekly usage at 64% and runs out before Tuesday's reset; #2033 r3 first, ahead of the other machinery",
-   "n": 18507,
-   "at": "2026-12-17T22:20:39Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's direction (relayed by the senior CEO, 22:19 UTC): the plan's weekly usage is at 64% and will run out tomorrow afternoon, before Tuesday's reset. #2033 r3 (the Batch feeder) is the first release, ahead of #2067 r6d/r6e. Until it's live, routing is by hand: triage, planning, verify briefs and review/answer calls go through tools/batch/batch.py with the ticket named; sessions are for builds and live reads only; builders run on the cheapest model that does the work.",
-    "role": "CEO/PM"
-   },
-   "n": 18508,
-   "at": "2026-12-17T22:20:41Z"
-  },
-  {
    "session": "PM task call (2144-261217221736)",
    "id": 2144,
    "record": {
@@ -8963,7 +8900,18 @@
    },
    "n": 19334,
    "at": "2026-12-18T04:19:29Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50223702435)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM triage run 50223702435 (the deciding PM, Part 1): 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50223702435/ on main; applied as triage-2035-50223702435. Undo: queue.py undo-review 2035 triage-2035-50223702435",
+    "role": ""
+   },
+   "n": 19335,
+   "at": "2026-12-18T04:22:30Z"
   }
  ],
- "last_n": 19333
+ "last_n": 19335
 }
