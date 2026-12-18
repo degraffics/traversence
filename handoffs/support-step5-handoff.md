@@ -79,3 +79,9 @@ The list and header work, the escaping and the wireframe match were confirmed ri
 
 ## After r4b (2026-12-18)
 r4b is built and sent (see `handoffs/support-step5-r4b.md`; map `handoffs/2263-r4b-map.json`). Next: r5 with its own map `handoffs/2263-r5-map.json` (map_check.py must pass it before sending; the zip's release.json names `"map"`). Build and test on `python3 tools/page-audit/layover.py <zip> --mirror <checkout> --out <dir>`.
+
+## From the Senior CEO after r4b (2026-12-18 ~17:50 UTC), for r5's session
+- comms_messages and comms_route exist on live (migrations ran); map_check's rule on them is being corrected. Confirm Notify::ready() reads the live database (it does: a SELECT on the tables), so Respond isn't silently off.
+- r5's proof ticket must show a real reply reaching the test member's account inbox, read on live.
+- Gap 2 means "delivered" is confirmable only for the account inbox: change the reply line's wording to say so (e.g. "In their Pulse; email accepted by the mail server") instead of plain "Delivered." (a small r5 change to `SupportQueue::reply` words and the r4b tests).
+- The 4 gaps are recorded on #2263.
