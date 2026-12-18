@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50281100882)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50281100882 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20072,
-   "at": "2026-12-18T10:59:52Z"
-  },
-  {
    "session": "Project Manager (pm-run 50281100882, plan 000)",
    "id": 1673,
    "record": {
@@ -4287,7 +4276,18 @@
    },
    "n": 20471,
    "at": "2026-12-18T18:49:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Prior Ruling Check (Tier IV, senior CEO, 18:55 UTC) for r5d's removal of SupportQueue::proof() and PROOF_SUBJECT (send.py --drops app/lib/SupportQueue.php:proof,app/lib/SupportQueue.php:PROOF_SUBJECT): proof() was built as step 5's one-time live Done-when ('once; nothing after it', support_tick.php r5; handoffs/senior-ceo-2026-12-18b.md \u00a73 item 1: remove once confirmed). Its purpose is met: live-read run 50363659877 (18:44 UTC) shows TRV-20261218-00013 Resolved, 'Verified: every item Go'. Removal carries out R11 (dead code is deleted) and R3 (--drops after this check). No ruling keeps it. Decision: Go for r5d with those --drops. Also decided: r5e on this ticket \u2014 every failure path on the support_tick/intake path (r5c's 'No-go' lines, r5b's missing member) becomes a ticket event, not only a Control log line: escalate the affected ticket with a thread line naming the next step, or with no ticket, SupportIntake::receive as a System ticket (0184 \u00a73: an alert escalates the ticket it affects; R0: no finding lives only in a log; 0184 \u00a75 note: no dead ends). Owner r5a builder, next release after r5d.",
+    "role": "ceo"
+   },
+   "n": 20472,
+   "at": "2026-12-18T18:53:54Z"
   }
  ],
- "last_n": 20471
+ "last_n": 20472
 }
