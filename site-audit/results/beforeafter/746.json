@@ -1,9 +1,62 @@
 {
  "release": "746",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T02:36:50.206Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "A full Stripe (charge.refunded) or Square (refund) webhook on a paid test order sets market_orders.status to refunded, once, a retried event changing nothing",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "KindCheckout::checkIn on that order's ticket returns 'isn't paid (refunded)'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "market/download.php?t=<token> for that order shows 'This order isn't paid.'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "a partly refunded order stays paid",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "re-checks of KindCheckout.php:273 and :289 and MarketCheckout.php:518,574,810 find the defects gone",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 87,
- "run": "https://github.com/degraffics/traversence/actions/runs/50209876166",
- "signins_failed": {}
+ "seconds": 266,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50210438678",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/746/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/746/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/746/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/746/faq-php-390-after.jpg"
+  }
+ ]
 }
