@@ -3,16 +3,6 @@
   {
    "session": "Project Manager (pm-run 50283841810)",
    "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50283841810.json",
-    "sha1": "a5c5c59e4aef8594e10ec587479656c204d1c02f"
-   },
-   "n": 20105,
-   "at": "2026-12-18T11:19:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50283841810)",
-   "id": 2035,
    "record": {
     "kind": "result",
     "body": "PM triage run 50283841810 sent to the site as triage-2035-50283841810: 1 tickets: 0 do, 0 merge, 1 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked; cost $0.18 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50283841810",
@@ -4313,7 +4303,18 @@
    },
    "n": 20504,
    "at": "2026-12-18T19:49:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
+   "id": 2276,
+   "record": {
+    "kind": "decision",
+    "body": "Senior CEO, 20:03 UTC, on Jason's 'chats/sessions forget to follow the rules\u2026 how do we keep sessions inline and use the site code for their alignment?'. Decision (Tier IV): alignment is enforced by the harness and the site, not by memory. (1) Repo hooks in .claude/settings.json (none exist today; checked at 20:02), run by the harness for every session on this repo. SessionStart loads the session's ticket task and its rules from code (releases/rules.json, the playbook step). PreToolUse refuses a push or site action outside the gated tools (send.py, queue.py, support_move.py, and git for a claude/ PR). Stop refuses to end a turn that changed something unless it was recorded on its ticket. (2) Every work session starts from a ticket task (SupportRun \u2192 support-task.yml), its brief from the playbook step (r5h). (3) Work counts only through the gates: a support move or a send.py release with evidence; session-to-session messages carry no authority. (4) An audit step in code compares each closed task's record with its playbook step; a miss becomes a ticket through intake. (5) Jason hears through the ticket thread and FounderMail: Tier V and verified results only. Order: hooks first (repo-only, builder session_01CXLi5jUdV7xpMSeYTGRr2M, now, before its gauges-test fix), then r5h (#2263), then the audit. Done when: a test session on a scratch branch is refused a raw git push to main and an unrecorded Stop, with the hook output quoted on this ticket; the hooks' own tests pass in tools/rules-tests/.",
+    "role": "ceo"
+   },
+   "n": 20505,
+   "at": "2026-12-18T19:52:40Z"
   }
  ],
- "last_n": 20504
+ "last_n": 20505
 }
