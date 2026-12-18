@@ -1,69 +1,6 @@
 {
  "moves": [
   {
-   "session": "Verifier (session_01CXLi5imDrUfb15XWqLrNZP)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "r6g (a)+(b) verified on main ade6dfe. Tests: tools/pm-run/test_gate_2067.py and all 13 tools/pm-run/test_*.py pass. gate.py: (a) verify gated at 2 verify-unread on the same page since last change; CHANGED lifts it (NEW_EVIDENCE edits/plan, 'Live-read gap closed (#2067 r6g)', Release #N, released:); (b) scope/collect/approve gated when newest question is answered and nothing changed after; unreadable ticket -> ok=true. pm-task.yml: gate job (checkout, queue-read, gate.py decide, records 'asked' outcome) runs first; task has needs: gate and if: needs.gate.outputs.ok=='true', so the gate precedes the paid call. #139 (from releases/queue-moves.json bodies, 9 verify-unread outcomes, '/admin/promotions.php?kit=1' x4): verify gated now (False), scope/collect/approve not. Caveat: simulated from move bodies, not the live queue-read history. Verify: pass",
-    "role": "Verifier"
-   },
-   "n": 18763,
-   "at": "2026-12-17T23:50:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50186669545)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50186669545: 1 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
-    "role": ""
-   },
-   "n": 18764,
-   "at": "2026-12-17T23:50:33Z"
-  },
-  {
-   "session": "PM task call (678-261217234545)",
-   "id": 678,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 678-261217234545: done \u00b7 Release 691 is live and byte-checked. A verify that can't yet observe its Done when ends as \"not yet observable: waits on <event>\", isn't counted toward the 2-failure escalation, and restarts when the nightly pass ends. The test script passes against the mirror. (cost $0.12) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50186116044",
-    "role": "PM task call"
-   },
-   "n": 18765,
-   "at": "2026-12-17T23:51:06Z"
-  },
-  {
-   "session": "PM task call (2144-261217234537)",
-   "id": 2144,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2144-261217234537 \u00b7 verify: pass, 1 page(s) read at 1280 and 390, every quoted word on them (2 checks) (run: https://github.com/degraffics/traversence/actions/runs/50186366894). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18766,
-   "at": "2026-12-17T23:51:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "Builder (session_01CXLi5kBdZvaRs23jnFrHST) r6h: TaskCall treats a gate-skipped call as parked (not a failure) and a live-read gap parks the verify (start, so Corrections::reverify too). Batch-lane judging (3) held for r6i.",
-    "role": ""
-   },
-   "n": 18767,
-   "at": "2026-12-17T23:51:14Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2067,
-   "stage": "building",
-   "note": "Back to Building for r6h (move 18748, the builder's finding of 23:51). r6g's gate skip ends 'asked', and TaskCall::outcome counts that as a failure on a verify ('ended on a question but recorded none'). r6h fixes it in TaskCall.php: the skip is parked uncounted, and start() refuses a verify while a live-read gap is open, which also covers Corrections::reverify. r6i carries the Batch-lane judging s",
-   "n": 18768,
-   "at": "2026-12-17T23:51:32Z"
-  },
-  {
    "session": "PM task call (139-261217234533)",
    "id": 139,
    "record": {
@@ -8114,7 +8051,18 @@
    },
    "n": 19517,
    "at": "2026-12-18T05:50:24Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50235045882, plan 000)",
+   "id": 2171,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50235045882 plans its scope and Done when (with #2171); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 19518,
+   "at": "2026-12-18T05:51:48Z"
   }
  ],
- "last_n": 19517
+ "last_n": 19518
 }
