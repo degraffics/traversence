@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:55:26.281Z",
+ "at": "2026-12-18T04:00:41.204Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -264,14 +264,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T08:26:52Z"
-  },
-  {
-   "id": 745,
-   "what": "Every live page has its place: one audit report, then each orphan, duplicate or stray page folded in or retired",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T08:26:53Z"
   },
   {
    "id": 750,
@@ -5918,7 +5910,7 @@
    "tier": 3,
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
    "done_when": "The Work queue page on live shows the team_runner switch state (On/Off, read from Switches) in a visible line; a test ticket flagged 'the chain test (staging)' on staging shows chain:pm-gate, chain:tier4-verdict, chain:publish and chain:sync records each with role and time on the ticket thread; the chain test status reads 'passed' only when all four records exist, else 'waiting' at the first missing step",
-   "session": "PM task call (742-261218035238)",
+   "session": "PM task call (742-261218035651)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -5991,11 +5983,11 @@
    "tier": 4,
    "build_brief": "Tooling-only ticket: no site file changes. The register check already runs clean (routes-check.py on the live mirror: 0 pages missing from the server, 0 pages in neither pages.md nor archive.md). What is missing is the ticket's 'one audit report' for reachability, duplicates and strays. routes-check.py::routes_named,main gains a section 3 'Orphans': pages in pages.md or on the server that no menu file (section-rails.php, manifests.php, header.php, footer.php, routes.php) and no other page links to, excluding REWRITE endpoints; section 4 'Duplicates': pages sharing a title or the same include target; section 5 'Strays': files in website/ matching test, tmp, old, backup, copy patterns (R11). Each row suggests fold in, redirect or retire, for the executive's call. Retiring a page then follows the existing archive.md register and a redirect, as separate per-page tickets (follow-up, not this release). Test: the apply session adds tools/page-audit tests for the three new sections on a small fixture mirror, and reruns the check on the live mirror to write site-audit/routes-check.md. Note: ticket is R5-indirect (Launch standard); answered already by #8905.",
    "done_when": "Every live page is in site-audit/pages.md or the admin manifests and reachable from the navigation; no orphan, duplicate or stray page remains; each retired page redirects (decisions/0145 page tree and pages.md register).",
-   "session": "",
+   "session": "PM task call (745-261218035615)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6004,9 +5996,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11929,10 +11921,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17577,
+   "agent": 17585,
    "escalation": 241,
    "substitution": 565,
-   "person": 2985,
+   "person": 2993,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12043,10 +12035,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 409,
+    "agent": 417,
     "escalation": 7,
     "substitution": 11,
-    "person": 292,
+    "person": 300,
     "governance": 3
    }
   ],
@@ -12120,7 +12112,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1016,
+    "person": 1020,
     "governance": 21
    },
    {
@@ -12149,10 +12141,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14632,
+    "agent": 14638,
     "escalation": 167,
     "substitution": 369,
-    "person": 1112,
+    "person": 1115,
     "governance": 106
    },
    {
@@ -12160,7 +12152,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 363,
+    "person": 364,
     "governance": 24
    },
    {
@@ -12237,7 +12229,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 657,
+    "agent": 659,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13113,7 +13105,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 148,
+    "person": 152,
     "governance": 2
    },
    {
@@ -13128,10 +13120,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 261,
+    "agent": 267,
     "escalation": 7,
     "substitution": 9,
-    "person": 86,
+    "person": 89,
     "governance": 1
    },
    {
@@ -13140,7 +13132,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 41,
+    "person": 42,
     "governance": 0
    },
    {
@@ -13182,7 +13174,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 65,
+    "agent": 67,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13378,9 +13370,9 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 174,
+  "planning": 173,
   "briefs_being_completed": 7,
-  "building": 2,
+  "building": 3,
   "implementation": 0,
   "confirmation": 74,
   "stuck": 45,
