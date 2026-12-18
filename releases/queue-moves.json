@@ -1,85 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (22-261217193002)",
-   "id": 22,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set: my answers of 2026-12-17 (move 16494, calls 22-261217133007, 22-261217134503, 22-261217140004) stand; this is the fourth ask and nothing new has landed. Only the Project Manager moves a stage (R0, decisions/0182 2.5), so I cannot re-take it. Re-take #22 at Confirm now and check the Done when against live: the Thread through the four stages (release 1 live, byte-checked, deliveries/work-queue-phase2-thread-3.json), each role's queue on the Work queue, and the cutover date (Tue Dec 15, 2026, now past). Anything missing is split off as its own ticket and #22 is re-dated or closed on what is live. If the PM cannot confirm now, name the watched event: the next sync byte-check of the batch fast-22-261210075005 files. The R5 link is already set (Jason, 2026-12-10, #628 move 1990 (3)). Not tier 5: decisions/0183 7 and Jason's rulings on #2035 (moves 14102, 14104) leave this to the lane.",
-    "role": "PM task call"
-   },
-   "n": 17897,
-   "at": "2026-12-17T19:31:15Z"
-  },
-  {
-   "session": "PM task call (22-261217193002)",
-   "id": 22,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; no files touched; no new evidence beyond move 16494",
-    "role": "PM task call"
-   },
-   "n": 17898,
-   "at": "2026-12-17T19:31:16Z"
-  },
-  {
-   "session": "PM task call (22-261217193002)",
-   "id": 22,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.15
-   },
-   "n": 17899,
-   "at": "2026-12-17T19:31:18Z"
-  },
-  {
-   "session": "PM task call (822-261217193010)",
-   "id": 822,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call: ADR check",
-    "role": "PM task call"
-   },
-   "n": 17900,
-   "at": "2026-12-17T19:31:21Z"
-  },
-  {
-   "session": "PM task call (149-261217193005)",
-   "id": 149,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call for #33112",
-    "role": "PM task call"
-   },
-   "n": 17901,
-   "at": "2026-12-17T19:31:25Z"
-  },
-  {
-   "session": "PM task call (149-261217193005)",
-   "id": 149,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: do not re-take #149 now; name the event it waits on (a watched condition), per 0183 \u00a77 and #2035 moves 14102/14104. Basis: release #696 went Live 2026-12-17 14:24Z, byte-checked; digest-149-754.php 10/10 (tick publishes a passed agent release); staged list is oldest first (Releases.php:1281). Done-when's week-long measure cannot be observed earlier, so the repeated verify calls (n 17107, 17126) failing 'not yet observable' are expected, not a defect. WATCH: re-verify once, on or after 2026-12-24 14:24Z (a week after #696 Live): every release whose after-look verdict passed read Live within 10 min, none left at staged (releases log). OPEN GAP, rescope: the 'file that moved on live is rebased or refused loudly' part is not live (Releases::builtOn() absent from the mirror sync-app/lib; piece3-tests/parallel.php stops at 1 ok). The PM should split it into a follow-up release ticket (scope app/lib/Releases.php, StagingPublish.php) under 0179 order 1; it is already-set work (0179 order 1 parallel releases, 0183 \u00a77), not a new rule, so no Tier 5. R5: already set, Jason 2026-12-10 #628 move 1990 (3). Not asked: no new decision needed from Jason.",
-    "role": "PM task call"
-   },
-   "n": 17902,
-   "at": "2026-12-17T19:31:35Z"
-  },
-  {
-   "session": "PM task call (149-261217193005)",
-   "id": 149,
-   "record": {
-    "kind": "end",
-    "body": "answered: watch until 2026-12-24 14:24Z; split rebase/refuse part",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17903,
-   "at": "2026-12-17T19:31:37Z"
-  },
-  {
    "session": "Project Manager (pm-run 50138363604)",
    "id": 2067,
    "record": {
@@ -11456,7 +11377,18 @@
    },
    "n": 18969,
    "at": "2026-12-18T01:31:13Z"
+  },
+  {
+   "session": "PM task call (709-261218012724)",
+   "id": 709,
+   "record": {
+    "kind": "result",
+    "body": "Release #742 live 2026-12-18 01:25Z, byte-checked (live-read/ticket.json). Live Thresholds page shows handoff_context_k = 200 with 'session manager is checked the same way, on each event' (live-read/verify-thresholds-1280.txt:759-761). Mirror QueueDispatch::record runs overGuide on every record carrying context_k (sync-app/lib/QueueDispatch.php:464-474, 512-520). Bench tools/queue-dispatch-tests/context-guide.php against the mirror: 9 passed, 0 failed (150k no incident; past 200k one R6 incident naming context, guide, cost; spend totals; no-context record adds none). Not shown: a real long session-manager run on live (no R6 context-guide incident or over-200k record in live-read; verifier.json had no reads), so no live breach seen either.",
+    "role": "PM task call"
+   },
+   "n": 18970,
+   "at": "2026-12-18T01:31:41Z"
   }
  ],
- "last_n": 18969
+ "last_n": 18970
 }
