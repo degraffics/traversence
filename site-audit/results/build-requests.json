@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:55:01.847Z",
+ "at": "2026-12-18T01:59:09.922Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -112,14 +112,6 @@
    "tier": 4,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:43Z"
-  },
-  {
-   "id": 4,
-   "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T12:45:03Z",
-   "at_utc": "2026-11-24T12:56:42Z"
   },
   {
    "id": 15,
@@ -715,9 +707,9 @@
    "why": "Jason, 2026-11-23: \"where I can go step by step through checking what's wrong and what needs to be done\"",
    "source": "handoffs/decided-not-live.md, Control board 3",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "diagnose-4.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "done_when": "Opens from any issue · first failing step offers its fix",
@@ -727,7 +719,7 @@
     "Help request: task call 4-261211150024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -736,9 +728,9 @@
    "offered_utc": "2026-12-17T12:45:03Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11422,7 +11414,7 @@
    "stage": "building",
    "tier": 1,
    "build_brief": "",
-   "done_when": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event: its check passes on live and stays passing.",
+   "done_when": "lost-verify-2172-test passes; the Report shows '#2090' under Done",
    "session": "",
    "returned": "",
    "help": [],
@@ -12099,10 +12091,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17373,
+   "agent": 17375,
    "escalation": 239,
    "substitution": 555,
-   "person": 2824,
+   "person": 2833,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12213,10 +12205,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 205,
+    "agent": 207,
     "escalation": 5,
     "substitution": 1,
-    "person": 131,
+    "person": 140,
     "governance": 1
    }
   ],
@@ -12290,7 +12282,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 936,
+    "person": 940,
     "governance": 19
    },
    {
@@ -12327,10 +12319,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14510,
+    "agent": 14511,
     "escalation": 165,
     "substitution": 360,
-    "person": 1065,
+    "person": 1068,
     "governance": 106
    },
    {
@@ -12354,7 +12346,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 37,
-    "person": 57,
+    "person": 59,
     "governance": 8
    },
    {
@@ -12407,7 +12399,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 623,
+    "agent": 624,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13274,7 +13266,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 68,
+    "person": 72,
     "governance": 0
    },
    {
@@ -13289,10 +13281,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 139,
+    "agent": 140,
     "escalation": 5,
     "substitution": 0,
-    "person": 39,
+    "person": 42,
     "governance": 1
    },
    {
@@ -13302,6 +13294,15 @@
     "escalation": 0,
     "substitution": 1,
     "person": 22,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "System Architect",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 2,
     "governance": 0
    },
    {
@@ -13334,7 +13335,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 31,
+    "agent": 32,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13521,10 +13522,10 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 178,
+  "planning": 177,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 0,
+  "implementation": 1,
   "confirmation": 76,
   "stuck": 42,
   "done": 983
