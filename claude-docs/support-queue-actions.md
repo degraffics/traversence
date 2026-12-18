@@ -2,7 +2,7 @@
 
 # Support queue: the action catalogue
 
-Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go/no-go output with evidence, and a failure rule (Jason, 2026-12-18; `claude-docs/support-queue-design.md` §2). Code runs each process to its method; agents are given access to these tools, and agent logic is deferred. Times are Critical / Urgent / Due / Routine. Only code changes a ticket's status (decisions/0184 §2).
+Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go/no-go output with evidence, and a failure rule (Jason, 2026-12-18; `claude-docs/support-queue-design.md` §2). Code runs each process to its method; agents are given access to these tools, and agent logic is deferred. Times are Critical / Urgent / Due / Routine. Only code changes a ticket's status (decisions/0184 §2). **Standard for every action (Jason, 2026-12-18):** Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. Each output below therefore includes its evidence.
 
 ## Diagnose
 
@@ -24,7 +24,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Time allowed 15 min / 1 h / 4 h / 1 day (C/U/D/R); cost cap per call kind (0183 §5)
 
-**Go/no-go output:** Go: cause found and cited, category and area confirmed. No-go: cause not found, which escalates one tier with what was tried
+**Go/no-go output:** Go: cause found and cited, category and area confirmed. No-go: cause not found, which escalates one tier with what was tried. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Not found in time: Escalated, badge tier +1, thread line with the reason; environment failure is 'couldn't check', not failed
 
@@ -51,7 +51,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Time 5 min / 15 min / 60 min / 4 h; terms lock at approval; a later change is a recorded change by the owner (0183 §1.4)
 
-**Go/no-go output:** Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved. No-go: names the missing ruling or undefined item
+**Go/no-go output:** Go: every decision settled and cited, no open governance question, Done-when all defined checks, parts reserved. No-go: names the missing ruling or undefined item. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** A question not set is recorded once in the thread and the ticket waits Pending · Requester reply or Other ticket; a clash on parts goes Pending · Other ticket (not a failure)
 
@@ -75,7 +75,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Review 15 min per round, 25 min to produce; 3 rounds, then the PM splits or escalates
 
-**Go/no-go output:** Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer
+**Go/no-go output:** Go: design approved (plus Tier IV sign-off where needed), the mockup attached to the ticket. No-go: changes listed per reviewer. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Round 3 unresolved: Escalated one tier; a Tier V question becomes a Decision Brief
 
@@ -101,7 +101,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Time 15 min / 30 min / 2 h / 8 h; 200k context handoff at a handoff point (R6); cost over 2x the kind's norm trips a guard rail
 
-**Go/no-go output:** Go: every test passes, render matches the mockup, evidence attached. No-go: failing test or mismatch named
+**Go/no-go output:** Go: every test passes, render matches the mockup, evidence attached. No-go: failing test or mismatch named. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Rework in the same call; two failures in the stage escalate; short capacity is Delayed and resumes by itself (0183 §4.5)
 
@@ -127,7 +127,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Instant; refusal is final until fixed at the cause (R8)
 
-**Go/no-go output:** Go: accepted into releases/inbox/. No-go: a refusal naming the file or missing item; nothing reaches staging
+**Go/no-go output:** Go: accepted into releases/inbox/. No-go: a refusal naming the file or missing item; nothing reaches staging. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Fix at the cause and send again; never a workaround; two refusals in a stage escalate
 
@@ -152,7 +152,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Time 15 min / 30 min / 2 h / 8 h; one release at a time until parallel releases are live (R10)
 
-**Go/no-go output:** Go: live and byte-checked. No-go: smoke check or byte check failed
+**Go/no-go output:** Go: live and byte-checked. No-go: smoke check or byte check failed. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** A failed smoke check rolls back automatically and returns the ticket to Resolving with the reason; an environment failure is 'couldn't check'; after two withdrawals the PM splits, rescopes or closes
 
@@ -173,11 +173,11 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 4. Record evidence per item (the page, the account, what was seen)
 5. Audit team's watch for anything unexpected; a finding not caused by the release opens an Audit ticket and does not block
 
-**Who runs it:** Fixed code procedure; until proven on 10 tickets, Jason or a session following the same procedure confirms each result
+**Who runs it:** Fixed code procedure. The builder never verifies its own work. *[Replaced 2026-12-18: "until proven on 10 tickets, Jason or a session following the same procedure confirms each result".]*
 
 **Limits:** Time 5 min / 15 min / 1 h / 4 h; a cost cap
 
-**Go/no-go output:** Go (per item, with evidence): the ticket moves to Resolved once a Reply is delivered. No-go: names which item failed and why
+**Go/no-go output:** Go (per item, with evidence): the ticket moves to Resolved once a Reply is delivered. No-go: names which item failed and why. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** No-go: back to Resolving with the gap; 'couldn't check': Escalated; roll back first if leaving it causes harm (money, data, privacy, nations' land, a broken page)
 
@@ -201,7 +201,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Immediate; reminder at 2 days and closed with a note at 7 for a question
 
-**Go/no-go output:** Go only once delivered (email and account inbox). No-go: a bounce or failure
+**Go/no-go output:** Go only once delivered (email and account inbox). No-go: a bounce or failure. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** A bounce escalates the ticket; a ticket can't reach Resolved without a delivered Reply; never a dead end (R26)
 
@@ -227,7 +227,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Within the area's access; high-risk territory needs the Tier IV review first
 
-**Go/no-go output:** Go: after-value read back equals the corrected value. No-go: mismatch
+**Go/no-go output:** Go: after-value read back equals the corrected value. No-go: mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Restore from the backup; a major data change goes to the CIO; escalate on two failures
 
@@ -252,7 +252,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** A high-risk setting needs the Tier IV executive; money rules the CFO
 
-**Go/no-go output:** Go: new value read back live. No-go: unchanged or different
+**Go/no-go output:** Go: new value read back live. No-go: unchanged or different. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Revert to the old value; escalate
 
@@ -277,7 +277,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Critical 30 min, Urgent 2 h, Due and Routine 1 day, then up another tier
 
-**Go/no-go output:** Go: 'Escalation done: ...' recorded and the ticket returned to where it was. No-go: time passes and the tier rises again
+**Go/no-go output:** Go: 'Escalation done: ...' recorded and the ticket returned to where it was. No-go: time passes and the tier rises again. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Tier V goes to the CEO, then a Decision Brief; never to Jason below Tier V
 
@@ -304,7 +304,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** One brief per decision; no reminder loops
 
-**Go/no-go output:** Go: the brief passes the four-part check and is delivered. No-go: a missing part, refused by code
+**Go/no-go output:** Go: the brief passes the four-part check and is delivered. No-go: a missing part, refused by code. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Reworded and resent; an unanswered brief leaves the ticket Pending · Requester reply (Jason), never auto-approved
 
@@ -331,7 +331,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** A Critical ticket may take a reservation, never a lock; claims lapse after 12 h silent (R6)
 
-**Go/no-go output:** Go: the part's state changed and the claims view shows it. No-go: a guard refused, naming it
+**Go/no-go output:** Go: the part's state changed and the claims view shows it. No-go: a guard refused, naming it. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Refused control leaves the claim as it was and says why; claims return at live plus the byte check, and on cancel, escalation past the plan or close
 
@@ -356,7 +356,7 @@ Dec 18, 2026. Every process has a trigger, inputs, steps, a runner, limits, a go
 
 **Limits:** Rare; one release at a time; never for data changes needing a backup first
 
-**Go/no-go output:** Go: live, logged, byte-checked and recorded. No-go: a refusal or a byte mismatch
+**Go/no-go output:** Go: live, logged, byte-checked and recorded. No-go: a refusal or a byte mismatch. Evidence is part of the output: what was checked, how, and the raw proof (the page read, a screenshot or the record); a result without evidence is never a Go.
 
 **On failure:** Roll back by the delivery log; escalate to the CTO
 

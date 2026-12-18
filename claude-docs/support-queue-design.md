@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 17), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 18), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
 
 # Support queue design
 
@@ -235,7 +235,7 @@ Jason does tasks by hand at first. Each manual task is then replaced by an auton
 ## Concept approved (Jason, 2026-12-18)
 
 - **Agents:** code runs each process to its specific method, and agents are given access to those tools. Agent logic is added one agent at a time later, deferred until the basic support-ticket framework is running.
-- **Audit and Verify:** Verify is a fixed code procedure with a go/no-go result per item. Until it has been proven on 10 tickets, Jason or a session following the same procedure confirms each result.
+- **Audit and Verify:** Verify is a fixed code procedure with a go/no-go result per item. Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. *[Replaces 2026-12-18: "Until it has been proven on 10 tickets, Jason or a session following the same procedure confirms each result."]*
 - **Reply:** Go only once delivered (by the site’s email and the requester’s account inbox). A bounce or failure is No-go and escalates the ticket. A ticket can’t reach Resolved without a delivered reply.
 - **Escalate:** runs the decision tree to pick the next tier and role, and records the path in the thread.
 - **Decision Brief:** a fixed four-part format enforced by code (the area or rule; the options and their trade-offs; the recommendation; Jason’s choices as buttons). Written in plain words by the Executive Translator, delivered by the Tier V filter and one email with a link, and answered with a button.

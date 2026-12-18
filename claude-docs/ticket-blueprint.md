@@ -43,8 +43,8 @@ Every request becomes a support-queue ticket and moves through set statuses to C
 ## 5. Verifying
 
 - **What happens:** a fixed code procedure checks each Done-when item on live, by its page, account, element and expected value. An environment pre-check runs first.
-- **Result:** each item is Go with its evidence, or No-go naming the item and why. "Couldn't check" (the environment) escalates; it doesn't fail the ticket.
-- **Who:** the procedure. Until it has passed 10 tickets correctly, Jason or a session running the same procedure confirms. The builder never verifies its own work.
+- **Result:** each item is Go with its evidence, or No-go naming the item and why. Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. (The earlier "10 tickets" proof is dropped.) "Couldn't check" (the environment) escalates; it doesn't fail the ticket.
+- **Who:** the procedure. The builder never verifies its own work. *[Replaced 2026-12-18: "Until it has passed 10 tickets correctly, Jason or a session running the same procedure confirms."]*
 - **Go:** Resolved. **No-go:** back to Resolving, with the failed item named.
 
 ## 6. Resolved
@@ -96,7 +96,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 
 # Part 3. Rules that apply throughout
 
-- **Every process has set parameters:** trigger, inputs, steps, who runs it, limits, a go/no-go output, and what happens on failure. They are written in `claude-docs/support-queue-actions.md` (14 actions).
+- **Every process has set parameters:** trigger, inputs, steps, who runs it, limits, a go/no-go output with its evidence, and what happens on failure. Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. They are written in `claude-docs/support-queue-actions.md` (14 actions).
 - **Code runs the processes, and agents use those tools.** Agent logic is added one agent at a time, later. Sessions start only from a task, with the ticket, the task, the expected result and their limits; a session's result posts to the thread.
 - **File claims are a task on the ticket,** with these controls: release part, release all, lock to reserve, transfer, extend and add part. Each is guarded and logged. A reservation can be taken by higher priority; a lock never can. Claims expire with their stage.
 - **The thread is the record:** every status change, action, reply and ruling, timestamped, with its agent.
