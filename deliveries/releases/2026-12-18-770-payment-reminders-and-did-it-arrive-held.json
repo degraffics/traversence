@@ -6,7 +6,7 @@
     "zip": "pay-got-1053.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -29,9 +29,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-18T07:30:24+00:00",
+        "at": "2026-12-18T07:34:00+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -47,9 +47,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "2 problems: Done when: what the ticket asked for: /admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (executive, /admin/config/scheduler, desktop) · https://github.com/degraffics/traversence/actions/runs/50248660239"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 2 problems: Done when: what the ticket asked for: /admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (executive, /admin/config/scheduler, desktop) · https://github.com/degraffics/traversence/actions/runs/50248660239"
     },
     "log": [
         {
@@ -76,6 +81,21 @@
             "at": "2026-12-18T07:30:24+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T07:30:26+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T07:34:00+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: /admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (executive, /admin/config/scheduler, desktop)"
+        },
+        {
+            "at": "2026-12-18T07:34:00+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its Done when isn't met on staging: /admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (/admin/config/scheduler, desktop); /admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (/admin/config/scheduler, phone) (the report: https://github.com/degraffics/traversence/actions/runs/50248660239). Nothing on the live site changed; task #1053 goes back to its agent for a fixed build (1 file back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
