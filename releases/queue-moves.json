@@ -1,68 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50133396539, plan 000)",
-   "id": 2132,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): no longer wanted \u2014 the 241 to 216 drop on /admin/config/control was intended (empty-brief and Audit tickets moved to the closed Backlog; the CEO's ruling, move 184, Tier 3); evidence handoffs/session-jobs/handoff-201.md:11-12, handoffs/ba-named/README.md:7. Restoring the rows would undo that ruling (R3).",
-    "role": "project-manager"
-   },
-   "n": 17769,
-   "at": "2026-12-17T19:05:45Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539, plan 000)",
-   "id": 2133,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): no longer wanted \u2014 '67 to 3' was a false read: before release #408 the new /admin/config/identity address fell back to the Control Board's 67 cards (handoffs/session-jobs/handoff-ein-identity.md:58); the identity console is live-mirrored at traverse-3way-sync/sync-app/admin/identity-console.php:71 and registered at traverse-3way-sync/sync-app/admin/manifests.php:191; there were never 67 identity cards.",
-    "role": "project-manager"
-   },
-   "n": 17770,
-   "at": "2026-12-17T19:05:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539)",
-   "id": 905,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended failed with no release, so pm-run 50133396539 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 17771,
-   "at": "2026-12-17T19:05:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50133396539 plan 000 (#2132, #2133): done \u00b7 0 planned, 0 asked (2 recorded as no longer wanted) \u00b7 cost $0.16",
-    "role": ""
-   },
-   "n": 17772,
-   "at": "2026-12-17T19:05:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539)",
-   "id": 905,
-   "stage": "building",
-   "n": 17773,
-   "at": "2026-12-17T19:05:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539)",
-   "id": 905,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50133396539 delivers it now, group \"Task calls\", P2, team: builder, verifier; with #905. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17774,
-   "at": "2026-12-17T19:05:59Z"
-  },
-  {
    "session": "Builder (pm-run 50133396539, group 000)",
    "id": 905,
    "record": {
@@ -12398,7 +12336,18 @@
    },
    "n": 18929,
    "at": "2026-12-18T01:05:30Z"
+  },
+  {
+   "session": "PM task call (701-261218005705)",
+   "id": 701,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 701-261218005705: failed \u00b7 the built stylesheet is in the mirror, but no layout-shift setting is on the live Thresholds page and contrast and focus are not shown. (cost $0.12) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50196926667",
+    "role": "PM task call"
+   },
+   "n": 18930,
+   "at": "2026-12-18T01:06:22Z"
   }
  ],
- "last_n": 18929
+ "last_n": 18930
 }
