@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:45:47.270Z",
+ "at": "2026-12-18T03:52:00.466Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1186,11 +1186,12 @@
    "tier": 5,
    "build_brief": "Release 1 of phase 2: the Thread section, no AI (Ask Claude, Start the build, Gemini read are follow-ups; faq.md entry in a small follow-up ticket, R16). TaskThread.php (new): ensure() creates control_gauge_task_posts, safe twice; post() refuses an empty body; posts()/thread() merge staff posts with GaugeTasks::history(), oldest first; render() returns the section (data-spell box, TvAsk, data-tv-time). GaugeTasks::history gives each row a kind; report adds a thread count. control-console.php::tv_cb_wq_page: Thread section last, after tv_cb_wq_runs, via TaskThread::render. api.php: new action qpost in the existing qhistory in_array list, and qhistory returns the merged thread. admin-control.js: post button via the wqpSend/wqpLoad pattern, redraw the section. Answers: permission key: no new key, reuse the control tool's ControlBoard::can() check already above those actions (no config.workq.thread). The api.php anchors (qhistory list line 239, qhistory block line 256) occur once each in the live mirror. The apply session adds tools/control-board-tests/thread.php (the folder's plain-php style, README line): ensure twice, post/posts order, history merge, empty body refused. No migration file: ensure() creates the table.",
    "done_when": "The transition plan's phase 2 live: tasks worked in their thread through the four stages, each role's queue on the Work queue, cutover by Tue Dec 15, 2026",
-   "session": "PM task call (22-261218034520)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (the Project Manager, from run #2546, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #22: Work queue phase 2\nStage: Confirmation, idle 4 hours. Priority 2. Lane: Project Manager.\nIts gate still needs: every step is confirmed (it moves by itself).\nIts Unstick ticket, task #761, is idle too.\nDecisions attached: 0179, 0180.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: escalated: 2 task calls failed on it (decisions/0182 §2.4))",
-    "Help request: task call 22-261212000520 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 22-261212000520 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request: task call 22-261218034520 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
    "ready": false,
@@ -5794,43 +5795,6 @@
    "late": false
   },
   {
-   "id": 737,
-   "at_utc": "2026-12-10T08:26:51Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "V12 is the roster everywhere: 0180 marked superseded, code's roles and lanes match, no IT Manager",
-   "what": "V12 is the roster everywhere: 0180 marked superseded, code's roles and lanes match, no IT Manager",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #177, #271, #272, #277, #424.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "v12-roster-737.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); lane() maps stored it-manager via RETIRED_LANES and the 'audit' fallback to release-qa-lead; LANE_ROUTES/LANE_NAMES move it-manager to release-qa-lead, data/address/nations/privacy territories to data-trust-lead (first); new retireLanes() reassigns open it-manager tickets (data_reason, ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name. SiteHealth LANE, TaskCall reader fault, Releases before-after SQL literal, BeforeAfter owner default: release-qa-lead. TeamRunner: l.2253 compares to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager. ANSWER to the draft's question: ItManager::SLUG is 'it-manager' and applies() (l.91) tests lane()===SLUG, so it WOULD stop matching once lane() never returns it-manager; fix in this release: ItManager::applies matches lane in [release-qa-lead, data-trust-lead] (propose keeps SLUG as the role slug), so no follow-up ticket. Apply session adds tools/team-tests/lanes-v12.php (LANES has both V12 leads, refuses it-manager, retireLanes twice moves nothing, applies() true for release-qa-lead) and the 0180 appendix supersede mark + CEO claims correction (0180:320-321, docs, not site files).",
-   "done_when": "0180's §5 role table and 32-role appendix are marked superseded by G1 inline (line 194 is; the appendix is to be checked). TeamRoster::LANES lists release-qa-lead and data-trust-lead and refuses it-manager, proven by a test. No open ticket is laned to it-manager (11). The CEO's two standby claims (0180:320-321) are recorded as corrected, citing 0180:320.",
-   "session": "PM task call (737-261218034041)",
-   "returned": "",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 738,
    "at_utc": "2026-12-10T08:26:51Z",
    "gauge": "area:gate-release",
@@ -6638,7 +6602,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 2:15 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5897. Opened by the system; it clo",
+   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5915. Opened by the system; i",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -6684,7 +6648,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 2:30 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5906. Opened by the system; it closes b",
+   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5919. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -7515,7 +7479,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 2:30 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5903. Opened by the system; it closes by ",
+   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 3:30 AM UTC · last started Dec 18, 3:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5917. Opened by the system; it close",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8833,7 +8797,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 2:10 AM UTC · last started Dec 18, 2:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5896. Opened by the system; it closes ",
+   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 3:40 AM UTC · last started Dec 18, 3:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5914. Opened by the system; it cl",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8944,7 +8908,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 02:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 2:16 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5895. Opened by the system; it close",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 2:16 AM UTC · last started Dec 18, 2:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5895. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10298,8 +10262,8 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "Delayed",
    "late": false
   },
@@ -10640,7 +10604,7 @@
    "item": "Alarm: The one scheduler call keeps flapping",
    "what": "Alarm: The one scheduler call keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The one scheduler call is slow (178 s (usual 56)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-5785. Opened by the system; it closes by",
+   "why": "It stays down: open since Dec 18, 03:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The one scheduler call is slow (177 s (usual 55)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-5911. Opened by the system; it clo",
    "source": "The system: an alarm (jobslow:scheduler_call)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11813,8 +11777,20 @@
    }
   ],
   "untyped": {
-   "count": 377,
+   "count": 379,
    "last_day": [
+    {
+     "record": 35577,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: PM task call (22-261218034520) · task #22 · 2026-12-18 03:51 UTC · its check failed or it gave no verdict: thread…"
+    },
+    {
+     "record": 35576,
+     "ticket": 22,
+     "kind": "outcome",
+     "words": "Task call 22-261218034520: failed · thread and four stages are live, but role queues (#146) and the Dec 15 cutover aren…"
+    },
     {
      "record": 35493,
      "ticket": 710,
@@ -11922,18 +11898,6 @@
      "ticket": 699,
      "kind": "incident",
      "words": "0182: PM task call (699-261218010510) · task #699 · 2026-12-18 01:16 UTC · its check failed or it gave no verdict: only…"
-    },
-    {
-     "record": 35039,
-     "ticket": 699,
-     "kind": "outcome",
-     "words": "Task call 699-261218010510: failed · only build 4 (rules.json) is live; delivery verify, release-live and Tier 4 review…"
-    },
-    {
-     "record": 35018,
-     "ticket": 701,
-     "kind": "incident",
-     "words": "0182: PM task call (701-261218005705) · task #701 · 2026-12-18 01:06 UTC · its check failed or it gave no verdict: the …"
     }
    ]
   },
@@ -11965,10 +11929,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17562,
+   "agent": 17571,
    "escalation": 241,
    "substitution": 564,
-   "person": 2974,
+   "person": 2982,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12079,10 +12043,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 394,
+    "agent": 403,
     "escalation": 7,
     "substitution": 10,
-    "person": 281,
+    "person": 289,
     "governance": 3
    }
   ],
@@ -12156,7 +12120,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1009,
+    "person": 1015,
     "governance": 21
    },
    {
@@ -12185,7 +12149,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14620,
+    "agent": 14626,
     "escalation": 167,
     "substitution": 368,
     "person": 1111,
@@ -12196,7 +12160,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 361,
+    "person": 362,
     "governance": 24
    },
    {
@@ -12228,12 +12192,12 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 116,
+    "person": 117,
     "governance": 10
    },
    {
     "role": "before-and-after check",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 3,
     "person": 55,
@@ -12273,7 +12237,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 655,
+    "agent": 657,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13149,7 +13113,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 141,
+    "person": 147,
     "governance": 2
    },
    {
@@ -13164,7 +13128,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 249,
+    "agent": 255,
     "escalation": 7,
     "substitution": 8,
     "person": 85,
@@ -13176,7 +13140,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 39,
+    "person": 40,
     "governance": 0
    },
    {
@@ -13194,13 +13158,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 4,
+    "person": 5,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "before-and-after check",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13218,7 +13182,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 63,
+    "agent": 65,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13417,9 +13381,9 @@
   "planning": 174,
   "briefs_being_completed": 7,
   "building": 2,
-  "implementation": 2,
+  "implementation": 1,
   "confirmation": 73,
   "stuck": 45,
-  "done": 982
+  "done": 965
  }
 }
