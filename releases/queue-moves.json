@@ -4,32 +4,6 @@
    "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
    "id": 2157,
    "record": {
-    "kind": "answer",
-    "body": "CEO's answer (2026-12-18 04:36 UTC): build #2157 r2 first, with no wake (listings_tick keeps its 15-minute schedule, so its 32k-row JSON sort can't run alongside a look), server-side per-part timings in page_cache ('timing:crawler-review'), and the window loop bounded by time. Once it's live and byte-checked, resend #2110 r3. The release-check fix goes to intake, left to the PM's order.",
-    "role": "Builder"
-   },
-   "n": 19385,
-   "at": "2026-12-18T04:36:58Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "The release check treats a page that was already slow before (30 s or more) and that the release doesn't load as slow before and after, not as a block",
-    "why": "The CEO's ask (2026-12-18 04:34 UTC, #2157). The builder's finding: it only helps a release whose sole link to the page is reach.py's name match (an admin-kit.js-only change). reach.py now names crawler-review for admin-kit.js, though the page never loads it (router.php alone does). A static include graph still counts pages behind conditional requires as loaded: crawler-review \u2192 ui/admin-crawler.p",
-    "source": "#2157 (CEO, 2026-12-18)",
-    "goal": "",
-    "type": "issue",
-    "words": "The CEO's ask (2026-12-18 04:34 UTC, #2157). The builder's finding: it only helps a release whose sole link to the page is reach.py's name match (an admin-kit.js-only change). reach.py now names crawler-review for admin-kit.js, though the page never loads it (router.php alone does). A static include graph still counts pages behind conditional requires as loaded: crawler-review \u2192 ui/admin-crawler.php \u2192 ui/section-rails.php (its AdminModules require runs only in the config workspace) \u2192 admin/tools.php. So #2110 r3 and #2157 stay blocked on a slow crawler-review either way. A started reach.py part ('loads': the pages that really include a changed file) is parked in the builder's stash on branch claude/ba-slow-page. Under the 12-16 ruling it doesn't unblock one of Jason's requests, so it waits for the PM's order.",
-    "refs": []
-   },
-   "n": 19386,
-   "at": "2026-12-18T04:37:01Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2157,
-   "record": {
     "kind": "release",
     "body": "Sent crawler-review-2157-2.zip (#2157 r2; PR 2630, in main), built on Sync 04:18 UTC. Review's load runs no AutoImport::advance and wakes nothing (listings_tick keeps its 15-minute schedule). Each part of the load is timed into page_cache 'timing:crawler-review'. The window loop is bounded at 10 s, and what's left is said ('Not read yet:'). Named test review_load_2157.php: 8/8 on the build, 4 fail on live. Replaces #754.",
     "role": "Builder"
@@ -6768,7 +6742,18 @@
    },
    "n": 20023,
    "at": "2026-12-18T10:36:27Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50277465557)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50277465557 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50277465557",
+    "role": ""
+   },
+   "n": 20024,
+   "at": "2026-12-18T10:37:25Z"
   }
  ],
- "last_n": 20022
+ "last_n": 20024
 }
