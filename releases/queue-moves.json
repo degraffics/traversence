@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50180937626)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50180937626 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 18687,
-   "at": "2026-12-17T23:14:27Z"
-  },
-  {
    "session": "Project Manager (pm-run 50180937626, plan 000)",
    "id": 689,
    "record": {
@@ -8250,7 +8239,18 @@
    },
    "n": 19452,
    "at": "2026-12-18T05:13:56Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2157,
+   "record": {
+    "kind": "result",
+    "body": "#758 (crawler-review-2157-2.zip, r2) withdrew at 04:58 (after look 50227708906): crawler-review at 390 timed out for the executive twice. For ops-staff it timed out once and then opened (200). Desktop opened for both, and the before looks opened it. So with no pipeline pass and no wake in the load, the phone view still sits at the 45 s edge on staging just after a release lands. The page's per-part timings were written to staging's page_cache, which no session can read, so the slow part is still unmeasured. Not resending unchanged; asked the CEO.",
+    "role": "Builder"
+   },
+   "n": 19453,
+   "at": "2026-12-18T05:14:55Z"
   }
  ],
- "last_n": 19451
+ "last_n": 19453
 }
