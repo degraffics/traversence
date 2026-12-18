@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 43), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 44), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
 
 # A ticket, start to finish
 
@@ -92,7 +92,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 - **Gate:** live and byte-checked, and the claims return automatically. A failed smoke check rolls back automatically.
 - **Then:** the ticket moves to Verifying.
 
-**Exception: the direct upload.** For a rare urgent fix, Jason uploads files directly. It bypasses staging and Verifying, is logged as a delivery so the sync keeps it, is byte-checked, and is recorded on its ticket (who, why, files) with a backup and Undo. It never skips the code check's refusals (dropped files, secrets, bootstrap-super-admin.php), and the ticket still goes to Verifying afterwards.
+**Exception: the direct upload.** For a rare urgent fix, Jason uploads files directly. It bypasses staging and Verifying, is logged as a delivery so the sync keeps it, is byte-checked, and is recorded on its ticket (who, why, files) with a backup and Undo. It never skips the code check's refusals (dropped files, secrets, bootstrap-super-admin.php), and the ticket still goes to Verifying afterwards. Fallback of the Release step (Jason, 2026-12-18 ~16:00 UTC): the direct upload is the Release step's fallback, started from its ticket (the ticket number comes with it, never typed). It is used only when the normal release path can't carry the fix: staging is down or "couldn't check", the fix is to the release path itself, staging can't reproduce the issue, or a known-good file is being restored after a sync revert or failed rollback. It sends either the ticket's package (already through the door) or files uploaded manually ("we should have manual upload as an option to push files when these events are triggered"), both through the same refusals. Every use opens a linked ticket to fix whatever forced the bypass. The emailed step-up code was removed on Jason's ruling of 2026-12-18 ~15:45 UTC ("uneccessary. I am logged in and this gate is not needed.").
 
 # Part 3. Rules that apply throughout
 
