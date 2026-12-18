@@ -15,6 +15,9 @@ def sandbox():
         if not os.path.exists(os.path.join(d, f)):
             os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True)
             shutil.copy(os.path.join(ROOT, f), os.path.join(d, f))
+    for c in rr.checks(ROOT).values():
+        if isinstance(c, dict) and c.get('file') and not os.path.exists(os.path.join(d, c['file'])):
+            shutil.copy(os.path.join(ROOT, c['file']), os.path.join(d, c['file']))
     return d
 
 
