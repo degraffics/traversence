@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:38:53.006Z",
+ "at": "2026-12-18T06:45:29.236Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -328,14 +328,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-11T13:13:03Z"
-  },
-  {
-   "id": 1123,
-   "what": "A resent release is rechecked only for what withdrew it and what its fix changed, and expedited",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-11T14:10:01Z"
   },
   {
    "id": 1159,
@@ -4201,10 +4193,10 @@
    "release": "",
    "ticket": "work",
    "stage": "confirmation",
-   "tier": null,
+   "tier": 5,
    "build_brief": "The plan step is live since release #456 (live mirror): DraftCheck::setPlan stores in_scope/build_brief, GaugeTasks applies the scope and build_brief moves (~l.1231), TaskCall builds the collect call that runs queue.py plan, TeamRunner::draftBatch opens it for an unanswered 'names no file' ask.\nDraftCheck.php: setPlan/COLLECTABLE: confirm a scope setting clears the open ask so the next draftBatch drafts #370, #372, #373, #374; fix only a gap found.\nGaugeTasks.php: the scope/build_brief move handler: same check; no new move kinds.\nTaskCall.php: collect prompt: it names the plan command; keep as is unless a gap is found.\nTeamRunner.php::draftBatch: opens the collect call per ticket per UTC day; verify #370-#374 are picked up.\nTest: the apply session adds a tools/ test that a scope move answers the ask and the ticket is drafted. Follow-up: if #370-#374 are already drafted, close #628 as done by #456 rather than rebuild.",
    "done_when": "live mirror has DraftCheck::setPlan, mayPlan and askCollect (sync-app/lib/DraftCheck.php) and queue.py plan sets in_scope and build_brief, shown by a 'Plan set: …' record on #370, #372, #373 and #374 in the Work queue; a live-read of control_ticket_sessions shows no open 'Draft needs the Project Manager: its plan names no file' ask on those four; tools/batch-tests/planstep_test.php passes",
-   "session": "PM task call (628-261217231528)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 628-261217110419 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -7340,41 +7332,6 @@
    "late": false
   },
   {
-   "id": 1114,
-   "at_utc": "2026-12-11T13:13:01Z",
-   "gauge": "area:corrections",
-   "build": "",
-   "item": "Make this a check or rule: A cause named and fixed before it was verified",
-   "what": "Make this a check or rule: A cause named and fixed before it was verified",
-   "was": "task",
-   "why": "Corrected 5 times (on #628, #1014; made by CEO (session_01CXLi5ikaekh9wqHbiZfE3e) 3, CEO review 1, GaugeTasks::advance 1). Points to: R7 in the review and incident steps: a fix names the record that proves its cause. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (it",
-   "source": "The system: the daily audit's corrections tally (item 9, #612): review-unverified-cause",
-   "owner": "system · System Architect",
-   "release": "1114-cause-proof.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
-   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 1115,
    "at_utc": "2026-12-11T13:13:03Z",
    "gauge": "area:corrections",
@@ -7428,11 +7385,11 @@
    "tier": 2,
    "build_brief": "Task #1123: A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\nWhy: Jason, 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" A resend after a self-withdrawal reruns the full cycle (a new before look, every reached page), adding 15-30 minutes to a one-line fix. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:09 UTC · Create new ticket, draft #15)\nGoal: A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)\nIn scope: In scope:\nResend after a self-withdrawal: recheck limited to what withdrew it and what its fix changed; expedited release; skipping the new before look and full every-page rerun for that resend.\n\nNeeds:\nThe ADR check (by the site): open: nothing set covers \"A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\"; anything it adds is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: (1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.\nDecisions: 0071 Adding a business: live in minutes, verified with one tap; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
    "done_when": "(1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.",
-   "session": "",
+   "session": "PM task call (1123-261218064335)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7441,9 +7398,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Delayed",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -7674,11 +7631,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "done_when": "beforeafter-new-page-test passes (a page whose admin section is not in the live manifest, or named in new_pages, is compared as new: its before look is never read as a fallback page, and it raises no drop, data or drift block); the release that carried #408 passes the before-and-after check on live with that page's standards, access, 0066 and errors still read; the live verdict for the next release adding an admin section lists it as new, not as compared against the Control Board",
-   "session": "",
+   "session": "PM task call (1163-261218064329)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #1163 fixes the before-and-after check's comparison (decisions/0179 order 2, #1123 cause-not-page fix); its words and Done when ('its check passes on live and stays passing') name no page a person sees, and Q14339/14561/19833 already say no mockup is owed. Nothing drawn. The Project Manager…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
@@ -7689,17 +7646,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1163 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Escalated",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11106,6 +11057,72 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2193,
+   "at_utc": "2026-12-18T06:44:27Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's deliver run (asked at 06:44 UTC: a change on #1114: a start record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #169, #171, #187, #188, #191, #207, #214, #260, #612, #667, #688, #689, #690 and 89 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2194,
+   "at_utc": "2026-12-18T06:45:07Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Decide: The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket'",
+   "what": "Decide: The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and bui",
+   "was": "task",
+   "why": "The Project Manager asks the Founder to approve task #628 (Tier 5, decisions/0182 Settled 3): End-to-end test of the agents, Jason 2026-12-09; 0182 §2.1: collect is a session task that gathers files for the batch draft",
+   "source": "the Project Manager (approval of task #628)",
+   "owner": "",
+   "release": "",
+   "ticket": "resolution",
+   "stage": "brief",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Resolution · Brief",
+   "status": "Brief being written",
+   "late": false
   }
  ],
  "corrections": {
@@ -11268,7 +11285,7 @@
     "logic": "R7 in the review and incident steps: a fix names the record that proves its cause",
     "ticket": {
      "id": 1114,
-     "state": "confirmation",
+     "state": "done",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1114"
     },
     "reopened": 0
@@ -11462,6 +11479,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 2110,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): Which of the standby roles should be made active, and by whom? Making them active is the Founder's action on /admin/config/team (or a data change this …"
+   },
+   {
     "ticket": 2071,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::lastLooked (app/lib/Releases.php), BeforeAfter::tickPace (app/lib/BeforeAfter.php), Database::t (app/lib/Database.php). The re…"
@@ -11513,8 +11535,14 @@
    }
   ],
   "untyped": {
-   "count": 306,
+   "count": 304,
    "last_day": [
+    {
+     "record": 36187,
+     "ticket": 2110,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): Which of the standby roles should be made active, and by whom? Making t…"
+    },
     {
      "record": 36131,
      "ticket": 1061,
@@ -11628,12 +11656,6 @@
      "ticket": 742,
      "kind": "outcome",
      "words": "Task call 742-261218035651: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 35616,
-     "ticket": 1010,
-     "kind": "incident",
-     "words": "R6: PM task call (1010-261217143005) · task #1010 · 2026-12-18 04:01 UTC · claim held with no sign of work since Dec 17…"
     }
    ]
   },
@@ -11645,7 +11667,7 @@
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
    "session-rule (7): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
-   "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 confirmation",
+   "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 done",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
@@ -11665,10 +11687,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17848,
+   "agent": 17867,
    "escalation": 241,
    "substitution": 580,
-   "person": 3205,
+   "person": 3214,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11779,10 +11801,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 680,
+    "agent": 699,
     "escalation": 7,
     "substitution": 26,
-    "person": 512,
+    "person": 521,
     "governance": 4
    }
   ],
@@ -11848,7 +11870,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 5,
-    "person": 50,
+    "person": 52,
     "governance": 0
    },
    {
@@ -11856,12 +11878,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1114,
+    "person": 1118,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1049,
+    "agent": 1051,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11885,10 +11907,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14770,
+    "agent": 14782,
     "escalation": 167,
     "substitution": 373,
-    "person": 1188,
+    "person": 1189,
     "governance": 106
    },
    {
@@ -11896,7 +11918,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 400,
+    "person": 402,
     "governance": 24
    },
    {
@@ -11973,7 +11995,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 711,
+    "agent": 716,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12863,17 +12885,26 @@
    },
    {
     "day": "2026-12-18",
+    "role": "Customer Service Manager",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 2,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 246,
+    "person": 250,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 27,
+    "agent": 29,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12882,10 +12913,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 399,
+    "agent": 411,
     "escalation": 7,
     "substitution": 13,
-    "person": 162,
+    "person": 163,
     "governance": 1
    },
    {
@@ -12894,7 +12925,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 78,
+    "person": 80,
     "governance": 0
    },
    {
@@ -12954,7 +12985,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 119,
+    "agent": 124,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13150,11 +13181,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 157,
-  "briefs_being_completed": 7,
-  "building": 6,
+  "planning": 158,
+  "briefs_being_completed": 8,
+  "building": 7,
   "implementation": 1,
-  "confirmation": 82,
+  "confirmation": 81,
   "stuck": 45,
   "done": 970
  }
