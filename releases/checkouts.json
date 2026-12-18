@@ -528,36 +528,6 @@
    }
   },
   {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
-   "why": "release support-step5-r4b.zip",
-   "since": "2026-12-18T17:45:28Z",
-   "expires": "2026-12-18T21:45:28Z",
-   "release": "support-step5-r4b.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   }
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
-   "why": "release support-step5-r4b.zip",
-   "since": "2026-12-18T17:45:28Z",
-   "expires": "2026-12-18T21:45:28Z",
-   "release": "support-step5-r4b.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/Notify.php",
    "functions": [],
    "kind": "add",
@@ -591,6 +561,247 @@
    "expires": "2026-12-18T21:45:28Z",
    "release": "support-step5-r4b.zip",
    "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/support_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Scheduler.php",
+   "functions": [
+    "(top)",
+    "run"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {
+    "run": [
+     "app/scripts/ai_worker.php",
+     "app/scripts/audit_clock_tick.php",
+     "app/scripts/batch_tick.php",
+     "app/scripts/billing_tick.php",
+     "app/scripts/booking_remind.php",
+     "app/scripts/control_tick.php",
+     "app/scripts/daily_report.php",
+     "app/scripts/data_cleanup_tick.php",
+     "app/scripts/dispatch_fast.php",
+     "app/scripts/dispatch_heavy.php",
+     "app/scripts/dispatch_routine.php",
+     "app/scripts/domains_tick.php",
+     "app/scripts/earned_storage_tick.php",
+     "app/scripts/files_tick.php",
+     "app/scripts/founder_mail_tick.php",
+     "app/scripts/frontier_tick.php",
+     "app/scripts/got_it_tick.php",
+     "app/scripts/guest_tick.php",
+     "app/scripts/guide_finds_tick.php",
+     "app/scripts/guide_live_tick.php",
+     "app/scripts/guide_ondemand_tick.php",
+     "app/scripts/heritage_tick.php",
+     "app/scripts/identity_recheck_tick.php",
+     "app/scripts/journeys_tick.php",
+     "app/scripts/ladder_report.php",
+     "app/scripts/landmark_photos_tick.php",
+     "app/scripts/like_watch_tick.php",
+     "app/scripts/listing_messages_tick.php",
+     "app/scripts/listings_tick.php",
+     "app/scripts/mail_keep.php",
+     "app/scripts/mail_sync.php",
+     "app/scripts/market_tick.php",
+     "app/scripts/moments_tick.php",
+     "app/scripts/notice_digest.php",
+     "app/scripts/notify_release.php",
+     "app/scripts/page_read_tick.php",
+     "app/scripts/pay_wait_tick.php",
+     "app/scripts/preflight_tick.php",
+     "app/scripts/pulse_followup.php",
+     "app/scripts/qb_orders_tick.php",
+     "app/scripts/queue_drain_tick.php",
+     "app/scripts/region_tick.php",
+     "app/scripts/releases_tick.php",
+     "app/scripts/sales_tick.php",
+     "app/scripts/scheduler_call.php",
+     "app/scripts/services_tick.php",
+     "app/scripts/ses_setup_tick.php",
+     "app/scripts/staging_carry_tick.php",
+     "app/scripts/staging_night_tick.php",
+     "app/scripts/staging_publish_tick.php",
+     "app/scripts/staging_push_tick.php",
+     "app/scripts/staging_scope_tick.php",
+     "app/scripts/standing_tick.php",
+     "app/scripts/supabase_keepalive.php",
+     "app/scripts/system_start_tick.php",
+     "app/scripts/takedowns_tick.php",
+     "app/scripts/team_audit_tick.php",
+     "app/scripts/team_tick.php",
+     "app/scripts/team_vet_tick.php",
+     "app/scripts/vault_digest_tick.php",
+     "app/scripts/vectors_tick.php",
+     "app/scripts/work_orders_tick.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Notify.php",
+   "functions": [
+    "deliverEmail"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Dispatcher.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Mailer.php",
+   "functions": [
+    "send"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {
+    "send": [
+     "app/admin/Workflow.php",
+     "app/admin/tools.php",
+     "app/lib/AccountDeletion.php",
+     "app/lib/AccountDomains.php",
+     "app/lib/AddBusiness.php",
+     "app/lib/AiAssist.php",
+     "app/lib/Billing.php",
+     "app/lib/BizQuotes.php",
+     "app/lib/Bookings.php",
+     "app/lib/Claims.php",
+     "app/lib/ClientOrders.php",
+     "app/lib/Clients.php",
+     "app/lib/Collateral.php",
+     "app/lib/CommsSetup.php",
+     "app/lib/DailyReport.php",
+     "app/lib/Gallery.php",
+     "app/lib/GalleryModes.php",
+     "app/lib/GuestInquiries.php",
+     "app/lib/GuideAudits.php",
+     "app/lib/Inform.php",
+     "app/lib/ListingMessages.php",
+     "app/lib/Market.php",
+     "app/lib/MarketCheckout.php",
+     "app/lib/MarketOffers.php",
+     "app/lib/Notify.php",
+     "app/lib/OnDemand.php",
+     "app/lib/OneOffs.php",
+     "app/lib/Orders.php",
+     "app/lib/People.php",
+     "app/lib/Promotions.php",
+     "app/lib/Pulse.php",
+     "app/lib/PulseAct.php",
+     "app/lib/QrIssue.php",
+     "app/lib/Releases.php",
+     "app/lib/Sales.php",
+     "app/lib/Services.php",
+     "app/lib/SocialAuth.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/StaffMailHelp.php",
+     "app/lib/StagingApi.php",
+     "app/lib/StagingPublish.php",
+     "app/lib/StagingSite.php",
+     "app/lib/Standing.php",
+     "app/lib/StatusReport.php",
+     "app/lib/SuggestionActions.php",
+     "app/lib/SupportAccess.php",
+     "app/lib/Takedowns.php",
+     "app/lib/Team.php",
+     "app/lib/Vault.php",
+     "app/lib/Vendors.php",
+     "app/lib/VerifyRequests.php",
+     "app/lib/Wallet.php",
+     "app/lib/WorkOrders.php",
+     "website/api/auth/change-password.php",
+     "website/api/auth/email/confirm-change.php",
+     "website/api/auth/email/request-change.php",
+     "website/api/auth/password/request-reset.php",
+     "website/api/auth/register.php",
+     "website/api/auth/resend-confirmation.php",
+     "website/listing/api/claim.php",
+     "website/q.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "reply",
+    "sendReal"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "why": "release support-step5-r5.zip",
+   "since": "2026-12-18T18:02:22Z",
+   "expires": "2026-12-18T22:02:22Z",
+   "release": "support-step5-r5.zip",
+   "callers": {
+    "reply": [
+     "website/api/support.php"
+    ]
+   }
   }
  ],
  "lapsed": [
@@ -1336,6 +1547,42 @@
   }
  ],
  "freed": [
+  {
+   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
+   "why": "release support-step5-r4b.zip",
+   "since": "2026-12-18T17:45:28Z",
+   "expires": "2026-12-18T21:45:28Z",
+   "release": "support-step5-r4b.zip",
+   "callers": {},
+   "freed_why": "its release support-step5-r4b.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "freed_at": "2026-12-18T18:02:22Z"
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
+   "why": "release support-step5-r4b.zip",
+   "since": "2026-12-18T17:45:28Z",
+   "expires": "2026-12-18T21:45:28Z",
+   "release": "support-step5-r4b.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   },
+   "freed_why": "its release support-step5-r4b.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5ka6BBwQ9G99UjerSZ",
+   "freed_at": "2026-12-18T18:02:22Z"
+  },
   {
    "path": "website/api/support.php",
    "functions": [
