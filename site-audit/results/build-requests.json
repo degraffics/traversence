@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T17:28:35.347Z",
+ "at": "2026-12-18T17:44:19.529Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -288,6 +288,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T09:30:25Z"
+  },
+  {
+   "id": 877,
+   "what": "Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-17T22:00:13Z",
+   "at_utc": "2026-12-10T12:30:30Z"
   },
   {
    "id": 887,
@@ -6338,7 +6346,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 16:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 4:15 PM UTC · last started Dec 18, 4:00 PM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
+   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 4:15 PM UTC · last started Dec 18, 4:00 PM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/adm",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6531,11 +6539,11 @@
    "tier": null,
    "build_brief": "Confirmed live (release #490): DbUpdates::all() marks a file 'run' only by its db_updates_log ok+same hash, or (no row-writing, all tables/columns/indexes present) via DbCopies::writesData; ranAlready() returns false for data files; autoRun()'s 1050/1060/1061/1091 catch skips data files and records the failure. No behaviour change needed. Draft: app/lib/DbUpdates.php only, a comment on all() and autoRun() naming decisions/0162 note 2026-12-10, so #697 can move on. Zip-check refusal (tools/page-audit/zipcheck.py): ruled out, since the runtime now always runs a data file, so a file whose tables exist is harmless, and zipcheck has no live schema. Test: the apply session adds a tools/migration-tests case (a data file with CREATE TABLE IF NOT EXISTS on an existing table plus INSERT stays notrun and runs its inserts). No follow-up.",
    "done_when": "decisions/0162's 2026-12-10 note (release #490, live) is confirmed in DbUpdates: a data file is never marked applied because its tables exist, and the zip check's refusal of such a file is either built or ruled out; #697 can then move on.",
-   "session": "PM task call (877-261218053928)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 17:41 UTC: PM task call (877-261218053928) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6544,9 +6552,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -8345,7 +8353,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 4:45 PM UTC · last started Dec 18, 3:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6138. Opened by the system; i",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 4:45 PM UTC · last started Dec 18, 3:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6138. Opened by the system; it",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-1381-2071.zip",
@@ -8618,7 +8626,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 5:05 PM UTC · last started Dec 18, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by th",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner is late (due Dec 18, 5:05 PM UTC · last started Dec 18, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by the syst",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -11476,16 +11484,49 @@
    "why": "Jason, 2026-12-18 ~17:25 UTC: scope must understand integration, data and structures, and existing vs new tools; and ~17:30 UTC: outline the process per agent and phase so it doesn't cost usage. Case: the blank Support page, releases #789-#791, fixed in #792; decisions/0184 §3 note (PR #2704).",
    "source": "",
    "owner": "system · Project Manager",
+   "release": "smoke-signin-2271.zip",
+   "ticket": "work",
+   "stage": "confirmation",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests); live-read support run shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); a live smoke check of an admin page with no sign-in reports couldn't check (test)",
+   "session": "PM task call (2271-261218174246)",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
+   "late": false
+  },
+  {
+   "id": 2272,
+   "at_utc": "2026-12-18T17:43:42Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Playbooks as code: a playbook per category is data (releases/support-queue-playbooks.json + claude-docs/support-queue-playbooks.md), each an ordered list of tasks (Evaluate, Map, Diagnose-data, Plan, Design, Build, Correct data, Reply, Verify…) with: acti",
+   "what": "Playbooks as code: a playbook per category is data (releases/support-queue-playbooks.json + claude-docs/support-queue-playbooks.md), each an ordered list of tasks (Evaluate, Map, Diagnose-data, Plan, Design, Build, Correct data, Reply, Verify…) with: action from the catalogue, owner role (0180 roster, TeamRunner step), inputs, the tool that runs it (check-tools.json), required output (form + Go/No",
+   "was": "task",
+   "why": "Jason, 2026-12-18 ~17:50 UTC: 'evaluation and mapping, etc are tasks so we need a very clear way to establish and manage these by code (Playbook) and response expectations.' decisions/0184 §5, §8 (playbooks from the roles' existing rules).",
+   "source": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests); live-read support run shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); a live smoke check of an admin page with no sign-in reports couldn't check (test)",
+   "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "release-qa-lead",
+   "lane": "editorial-director",
    "ready": false,
    "priority": 2,
    "expedited_utc": "",
@@ -11495,7 +11536,7 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2271 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2272 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11908,8 +11949,26 @@
    }
   ],
   "untyped": {
-   "count": 276,
+   "count": 277,
    "last_day": [
+    {
+     "record": 39294,
+     "ticket": 2271,
+     "kind": "incident",
+     "words": "0182: ticket #2271 · task #2271 · 2026-12-18 17:41 UTC · At Planning with its release smoke-signin-2271.zip already nam…"
+    },
+    {
+     "record": 39292,
+     "ticket": 877,
+     "kind": "incident",
+     "words": "R6: PM task call (877-261218053928) · task #877 · 2026-12-18 17:41 UTC · claim held with no sign of work since Dec 18, …"
+    },
+    {
+     "record": 39291,
+     "ticket": 877,
+     "kind": "incident",
+     "words": "0182: ticket #877 · task #877 · 2026-12-18 17:41 UTC · No activity for 12 hours at Building (Priority 4: its stall time…"
+    },
     {
      "record": 39269,
      "ticket": 822,
@@ -12011,24 +12070,6 @@
      "ticket": 745,
      "kind": "incident",
      "words": "0182: ticket #745 · task #745 · 2026-12-18 16:00 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 39119,
-     "ticket": 2244,
-     "kind": "incident",
-     "words": "0182: ticket #2244 · task #2244 · 2026-12-18 15:15 UTC · No activity for 2.8 hours at Planning (Priority 1: its stall t…"
-    },
-    {
-     "record": 39056,
-     "ticket": 2253,
-     "kind": "incident",
-     "words": "0182: release b2253.zip · task #2253 · 2026-12-18 14:38 UTC · Live (b2253.zip) without a byte-check recorded · evidence…"
-    },
-    {
-     "record": 38704,
-     "ticket": 905,
-     "kind": "incident",
-     "words": "R6: PM task call (905-261218021632) · task #905 · 2026-12-18 14:17 UTC · claim held with no sign of work since Dec 18, …"
     }
    ]
   },
@@ -12060,10 +12101,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20107,
+   "agent": 20111,
    "escalation": 241,
-   "substitution": 610,
-   "person": 3770,
+   "substitution": 612,
+   "person": 3771,
    "governance": 205
   },
   "agent_share": 0.959,
@@ -12174,10 +12215,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2939,
+    "agent": 2943,
     "escalation": 7,
-    "substitution": 56,
-    "person": 1077,
+    "substitution": 58,
+    "person": 1078,
     "governance": 10
    }
   ],
@@ -12280,7 +12321,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16667,
+    "agent": 16668,
     "escalation": 167,
     "substitution": 387,
     "person": 1289,
@@ -12290,8 +12331,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 93,
-    "person": 472,
+    "substitution": 95,
+    "person": 473,
     "governance": 25
    },
    {
@@ -12368,7 +12409,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 863,
+    "agent": 866,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13295,7 +13336,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 2296,
+    "agent": 2297,
     "escalation": 7,
     "substitution": 27,
     "person": 263,
@@ -13306,8 +13347,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 27,
-    "person": 150,
+    "substitution": 29,
+    "person": 151,
     "governance": 1
    },
    {
@@ -13376,7 +13417,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 271,
+    "agent": 274,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13393,6 +13434,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T17:43:08Z",
+    "who": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T17:28:41Z",
+    "who": "Session (session_01CXLi5jSAuDK7zhhUgEiC85)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-18T17:24:08Z",
@@ -13553,30 +13608,16 @@
     "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
     "step": "release",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2110,
-    "at_utc": "2026-12-18T08:20:27Z",
-    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2192,
-    "at_utc": "2026-12-18T08:19:20Z",
-    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 159,
+  "planning": 160,
   "briefs_being_completed": 9,
-  "building": 4,
+  "building": 3,
   "implementation": 0,
-  "confirmation": 97,
+  "confirmation": 98,
   "stuck": 44,
   "done": 1007
  }
