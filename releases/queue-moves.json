@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2188-261218105255)",
-   "id": 2188,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2188-261218105255: done \u00b7 \"Resource guides\" shows on live at 1280 and 390, and the live mirror's resource-guides.php has none of the three off-palette colours (release #781 live and byte-checked). (cost $0.12) (limit seven_day allowed_warning 77%, resets 2026-12-23T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50280188678",
-    "role": "PM task call"
-   },
-   "n": 20080,
-   "at": "2026-12-18T11:02:45Z"
-  },
-  {
    "session": "Builder (pm-run 50281100882, group 000)",
    "id": 5,
    "record": {
@@ -4295,7 +4284,23 @@
    },
    "n": 20479,
    "at": "2026-12-18T19:05:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The one scheduler call fires every 15 minutes on live, not every minute: dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01 (live-read runs 50365716696, 50366130955); Scheduled tasks reads 'The one scheduler call: Every 15 minutes' (run 50366661862) while Scheduler::JOBS['scheduler_call'] preset is 'minute'. Also dispatch run 4674 (18:00:01): all 8 fast jobs 'crash' in 0 s. Fi",
+    "why": "Every fast job (support_tick, releases_tick, founder_mail_tick, control_tick, notify_release) runs at 1/15th of its designed cadence; the support clock's time allowed and Jason's notices lag. Jason stated the schedule is 1-minute checks (2026-12-18). Tier IV, senior CEO; Prior Ruling Check: Scheduler::JOBS preset 'minute' (#1200, decisions/0183 \u00a79), R38.",
+    "source": "",
+    "goal": "Support queue: only Tier V reaches Jason",
+    "goal_words": "Support queue: only Tier V reaches Jason",
+    "level": "urgent",
+    "asked_by": "Senior CEO (finding)",
+    "done_when": "/admin/config/scheduler?panel=1, Test Executive: 'The one scheduler call: Every minute'; dispatch_runs shows fast-class rows each minute for 10 minutes; the 18:00 crash explained with evidence"
+   },
+   "n": 20480,
+   "at": "2026-12-18T19:05:49Z"
   }
  ],
- "last_n": 20479
+ "last_n": 20480
 }
