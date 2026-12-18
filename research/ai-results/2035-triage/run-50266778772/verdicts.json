@@ -1,0 +1,81 @@
+{
+ "tickets": [
+  {
+   "id": 1286,
+   "verdict": "do",
+   "why": "Tier 4 review record of #728 (decisions/0180 §4 money): the CFO records its 5 checks (run #3787); open, in flight, never closed here.",
+   "group": "Tier 4 reviews",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 1289,
+   "verdict": "do",
+   "why": "Tier 4 review record of #722 (0180 §4, 0179 order 2): the executive records the 5 checks (run #3797) that no-page release keeps money, security, access, 0066 checks.",
+   "group": "Tier 4 reviews",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CTO"
+  },
+  {
+   "id": 2227,
+   "verdict": "merge",
+   "into": 1229,
+   "why": "Same work: #1229 'Fix the scheduled job guide_live_tick' is in Confirmation; an alarm's state belongs on its ticket (Jason 2026-12-16, #2031)."
+  },
+  {
+   "id": 2228,
+   "verdict": "do",
+   "why": "Repairs set rules R6 (200k handoff) and 0183 §5 (2x norm guard) with code (R0); sessions ran to $25-314 unguarded, so money protected (R5, R36).",
+   "group": "Session guard",
+   "priority": "P1",
+   "scope": "ok",
+   "done_when": "missing: name a committed test (e.g. session-event-guard-test passes) where an event carrying a session id past 200k or 2x norm trips the guard, and the page where it shows",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 2073,
+   "verdict": "do",
+   "why": "Guard cause still live: approve-call loops keep tripping on #118, #194, #2032 (0183 §5); find the cause in the approve path or record it as a check (0183 §8).",
+   "group": "Queue guard causes",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "ok",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2224,
+   "verdict": "do",
+   "why": "The test-ticket path still spawns 'Fix X's test ticket' tickets (21/hour, ticket_spawn_hour 20; #2031); fix at the cause so the paused path lifts.",
+   "group": "Queue guard causes",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name a committed test showing the team's test path opens no more than one ticket per failure and its guard clears",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
