@@ -1,117 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "done_when": "/admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
-   "terms_why": "#2067 r6b's Plan gate: two clauses named no page, words, test or read the verifier can read ('each role whose test failed has its own ticket', 'the count active / failed / why is recorded on this ticket'). Now: the Team page's words ('On standby (0)', 'Test ticket: Passed', both in the page text at 1280 and 390, r3), team_vet_tick's run note on live (the tally and the failed roles' ticket numbers,",
-   "n": 18557,
-   "at": "2026-12-17T22:37:01Z"
-  },
-  {
-   "session": "PM task call (199-261217223016)",
-   "id": 199,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 199-261217223016 \u00b7 verify: pass, 1 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50173622691). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18558,
-   "at": "2026-12-17T22:37:10Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (r3): already set, cited, nothing new decided. decisions/0183 \u00a76 (move 10369: Confirm runs the job at once) and #2110's stand-in (releases #722, #727): r3 makes the stand-in actually reach staging. decisions/0165 \u00a71: staging runs its own jobs only while that switch is on; kept (off still records 'Not run: \u2026 own jobs are off'). Scheduler::syncStaging (live's cron lines of the moment the switch was pressed) is the cause, read in live code; live runs staging's own copy of team_vet_tick.php from its own folder and .env with a clean environment, as the account's cron runs staging's lines. staging-tables.php:45 (team_settings reaches live at Publish) kept: live reads staging's newer vet:* rows read-only for the Team page and the tally (TeamVet::results), it never writes them. design/table-standard.md \u00a78 (group rows open to their members): r3 adds the kit's 'open' flag (default unchanged); the Team page opens its working layers so each role's Test ticket is in the page text; standby stays folded (piece2-team spec \u00a73). Suggest a change to design/table-standard.md \u00a78: 'a group whose members are the page's subject may open as the page opens'. R17: the cell carries 'Test ticket: \u2026' since a phone's column label is CSS, not page text. Failed roles' tickets: GaugeTasks::add (one per title stands), TicketGuard's growth check applies.",
-    "role": "Builder"
-   },
-   "n": 18559,
-   "at": "2026-12-17T22:37:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 862,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50174314244 plans its scope and Done when (with #862, #2071, #12).",
-    "role": "project-manager"
-   },
-   "n": 18560,
-   "at": "2026-12-17T22:37:16Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 2071,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50174314244 plans its scope and Done when (with #862, #2071, #12).",
-    "role": "project-manager"
-   },
-   "n": 18561,
-   "at": "2026-12-17T22:37:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 12,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50174314244 plans its scope and Done when (with #862, #2071, #12).",
-    "role": "project-manager"
-   },
-   "n": 18562,
-   "at": "2026-12-17T22:37:21Z"
-  },
-  {
-   "session": "PM task call (2144-261217223018)",
-   "id": 2144,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 18563,
-   "at": "2026-12-17T22:37:34Z"
-  },
-  {
-   "session": "PM task call (2144-261217223018)",
-   "id": 2144,
-   "record": {
-    "kind": "result",
-    "body": "/admin/config/ai shows the heading at 1280 and 390 (live-read/dw-admin-config-ai-1280.txt). ai-cap-hold-test 8 of 8 and ai-cap-pools-test 13 of 13 pass against traverse-3way-sync/sync-app. Release #730 Live 22:15:56Z, byte-checked (live-read/ticket.json). Not shown: the CFO's record of the cap and its reset date on this ticket: the ticket thread isn't in live-read/ and no CFO record appears in queue-moves.json; needs the thread read.",
-    "role": "PM task call"
-   },
-   "n": 18564,
-   "at": "2026-12-17T22:37:53Z"
-  },
-  {
-   "session": "PM task call (2144-261217223018)",
-   "id": 2144,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: unread on the CFO record",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 18565,
-   "at": "2026-12-17T22:37:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 862,
-   "goal": "The Supabase pre-flight line reads ready (index complete, locked down) so Start the system's gate (decisions/0163 \u00a710) passes for the operators.",
-   "n": 18566,
-   "at": "2026-12-17T22:38:21Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 862,
-   "done_when": "/admin/config/preflight shows 'none waiting'; vectors-backlog-test passes; live: the Supabase line on /admin/config/preflight is green and its ticket closes by itself",
-   "n": 18567,
-   "at": "2026-12-17T22:38:23Z"
-  },
-  {
    "session": "Project Manager (pm-run 50174314244, plan 000)",
    "id": 862,
    "scope": "app/lib/Vectors.php, app/lib/Preflight.php, app/lib/SearchIndex.php",
@@ -8915,7 +8804,18 @@
    },
    "n": 19386,
    "at": "2026-12-18T04:37:01Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2157,
+   "record": {
+    "kind": "release",
+    "body": "Sent crawler-review-2157-2.zip (#2157 r2; PR 2630, in main), built on Sync 04:18 UTC. Review's load runs no AutoImport::advance and wakes nothing (listings_tick keeps its 15-minute schedule). Each part of the load is timed into page_cache 'timing:crawler-review'. The window loop is bounded at 10 s, and what's left is said ('Not read yet:'). Named test review_load_2157.php: 8/8 on the build, 4 fail on live. Replaces #754.",
+    "role": "Builder"
+   },
+   "n": 19387,
+   "at": "2026-12-18T04:38:26Z"
   }
  ],
- "last_n": 19385
+ "last_n": 19387
 }
