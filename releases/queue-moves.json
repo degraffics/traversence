@@ -1,107 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50167879529, group 000)",
-   "id": 2144,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50167879529: done \u00b7 ai-cap-hold-2144.zip \u00b7 cost $0.62 (the builder's call, for the group #2144). https://github.com/degraffics/traversence/actions/runs/50167879529",
-    "role": "Builder"
-   },
-   "n": 18452,
-   "at": "2026-12-17T22:07:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50167879529)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50167879529 group 000 (#2144): done (#2144 done) \u00b7 ai-cap-hold-2144.zip; cost $0.62",
-    "role": "Project Manager"
-   },
-   "n": 18453,
-   "at": "2026-12-17T22:07:02Z"
-  },
-  {
-   "session": "PM task call (139-261217220003)",
-   "id": 139,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 139-261217220003 \u00b7 verify: pass, 3 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50168047978). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18454,
-   "at": "2026-12-17T22:07:22Z"
-  },
-  {
-   "session": "PM task call (2033-261217220002)",
-   "id": 2033,
-   "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 18455,
-   "at": "2026-12-17T22:07:24Z"
-  },
-  {
-   "session": "PM task call (2110-261217220016)",
-   "id": 2110,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 18456,
-   "at": "2026-12-17T22:07:40Z"
-  },
-  {
-   "session": "PM task call (2033-261217220002)",
-   "id": 2033,
-   "record": {
-    "kind": "result",
-    "body": "Seen: Thresholds shows console_month_usd (standing, 109, no December) and batch_month_usd 69 (live-read/dw-admin-config-thresholds-1280.txt l.1152,1368-1377). batchrun_limit/run/test/cache tests pass on the mirror. Not shown: batch_feeder_test (no such file, no Batch feeder code in the mirror); ai_batches rows and the 'Batch first' line (not in live-read; queue.json has none); FAQ 0890 not found in the mirror.",
-    "role": "PM task call"
-   },
-   "n": 18457,
-   "at": "2026-12-17T22:07:43Z"
-  },
-  {
-   "session": "PM task call (2033-261217220002)",
-   "id": 2033,
-   "record": {
-    "kind": "end",
-    "body": "verify: unread",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 18458,
-   "at": "2026-12-17T22:07:45Z"
-  },
-  {
-   "session": "PM task call (2110-261217220016)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "Seen: dw-admin-config-team-1280.txt line 295-296: Active only (44), On standby (0) (met). Not shown: 'Test ticket: Passed' per role (no 'Test ticket' column in the page text; only 'Passed' words from the release-check gauge, line 158), and no tally: team_vet_tick's run 2026-12-17 15:00:15 note 'Not run: the staging copy didn't answer within 60 minutes', so no test tickets ran. Not shown: failed-role tickets and the active/failed/why count on this ticket (need the test tickets to run). Waits on team_audit_tick's nightly full pass (Scheduled tasks 'The Team's daily audit'). Verifier run https://github.com/degraffics/traversence/actions/runs/50168112240 passed only the page words.",
-    "role": "PM task call"
-   },
-   "n": 18459,
-   "at": "2026-12-17T22:07:55Z"
-  },
-  {
-   "session": "PM task call (2110-261217220016)",
-   "id": 2110,
-   "record": {
-    "kind": "end",
-    "body": "verify ends: fail, not yet observable",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 18460,
-   "at": "2026-12-17T22:07:58Z"
-  },
-  {
    "session": "Project Manager (pm-run 50167879529)",
    "id": 2035,
    "record": {
@@ -9161,7 +9060,18 @@
    },
    "n": 19302,
    "at": "2026-12-18T04:06:51Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50222236080)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50222236080 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19303,
+   "at": "2026-12-18T04:08:09Z"
   }
  ],
- "last_n": 19300
+ "last_n": 19303
 }
