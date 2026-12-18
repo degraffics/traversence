@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T12:00:41.146Z",
+ "at": "2026-12-18T12:03:04.340Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -120,6 +120,14 @@
    "tier": null,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 41,
+   "what": "Your cleanup, visual fixes, purge lists",
+   "owner": "system · System Architect",
+   "tier": 5,
+   "offered_utc": "2026-12-17T22:15:10Z",
+   "at_utc": "2026-11-24T13:54:18Z"
   },
   {
    "id": 85,
@@ -1354,13 +1362,13 @@
    "tier": 5,
    "build_brief": "1) website/user/api/notices.php: delete via the sync's delete path (a drop: R3 needs the Tier 4 Prior Ruling Check on the ticket citing decisions/0137 §6 first; git grep on the mirror finds no caller of user/api/notices.php in app/, website/ or trvgo/, only Notices.php lib stays). 2) website/admin/settings.php: NOT in scope: DEFAULT_GEO_HUB_SLUG is read by app/lib/crawler/IntakeStager.php, IntakeClusters.php and website/api/ingest.php, so the 'Default place' row (line 164) stays; recorded why. Follow-ups, own tickets: _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK), S3 bucket purge and AWS key narrowing, merged-branch cleanup, unused-names list (Control Board). Visual fixes list done (#153,#158,#159). Test the apply session adds: a tools/ test that the file is absent from the release zip's live set and no file in app/ or website/ references user/api/notices.",
    "done_when": "Every item in the three lists of handoffs/session-manager.md item 6 (For Jason to address, Visual fixes, To purge or remove) is either done and confirmed in its records or live, or has its own Work-queue ticket.",
-   "session": "PM task call (41-261217224447)",
-   "returned": "Returned to the queue Dec 17, 20:47 UTC: PM task call (41-261217084458) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 12:02 UTC: PM task call (41-261217224447) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -1369,9 +1377,9 @@
    "offered_utc": "2026-12-17T22:15:10Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -4402,8 +4410,8 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "/admin/config/scheduler shows 'The jobs that keep the site running on time'; job_audit_test passes; releases_event_test passes; Live: the Scheduled tasks page shows no job Late for 7 days",
-   "session": "PM task call (694-261217235836)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 12:02 UTC: PM task call (694-261217235836) was silent on it.",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
    ],
@@ -4443,7 +4451,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11242,45 +11250,6 @@
    "late": false
   },
   {
-   "id": 2245,
-   "at_utc": "2026-12-18T11:45:02Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guides on demand (job) keeps flapping",
-   "what": "Alarm: Guides on demand (job) keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 18, 11:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 18, 11:05 AM UTC · last started Dec 18, 11:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admi",
-   "source": "The system: an alarm (joblate:guide_ondemand_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2245 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2246,
    "at_utc": "2026-12-18T11:45:49Z",
    "gauge": "area:alarms",
@@ -11311,6 +11280,45 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2246 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2247,
+   "at_utc": "2026-12-18T12:02:25Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 11:54 UTC: a change on #2110: a result record (and 9 more changes)) ended and the same work waits, unchanged: #2244, #2245, #2246. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and reso",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2247 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11728,8 +11736,32 @@
    }
   ],
   "untyped": {
-   "count": 279,
+   "count": 283,
    "last_day": [
+    {
+     "record": 37322,
+     "ticket": 41,
+     "kind": "incident",
+     "words": "R6: PM task call (41-261217224447) · task #41 · 2026-12-18 12:02 UTC · claim held with no sign of work since Dec 18, 00…"
+    },
+    {
+     "record": 37321,
+     "ticket": 41,
+     "kind": "incident",
+     "words": "0182: ticket #41 · task #41 · 2026-12-18 12:02 UTC · No activity for 12 hours at Building (Priority 4: its stall time i…"
+    },
+    {
+     "record": 37320,
+     "ticket": 694,
+     "kind": "incident",
+     "words": "R6: PM task call (694-261217235836) · task #694 · 2026-12-18 12:02 UTC · claim held with no sign of work since Dec 17, …"
+    },
+    {
+     "record": 37319,
+     "ticket": 694,
+     "kind": "incident",
+     "words": "0182: ticket #694 · task #694 · 2026-12-18 12:02 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
     {
      "record": 37288,
      "ticket": 2110,
@@ -11825,30 +11857,6 @@
      "ticket": 86,
      "kind": "incident",
      "words": "0182: PM task call (86-261218101514) · task #86 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: the jo…"
-    },
-    {
-     "record": 36857,
-     "ticket": 86,
-     "kind": "outcome",
-     "words": "Task call 86-261218101514: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/traver…"
-    },
-    {
-     "record": 36813,
-     "ticket": 1207,
-     "kind": "incident",
-     "words": "0182: ticket #1207 · task #1207 · 2026-12-18 10:15 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 36810,
-     "ticket": 842,
-     "kind": "incident",
-     "words": "0182: ticket #842 · task #842 · 2026-12-18 10:15 UTC · At Confirmation with no release named and no \"Landed on main\" re…"
-    },
-    {
-     "record": 36706,
-     "ticket": 1381,
-     "kind": "incident",
-     "words": "0182: PM task call (1381-261218094954) · task #1381 · 2026-12-18 10:00 UTC · its check failed or it gave no verdict: Le…"
     }
    ]
   },
@@ -11880,10 +11888,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18487,
+   "agent": 18493,
    "escalation": 241,
    "substitution": 588,
-   "person": 3582,
+   "person": 3590,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -11994,10 +12002,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1319,
+    "agent": 1325,
     "escalation": 7,
     "substitution": 34,
-    "person": 889,
+    "person": 897,
     "governance": 9
    }
   ],
@@ -12071,7 +12079,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1309,
+    "person": 1313,
     "governance": 22
    },
    {
@@ -12100,10 +12108,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 15195,
+    "agent": 15201,
     "escalation": 167,
     "substitution": 381,
-    "person": 1271,
+    "person": 1274,
     "governance": 110
    },
    {
@@ -12111,7 +12119,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 444,
+    "person": 445,
     "governance": 25
    },
    {
@@ -13091,7 +13099,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 441,
+    "person": 445,
     "governance": 3
    },
    {
@@ -13115,10 +13123,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 824,
+    "agent": 830,
     "escalation": 7,
     "substitution": 21,
-    "person": 245,
+    "person": 248,
     "governance": 5
    },
    {
@@ -13127,7 +13135,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 122,
+    "person": 123,
     "governance": 1
    },
    {
@@ -13383,9 +13391,9 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 155,
+  "planning": 156,
   "briefs_being_completed": 9,
-  "building": 7,
+  "building": 6,
   "implementation": 0,
   "confirmation": 93,
   "stuck": 45,
