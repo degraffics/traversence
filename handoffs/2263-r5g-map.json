@@ -1,0 +1,91 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "r5g",
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:closeProofOnce"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportIntake.php:closeProofOnce"
+ ],
+ "new": [
+  "app/lib/SupportIntake.php:correctProofLabelOnce"
+ ],
+ "gaps": [
+  {
+   "name": "Engine labels name an actor",
+   "what": "EVENT_WORDS has confirmed = \"The requester confirmed\", used for a close made by a ruling (r5d).",
+   "suggest": "A new event closed_by_ruling, \"Closed by ruling\"; confirmed stays the requester's only. A Suggest a change to 0184 \u00a72 to list it."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "TRV-20261218-00013's thread",
+   "expected": "the old status line stays and a new \"Correction:\" line says it was closed by ruling, not confirmed by a requester",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "TRV-20261218-00013's thread, no sideways scroll",
+   "expected": "the old status line stays and a new \"Correction:\" line says it was closed by ruling, not confirmed by a requester",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the engine's close by ruling",
+   "expected": "reads Closed by ruling: <reason>; a ruling without its reason is refused",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5g.php"
+  }
+ ],
+ "roles": []
+}
