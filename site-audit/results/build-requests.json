@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:24:19.345Z",
+ "at": "2026-12-18T02:25:49.901Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -248,6 +248,14 @@
    "tier": 2,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:40Z"
+  },
+  {
+   "id": 710,
+   "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-18T00:30:46Z",
+   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 725,
@@ -5061,9 +5069,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #378, #382.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "new-work-710-2.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
@@ -5071,7 +5079,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5080,9 +5088,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -7294,7 +7302,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/queue-dispatch-tests draftcheck tests: '- none' parses to no question; a guessed-API, moved-file or unanswered-mirror check records 'redraft', is redrafted at once and failedChecks stays 0; two real questions still escalate; the redraft after a moved file tells the model the file is carried fresh. On live after Live: no new 'Help request (escalation): … draft checks' whose counted checks are of those kinds.",
-   "session": "PM task call (924-261218021525)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 924-261212000223 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11489,11 +11497,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 40,
-    "new_since_last_audit": 40,
+    "total": 41,
+    "new_since_last_audit": 41,
     "trend": "new",
     "by": {
-     "TaskCall": 31,
+     "TaskCall": 32,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11785,7 +11793,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 169,
+   "TaskCall": 170,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11892,8 +11900,14 @@
    }
   ],
   "untyped": {
-   "count": 406,
+   "count": 407,
    "last_day": [
+    {
+     "record": 35318,
+     "ticket": 924,
+     "kind": "outcome",
+     "words": "Task call 924-261218021525: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
     {
      "record": 35307,
      "ticket": 4,
@@ -12007,18 +12021,12 @@
      "ticket": 2067,
      "kind": "incident",
      "words": "0182: PM task call (2067-261218003040) · task #2067 · 2026-12-18 00:32 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 34915,
-     "ticket": 2067,
-     "kind": "outcome",
-     "words": "Task call 2067-261218003040: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (40): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (41): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -12044,10 +12052,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17461,
+   "agent": 17468,
    "escalation": 241,
    "substitution": 559,
-   "person": 2870,
+   "person": 2872,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12158,10 +12166,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 293,
+    "agent": 300,
     "escalation": 7,
     "substitution": 5,
-    "person": 177,
+    "person": 179,
     "governance": 1
    }
   ],
@@ -12235,7 +12243,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 962,
+    "person": 963,
     "governance": 19
    },
    {
@@ -12272,10 +12280,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14547,
+    "agent": 14554,
     "escalation": 167,
     "substitution": 363,
-    "person": 1076,
+    "person": 1077,
     "governance": 106
    },
    {
@@ -13228,7 +13236,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 94,
+    "person": 95,
     "governance": 0
    },
    {
@@ -13243,10 +13251,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 176,
+    "agent": 183,
     "escalation": 7,
     "substitution": 3,
-    "person": 50,
+    "person": 51,
     "governance": 1
    },
    {
@@ -13487,7 +13495,7 @@
   "planning": 175,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 1,
+  "implementation": 0,
   "confirmation": 74,
   "stuck": 45,
   "done": 980
