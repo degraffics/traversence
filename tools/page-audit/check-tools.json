@@ -103,6 +103,12 @@
       "file": "tools/page-audit/rules_check.py",
       "stage": "Package",
       "does": "a failure path a release adds that only logs (ControlLog::add, ControlAlarms::raise, error_log) with no ticket event is refused with file:line and the replacement; code live already has is never refused (send.py runs it on every zip)"
+    },
+    "handoff_no_procedure": {
+      "in": "rules_drift",
+      "file": "tools/page-audit/rules_drift.py",
+      "stage": "Hand-off",
+      "does": "a changed handoffs/senior-ceo-*.md that carries a procedure (steps to run) instead of state and pointers is refused, unless the line points to the catalogue or a playbook (rules_check.handoff_problems)"
     }
   }
 }

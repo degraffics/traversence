@@ -307,6 +307,34 @@ def check_failure_is_ticket(ctx):
     return True, 'no log-only failure path added in %d changed file%s' % (len(ctx.zip), '' if len(ctx.zip) == 1 else 's')
 
 
+# HANDOFF-NO-PROCEDURE (#2276 move 20500): a hand-off carries state and pointers, never procedures. The words are in releases/rules.json "handoff_procedure".
+def handoff_problems(path, text, docs=DOCS):
+    """[message] for each line of a senior-CEO hand-off that is a procedure: a list item or sentence starting with a procedure verb, holding a
+    procedure phrase or a backticked command to run, with no pointer to the catalogue or a playbook on the same line."""
+    try:
+        cfg = rr.load(docs).get('handoff_procedure') or {}
+    except (OSError, ValueError):
+        cfg = {}
+    if not cfg:
+        return []
+    verbs = '|'.join(re.escape(v) for v in sorted(cfg['verbs'], key=len, reverse=True))
+    start = re.compile(r'^\s*(?:[-*]|\d+[.)])\s+(?:\*\*)?(?:%s)\b' % verbs, re.I)
+    out, fence = [], False
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.strip().startswith('```'):
+            fence = not fence
+            continue
+        low = line.lower()
+        if fence or line.lstrip().startswith('#') or not line.strip():
+            continue
+        if any(p.lower() in low for p in cfg['pointers']):
+            continue   # it points to where the procedure lives
+        if start.search(line) or any(p in low for p in cfg['phrases']):
+            out.append("%s:%d carries a procedure (\"%s\"): a hand-off holds state and pointers only (#2276 move 20500). Replace it with the state and a pointer to the catalogue action or playbook step that owns it (releases/support-queue-actions.json, releases/support-queue-playbooks.json), or convert the procedure to code. Next: rework in Planning, owner the hand-off's author, before its PR merges" % (
+                path, n, re.sub(r'\s+', ' ', line.strip())[:90]))
+    return out
+
+
 CHECKS = {'failure_is_ticket': check_failure_is_ticket, 'placement': check_placement, 'manifest_only': check_manifest_only, 'signed_in_live': check_signed_in_live, 'phone_390': check_phone_390, 'no_dialogs': check_no_dialogs}
 
 
