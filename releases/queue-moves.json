@@ -1,118 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (139-261217204514)",
-   "id": 139,
-   "record": {
-    "kind": "start",
-    "body": "verify call started",
-    "role": "PM task call"
-   },
-   "n": 18327,
-   "at": "2026-12-17T20:55:39Z"
-  },
-  {
-   "session": "PM task call (139-261217204514)",
-   "id": 139,
-   "record": {
-    "kind": "result",
-    "body": "Release 673 (meeting-kit-139.zip) Live 2026-12-17 10:23Z, byte-checked (live-read/ticket.json). Verifier read pass (3 pages). Promotions page links 'Open the meeting kit' (dw-admin-growth-promotions-1280.txt). Mirror's promotions.php has the kit page, leave-behind, GO codes, trial and store actions. Not shown: the kit page's five rows with pass/fail - /admin/promotions.php?kit=1&listing=<test listing> was not read. RESULT: unread",
-    "role": "PM task call"
-   },
-   "n": 18328,
-   "at": "2026-12-17T20:55:48Z"
-  },
-  {
-   "session": "PM task call (139-261217204514)",
-   "id": 139,
-   "record": {
-    "kind": "end",
-    "body": "unread: kit page not read",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 18329,
-   "at": "2026-12-17T20:55:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50155532250)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50155532250 routes (#2035), mode triage: triage: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (reading tickets and the decisions they cite, one verdict each)",
-    "role": ""
-   },
-   "n": 18330,
-   "at": "2026-12-17T20:56:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50155532250)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50155532250: 3 tickets (3 stale, taken again); route: session, because a session call per batch (the default lane).",
-    "role": ""
-   },
-   "n": 18331,
-   "at": "2026-12-17T20:56:10Z"
-  },
-  {
-   "session": "PM task call (41-261217205438)",
-   "id": 41,
-   "record": {
-    "kind": "start",
-    "body": "ADR check on notices.php removal question",
-    "role": "PM task call"
-   },
-   "n": 18332,
-   "at": "2026-12-17T20:56:14Z"
-  },
-  {
-   "session": "PM task call (41-261217205438)",
-   "id": 41,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (its lane manager) Tier 3 answer: not tier 5; this is a Tier 4 Prior Ruling Check, which the PM cannot record. Set: CLAUDE.md R3 (--drops only after the Tier 4 executive's Prior Ruling Check is on the ticket citing the ADR the removal carries out; Jason's OK only if that check fails). Facts for that check: decisions/0137:445 names /user/api/notices.php as the Notices off-switch, but handoffs/communications.md:177,225 record that the dashboard no longer calls it and the Your communications setting (app/ui/comms-setting.php, Notify, 0172 \u00a74.1 / 0176) replaced it; handoffs/session-manager.md:406 already lists it to delete via the sync's delete path after checking nothing calls it. So the removal carries out the communications build (0172/0176) superseding 0137's off-switch line. Needed: the Tier 4 executive over this lane records that check on #41 (confirming a live-mirror grep finds no caller), then the scope step re-runs with --drops website/user/api/notices.php. Other item-6 entries (S3 bucket, .env leftovers, Default place row, Store.php claim, merged branches, _moved_* drops, records requests, Commons, 0164 7.1) are ops/Jason actions needing their own tickets (R20 ADR-manager check first); Visual fixes already done per the question. R5 link already set (#628 move 1990 (3)).",
-    "role": "PM task call"
-   },
-   "n": 18333,
-   "at": "2026-12-17T20:56:29Z"
-  },
-  {
-   "session": "PM task call (41-261217205438)",
-   "id": 41,
-   "record": {
-    "kind": "result",
-    "body": "answered: Tier 4 Prior Ruling Check needed for notices.php drop; not tier 5",
-    "role": "PM task call"
-   },
-   "n": 18334,
-   "at": "2026-12-17T20:56:31Z"
-  },
-  {
-   "session": "PM task call (41-261217205438)",
-   "id": 41,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 18335,
-   "at": "2026-12-17T20:56:33Z"
-  },
-  {
-   "session": "Session (Project Manager \u00b7 verify)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "20:55 UTC: release team-vet-2110 is live (Release #711, byte-checked, sync 5d35f96). Read from live (live-read run 50155558984): team_settings still holds only vet:project-manager (the old #415 failure), so staging's daily team_audit_tick hasn't run the tests yet, or Publish hasn't carried them. Roster unchanged: 44 Active, 0 On standby, 8 Retired. Checking again after the next daily run.",
-    "role": "Project Manager \u00b7 verify"
-   },
-   "n": 18336,
-   "at": "2026-12-17T20:56:42Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
    "id": 58,
    "record": {
@@ -8939,7 +8827,18 @@
    },
    "n": 19156,
    "at": "2026-12-18T02:55:28Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50212854276)",
+   "id": 710,
+   "record": {
+    "kind": "answer",
+    "body": "PM delivery (#2035) answer: its release new-work-710-3.zip (release #747) was withdrawn by its checks on staging: the rework, sent again as a fixed build (a new name, \"replaces\": [\"new-work-710-3.zip\"]); the checks found: its Done when isn't met on staging: A new ticket shows as New with its entered time and the list sorts by newest (Entered): \"New\" isn't on the page (/admin/config/control?tab=development, phone) (th\u2026, so pm-run 50212854276 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
+    "role": "project-manager"
+   },
+   "n": 19157,
+   "at": "2026-12-18T02:56:43Z"
   }
  ],
- "last_n": 19155
+ "last_n": 19157
 }
