@@ -1,63 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (105-261217201509)",
-   "id": 105,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 18175,
-   "at": "2026-12-17T20:16:37Z"
-  },
-  {
-   "session": "PM task call (628-261217201511)",
-   "id": 628,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call: ADR check of #628 overdue escalation",
-    "role": "PM task call"
-   },
-   "n": 18176,
-   "at": "2026-12-17T20:16:38Z"
-  },
-  {
-   "session": "PM task call (628-261217201511)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: name the event it waits on (a watched condition); no re-take, no close. Already set: R5 link question (Jason 2026-12-10, #628 move 1990 (3)); my replan at move 16544 stands (decisions/0182 \u00a72.1-2.2, 0183 \u00a77). The plan step is live on the mirror (sync-app/lib/DraftCheck.php setPlan/mayPlan/askCollect; queue.py plan). Re-checked now: no 'Plan set: \u2026' record exists yet on #370/#372/#373/#374. Watched condition: a Plan set record appears on those four, or the next DraftCheck draftBatch run + PM collect call (askCollect) completes; the PM then verifies (planstep_test.php, no open 'plan names no file' ask) and moves the stage on evidence (R0). If that run ends with no Plan set records, the PM replans then. No Founder ruling needed; no money (R29).",
-    "role": "PM task call"
-   },
-   "n": 18177,
-   "at": "2026-12-17T20:16:56Z"
-  },
-  {
-   "session": "PM task call (628-261217201511)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call"
-   },
-   "n": 18178,
-   "at": "2026-12-17T20:17:04Z"
-  },
-  {
-   "session": "PM task call (628-261217201511)",
-   "id": 628,
-   "record": {
-    "kind": "end",
-    "body": "answered #33521: watch the draftBatch+collect event",
-    "role": "PM task call",
-    "cost_usd": 0.15
-   },
-   "n": 18179,
-   "at": "2026-12-17T20:17:06Z"
-  },
-  {
    "session": "PM task call (866-261217201502)",
    "id": 866,
    "record": {
@@ -9230,7 +9173,18 @@
    },
    "n": 19036,
    "at": "2026-12-18T02:16:36Z"
+  },
+  {
+   "session": "PM task call (4-261218020755)",
+   "id": 4,
+   "record": {
+    "kind": "result",
+    "body": "Release #744 live, byte-checked 3 files (live-read/ticket.json). Mirror: sync-app/lib/ControlDiagnose.php (steps outside in, 'first' = first non-ok step carries its fixes, Check beside each) and tv_cb_diagnose in admin/control-console.php:715 under each alarm. Run here against test DB lv_main: steps() for site:db gives 1 step first=itself; wf:W0 gives rw:beat,nd:pages,wf:W0 with first=rw:beat; wf:W1 gives svc steps then needs, first=svc:overture. Not shown: the rendered 'Diagnose, outside in' control on the live Control Board (verify-alarms/control text has none; alarm rows sit in folded details so hidden text isn't read) and fix buttons on live. tools/control-board-tests/diagnose-steps.php is not in the repo, so no test case was run.",
+    "role": "PM task call"
+   },
+   "n": 19037,
+   "at": "2026-12-18T02:17:07Z"
   }
  ],
- "last_n": 19036
+ "last_n": 19037
 }
