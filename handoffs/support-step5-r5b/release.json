@@ -1,0 +1,32 @@
+{
+ "title": "Support queue: the proof ticket finds the test member (check+member@) and says so when it can't",
+ "ticket": "2263",
+ "more": "removing SupportQueue::proof() once the proof ticket is seen Resolved on live; the Work queue's cutover",
+ "why": "Support queue step 5, r5b (#2263; the Senior CEO's No-go on r5's proof, ~18:38 UTC: the clock ran every 5 minutes since 18:05 and the list showed no proof ticket). Cause, from the code: SupportQueue::proof() looked up a user with email check@traversence.com, the shared mailbox; the site's test members are check+member@traversence.com (TestAccounts.php l.131), so it found none and returned without a word. r5's test fixture inserted a user at check@, so it passed. Fix: it looks up check+member@traversence.com, and when the member is missing or suspended it writes one Control log line (proc 'support proof') naming the next step (with the URL), once, and the clock's output says 'no proof: …'. Nothing else changes.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/SupportQueue.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5b.php",
+  "tools/support-step5-tests/r5.php",
+  "tools/support-step5-tests/r5a.php"
+ ],
+ "evidence": "r5b.php 8/8 on MariaDB against a mirror-only tree (Sync 18:35 UTC + this zip): only check@ exists → no ticket, a Control log line with the next step, said once; a suspended member → its own line; check+member@ → the proof opens and runs to verified; one ticket however often it is called. The same test on the live copy fails 7 of 8 (it opened a ticket for the mailbox user the fixture made, the very hole). The cause is read from code: no live database read was possible here.",
+ "changes": [
+  {
+   "what": "The proof ticket opens for the test member, or the Control log says what is missing and the next step",
+   "where": "/admin/dashboard/support"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "shows": "Support queue",
+   "what": "the Support queue still draws"
+  }
+ ],
+ "done_when_live": "The live-read `support` run reads /admin/dashboard/support?sq_st=all signed in at 1280 and 390: the proof ticket 'Test ticket: new support queue' is listed (Resolved, thread Received to Resolved with a reply), or the Control log carries 'The proof ticket cannot open' with its next step.",
+ "map": "handoffs/2263-r5b-map.json"
+}
