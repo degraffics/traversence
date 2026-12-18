@@ -5,17 +5,6 @@
    "id": 751,
    "record": {
     "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50159075879 plans its scope and Done when (with #751).",
-    "role": "project-manager"
-   },
-   "n": 18402,
-   "at": "2026-12-17T21:16:13Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50159075879, plan 000)",
-   "id": 751,
-   "record": {
-    "kind": "decision",
     "body": "PM plan (#2035): route: batch, because the plan pool is out since 21:16 UTC (its plan call was refused (rate limit rejected); run 50159075879), until 22:00 UTC or a call that uses a model; plan is thinking only, so it runs on the Batch lane (tools/batch, the API credit), a separate pool (decisions/0183 note 8). pm-run 50159075879's plan call found the plan pool out; the site's scope call does it by the Batch API (DecidingPm::plans).",
     "role": "project-manager"
    },
@@ -8528,7 +8517,18 @@
    },
    "n": 19193,
    "at": "2026-12-18T03:15:39Z"
+  },
+  {
+   "session": "Builder (pm-run 50215239242, group 000)",
+   "id": 733,
+   "record": {
+    "kind": "decision",
+    "body": "Cause of both stops (read from deliveries/releases/2026-12-02-369-*.json and -380-*.json): the before-and-after check's 'could sign in before and can't after' on a test account (#369: viewer, run 46895787219; #380: ops-staff, run 46909642640). Every other check passed on both. #369 changed only app/migrations/2026-12-02_task_seed_10.sql (rows into control_gauge_tasks) and #380 only GaugeTasks.php/staging-tables.php/queue-pull.php, none touching sign-in, so each was a staging sign-in that could not reach staging, not a real access loss (same block withdrew unrelated #472; its resend with changed notes, #476, passed: handoffs/queue-truth-609/README.md). #380 is superseded by live: GaugeTasks::fromGit (traverse-3way-sync sync-app/lib/GaugeTasks.php:1533), table control_gauge_task_git (staging-tables.php OWN), website/api/queue-pull.php (carried live by release #390 staging-preview.zip, Sync 2026-12-03 02:11 UTC). #369 is not resent as is: the queue now takes tickets from git (queue.py new, numbered 2000+), and the migration's MAX(id)+1 inserts would collide; its nine items are ticketed through the queue, with fixes live for sign-up #378, order Save #371, Get Local #370, home credit #374, market search #375, place pop-up #376. Three have no live fix on the mirror (Pulse dialog role, listing Open now, test-copy proofs).",
+    "role": "Builder"
+   },
+   "n": 19194,
+   "at": "2026-12-18T03:16:18Z"
   }
  ],
- "last_n": 19190
+ "last_n": 19194
 }
