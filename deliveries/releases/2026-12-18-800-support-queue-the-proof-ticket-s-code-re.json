@@ -6,13 +6,13 @@
     "zip": "support-step5-r5d.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 19:08:18",
-    "staged_at": null,
+    "staged_at": "2026-12-18 19:08:20",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -38,7 +38,44 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-18T19:08:22+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "3 checked"
+            ],
+            [
+                "Pages answer",
+                null,
+                "Couldn't check 1 page (/admin/dashboard/support (302)): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them (live-read support, the map's done_when tool) judges them; 2 other pages answered"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                true,
+                "0 endpoint and admin files keep every guard"
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "4 files read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                null,
+                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-18T19:08:17+00:00",
@@ -54,6 +91,11 @@
             "at": "2026-12-18T19:08:18+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-18T19:08:22+00:00",
+            "by": 0,
+            "msg": "Put on staging (4 files); its checks passed."
         }
     ]
 }
