@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T23:57:19.273Z",
+ "at": "2026-12-18T00:16:30.443Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -24,14 +24,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T08:26:57Z"
-  },
-  {
-   "id": 2067,
-   "what": "The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-17T04:39:45Z"
   },
   {
    "id": 2110,
@@ -972,7 +964,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -1637,7 +1629,7 @@
    "release": "",
    "ticket": "work",
    "stage": "building",
-   "tier": null,
+   "tier": 5,
    "build_brief": "1) website/user/api/notices.php: delete via the sync's delete path (a drop: R3 needs the Tier 4 Prior Ruling Check on the ticket citing decisions/0137 §6 first; git grep on the mirror finds no caller of user/api/notices.php in app/, website/ or trvgo/, only Notices.php lib stays). 2) website/admin/settings.php: NOT in scope: DEFAULT_GEO_HUB_SLUG is read by app/lib/crawler/IntakeStager.php, IntakeClusters.php and website/api/ingest.php, so the 'Default place' row (line 164) stays; recorded why. Follow-ups, own tickets: _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK), S3 bucket purge and AWS key narrowing, merged-branch cleanup, unused-names list (Control Board). Visual fixes list done (#153,#158,#159). Test the apply session adds: a tools/ test that the file is absent from the release zip's live set and no file in app/ or website/ references user/api/notices.",
    "done_when": "Every item in the three lists of handoffs/session-manager.md item 6 (For Jason to address, Visual fixes, To purge or remove) is either done and confirmed in its records or live, or has its own Work-queue ticket.",
    "session": "PM task call (41-261217224447)",
@@ -2192,7 +2184,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -2916,7 +2908,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The Founder's meeting-kit page (in the admin, under promotions.php) lists the kit's five parts, each with a live pass/fail from a real check: (1) enhanced page: a test listing's page shows <meta name=robots noindex,nofollow> while its account is promotional and loses it on conversion (0034); (2) prototype store: a draft storefront for that listing opens with Preview and is not public (0139); (3) GO Codes: three codes (door, handout, event) resolve on trvgo.us and the admin shows each one's count after a test scan (0094); (4) leave-behind: a printable page shows the claim link and a QR that decodes to it (0081); (5) members' Core trial: a 30/60/90-day trial with review date can be granted from the admin and shows on the member's account, Core only (0034, 0181); all five rows pass on live",
-   "session": "PM task call (139-261217234533)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then.",
@@ -4484,7 +4476,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Next up",
+   "status": "Ready",
    "late": false
   },
   {
@@ -4725,7 +4717,7 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "/admin/config/scheduler shows 'The jobs that keep the site running on time'; job_audit_test passes; releases_event_test passes; Live: the Scheduled tasks page shows no job Late for 7 days",
-   "session": "",
+   "session": "PM task call (694-261217235836)",
    "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -4766,7 +4758,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Waiting on approval",
+   "status": "In progress",
    "late": false
   },
   {
@@ -4801,7 +4793,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Ready",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -9475,7 +9467,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9558,7 +9550,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9959,18 +9951,18 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "session": "",
+   "session": "PM task call (2067-261218000804)",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "2026-12-17T04:39:47Z",
    "expedited_why": "Jason, 2026-12-17 ~13:00 UTC: '#2067 we need all of this expedited, the system is working but we are not done with the fixes... so it must zoom zoom to done so the system runs correctly.'",
@@ -9981,7 +9973,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Delayed",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -10649,8 +10641,8 @@
    "offered_utc": "2026-12-17T20:15:20Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "Delayed",
    "late": false
   },
@@ -11130,6 +11122,183 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2158,
+   "at_utc": "2026-12-18T00:00:02Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Fix the scheduled job notify_release: Quiet hours: held email keeps failing",
+   "what": "Fix the scheduled job notify_release: Quiet hours: held email keeps failing",
+   "was": "task",
+   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: Its process could not be started.",
+   "source": "the scheduler (#608)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2159,
+   "at_utc": "2026-12-18T00:00:50Z",
+   "gauge": "area:backlog",
+   "build": "",
+   "item": "Decide: Your cleanup, visual fixes, purge lists",
+   "what": "Decide: Your cleanup, visual fixes, purge lists",
+   "was": "task",
+   "why": "The Project Manager asks the Founder to approve task #41 (Tier 5, decisions/0182 Settled 3): Lists in session-manager.md",
+   "source": "the Project Manager (approval of task #41)",
+   "owner": "",
+   "release": "",
+   "ticket": "resolution",
+   "stage": "brief",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Resolution · Brief",
+   "status": "Brief being written",
+   "late": false
+  },
+  {
+   "id": 2160,
+   "at_utc": "2026-12-18T00:15:33Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A verify that can't read its page, or a question already answered, isn't run again until something changes",
+   "what": "A verify that can't read its page, or a question already answered, isn't run again until something changes",
+   "was": "task",
+   "why": "ADR check: already set. claude-docs/ticket-blueprint.md Step 11 ('a page it can't read is re-read twice, then goes to the verifier's lane, never passed unread') and Step 12 ('two failures in a stage' start escalation). So this implements a set rule; no new policy. Already built off-process and independently verified (incident move 18831): r6g, tools/pm-task/gate.py (PR #2605, Verify: pass, move 18",
+   "source": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 00:15 UTC · Create new ticket, draft #23",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "A verify that can't read its page, or a question already answered, isn't run again until something changes: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read this clause of its Done when: \"A verify that can't read its page, or a question already answered, isn't run again until …\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2160 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2161,
+   "at_utc": "2026-12-18T00:15:38Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A verify's judging step runs on the Batch lane; the live read and named tests stay on the plan",
+   "what": "A verify's judging step runs on the Batch lane; the live read and named tests stay on the plan",
+   "was": "task",
+   "why": "ADR check: already set. decisions/0183 note 8 (batch-first) and Jason's 2026-12-17 direction; #2033 r3 (release #731) is the Batch feeder it would use. This implements a set rule. Input to the plan: handoffs/2067-r6i-design.md (PR #2609): a new thinking-only call kind, judge, whose answer ends as TaskCall::outcome for the verify, falling back to the session path when the lane holds. Nothing is bui",
+   "source": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 00:15 UTC · Create new ticket, draft #24",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "A verify's judging step runs on the Batch lane; the live read and named tests stay on the plan: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A verify's judging step runs on the Batch lane\": it names no page, quoted words, test or live-read read the verifier can read; \"the live read and named tests stay on the plan: its check passes on live and stays passing\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the ",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2162,
+   "at_utc": "2026-12-18T00:15:41Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A page the verify can't read goes to the audit team member who reads it as a person; ticket records are read from the ticket thread",
+   "what": "A page the verify can't read goes to the audit team member who reads it as a person; ticket records are read from the ticket thread",
+   "was": "task",
+   "why": "ADR check: already set. claude-docs/ticket-blueprint.md Step 11: the audit team confirms on live, the account advocates walk their paths at 1280 and 390 as each account type, and a page the verifier can't read twice goes on, never passed unread. This implements a set rule. It builds on r6h's live-read gap (release #739): the gap routes to the advocate for the account type the Done when names, whos",
+   "source": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 00:15 UTC · Create new ticket, draft #25",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "A page the verify can't read goes to the audit team member who reads it as a person; ticket records are read from the ticket thread: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "2026-12-18T00:15:51Z",
+   "expedited_why": "Jason, 2026-12-18 ~00:12 UTC, in the CEO/PM session: 'Failing to read like a person is why the audit team was created'",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2162 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Next up",
+   "late": false
   }
  ],
  "corrections": {
@@ -11164,11 +11333,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 37,
-    "new_since_last_audit": 37,
+    "total": 38,
+    "new_since_last_audit": 38,
     "trend": "new",
     "by": {
-     "TaskCall": 28,
+     "TaskCall": 29,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11279,13 +11448,14 @@
     "label": "A session broke a working rule (its rule code on the incident)",
     "step": "session",
     "role": "project-manager",
-    "total": 4,
+    "total": 5,
     "new_since_last_audit": 0,
     "trend": "same",
     "by": {
      "builder session (release #476, #609)": 1,
      "CEO": 1,
-     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2
+     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
+     "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1
     },
     "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
     "ticket": {
@@ -11300,11 +11470,12 @@
     "label": "A ticket at the wrong stage",
     "step": "routing",
     "role": "project-manager",
-    "total": 4,
+    "total": 5,
     "new_since_last_audit": 0,
     "trend": "same",
     "by": {
      "Builder (r3)": 1,
+     "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
      "PM delivery (pm-run 50134400417)": 1,
      "PM task call (verify)": 1,
      "Releases live → stage (r3)": 1
@@ -11457,7 +11628,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 166,
+   "TaskCall": 167,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11466,6 +11637,7 @@
    "apply call": 2,
    "release check (before and after)": 2,
    "CEO review": 2,
+   "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
    "collect (DraftCheck::scopeFor)": 1,
    "builder session": 1,
    "GaugeTasks::advance": 1,
@@ -11480,6 +11652,11 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 2071,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::lastLooked (app/lib/Releases.php), BeforeAfter::tickPace (app/lib/BeforeAfter.php), Database::t (app/lib/Database.php). The re…"
+   },
    {
     "ticket": 691,
     "type": "",
@@ -11557,8 +11734,50 @@
    }
   ],
   "untyped": {
-   "count": 395,
+   "count": 392,
    "last_day": [
+    {
+     "record": 34781,
+     "ticket": 161,
+     "kind": "incident",
+     "words": "0182: ticket #161 · task #161 · 2026-12-18 00:03 UTC · No activity for 8.1 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 34776,
+     "ticket": 118,
+     "kind": "incident",
+     "words": "0182: ticket #118 · task #118 · 2026-12-18 00:03 UTC · No activity for 8.1 hours at Building (Priority 2: its stall tim…"
+    },
+    {
+     "record": 34773,
+     "ticket": 2031,
+     "kind": "incident",
+     "words": "0182: ticket #2031 · task #2031 · 2026-12-18 00:03 UTC · No activity for 10.1 hours at Confirmation (Priority 2: its st…"
+    },
+    {
+     "record": 34768,
+     "ticket": 89,
+     "kind": "incident",
+     "words": "0182: ticket #89 · task #89 · 2026-12-18 00:03 UTC · No activity for 10.3 hours at Confirmation (Priority 2: its stall …"
+    },
+    {
+     "record": 34761,
+     "ticket": 260,
+     "kind": "incident",
+     "words": "0182: ticket #260 · task #260 · 2026-12-18 00:03 UTC · No activity for 15.2 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 34753,
+     "ticket": 139,
+     "kind": "outcome",
+     "words": "Task call 139-261217234533: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
+    {
+     "record": 34738,
+     "ticket": 218,
+     "kind": "incident",
+     "words": "0182: release company-identity.zip · task #218 · 2026-12-18 00:00 UTC · Live (company-identity.zip) without a byte-chec…"
+    },
     {
      "record": 34710,
      "ticket": 2144,
@@ -11636,61 +11855,19 @@
      "ticket": 160,
      "kind": "incident",
      "words": "0182: ticket #160 · task #160 · 2026-12-17 22:30 UTC · No activity for 5.5 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 34219,
-     "ticket": 2144,
-     "kind": "outcome",
-     "words": "Task call 2144-261217221736: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
-    },
-    {
-     "record": 34203,
-     "ticket": 199,
-     "kind": "outcome",
-     "words": "Task call 199-261217220004: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 34175,
-     "ticket": 139,
-     "kind": "outcome",
-     "words": "Task call 139-261217220003: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 34162,
-     "ticket": 1031,
-     "kind": "incident",
-     "words": "0182: ticket #1031 · task #1031 · 2026-12-17 22:15 UTC · No activity for 5.5 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 34139,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: PM task call (2033-261217220002) · task #2033 · 2026-12-17 22:12 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 34138,
-     "ticket": 2033,
-     "kind": "outcome",
-     "words": "Task call 2033-261217220002: failed · the Batch feeder isn't built (no `batch_feeder_test` or feeder code in the mirror…"
-    },
-    {
-     "record": 34125,
-     "ticket": 2110,
-     "kind": "outcome",
-     "words": "Task call 2110-261217220016: failed · not yet observable: waits on team_audit_tick (The Team's daily audit) nightly ful…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (37): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (38): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
-   "session-rule (4): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
-   "wrong-stage (4): GaugeTasks::move and PmCommand::reconcile · #1209 building",
+   "session-rule (5): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
+   "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
@@ -11699,7 +11876,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-12-04T00:00:00Z",
+   "from_utc": "2026-12-05T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -11709,22 +11886,14 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17226,
-   "escalation": 234,
-   "substitution": 632,
-   "person": 2714,
-   "governance": 203
+   "agent": 17217,
+   "escalation": 239,
+   "substitution": 554,
+   "person": 2721,
+   "governance": 195
   },
-  "agent_share": 0.952,
+  "agent_share": 0.956,
   "days": [
-   {
-    "day": "2026-12-04",
-    "agent": 61,
-    "escalation": 0,
-    "substitution": 78,
-    "person": 26,
-    "governance": 8
-   },
    {
     "day": "2026-12-05",
     "agent": 13,
@@ -11823,17 +11992,25 @@
    },
    {
     "day": "2026-12-17",
-    "agent": 3917,
+    "agent": 3920,
     "escalation": 125,
     "substitution": 90,
-    "person": 2076,
+    "person": 2081,
     "governance": 47
+   },
+   {
+    "day": "2026-12-18",
+    "agent": 49,
+    "escalation": 5,
+    "substitution": 0,
+    "person": 28,
+    "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 13,
+    "agent": 15,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11843,13 +12020,13 @@
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 11,
-    "substitution": 29,
-    "person": 206,
+    "substitution": 24,
+    "person": 196,
     "governance": 23
    },
    {
     "role": "Chief Financial Officer",
-    "agent": 16,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11857,7 +12034,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 32,
+    "agent": 31,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11881,7 +12058,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 85,
+    "agent": 82,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11900,8 +12077,8 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 866,
-    "governance": 20
+    "person": 879,
+    "governance": 19
    },
    {
     "role": "Guard rails",
@@ -11937,19 +12114,19 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14421,
-    "escalation": 160,
-    "substitution": 419,
-    "person": 1039,
-    "governance": 111
+    "agent": 14412,
+    "escalation": 165,
+    "substitution": 360,
+    "person": 1037,
+    "governance": 105
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 80,
-    "person": 322,
-    "governance": 25
+    "substitution": 66,
+    "person": 328,
+    "governance": 24
    },
    {
     "role": "Sales Director",
@@ -12017,7 +12194,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 591,
+    "agent": 597,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12041,78 +12218,6 @@
    }
   ],
   "day_role": [
-   {
-    "day": "2026-12-04",
-    "role": "ADR check",
-    "agent": 1,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Accounting Manager",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 5,
-    "person": 10,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Chief Financial Officer",
-    "agent": 4,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Chief Information Officer",
-    "agent": 1,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Chief Operating Officer",
-    "agent": 3,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Editorial Director",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 1
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Project Manager",
-    "agent": 52,
-    "escalation": 0,
-    "substitution": 59,
-    "person": 16,
-    "governance": 6
-   },
-   {
-    "day": "2026-12-04",
-    "role": "Release & QA Engineering Lead",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 14,
-    "person": 0,
-    "governance": 1
-   },
    {
     "day": "2026-12-05",
     "role": "Chief Marketing Officer",
@@ -12812,7 +12917,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 1,
-    "person": 812,
+    "person": 814,
     "governance": 10
    },
    {
@@ -12845,10 +12950,10 @@
    {
     "day": "2026-12-17",
     "role": "Project Manager",
-    "agent": 2624,
+    "agent": 2626,
     "escalation": 108,
     "substitution": 64,
-    "person": 704,
+    "person": 707,
     "governance": 24
    },
    {
@@ -12917,7 +13022,7 @@
    {
     "day": "2026-12-17",
     "role": "the deciding PM (#2035)",
-    "agent": 570,
+    "agent": 571,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12939,6 +13044,51 @@
     "escalation": 0,
     "substitution": 0,
     "person": 1,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "ADR check",
+    "agent": 3,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "Editorial Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 11,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "Project Manager",
+    "agent": 41,
+    "escalation": 5,
+    "substitution": 0,
+    "person": 11,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "Release & QA Engineering Lead",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 6,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "the deciding PM (#2035)",
+    "agent": 5,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
     "governance": 0
    }
   ],
@@ -13122,12 +13272,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 170,
-  "briefs_being_completed": 3,
+  "planning": 175,
+  "briefs_being_completed": 4,
   "building": 4,
-  "implementation": 0,
-  "confirmation": 71,
+  "implementation": 1,
+  "confirmation": 70,
   "stuck": 42,
-  "done": 984
+  "done": 983
  }
 }
