@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T07:33:46.837Z",
+ "at": "2026-12-18T07:43:28.062Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -501,7 +501,7 @@
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
    "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
    "session": "PM task call (3-261217140002)",
-   "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (3-261217073317) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 3-261217084906 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -1891,7 +1891,7 @@
    "owner": "system · Project Manager",
    "release": "get-local-filter-10k-86.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "done_when": "directory-filter-10k-test passes (a test under tools/listing-tests seeds 10,000 listings and times /api/search_listings.php with a category, a place and an open-now filter, each under the time recorded on the ticket); /directory shows 'Get Local' and filtering by a category lists results with no sideways scroll at 390; live: the measured filter time at 10,000 rows is recorded on the ticket",
@@ -1910,9 +1910,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -3053,7 +3053,7 @@
    "build_brief": "handoffs/adr-manager/drift-2026-12-02.md; decisions/0179-*.md; decisions/0180-*.md; decisions/0181-*.md (documents only); tools/adr-tests/ (the test)",
    "done_when": "drift-d6-d12-test passes (a test the builder writes under tools/adr-tests/: each of D6 to D12 in handoffs/adr-manager/drift-2026-12-02.md has its Yes / no cell filled, and every 'no' has its line gone from the cited decision: D6 and D10 in decisions/0180, D7 and D8 and D12 in decisions/0181, D9 and D11 in decisions/0179); seven notes are recorded on #164, titled 'D6 (1 of 7)' through 'D12 (7 of 7)', one per item, and each removal is recorded as a note on #164",
    "session": "",
-   "returned": "Returned to the queue Dec 17, 07:35 UTC: PM task call (164-261217073318) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "customer-service-manager",
    "ready": false,
@@ -7858,9 +7858,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -7893,9 +7893,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11115,45 +11115,6 @@
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
    "late": false
-  },
-  {
-   "id": 2196,
-   "at_utc": "2026-12-18T07:30:30Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: W2 Keeping listings current keeps flapping",
-   "what": "Alarm: W2 Keeping listings current keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/identity is slow (1,161 ms for 1 records (usual 381 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
-   "source": "The system: an alarm (ep:crawl/identity:slow)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2196 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -11561,7 +11522,7 @@
    }
   ],
   "untyped": {
-   "count": 280,
+   "count": 278,
    "last_day": [
     {
      "record": 36210,
@@ -11713,10 +11674,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17880,
+   "agent": 17885,
    "escalation": 241,
    "substitution": 582,
-   "person": 3243,
+   "person": 3256,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11827,10 +11788,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 712,
+    "agent": 717,
     "escalation": 7,
     "substitution": 28,
-    "person": 550,
+    "person": 563,
     "governance": 4
    }
   ],
@@ -11904,7 +11865,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1126,
+    "person": 1133,
     "governance": 22
    },
    {
@@ -11933,7 +11894,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14792,
+    "agent": 14795,
     "escalation": 167,
     "substitution": 375,
     "person": 1196,
@@ -11944,7 +11905,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 402,
+    "person": 405,
     "governance": 24
    },
    {
@@ -11976,7 +11937,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 129,
+    "person": 132,
     "governance": 10
    },
    {
@@ -12021,7 +11982,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 718,
+    "agent": 720,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12924,7 +12885,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 258,
+    "person": 265,
     "governance": 3
    },
    {
@@ -12939,7 +12900,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 421,
+    "agent": 424,
     "escalation": 7,
     "substitution": 15,
     "person": 170,
@@ -12951,7 +12912,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 80,
+    "person": 83,
     "governance": 0
    },
    {
@@ -12987,7 +12948,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 17,
+    "person": 20,
     "governance": 0
    },
    {
@@ -13011,7 +12972,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 126,
+    "agent": 128,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13207,11 +13168,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 158,
+  "planning": 155,
   "briefs_being_completed": 9,
-  "building": 7,
-  "implementation": 2,
-  "confirmation": 81,
+  "building": 9,
+  "implementation": 1,
+  "confirmation": 82,
   "stuck": 45,
   "done": 971
  }
