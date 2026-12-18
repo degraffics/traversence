@@ -1,77 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (139-261217234533)",
-   "id": 139,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 18780,
-   "at": "2026-12-17T23:55:39Z"
-  },
-  {
-   "session": "PM task call (139-261217234533)",
-   "id": 139,
-   "record": {
-    "kind": "result",
-    "body": "Release 673 live 2026-12-17T10:23Z, byte-checked (live-read/ticket.json). The kit's entry link is on /admin/growth/promotions (dw-admin-growth-promotions-1280.txt) and the mirror has the kit page, its 5 rows and the leave-behind (sync-storage/admin/promotions.php, sync-app/lib/Promotions.php). The five rows' pass/fail were NOT shown: the page that holds them is /admin/promotions.php?kit=1&listing=<test listing>, which the read did not open, and rows 3 to 5 need presses that change data (kit_codes, kit_scan, kit_trial). Not shown: parts 1-5.",
-    "role": "PM task call"
-   },
-   "n": 18781,
-   "at": "2026-12-17T23:55:49Z"
-  },
-  {
-   "session": "PM task call (139-261217234533)",
-   "id": 139,
-   "record": {
-    "kind": "end",
-    "body": "unread: kit page not read",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 18782,
-   "at": "2026-12-17T23:55:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50187432258, plan 000)",
-   "id": 1193,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g). pm-run 50187432258 plans its scope and Done when (with #1193).",
-    "role": "project-manager"
-   },
-   "n": 18783,
-   "at": "2026-12-17T23:56:02Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50187432258, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50187432258 plan 000 (#1193): done \u00b7 0 planned, 0 asked (the open question from move 18733 stands) \u00b7 cost $0.10",
-    "role": ""
-   },
-   "n": 18784,
-   "at": "2026-12-17T23:56:28Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "new": {
-    "gauge": "area:crawler",
-    "what": "Admin \u2192 Crawler \u2192 Review (/admin/crawler-review.php) takes about 40 s to open, so the release check times out on it at 390",
-    "why": "Live read 50186616565 (23:51 UTC, test Executive): /admin/crawler-review.php took ~40 s at 1280 (23:51:03\u219223:51:43) and ~44 s at 390 (\u219223:52:27), while every other admin page in the same run opened in 5\u201311 s. The release check's page.goto limit is 45 s, so on staging (slower) it times out at 390: it withdrew #2110 r3 twice (#732, #735; after looks 50178529591, 50184445281), though r3 loads nothing",
-    "source": "#2110 r3 (CEO/PM move 18752)",
-    "goal": "",
-    "type": "issue",
-    "words": "Live read 50186616565 (23:51 UTC, test Executive): /admin/crawler-review.php took ~40 s at 1280 (23:51:03\u219223:51:43) and ~44 s at 390 (\u219223:52:27), while every other admin page in the same run opened in 5\u201311 s. The release check's page.goto limit is 45 s, so on staging (slower) it times out at 390: it withdrew #2110 r3 twice (#732, #735; after looks 50178529591, 50184445281), though r3 loads nothing that page loads (it is in r3's reach only through reach.py's name match on admin-kit.js). A false block on any release that reaches it, until the page is fast. The #2142/#58 pattern: its own fix and a named test.",
-    "refs": []
-   },
-   "n": 18785,
-   "at": "2026-12-17T23:56:36Z"
-  },
-  {
    "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
    "id": 2110,
    "record": {
@@ -8064,7 +7993,18 @@
    },
    "n": 19531,
    "at": "2026-12-18T05:55:38Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50235947138)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50235947138 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19532,
+   "at": "2026-12-18T05:56:42Z"
   }
  ],
- "last_n": 19531
+ "last_n": 19532
 }
