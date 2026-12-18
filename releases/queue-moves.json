@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50250638563, plan 000)",
-   "id": 2195,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50250638563 plans its scope and Done when (with #2195); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19694,
-   "at": "2026-12-18T07:46:39Z"
-  },
-  {
    "session": "Project Manager (pm-run 50250638563)",
    "id": 1209,
    "stage": "building",
@@ -6587,7 +6576,18 @@
    },
    "n": 20312,
    "at": "2026-12-18T13:46:34Z"
+  },
+  {
+   "session": "Builder (pm-run 50307617003, group 000)",
+   "id": 2253,
+   "record": {
+    "kind": "question",
+    "body": "In app/admin/sections.php, tv_admin_mod_thresholds (live mirror, Sync 2026-12-18 12:16) has no text in #8A7355 or #a62b2b: the unit word already uses var(--tv-meta) (release #515), and the only #a62b2b is a bar background (.ak-uw-stop). I could not find #a62b2b text on #3E2B1F inside the in-scope file, so it comes from a file outside scope (shell/rail/top bar or an alarm badge). No 'contrast-thresholds-test' exists in tools/. Needs: a fresh live-read/design-check of /admin/config/thresholds naming the element for each failing pair (and a test), or scope widened beyond sections.php. The PM decides.",
+    "role": "Builder"
+   },
+   "n": 20313,
+   "at": "2026-12-18T13:47:17Z"
   }
  ],
- "last_n": 20310
+ "last_n": 20313
 }
