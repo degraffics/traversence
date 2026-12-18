@@ -1,0 +1,59 @@
+{
+    "id": 785,
+    "title": "Direct upload page (System Configuration → Direct upload), and the emailed code removed",
+    "why": "Support queue step 3, r2 of 2 (decisions/0184 §6; plan handoffs/support-step3-r2-plan.md). The Founder's direct upload gets its admin page: a section of the Config module in the manifests (R14), the ticket and why, the zip through the one uploader (R31), one TvAsk.gate ask (R24), a history with Undo and times in the viewer's zone (R27). Jason's ruling, 2026-12-18: \"uneccessary. I am logged in and this gate is not needed.\" so the emailed step-up code is removed from the page and from r1's library and endpoint; the Founder's sign-in plus Access::can('releases.direct_upload') is the gate.",
+    "proposals": "",
+    "zip": "support-step3-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/direct-upload-console.php": {
+            "sha": "a8e69d4c7396e7facfb3cddba7d1a97946c68847073f954063c0aa9401584684",
+            "size": 7747,
+            "live_was": null
+        },
+        "app/admin/sections.php": {
+            "sha": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129",
+            "size": 284328,
+            "live_was": "472e98c728ce8cfb939aba0d19524ee70867543d785a6b1338bef3135f7c874f"
+        },
+        "app/admin/manifests.php": {
+            "sha": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f",
+            "size": 24633,
+            "live_was": "a48899069621352c2a862e78ac4edbb53dd5ce245cc945dfb2db5dcda3f9e3e7"
+        },
+        "app/lib/upload-targets.php": {
+            "sha": "37c7d607341c35b0f9116d1d81afd462084cced1ac7833a28d09c31bdc50d542",
+            "size": 45940,
+            "live_was": "a2b3fa4e3c54101ed8c3dc38181e1de719434f0890cdba392992fa2d96898332"
+        },
+        "app/lib/DirectUpload.php": {
+            "sha": "9c4596e51eb93017eb07325742c3d12d926d68df157a15cfc56bcf6cac0c1789",
+            "size": 15977,
+            "live_was": "58b9c2c30a798f6b31e38b647b25ac825b99a015562f1d154069270fe8dfdaa0"
+        },
+        "website/api/direct-upload.php": {
+            "sha": "7044311d8d673b32da1c9202d6ca0068707a86fa3f6dd0615b1ecf6b4a1fd002",
+            "size": 1758,
+            "live_was": "046aac3c45d66aa50ef15b92fe80f8c954f3f713a210ba4118677c9691db3754"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T15:43:05+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step3-r2.zip: 6 files."
+        }
+    ]
+}
