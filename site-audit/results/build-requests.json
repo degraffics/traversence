@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T20:42:42.521Z",
+ "at": "2026-12-18T20:57:08.043Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -7789,7 +7789,7 @@
    "item": "Alarm: The scheduler: Fast stays down",
    "what": "Alarm: The scheduler: Fast stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:08 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The scheduler: Fast is late (due Dec 12, 4:01 PM UTC · last started Dec 12, 4:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4165. Opened by ",
+   "why": "It stays down: open since Dec 12, 16:08 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The scheduler: Fast is late (due Dec 12, 4:01 PM UTC · last started Dec 12, 4:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4165. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:dispatch_fast)",
    "owner": "system · Project Manager",
    "release": "",
@@ -7902,7 +7902,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 6:55 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
+   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 6:55 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9078,7 +9078,7 @@
    "item": "Alarm: Releases keeps flapping",
    "what": "Alarm: Releases keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 18, 11:15 AM UTC (Last looked 2026-12-18 11:15 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://trave",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 18, 11:15 AM UTC (Last looked 2026-12-18 11:15 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://trave",
    "source": "The system: an alarm (rel:job:quiet)",
    "owner": "system · System Architect",
    "release": "alarms-1381-2071.zip",
@@ -11868,7 +11868,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "",
    "done_when": "A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
@@ -11883,9 +11883,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11935,7 +11935,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3183 overlapping job run(s), 10 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3130 overlapping job run(s), 10 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11963,6 +11963,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2296,
+   "at_utc": "2026-12-18T20:43:26Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 20:40 UTC: a new ticket #2295) ended and the same work waits, unchanged: #85, #311, #754, #889, #891, #1115, #1159, #1579, #1686, #2050, #2106, #2112, #2113, #2123, #2129, #2158, #2164, #2169, #2171, #2197 and 16 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -12346,7 +12379,7 @@
    }
   ],
   "untyped": {
-   "count": 240,
+   "count": 238,
    "last_day": [
     {
      "record": 39455,
@@ -12500,8 +12533,8 @@
   "totals": {
    "agent": 20163,
    "escalation": 241,
-   "substitution": 640,
-   "person": 3789,
+   "substitution": 648,
+   "person": 3791,
    "governance": 239
   },
   "agent_share": 0.958,
@@ -12614,8 +12647,8 @@
     "day": "2026-12-18",
     "agent": 2995,
     "escalation": 7,
-    "substitution": 86,
-    "person": 1096,
+    "substitution": 94,
+    "person": 1098,
     "governance": 44
    }
   ],
@@ -12720,7 +12753,7 @@
     "role": "Project Manager",
     "agent": 16673,
     "escalation": 167,
-    "substitution": 395,
+    "substitution": 402,
     "person": 1294,
     "governance": 113
    },
@@ -12728,8 +12761,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 115,
-    "person": 486,
+    "substitution": 116,
+    "person": 488,
     "governance": 53
    },
    {
@@ -13735,7 +13768,7 @@
     "role": "Project Manager",
     "agent": 2302,
     "escalation": 7,
-    "substitution": 35,
+    "substitution": 42,
     "person": 268,
     "governance": 8
    },
@@ -13744,8 +13777,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 49,
-    "person": 164,
+    "substitution": 50,
+    "person": 166,
     "governance": 29
    },
    {
@@ -13831,6 +13864,62 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:56:31Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:56:29Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:56:00Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:54:47Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:54:12Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:50:29Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T20:50:10Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T20:42:52Z",
+    "who": "builder (session_01CXLi5iu49NQhNimF4AYfNH)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-18T20:41:51Z",
@@ -13949,72 +14038,16 @@
     "who": "Session (session_01CXLi5gpR32zQxpve7NVHFp)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:47:35Z",
-    "who": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:32:40Z",
-    "who": "Session (session_01CXLi5kVDk453XcvFHPAehQ)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:21:44Z",
-    "who": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:18:50Z",
-    "who": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:18:14Z",
-    "who": "Session (session_01CXLi5jr17nGEKZBqmxfLuP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:04:14Z",
-    "who": "Session (session_01CXLi5ka6BBwQ9G99UjerSZ)",
-    "step": "release",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T18:01:31Z",
-    "who": "Session (session_01CXLi5ka6BBwQ9G99UjerSZ)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T17:52:32Z",
-    "who": "Session (session_01CXLi5gzUWzYLEwJUYkL8HQ)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 169,
+  "planning": 170,
   "briefs_being_completed": 9,
-  "building": 1,
+  "building": 2,
   "implementation": 0,
-  "confirmation": 102,
+  "confirmation": 101,
   "stuck": 44,
   "done": 993
  }
