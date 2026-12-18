@@ -1,114 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50134400417)",
-   "id": 2126,
-   "stage": "building",
-   "n": 17790,
-   "at": "2026-12-17T19:11:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417)",
-   "id": 2126,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50134400417 delivers it now, group \"blueprint\", P1, team: builder, tier4, verifier (Tier 4: CTO); with #2125, #2126. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17791,
-   "at": "2026-12-17T19:11:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hv68DDaGbRKDsFjF6)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to decisions/0183 note 8 (the two pools read apart): the site reads releases/plan-pool.json (written by pm-run's plan-out, #2067 r5b) on each queue pull (queue-ping also on that file's push) and holds new plan-drawn task calls while it says out (UsageMeter::capacityWhy, its own key beside the usage hold), so pm-task calls follow the same state as triage.py route(); scope/approve take the Batch lane (UsageMeter::batchLane), the rest wait Delayed and resume when it clears. Built in r6 (wq2067-r6.zip).",
-    "role": "Builder"
-   },
-   "n": 17792,
-   "at": "2026-12-17T19:11:39Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hv68DDaGbRKDsFjF6)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Already set (R3): the terms lock is decisions/0183 \u00a72's Plan exit ('The terms lock at exit: a change after it is a recorded change by the ticket's owner', \u00a71.4); r6 builds it: past Planning a git move that rewrites a written goal, Done when or scope is refused unless it says why (queue.py --why), and then it is recorded on the ticket as its new plan. Filling an empty field stays allowed. Cause of the Confirmation-return gap (move 17500) found: #215, #274 and #1121 were Audit tickets (a stopped release naming no ticket) that a counted 'already done' plan moved to the Work stage Confirmation (DecidingPm::alreadyDone), a stage no Audit ticket has, so stage moves, goal/done-when and open-work all refused; r6 opens their Work ticket instead and heals any such ticket on its next read.",
-    "role": "Builder"
-   },
-   "n": 17793,
-   "at": "2026-12-17T19:11:42Z"
-  },
-  {
-   "session": "PM task call (2102-261217190351)",
-   "id": 2102,
-   "record": {
-    "kind": "result",
-    "body": "parallel_752_db 39/39 pass on the live mirror's app (MariaDB). pm-locks.json: 48 records, 0 shared ticket/file between overlapping runs. Release #710 live 18:42:46Z byte-checked. gh run list: only 1 pm-run in progress at 19:08Z, runs since Live are sequential; 3-at-once not yet seen: waits on the next pm-run kick when triage and deliveries both wait.",
-    "role": "PM task call"
-   },
-   "n": 17794,
-   "at": "2026-12-17T19:11:47Z"
-  },
-  {
-   "session": "PM task call (2102-261217190351)",
-   "id": 2102,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: not yet observable (3 runs at once)",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17795,
-   "at": "2026-12-17T19:11:49Z"
-  },
-  {
-   "session": "PM task call (2102-261217190351)",
-   "id": 2102,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2102-261217190351: failed \u00b7 not yet observable: waits on the next pm-run kick when triage and deliveries both wait (3 runs in progress at once) (cost $0.15) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50133516088",
-    "role": "PM task call"
-   },
-   "n": 17796,
-   "at": "2026-12-17T19:12:33Z"
-  },
-  {
-   "session": "PM task call (2110-261217190606)",
-   "id": 2110,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 17797,
-   "at": "2026-12-17T19:13:59Z"
-  },
-  {
-   "session": "PM task call (2110-261217190606)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "Standby: shown 0 (live-read/dw-admin-config-team-1280.txt line 296: 'On standby (0)', 'Active only (44)'). Release #711 live, byte-checked (ticket.json); verifier pass https://github.com/degraffics/traversence/actions/runs/50134199760 (it only checks the quoted words). Test ticket 'Passed' per role: not shown, the read shows roles collapsed and the Test ticket field is in each role's detail (tools.php:2554), not in the page text. Failed-role tickets and the active/failed/why count: not shown on the ticket in queue.json. RESULT: unread",
-    "role": "PM task call"
-   },
-   "n": 17798,
-   "at": "2026-12-17T19:14:14Z"
-  },
-  {
-   "session": "PM task call (2110-261217190606)",
-   "id": 2110,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: unread",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17799,
-   "at": "2026-12-17T19:14:16Z"
-  },
-  {
    "session": "PM task call (2032-261217191505)",
    "id": 2032,
    "record": {
@@ -12209,7 +12101,14 @@
    },
    "n": 18931,
    "at": "2026-12-18T01:11:32Z"
+  },
+  {
+   "session": "Builder (pm-run 50197069154, group 000)",
+   "id": 709,
+   "release": "709-context-guide.zip",
+   "n": 18932,
+   "at": "2026-12-18T01:14:48Z"
   }
  ],
- "last_n": 18931
+ "last_n": 18932
 }
