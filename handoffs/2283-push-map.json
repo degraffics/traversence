@@ -1,8 +1,16 @@
 {
- "ticket": 2283,
+ "ticket": 2290,
  "release": "push-reopen",
  "checked_against": "degraffics/traverse-3way-sync main 248e37c (sync-app/, sync-storage/); live push_subs rows NOT read: live-read 'rows' prints no table data to the run log and its artifact host is blocked from the builder session",
  "path": [
+  {
+   "kind": "render",
+   "name": "app/admin/comms-console.php:tv_comms_lazy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CommsSetup.php:sent"
+  },
   {
    "kind": "library",
    "name": "app/lib/FounderMail.php:once"
@@ -57,7 +65,9 @@
   "app/lib/FounderMail.php:report",
   "website/js/tv-push.js:turnOn",
   "app/lib/WebPush.php:subscribe",
-  "app/ui/comms-setting.php:tv_comms_setting"
+  "app/ui/comms-setting.php:tv_comms_setting",
+  "app/admin/comms-console.php:tv_comms_lazy",
+  "app/lib/CommsSetup.php:sent"
  ],
  "new": [],
  "done_when": [
@@ -75,6 +85,7 @@
   "channel": "Notify has a push channel (CHANNELS pulse/email/push) and WebPush with our own VAPID keys; founder.message and founder.batch are level 'alert' (push default on), founder.decision and founder.critical 'urgent' (push default on). Nothing needs inventing.",
   "why_no_push": "Notify::pushOn returns false unless the person has a push_subs row with failed_at NULL (hasDevice). On false, send() writes NO comms_route row for push, so the Sent log shows email only and cannot say why. A push needs a device registration made by Jason in a browser via tv-push.js, offered only in the Communications setting.",
   "verdict": "device-side first, with one code-side gap: (1) device: Jason (Founder login) opens https://traversence.com/user/dashboard.php#comms on his phone (iPhone: Add to Home Screen first), taps 'Turn on push on this device', allows notifications, taps the test button; (2) code: when pushOn is false only for want of a device, write comms_route 'push' 'skipped' 'No device for this person: turn push on at /user/dashboard.php' so the Sent log and FounderMail::report show it (extends Notify::send, no new tool).",
-  "unverified": "whether Jason already has a push_subs row (failed or live). Needs a read of push_subs for the Founder's user_id; live-read 'rows' here printed nothing readable."
+  "unverified": "whether Jason already has a push_subs row (failed or live). Needs a read of push_subs for the Founder's user_id; live-read 'rows' here printed nothing readable.",
+  "sent_log": "CommsSetup::sent listed only via='email' routes, so a push route (sent or skipped) never showed in the Sent log even when written. Release 2 lists email and push (ticket 2290)."
  }
 }
