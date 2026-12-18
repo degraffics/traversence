@@ -1,0 +1,82 @@
+{
+ "title": "Support queue: intake conformance maps",
+ "version": 1,
+ "decision": "decisions/0184 §1 (fields and their allowed values), §7 (intake), §8 (playbooks); ticket #2263 r5a",
+ "_about": "SupportIntake::receive(source, payload) is the one door every ticket enters by. Each source below says, as data, how its own record becomes a ticket's fields. A mapped value comes from a rule applied to the source's own data (first rule that matches wins; the rule that decided is written on the ticket). Where no rule decides, the field is flagged 'needs mapping: <field>' on the ticket, its provisional value is stored (the ticket can't exist without one) and the first task, Diagnose's 'confirm category and area', settles it; a flag is never silently a default. The app/data copy of this file is byte-equal to this one (a test keeps them equal).",
+ "rule_ops": {
+  "eq": "the source field, trimmed, equals value (case-insensitive)",
+  "in": "the source field is one of the list in value",
+  "prefix": "the source field starts with value",
+  "nonempty": "the source field has something in it",
+  "table": "the source field is a key of table; the answer is that key's value",
+  "path_in_text": "the fields in 'fields' name exactly one /admin/<module>/<section> that is in app/admin/manifests.php",
+  "int_in": "the source field is a whole number in the list value; the answer is that number"
+ },
+ "allowed": {
+  "channel": ["Founder", "Staff", "Customer", "Business", "Audit", "System", "Agent"],
+  "category": ["Issue", "Request", "Question", "Correction", "Account", "Billing", "Report", "Decision", "Alert"],
+  "priority": [1, 2, 3, 4],
+  "tier": [1, 2, 3, 4, 5],
+  "area": "a module/section key of app/admin/manifests.php"
+ },
+ "sources": {
+  "work_queue": {
+   "about": "A Work-queue ticket (control_gauge_tasks, kind 'fix') as SupportIntake::fromWorkQueue reads it. Its stage is kept as information on the first thread line; no transition is replayed; the ticket enters at Incoming (0184 §1: the Work queue converts into the support queue).",
+   "id_field": "id",
+   "legacy_column": "support_tickets.legacy_task_id",
+   "info_fields": ["stage", "ticket", "gauge", "owner", "release", "hold", "at_utc", "level", "tier", "asked_by", "who"],
+   "provisional": {"channel": "Agent", "category": "Request", "area": "config/control", "priority": 4, "tier": 1},
+   "fields": {
+    "channel": {
+     "rules": [
+      {"op": "eq", "field": "asked_by", "value": "Jason", "then": "Founder", "why": "the ticket's asked_by is Jason"},
+      {"op": "nonempty", "field": "asked_by", "then": "Agent", "why": "asked by an executive or session, not by the Founder"},
+      {"op": "eq", "field": "ticket", "value": "audit", "then": "Audit", "why": "an audit finding"},
+      {"op": "eq", "field": "ticket", "value": "resolution", "then": "Founder", "why": "a Founder ruling"},
+      {"op": "prefix", "field": "who", "value": "Session (", "then": "Agent", "why": "opened by a session"}
+     ]
+    },
+    "category": {
+     "rules": [
+      {"op": "eq", "field": "gauge", "value": "area:issues", "then": "Issue", "why": "gauge area:issues is the Work queue's Fixing or Finding Issues"},
+      {"op": "eq", "field": "gauge", "value": "area:ideas", "then": "Request", "why": "gauge area:ideas is New Ideas"},
+      {"op": "eq", "field": "gauge", "value": "area:reports", "then": "Report", "why": "gauge area:reports is Asking for a Report"},
+      {"op": "eq", "field": "gauge", "value": "area:decisions", "then": "Decision", "why": "gauge area:decisions is ADR / Vision / Rules"},
+      {"op": "eq", "field": "ticket", "value": "audit", "then": "Alert", "why": "an audit finding"},
+      {"op": "eq", "field": "ticket", "value": "resolution", "then": "Decision", "why": "a Founder ruling"},
+      {"op": "eq", "field": "ticket", "value": "work", "then": "Request", "why": "a Work ticket is something to build or change (ticket type work); Diagnosing confirms it"}
+     ]
+    },
+    "area": {
+     "rules": [
+      {"op": "table", "field": "gauge", "table": {
+        "area:control-board": "config/control", "area:queue": "config/control", "area:scheduler": "config/scheduler", "area:alarms": "config/alarms",
+        "area:preflight": "config/preflight", "area:releases": "config/releases", "area:costs": "config/costs", "area:orders": "backoffice/orders"},
+       "why": "the Work queue's area bucket is one admin section"},
+      {"op": "path_in_text", "fields": ["what", "why", "done_when", "goal"], "why": "the ticket's own words name one admin page"}
+     ]
+    },
+    "priority": {
+     "rules": [
+      {"op": "table", "field": "level", "table": {"critical": 1, "urgent": 2, "due": 3, "routine": 4}, "why": "the Work queue's level"},
+      {"op": "int_in", "field": "priority", "value": [1, 2, 3, 4], "why": "the Work queue's priority number (1 Critical to 4 Routine)"}
+     ]
+    },
+    "tier": {
+     "rules": [
+      {"op": "int_in", "field": "tier", "value": [1, 2, 3, 4, 5], "why": "the Work queue's tier"}
+     ]
+    },
+    "subject": {"copy": "what", "max": 255},
+    "request": {"join": [["what", ""], ["why", "Why: "], ["done_when", "Done when: "]]},
+    "sent_by": {"first_of": ["asked_by", "who"]}
+   }
+  }
+ },
+ "first_batch": {
+  "source": "work_queue",
+  "_about": "The 12 tickets Jason asked for (2026-12-18: 'put todays work tickets and 5 of the previous founder tickets into the support queue so I can test it'). Nothing is read or written until 'approved' names who approved this map and when (the Senior CEO session, for Jason); the clock's script (support_tick.php) then takes each once, by its legacy id, so a second run adds nothing.",
+  "approved": "",
+  "ids": []
+ }
+}
