@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50287100206, plan 000)",
-   "id": 98,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50287100206 plans its scope and Done when (with #98, #143); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 20137,
-   "at": "2026-12-18T11:38:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50287100206, plan 000)",
    "id": 143,
    "record": {
     "kind": "decision",
@@ -4332,7 +4321,18 @@
    },
    "n": 20536,
    "at": "2026-12-18T20:54:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+   "id": 2290,
+   "record": {
+    "kind": "result",
+    "body": "Side finding (own item): FounderMail::messages (app/lib/FounderMail.php ~line 143) does array_slice(messages, 0, 20) before skipping the ones already sent, so a message past position 20 of releases/batch.json is never sent; the sent ones still take the 20 slots. Fix: filter to unsent first, then cap. The 2290 test message sat 26th and was ignored until moved to the front.",
+    "role": ""
+   },
+   "n": 20537,
+   "at": "2026-12-18T20:54:19Z"
   }
  ],
- "last_n": 20536
+ "last_n": 20537
 }
