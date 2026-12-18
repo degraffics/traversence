@@ -1,47 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hv68DDaGbRKDsFjF6)",
-   "id": 2067,
-   "release": "wq2067-r6.zip",
-   "n": 17861,
-   "at": "2026-12-17T19:26:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iWvdeRAqh6bAEGfyz)",
-   "id": 2109,
-   "record": {
-    "kind": "decision",
-    "body": "Verifier evidence. (a) FAIL on coverage: live mirror sync-storage holds 341 .php pages/endpoints; inventory.md has rows for 305, and the 36 without rows are not marked out of scope. Confirmed no rows at all for user/api/posts.php, community.php (19 KB), pulse-msg.php, pulse-views.php, consent.php, marketing.php, member-profile.php, post-media.php, api/auth/facebook.php, api/auth/microsoft.php (user-facing write endpoints, so a real gap). File cells are bare short names (index.php etc.), so rows can't be tied to one path. Spot-check 5 rows vs code, all correct: api/ses-events.php L63-65 (error_log + 500), admin/listings.php L23 (catch Throwable return 0), admin/landmarks.php L45/L53 (landmarks reindex swallowed), admin/login.php L49 (staff login error_log), app/lib/Database.php L289-296 shutdown hook -> ControlSensor::note, PARTS + 300 s window. (b) PASS: msgbatch_016UKy98XpwcFfhhpBDRDoQG, 21 Haiku jobs by area (public/admin/api/user), --max-usd 3.00, #2109 named (move 17301), $0.1226 in cost.json, per-row why column, PM's lane reason in move 17310. (c) Done when names handoffs/control-board-plan/step1-requirements.md: NOT in main (grep 2109/888/inventory finds nothing; the three builder branches pm-task-2109, pm-task-pm-50113991305-000, pm-task-pm-50116417441-000 never landed and no longer exist on origin). The blueprint copy claude-docs/ticket-blueprint.md does carry it (L40-58 Step 1 section, L222, gap row L233).",
-    "role": "verifier"
-   },
-   "n": 17862,
-   "at": "2026-12-17T19:26:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iWvdeRAqh6bAEGfyz)",
-   "id": 2109,
-   "record": {
-    "kind": "end",
-    "body": "Verify: fail \u2014 (a) 36 of 341 live pages/endpoints have no rows and aren't marked out of scope (incl. user/api/posts.php, community.php, pulse-msg.php, consent.php, api/auth/facebook.php, microsoft.php); (c) handoffs/control-board-plan/step1-requirements.md in main lacks the merged routes/gap list (builder branches never landed; only claude-docs/ticket-blueprint.md has it).",
-    "role": "verifier",
-    "cost_usd": 1.5
-   },
-   "n": 17863,
-   "at": "2026-12-17T19:27:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50137112461)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50137112461 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50137112461",
-    "role": ""
-   },
-   "n": 17864,
-   "at": "2026-12-17T19:27:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
    "id": 2090,
    "record": {
@@ -11788,7 +11747,18 @@
    },
    "n": 18963,
    "at": "2026-12-18T01:26:30Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50201012884, plan 000)",
+   "id": 1193,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: agent, because an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g). pm-run 50201012884 plans its scope and Done when (with #1193).",
+    "role": "project-manager"
+   },
+   "n": 18964,
+   "at": "2026-12-18T01:27:33Z"
   }
  ],
- "last_n": 18962
+ "last_n": 18964
 }
