@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 47), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 48), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
 
 # A ticket, start to finish
 
@@ -97,6 +97,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 # Part 3. Rules that apply throughout
 
 - **Every process has set parameters:** trigger, inputs, steps, who runs it, limits, a go/no-go output with its evidence, and what happens on failure. Every action reports a confirmed result as standard: Go or No-go with its evidence (what was checked, how, and the raw proof, such as the page read, a screenshot or the record). A result without evidence is never a Go. They are written in `claude-docs/support-queue-actions.md` (14 actions).
+- **No dead ends (Jason, 2026-12-18 ~18:20 UTC):** every No-go, "couldn't check" and time-exceeded result names its next step, with an owner and a time: rework with the gap named, Pending with its sub-class, or escalate with the route. A result with no next step is refused by code (playbook_check, the gate tools). This is R26 (never a dead end) extended to process.
 - **Code runs the processes, and agents use those tools.** Agent logic is added one agent at a time, later. Sessions start only from a task, with the ticket, the task, the expected result and their limits; a session's result posts to the thread.
 - **File claims are a task on the ticket,** with these controls: release part, release all, lock to reserve, transfer, extend and add part. Each is guarded and logged. A reservation can be taken by higher priority; a lock never can. Claims expire with their stage.
 - **The thread is the record:** every status change, action, reply and ruling, timestamped, with its agent.
