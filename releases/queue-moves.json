@@ -4,17 +4,6 @@
    "session": "PM task call (924-261217220008)",
    "id": 924,
    "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set; no re-take, route, split or close. #924 is G22 of the help plan, built and live (handoffs/2026-12-10-help-g21b-g22-g24-g25.md; DraftCheck records 'redraft'; tests in tools/queue-dispatch-tests). Only its Confirm verify verdict is open, which the Project Manager runs on evidence (decisions/0182 \u00a72.5, R0); same answer in moves 16797-16807 and 17426. Watched condition: the PM's Confirm verdict on live evidence (no new 'Help request (escalation): \u2026 draft checks' of the redraft kinds). R5 link set by Jason's 2026-12-10 ruling, #628 move 1990 (3).",
-    "role": "PM task call"
-   },
-   "n": 18434,
-   "at": "2026-12-17T22:01:58Z"
-  },
-  {
-   "session": "PM task call (924-261217220008)",
-   "id": 924,
-   "record": {
     "kind": "result",
     "body": "ADR check: G22 built and live; answer recorded, no file changed",
     "role": "PM task call"
@@ -9233,7 +9222,18 @@
    "scope": "website/admin/crawler-review.php (its load wakes listings_tick instead of running AutoImport::advance); app/ui/faq/030-the-directory-get-local/0405-\u2026 (new FAQ, R16); tools/crawler-review-tests/review_load_2157.php",
    "n": 19292,
    "at": "2026-12-18T04:01:57Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+   "id": 2157,
+   "record": {
+    "kind": "decision",
+    "body": "Measured on live (live read 50220919068, 03:59 UTC): /admin/crawler.php opened in ~5 s, and it runs the same rail count (tv_listings_need_person over every staged row), so that count isn't the cost. /admin/crawler-review.php took ~59 s at 1280 and didn't open at 390. What only Review does on load is AutoImport::advance(, 150): a JSON_EXTRACT filter and a sort over every staged row's raw_payload (32,083 staged, live read 50220521377). ADR check: decisions/0076 sets the pass, not where it runs. listings_tick (Scheduler::JOBS, 'without anyone opening Review') already runs the same pass every 15 min. R0 (the code's jobs do routine work) and R38 (events): the page wakes listings_tick instead of running it. Kept: the pass itself, its job, the window and every count. Dropped from the page: only the 'merged on opening' banner, since that pass no longer runs in the load; the job's runs carry what it did (FAQ 0405). Not folded in (CEO, 03:52): reach.py's name match of crawler-review to admin-kit.js is a separate fix.",
+    "role": "Builder"
+   },
+   "n": 19293,
+   "at": "2026-12-18T04:02:00Z"
   }
  ],
- "last_n": 19291
+ "last_n": 19293
 }
