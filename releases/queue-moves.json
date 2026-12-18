@@ -1,107 +1,6 @@
 {
  "moves": [
   {
-   "session": "Verifier (session_01CXLi5kQDrvXooq42M6VGfb)",
-   "id": 2033,
-   "record": {
-    "kind": "result",
-    "body": "Verify evidence (Verifier session, 2026-12-17 ~20:30 UTC; release #718 batch-limit-2033-r2.zip live 20:15, mirror 6913136). Live reads: run https://github.com/degraffics/traversence/actions/runs/50148681220 (verify, /admin/config/thresholds as the test Executive and /faq.php signed out, 1280 and 390), run https://github.com/degraffics/traversence/actions/runs/50149775697 (ai_batches rows), /faq.php fetched signed out; code on the live mirror 6913136.\nDONE WHEN (move 18087):\na. /admin/config/thresholds shows 'Anthropic Console: the account's usage limit a month': PASS (1280 and 390: '... (the site's AI and batches together) 109 USD').\nb. batchrun_limit_test passes: not re-run by me (builder's 30/30 on the mirror, move 18181); the code it tests is on the mirror (BatchRun.php:207-233, :484-485).\nc. console_month_usd 109 as the standing limit, no 'December' figure: PASS ('Jason set it to 109 USD on 2026-12-16; it stands every month, January 2027 included'; 'December' appears nowhere in either read).\nd. batch_month_usd 69, settable 0 to 109, never above the Console limit: PASS (page: 69 USD, 'never above the Console limit'; 'The Batch API this month ...: $43.98 left of $69.00 ($25.02 spent)'); range 0-109 and the refusal above console_month_usd read on the mirror (Thresholds.php:59, :271), not on the page.\ne. a site batch submits past 50 USD and is refused when batches + the site's AI would pass the Console limit: code PASS (BatchRun::send :482-485, under the cap lock); NOT YET OBSERVABLE on live: the month's batches stand at $25.02.\nf. one hold line on a Batch spend-limit refusal: code PASS (send :495-498, held(), holdLine()); NOT YET OBSERVABLE: no refusal has happened.\ng. 'the batch's $50' gone from BatchRun, FAQ 0890 the same: PASS (no match in sync-app/lib, admin; FAQ 0890 live on /faq.php names console_month_usd 109 and batch_month_usd 69, 'it was $50 under decisions/0180's note').\nh. batch jobs run continuously until the promotional balance reads 0: NOT YET OBSERVABLE: ai_batches' newest row is #453 (20:00:37 UTC), none submitted between going live (20:15) and the read (~20:30).\nREOPEN ITEMS (CFO Tier 4, move 15172) and the earlier fail (run 50138844088, moves 17980-17982):\n(1) send() refuses at batch month + AI month spend past the Console limit: PASS on the mirror (BatchRun.php:484-485; aiKeptUsd = max(spend, ai_month_usd cap)); batch_month_usd 69 live.\n(2) batch_month_usd max 109 until a new Console reading: PASS (range 0-109, Thresholds.php:59; set refuses above console_month_usd, :271; a new console reading lifts a hold, :265).\n(3) 109 standing, not 'for December': PASS (live text above).\n(4) 'the month's batch limit' replaces 'the batch's $50' in BatchRun.php comment and ticket note, plus FAQ: PASS (no '$50' wording left but the 'was the $50 of 0180's note' history comment at BatchRun.php:206; TeamRunner.php:308 and FAQ 0890 updated).\n(5) Suggest a change to 0180's note and 0183 \u00a74.4: PASS (recorded at move 18048, not applied).\nR17 390 sideways scroll on /admin/config/thresholds: PASS (run 50148681220: 390px, 'no sideways scroll: true').\nTHE REWRITE (move 18087): no reopen item narrowed. (1)-(4) are carried and (1) is stated more strictly (the AI keeps its spend or its 40). Item (5) was dropped from the Done when's text: it is met on its own (move 18048). The old 'refused only at 109' was replaced by the shared Console check, which is the CFO's own item (1). Its terms_why is cut off at 'contradict items (1) an' (the field's length).",
-    "role": "verifier"
-   },
-   "n": 18206,
-   "at": "2026-12-17T20:27:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50150024916)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50150024916 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 18207,
-   "at": "2026-12-17T20:27:50Z"
-  },
-  {
-   "session": "Verifier (session_01CXLi5kQDrvXooq42M6VGfb)",
-   "id": 2033,
-   "record": {
-    "kind": "result",
-    "body": "Verify: fail \u2014 Done when items e, f and h aren't seen on live yet: a batch past 50 USD and the shared Console refusal (the month's batches are at $25.02), the one hold line on a usage-limit refusal (none has happened), and batches running without a gap since the release (none submitted 20:15-20:30 UTC). Nothing needs rebuilding: everything readable passes (a-d, g, the reopen's (1)-(5), and no sideways scroll at 390; move 18206). Who has it: the Project Manager. Leave it at Confirm (no rework) until these events happen, or have the AFTER audit run them as live-only items, then verify again. Stage not moved by me.",
-    "role": "verifier"
-   },
-   "n": 18208,
-   "at": "2026-12-17T20:27:55Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50150024916)",
-   "id": 701,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/StagingGate.php::csp held by session_01CXLi5kk7RuUPKte8WzvQbE for #2142: its release stg-csp-2142.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18209,
-   "at": "2026-12-17T20:28:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50150024916)",
-   "id": 735,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: its release wq2067-r6b.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18210,
-   "at": "2026-12-17T20:28:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50150024916)",
-   "id": 694,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/Dispatcher.php::(top),CLASS_OF,STAND_IN held by session_01CXLi5k42g8UDaWzS3izP4g for #2110: its release team-vet-standin-2110-2.zip is not Live and byte-checked yet. It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18211,
-   "at": "2026-12-17T20:28:08Z"
-  },
-  {
-   "session": "PM task call (2033-261217201827)",
-   "id": 2033,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2033-261217201827: done \u00b7 Thresholds, the limits, `batchrun_limit_test`, the wording and FAQ 0890 are true on live after #718; not shown: a live over-limit refusal and continuous batches until the promotional balance reads 0. (cost $0.17) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50148396737",
-    "role": "PM task call"
-   },
-   "n": 18212,
-   "at": "2026-12-17T20:28:11Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gZikdzkyPxQVyvXt4)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "Builder ends r6b, in main (PR #2570 16230135; hand-off PR #2579 1f784f6e, handoffs/2067-r6b-verifier-readable-done-when.md). Release #720 wq2067-r6b.zip Live 20:25:11 UTC, Sync 20:26 (0b585a2), all 4 files byte-match. (1) Plan gate refuses a Done when its verifier can't read (GaugeTasks::doneWhenUnread in gate/fromGit beside the terms lock; queue.py dw_check via donewhen.verifier_problem): page+words, committed test, job key, or live-read read (report/expected/rows); collapsed detail and <placeholder> pages refused; event clauses accepted as the watched condition. (2) 'not yet observable: waits on <event>' records Watched condition (#2061) and verifyWait holds every start until that event's record (Watch ended, new byte check, onEvent): #2102's 5-verify loop closed. (3) a 're-take verify' answer starts the verify once the answer call ends (DecidingPm::retakeAnswer -> TaskCall::retakeVerify, afterAnswer): #2090's 18:16/19:16 pattern. Tests: r6b_2067_db.php 27/27 (16-17 fail on live), test_verifier_gate_2067.py 16/16; sweeps same on live and build; e2e 34/36 both. Cost ~$14 (estimate from this session's tokens).",
-    "role": "Builder",
-    "context_k": 160,
-    "cost_usd": 14.0
-   },
-   "n": 18213,
-   "at": "2026-12-17T20:28:24Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "On the verify at move 18208: no split, and #2033 stays at Confirm. Items e and f follow from h. If batches run continuously from 20:15 UTC (h), the month's batch spend passes $50 (e) and then reaches batch_month_usd 69, which gives the refusal and its one hold line (f). So h is checkable within the hour. At about 21:20 UTC a re-verify reads ai_batches. If no batch has been submitted since 20:15, h fails and the ticket goes back to Building to find what should start those jobs (R38: at once). If batches are running, e and f are read when spend crosses $50 and $69.",
-    "role": ""
-   },
-   "n": 18214,
-   "at": "2026-12-17T20:28:36Z"
-  },
-  {
    "session": "Project Manager (pm-run 50150024916, plan 000)",
    "id": 732,
    "record": {
@@ -9304,7 +9203,18 @@
    },
    "n": 19074,
    "at": "2026-12-18T02:27:39Z"
+  },
+  {
+   "session": "PM task call (2090-261218022227)",
+   "id": 2090,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2090-261218022227 \u00b7 verify: pass, 2 page(s) read at 1280 and 390, every quoted word on them (8 checks) (run: https://github.com/degraffics/traversence/actions/runs/50209064226) \u00b7 report: pass, the live Report read (278 lines) (run: https://github.com/degraffics/traversence/actions/runs/50209638446). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 19075,
+   "at": "2026-12-18T02:28:47Z"
   }
  ],
- "last_n": 19070
+ "last_n": 19075
 }
