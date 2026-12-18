@@ -64,16 +64,25 @@ for (const w of [1280, 390]) {
   const t1 = p.locator('#st-rel details.grp').nth(1).locator('input[data-r]').first(); await t1.check();
   if (w === 390) { await p.locator('#st-rbar .more summary').click(); await p.locator('#st-rbar .menu button[data-ract=link]').click(); } else await p.locator('#st-rbar [data-ract=link]:visible').click();
   ok(`${w}: Link asks "How": this ticket waits on it, or a group`, await p.locator('#rf-how').isVisible() && (await p.locator('#rf-how option').allTextContents()).length === 2 && !(await p.locator('#rf-task').isVisible()));
+  ok(`${w}: Link also asks "Why" in place (kept on both tickets)`, await p.locator('#rf-reason').isVisible());
   await p.locator('[data-st=rapply]').click(); await p.waitForTimeout(100);
-  ok(`${w}: Apply posts link with how=wait and the ticked id`, await p.evaluate(() => window.__posts.length === 1 && window.__posts[0].act === 'link' && window.__posts[0].how === 'wait' && window.__posts[0].others.length === 1));
+  await p.locator('#rf-reason').fill('its fix comes first'); await p.locator('[data-st=rapply]').click(); await p.waitForTimeout(100);
+  ok(`${w}: Apply posts link with how=wait, the ticked id and the reason`, await p.evaluate(() => window.__posts.length === 1 && window.__posts[0].act === 'link' && window.__posts[0].how === 'wait' && window.__posts[0].others.length === 1 && window.__posts[0].reason === 'its fix comes first'));
   await p.goto('file://' + dir + '/related.html'); if (site) await p.addScriptTag({ path: site + '/js/tv-time.js' });
   await p.locator('#st-rel').evaluate((e) => { e.open = true; }); await p.locator('details.grp').nth(1).evaluate((e) => { e.open = true; });
   const t2 = p.locator('#st-rel details.grp').nth(1).locator('input[data-r]'); await t2.nth(0).check(); const id0 = await t2.nth(0).inputValue();
   await p.locator('#st-rbar [data-ract=merge]:visible').click(); await p.waitForTimeout(150);
   ok(`${w}: Merge posts at once and the row becomes a merged row (struck, disabled, "Merged") with the Undo line below`, await p.evaluate(() => window.__posts[0].act === 'merge') && await p.locator(`#st-rel li[data-rid="${id0}"].merged`).count() >= 1 && await p.locator('#st-rundo').isVisible() && /Merged 1/.test(await p.locator('#st-rmsg').innerText()) && !(await p.locator('#st-rbar').isVisible()));
   await shot('related-merged');
-  await p.locator('#st-rundob').click(); await p.waitForTimeout(100);
-  ok(`${w}: Undo posts unmerge for the merged id`, await p.evaluate((i) => window.__posts.some((x) => x.act === 'unmerge' && x.others.includes(i)), id0));
+  await p.addScriptTag({ path: site + '/js/tv-ask.js' });
+  await p.locator('#st-rundob').click(); await p.waitForTimeout(200);
+  ok(`${w}: Undo asks for the reason in a TvAsk panel (no browser dialog); nothing is posted yet`, await p.locator('.tv-ask').isVisible() && !(await p.evaluate(() => window.__posts.some((x) => x.act === 'unmerge'))));
+  await p.locator('.tv-ask button[type=submit]').click(); await p.waitForTimeout(100);
+  ok(`${w}: an empty reason keeps the panel open with the notice, and posts nothing`, await p.locator('.tv-ask').isVisible() && !(await p.evaluate(() => window.__posts.some((x) => x.act === 'unmerge'))));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+  ok(`${w}: Esc closes the panel, nothing is posted`, (await p.locator('.tv-ask').count()) === 0 && !(await p.evaluate(() => window.__posts.some((x) => x.act === 'unmerge'))));
+  await p.locator('#st-rundob').click(); await p.waitForTimeout(200); await p.locator('.tv-ask-in').fill('merged by mistake'); await p.locator('.tv-ask button[type=submit]').click(); await p.waitForTimeout(200);
+  ok(`${w}: Undo posts unmerge for the merged id with the reason`, await p.evaluate((i) => window.__posts.some((x) => x.act === 'unmerge' && x.others.includes(i) && x.reason === 'merged by mistake'), id0));
   ok(`${w}: no sideways scroll after all of it`, await sw());
   await ctx.close();
 }
