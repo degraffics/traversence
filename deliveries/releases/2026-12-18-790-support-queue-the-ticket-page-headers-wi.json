@@ -1,0 +1,64 @@
+{
+    "id": 790,
+    "title": "Support queue: the ticket page, headers with filter and sort, Diagnosing can wait on the requester",
+    "why": "Support queue step 5, r3 (decisions/0184; plan handoffs/support-step5-plan.md; mockup design/support-queue-mockup.html v3). The ticket page at /admin/backoffice/support/<id>: Details, Request, Resolution tasks, Activity & response thread, the Status control (only the legal next statuses, each through SupportQueue::apply(), with its reason), Priority and Save (subject, category, area, priority) through /api/support.php; Diagnostic, Escalate, Respond and Mark Done are greyed with the reason until r4. The Senior CEO's fixes to r2: every desktop header has a filter funnel and a sort control (the one Filter and sort dropdown is the phone's), and the default order (Critical first, then the highest tier) is named without an arrow. The engine allows Pending from Diagnosing (the blueprint's 'can't be reproduced').",
+    "proposals": "",
+    "zip": "support-step5-r3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportQueue.php": {
+            "sha": "b528791077ada209b365bd94f6cb5deec287ed683b88b4bad8ad5f28b01bf1d5",
+            "size": 30107,
+            "live_was": "e94eddfb9a5f90eacb399842c24fa9f155e6f9cda07c42b7b14ae21b6761fb1a"
+        },
+        "app/admin/support-console.php": {
+            "sha": "fff917e085bc38e571be73b1fbfb89edcc498ca9b0408430f2e3fc186aef9d7b",
+            "size": 24118,
+            "live_was": "fb03bce5cee665480151afa92a549133c79c42a75a39a6b776bf7813db29f67f"
+        },
+        "app/admin/support-ticket-console.php": {
+            "sha": "6fd959de04f0da399c162a7817119f8edf51ba55b79733877d3c6a51751e1b83",
+            "size": 22264,
+            "live_was": null
+        },
+        "app/admin/manifests.php": {
+            "sha": "ef2998a17b40bdb5a8cd4f7fd1fd82759926cb07d33c4485347c07ccceb0ccef",
+            "size": 24939,
+            "live_was": "a1783a20fadcac2ce020ddcec361d188f09f11d27cb44e2d79f71afd1f19d0a4"
+        },
+        "app/admin/sections.php": {
+            "sha": "5c58e54fa4fecaf570911c0f03390d3904dbd153a5f0ccf49014956bced18170",
+            "size": 284610,
+            "live_was": "4964d23d9fe42a3eb070e02e0f8d767e94d719cdeda4923dcb33e814ce9140d5"
+        },
+        "website/admin/support-ticket.php": {
+            "sha": "187b91cc3bc1a9457ec3dc2cc00022182403675ab126703d146f9ff7251dbc89",
+            "size": 1583,
+            "live_was": null
+        },
+        "website/api/support.php": {
+            "sha": "4d4aeea1b514d9ad9eff267a43a539d7c85035db16e4540e579f1e6236dfb098",
+            "size": 2813,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T16:44:44+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r3.zip: 7 files."
+        }
+    ]
+}
