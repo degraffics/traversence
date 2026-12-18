@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T23:35:37.405Z",
+ "at": "2026-12-18T23:41:18.508Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -11012,7 +11012,7 @@
    "item": "Alarm: stage:preflight keeps flapping",
    "what": "Alarm: stage:preflight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight: a run stopped at 153 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6035. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "why": "It stays down: open since Dec 18, 23:37 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 34 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6194. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
    "source": "The system: an alarm (ops:pf:stopped)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12004,7 +12004,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 1,
    "build_brief": "",
    "done_when": "Release #784 clears by itself on live, with evidence; a passing re-check sets paused=0; a couldn't-check re-runs on the next tick within limits; a timeout on an unchanged page never pauses; #2258's 'Jason presses re-check' step dropped.",
@@ -12019,9 +12019,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12170,7 +12170,7 @@
    "item": "Pre-flight: Bluehost is not ready",
    "what": "Pre-flight: Bluehost is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (438 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 1966 overlapping job run(s), 11 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (142 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 1966 overlapping job run(s), 11 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
    "source": "The system: a red pre-flight line (pf:svc:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12237,6 +12237,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2311,
+   "at_utc": "2026-12-18T23:39:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 23:35 UTC: a new ticket #2310) ended and the same work waits, unchanged: #85, #311, #691, #702, #723, #751, #754, #889, #891, #1012, #1014, #1053, #1115, #1159, #1189, #1292, #1579, #1686, #2050, #2106 and 39 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -12633,7 +12666,7 @@
    }
   ],
   "untyped": {
-   "count": 218,
+   "count": 216,
    "last_day": [
     {
      "record": 39716,
@@ -12787,7 +12820,7 @@
   "totals": {
    "agent": 20319,
    "escalation": 241,
-   "substitution": 677,
+   "substitution": 679,
    "person": 3800,
    "governance": 239
   },
@@ -12901,7 +12934,7 @@
     "day": "2026-12-18",
     "agent": 3151,
     "escalation": 7,
-    "substitution": 123,
+    "substitution": 125,
     "person": 1107,
     "governance": 44
    }
@@ -12975,7 +13008,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 13,
-    "substitution": 30,
+    "substitution": 31,
     "person": 1407,
     "governance": 26
    },
@@ -13015,7 +13048,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 135,
+    "substitution": 136,
     "person": 495,
     "governance": 53
    },
@@ -13995,7 +14028,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 7,
+    "substitution": 8,
     "person": 539,
     "governance": 7
    },
@@ -14031,7 +14064,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 69,
+    "substitution": 70,
     "person": 173,
     "governance": 29
    },
@@ -14118,6 +14151,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2300,
+    "at_utc": "2026-12-18T23:40:42Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "move:building",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T23:38:59Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2308,
     "at_utc": "2026-12-18T23:31:46Z",
@@ -14278,30 +14325,16 @@
     "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
     "step": "decision",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T21:11:03Z",
-    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T21:10:18Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 174,
+  "planning": 175,
   "briefs_being_completed": 9,
-  "building": 4,
+  "building": 5,
   "implementation": 0,
-  "confirmation": 102,
+  "confirmation": 101,
   "stuck": 44,
   "done": 998
  }
