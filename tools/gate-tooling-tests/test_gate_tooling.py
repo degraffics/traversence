@@ -49,6 +49,11 @@ def bad(res):
     return [i for i, ok, _w in res if not ok]
 
 
+def newi(ref, found=()):
+    """A new[] item as the map now carries it: its ref and the R3 search it rests on (#2276)."""
+    return {'ref': ref, 'kind': 'other', 'search': {'terms': ['go'], 'over': ['decisions/', 'tools/', '.github/', 'live mirror'], 'found': list(found)}}
+
+
 def with_(**kw):
     m = json.loads(json.dumps(MAP)); m.update(kw); return m
 
@@ -92,8 +97,8 @@ class MapCheck(unittest.TestCase):
 
     def test_reuse_must_exist_and_new_must_be_in_the_zip(self):
         self.assertEqual(len(bad(run(with_(reuse=['app/lib/SupportQueue.php:gone'])))), 1)
-        self.assertEqual(len(bad(run(with_(new=['app/lib/New.php:go'])))), 1)
-        self.assertEqual(bad(run(with_(new=['app/lib/New.php:go']), {'app/lib/New.php': '<?php function go() {}'})), [])
+        self.assertEqual(len(bad(run(with_(new=[newi('app/lib/New.php:go')])))), 1)
+        self.assertEqual(bad(run(with_(new=[newi('app/lib/New.php:go')]), {'app/lib/New.php': '<?php function go() {}'})), [])
         # a file new in the zip is not a reuse
         r = run(with_(reuse=['app/lib/New.php:go']), {'app/lib/New.php': '<?php function go() {}'})
         self.assertIn('new[]', [w for _i, ok, w in r if not ok][0])

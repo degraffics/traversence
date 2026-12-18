@@ -56,8 +56,8 @@ def resolve(m, field):
 
 
 class Ctx:
-    def __init__(self, m, kinds, docs, zip_files):
-        self.m, self.kinds, self.docs, self.zip = m, kinds, docs, zip_files
+    def __init__(self, m, kinds, docs, zip_files, mirror=None):
+        self.m, self.kinds, self.docs, self.zip, self.mirror = m, kinds, docs, zip_files, mirror
         self._t = {}
         self.rule = ''
 
@@ -176,7 +176,138 @@ def check_no_dialogs(ctx):
     return True, 'no alert(), confirm() or prompt() in %d changed file%s' % (len(ctx.zip), '' if len(ctx.zip) == 1 else 's')
 
 
-CHECKS = {'placement': check_placement, 'manifest_only': check_manifest_only, 'signed_in_live': check_signed_in_live, 'phone_390': check_phone_390, 'no_dialogs': check_no_dialogs}
+# FAILURE-IS-A-TICKET (#2276 moves 20476 and 20492; Jason 2026-12-18: a log line alone is a dead end). The patterns are in releases/rules.json "failure_ticket".
+def _masks(src):
+    """(no_comments, code_only): src with comments blanked, and with comments and string contents blanked. Newlines and offsets are kept."""
+    a, b, i, n = list(src), list(src), 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == '/' and src[i:i + 2] == '//' or c == '#' and src[i:i + 2] != '#[':
+            j = src.find('\n', i); j = n if j < 0 else j
+            for k in range(i, j): a[k] = b[k] = ' '
+            i = j
+        elif c == '/' and src[i:i + 2] == '/*':
+            j = src.find('*/', i + 2); j = n if j < 0 else j + 2
+            for k in range(i, j):
+                if src[k] != '\n': a[k] = b[k] = ' '
+            i = j
+        elif c in '\'"':
+            j = i + 1
+            while j < n and src[j] != c:
+                j += 2 if src[j] == '\\' else 1
+            for k in range(i + 1, min(j, n)):
+                if src[k] != '\n': b[k] = ' '
+            i = j + 1
+        else:
+            i += 1
+    return ''.join(a), ''.join(b)
+
+
+def _span(code, open_at):
+    """Index just past the bracket that closes the one at open_at."""
+    pair = {'(': ')', '{': '}', '[': ']'}[code[open_at]]
+    depth = 0
+    for k in range(open_at, len(code)):
+        if code[k] == code[open_at]: depth += 1
+        elif code[k] == pair:
+            depth -= 1
+            if depth == 0: return k + 1
+    return len(code)
+
+
+def _args(text):
+    """Top-level comma-split arguments of a call's argument text (the part inside the parentheses)."""
+    out, depth, cur, q = [], 0, [], ''
+    for i, c in enumerate(text):
+        if q:
+            cur.append(c)
+            if c == q and text[i - 1] != '\\': q = ''
+            continue
+        if c in '\'"': q = c; cur.append(c)
+        elif c in '([{': depth += 1; cur.append(c)
+        elif c in ')]}': depth -= 1; cur.append(c)
+        elif c == ',' and depth == 0: out.append(''.join(cur).strip()); cur = []
+        else: cur.append(c)
+    if ''.join(cur).strip(): out.append(''.join(cur).strip())
+    return out
+
+
+def failure_cfg(docs=DOCS):
+    try:
+        return rr.load(docs).get('failure_ticket') or {}
+    except (OSError, ValueError):
+        return {}   # a working tree with no registry (a test's copy of the tools): nothing to check against
+
+
+def failure_hits(path, src, live_src, cfg):
+    """[(line, call text, message expr, pdo expr)] for the log-only failure paths in one PHP file: a log call whose innermost block holds no ticket
+    event. A call whose text is already in live's copy of the file is never returned (live code isn't refused retroactively)."""
+    nocom, code = _masks(src)
+    live = re.sub(r'\s+', '', live_src) if live_src is not None else None
+    log_re = re.compile('|'.join(cfg['log_only']))
+    ev_re = re.compile('|'.join(cfg['ticket_events']))
+    fail_words = re.compile(cfg['log_failure_words'], re.I)
+    blocks, stack = [], []
+    for k, c in enumerate(code):
+        if c == '{': stack.append(k)
+        elif c == '}' and stack:
+            blocks.append((stack.pop(), k + 1))
+    out = []
+    for m in log_re.finditer(code):
+        op = code.find('(', m.end() - 1) if not code[m.end() - 1] == '(' else m.end() - 1
+        end = _span(code, op)
+        call = src[m.start():end]
+        args = _args(src[op + 1:end - 1])
+        name = m.group(0).rstrip('( ').strip()
+        if name == 'ControlLog::add' and not fail_words.search(call):
+            continue   # an ordinary log line, not a failure
+        if live is not None and re.sub(r'\s+', '', call) in live:
+            continue
+        inner = [b for b in blocks if b[0] < m.start() < b[1]]
+        lo, hi = min(inner, key=lambda b: b[1] - b[0]) if inner else (0, len(src))
+        if ev_re.search(nocom[lo:hi]):
+            continue
+        idx = {'ControlLog::add': (3, 0), 'ControlAlarms::raise': (5, 0), 'error_log': (0, None)}[name]
+        what = args[idx[0]] if len(args) > idx[0] else (args[0] if args else "'a failure'")
+        pdo = args[idx[1]] if idx[1] is not None and len(args) > idx[1] else '$pdo'
+        out.append((src.count('\n', 0, m.start()) + 1, re.sub(r'\s+', ' ', call)[:110], re.sub(r'\s+', ' ', what)[:140], pdo))
+    return out
+
+
+NEXT_FAILURE = "Next: rework in Build, owner the release's builder, within Build's time allowed"
+
+
+def failure_problems(zip_files, mirror=None, docs=DOCS):
+    """[message] for every log-only failure path the zip's PHP adds. Each names file:line, the replacement filled in, and the Next line."""
+    cfg = failure_cfg(docs)
+    if not cfg or not zip_files:
+        return []
+    msgs = []
+    for n, t in sorted(zip_files.items()):
+        if not n.endswith('.php') or n.startswith('app/migrations/') or n == 'release.json':
+            continue
+        live = None
+        if mirror:
+            for k, v in (('app/', 'sync-app/'), ('website/', 'sync-storage/'), ('trvgo/', 'sync-trvgo/')):
+                if n.startswith(k):
+                    f = os.path.join(mirror, v + n[len(k):])
+                    live = open(f, encoding='utf-8', errors='replace').read() if os.path.isfile(f) else None
+        for line, call, what, pdo in failure_hits(n, t, live, cfg):
+            msgs.append('%s:%d writes only %s and opens no ticket event (a log line alone is a dead end). Replace with: %s(%s, %s, \'<what resolves it, its owner, and when>\'); the log line may stay beside it. %s' % (
+                n, line, call, cfg['replacement'], pdo, what, NEXT_FAILURE))
+    return msgs
+
+
+def check_failure_is_ticket(ctx):
+    if ctx.zip is None:
+        return None
+    msgs = failure_problems(ctx.zip, ctx.mirror, ctx.docs)
+    if msgs:
+        return False, '; '.join(msgs[:3]) + ('; and %d more file:line' % (len(msgs) - 3) if len(msgs) > 3 else '')
+    return True, 'no log-only failure path added in %d changed file%s' % (len(ctx.zip), '' if len(ctx.zip) == 1 else 's')
+
+
+CHECKS = {'failure_is_ticket': check_failure_is_ticket, 'placement': check_placement, 'manifest_only': check_manifest_only, 'signed_in_live': check_signed_in_live, 'phone_390': check_phone_390, 'no_dialogs': check_no_dialogs}
 
 
 def read_zip(zpath):
@@ -186,7 +317,7 @@ def read_zip(zpath):
         return {n: z.read(n).decode('utf-8', 'replace') for n in z.namelist() if not n.endswith('/')}
 
 
-def check(map_path, zpath=None, docs=DOCS, strict=False):
+def check(map_path, zpath=None, docs=DOCS, strict=False, mirror=None):
     """(go, results, gaps): results [(rule id, ok, reason)], gaps [(rule id, quote)] for the memory rules that apply."""
     try:
         m = json.load(open(map_path, encoding='utf-8'))
@@ -194,13 +325,13 @@ def check(map_path, zpath=None, docs=DOCS, strict=False):
         return False, [('map', False, "%s can't be read as JSON (%s)" % (map_path, str(e)[:80]))], []
     if not isinstance(m, dict):
         return False, [('map', False, "the map isn't a JSON object")], []
-    return judge(m, read_zip(zpath), docs, strict)
+    return judge(m, read_zip(zpath), docs, strict, mirror)
 
 
-def judge(m, zip_files, docs=DOCS, strict=False):
+def judge(m, zip_files, docs=DOCS, strict=False, mirror=None):
     reg, chk = rr.load(docs), rr.checks(docs)
     kinds = derive_kinds(m)
-    ctx = Ctx(m, kinds, docs, zip_files)
+    ctx = Ctx(m, kinds, docs, zip_files, mirror)
     res, gaps = [], []
     if not kinds:
         res.append(('kinds', False, 'no change kind can be derived from the map\'s path: a step needs a manifest, a website/, trvgo/ or app/ui/ page, a website/api/ endpoint or a "migration", or the map names "kinds"'))
@@ -243,8 +374,9 @@ def main(argv=None):
     ap.add_argument('--zip', default='')
     ap.add_argument('--docs', default=DOCS)
     ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--mirror', default='')
     a = ap.parse_args(argv)
-    go, res, gaps = check(a.map, a.zip or None, a.docs, a.strict)
+    go, res, gaps = check(a.map, a.zip or None, a.docs, a.strict, a.mirror or None)
     for rid, ok, why in res:
         print('%s  %s: %s' % ('Go   ' if ok else 'No-go', rid, why))
     for rid, q in gaps:

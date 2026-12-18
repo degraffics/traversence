@@ -13,7 +13,11 @@ The map is handoffs/<ticket>-map.json (fixed template; `--template` prints one):
                  status live, that carried the named file) created it: migrations run at release, so the table is in live's database though live
                  keeps no app/migrations/. The Support blank page was not a missing table: code read the migration FILE at run time (the lint refuses that)
   reuse[]      "path:function" that exists on live or in the zip
-  new[]        "path:function" that must exist in the zip
+  new[]        each item {"ref": "path:function" (or a .github/ or tools/ path), "kind": a releases/rules.json "new_kinds" key or "other",
+                 "search": {"terms": [...], "over": ["decisions/", "tools/", ".github/", "live mirror"], "found": ["path[:line]", ...]}}: the R3 search the
+                 item rests on (NEW-NEEDS-SEARCH, #2276). A bare "path:function" string carries no search and is refused. An item whose kind already
+                 exists (a ping workflow, a dispatcher or sender, an intake path, a scheduler job overlapping a live one) is refused, naming the existing one.
+                 A function ref must be in the zip; a .github/ or tools/ ref is repo-side and is not looked for in the zip
   done_when[]  {"page","account","width","element","expected","stage","tool"}; tool is in tools/page-audit/check-tools.json
 Output: Go/No-go with the reason per item; exit 0 only for Go. Pure: reads the mirror and the zip, never the network.
 """
@@ -25,6 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
 TO_MIRROR = {'app/': 'sync-app/', 'website/': 'sync-storage/', 'trvgo/': 'sync-trvgo/'}
 KINDS = ('manifest', 'route', 'render', 'endpoint', 'library', 'table', 'file')
+SEARCH_OVER = ['decisions/', 'tools/', '.github/', 'live mirror']
+SEARCH_AREAS = (('decisions', 'decisions/'), ('tools', 'tools/'), ('.github', '.github/'), ('mirror', 'live mirror'))   # a "over" entry must contain the key
 FILE_KINDS = ('route', 'render', 'endpoint', 'library', 'file')
 TEMPLATE = {
     'ticket': 0,
@@ -32,7 +38,7 @@ TEMPLATE = {
              {'kind': 'endpoint', 'name': 'website/api/<file>.php'}, {'kind': 'library', 'name': 'app/lib/<Class>.php'}, {'kind': 'table', 'name': '<table>'}],
     'data': [{'kind': 'table', 'name': '<table>', 'access': 'read|write', 'where': 'live-code|zip'}],
     'reuse': ['app/lib/<Class>.php:<function>'],
-    'new': ['app/lib/<Class>.php:<function>'],
+    'new': [{'ref': 'app/lib/<Class>.php:<function>', 'kind': 'other', 'search': {'terms': ['<what you grepped>'], 'over': SEARCH_OVER, 'found': ['<path:line each grep returned; [] if none>']}}],
     'done_when': [{'page': '/admin/<module>/<section>', 'account': 'executive', 'width': 1280, 'element': '<what to find>', 'expected': '<what it shows>', 'stage': 'Verify', 'tool': 'live-read:<option>'}],
 }
 
@@ -130,6 +136,107 @@ def delivered_migration(docs, path):
     return ''
 
 
+def new_kinds(docs):
+    try:
+        return json.load(open(os.path.join(docs, 'releases', 'rules.json'), encoding='utf-8')).get('new_kinds') or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _live_text(tree, p):
+    f = tree.live_file(p)
+    return open(f, encoding='utf-8', errors='replace').read() if f and os.path.isfile(f) else None
+
+
+def _words(s):
+    s = re.sub(r'([a-z])([A-Z])', r'\1_\2', str(s))
+    return {w for w in re.split(r'[^a-z0-9]+', s.lower()) if len(w) > 2 and w not in ('tick', 'job', 'new', 'app', 'lib', 'scripts', 'php', 'the', 'and')}
+
+
+def existing_of(kind, spec, tree, docs):
+    """[(name, where)] already there for a new_kinds entry: refs present on live (the mirror), files in this repo, or Scheduler::JOBS keys."""
+    import glob
+    e, out = spec.get('existing') or {}, []
+    for r in e.get('refs') or []:
+        p, fn = split_ref(r); text = _live_text(tree, p)
+        if text is not None and (not fn or has_function(text, fn)):
+            out.append((r, 'live mirror'))
+    if e.get('docs_glob'):
+        for f in sorted(glob.glob(os.path.join(docs, e['docs_glob']))):
+            out.append((os.path.relpath(f, docs).replace(os.sep, '/'), 'this repo'))
+    if e.get('jobs'):
+        text = _live_text(tree, e['jobs']) or ''
+        block = text.split('const JOBS', 1)[-1].split('const AUTO', 1)[0]
+        for k in re.findall(r"^\s{4,12}'(\w+)'\s*=>\s*\[", block, re.M):
+            out.append(('%s::JOBS[%s]' % (e['jobs'], k), 'live mirror'))
+    return list(dict.fromkeys(out))
+
+
+def kinds_of_new(ref, declared, kinds_reg):
+    """The kinds a new item is: the one it declares plus any its function matches, or its path when it names a whole file (declaring "other" does not dodge)."""
+    p, fn = split_ref(ref)
+    got = {declared} if declared in kinds_reg else set()
+    for k, spec in kinds_reg.items():
+        if k.startswith('_'):
+            continue
+        d = spec.get('detect') or {}
+        if (d.get('path_regex') and not fn and re.search(d['path_regex'], p)) or (fn and d.get('fn_regex') and re.search(d['fn_regex'], fn)):
+            got.add(k)
+    return sorted(g for g in got if not g.startswith('_'))
+
+
+def new_item(item, tree, docs):
+    """[(label, ok, reason)] for one new[] item: its R3 search, then whether its kind already exists."""
+    reg = new_kinds(docs)
+    if not isinstance(item, dict):
+        ref = str(item)
+        return [('new ' + ref, False, 'carries no search (a bare "path:function" string): every new item names the grep terms it ran over decisions/, tools/, .github/ and the live mirror, and what they returned (R3: never invent what is already set). Next: write it as {"ref", "kind", "search": {"terms", "over", "found"}} (python3 tools/page-audit/map_check.py --template), owner the builder, in Planning')]
+    ref = str(item.get('ref', '')).strip(); label = 'new ' + ref
+    if not ref:
+        return [(label, False, 'a new item needs a "ref" (path:function, or a .github/ or tools/ path). Next: fix it in the map, owner the builder, in Planning')]
+    out, s = [], item.get('search')
+    p, fn = split_ref(ref)
+    bad = ''
+    if not isinstance(s, dict):
+        bad = 'no "search" object'
+    elif not [x for x in s.get('terms') or [] if str(x).strip()]:
+        bad = 'search.terms is empty: name the grep terms you ran'
+    elif not isinstance(s.get('found'), list):
+        bad = 'search.found must be a list of what the grep returned (path:line each; [] when it returned nothing)'
+    else:
+        over = ' '.join(str(x).lower() for x in s.get('over') or [])
+        lack = [a for k, a in SEARCH_AREAS if k not in over]
+        if lack:
+            bad = 'search.over leaves out %s: the search runs over %s' % (', '.join(lack), ', '.join(SEARCH_OVER))
+        else:
+            for f in s['found']:
+                fp = str(f).split(':', 1)[0].strip()
+                if fp and not (os.path.exists(os.path.join(docs, fp)) or (tree.live_file(fp) and os.path.exists(tree.live_file(fp)))):
+                    bad = 'search.found cites %s, which is in neither this repo nor the live mirror' % fp
+                    break
+    if bad:
+        return [(label, False, bad + ' (R3: never invent what is already set). Next: run the search and write it into the item, owner the builder, in Planning')]
+    for k in kinds_of_new(ref, str(item.get('kind', '')), reg):
+        spec = reg[k]
+        mine = _words(fn or os.path.basename(p))
+        hits = [(n, w) for n, w in existing_of(k, spec, tree, docs) if n != ref and n != p]
+        if spec.get('mode') == 'overlap':
+            hits = [(n, w) for n, w in hits if mine & _words(n.rsplit('[', 1)[-1])]
+        if hits:
+            first = hits[0][0]
+            more = ', '.join(n for n, _w in hits[1:3])
+            return [(label, False, '%s is %s, and %s already exists: %s (%s)%s. Next: reuse %s, rework in Planning, owner the builder' % (
+                ref, spec.get('label', k), spec.get('label', k), first, hits[0][1], ('; also ' + more) if more else '', first))]
+    if p.startswith(('.github/', 'tools/')):
+        out.append((label, True, 'repo-side, searched (%d terms), no existing one of its kind' % len(s['terms'])))
+    else:
+        text = tree.zip.get(p)
+        if text is None: out.append((label, False, '%s is not in the zip: a new item is built before Design' % p))
+        elif fn and not has_function(text, fn): out.append((label, False, 'no %s in the zip\'s %s' % (fn, p)))
+        else: out.append((label, True, 'in the zip, searched, no existing one of its kind'))
+    return out
+
+
 def judge(m, tree, tools_reg, docs=DOCS):
     """[(item, ok, reason)] for a loaded map."""
     out = []
@@ -194,12 +301,7 @@ def judge(m, tree, tools_reg, docs=DOCS):
         elif not has_function(text, fn): add('reuse ' + str(r), False, 'no %s in %s' % (fn, p))
         else: add('reuse ' + str(r), True, 'found in %s' % where)
     for r in m.get('new') or []:
-        p, fn = split_ref(r)
-        if not fn: add('new ' + str(r), False, 'cite file:function'); continue
-        text = tree.zip.get(p)
-        if text is None: add('new ' + str(r), False, '%s is not in the zip: a new item is built before Design' % p)
-        elif not has_function(text, fn): add('new ' + str(r), False, 'no %s in the zip\'s %s' % (fn, p))
-        else: add('new ' + str(r), True, 'in the zip')
+        out.extend(new_item(r, tree, docs))
     if not m.get('done_when'):
         add('done_when', False, 'a map with no done_when[]: a Done-when with no tool to run it is a No-go at Planning')
     for i, d in enumerate(m.get('done_when') or []):

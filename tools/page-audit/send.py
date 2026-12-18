@@ -168,8 +168,13 @@ def map_problems(plan, files, zpath, mirror):
     go, res = map_check.check(f, mirror, zpath, DOCS)
     if not go:
         return ['the integration map %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in res if not ok)[:900]]
-    rgo, rres, _gaps = rules_check.check(f, zpath, DOCS)   # the rules registry (#2276): every rule that applies to this map's kinds of change
+    rgo, rres, _gaps = rules_check.check(f, zpath, DOCS, mirror=mirror)   # the rules registry (#2276): every rule that applies to this map's kinds of change
     return [] if rgo else ['the rules check on %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in rres if not ok)[:900]]
+
+
+def failure_problems(contents, mirror):
+    """FAILURE-IS-A-TICKET (#2276): a failure path the release adds that only logs is refused, map or no map (code live already has is never refused)."""
+    return rules_check.failure_problems(contents, mirror, DOCS)
 
 
 def tree_tests(docs):
@@ -412,6 +417,7 @@ def main():
         contents = {n: z.read(n).decode('utf-8', 'replace') for n in files if n != 'release.json' and n.endswith(package_gate.CODE_EXT)}
         door = package_gate.problems(plan, [n for n in files if n != 'release.json'], a.note, a.mirror, tree_tests(DOCS), contents=contents)
         door += map_problems(plan, files, a.zip, a.mirror)
+        door += failure_problems(contents, a.mirror)
         if door:
             refuse('Refused at the door (nothing was claimed, nothing sent), %d reason%s:\n - ' % (len(door), '' if len(door) == 1 else 's') + '\n - '.join(door))
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)

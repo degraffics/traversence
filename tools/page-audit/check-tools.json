@@ -91,6 +91,18 @@
       "file": "tools/page-audit/playbook_check.py",
       "stage": "Planning",
       "does": "every playbook step has a tool, a Go/No-go output with evidence kind, a time and a failure rule"
+    },
+    "new_needs_search": {
+      "in": "map_check",
+      "file": "tools/page-audit/map_check.py",
+      "stage": "Planning",
+      "does": "every new[] item in a map carries its R3 search (terms over decisions/, tools/, .github/, the live mirror, and what they returned); a new item whose kind already exists (ping workflow, dispatcher or sender, intake path, overlapping scheduler job) is refused naming the existing one"
+    },
+    "failure_is_ticket": {
+      "in": "rules_check",
+      "file": "tools/page-audit/rules_check.py",
+      "stage": "Package",
+      "does": "a failure path a release adds that only logs (ControlLog::add, ControlAlarms::raise, error_log) with no ticket event is refused with file:line and the replacement; code live already has is never refused (send.py runs it on every zip)"
     }
   }
 }
