@@ -1,0 +1,322 @@
+    public static function publishPart(PDO $pdo, int $id, int $uid, string $part, string $pub): string
+    {
+        self::need('releases.publish');
+        $r = self::get($pdo, $id);
+        if (!$r) throw new RuntimeException('Release #' . $id . ' isn\'t here.');
+        if ($part === 'migrations') {
+            if (!in_array($r['state'], ['staged', 'vetted'], true)) return '';
+            if (!$r['checks_ok']) throw new RuntimeException('Release #' . $id . '\'s checks on staging didn\'t pass.');
+            if (!self::reviewed($pdo, $id)) throw new RuntimeException('Release #' . $id . ' waits for its review (UI, UX and Functional).');
+            if (!self::migrations($r)) return '';
+            [, $mFail] = self::migrationChecks($r);
+            if ($mFail !== '') throw new RuntimeException('Release #' . $id . ': ' . $mFail);
+            [$ok, $ran, $why] = self::runMigrationsFirst($pdo, $r);
+            self::note($r, 'Publish of staging (' . $pub . '): its migrations ' . ($ok ? 'ran first' : 'stopped: ' . $why) . ($ran ? ' (' . implode(', ', array_map('basename', $ran)) . ')' : '') . '.', $uid);
+            self::save($pdo, $r); self::record($pdo, $r);
+            if (!$ok) throw new RuntimeException('Release #' . $id . '\'s migrations stopped: ' . $why . '. No file went live.');
+            return '';
+        }
+        if ($part === 'files') {
+            if ($r['state'] === 'live') return '';   // carried on after a stop: already done
+            if (!in_array($r['state'], ['staged', 'vetted'], true)) return '';
+            $r['state'] = 'vetted'; $r['vetted_by'] = $uid ?: null; $r['vetted_at'] = gmdate('Y-m-d H:i:s');
+            $also = [];   // what the releases before it in this publish wrote
+            foreach ($pdo->query("SELECT id FROM site_releases WHERE state = 'live' AND id < " . (int) $id . " ORDER BY id DESC LIMIT 40")->fetchAll(PDO::FETCH_COLUMN) as $o) {
+                $x = self::get($pdo, (int) $o);
+                if (!$x || !array_filter($x['log'], fn ($l) => str_contains((string) $l['msg'], '(' . $pub . ')'))) continue;
+                foreach ($x['files'] as $fp => $ff) $also[$fp][] = (string) $ff['sha'];
+            }
+            self::goLive($pdo, $r, $uid, '', 'Published with all of staging (' . $pub . ')', [], $also);
+            self::save($pdo, $r); self::record($pdo, $r);
+            return '';
+        }
+        if ($part === 'checks') {
+            if ($r['state'] !== 'live') return '';
+            $c = self::checks($pdo, $r, 'live');
+            $r['checks'] = $c; $r['checks_ok'] = $c['ok'];
+            if (!$c['ok']) { $r['paused'] = 1; self::note($r, 'A check on live failed: ' . $c['first_fail'] . '. Paused: Turn off or Roll back is your call.', 0); self::alert($pdo, $r, $c['first_fail']); }
+            elseif ($r['paused']) { $r['paused'] = 0; self::note($r, 'Its checks on live pass again: the pause is lifted by itself.', 0); }   // #2300: a passing re-check clears the pause
+            self::save($pdo, $r); self::record($pdo, $r);
+            return $c['ok'] ? '' : 'Release #' . $id . ': ' . $c['first_fail'];
+        }
+        throw new RuntimeException('Not a part of Publish.');
+    }
+
+    // ---- the checks ----------------------------------------------------------------------------------------------------
+
+    /**
+     * The release's checks, on staging (before) or live (after each step): every PHP file parses; migrations only add; on
+     * staging its migrations run there; its pages and the home page answer without a server error; no new fatal errors
+     * in the site's error logs while they were asked. ['ok', 'where', 'at', 'items' => [[name, ok true|false|null, detail]], 'first_fail'].
+    public static function smokeItem(array $answers, string $host, string $read = ''): array
+    {
+        $fails = []; $silent = 0; $gated = []; $ok = 0;
+        foreach ($answers as [$u, $code, $body, $loc]) {
+            $code = (int) $code; $body = (string) $body; $loc = (string) $loc;
+            if ($code === 0) { $silent++; continue; }
+            if ($code >= 500 || preg_match('/<b>(Fatal|Parse) error<\/b>|PHP (Fatal|Parse) error|Fatal error: Uncaught/i', $body)) { $fails[] = $u . ' (' . $code . ')'; continue; }
+            if (($code >= 300 && $code < 400 && preg_match('#(^|/)(admin/)?(login|signin|sign-in)(\.php)?(\?|/|$)#i', (string) parse_url($loc, PHP_URL_PATH)))
+                || (in_array($code, [401, 403], true) && str_starts_with($u, '/admin'))) { $gated[] = $u . ' (' . $code . ')'; continue; }
+            $ok++;
+        }
+        $n = count($answers);
+        if ($fails) return ['Pages answer', false, 'Server errors: ' . implode(', ', array_slice($fails, 0, 5))];
+        // #2300 (decisions/0184 §3: couldn't check never blocks): a page that gave no answer (a timeout) is not a server error, so it never pauses a release; it is asked again by the tick
+        if ($silent && $silent < $n) return ['Pages answer', null, $silent . ' of ' . $n . ' page' . ($n === 1 ? '' : 's') . ' gave no answer (a timeout, not a server error; not counted as a failure): asked again on the next tick'];
+        if ($n && $silent === $n) return ['Pages answer', null, 'The server couldn\'t reach ' . $host . ' to ask (not counted as a failure; the error logs below still are)'];
+        if ($gated) return ['Pages answer', null, 'Couldn\'t check ' . count($gated) . ' page' . (count($gated) === 1 ? '' : 's') . ' (' . implode(', ', array_slice($gated, 0, 4)) . '): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them judges them: the automatic support-live-read.yml run (#2271) reads each page the release\'s Done-when names and records Go or No-go per item on its ticket' . ($read !== '' ? ' (' . $read . ')' : ' (its run is named for this release on https://github.com/degraffics/traversence/actions/workflows/support-live-read.yml)') . ($ok ? '; ' . $ok . ' other page' . ($ok === 1 ? '' : 's') . ' answered' : '')];
+        return ['Pages answer', true, $n . ' pages answered on ' . $host];
+    }
+
+    /**
+     * The checks' own sign-in on staging: a second line in its viewing-password file, its password kept here on the live
+     * server only (never shown). Put back if a new viewing password rewrote the file.
+     */
+    public static function checkLogin(PDO $pdo): ?array   // public for Check the way in (StagingSite::checkWayIn)
+    {
+        require_once __DIR__ . '/StagingSite.php';
+        $s = (array) StagingSite::get($pdo, 'setup');
+        if (empty($s['base'])) return null;
+        $f = StagingSite::layout((string) $s['base'])['htpasswd'];
+        $st = $pdo->prepare("SELECT v FROM site_release_settings WHERE k = 'check_pw'"); $st->execute();
+        $pw = (string) $st->fetchColumn();
+        if ($pw === '') { $pw = bin2hex(random_bytes(18)); $pdo->prepare("REPLACE INTO site_release_settings (k, v) VALUES ('check_pw', ?)")->execute([$pw]); }
+        $lines = is_file($f) ? (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [];
+        $have = null;
+        foreach ($lines as $l) if (str_starts_with($l, self::CHECK_USER . ':')) $have = substr($l, strlen(self::CHECK_USER) + 1);
+        if ($have === null || !password_verify($pw, $have)) {
+            $lines = array_values(array_filter($lines, fn ($l) => !str_starts_with($l, self::CHECK_USER . ':')));
+            $lines[] = self::CHECK_USER . ':' . password_hash($pw, PASSWORD_BCRYPT);
+            $tmp = $f . '.new-' . bin2hex(random_bytes(4));
+            if (@file_put_contents($tmp, implode("\n", $lines) . "\n") !== false) { @chmod($tmp, 0644); @rename($tmp, $f); }
+        }
+        return [self::CHECK_USER, $pw];
+    }
+
+    /** Asks staging to run the migrations waiting in its app/migrations (website/api/staging-updates.php, staging only). */
+    private static function runStagingMigrations(PDO $pdo): array
+    {
+        require_once __DIR__ . '/StagingSite.php';
+        $s = (array) StagingSite::get($pdo, 'setup');
+        $env = StagingSite::readEnvFile(StagingSite::layout((string) $s['base'])['env']);
+        $tok = (string) ($env['HEALTH_TOKEN'] ?? '');
+        if ($tok === '') return [false, 'Staging has no HEALTH_TOKEN in its .env: press Set up staging again.'];
+        $auth = self::checkLogin($pdo);
+        require_once __DIR__ . '/StagingGate.php'; if (($w = StagingGate::hold('https://staging.trvgo.us/api/staging-updates.php', 'staging\'s migrations')) !== null) return [false, $w];   // a call to staging itself: always goes
+        $ch = curl_init('https://staging.trvgo.us/api/staging-updates.php');
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => '', CURLOPT_TIMEOUT => 240,
+            CURLOPT_HTTPHEADER => ['X-Health-Token: ' . $tok], CURLOPT_USERPWD => $auth[0] . ':' . $auth[1], CURLOPT_HTTPAUTH => CURLAUTH_BASIC]);
+        $body = (string) curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+        $j = json_decode($body, true);
+        if ($code !== 200 || !is_array($j)) return [false, 'Staging didn\'t run them (HTTP ' . ($code ?: 'no answer') . ').'];
+        $failed = (array) ($j['failed'] ?? []);
+        if ($failed) return [false, implode('; ', array_map(fn ($k, $v) => $k . ': ' . $v, array_keys($failed), $failed))];
+        $ran = (array) ($j['ran'] ?? []);
+        return [true, $ran ? 'Ran ' . implode(', ', $ran) : 'Nothing waiting (run already)'];
+    }
+
+    // ---- 3. live ---------------------------------------------------------------------------------------------------------
+
+    private static function publish(PDO $pdo, array $r, int $uid, string $urgent): string
+    {
+        self::need('releases.publish');
+        if ($urgent !== '') {
+            if (mb_strlen($urgent) < 10) throw new RuntimeException('Say why it can\'t wait (a sentence): it\'s recorded with the release.');
+            if (!in_array($r['state'], ['planned', 'approved', 'staged', 'vetted', 'scheduled'], true)) throw new RuntimeException('It\'s gone out already.');
+        } elseif (!self::reviewed($pdo, (int) $r['id'])) {
+            throw new RuntimeException('Its review isn\'t finished: UI, UX and Functional each need Approve (site manager → Review).');
+        } elseif ($r['state'] === 'staged') {
+            self::signedByPublish($pdo, $r, $uid, 'Publish');   // the look on staging was the review; Publish is the sign-off (decisions/0159 §5)
+        } elseif (!in_array($r['state'], ['vetted', 'scheduled'], true)) {
+            throw new RuntimeException('Publish opens once it\'s on staging, its checks passed and someone has looked at it there.');
+        }
+        @set_time_limit(300);
+        $dir = self::dir((int) $r['id']); $root = self::liveRoot();
+        // a live file changed since the release was built (another upload, another release): never written over unseen
+        $moved = [];
+        foreach ($r['files'] as $p => $f) { $now = self::liveSha($p); if ($now !== $f['live_was'] && $now !== $f['sha']) $moved[] = $p; }
+        if ($moved && $urgent === '') throw new RuntimeException('Changed on the live site since this release was built: ' . implode(', ', array_slice($moved, 0, 5)) . (count($moved) > 5 ? ' and ' . (count($moved) - 5) . ' more' : '') . '. Nothing was published: rebuild the release on the live copy (upload it again as a new release).');
+        if ($moved) self::note($r, 'Published over files changed on live since it was built (urgent): ' . implode(', ', array_slice($moved, 0, 5)) . '.', $uid);
+        // its migrations first, before any file goes live (Jason, 2026-11-14; decisions/0162): they ran on staging, each
+        // copies what it touches first, and a failure stops the publish here with nothing else changed
+        $migs = self::migrations($r); $ranNow = [];
+        if ($migs) {
+            [, $mFail] = self::migrationChecks($r);
+            if ($mFail !== '') throw new RuntimeException('Not published: ' . $mFail);
+            [$ok, $ranNow, $why] = self::runMigrationsFirst($pdo, $r);
+            if (!$ok) {
+                $r['paused'] = 1;
+                if ($r['state'] === 'scheduled') { $r['state'] = 'vetted'; $r['schedule_at'] = null; }   // not tried again every 10 minutes
+                if ($r['state'] === 'staged') $r['state'] = 'vetted';
+                $msg = 'Not published: its migrations run first, and ' . $why . '.' . ($ranNow ? ' Ran before it stopped: ' . implode(', ', array_map('basename', $ranNow)) . ' (a copy of what ' . (count($ranNow) === 1 ? 'it' : 'they') . ' touched is on System Configuration → Database updates).' : '')
+                     . ' No file went live. Send a fixed release, or Publish again once the cause is fixed: it tries them again.';
+                self::note($r, $msg, $uid); self::save($pdo, $r); self::record($pdo, $r);
+                throw new RuntimeException($msg);
+            }
+        }
+        $n = self::goLive($pdo, $r, $uid, $urgent, '', $ranNow);
+        $c = self::checks($pdo, $r, 'live');
+        $r['checks'] = $c; $r['checks_ok'] = $c['ok'];
+        require_once __DIR__ . '/ReleaseGate.php';
+        $smoke = !$c['ok'] && ReleaseGate::smokeFailed($c);   // the pages it changed give a server error: it rolls back by itself, no person needed (the support queue, step 3)
+        if (!$c['ok']) { $r['paused'] = 1; self::note($r, 'A check on live failed: ' . $c['first_fail'] . '.' . ($smoke ? ' Its smoke check failed, so it is rolling back by itself.' : ' Paused: Turn off or Roll back is your call.'), 0); self::alert($pdo, $r, $c['first_fail']); }
+        self::save($pdo, $r); self::record($pdo, $r);
+        if ($smoke) { $rb = self::autoRollBack($pdo, (int) $r['id']); return 'Published, but its smoke check on live failed (' . $c['first_fail'] . '): ' . $rb; }
+        return $c['ok'] ? 'Published: ' . $n . ' files are live' . ($r['step'] === 1 ? ', on for staff and test accounts.' : '.') . ' Its checks on live passed.'
+                        : 'Published, but a check on live failed (' . $c['first_fail'] . '): it\'s paused. Turn it off or roll it back if it needs it.';
+    }
+
+    /** The files of a release live (each previous copy kept first, renamed into place), its state live, its switch's step 1. */
+    private static function goLive(PDO $pdo, array &$r, int $uid, string $urgent, string $how, array $ranNow = [], array $also = []): int
+    {
+        @set_time_limit(300);
+        $dir = self::dir((int) $r['id']); $root = self::liveRoot();
+        $moved = array_values(array_filter(self::movedOnLive($r), fn ($p) => !in_array(self::liveSha($p), (array) ($also[$p] ?? []), true)));   // an earlier release of the same publish wrote it: expected (releases stack)
+        if ($moved && $urgent === '' && $how !== '') throw new RuntimeException('Release #' . $r['id'] . ': changed on the live site since it was built: ' . implode(', ', array_slice($moved, 0, 5)) . '. Its files weren\'t published: rebuild it on the live copy.');
+        // the previous copy of every file first, so a rollback always has it
+        foreach ($r['files'] as $p => &$f) {
+            if (str_starts_with($p, 'app/migrations/')) continue;   // ran above (and cleared, as every run file is)
+            $live = $root . '/' . $p;
+            $f['existed'] = is_file($live);
+            if ($f['existed']) {
+                $old = $dir . '/old/' . $p;
+                if (!is_dir(dirname($old))) @mkdir(dirname($old), 0750, true);
+                if (!@copy($live, $old)) throw new RuntimeException('Couldn\'t keep the previous copy of ' . $p . ', so nothing was published.');
+                $f['old_sha'] = hash_file('sha256', $old);
+            }
+        }
+        unset($f);
+        $done = [];
+        foreach ($r['files'] as $p => $f) {
+            if (str_starts_with($p, 'app/migrations/')) continue;
+            $live = $root . '/' . $p;
+            if (!is_dir(dirname($live)) && !@mkdir(dirname($live), 0755, true)) { self::putBack($r, $done); throw new RuntimeException('Couldn\'t make the folder for ' . $p . '; the files already copied were put back.'); }
+            $tmp = $live . '.rel-' . bin2hex(random_bytes(3));
+            if (!@copy($dir . '/new/' . $p, $tmp) || !@rename($tmp, $live)) { @unlink($tmp); self::putBack($r, $done); throw new RuntimeException('Couldn\'t write ' . $p . '; the files already copied were put back.'); }
+            $done[] = $p;
+        }
+        if (function_exists('opcache_reset')) @opcache_reset();
+        $wasDue = $r['state'] === 'scheduled';
+        $migs = self::migrations($r);   // the job publishing it at its time, not a build going live by itself
+        $r['state'] = 'live'; $r['live_at'] = gmdate('Y-m-d H:i:s'); $r['step_at'] = $r['live_at']; $r['paused'] = 0; $r['schedule_at'] = null;
+        if ($urgent !== '') $r['urgent'] = $urgent;
+        if ($r['switch_key'] !== '') { self::switchTo($pdo, $r['switch_key'], 'test', 0, $uid, 'Release #' . $r['id'] . ': step 1'); $r['step'] = 1; }
+        else $r['step'] = 3;
+        if ($migs) { try { require_once __DIR__ . '/SchemaUpkeep.php'; $up = SchemaUpkeep::takenUp($r, $migs, $dir . '/new/'); if ($up) self::note($r, 'Takes up what a rolled-back release left: ' . implode(', ', $up) . '.', $uid); } catch (Throwable $x) { error_log('release leftovers taken up: ' . $x->getMessage()); } }
+        if ($how !== '') self::note($r, $how . ': ' . count($done) . ' files' . ($r['step'] === 1 ? '; step 1, staff and test accounts.' : '; everyone at once (no switch).'), $uid);
+        else self::note($r, ($urgent !== '' ? 'Published at once (urgent: ' . $urgent . ')' : ($uid || !$wasDue ? 'Published' : 'Published on schedule')) . ': ' . count($done) . ' files'
+            . ($migs ? ', after its ' . count($migs) . ' migration' . (count($migs) === 1 ? '' : 's') . ' ran first (' . implode(', ', array_map('basename', $ranNow)) . '; a copy of what each touched is kept 14 days)' : '')
+    public static function tick(PDO $pdo): array
+    {
+        self::ensure($pdo);
+        $out = [];
+        // the release pipeline paused: only the release that turns it off moves; the rest stay exactly where they are
+        $paused = self::held($pdo) !== '';
+        if ($paused) $out[] = 'The release pipeline is paused: nothing taken in, put on staging, published or moved on a step.';
+        // resumed: a release that passed on staging while it was paused publishes now, as it would have then
+        if (!$paused) foreach ($pdo->query("SELECT k FROM site_release_settings WHERE k LIKE 'autopub:%'")->fetchAll(PDO::FETCH_COLUMN) as $k) {
+            $pdo->prepare('DELETE FROM site_release_settings WHERE k = ?')->execute([$k]);
+            try { $l = self::autoPublish($pdo, (int) substr((string) $k, 8), 0, false); if ($l !== '') $out[] = $l; } catch (Throwable $e) { error_log('releases tick, ' . $k . ': ' . $e->getMessage()); }
+        }
+        // A7: an agent's release held for its visitor-facing reviews publishes once both pass (agentReviewed asks at once; this is the fallback)
+        if (!$paused) foreach ($pdo->query("SELECT k FROM site_release_settings WHERE k LIKE 'agenthold:%'")->fetchAll(PDO::FETCH_COLUMN) as $k) {
+            try { $l = self::agentReviewed($pdo, (int) substr((string) $k, 10)); if ($l !== '') $out[] = $l; } catch (Throwable $e) { error_log('releases tick, ' . $k . ': ' . $e->getMessage()); }
+        }
+        // #1136 r7: an agent's release on staging that waits for its reviews with no hold of its own (sent for a person's review before the
+        // review calls, as #546 for its CIO review at 00:34 UTC on 2026-12-12) is held for them now: its calls start, or its reviews decide it
+        if (!$paused) foreach ($pdo->query("SELECT r.id FROM site_releases r JOIN site_release_settings t ON t.k = CONCAT('ticket:', r.id) WHERE r.state = 'staged' AND r.checks_ok = 1
+                AND NOT EXISTS (SELECT 1 FROM site_release_settings h WHERE h.k = CONCAT('agenthold:', r.id)) ORDER BY COALESCE(r.staged_at, r.created_at), r.id LIMIT 5")->fetchAll(PDO::FETCH_COLUMN) as $id) {
+            try { $r = self::get($pdo, (int) $id); if (!$r) continue; $why = self::agentGate($pdo, $r, false);
+                if (str_starts_with($why, self::AGENT_HOLD)) $out[] = self::agentHold($pdo, (int) $id, $why); elseif (str_starts_with($why, self::AGENT_BACK)) $out[] = $why;
+                elseif (str_starts_with($why, self::FRONT_HOLD)) $out[] = self::readyToPublish($pdo, (int) $id, $why);
+                // #149 (#351, #353 sat at staged with a passed after look): the gate says "publish alone" ('') and nothing acted on it. Now the
+                // tick publishes it, oldest staged first so two staged together go live in their staged order; a file moved on live is refused
+                // loudly by autoPublish (refusedAtPublish: its record, a ticket), never left silent
+                elseif ($why === '' && !str_starts_with(self::lastWord($r), 'Passed on staging, but its publish was refused')) { $l = (string) self::asSystem(fn () => self::autoPublish($pdo, (int) $id, 0, false)); if ($l !== '') $out[] = $l; } }
+            catch (Throwable $e) { error_log('releases tick, agent release #' . $id . ': ' . $e->getMessage()); }
+        }
+        // #1126 (the CEO's move 14854): the front-end hold off, a release still at Ready to publish publishes (flowSwitch's front-off does it at once)
+        if (!$paused) foreach (self::publishReady($pdo) as $l) $out[] = $l;
+        // a build from git left at Planned or Plan approved (its zip here, nothing wrong with it now) goes on by itself (#106,
+        // 2026-11-17: a rebuilt zip sat at Plan approved until a person pressed Put it on staging); a person's own upload waits for them
+        foreach ($pdo->query("SELECT id FROM site_releases WHERE state IN ('planned', 'approved') AND updated_at < NOW() - INTERVAL 10 MINUTE ORDER BY id LIMIT 5")->fetchAll(PDO::FETCH_COLUMN) as $id) {
+            $r = self::get($pdo, (int) $id);
+            if (!$r || !self::fromGitBuild($r)) continue;
+            if ($paused && !self::resumesPipeline($pdo, $r)) continue;
+            // one waiting for its before look stays off staging until that look is in (BeforeAfter::step puts it on): staged
+            // meanwhile, the look would be half of staging with the change already on (#304, 2026-11-26: staged at 11:00 while
+            // its before look ran 10:46 to 11:13)
+            require_once __DIR__ . '/BeforeAfter.php';
+            if (($ba = BeforeAfter::state($pdo, (int) $id)) && ($ba['phase'] ?? '') === 'before') continue;
+            try { $out[] = self::straightOn($pdo, (int) $id, 0); } catch (Throwable $e) { error_log('releases tick, staging #' . $id . ': ' . $e->getMessage()); }
+        }
+        foreach ($pdo->query("SELECT id FROM site_releases WHERE state = 'staged' ORDER BY id")->fetchAll(PDO::FETCH_COLUMN) as $id) {
+            try { $w = self::selfWithdraw($pdo, (array) self::get($pdo, (int) $id)); if ($w !== '') $out[] = $w; }
+            catch (Throwable $e) { error_log('releases tick, withdrawing #' . $id . ': ' . $e->getMessage()); }
+        }
+        try { foreach (self::recordBehind($pdo) as $l) $out[] = $l; } catch (Throwable $e) { error_log('releases tick, records: ' . $e->getMessage()); }
+        foreach ($pdo->query("SELECT id FROM site_releases WHERE state IN ('scheduled', 'live') ORDER BY id")->fetchAll(PDO::FETCH_COLUMN) as $id) {
+            $r = self::get($pdo, (int) $id);
+            if ($paused && !self::resumesPipeline($pdo, (array) $r)) continue;   // no scheduled publish, no step on
+            try {
+                if ($r['state'] === 'scheduled' && strtotime((string) $r['schedule_at'] . ' UTC') <= time()) { $out[] = '#' . $id . ': ' . self::publish($pdo, $r, 0, ''); continue; }
+                if ($r['state'] === 'live' && $r['paused']) { $l = (string) self::asSystem(fn () => self::recheckPaused($pdo, $r)); if ($l !== '') $out[] = $l; continue; }
+                if ($r['state'] !== 'live' || $r['paused'] || $r['step'] >= 3 || $r['advance'] !== 'schedule' || $r['switch_key'] === '') continue;
+                $s = self::settings($pdo);
+                $after = $r['step'] === 1 ? $s['members_after_h'] : $s['everyone_after_h'];
+                if (strtotime((string) $r['step_at'] . ' UTC') + $after * 3600 > time() || !self::inWindow($pdo)) continue;
+                $out[] = '#' . $id . ': ' . self::nextStep($pdo, $r, 0, true);
+            } catch (Throwable $e) { $out[] = '#' . $id . ': ' . $e->getMessage(); error_log('releases tick #' . $id . ': ' . $e->getMessage()); }
+        }
+        return $out;
+    }
+
+    /** Re-checks asked of a paused live release by the tick, at most (decisions/0184 §3, R38: within limits; then a person's call, once said). */
+    public const RECHECKS = 12;
+
+    /**
+     * #2300 (Jason: 'Paused requiring a button is absurd ... it should clear on recheck'): a live release paused by a failed check on live is checked
+     * again on each tick (every 10 minutes, RECHECKS times at most). A pass clears the pause and says so; a real failure stays paused, said once.
+     * A migrations pause (state vetted) is not a live check and is never touched here.
+     */
+    public static function recheckPaused(PDO $pdo, array $r): string
+    {
+        $last = self::lastWord($r);
+        if ($r['state'] !== 'live' || !$r['paused'] || !preg_match('/^A check (on live )?failed/', $last)) return '';
+        $n = (int) ($r['checks']['rechecks'] ?? 0);
+        if ($n >= self::RECHECKS) return '';
+        $c = self::checks($pdo, $r, 'live');
+        $c['rechecks'] = $n + 1;
+        $r['checks'] = $c; $r['checks_ok'] = $c['ok'];
+        if ($c['ok']) { $r['paused'] = 0; self::note($r, 'Checked again on live: its checks pass (' . ($n + 1) . ($n ? ' re-checks' : ' re-check') . '). The pause is lifted by itself.', 0); }
+        elseif ($c['rechecks'] >= self::RECHECKS) self::note($r, 'Checked again ' . self::RECHECKS . ' times and a check on live still fails: ' . $c['first_fail'] . '. It stays paused: Turn off or Roll back is your call.', 0);
+        self::save($pdo, $r); self::record($pdo, $r);
+        return '#' . (int) $r['id'] . ': ' . ($c['ok'] ? 'paused live checks cleared by a passing re-check.' : 'checked again, still failing: ' . $c['first_fail']);
+    }
+
+    // ---- the zips, for FTP ---------------------------------------------------------------------------------------------
+
+    /** The release's own zip, or its rollback zip (the previous copies, and a list of its new files to delete): [path, name]. */
+    public static function zip(PDO $pdo, int $id, string $which): array
+    {
+        self::need('releases.publish');
+        $r = self::get($pdo, $id);
+        if (!$r) throw new RuntimeException('That release isn\'t here.');
+        if ($r['state'] === 'planned') throw new RuntimeException('The zips are ready once the plan is approved.');
+        $dir = self::dir($id);
+        if ($which === 'release') {
+            if (!is_file($dir . '/release.zip')) throw new RuntimeException('Its zip isn\'t kept any more.');
+            return [$dir . '/release.zip', 'release-' . $id . '.zip'];
+        }
+        if (!class_exists('ZipArchive')) throw new RuntimeException('The server\'s PHP can\'t make zips.');
+        $f = $dir . '/rollback.zip';
+        $z = new ZipArchive();
+        if ($z->open($f, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) throw new RuntimeException('Couldn\'t make the rollback zip.');
+        $new = []; $root = self::liveRoot();
+        foreach ($r['files'] as $p => $x) {
+            if (preg_match('#^app/migrations/#', $p)) continue;
+            $existed = array_key_exists('existed', $x) ? (bool) $x['existed'] : $x['live_was'] !== null;
+            if (!$existed) { $new[] = $p; continue; }
+            $src = is_file($dir . '/old/' . $p) ? $dir . '/old/' . $p : ($r['state'] === 'live' || $r['state'] === 'off' ? null : $root . '/' . $p);   // not live yet: today's live copy is the previous one
+            if ($src && is_file($src)) $z->addFile($src, $p);
+        }

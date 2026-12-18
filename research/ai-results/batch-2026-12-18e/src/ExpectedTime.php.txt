@@ -1,0 +1,410 @@
+<?php
+// app/lib/ExpectedTime.php — result vs time (#2067 r4). Jason's rulings on #2035: move 14102 ("the absence of an expected change also
+// triggers the PM") and move 14104 ("result vs time": each step's expected result measured against its expected time), and his direction
+// of 2026-12-17 (move 16154): no ticket sits unattended. Already set and cited, not invented: decisions/0183's note of 2026-12-12, table 2
+// (each stage's most time allowed by priority, FlowMeasures::SEED, replaced by the measured norm: FlowMeasures::expected) and table 3
+// (the conditions, Escalated's time by priority: FlowMeasures::ESCALATED); handoffs/2026-12-16-wq2035-build "Next (3g)" item 2.
+//
+//   - Every open ticket carries an expected time for its next step, set by the step that moved it: the move is its newest stage move or
+//     record (this check's own records and notes that only say a ticket waits are no move), its next step comes from where it is (triage,
+//     delivery, release sent, Live and byte-checked, verify verdict, a watched event, a hold or review ended), its time is the move's time
+//     plus that stage's expected minutes at its priority. A plan or a call can set its own: a record "Expected (#2067 r4): <step> by
+//     YYYY-MM-DD HH:MM UTC". A Tier 5 ticket waiting on the Founder has none (the only stop, R20): "no expected time", said so.
+//   - A ticket past its expected time with no move is an event (check(), on the queue drain's backstop slot: the only timer, R38): it is
+//     recorded once ("Overdue (#2067 r4): <step> expected by <time>") and the PM acts on it at once: a triage or delivery run asked, a
+//     delivered ticket re-taken (DecidingPm::work, triage.py delivery read the record), a verify started, or escalated by tier. Still no move
+//     by a second span: escalated once (a question to the COO's flow lane, or the lane its words name, routed by DecidingPm::routeQuestion).
+//     Never silent, never a hand rescue, never a new ticket.
+//   - The Work queue's late flag (QueueTruth::flags) and the Report (#2090) read these expected times (all(), summary()).
+declare(strict_types=1);
+
+final class ExpectedTime
+{
+    public const TABLE = 'control_ticket_expected';
+    public const BY = 'system · result vs time (#2067)';
+    public const OVERDUE = 'Overdue (#2067 r4): ';
+    public const SET = 'Expected (#2067 r4): ';
+    public const ESCALATE = 'PM escalation (#2067 r4): ';
+    /** Who asks the escalation: the PM, in the form its answer calls read (TaskCall::openAsked, DecidingPm::runAsker: "(pm-run N"); 0 is no run. */
+    public const ASKER = 'Project Manager (pm-run 0, result vs time #2067 r4)';
+    /** Records that are no move: this check's own, and notes that only say a ticket waits (LIKE patterns). */
+    public const NOT_A_MOVE = ['Overdue (#2067 r4): %', 'PM escalation (#2067 r4): %', 'PM hold (#2067): %', 'Question #% goes to %', 'Question #%: answer call not started%', 'PM join (#2035): %'];
+    public const SET_RE = '/^Expected \(#2067 r4\): (.{3,200}?) by (\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/u';
+    /** Work stages, and other kinds' stages mapped by their place (GaugeTasks::STAGES). */
+    public const STEP = [
+        'planning' => 'its plan (Plan)', 'building' => 'its release sent (Build, to PRE-STAGE)',
+        'implementation' => 'its release Live and byte-checked (Implement)', 'confirmation' => 'its verify verdict (Confirm)',
+    ];
+    public const ACTS = [
+        'triage' => 'a triage run is asked for it',
+        'deliver' => 'a deliver run is asked for it',
+        'retake' => 'its delivery is taken again (no release came from the last one)',
+        'verify' => 'its verify call starts',
+        'escalate' => 'escalated by tier',
+        'retriage' => 'it is triaged again first (do, merge, close or re-time, on the triage run\'s Batch lane); escalated only if it stays "do" and still late (#2067 r4c)',
+        'later' => 'it is said here and the PM kicked; escalated by tier only if still no move a span later, one escalation per check (paced)',
+    ];
+    /** #2067 r4a-2 (the CEO, 13:51 UTC): the first overdue pass escalated every ticket at once and started 85 answer calls in 25 minutes.
+     *  Escalations are paced: never on the first overdue, at most this many per check (the drain, every 10 minutes), Critical first. */
+    public const ESC_PER_CHECK = 1;
+    /** #2067 r4c (the CEO's pace decision, 14:43 UTC, with the senior CEO): Jason's own (asked by him, expedited) and Critical or Urgent late
+     *  tickets escalate at this many per check; all others get one cheap re-triage first (do, merge, close or re-time) and only what stays
+     *  "do" and still late escalates, at ESC_PER_CHECK. */
+    public const ESC_FIRST_PER_CHECK = 3;
+    /** A re-triage is asked once per this many hours per ticket (triage.py STALE_HOURS); after it, the ticket's next overdue is paced as usual. */
+    public const RETRIAGE_HOURS = 24;
+    public const RETRIAGE_LINE = 'it is triaged again first';
+
+    /** Tests: the clock. */
+    public static $now = null;
+    public static function now(): int { return self::$now ?? time(); }
+    private static function dt(int $t): string { return gmdate('Y-m-d H:i:s', $t); }
+    private static function ts($s): ?int { return $s === null || $s === '' ? null : (int) strtotime((string) $s . ' UTC'); }
+
+    public static function ensure(PDO $pdo): void
+    {
+        $pdo->exec('CREATE TABLE IF NOT EXISTS ' . self::TABLE . ' (task_id INT UNSIGNED NOT NULL PRIMARY KEY, step VARCHAR(300) NOT NULL DEFAULT \'\',
+            due_at DATETIME NULL, source VARCHAR(200) NOT NULL DEFAULT \'\', act VARCHAR(20) NOT NULL DEFAULT \'\', anchor_at DATETIME NOT NULL, anchor_by VARCHAR(200) NOT NULL DEFAULT \'\',
+            overdue_at DATETIME NULL, acted_at DATETIME NULL, escalated_at DATETIME NULL, updated_at DATETIME NOT NULL, KEY due (due_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+        // #2067 r4c: each late ticket's condition (Delayed with its reason, or Escalated: to whom, due when); add-only, guarded
+        $st = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?'); $st->execute([self::TABLE, 'cond']);
+        if ((int) $st->fetchColumn() === 0) $pdo->exec('ALTER TABLE ' . self::TABLE . " ADD COLUMN cond VARCHAR(400) NOT NULL DEFAULT ''");
+    }
+
+    // ---- pure ---------------------------------------------------------------------------------------------------------------------------
+
+    /** Pure: a date a watched condition names ("2026-12-31", "Dec 31"), as the end of that day (unix, UTC), else null. */
+    public static function watchDate(string $s, int $now): ?int
+    {
+        if (preg_match('/\b(20\d\d-\d\d-\d\d)\b/', $s, $m)) { $t = strtotime($m[1] . ' 23:59:00 UTC'); return $t === false ? null : (int) $t; }
+        if (preg_match('/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})\b/i', $s, $m)) {
+            $y = (int) gmdate('Y', $now); $t = strtotime($m[1] . ' ' . $m[2] . ' ' . $y . ' 23:59:00 UTC');
+            if ($t !== false && $t < $now - 180 * 86400) $t = strtotime($m[1] . ' ' . $m[2] . ' ' . ($y + 1) . ' 23:59:00 UTC');
+            return $t === false ? null : (int) $t;
+        }
+        return null;
+    }
+
+    /** Pure: an explicit expectation a plan or call recorded: [step, unix] or null. */
+    public static function setBy(string $body): ?array
+    {
+        if (!preg_match(self::SET_RE, trim($body), $m)) return null;
+        $t = strtotime($m[2] . ' ' . $m[3] . ':00 UTC'); return $t === false ? null : [trim($m[1]), (int) $t];
+    }
+
+    /**
+     * Pure: ticket $t's next step and its expected time. $t: id, stage, ticket, priority, session, review_at; $x: 'anchor' (unix, its last
+     * move), 'set' ([step, unix] from its newest record when that record is its last move), 'verdict' (do|merge|…|''), 'delivered' (a PM
+     * delivery since its last reopen), 'redo' (that delivery ended with no release), 'watch' (its watched condition's words, ''), 'min'
+     * (callable(prio, stage) => [minutes|null, source words]). Returns ['step', 'due' (unix|null), 'source', 'act'].
+     */
+    public static function plan(array $t, array $x): array
+    {
+        $a = (int) $x['anchor']; $p = (int) ($t['priority'] ?? 0); $p = $p >= 1 && $p <= 4 ? $p : 4;
+        $tk = (string) ($t['ticket'] ?? 'work') ?: 'work'; $sg = (string) ($t['stage'] ?? '');
+        $esc = [1 => 30, 2 => 120, 3 => 1440, 4 => 1440][$p];   // FlowMeasures::ESCALATED, 0183's note table 3
+        $cond = fn (string $step, string $why) => ['step' => $step, 'due' => $a + $esc * 60, 'source' => $why . ', ' . $esc . ' min at ' . ['', 'Critical', 'Urgent', 'Due', 'Routine'][$p] . ' (0183\'s note, table 3)', 'act' => 'escalate'];
+        if ($tk === 'resolution' && $sg === 'waiting') return ['step' => 'the Founder\'s ruling on its Decision Brief', 'due' => null, 'source' => 'no expected time: a Tier 5 brief waits on the Founder, the only stop (CLAUDE.md R20)', 'act' => ''];
+        if (!empty($x['set'])) return ['step' => (string) $x['set'][0], 'due' => (int) $x['set'][1], 'source' => 'set by the step that moved it', 'act' => $tk === 'work' && $sg === 'confirmation' ? 'verify' : 'escalate'];
+        if ($sg === 'hold') return $cond('its hold lifted or its next step named (On hold)', 'a hold is a condition');
+        if (($t['review_at'] ?? null) !== null && (string) $t['review_at'] !== '') return $cond('its review ended (Under review)', 'a review is a condition');
+        if ($tk !== 'work') {
+            $order = ['audit' => ['found', 'diagnosing', 'confirmed'], 'resolution' => ['brief', 'waiting', 'decided']][$tk] ?? [];
+            $i = array_search($sg, $order, true); $ws = array_keys(self::STEP)[min(3, $i === false ? 0 : (int) $i)];
+            [$min, $src] = ($x['min'])($p, $ws);
+            return ['step' => 'its next ' . $tk . ' step (' . ($sg ?: 'open') . ')', 'due' => $min === null ? null : $a + (int) round($min * 60), 'source' => $src, 'act' => 'escalate'];
+        }
+        if (($x['watch'] ?? '') !== '') {
+            $d = self::watchDate((string) $x['watch'], $a);
+            if ($d !== null) return ['step' => 'its watched event: ' . mb_strimwidth((string) $x['watch'], 0, 160, '…'), 'due' => $d, 'source' => 'the date its watched condition names', 'act' => 'escalate'];
+            // r4c-2 (the CEO, 14:48 UTC: #124, #135): a watched condition with no date waits on its event, a hold on the Founder's word or another
+            // ticket's result: no expected time of its own (never escalated or re-asked), its reason said; its event's record (Watch ended) moves it
+            return ['step' => 'its watched event: ' . mb_strimwidth((string) $x['watch'], 0, 160, '…'), 'due' => null, 'source' => 'no expected time: Delayed, waits on its watched event: ' . mb_strimwidth((string) $x['watch'], 0, 140, '…'), 'act' => ''];
+        }
+        $stage = isset(self::STEP[$sg]) ? $sg : 'planning';
+        [$min, $src] = ($x['min'])($p, $stage);
+        $due = $min === null ? null : $a + (int) round($min * 60);
+        $out = fn (string $step, string $act) => ['step' => $step, 'due' => $due, 'source' => $src, 'act' => $act];
+        if (trim((string) ($t['session'] ?? '')) !== '') return $out(mb_strimwidth(trim((string) $t['session']), 0, 80, '…') . '\'s next move (it holds the ticket at ' . ucfirst($stage) . ')', 'escalate');
+        if (!empty($x['asked']) && $stage !== 'confirmation') return $out('its open question answered (' . ucfirst($stage) . ')', 'escalate');
+        if ($stage === 'confirmation') return $out(self::STEP['confirmation'], 'verify');
+        if ($stage === 'implementation') return $out(self::STEP['implementation'], 'escalate');
+        $v = (string) ($x['verdict'] ?? '');
+        if ($v === '') return $out($stage === 'planning' ? 'its triage verdict (Plan)' : 'its triage verdict (' . ucfirst($stage) . ')', 'triage');
+        if ($v !== 'do') return $out('its triage verdict carried out (' . $v . ')', 'escalate');
+        if (empty($x['delivered']) || !empty($x['redo'])) return $out('its delivery taken by a PM run (' . ($stage === 'planning' ? 'Plan' : 'Build') . ')', 'deliver');
+        return $out(self::STEP['building'], 'retake');
+    }
+
+    // ---- the records --------------------------------------------------------------------------------------------------------------------
+
+    /** Each open ticket's row and its last move: id => [row, anchor (unix), anchor_by, the move's body]. Never throws. */
+    public static function moves(PDO $pdo): array
+    {
+        $out = [];
+        try {
+            $cols = array_flip(array_column($pdo->query('SHOW COLUMNS FROM control_gauge_tasks')->fetchAll(PDO::FETCH_ASSOC), 'Field'));
+            $pick = implode(', ', array_filter(['id', 'at', 'stage', 'ticket', 'priority', 'session', 'what', isset($cols['owner_at']) ? 'owner_at' : '', isset($cols['session_at']) ? 'session_at' : '', isset($cols['level_at']) ? 'level_at' : '', isset($cols['review_at']) ? 'review_at' : '', isset($cols['asked_by']) ? 'asked_by' : '', isset($cols['expedited_at']) ? 'expedited_at' : '']));
+            $live = "kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL" . (isset($cols['retired_at']) ? ' AND retired_at IS NULL' : '');
+            foreach ($pdo->query("SELECT $pick FROM control_gauge_tasks WHERE $live ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                $a = 0; $by = 'its creation'; $body = '';
+                foreach (['at' => 'its creation', 'owner_at' => 'its owner set', 'session_at' => 'its claim', 'level_at' => 'its level set'] as $k => $w) { $t = self::ts($r[$k] ?? null) ?? 0; if ($t > $a) { $a = $t; $by = $w; } }
+                $out[(int) $r['id']] = [$r, $a, $by, ''];
+            }
+            if (!$out) return [];
+            $in = implode(',', array_keys($out));
+            foreach ($pdo->query("SELECT task_id, MAX(at) m FROM control_gauge_task_moves WHERE task_id IN ($in) GROUP BY task_id")->fetchAll(PDO::FETCH_ASSOC) as $m) {
+                $t = self::ts($m['m']) ?? 0; $i = (int) $m['task_id']; if ($t >= $out[$i][1]) { $out[$i][1] = $t; $out[$i][2] = 'its stage move'; $out[$i][3] = ''; }
+            }
+            $not = implode(' AND ', array_map(fn ($l) => 'body NOT LIKE ' . $pdo->quote($l), self::NOT_A_MOVE));
+            $q = "SELECT s.task_id, s.at, s.session, s.kind, s.body FROM control_ticket_sessions s JOIN (SELECT task_id, MAX(id) m FROM control_ticket_sessions
+                  WHERE task_id IN ($in) AND kind <> 'incident' AND $not GROUP BY task_id) x ON x.m = s.id";
+            foreach ($pdo->query($q)->fetchAll(PDO::FETCH_ASSOC) as $s) {
+                $t = self::ts($s['at']) ?? 0; $i = (int) $s['task_id'];
+                if ($t >= $out[$i][1]) { $out[$i][1] = $t; $out[$i][2] = mb_strimwidth(trim((string) $s['session']) ?: 'a record', 0, 120, '…') . '\'s ' . (string) $s['kind']; $out[$i][3] = (string) $s['body']; }
+            }
+            try { if ($pdo->query("SHOW TABLES LIKE 'team_runs'")->fetchColumn()) foreach ($pdo->query("SELECT task_id, MAX(at) m FROM team_runs WHERE task_id IN ($in) GROUP BY task_id")->fetchAll(PDO::FETCH_ASSOC) as $m) {
+                $t = self::ts($m['m']) ?? 0; $i = (int) $m['task_id']; if (isset($out[$i]) && $t > $out[$i][1]) { $out[$i][1] = $t; $out[$i][2] = 'its team step'; $out[$i][3] = ''; }
+            } } catch (Throwable $x) {}
+        } catch (Throwable $x) { error_log('expected time moves: ' . $x->getMessage()); }
+        return $out;
+    }
+
+    /** The PM's view of each open Work ticket (as DecidingPm::work reads it): id => ['verdict', 'delivered', 'redo', 'watch']. Never throws. */
+    public static function pmView(PDO $pdo): array
+    {
+        $out = [];
+        try {
+            require_once __DIR__ . '/DecidingPm.php';
+            $rows = $pdo->query("SELECT t.id,
+                    (SELECT s.body FROM control_ticket_sessions s WHERE s.task_id = t.id AND s.kind = 'decision' AND s.body LIKE 'PM triage (#2035): %' ORDER BY s.id DESC LIMIT 1) AS verdict,
+                    (SELECT MAX(s.id) FROM control_ticket_sessions s WHERE s.task_id = t.id AND s.kind = 'decision' AND s.body LIKE 'PM delivery (#2035): %'
+                        AND s.id > COALESCE((SELECT MAX(r.id) FROM control_ticket_sessions r WHERE r.task_id = t.id AND r.kind = 'decision' AND r.body LIKE 'PM triage (#2035): Do — reopened: %'), 0)) AS last_del,
+                    (SELECT MAX(s.id) FROM control_ticket_sessions s WHERE s.task_id = t.id AND ((s.kind = 'decision' AND (s.body LIKE 'Release withdrawn: its release % was withdrawn: Withdrawn by itself: %' OR s.body LIKE 'Landing not counted:%' OR s.body LIKE 'Overdue (#2067 r4): %The PM acts: its delivery is taken again%')))) AS redo,
+                    (SELECT COUNT(*) FROM control_ticket_sessions q WHERE q.task_id = t.id AND q.kind = 'question' AND q.answered_at IS NULL AND q.body NOT LIKE 'PM escalation (#2067 r4): %') AS asked,
+                    (SELECT s.body FROM control_ticket_sessions s WHERE s.task_id = t.id AND s.kind = 'decision' AND (s.body LIKE 'Watched condition (#2061): %' OR s.body LIKE 'Watch ended (#2061): %') ORDER BY s.id DESC LIMIT 1) AS watch,
+                    (SELECT MAX(s.at) FROM control_ticket_sessions s WHERE s.task_id = t.id AND s.kind = 'decision' AND s.body LIKE 'Overdue (#2067 r4): %it is triaged again first%') AS retriaged
+                FROM control_gauge_tasks t WHERE t.kind = 'fix' AND t.cleared_at IS NULL AND t.undone_at IS NULL AND COALESCE(t.ticket, 'work') IN ('work', '')")->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($rows as $r) {
+                $w = (string) ($r['watch'] ?? '');
+                $out[(int) $r['id']] = ['verdict' => $r['verdict'] === null ? '' : (DecidingPm::verdictOf((string) $r['verdict']) ?: 'other'), 'delivered' => (int) ($r['last_del'] ?? 0) > 0,
+                    'redo' => (int) ($r['redo'] ?? 0) > (int) ($r['last_del'] ?? 0) && (int) ($r['last_del'] ?? 0) > 0, 'asked' => (int) ($r['asked'] ?? 0) > 0, 'retriaged' => $r['retriaged'] === null ? null : (string) $r['retriaged'], 'watch' => str_starts_with($w, DecidingPm::WATCH) ? trim(substr($w, strlen(DecidingPm::WATCH))) : ''];
+            }
+        } catch (Throwable $x) { error_log('expected time pm view: ' . $x->getMessage()); }
+        return $out;
+    }
+
+    /** The stage's expected minutes at a priority: [minutes|null, source words] (FlowMeasures::expected: the measured norm, else the seed). */
+    public static function minutes(PDO $pdo): callable
+    {
+        require_once __DIR__ . '/FlowMeasures.php';
+        return function (int $p, string $stage) use ($pdo): array {
+            try { $e = FlowMeasures::expected($pdo, $p, $stage); } catch (Throwable $x) { $e = ['min' => FlowMeasures::SEED[$stage][$p - 1] ?? null, 'from' => 'seed', 'n' => 0]; }
+            $w = FlowMeasures::PRIOS[$p] . ' at ' . FlowMeasures::STAGES[$stage] . ', ' . (($e['min'] ?? null) === null ? 'no norm' : rtrim(rtrim(number_format((float) $e['min'], 1), '0'), '.') . ' min')
+                . ($e['from'] === 'measured' ? ' (the measured norm of ' . (int) $e['n'] . ')' : ' (the seed from 0183\'s note, table 2)');
+            return [$e['min'] === null ? null : (float) $e['min'], $w];
+        };
+    }
+
+    /**
+     * Every open ticket's expected time brought up to date: a ticket whose last move changed gets its new step and time (and its overdue
+     * state cleared: it moved); a closed one is dropped. Returns id => the stored row. Never throws.
+     */
+    public static function sync(PDO $pdo): array
+    {
+        $rows = [];
+        try {
+            self::ensure($pdo);
+            $mv = self::moves($pdo); $pm = self::pmView($pdo); $min = self::minutes($pdo);
+            $have = []; foreach ($pdo->query('SELECT * FROM ' . self::TABLE)->fetchAll(PDO::FETCH_ASSOC) as $h) $have[(int) $h['task_id']] = $h;
+            $put = $pdo->prepare('INSERT INTO ' . self::TABLE . ' (task_id, step, due_at, source, act, anchor_at, anchor_by, overdue_at, acted_at, escalated_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?)
+                ON DUPLICATE KEY UPDATE overdue_at = IF(anchor_at = VALUES(anchor_at), overdue_at, NULL), acted_at = IF(anchor_at = VALUES(anchor_at), acted_at, NULL),
+                escalated_at = IF(anchor_at = VALUES(anchor_at), escalated_at, NULL), cond = IF(anchor_at = VALUES(anchor_at), cond, \'\'), step = VALUES(step), due_at = VALUES(due_at), source = VALUES(source), act = VALUES(act),
+                anchor_at = VALUES(anchor_at), anchor_by = VALUES(anchor_by), updated_at = VALUES(updated_at)');   // the overdue state first: it reads the old anchor
+            foreach ($mv as $id => [$r, $a, $by, $body]) {
+                $v = $pm[$id] ?? ['verdict' => '', 'delivered' => false, 'redo' => false, 'asked' => false, 'watch' => ''];
+                $e = self::plan($r, $v + ['anchor' => $a, 'set' => self::setBy($body), 'min' => $min]);
+                $row = ['step' => mb_substr($e['step'], 0, 300), 'due_at' => $e['due'] === null ? null : self::dt($e['due']), 'source' => mb_substr($e['source'], 0, 200), 'act' => $e['act'], 'anchor_at' => self::dt($a), 'anchor_by' => mb_substr($by, 0, 200)];
+                $h = $have[$id] ?? null;
+                if (!$h || array_diff_assoc(array_map('strval', $row), array_map('strval', array_intersect_key($h, $row)))) $put->execute([$id, $row['step'], $row['due_at'], $row['source'], $row['act'], $row['anchor_at'], $row['anchor_by'], self::dt(self::now())]);
+                $rows[$id] = $row + ['prio' => (int) ($r['priority'] ?? 4) ?: 4, 'first' => self::first($r), 'jason' => (bool) preg_match('/\\bJason\\b|\\bFounder\\b/', (string) ($r['asked_by'] ?? '')) || trim((string) ($r['expedited_at'] ?? '')) !== '', 'work' => ((string) ($r['ticket'] ?? 'work') ?: 'work') === 'work', 'stage' => (string) ($r['stage'] ?? ''),
+                    'held' => trim((string) ($r['session'] ?? '')) !== '', 'retriaged' => $v['retriaged'] ?? null]
+                    + ($h && (string) $h['anchor_at'] === $row['anchor_at'] ? ['overdue_at' => $h['overdue_at'], 'acted_at' => $h['acted_at'], 'escalated_at' => $h['escalated_at'], 'cond' => (string) ($h['cond'] ?? '')] : ['overdue_at' => null, 'acted_at' => null, 'escalated_at' => null, 'cond' => '']) + ['task_id' => $id];
+                unset($have[$id]);
+            }
+            if ($have) $pdo->exec('DELETE FROM ' . self::TABLE . ' WHERE task_id IN (' . implode(',', array_map('intval', array_keys($have))) . ')');   // closed: nothing is expected of it
+        } catch (Throwable $x) { error_log('expected time sync: ' . $x->getMessage()); }
+        return $rows;
+    }
+
+    /** The stored expectations, id => row (no sync: the drain keeps them current). Never throws. */
+    public static function all(PDO $pdo): array
+    {
+        try { self::ensure($pdo); $out = []; foreach ($pdo->query('SELECT * FROM ' . self::TABLE)->fetchAll(PDO::FETCH_ASSOC) as $r) $out[(int) $r['task_id']] = $r; return $out; }
+        catch (Throwable $x) { return []; }
+    }
+
+    /** Pure: a stored row's state now: 'none' (no expected time), 'late' (past it with no move), 'on time'. */
+    public static function state(?array $r, ?int $now = null): string
+    {
+        if (!$r || ($r['due_at'] ?? null) === null || (string) $r['due_at'] === '') return 'none';
+        return (int) strtotime((string) $r['due_at'] . ' UTC') <= ($now ?? self::now()) ? 'late' : 'on time';
+    }
+
+    /** Pure: a row's words for the queue ("expected <step> by <time> UTC (<source>)"). */
+    public static function words(array $r): string
+    {
+        if (($r['due_at'] ?? null) === null || (string) $r['due_at'] === '') return 'no expected time: ' . (string) ($r['source'] ?? '');
+        $w = 'expected ' . (string) $r['step'] . ' by ' . substr((string) $r['due_at'], 0, 16) . ' UTC (' . (string) $r['source'] . ')';
+        return trim((string) ($r['cond'] ?? '')) !== '' && self::state($r) === 'late' ? $w . ' · ' . trim((string) $r['cond']) : $w;
+    }
+
+    /** Pure (#2067 r4c): the class that escalates first: Jason's own (asked by him or the Founder, or expedited) or Critical or Urgent. */
+    public static function first(array $t): bool
+    {
+        $p = (int) ($t['priority'] ?? 4);
+        return ($p >= 1 && $p <= 2) || (bool) preg_match('/\bJason\b|\bFounder\b/', (string) ($t['asked_by'] ?? '')) || trim((string) ($t['expedited_at'] ?? '')) !== '';
+    }
+
+    /** Pure (#2067 r4c): its first overdue's act under the pace: the first class acts as planned; the rest are re-triaged first (once a day
+     *  at most), except an untriaged one (its triage), one at Confirmation (its verify), one a session holds, a release in flight, or not Work. */
+    public static function paced(array $r, string $act, int $now): string
+    {
+        if ($act === 'escalate') $act = 'later';
+        if (!empty($r['first']) || in_array($act, ['triage', 'verify'], true) || empty($r['work']) || !empty($r['held']) || in_array((string) ($r['stage'] ?? ''), ['implementation', 'confirmation'], true)) return $act;
+        $last = ($r['retriaged'] ?? null) ? (int) strtotime((string) $r['retriaged'] . ' UTC') : 0;
+        return $now - $last >= self::RETRIAGE_HOURS * 3600 ? 'retriage' : $act;
+    }
+
+    /** r4c: a ticket said overdue before conditions were kept gets its condition now (never left silently late). Returns true. */
+    private static function condFill(PDOStatement $setCond, array $r, int $id, int $now, int $span): bool
+    {
+        $c = $r['escalated_at'] !== null ? 'Escalated at ' . substr((string) $r['escalated_at'], 11, 5) . ' UTC, due by ' . gmdate('Y-m-d H:i', (int) strtotime($r['escalated_at'] . ' UTC') + ([1 => 30, 2 => 120, 3 => 1440, 4 => 1440][(int) $r['prio']] ?? 1440) * 60) . ' UTC (0183\'s note, table 3)'
+            : self::condition($r['act'] === 'escalate' ? 'later' : (string) $r['act'], $r, (int) strtotime((string) ($r['acted_at'] ?? $r['overdue_at']) . ' UTC'), $span);
+        $setCond->execute([mb_substr($c, 0, 400), $id]);
+        return true;
+    }
+
+    /** Pure (#2067 r4c): a late ticket's condition in words: Delayed with its reason, or Escalated (set by escalate()). */
+    public static function condition(string $act, array $r, int $now, int $span): string
+    {
+        $by = gmdate('H:i', $now + $span) . ' UTC';
+        switch ($act) {
+            case 'retriage': return 'Delayed: waiting on its re-triage (do, merge, close or re-time; the triage run\'s Batch lane)';
+            case 'triage': return 'Delayed: waiting on its triage run (queue order)';
+            case 'deliver': case 'retake': return 'Delayed: waiting on a PM deliver run (queue order)';
+            case 'verify': return 'Delayed: waiting on its verify call';
+            default: return 'Delayed: waiting on ' . (string) $r['step'] . '; escalated by tier if no move by ' . $by . ' (paced: ' . (!empty($r['first']) ? self::ESC_FIRST_PER_CHECK : self::ESC_PER_CHECK) . ' per check)';
+        }
+    }
+
+    /** For the Work queue and the Report (#2090): ['open', 'on_time', 'late', 'none', 'escalated', 'delayed', 'silent' (late with no condition yet), 'late_ids' (oldest due first), 'at']. Never throws. */
+    public static function summary(PDO $pdo): array
+    {
+        $s = ['open' => 0, 'on_time' => 0, 'late' => 0, 'none' => 0, 'escalated' => 0, 'delayed' => 0, 'silent' => 0, 'late_ids' => [], 'at' => gmdate('Y-m-d H:i:s', self::now())];
+        $late = [];
+        foreach (self::all($pdo) as $id => $r) {
+            $s['open']++; $st = self::state($r);
+            if ($st === 'none') $s['none']++; elseif ($st === 'late') { $s['late']++; $late[$id] = (string) $r['due_at']; } else $s['on_time']++;
+            if (($r['escalated_at'] ?? null) !== null) $s['escalated']++;
+            if ($st === 'late') { $c = trim((string) ($r['cond'] ?? '')); if ($c === '') $s['silent']++; elseif (str_starts_with($c, 'Delayed')) $s['delayed']++; }   // r4c: "silent" should read 0 after a check
+        }
+        asort($late); $s['late_ids'] = array_keys($late);
+        return $s;
+    }
+
+    // ---- the check: past its time with no move is an event ----------------------------------------------------------------------------
+
+    /**
+     * The queue drain's backstop slot (QueueDispatch::drain, before DecidingPm::resume): each expectation brought up to date; a ticket past
+     * its expected time with no move is recorded once and acted on, and the PM is kicked once for all of them; one still with no move a
+     * second span after that act is escalated once. Lines for the drain's log. Never throws.
+     */
+    public static function check(PDO $pdo): array
+    {
+        $out = []; $kick = [];
+        try {
+            require_once __DIR__ . '/DecidingPm.php';
+            $now = self::now(); $on = DecidingPm::on($pdo);
+            $due2 = [0 => [], 1 => []]; $re = [];
+            $upd = $pdo->prepare('UPDATE ' . self::TABLE . ' SET overdue_at = ?, acted_at = ? WHERE task_id = ? AND overdue_at IS NULL');
+            $esc = $pdo->prepare('UPDATE ' . self::TABLE . ' SET escalated_at = ? WHERE task_id = ? AND escalated_at IS NULL');
+            $setCond = $pdo->prepare('UPDATE ' . self::TABLE . ' SET cond = ? WHERE task_id = ?');
+            foreach (self::sync($pdo) as $id => $r) {
+                if ($id === DecidingPm::TICKET || self::state($r, $now) !== 'late') continue;
+                $due = (int) strtotime($r['due_at'] . ' UTC'); $span = max(60, $due - (int) strtotime($r['anchor_at'] . ' UTC'));
+                if ($r['overdue_at'] === null) {
+                    $upd->execute([self::dt($now), self::dt($now), $id]); if ($upd->rowCount() === 0) continue;   // another drain took it
+                    $act = $on ? (string) $r['act'] : 'escalate';
+                    $did = '';
+                    if ($act === 'verify') { $did = DecidingPm::liveVerify($pdo, $id); if ($did === '') $act = 'escalate'; }
+                    $act = self::paced($r, $act, $now);   // r4a-2/r4c: never escalated on its first overdue; the second class re-triaged first
+                    // r4c: the act first, so the History line (cut at 300 characters) carries it to triage.py
+                    DecidingPm::note($pdo, $id, self::BY, self::OVERDUE . 'The PM acts: ' . (self::ACTS[$act] ?? $act) . '. ' . $r['step'] . ' expected by ' . substr($r['due_at'], 0, 16) . ' UTC (' . $r['source'] . '), set by ' . $r['anchor_by'] . ' at ' . substr($r['anchor_at'], 0, 16)
+                        . ' UTC; no move since' . ($did !== '' ? ' (' . mb_strimwidth($did, 0, 200, '…') . ')' : '') . ' (Jason\'s rulings on #2035, moves 14102 and 14104).');
+                    $setCond->execute([mb_substr(self::condition($act, $r, $now, $span), 0, 400), $id]);
+                    $out[] = 'Task #' . $id . ': overdue (' . $r['step'] . ', expected by ' . substr($r['due_at'], 0, 16) . ' UTC): ' . (self::ACTS[$act] ?? $act) . '.';
+                    $kick[] = $id;
+                } elseif (trim((string) $r['cond']) === '' && !self::condFill($setCond, $r, $id, $now, $span)) {
+                    continue;
+                } elseif ($r['escalated_at'] !== null) {
+                    $re[] = [$r['prio'], $r['due_at'], $id];
+                } elseif ($r['acted_at'] !== null && $now >= (int) strtotime($r['acted_at'] . ' UTC') + $span) {
+                    $due2[empty($r['first']) ? 1 : 0][] = [!empty($r['jason']) ? 0 : $r['prio'], $r['due_at'], $id, $r];   // Jason's own first (0183 §3's order)
+                }
+            }
+            // paced (r4a-2, r4c): each class its own budget per check, the highest priority and longest overdue first; the rest wait their turn.
+            // Jason's own, Critical and Urgent: ESC_FIRST_PER_CHECK; the others (re-triaged first, still "do" and late): ESC_PER_CHECK
+            $budget = self::ESC_PER_CHECK;
+            sort($re);
+            foreach ([0 => self::ESC_FIRST_PER_CHECK, 1 => self::ESC_PER_CHECK] as $cls => $n) {
+                $list = $due2[$cls]; sort($list);
+                foreach ($list as [, , $id, $r]) {
+                    if ($n < 1) break;
+                    $esc->execute([self::dt($now), $id]); if ($esc->rowCount() === 0) continue;
+                    $n--;
+                    $l = self::escalate($pdo, $id, $r, 'it was said overdue at ' . substr((string) $r['acted_at'], 11, 5) . ' UTC and still no move came a span later');
+                    $setCond->execute([mb_substr('Escalated' . ($l !== '' ? ': ' . preg_replace('/^goes to /', 'to ', $l) : ' (its answer call waits to start; re-routed on a later check)') . ' at ' . gmdate('H:i', $now) . ' UTC, due by '
+                        . gmdate('Y-m-d H:i', $now + ([1 => 30, 2 => 120, 3 => 1440, 4 => 1440][(int) $r['prio']] ?? 1440) * 60) . ' UTC (0183\'s note, table 3)', 0, 400), $id]);
+                    $out[] = 'Task #' . $id . ': still overdue a span later, escalated' . ($l !== '' ? ' (' . $l . ')' : '') . '.';
+                    $kick[] = $id;
+                }
+            }
+            foreach ($re as [, , $id]) { if ($budget < 1) break; $l = self::reroute($pdo, $id); if ($l !== '') { $budget--; $out[] = 'Task #' . $id . ': its escalation ' . $l . '.'; } }
+            if ($kick && $on) { $k = DecidingPm::kick($pdo, 'overdue: #' . implode(', #', array_slice($kick, 0, 12)) . (count($kick) > 12 ? ' and ' . (count($kick) - 12) . ' more' : '') . ' (result vs time, #2067 r4)'); if ($k !== '') $out[] = $k; }
+            elseif ($kick) { try { require_once __DIR__ . '/PmCommand.php'; foreach ($kick as $id) PmCommand::onEvent($pdo, $id, 'overdue (result vs time, #2067 r4)'); } catch (Throwable $x) {} }
+        } catch (Throwable $x) { error_log('expected time check: ' . $x->getMessage()); }
+        return $out;
+    }
+
+    /** An escalation whose routing couldn't start yet (its answer call refused) is tried again on the next check; '' when nothing to do. */
+    private static function reroute(PDO $pdo, int $id): string
+    {
+        try {
+            require_once __DIR__ . '/TaskCall.php';
+            $st = $pdo->prepare("SELECT id, body FROM control_ticket_sessions WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL AND body LIKE ? ORDER BY id DESC LIMIT 1");
+            $st->execute([$id, self::ESCALATE . '%']); $q = $st->fetch(PDO::FETCH_ASSOC);
+            if (!$q || TaskCall::routed($pdo, $id, (int) $q['id'])) return '';
+            return DecidingPm::routeQuestion($pdo, $id, (int) $q['id'], substr((string) $q['body'], strlen(self::ESCALATE)));
+        } catch (Throwable $x) { return ''; }
+    }
+
+    /**
+     * Escalated once, by tier: a question on the ticket to the COO's flow lane (FlowGuard::LANE_FLOW; the implementation step's to the CTO,
+     * who owns releases: 0183 §7), routed at once by DecidingPm::routeQuestion (an answer call within that role's authority; Tier 5 to the
+     * Founder's brief). Its answer is a move. What routing did, '' when it waits. Never throws.
+     */
+    public static function escalate(PDO $pdo, int $id, array $r, string $why): string
+    {
+        try {
+            require_once __DIR__ . '/DecidingPm.php'; require_once __DIR__ . '/QueueDispatch.php'; QueueDispatch::ensureRecords($pdo);
+            $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL AND body LIKE ?"); $st->execute([$id, self::ESCALATE . '%']);
+            if ((int) $st->fetchColumn() > 0) return self::reroute($pdo, $id);   // one open escalation at a time: its answer is the move
+            $lane = str_contains((string) $r['step'], '(Implement)') ? 'CTO' : 'COO';
+            $q = $lane . ': #' . $id . ' is overdue: ' . $r['step'] . ' was expected by ' . substr((string) $r['due_at'], 0, 16) . ' UTC (' . $r['source'] . '), and ' . $why
+                . '. Re-take it, route it, replan it (split, rescope or close) or name the event it waits on (a watched condition), within your lane\'s authority (decisions/0183 §7; Jason\'s rulings on #2035, moves 14102 and 14104).';
+            $qid = QueueDispatch::insertRecord($pdo, $id, self::ASKER, 'question', self::ESCALATE . $q, 'project-manager');   // #2067 r3: the one writer (5W)
+            return DecidingPm::routeQuestion($pdo, $id, $qid, $q);
+        } catch (Throwable $x) { error_log('expected time escalate #' . $id . ': ' . $x->getMessage()); return ''; }
+    }
+}
