@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Verifier (session_01CXLi5i4XstRKfLKwRgng5s)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "r6e on main (4a4375b is an ancestor of origin/main caee5b4). (1) pytest tools/pm-run/test_stage_order_2067.py: 5 passed; test_2126_is_refused_while_2125_is_open and test_2126_is_delivered_once_2125_is_done cover refuse-then-allow; test_hold_until_n_closes_is_a_hold_while_n_is_open_and_lifts_when_it_closes covers the queue hold. (2) ticket.stage_blocker names the open earlier-stage ticket; triage.do_groups skips with 'stage order' against the queue's own open tickets; queue.py take and record start call it with the keys of the site export build-requests.json (ticket.listed), after the isn't-open check, so an empty or missing export refuses the ticket first and cannot let a later stage through; a stale export can only over-block. (3) Live now (export at 2026-12-17T23:04Z): #2067 confirmation (open), so #2125, #2126 and #2127 are each blocked by #2067, as expected; #2067 is free. Caveat: stage_blocker alone returns '' for an empty list, and relies on the earlier guard. Verify: pass",
-    "role": "Verifier"
-   },
-   "n": 18668,
-   "at": "2026-12-17T23:05:36Z"
-  },
-  {
-   "session": "PM task call (2067-261217230105)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "verify: read-only check of live-read/ for r2e, r3, r4, r5",
-    "role": "PM task call"
-   },
-   "n": 18669,
-   "at": "2026-12-17T23:05:40Z"
-  },
-  {
    "session": "Project Manager (pm-run 50179013618)",
    "id": 2035,
    "record": {
@@ -8327,7 +8305,18 @@
    },
    "n": 19440,
    "at": "2026-12-18T05:05:11Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50228884997)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50228884997 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50228884997",
+    "role": ""
+   },
+   "n": 19441,
+   "at": "2026-12-18T05:06:02Z"
   }
  ],
- "last_n": 19440
+ "last_n": 19441
 }
