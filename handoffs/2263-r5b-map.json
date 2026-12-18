@@ -1,0 +1,98 @@
+{
+ "ticket": 2263,
+ "release": "r5b",
+ "checked_against": "degraffics/traverse-3way-sync main, Sync: 2026-12-18 18:35 UTC (sync-app/, sync-storage/); live keeps no app/migrations",
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:proof"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ControlLog.php:add"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_log",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:open",
+  "app/lib/SupportQueue.php:proof",
+  "app/lib/ControlLog.php:add",
+  "app/lib/ControlLog.php:ensure"
+ ],
+ "new": [],
+ "gaps": [
+  {
+   "name": "The cause is read from code, not live rows",
+   "what": "No session has a live shell or a database read of users; the code shows TestAccounts makes members as check+<key>@traversence.com (TestAccounts.php l.131) while proof() asked for check@traversence.com, the shared mailbox, which is never a user; r5's test fixture inserted a user at that address, so the test passed where live finds none.",
+   "suggest": "The live-read after this release shows whether the test member exists: a Control log line 'support proof' says so if not."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support queue list, status all",
+   "expected": "the proof ticket 'Test ticket: new support queue' listed, or (no test member) a Control log line 'The proof ticket cannot open' with its next step",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the newest ticket's page",
+   "expected": "reads at 390 with no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "SupportQueue::proof on a site with only check@ / only a suspended / the real check+member@ user",
+   "expected": "no ticket and a once-only Control log line with the next step; a suspended one likewise; the real member: one proof ticket through verified",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5b.php"
+  }
+ ],
+ "reads_not_listed_as_data": {
+  "users": "read only for the test member's id and is_suspended (as r5's proof did); the identity record, created by the signup code, not by a CREATE TABLE this map can cite"
+ }
+}
