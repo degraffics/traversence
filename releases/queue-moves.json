@@ -3,17 +3,6 @@
   {
    "session": "Project Manager (pm-run 50282041284)",
    "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50282041284 (the deciding PM, Part 1): 1 tickets: 0 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50282041284/ on main; applied as triage-2035-50282041284. Undo: queue.py undo-review 2035 triage-2035-50282041284",
-    "role": ""
-   },
-   "n": 20087,
-   "at": "2026-12-18T11:08:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50282041284)",
-   "id": 2035,
    "apply_review": {
     "path": "research/ai-results/2035-triage/apply-50282041284.json",
     "sha1": "c282a642c9d5415c014fd386c7fcc48aaec98a73"
@@ -4302,7 +4291,20 @@
    },
    "n": 20486,
    "at": "2026-12-18T19:14:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2263,
+   "record": {
+    "kind": "incident",
+    "body": "R6: builders sized to finish under 200k. Who: the senior CEO's r5f builder (session_01CXLi5iVqeY8NhVL7z6m1QY), briefed by the senior CEO. Evidence: get_session shows 206,883 tokens in 4 min, $1.53, no code built: its start-up reading (CLAUDE.md, playbook, 0184, mirror) filled the budget, and the 120k practice made it stop. Also slowing things: the one scheduler call runs every 15 min instead of every minute (move 20480 ticket), and live-read runs queue in one concurrency group. Action: builders now read only the hand-off, the map and the files they change, and hand off at 200k (r5f: session_01CXLi5mK2r1JHdFVYRCDLUX). Next: the slim builder start goes into handoffs/builder-playbook.md, owner senior CEO, today. Jason asked 'Things are slowing down. Why?' at 19:16 UTC.",
+    "role": "ceo",
+    "etype": "session-rule",
+    "eby": "senior CEO (builder brief)"
+   },
+   "n": 20487,
+   "at": "2026-12-18T19:16:16Z"
   }
  ],
- "last_n": 20486
+ "last_n": 20487
 }
