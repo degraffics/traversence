@@ -6,27 +6,29 @@
     "zip": "releases-recheck-2300.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 21:19:35",
     "staged_at": "2026-12-18 21:19:36",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 21:19:39",
+    "live_at": "2026-12-18 21:19:39",
     "files": {
         "app/lib/Releases.php": {
             "sha": "89f6e9751ff06d0896a38968e3b139590c638427f3cd27723bb5b3735b1d0921",
             "size": 234385,
-            "live_was": "5830a1c4cd5f77b8199e6680e36ce5e6fa1f3e5a4b9d734e4514ee47beb94cc8"
+            "live_was": "5830a1c4cd5f77b8199e6680e36ce5e6fa1f3e5a4b9d734e4514ee47beb94cc8",
+            "existed": true,
+            "old_sha": "5830a1c4cd5f77b8199e6680e36ce5e6fa1f3e5a4b9d734e4514ee47beb94cc8"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T21:19:38+00:00",
+        "where": "live",
+        "at": "2026-12-18T21:19:42+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,27 +38,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "1 file read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -81,6 +68,21 @@
             "at": "2026-12-18T21:19:38+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T21:19:39+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T21:19:39+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T21:19:42+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
