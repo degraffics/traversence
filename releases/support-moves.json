@@ -7,6 +7,14 @@
    "event": "task_done",
    "evidence": "Ticket 1 = old #2258 'Support queue step 3: release-path fixes' (handoffs/2263-intake-map.md row 2258; flagged needs mapping: area, provisional config/control). Checked: scope per claude-docs/support-queue-design.md:252 (environment pre-check, escalating alerts, direct upload route, package check at the door) and deliveries support-step3-release-path.json (#784) and support-step3-r2.json (#785); the work is the release path. Map's area rule (releases/support-intake-map.json) maps area:releases to config/releases. Confirmed area: config/releases (Issue category stays). config/control was only the provisional default. Not checked: app/admin/manifests.php (not in this repo), so section key is taken from the intake map.",
    "session": "st-3-261218192702"
+  },
+  {
+   "n": 2,
+   "task": 8,
+   "ticket": 6,
+   "event": "task_done",
+   "evidence": "Checked: Work-queue move 20418 (releases/queue-moves.json) and handoffs/support-step5-handoff.md (known gap) name a defect: ReleaseWatch::markDelivery returns early when mirrorPath is '' (app/migrations/*), so deliveries carrying a migration stay pending; seen on #787 while #788 (no migration) was marked at once. It is broken behaviour with a stated done_when, so category Issue (corrects the import's provisional Request, 0184 \u00a71). Area: config/releases (the Releases admin page, /admin/config/releases, the most-cited release path in decisions/handoffs), replacing the provisional config/control. Tier I (the Work ticket's urgent level, Senior CEO ask, release path; no Tier II+ authority needed), priority Urgent, so badge Urgent I. Source: handoffs/2263-intake-map.md rows 2266 and its needs-mapping flag 'area, tier'.",
+   "session": "st-8-261218192704"
   }
  ]
 }
