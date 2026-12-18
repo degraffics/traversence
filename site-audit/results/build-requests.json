@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:16:08.966Z",
+ "at": "2026-12-18T01:17:26.658Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4859,7 +4859,9 @@
    "done_when": "rules.json is generated in the repo from CLAUDE.md and the decisions and read by send.py (and scoped into each Task Brief); delivery verify, release-live and Tier 4 reviews run on events or as batch jobs; the session manager is retired with its open items as tickets (0182 build 4, 5, 7; Settled 6).",
    "session": "PM task call (699-261218010510)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 699-261218010510 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -11496,6 +11498,45 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2170,
+   "at_utc": "2026-12-18T01:16:29Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 01:16 UTC: a change on #699: a incident record) ended and the same work waits, unchanged: #2167, #2168, #2169. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2170 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11931,8 +11972,20 @@
    }
   ],
   "untyped": {
-   "count": 399,
+   "count": 401,
    "last_day": [
+    {
+     "record": 35040,
+     "ticket": 699,
+     "kind": "incident",
+     "words": "0182: PM task call (699-261218010510) · task #699 · 2026-12-18 01:16 UTC · its check failed or it gave no verdict: only…"
+    },
+    {
+     "record": 35039,
+     "ticket": 699,
+     "kind": "outcome",
+     "words": "Task call 699-261218010510: failed · only build 4 (rules.json) is live; delivery verify, release-live and Tier 4 review…"
+    },
     {
      "record": 35018,
      "ticket": 701,
@@ -12040,18 +12093,6 @@
      "ticket": 2144,
      "kind": "outcome",
      "words": "Task call 2144-261217234537: failed · the CFO's record of the cap and its reset date isn't on #2144; the page and both …"
-    },
-    {
-     "record": 34620,
-     "ticket": 603,
-     "kind": "incident",
-     "words": "0182: PM task call (603-261217233107) · task #603 · 2026-12-17 23:40 UTC · its check failed or it gave no verdict: pm_t…"
-    },
-    {
-     "record": 34619,
-     "ticket": 603,
-     "kind": "outcome",
-     "words": "Task call 603-261217233107: failed · pm_task_calls is listed on the Switches page, but the ai_batches data fix (rows 1–…"
     }
    ]
   },
@@ -12083,10 +12124,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17331,
+   "agent": 17333,
    "escalation": 239,
    "substitution": 554,
-   "person": 2782,
+   "person": 2783,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12197,10 +12238,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 163,
+    "agent": 165,
     "escalation": 5,
     "substitution": 0,
-    "person": 89,
+    "person": 90,
     "governance": 0
    }
   ],
@@ -12274,7 +12315,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 911,
+    "person": 912,
     "governance": 19
    },
    {
@@ -12311,7 +12352,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14479,
+    "agent": 14480,
     "escalation": 165,
     "substitution": 360,
     "person": 1055,
@@ -12391,7 +12432,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 617,
+    "agent": 618,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13258,7 +13299,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 43,
+    "person": 44,
     "governance": 0
    },
    {
@@ -13273,7 +13314,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 108,
+    "agent": 109,
     "escalation": 5,
     "substitution": 0,
     "person": 29,
@@ -13318,7 +13359,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 25,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13505,7 +13546,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 177,
   "briefs_being_completed": 5,
   "building": 3,
   "implementation": 1,
