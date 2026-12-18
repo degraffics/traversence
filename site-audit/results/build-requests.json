@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:26:09.369Z",
+ "at": "2026-12-18T01:33:44.506Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -240,14 +240,6 @@
    "tier": 2,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:40Z"
-  },
-  {
-   "id": 710,
-   "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 725,
@@ -923,8 +915,8 @@
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
    "done_when": "A load batch the site answers 502, 503 or 504 is retried after a pause and resent, never failing the whole task: shown by workers/crawler/tests/test_load_retry.py on main, and Railway's crawler service (traversence) running a deploy of main that holds it",
-   "session": "PM task call (10-261217133005)",
-   "returned": "",
+   "session": "PM task call (10-261218013255)",
+   "returned": "Returned to the queue Dec 18, 01:32 UTC: PM task call (10-261217133005) was silent on it.",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 10-261212190637 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
@@ -1280,7 +1272,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"live check: the six apps appear in the App store listing on live and an installed app app…\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -1831,7 +1823,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2143,8 +2135,8 @@
    "tier": null,
    "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
    "done_when": "paths.mjs holds a path for each 1A town (eat, stay, see, read its guide), the Shop, plan-buy and Marketplace-buy (sandbox only, never real money); they run on the live site and fail honestly until they pass.",
-   "session": "PM task call (89-261217133011)",
-   "returned": "Returned to the queue Dec 17, 04:15 UTC: PM task call (89-261217041052) was silent on it.",
+   "session": "PM task call (89-261218013300)",
+   "returned": "Returned to the queue Dec 18, 01:32 UTC: PM task call (89-261217133011) was silent on it.",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 89-261217041052 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
@@ -2561,7 +2553,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.t…\": it names no page, quoted words, test or live-read read the verifier can read; \"one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md)\": it names no page, quoted words, test or live-read read the verifier can read. Wri",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -4322,7 +4314,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"old tickets retire once their new ticket is confirmed done\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4482,7 +4474,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4523,7 +4515,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"Every module shows the eight-stage strip and its actions from one shared definition, and …\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -4703,7 +4695,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand tokens, 30px SVG icons, cards edge to edge at 390, no sideways scroll: good. …, a new mockup with the changes the Simplicity Guardian (15) asked for: One screen, clear states, banner only when needed: good. Change: a failure is said three times (banner, State",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5023,7 +5015,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"each kind FounderMail sends is one Jason must act on (Tier 5 brief, live-harm Critical, d…\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -5058,49 +5050,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"Each stray page in part 1's audit report (#265) is folded into its place, one release per…\": what it names is only in collapsed detail (\"folded\"), which a live read of the page as it opens never sees. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Waiting on approval",
-   "late": false
-  },
-  {
-   "id": 709,
-   "at_utc": "2026-12-10T08:26:41Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "The session manager checks its own usage on each event and hands off past R6's 200k guide",
-   "what": "The session manager checks its own usage on each event and hands off past R6's 200k guide",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #279, #459, #496, #518.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "709-context-guide.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "Thresholds.php: add GATES keys 'session_context_guide_k' (number, default 200, 50-2000, 'k tokens'; R6's 200k guide; Tier 4 confirms) and 'session_cost_guide_usd_hr' (default 10, 1-100, 'USD an hour'; R6's ~$10/h guide), each with a reason line beside draft_max_files.\nQueueDispatch.php: record(): an 'end' record whose context_k exceeds Thresholds::get(session_context_guide_k) or whose cost_usd per hour (x['hours'], else 1h) exceeds session_cost_guide_usd_hr logs one R6 incident via incident() (no recursion; nothing blocked; fall back to 200/10 if Thresholds fails). New overGuide(pdo,id) beside spend() lists such end records (at, session, context_k, cost_usd, who). spend() gains 'over' (count past the context guide; error fallback 0). No constants in code.\ncontrol-console.php::tv_cb_wq_page: the spend line (after QueueDispatch::spend) appends ' · N hand-offs past 200k' (the guide read from Thresholds) when over>0.\nAnswers: limits are Thresholds keys, not constants (0163, 0171). Only tv_cb_wq_page is carried; the Sessions heading elsewhere is out of scope.\nTest (apply session adds under tools/): a queue test records end records at 150k/$5, 320k and $30/1h; checks one incident each for the two breaches, none for the first, spend()['over']==1, overGuide lists it, spend line text. Follow-up: the session manager's own per-event usage check lives in its handoff routine, not this ticket.",
-   "done_when": "A long test session shows the session manager checking its own usage at each event and handing off at the first handoff point past 200k context, with its cost recorded; repeated after the fix, the check shows no breach.",
-   "session": "PM task call (709-261218012256)",
-   "returned": "",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -5114,9 +5069,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #378, #382.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "new-work-710.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
@@ -5126,7 +5081,7 @@
     "Help request: task call 710-261213013408 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5135,9 +5090,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -5311,7 +5266,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -5383,7 +5338,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: 1) Literal '<region>' in the guide-2 title, list row and FAQ question: use the real label wording shown to buyers (e.g.…, design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5424,7 +5379,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Code finds the Order #12 mismatch\": it names no page, quoted words, test or live-read read the verifier can read; \"Finance (19) and the CFO name the cause\": it names no page, quoted words, test or live-read read the verifier can read; \"the correcting entry is a request Jason authorizes in one Decide\": it names no page, quoted ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -5498,7 +5453,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A signed inbound text with a claim code from the listed number marks the claim Verified o…\": it names no page, quoted words, test or live-read read the verifier can read; \"STOP and HELP get their answers\": it names no page, quoted words, test or live-read read the verifier can read; \"a rep's visit with photo and Sales record v",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5591,7 +5546,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"two submissions of rentalReturned for a deposit refund or capture run once (MarketCheckou…\": it names no page, quoted words, test or live-read read the verifier can read; \"an order on hold is not marked paid or booked until capture (MarketCheckout.php:574-584,:…\": it names no page, quoted words, test or live-read read the veri",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5630,7 +5585,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A full Stripe (charge.refunded) or Square (refund) webhook on a paid test order sets mark…\": it names no page, quoted words, test or live-read read the verifier can read; \"KindCheckout::checkIn on that order's ticket returns 'isn't paid (refunded)'\": it names no page, quoted words, test or live-read read the verifier can read;",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -5737,7 +5692,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5778,7 +5733,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5857,7 +5812,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5936,7 +5891,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6014,7 +5969,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The suggestion is ruled at its tier. If accepted: intake sets the level, a due date only …\": it names no page, quoted words, test or live-read read the verifier can read; \"queue.py can change an existing ticket's level\": it names no page, quoted words, test or live-read read the verifier can read; \"both are tested\": it names n",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -6261,7 +6216,7 @@
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"One release removes the fixed noindex (release #315), checked on live after: a guide inde…\": it names no page, quoted words, test or live-read read the verifier can read; \"Search Console is set up on the Founder's account\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and t",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -6370,7 +6325,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a Done when that names a recurring run names its job by its key (Scheduler::JOBS, e.g. sales_tick), so Confirm runs it at once (decisions/0183's note item 6) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -6699,7 +6654,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"live: W9's alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6721,7 +6676,7 @@
    "item": "Alarm: W1 Listings stays down",
    "what": "Alarm: W1 Listings stays down",
    "was": "task",
-   "why": "It stays down: open since Nov 24, 08:59 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/loads: received 100, accounted for 80 (received 100, counted 80). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/contr",
+   "why": "It stays down: open since Nov 21, 08:31 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: overture_bulk failed in its own code (run #1290) (TimeoutError('The read operation timed out')). What to do: Read its why in run #1290 (beside this) and fix its source or its settings; then Try it first on the next run. Or Pause the task: the workflow's other task",
    "source": "The system: an alarm (ep:crawl/loads:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -6756,7 +6711,7 @@
    "item": "Alarm: Staging: the nightly full pass stays down",
    "what": "Alarm: Staging: the nightly full pass stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 2, 09:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: the nightly full pass (job) failed (Stopped: ran past its 1800 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/",
+   "why": "It stays down: open since Dec 13, 09:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: the nightly full pass is slow (1801 s (usual 4)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4279. Opened by the system",
    "source": "The system: an alarm (job:staging_night_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -6793,7 +6748,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 17, 11:15 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5863. Opened by the system; it c",
+   "why": "It stays down: open since Dec 18, 01:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 1:15 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5887. Opened by the system; i",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -6812,7 +6767,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"live: its alarm clears and is not raised again for a day, and the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6839,7 +6794,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 17, 11:30 PM UTC · last started Dec 17, 11:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5869. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 18, 01:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 1:15 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5890. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -6896,7 +6851,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Reword 'Failure: after Start' line: '1,240 wait: its task is off, so nothing fills it' to '1,240 listings are waiting f…, design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7571,7 +7526,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"app/ui/order-files.php and app/ui/order-shipping.php are live (synced, byte-checked), cli…\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7740,7 +7695,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 17, 11:45 PM UTC · last started Dec 17, 11:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5878. Opened by the system; it closes b",
+   "why": "It stays down: open since Dec 18, 01:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 1:15 AM UTC · last started Dec 18, 1:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5888. Opened by the system; it close",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -7759,7 +7714,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1,",
+   "hold": "",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -8022,7 +7977,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"On the live site: no 'asked' question stays open past its stall time without an answer by…\": it names no page, quoted words, test or live-read read the verifier can read; \"a task call with no outcome is retried once and recorded as machinery\": it names no page, quoted words, test or live-read read the verifier can read; \"a too",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8063,7 +8018,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -8096,7 +8051,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"commercial.md §4 and §6 use the five tiers and prices of §1.1 (no $19/$79/$249 or 70/20/1…\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -8201,7 +8156,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"the release that carried #408 passes the before-and-after check on live with that page's …\": it names no page, quoted words, test or live-read read the verifier can read; \"the live verdict for the next release adding an admin section lists it as new, not as com…\": it names no page, quoted words, test or live-read read the veri",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8563,7 +8518,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -8598,7 +8553,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8711,7 +8666,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"live: its alarm clears and is not raised again for a day, and the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8789,7 +8744,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8861,7 +8816,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9075,7 +9030,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"The Tier 5 brief is posted for Founder approval\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -9091,7 +9046,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 12:55 AM UTC · last started Dec 18, 12:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5866. Opened by the system; it ",
+   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 12:55 AM UTC · last started Dec 18, 12:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5866. Opened by the system; it close",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9202,7 +9157,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 12:01 AM UTC · last started Dec 18, 12:00 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5765. Opened by the system; it closes by",
+   "why": "It stays down: open since Dec 18, 01:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 1:16 AM UTC · last started Dec 18, 1:15 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5884. Opened by the system; it close",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9237,7 +9192,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 17, 11:05 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5862. Opened by the system; it closes ",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 17, 11:05 PM UTC · last started Dec 17, 11:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5862. Opened by the system; it closes ",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10008,7 +9963,7 @@
    "item": "Alarm: Releases keeps flapping",
    "what": "Alarm: Releases keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 00:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The 10-minute release job hasn't looked in git since Dec 18, 12:00 AM UTC (Last looked 2026-12-18 00:00 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https:/",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 18, 12:45 AM UTC (Last looked 2026-12-18 00:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://trave",
    "source": "The system: an alarm (rel:job:quiet)",
    "owner": "system · System Architect",
    "release": "",
@@ -11310,7 +11265,7 @@
    "priority": 4,
    "expedited_utc": "2026-12-18T00:15:51Z",
    "expedited_why": "Jason, 2026-12-18 ~00:12 UTC, in the CEO/PM session: 'Failing to read like a person is why the audit team was created'",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"ticket records are read from the ticket thread: its check passes on live and stays passing\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11349,7 +11304,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11421,7 +11376,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -11454,7 +11409,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now?",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11526,7 +11481,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -11970,8 +11925,20 @@
    }
   ],
   "untyped": {
-   "count": 399,
+   "count": 401,
    "last_day": [
+    {
+     "record": 35090,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261217133005) · task #10 · 2026-12-18 01:32 UTC · claim held with no sign of work since Dec 17, 13…"
+    },
+    {
+     "record": 35089,
+     "ticket": 89,
+     "kind": "incident",
+     "words": "R6: PM task call (89-261217133011) · task #89 · 2026-12-18 01:32 UTC · claim held with no sign of work since Dec 17, 13…"
+    },
     {
      "record": 35040,
      "ticket": 699,
@@ -12079,18 +12046,6 @@
      "ticket": 218,
      "kind": "incident",
      "words": "0182: release company-identity.zip · task #218 · 2026-12-18 00:00 UTC · Live (company-identity.zip) without a byte-chec…"
-    },
-    {
-     "record": 34710,
-     "ticket": 2144,
-     "kind": "incident",
-     "words": "0182: PM task call (2144-261217234537) · task #2144 · 2026-12-17 23:55 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 34709,
-     "ticket": 2144,
-     "kind": "outcome",
-     "words": "Task call 2144-261217234537: failed · the CFO's record of the cap and its reset date isn't on #2144; the page and both …"
     }
    ]
   },
@@ -12122,10 +12077,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17343,
+   "agent": 17356,
    "escalation": 239,
    "substitution": 554,
-   "person": 2799,
+   "person": 2807,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12236,10 +12191,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 175,
+    "agent": 188,
     "escalation": 5,
     "substitution": 0,
-    "person": 106,
+    "person": 114,
     "governance": 0
    }
   ],
@@ -12313,12 +12268,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 923,
+    "person": 926,
     "governance": 19
    },
    {
     "role": "Guard rails",
-    "agent": 1029,
+    "agent": 1031,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12350,10 +12305,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14486,
+    "agent": 14496,
     "escalation": 165,
     "substitution": 360,
-    "person": 1059,
+    "person": 1062,
     "governance": 105
    },
    {
@@ -12361,7 +12316,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 66,
-    "person": 338,
+    "person": 340,
     "governance": 24
    },
    {
@@ -12430,7 +12385,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 620,
+    "agent": 621,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13297,13 +13252,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 55,
+    "person": 58,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 7,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13312,10 +13267,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 115,
+    "agent": 125,
     "escalation": 5,
     "substitution": 0,
-    "person": 33,
+    "person": 36,
     "governance": 0
    },
    {
@@ -13324,7 +13279,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 16,
+    "person": 18,
     "governance": 0
    },
    {
@@ -13357,7 +13312,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 28,
+    "agent": 29,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13544,12 +13499,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 177,
+  "planning": 176,
   "briefs_being_completed": 5,
   "building": 3,
-  "implementation": 0,
-  "confirmation": 77,
+  "implementation": 1,
+  "confirmation": 76,
   "stuck": 42,
-  "done": 984
+  "done": 981
  }
 }
