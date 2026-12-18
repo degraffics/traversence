@@ -6,6 +6,8 @@ declare(strict_types=1);
 $app = $argv[1]; foreach (["DB_HOST" => "127.0.0.1", "DB_DATABASE" => "lv_main", "DB_USERNAME" => "tv", "DB_PASSWORD" => "tv"] as $k => $v) if (getenv($k) === false) putenv("$k=$v"); require_once $app . '/lib/Database.php'; require_once $app . '/lib/ControlAlarms.php'; require_once $app . '/lib/Dispatcher.php';
 $pdo = Database::connection(); $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . $got : '') . "\n"; } };
+// the check's seeding reads search_index_state; a test database without it (CI's lv_main, 2026-12-18, #761's withdrawal) gets it here
+$pdo->exec('CREATE TABLE IF NOT EXISTS search_index_state (k VARCHAR(40) NOT NULL, v VARCHAR(200) NOT NULL DEFAULT \'\', v_long MEDIUMTEXT NULL, PRIMARY KEY (k))');
 Scheduler::ensure($pdo); Dispatcher::ensure($pdo); ControlAlarms::ensure($pdo);
 $jr = Database::t('job_runs'); $ds = Database::t('dispatch_state');
 function reset_(PDO $pdo, int $minsAgo, string $job, string $mode) { $jr = Database::t('job_runs'); $pdo->exec("DELETE FROM $jr"); $pdo->exec('DELETE FROM ' . Database::t('dispatch_state'));
