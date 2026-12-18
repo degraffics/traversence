@@ -1,0 +1,37 @@
+{
+ "title": "Support queue: the status follows the work (playbook steps pulled on each status, derived on every task, release and Verify event)",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "why": "Support step 5, r5t (#2263; the Senior CEO's approved plan, moves 20516/20517). Cause: SupportIntake::tasksFor loaded only the Diagnosing steps, nothing loaded Evaluating, Resolving or Verifying, and SupportQueue had no activity-derived move (only the clock's time_exceeded and a person's higher_tier_acted), so tickets stalled after intake and every move needed a person. Now: on entering a working status the category's playbook steps are pulled onto the ticket (once, by dependency order; a step with a condition only when a person adds it from the new \u22ef Add a task); SupportQueue::derive moves the ticket through the one engine on every task start/done, delivered reply, release Live and Verify Go/No-go (a first task picks up Incoming; every task done moves Diagnosing, Evaluating, Resolving on; Verify Go with all verify tasks done is verify_pass; a No-go is verify_fail); Escalated lasts only while its named question is open (escalate and the clock name who is asked; an answer or no open question ends it); the clock's time allowed counts the last activity. The nine categories' playbooks (PR #2762) ship as app/data/support-queue-playbooks.json. The Diagnostic (ADR and duplicate check) is run by code, and only 'Confirm category and area' is settled by the category check (before, every diagnose task got that evidence).",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportIntake.php",
+  "app/lib/SupportRun.php",
+  "app/admin/support-ticket-console.php",
+  "app/scripts/support_tick.php",
+  "app/data/support-queue-playbooks.json"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5t.php",
+  "tools/support-step5-tests/r5.php",
+  "tools/support-step5-tests/r5f.php"
+ ],
+ "evidence": "r5t.php (55 checks on MariaDB): a Question walks Incoming to Resolved by its work, load is idempotent, conditional steps are not pulled, a Verify No-go returns it and it waits for the fixing task, a release Live finishes the release task, Escalated holds while its question is open, the clock counts last activity, the catch-up and the \u22ef menu. r5, r5a, r5d, r5f, r5g, r5i, r4b, ticket, page, api pass; r4a and related.php each have the one failure they had before (addTaskAll thread lines). Live data is not read by the builder: the effect on the 12 imported tickets appears at the clock's next run and is the verifier's read.",
+ "changes": [
+  {
+   "what": "Tickets move on by their work: playbook steps pulled on each status, status derived on every task, release and Verify event; Escalated only while a question is open; \u22ef Add a task",
+   "where": "/admin/dashboard/support/2"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "shows": "Resolution tasks",
+   "what": "the ticket page draws with its tasks bar (\u22ef Add a task folded under it); the layout checks run with it"
+  }
+ ],
+ "done_when_live": "support-live-read for this zip: /admin/dashboard/support/2 at 1280 and 390 are Go including the layout checks.",
+ "map": "handoffs/2263-r5t-map.json"
+}

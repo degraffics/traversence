@@ -30,7 +30,7 @@ $call = function (array $body, array $env = []) use ($tmp) {
     $o = stream_get_contents($pipes[1]); stream_get_contents($pipes[2]); proc_close($p);
     return json_decode($o, true) ?: ['raw' => $o];
 };
-require_once $tmp . '/app/bootstrap.php'; require_once $tmp . '/app/lib/SupportQueue.php';
+require_once $tmp . '/app/bootstrap.php'; require_once $tmp . '/app/lib/SupportQueue.php'; SupportQueue::$follow = false;   // r5t: one engine move at a time in this test
 $pdo = Database::connection();
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 $S = 'SupportQueue';

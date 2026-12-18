@@ -11,7 +11,7 @@ $ok = function (string $name, bool $c) use (&$fails, &$n) { $n++; echo ($c ? 'PA
 $q = (string) file_get_contents($app . '/lib/SupportQueue.php'); $sc = (string) file_get_contents($app . '/scripts/support_tick.php');
 $ok('SupportQueue has no proof() and no PROOF_SUBJECT', strpos($q, 'function proof(') === false && strpos($q, 'PROOF_SUBJECT') === false);
 $ok('the clock\'s script does not call it and prints no proof line', strpos($sc, '::proof(') === false && strpos($sc, 'Proof ticket') === false);
-$ok('the clock still runs: the import, then SupportQueue::tick, each recorded on failure', strpos($sc, 'SupportIntake::runApproved') !== false && strpos($sc, 'SupportQueue::tick') !== false && substr_count($sc, 'SupportIntake::noGo(') === 3);
+$ok('the clock still runs: the import, then SupportQueue::tick, each recorded on failure (r5t added the catch-up, the fourth)', strpos($sc, 'SupportIntake::runApproved') !== false && strpos($sc, 'SupportQueue::tick') !== false && substr_count($sc, 'SupportIntake::noGo(') === 4);
 $ok('the rest of SupportQueue is intact (tick, open, apply, reply)', strpos($q, 'public static function tick(') !== false && strpos($q, 'public static function open(') !== false && strpos($q, 'public static function apply(') !== false && strpos($q, 'public static function reply(') !== false);
 foreach (['lib/SupportQueue.php', 'lib/SupportIntake.php', 'scripts/support_tick.php'] as $f) $ok($f . ' is clean PHP', strpos((string) shell_exec('php -l ' . escapeshellarg($app . '/' . $f) . ' 2>&1'), 'No syntax errors') === 0);
 

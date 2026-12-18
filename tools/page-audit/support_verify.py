@@ -76,6 +76,13 @@ def one(zipname, gh=None, record=False, out='live-read', docs=DOCS):
         return 'Unread', 'the release names no page in its Done-when', ''
     dw = {'done_when': text, 'pages': donewhen.pages(text, {}, {})}
     call = 'sv-' + re.sub(r'[^\w.-]', '', zipname.replace('.zip', ''))[:50]
+    who_run = 'support-live-read (workflow run %s)' % (os.environ.get('GITHUB_RUN_ID') or 'by hand')
+    if record and ticket:   # #2263 r5t: this delivery is live and byte-checked (the workflow runs on that event): the support tickets' release tasks are done
+        try:
+            import support_move
+            support_move.send_event('release_live', ticket, 'Delivery %s is live and byte-checked (the delivery commit on main); its Verify read follows' % zipname, who_run)
+        except BaseException as x:
+            print('SUPPORT MOVE NOT SENT (release_live) for %s: %s' % (zipname, str(x)[:200]))
     res = vr.run_all(gh or vr.GH(), '', dw, ticket, call, os.path.join(out, call))
     v = verdict(res)
     files = {}
@@ -92,6 +99,13 @@ def one(zipname, gh=None, record=False, out='live-read', docs=DOCS):
         if r.returncode != 0 or 'Move ' not in (r.stdout or ''):
             print('RECORD REFUSED for %s on #%s: %s' % (zipname, ticket, ((r.stdout or '') + (r.stderr or '')).strip()[:300]))
             return 'Unread', line + ' · NOT RECORDED: ' + ((r.stdout or '') + (r.stderr or '')).strip()[:200], url
+    if record and ticket and v in ('Go', 'No-go'):
+        # #2263 r5t: the support tickets made from this Work ticket follow its Verify (a Go finishes their verify tasks, a No-go sends a Verifying one back)
+        try:
+            import support_move
+            support_move.send_event('verify', ticket, line[:1900], 'support-live-read (workflow run %s)' % (os.environ.get('GITHUB_RUN_ID') or 'by hand'), go=(v == 'Go'))
+        except BaseException as x:   # SystemExit included: say so, never silent
+            return 'Unread', line + ' · SUPPORT MOVE NOT SENT: ' + str(x)[:200], url
     return v, line, url
 
 
@@ -103,9 +117,9 @@ def main(argv):
         print('RESULT %s %s (%s)' % (z, v, line))
         # #2263 r5i2: a release that names no page, or a page that couldn't be read, is "couldn't check" with a Next, not a failure (the machinery's
         # to say, never the ticket's); a No-go, or a record the queue refused, turns the run red
-        if v == 'Unread' and 'NOT RECORDED' not in line:
+        if v == 'Unread' and 'NOT RECORDED' not in line and 'MOVE NOT SENT' not in line:
             print("COULDN'T CHECK %s. Next: name the page its Done-when should show (or read it by hand); the Project Manager decides the Go." % z)
-        bad += v == 'No-go' or 'NOT RECORDED' in line
+        bad += v == 'No-go' or 'NOT RECORDED' in line or 'MOVE NOT SENT' in line
     return 1 if bad else 0
 
 

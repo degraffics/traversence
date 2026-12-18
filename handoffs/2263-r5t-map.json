@@ -1,0 +1,431 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "r5t",
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:tasksFor"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-queue-playbooks.json"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:taskDone",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportQueue.php:reply",
+  "app/lib/SupportQueue.php:diagnose",
+  "app/lib/SupportIntake.php:tasksFor",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:fromGit",
+  "app/admin/support-ticket-console.php:tv_support_ticket_page"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:load",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:derive",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:finish",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:phaseWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:questionOpen",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:lastActivity",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:deriveAll",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:stepsFor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:onWork",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "playbook",
+     "tasksFor",
+     "stepsFor",
+     "SupportQueue::derive",
+     "all_tasks_done",
+     "tasks_set",
+     "cause_found",
+     "higher_tier_acted",
+     "support-moves.json",
+     "onWork",
+     "verify_pass",
+     "Escalated"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportIntake.php:tasksFor",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:fromGit",
+     "tools/page-audit/support_move.py",
+     "tools/page-audit/support_verify.py",
+     "releases/support-queue-playbooks.json"
+    ]
+   }
+  }
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep 'tasksFor|PLAYBOOK_FILE|all_tasks_done|tasks_set|higher_tier_acted|fromGit' on the mirror's sync-app/lib and handoffs/support-step5-r5t-handoff.md",
+   "decisions/0184 \u00a72 (the statuses and what leaves each), \u00a73 (Verify), \u00a75 (the engine is the only writer of status)"
+  ],
+  "found": [
+   "SupportIntake::tasksFor loads only the Diagnosing steps; nothing loads Evaluating, Resolving or Verifying steps (the cause of tickets stuck after r5a).",
+   "SupportQueue::apply is the one engine with every event and guard; derive() calls it, it never writes a status itself.",
+   "SupportRun::fromGit already takes a session's move from releases/support-moves.json; release_live and verify are two more events on it.",
+   "the clock's escalation (tick) counted only status_at; a status with running work escalated anyway."
+  ],
+  "decision": "Extend in place (Senior CEO's approved plan, #2263 move 20516/20517): load/derive/finish are the support queue's own helpers over the one engine, called from after(), taskDone(), SupportRun and fromGit; no second status writer, no new table."
+ },
+ "gaps": [
+  {
+   "name": "A step with a condition is not pulled by itself",
+   "what": "The playbooks mark a step 'only when ...' (a direct upload, a setting, code, a Tier V question). Nothing in a ticket's data says which applies.",
+   "suggest": "A person adds it from \u22ef Add a task; a ticket with no unconditional step in Resolving waits and says so. A Suggest a change to 0184 to give a ticket its own 'needs' flags is left to the Project Manager."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the tasks bar",
+   "expected": "Resolution tasks shows, with its tasks and their agents; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket page's main column",
+   "expected": "at least 95% of the screen width, nothing beside it, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "roles": []
+}

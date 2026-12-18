@@ -9,7 +9,7 @@ $app = rtrim($argv[1] ?? '', '/'); $repo = rtrim($argv[2] ?? '', '/'); $tableOut
 if (!is_file($app . '/lib/SupportIntake.php') || !is_file($repo . '/releases/support-intake-map.json')) { fwrite(STDERR, "usage: php r5a.php <site root>/app <repo root> [table out]\n"); exit(2); }
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1');
-require_once $app . '/lib/SupportIntake.php';
+require_once $app . '/lib/SupportIntake.php'; SupportQueue::$follow = false;   // r5t: this test is the intake door's; r5t.php tests the status following the work
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'control_log'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 SupportQueue::reset();
@@ -91,7 +91,7 @@ $ok('the stored provisional area is a real admin section', in_array($t2['area'],
 $ok('Diagnosing can take it over (picked up) and the Diagnostic runs on it', $S::apply($pdo, $r2['id'], 'picked_up', ['owner' => 'Maria', 'reason' => 'test'], 'Walker')['to'] === 'Diagnosing');
 $r3 = $I::receive('work_queue', ['id' => 5003, 'gauge' => 'area:ideas', 'what' => 'An idea', 'why' => 'x', 'ticket' => 'work', 'asked_by' => 'Jason', 'level' => 'routine', 'tier' => '1', 'stage' => 'planning'], $pdo, 'Intake test');
 $tk3 = $pdo->query('SELECT task, agent FROM support_tasks WHERE ticket_id = ' . (int) $r3['id'])->fetchAll(PDO::FETCH_ASSOC);
-$ok('a category with no drafted playbook gets the one standing task, Confirm category and area', count($tk3) === 1 && strpos($tk3[0]['task'], 'Confirm category and area') === 0, $tk3);
+$ok('a category with a playbook (r5t: all nine now have one) gets its Diagnosing steps, ending in Confirm category and area; one with none gets the one standing task', count($tk3) === 3 && strpos($tk3[2]['task'], 'Confirm category and area') === 0 && count($I::tasksFor('Nonesuch', [])) === 1 && strpos($I::tasksFor('Nonesuch', [])[0][0], 'Confirm category and area') === 0, $tk3);
 $ok('the badge reads from the mapped priority and tier (Routine I)', $S::badge((int) $S::ticket($pdo, $r3['id'])['priority'], (int) $S::ticket($pdo, $r3['id'])['tier'])['label'] === 'Routine I');
 $ok('a record with no title is refused, nothing half-made', (function () use ($I, $pdo) { $b = (int) $pdo->query('SELECT COUNT(*) FROM support_tickets')->fetchColumn(); try { $I::receive('work_queue', ['id' => 5004, 'gauge' => 'area:issues', 'what' => '', 'why' => 'x', 'ticket' => 'work', 'asked_by' => 'Jason', 'level' => 'due', 'tier' => '1'], $pdo, 'T'); return false; } catch (RuntimeException $x) { return (int) $pdo->query('SELECT COUNT(*) FROM support_tickets')->fetchColumn() === $b; } })());
 $ok('open() without the door still works as before (no first line, no legacy id)', (function () use ($S, $pdo) { $id = $S::open($pdo, ['channel' => 'Customer', 'category' => 'Issue', 'area' => 'backoffice/orders', 'subject' => 's', 'request' => 'r'], 'x'); $l = $S::thread($pdo, $id); return count($l) === 1 && $l[0]['kind'] === 'status' && $S::ticket($pdo, $id)['legacy_task_id'] === null; })());
