@@ -166,6 +166,25 @@
    "playbooks"
   ]
  },
+ "session_hooks": {
+  "_about": "SESSION-ALIGNMENT (#2276 move 20505). tools/session-hooks/align.py reads this for the three hooks in .claude/settings.json. claude_branch_prefix: the only branches a session pushes (for a PR). gh_api_refused: patterns of GitHub API paths a mutating `gh api` call may not touch (a write to main without a PR). live_hosts: a mutating request or login to them is a live-site action, which goes through send.py, queue.py or support_move.py. start_text: what SessionStart tells a session about the gates.",
+  "claude_branch_prefix": "claude/",
+  "gh_api_refused": [
+   "^repos/[^/]+/[^/]+/contents(/|$)",
+   "^repos/[^/]+/[^/]+/git/(refs|commits|trees|blobs|tags)",
+   "^repos/[^/]+/[^/]+/merges$",
+   "^repos/[^/]+/[^/]+/dispatches$",
+   "^repos/[^/]+/[^/]+/branches/[^/]+/protection",
+   "^repos/[^/]+/[^/]+/(hooks|keys|collaborators)",
+   "^user/repos$",
+   "^orgs/[^/]+/repos$"
+  ],
+  "live_hosts": [
+   "traversence.com",
+   "trvgo.us"
+  ],
+  "start_text": "releases go through send.py (zip check, claim, delivery log); a ticket is moved or recorded with queue.py or support_move.py; main changes only through a claude/ branch and its PR (R2); the live site is read with live-read.yml. A raw push to main, a write to main through the GitHub API, a mutating request to the live site, or ending a turn that changed something with no record on the ticket (queue.py record) is refused by the hook."
+ },
  "rules": [
   {
    "id": "R0",
@@ -1236,6 +1255,23 @@
     ]
    },
    "note": "A procedure in a hand-off is how a session re-runs by hand what the catalogue's fixed procedure does (the 19:48 session verifier). A changed handoffs/senior-ceo-*.md that carries steps to run is refused unless the line points to the catalogue or a playbook; rules_drift.py runs it on the PR."
+  },
+  {
+   "id": "SESSION-ALIGNMENT",
+   "source": {
+    "file": "releases/queue-moves.json",
+    "section": "#2276 move 20505",
+    "quote": "alignment is enforced by the harness and the site, not by memory"
+   },
+   "applies_to": [
+    "worker"
+   ],
+   "enforcement": {
+    "code": [
+     "session_hooks"
+    ]
+   },
+   "note": "Repo hooks in .claude/settings.json run for every cloud session: SessionStart loads the ticket and the rules from code, PreToolUse refuses a push or live-site action outside the gated tools, Stop refuses to end a turn that changed something with no record on the ticket. GitHub Actions runs are exempt (the PM's runs have their own gates)."
   }
  ],
  "decisions_no_rule": {

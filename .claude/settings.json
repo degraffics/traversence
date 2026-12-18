@@ -10,5 +10,41 @@
       "Bash(gh api -X PUT repos/degraffics/traversence/pulls/*/merge *)",
       "Bash(git push origin --delete claude/*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/session-hooks/align.py start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/session-hooks/align.py pre",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/session-hooks/align.py stop",
+            "timeout": 45
+          }
+        ]
+      }
+    ]
   }
 }

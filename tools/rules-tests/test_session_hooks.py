@@ -1,0 +1,168 @@
+"""SESSION-ALIGNMENT (ticket #2276, move 20505): the hooks in .claude/settings.json (tools/session-hooks/align.py).
+PreToolUse refuses a push or a live-site write outside the gated tools; Stop refuses to end a turn that changed something unrecorded on its ticket;
+SessionStart loads the ticket and the rules from code. The refusals are quoted in the assertions."""
+import json, os, subprocess, sys, tempfile, time, unittest
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'session-hooks'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'page-audit'))
+import align  # noqa: E402
+
+CLOUD = {'CLAUDE_CODE_REMOTE': 'true', 'CLAUDE_CODE_REMOTE_SESSION_ID': 'cse_01TESTSESSION'}
+
+
+def sh(*a, cwd=None):
+    env = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@t', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@t'}
+    return subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
+
+
+def repo(branch='claude/thing-2276'):
+    """(clone, origin): a clone on `branch` of an origin whose main holds releases/queue-moves.json."""
+    o = tempfile.mkdtemp(); sh('git', 'init', '-q', '-b', 'main', o)
+    os.makedirs(os.path.join(o, 'releases')); json.dump({'moves': [], 'last_n': 0}, open(os.path.join(o, 'releases', 'queue-moves.json'), 'w'))
+    sh('git', 'add', '-A', cwd=o); sh('git', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'init', cwd=o)
+    c = os.path.join(tempfile.mkdtemp(), 'c'); sh('git', 'clone', '-q', o, c)
+    if branch != 'main':
+        sh('git', 'checkout', '-q', '-b', branch, cwd=c)
+    return c, o
+
+
+def add_move(o, sid, at, i=1):
+    p = os.path.join(o, 'releases', 'queue-moves.json'); d = json.load(open(p))
+    d['moves'].append({'session': 'Session (%s)' % sid, 'id': 2276, 'record': {'kind': 'result', 'body': 'x'}, 'n': i, 'at': at}); json.dump(d, open(p, 'w'))
+    sh('git', 'add', '-A', cwd=o); sh('git', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'move', cwd=o)
+
+
+def pre(cmd, env=CLOUD, tool='Bash', cwd=None):
+    return align.pre({'tool_name': tool, 'tool_input': {'command': cmd}, 'cwd': cwd or REPO}, env, ROOT)
+
+
+REPO, _O = repo()
+MAIN, _OM = repo('main')
+
+
+class PreToolUse(unittest.TestCase):
+    def test_a_push_to_main_is_refused_in_every_form_with_its_next_step(self):
+        for cmd in ('git push origin main', 'git push origin HEAD:main', 'git push --force origin main', 'git push origin +main:main', 'cd /x && git push origin main',
+                    'echo hi; git push origin main', 'bash -c "git push origin main"', 'git push --all', 'git -C /somewhere push origin main', 'git push origin claude/a:main',
+                    'git push origin claude/a main', 'git push origin --delete main'):
+            code, msg = pre(cmd)
+            self.assertEqual(code, 2, cmd)
+        code, msg = pre('git push origin main')
+        self.assertIn('Refused by the session-alignment hook (#2276 move 20505): git push to main, in `git push origin main`', msg)
+        self.assertIn('Next: push a claude/<topic> branch and open a PR (R2)', msg)
+
+    def test_a_plain_push_on_main_is_refused_and_on_a_claude_branch_is_allowed(self):
+        self.assertEqual(pre('git push', cwd=MAIN)[0], 2)
+        self.assertEqual(pre('git push', cwd=REPO)[0], 0)
+        self.assertEqual(pre('git push -u origin HEAD', cwd=REPO)[0], 0)
+        self.assertEqual(pre('git push -u origin HEAD', cwd=MAIN)[0], 2)
+
+    def test_a_claude_branch_push_for_a_pr_is_allowed(self):
+        for cmd in ('git push -u origin claude/x', 'git push --force-with-lease origin claude/x', 'git push origin --delete claude/x', 'git push -q -u origin claude/a-1 2>&1 | tail -1',
+                    'git fetch -q origin main && git rebase -q origin/main && git push -q --force-with-lease origin claude/x', 'git push origin HEAD:refs/heads/claude/y'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+
+    def test_the_gated_tools_and_words_that_only_mention_a_push_pass(self):
+        for cmd in ('python3 tools/page-audit/queue.py record 2276 result --note "git push origin main is refused"', 'python3 tools/page-audit/send.py x.zip --mirror m',
+                    'python3 tools/page-audit/support_move.py list', "python3 - <<'E'\nimport subprocess\nsubprocess.run(['git','push','origin','main'])\nE", 'git commit -m "push to main"', 'echo git push origin main'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+
+    def test_github_api_writes_to_main_are_refused_and_the_pr_flow_passes(self):
+        for cmd in ('gh api -X PUT repos/degraffics/traversence/contents/x.md -f message=m -f content=Zg==', 'gh api repos/degraffics/traversence/git/refs -f ref=refs/heads/x -f sha=1',
+                    'gh api -X POST repos/degraffics/traversence/merges -f base=main -f head=x', 'gh api -X POST repos/degraffics/traversence/dispatches -f event_type=x'):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+        self.assertIn('gh api PUT repos/degraffics/traversence/contents/x.md writes to the repository outside a claude/ PR', pre('gh api -X PUT repos/degraffics/traversence/contents/x.md -f message=m')[1])
+        for cmd in ('gh api -X POST repos/degraffics/traversence/pulls -f title=t -f head=claude/x -f base=main', 'gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=squash',
+                    'gh api -X POST repos/degraffics/traversence/actions/workflows/live-read.yml/dispatches -f ref=main', 'gh api repos/degraffics/traversence/pulls/5 --jq .state',
+                    'gh api repos/degraffics/traversence/contents/README.md', 'gh api -X PUT repos/degraffics/traversence/pulls/*/update-branch'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+
+    def test_a_write_to_the_live_site_outside_the_gated_tools_is_refused_and_a_read_passes(self):
+        for cmd in ('curl -X POST https://traversence.com/api/queue-pull.php', 'curl -d x=1 https://traversence.com/api/x', 'curl -F f=@a https://trvgo.us/up', 'ssh user@traversence.com ls',
+                    'scp a.php traversence.com:/home/x', 'wget --post-data=x https://traversence.com/a'):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+        self.assertIn('a curl request that writes to the live site', pre('curl -X POST https://traversence.com/api/x')[1])
+        self.assertIn('live-read.yml', pre('curl -X POST https://traversence.com/api/x')[1])
+        for cmd in ('curl -sS https://traversence.com/faq.php', 'curl -X POST https://example.org/hook', 'ping traversence.com'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+
+    def test_only_cloud_bash_sessions_are_held(self):
+        self.assertEqual(pre('git push origin main', env={})[0], 0)
+        self.assertEqual(pre('git push origin main', env={**CLOUD, 'GITHUB_ACTIONS': 'true'})[0], 0)   # the PM's runs have their own gates
+        self.assertEqual(pre('git push origin main', tool='Read')[0], 0)
+
+    def test_a_hook_that_breaks_fails_open_and_says_so(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'session-hooks', 'align.py'), 'pre'], input='{"tool_name": "Bash", "tool_input": 5}', capture_output=True, text=True, env={**os.environ, **CLOUD})
+        self.assertEqual(r.returncode, 0)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'session-hooks', 'align.py'), 'pre'], input=json.dumps({'tool_name': 'Bash', 'tool_input': {'command': 'git push origin main'}, 'cwd': REPO}),
+                           capture_output=True, text=True, env={**os.environ, **CLOUD})
+        self.assertEqual((r.returncode, r.stdout), (2, '')); self.assertIn('Refused by the session-alignment hook', r.stderr)
+
+
+class Stop(unittest.TestCase):
+    def test_a_turn_that_changed_something_with_no_record_is_refused_and_a_record_lets_it_end(self):
+        c, o = repo()
+        open(os.path.join(c, 'a.txt'), 'w').write('x')
+        code, msg = align.stop({}, CLOUD, c)
+        self.assertEqual(code, 2)
+        self.assertIn('Refused by the session-alignment hook (#2276 move 20505): this session changed something', msg)
+        self.assertIn('python3 tools/page-audit/queue.py record 2276 result --note', msg)
+        self.assertIn('Next: record it on the ticket, then end the turn', msg)
+        add_move(o, 'session_01TESTSESSION', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 5)))
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 0)
+
+    def test_commits_not_in_main_count_as_a_change_and_another_sessions_record_does_not(self):
+        c, o = repo()
+        open(os.path.join(c, 'a.txt'), 'w').write('x'); sh('git', 'add', '-A', cwd=c); sh('git', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'work', cwd=c)
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 2)   # clean tree, one commit ahead of origin/main
+        add_move(o, 'session_01SOMEONEELSE', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 5)))
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 2)
+        add_move(o, 'session_01TESTSESSION', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 5)), 2)
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 0)
+
+    def test_a_read_only_turn_a_repeat_stop_and_a_non_cloud_run_end_freely(self):
+        c, o = repo()
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 0)                 # nothing changed
+        open(os.path.join(c, 'a.txt'), 'w').write('x')
+        self.assertEqual(align.stop({'stop_hook_active': True}, CLOUD, c)[0], 0)   # asked once already: never a loop
+        self.assertEqual(align.stop({}, {}, c)[0], 0)
+        self.assertEqual(align.stop({}, {**CLOUD, 'GITHUB_ACTIONS': 'true'}, c)[0], 0)
+        self.assertEqual(align.stop({}, {'CLAUDE_CODE_REMOTE': 'true'}, c)[0], 0)   # no session id: cannot judge, never stuck
+
+    def test_a_queue_py_record_made_by_the_senior_ceo_is_what_counts(self):
+        c, o = repo()
+        open(os.path.join(c, 'a.txt'), 'w').write('x')
+        add_move(o, 'session_01CEO', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 5)))
+        self.assertEqual(align.stop({}, {'CLAUDE_CODE_REMOTE': 'true', 'CLAUDE_CODE_REMOTE_SESSION_ID': 'session_01CEO'}, c)[0], 0)
+
+
+class Start(unittest.TestCase):
+    def test_it_loads_the_ticket_and_the_rules_from_code(self):
+        c, o = repo()
+        os.makedirs(os.path.join(c, 'site-audit', 'results'))
+        json.dump({'requests': [{'id': 2276, 'what': 'Rules the build gates', 'stage': 'building', 'ticket': 'work'}]}, open(os.path.join(c, 'site-audit', 'results', 'build-requests.json'), 'w'))
+        old = os.environ.get('TICKET_DOCS'); os.environ['TICKET_DOCS'] = c
+        try:
+            code, msg = align.start({}, CLOUD, ROOT if False else c)
+        finally:
+            os.environ.pop('TICKET_DOCS') if old is None else os.environ.__setitem__('TICKET_DOCS', old)
+        self.assertEqual(code, 0)
+        self.assertIn('Your ticket: #2276 Rules the build gates (stage building)', msg)
+        code, msg = align.start({}, CLOUD, ROOT)
+        self.assertIn('Rules every task works under', msg); self.assertIn('R0:', msg)
+        self.assertIn('claude-docs/rules-enforcement.md', msg)
+        self.assertIn('Take one from the queue', align.start({}, CLOUD, MAIN)[1])   # on main: no ticket named
+        self.assertEqual(align.start({}, {}, ROOT), (0, ''))
+
+
+class Settings(unittest.TestCase):
+    def test_the_three_hooks_are_registered_and_keep_the_existing_permissions(self):
+        s = json.load(open(os.path.join(ROOT, '.claude', 'settings.json')))
+        self.assertIn('Bash(python3 tools/page-audit/queue.py *)', s['permissions']['allow'])
+        self.assertTrue(s['hooks']['SessionStart'][0]['hooks'][0]['command'].endswith('align.py start'))
+        self.assertEqual(s['hooks']['PreToolUse'][0]['matcher'], 'Bash'); self.assertTrue(s['hooks']['PreToolUse'][0]['hooks'][0]['command'].endswith('align.py pre'))
+        self.assertTrue(s['hooks']['Stop'][0]['hooks'][0]['command'].endswith('align.py stop'))
+
+
+if __name__ == '__main__':
+    unittest.main()
