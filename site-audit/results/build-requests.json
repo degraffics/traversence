@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:02:40.790Z",
+ "at": "2026-12-18T08:04:36.622Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -336,14 +336,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-11T18:53:02Z"
-  },
-  {
-   "id": 1229,
-   "what": "Fix the scheduled job guide_live_tick: Guide weather and roads keeps failing",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-12T19:16:01Z"
   },
   {
    "id": 1241,
@@ -8031,9 +8023,9 @@
    "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: The dispatcher stopped while it ran (the process was killed or ran out of memory).",
    "source": "the scheduler (#608)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "guide-live-tick-in-time.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Answer to the draft's Thresholds ask: TICK_WEATHER_BUDGET=150, TICK_WEATHER_MIN=30 and MIN_POINT_S=15 are not tunable limits but fixed run-safety margins derived from the Routine class's 300 s kill timer (app/lib/Dispatcher.php CLASSES, decisions/0182); each constant's comment cites that source, so no Thresholds key and Thresholds.php stays out of scope. Files: app/scripts/guide_live_tick.php: time the roads step; weather budget = TICK_WEATHER_BUDGET minus roads seconds, min TICK_WEATHER_MIN; wrap the weather step in try/catch Throwable (log, report 'not read', exit 0); keep the one-line echo. app/lib/Weather.php::warm: wrap each point in try/catch Throwable (a throw counts as bad, loop continues); stop when the budget is spent and skip a point when under MIN_POINT_S remain; at()/build() and the 12 h last-good fallback unchanged. Test: the apply session adds a tools/ test that warm survives a throwing point and honours the budget, and that the tick exits 0 when weather throws. Follow-up: clearing the ticket-608 set-aside happens after the first clean runs, not in this release.",
    "done_when": "Scheduled tasks (site-audit/results/jobs.json, System Configuration) shows guide_live_tick finishing ok on its 15-minute line with no crash result for a day, and its ticket-608 dispatcher set-aside is cleared.",
@@ -8043,7 +8035,7 @@
     "Help request: task call 1229-261213023020 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -8052,8 +8044,8 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "In progress",
    "late": false
   },
@@ -11734,10 +11726,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17921,
+   "agent": 17922,
    "escalation": 241,
    "substitution": 583,
-   "person": 3271,
+   "person": 3273,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11848,10 +11840,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 753,
+    "agent": 754,
     "escalation": 7,
     "substitution": 29,
-    "person": 578,
+    "person": 580,
     "governance": 4
    }
   ],
@@ -11925,7 +11917,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1140,
+    "person": 1142,
     "governance": 22
    },
    {
@@ -11954,7 +11946,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14818,
+    "agent": 14819,
     "escalation": 167,
     "substitution": 376,
     "person": 1199,
@@ -12945,7 +12937,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 272,
+    "person": 274,
     "governance": 3
    },
    {
@@ -12960,7 +12952,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 447,
+    "agent": 448,
     "escalation": 7,
     "substitution": 16,
     "person": 173,
@@ -13230,8 +13222,8 @@
   "needs": 0,
   "planning": 155,
   "briefs_being_completed": 9,
-  "building": 8,
-  "implementation": 2,
+  "building": 7,
+  "implementation": 3,
   "confirmation": 84,
   "stuck": 45,
   "done": 970
