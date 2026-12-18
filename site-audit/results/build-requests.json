@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:22:49.620Z",
+ "at": "2026-12-18T01:26:09.369Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5079,11 +5079,11 @@
    "owner": "system · System Architect",
    "release": "709-context-guide.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Thresholds.php: add GATES keys 'session_context_guide_k' (number, default 200, 50-2000, 'k tokens'; R6's 200k guide; Tier 4 confirms) and 'session_cost_guide_usd_hr' (default 10, 1-100, 'USD an hour'; R6's ~$10/h guide), each with a reason line beside draft_max_files.\nQueueDispatch.php: record(): an 'end' record whose context_k exceeds Thresholds::get(session_context_guide_k) or whose cost_usd per hour (x['hours'], else 1h) exceeds session_cost_guide_usd_hr logs one R6 incident via incident() (no recursion; nothing blocked; fall back to 200/10 if Thresholds fails). New overGuide(pdo,id) beside spend() lists such end records (at, session, context_k, cost_usd, who). spend() gains 'over' (count past the context guide; error fallback 0). No constants in code.\ncontrol-console.php::tv_cb_wq_page: the spend line (after QueueDispatch::spend) appends ' · N hand-offs past 200k' (the guide read from Thresholds) when over>0.\nAnswers: limits are Thresholds keys, not constants (0163, 0171). Only tv_cb_wq_page is carried; the Sessions heading elsewhere is out of scope.\nTest (apply session adds under tools/): a queue test records end records at 150k/$5, 320k and $30/1h; checks one incident each for the two breaches, none for the first, spend()['over']==1, overGuide lists it, spend line text. Follow-up: the session manager's own per-event usage check lives in its handoff routine, not this ticket.",
    "done_when": "A long test session shows the session manager checking its own usage at each event and handing off at the first handoff point past 200k context, with its cost recorded; repeated after the fix, the check shows no breach.",
-   "session": "",
+   "session": "PM task call (709-261218012256)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -5098,9 +5098,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11500,6 +11500,39 @@
    "shown_stage": "Planning",
    "status": "Ready",
    "late": false
+  },
+  {
+   "id": 2173,
+   "at_utc": "2026-12-18T01:25:33Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's deliver run (asked at 01:25 UTC: a change on #709: a start record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #169, #171, #188, #191, #214, #260, #265, #612, #667, #688, #689, #690, #692 and 109 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -12089,10 +12122,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17337,
+   "agent": 17343,
    "escalation": 239,
    "substitution": 554,
-   "person": 2795,
+   "person": 2799,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12203,10 +12236,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 169,
+    "agent": 175,
     "escalation": 5,
     "substitution": 0,
-    "person": 102,
+    "person": 106,
     "governance": 0
    }
   ],
@@ -12280,7 +12313,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 919,
+    "person": 923,
     "governance": 19
    },
    {
@@ -12317,7 +12350,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14481,
+    "agent": 14486,
     "escalation": 165,
     "substitution": 360,
     "person": 1059,
@@ -12397,7 +12430,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 619,
+    "agent": 620,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13264,7 +13297,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 51,
+    "person": 55,
     "governance": 0
    },
    {
@@ -13279,7 +13312,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 110,
+    "agent": 115,
     "escalation": 5,
     "substitution": 0,
     "person": 33,
@@ -13324,7 +13357,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 27,
+    "agent": 28,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13511,11 +13544,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 177,
   "briefs_being_completed": 5,
   "building": 3,
-  "implementation": 1,
-  "confirmation": 76,
+  "implementation": 0,
+  "confirmation": 77,
   "stuck": 42,
   "done": 984
  }
