@@ -29,9 +29,10 @@ export function totp(secret, step = Math.floor(Date.now() / 30000)) {
 // other account signed in. It's tried again, SIGNIN_TRIES times in all, SIGNIN_WAIT_S apart, and if it still can't reach the
 // site the error starts "unreachable:" so the look says "couldn't judge", never "can't sign in after" (beforeafter.mjs). A
 // site that answers and refuses (a 4xx or 5xx, wrong code or password) is never retried here: that's a real answer.
+// Staging's own "Database connection failed" (its database down while the site answers, #2079) is the same: staging's trouble, not the account's.
 // Both numbers are Thresholds settings (ba_signin_tries, ba_signin_wait_s; their defaults stand until Tier 4 authorizes them
 // on #284), sent by the site with the look's dispatch; these defaults are the same numbers, for the checks run without one.
-export const TRANSIENT = /unreachable:|socket hang up|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|net::ERR_(CONNECTION_(REFUSED|RESET|CLOSED|TIMED_OUT|ABORTED|FAILED)|EMPTY_RESPONSE|NETWORK_CHANGED|TIMED_OUT|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|INTERNET_DISCONNECTED|SOCKET_NOT_CONNECTED)|Execution context was destroyed|Timeout \d+ms exceeded|humans_\d+|bot check \(409 humans_\)/;
+export const TRANSIENT = /unreachable:|socket hang up|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|net::ERR_(CONNECTION_(REFUSED|RESET|CLOSED|TIMED_OUT|ABORTED|FAILED)|EMPTY_RESPONSE|NETWORK_CHANGED|TIMED_OUT|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|INTERNET_DISCONNECTED|SOCKET_NOT_CONNECTED)|Execution context was destroyed|Timeout \d+ms exceeded|Database connection failed|humans_\d+|bot check \(409 humans_\)/;
 export const transient = e => TRANSIENT.test(String(e?.message ?? e ?? ''));
 const num = (v, d) => { if (v === undefined || String(v).trim() === '') return d; const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : d; };
 export const SIGNIN_TRIES = Math.max(1, Math.floor(num(process.env.BA_SIGNIN_TRIES, 3)));
