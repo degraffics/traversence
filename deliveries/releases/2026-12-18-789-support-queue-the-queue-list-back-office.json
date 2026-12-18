@@ -1,0 +1,108 @@
+{
+    "id": 789,
+    "title": "Support queue: the queue list (Back-Office → Support)",
+    "why": "Support queue step 5, r2 (decisions/0184; plan handoffs/support-step5-plan.md, Go by the Senior CEO; mockup design/support-queue-mockup.html v3 approved by Jason 2026-12-18). A section of the Back-Office module (R14, /admin/backoffice/support): every open ticket, Critical first then the highest tier, with the priority badge, one filter dropdown, sortable headers, a count and Show 10/25/50/100 from the server, a row that opens in place, and two-line cards on the phone. Read only; the ticket page (r3) and the actions (r4) follow. The Work queue is untouched.",
+    "proposals": "",
+    "zip": "support-step5-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-18 16:34:15",
+    "staged_at": "2026-12-18 16:34:17",
+    "vetted_at": "2026-12-18 16:34:20",
+    "live_at": "2026-12-18 16:34:20",
+    "files": {
+        "app/admin/support-console.php": {
+            "sha": "fb03bce5cee665480151afa92a549133c79c42a75a39a6b776bf7813db29f67f",
+            "size": 17445,
+            "live_was": null,
+            "existed": false
+        },
+        "app/admin/manifests.php": {
+            "sha": "a1783a20fadcac2ce020ddcec361d188f09f11d27cb44e2d79f71afd1f19d0a4",
+            "size": 24871,
+            "live_was": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f",
+            "existed": true,
+            "old_sha": "a4394f91dd49d4524ad59108d0e776ffcf0af6b7446ed95a9716e1b96dee061f"
+        },
+        "app/admin/sections.php": {
+            "sha": "4964d23d9fe42a3eb070e02e0f8d767e94d719cdeda4923dcb33e814ce9140d5",
+            "size": 284472,
+            "live_was": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129",
+            "existed": true,
+            "old_sha": "e8a3617cf6d55402d6bcb99c0831249927a500cce68e36e2750e4999ddd3b129"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "e94eddfb9a5f90eacb399842c24fa9f155e6f9cda07c42b7b14ae21b6761fb1a",
+            "size": 25001,
+            "live_was": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac",
+            "existed": true,
+            "old_sha": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-18T16:34:23+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "4 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "3 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-18T16:34:14+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r2.zip: 4 files."
+        },
+        {
+            "at": "2026-12-18T16:34:15+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-step5-r2.zip (git 406d7e40bd)."
+        },
+        {
+            "at": "2026-12-18T16:34:15+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-18T16:34:18+00:00",
+            "by": 0,
+            "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T16:34:20+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T16:34:20+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T16:34:22+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
