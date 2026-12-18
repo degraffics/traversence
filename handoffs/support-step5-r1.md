@@ -20,3 +20,15 @@ Sent: in `releases/inbox/`, goes to staging, then live. r2 starts when r1 is liv
 - The zip check's R14 wants every new table classed in `staging-tables.php` in the same release, and its R08 reads the word DELIMITER even in a SQL comment.
 - A Work-queue snapshot taken before the queue's own reads shows false changes: other classes add their columns on first read; take a "before" after one read.
 - `apt-get update` then `apt-get install mariadb-server` works in the session; start it with `--pid-file` under the scratchpad (the default pid path isn't writable).
+
+## Sources of the engine's transitions beyond 0184 §2's table (the Senior CEO's follow-up, 2026-12-18)
+0184 §2's table lists: Incoming → Diagnosing; Diagnosing → Evaluating or Closed; Evaluating → Resolving or **Escalated**; Resolving → Verifying, Pending or Escalated; Escalated → back; Pending → back; Verifying → Resolved or Resolving; Resolved → Closed or Diagnosing; Closed reopens. So `escalate` from **Evaluating** is in the table. The others, each with its source:
+| Engine transition | Source |
+|---|---|
+| `escalate` from Diagnosing | `claude-docs/support-queue-actions.md` Diagnose, "On failure: Not found in time: Escalated, badge tier +1"; blueprint "At any point: Escalated and Pending" (line 59) |
+| `escalate` from Verifying | actions catalogue, Verify "On failure: 'couldn't check': Escalated" |
+| `pend` from Evaluating | actions catalogue, Plan "On failure: A question not set is recorded once in the thread and the ticket waits Pending · Requester reply or Other ticket" (Plan runs in Evaluating) |
+| `time_exceeded` (any open status → Escalated, tier +1; from Escalated: tier +1 and stays) | 0184 §2: "A ticket past its time allowed escalates one tier (0183 §7)", and the Escalated row "…then up another tier" |
+| `closed_no_reply` (Pending · Requester reply → Closed) | 0184 §2 Pending sub-classes: "Requester reply (reminder at 2 days, closed with a note at 7)" |
+**Blueprint's Diagnosing No-go** (line 29: "it can't be reproduced (Pending · Requester reply)"): **not allowed by r1's engine**: `pend` is accepted only from Evaluating and Resolving, so a Diagnosing ticket can't enter Pending. The blueprint says Escalated and Pending are available "at any point" (lines 11, 59), so this is a gap in r1. Fix: `pend` from Diagnosing (and Incoming is not added: nothing is known yet) with a test that a Diagnosing ticket goes to Pending · Requester reply and `action_done` returns it to Diagnosing. It goes into r3's SupportQueue.php change, not r2 (r2's zip was already in the inbox when this was asked; resending it would open a second release record).
+**Raw evidence:** `handoffs/support-step5-r1-engine-output.txt` is the full output of `engine.php` (59 checks, 0 failed) on MariaDB 10.11 against the r1 file as sent.
