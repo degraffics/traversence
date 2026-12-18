@@ -1,0 +1,66 @@
+        catch (Throwable $e) { error_log('Admin login unavailable, using the main login: ' . ($e->getPrevious() ? $e->getPrevious()->getMessage() : $e->getMessage())); return null; }
+    }
+
+    /**
+     * Minimal .env parser. Looks for a .env file at
+     * /home4/degraff1/.env — four directories above this file
+     * (api/ -> website/ -> traversence/ -> public_html/ -> home root),
+     * outside the public_html document root by design so it's never
+     * web-reachable regardless of server config.
+     *
+     * CONFIRMED 2026-09-16 via diag-env-check.php: the live deployment
+     * path is public_html/traversence/website/api/Database.php — one
+     * level deeper than an earlier fix assumed (public_html/traversence/
+     * api/, no "website" segment). If this file's deployment depth ever
+     * changes again, this constant must be re-verified against the
+     * actual live path, not assumed — see the platform spec's standing
+     * lesson on this exact failure class.
+     */
+    /** The .env file this site reads (for admin pages that say where a setting is looked for). */
+    public static function envPath(): string
+    {
+        return dirname(__DIR__, 4) . '/.env';
+    }
+
+    private static function loadEnv(): void
+    {
+        if (self::$envLoaded) {
+            return;
+        }
+        self::$envLoaded = true;
+
+        $envPath = self::envPath();
+        if (!is_readable($envPath)) {
+            return;
+        }
+
+        $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            if (!str_contains($line, '=')) {
+                continue;
+            }
+            [$key, $value] = explode('=', $line, 2);
+            $key = trim($key);
+            $value = trim($value);
+            if (strlen($value) >= 2 &&
+                (($value[0] === '"' && $value[-1] === '"') ||
+                 ($value[0] === "'" && $value[-1] === "'"))) {
+                $value = substr($value, 1, -1);
+            }
+            if (getenv($key) === false) {
+                putenv("{$key}={$value}");
+                $_ENV[$key] = $value;
+            }
+        }
+        // Jason's naming (DB_DATABASE-main, DB_USERNAME-admin, DB_PASSWORD-lister…) also sets the standard names, so every
+        // part of the site that reads DB_PASSWORD or DB_DATABASE directly keeps working.
+        foreach (self::ALIASES as $std => $alt) {
+            $v = getenv($alt);
+            if ($v !== false && $v !== '' && (getenv($std) === false || getenv($std) === '')) { putenv("{$std}={$v}"); $_ENV[$std] = $v; }
+        }
+    }
+
