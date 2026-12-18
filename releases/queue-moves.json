@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "pm-run's thinking steps (triage, plan) use the site's Batch lane, not the repository's own BATCH_API_KEY",
-    "why": "Every pm-run triage since 23:03 UTC fell back to session calls on the plan: the repository's BATCH_API_KEY gets HTTP 401 (the Console shows the org-scoped key never used). The site's Batch lane works (#2033 r3, release #731; batches #460-463 sent 22:45). Jason: use the site's lane, no key work for him.",
-    "source": "Jason, 2026-12-18 ~01:47 UTC; pm-run triage refusals moves 18877, 18941 (HTTP 401 since 23:03)",
-    "goal": "Money it protects: the plan's weekly usage; pm-run's thinking steps run on the plan because its own Batch key is refused",
-    "goal_words": "Money it protects: the plan's weekly usage; pm-run's thinking steps run on the plan because its own Batch key is refused",
-    "level": "urgent",
-    "type": "issue",
-    "words": "ADR check: already set. decisions/0183 note 8 (batch-first) and #2033 r3 (release #731: the site's continuous Batch feeder, its ledger and cap) set the site's Batch lane as the one lane for thinking work. This removes a second, broken lane. Done when: a pm-run triage records 'route: batch' through the site's lane, its batch shows in ai_batches with its cost under #2033's cap, and pm-run.yml no longer reads secrets.BATCH_API_KEY or BATCH_WORKSPACE_ID, plus a named test. Lesson: the run's refusal named a person's fix (set a secret) and the CEO passed it to Jason instead of first checking for a working path in the system (R0; R23: what the system knows is applied, not asked).",
-    "refs": []
-   },
-   "expedite": "Jason, 2026-12-18 ~01:47 UTC in the CEO session: 'Leave it with you, use the site's Batch lane'",
-   "n": 18979,
-   "at": "2026-12-18T01:47:04Z"
-  },
-  {
    "session": "Project Manager (pm-run 50204049995)",
    "id": 2035,
    "record": {
@@ -7609,7 +7591,14 @@
    },
    "n": 19694,
    "at": "2026-12-18T07:46:39Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50250638563)",
+   "id": 1209,
+   "stage": "building",
+   "n": 19695,
+   "at": "2026-12-18T07:47:45Z"
   }
  ],
- "last_n": 19681
+ "last_n": 19695
 }
