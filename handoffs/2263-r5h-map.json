@@ -1,0 +1,86 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "release": "r5h",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:briefFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:briefRules"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:tasksFor"
+  },
+  {
+   "kind": "file",
+   "name": "releases/support-queue-playbooks.json"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/TaskCall.php:briefRules",
+  "app/lib/SupportIntake.php:tasksFor",
+  "app/lib/SupportRun.php:toSession",
+  "app/lib/SupportQueue.php:ticket"
+ ],
+ "new": [
+  "app/lib/SupportRun.php:briefFor"
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep 'briefFrom|briefRules|Task Brief' on the mirror's sync-app/lib and decisions/0182 \u00a72.2",
+   "git grep 'playbook' releases/support-queue-playbooks.json, app/data/support-queue-playbooks.json, SupportIntake::PLAYBOOK_FILE, tasksFor()"
+  ],
+  "found": [
+   "TaskCall::briefFrom builds the fixed-format Task Brief (0182 \u00a72.2) but from a Work-queue ticket row ($t['what'], goal, done_when) and KINDS[$kind], with queue.py record lines: it cannot take a support ticket or a playbook step as is.",
+   "TaskCall::briefRules($kind) returns the rules for a kind from rules.json (the '*' rules apply to every kind): reusable as it is for section 3.",
+   "SupportIntake::tasksFor reads each category's steps (id, action, owner, inputs, tool, output.fields, time {C,U,D,R}, on_no_go) from the playbook file: reusable to find the step."
+  ],
+  "decision": "Reuse briefRules and the 0182 \u00a72.2 format (header, sections 1 The ticket, 2 Scope, 3 Rules, then the step's contract); build the support sections in a new SupportRun::briefFor from the playbook step. No change to TaskCall (a Work-queue builder), no prose directive."
+ },
+ "gaps": [
+  {
+   "name": "TaskCall::briefFrom is Work-queue only",
+   "what": "It takes a Work ticket row and KINDS; a support task has neither.",
+   "suggest": "SupportRun::briefFor builds the same fixed format from the support ticket and its playbook step, calling TaskCall::briefRules; a Suggest a change to 0182 \u00a72.2 to name the support brief as the same format."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "a session task's call",
+   "expected": "its brief lists the playbook step's inputs, tool, output fields, time for the ticket's priority and on_no_go, with the ticket number, subject, request and Done-when",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5h.php"
+  }
+ ],
+ "roles": []
+}
