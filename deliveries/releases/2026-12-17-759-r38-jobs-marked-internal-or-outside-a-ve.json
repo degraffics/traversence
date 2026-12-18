@@ -1,0 +1,44 @@
+{
+    "id": 759,
+    "title": "R38: jobs marked internal or outside; a verdict ping is never held by the git look's pace",
+    "why": "R38 (Jason, 2026-12-03): our own timed jobs fire on their events, outside jobs are paced within each limit. Scheduler::OUTSIDE/EVENTS/kind() mark every job and document each outside job's service, limit and pacing; /api/releases-pull.php skips only the once-a-minute look in git when pinged under a minute after the last, so a verdict (publish or withdraw) is decided in the same call, not after the 65 s wait.",
+    "proposals": "",
+    "zip": "r38-timing-692.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Scheduler.php": {
+            "sha": "d44eee34f867bc49147cffb2ff7cb208c1894f5177de6e0de84cbe72dd4ae0fb",
+            "size": 65564,
+            "live_was": "b5ffee5f3a78bfd6c5c493aba8f624b26390b5430838f70343b117b295c106b9"
+        },
+        "app/ui/faq/140-how-the-site-works/0199-how-quickly-do-site-updates-go-live.md": {
+            "sha": "d58078c7d96a30b42cd92ba9c4fedb1adf531e2f1832d8452a42a364203cab93",
+            "size": 559,
+            "live_was": null
+        },
+        "website/api/releases-pull.php": {
+            "sha": "c2ff559c931abab20110d7d5ccbb310ad73bfbe8fafddab947f7f951820d348a",
+            "size": 4572,
+            "live_was": "011b612b71a60d6dbc6844bef72ad0bc448bb2720acacf81f8f099cab708e269"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T05:21:05+00:00",
+            "by": 0,
+            "msg": "Uploaded r38-timing-692.zip: 3 files."
+        }
+    ]
+}
