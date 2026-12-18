@@ -105,6 +105,8 @@ delivered (the site's email and the requester's account inbox); a bounce is No-g
 without a delivered reply. **Decision Brief** has a fixed four-part format enforced by code (area or rule; options and
 trade-offs; recommendation; Jason's choices as buttons), answered by a button.
 
+**Note, 2026-12-18 (Jason, ~18:20 UTC; the text above is kept):** "I also want to be certain that no gos have steps included to resolve failed instances. no deadends!" So: every No-go, "couldn't check" and time-exceeded result names its next step, with an owner and a time: rework with the gap named, Pending with its sub-class, or escalate with the route. A result with no next step is refused by code (playbook_check, the gate tools). This is R26 (never a dead end) extended to process.
+
 ### 6. The direct upload route
 
 For a rare urgent fix, Jason (or a session on his recorded direction) may send files straight to live through the release path
