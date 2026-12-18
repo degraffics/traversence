@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: Support queue and ticket page (step 4)</title>
+<!--
+PLAN (Design stage only; nothing built, sent or live). Ticket: "Support queue step 4: mockup of the queue list and ticket page" (queue move 20400, 2026-12-18).
+R3 check, git grep of decisions/ and design/ done first. Already set, cited:
+ - Fields, Ticket # TRV-YYYYMMDD-NNNNN, channels, categories, area, Assigned, Date/Due: decisions/0184 §1; claude-docs/support-queue-design.md "Ticket fields".
+ - Badge = priority + tier ("Critical III"), Critical red hexagon, sort Critical first then highest tier: 0184 §1; design doc "The badge".
+ - Nine statuses, code-only moves, thread line per change, time allowed: 0184 §2; design doc "Statuses". Pending sub-classes (Requester reply, Other ticket, Outside service, Scheduled date): 0184 §2.
+ - Ticket page parts and buttons (Diagnostic, Escalate, Respond, Save, Mark Done only when every task complete): design doc "The ticket page"; Status/Priority dropdowns, queue column order: handoffs/senior-ceo-2026-12-18.md §3 Step 4 (Jason's wireframes).
+ - Claim files task, reserved/locked: 0184 §4. Reply Go only once delivered, no Resolved without it: 0184 §5. Escalate records the path in the thread: design doc "Concept approved".
+ - Tokens (page #E4DCC5, section #EDE6D5, card #F6F1E4, button #92400E, meta, red/amber rules): brand.md §4 notes 2026-11-19; design/css-theme-brand.md §2-3. Table: design/table-standard.md §1-13 (status mark with word, 44px rows, one filter dropdown, count and Show N, cards on phones, empty "Nothing here yet" + way forward, ⋯ with words, greyed item says why).
+ - R14 admin section: 0109 puts new tools in app/admin/manifests.php at /admin/<module>/<section>[/<id>]. PROPOSED: module 8 Back-Office, section "support": /admin/backoffice/support (queue) and /admin/backoffice/support/<id> (ticket). R15 command strip (decisions/0129) on the ticket page. R17 phone cards (0058 §11). R23 state line + suggested action + ✎ ⋯. R24 no browser dialogs (TvAsk). R27 times labelled in the viewer's zone (data-tv-time).
+ - Not set, flagged as Suggest a change: Status dropdown on the ticket (see note under C): 0184 §2 says only code moves status, Jason's wireframe has a Status dropdown. Mockup shows it listing only the legal next statuses, each writing a thread line.
+Sample data is invented; no real people.
+-->
+<style>
+:root{--canvas:#E4DCC5;--sec:#EDE6D5;--sec-edge:#DBD2BA;--card:#F6F1E4;--card-edge:#E3DBC6;--field-edge:#8D7E68;--ink:#2A1D14;--meta:#5E4F3C;--brown:#92400E;--btn-text:#E4DCC5;--umber:#3E2B1F;--sage:#92BEA5;--amber:#8f5600;--red:#a62b2b;--crimson:#8C3A23;--copper:#C85A17;--blue:#3B5A6B}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Merriweather,"Playfair Display",Georgia,serif;margin:0;line-height:1.25}
+a{color:var(--brown);text-decoration:underline}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+button{font:inherit;cursor:pointer;transition:background-color 150ms ease-out}
+.doc{max-width:1200px;margin:0 auto;padding:16px}
+.doc>h1{font-size:1.4rem}.doc>.lede{color:var(--meta);margin:.3rem 0 1rem;font-size:.92rem}
+.cap{margin:1.6rem 0 .4rem;font:600 .8rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--meta)}
+.cap code{text-transform:none;letter-spacing:0}
+/* the admin shell */
+.shell{background:var(--sec);border:1px solid var(--sec-edge);border-radius:.75rem;overflow:hidden}
+.bar{background:var(--umber);color:var(--btn-text);display:flex;align-items:center;gap:.75rem;padding:.5rem .9rem;min-height:44px}
+.bar b{font-family:Merriweather,Georgia,serif}.bar .sp{flex:1}
+.bar .menu{display:flex;gap:.5rem;align-items:center;border:1px solid #7A6A52;border-radius:99px;padding:.2rem .7rem;font-size:.88rem;background:none;color:var(--btn-text)}
+.page{padding:1rem}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:99px;border:1px solid var(--brown);background:var(--brown);color:var(--btn-text);padding:.4rem .95rem;min-height:36px;text-decoration:none;font-size:.92rem}
+.btn:hover{background:#7a350b}.btn.alt{background:transparent;color:var(--brown)}.btn.alt:hover{background:var(--card)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--brown);background:var(--card);color:var(--brown);display:inline-grid;place-items:center;padding:0;flex:none}
+.ic:hover{background:var(--sec)}
+.field{background:var(--card);border:1px solid var(--field-edge);border-radius:.5rem;padding:.4rem .6rem;min-height:36px;font:inherit;color:var(--ink);width:100%}
+select.field{appearance:auto}
+label{font-size:.8rem;color:var(--meta);display:block;margin:0 0 .15rem}
+.tag{display:inline-flex;align-items:center;gap:.3rem;background:var(--sec);border:1px solid var(--sec-edge);border-radius:99px;padding:.1rem .55rem;font-size:.82rem;white-space:nowrap}
+.tag.x{border-color:var(--field-edge)}
+.meta{color:var(--meta);font-size:.84rem}
+/* badge: shape + word + numeral, never colour alone */
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;font-size:.86rem;white-space:nowrap}
+.badge svg{width:22px;height:22px}
+.b-critical svg{fill:var(--red);stroke:var(--red)}.b-critical text{fill:#F6F1E4}
+.b-urgent svg{fill:var(--card);stroke:var(--copper);stroke-width:2}.b-due svg{fill:var(--card);stroke:var(--blue);stroke-width:2}.b-routine svg{fill:var(--card);stroke:var(--meta);stroke-width:2}
+.badge text{font:700 9px Inter,system-ui,sans-serif;fill:var(--ink);stroke:none;text-anchor:middle}
+/* status chip */
+.st{display:inline-flex;align-items:center;gap:.35rem;font-size:.88rem;white-space:nowrap}
+.st svg.i{width:16px;height:16px}
+.st.pend{color:var(--amber)}.st.esc{color:var(--crimson)}.st.ok{color:#3f5f4c}.st.go{color:var(--blue)}
+/* toolbar */
+.tb{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.tb h2{font-size:1.15rem;margin-right:auto}.tb .field.srch{width:240px}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 .6rem}
+.cnt{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin:.6rem 0 0;font-size:.86rem;color:var(--meta)}
+.pg{display:flex;gap:.3rem;align-items:center}.pg span{padding:.15rem .5rem;border-radius:.4rem}.pg .cur{background:var(--brown);color:var(--btn-text)}
+/* table */
+table.q{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--card-edge);border-radius:.5rem;overflow:hidden}
+table.q th{font:600 .78rem Inter,system-ui,sans-serif;text-align:left;color:var(--meta);background:var(--sec);padding:.55rem .6rem;white-space:nowrap}
+table.q th.r,table.q td.r{text-align:right}
+table.q td{padding:.45rem .6rem;border-top:1px solid var(--card-edge);vertical-align:middle;height:44px}
+table.q td.c-num{white-space:nowrap;font-size:.86rem}
+table.q tr.row:hover td{background:var(--sec)}
+table.q .subj a{font-weight:600}.subj .meta{display:block}
+.due.late{color:var(--crimson);font-weight:600}
+.acts{display:flex;gap:.35rem;justify-content:flex-end}
+.empty{background:var(--card);border:1px dashed var(--field-edge);border-radius:.5rem;padding:2rem 1rem;text-align:center}
+.empty h3{font-size:1.05rem;margin-bottom:.3rem}.empty p{margin:.2rem 0 .8rem;color:var(--meta)}
+/* ticket page */
+.strip{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--card-edge);border-radius:.5rem;padding:.4rem .6rem;margin-bottom:.6rem;position:sticky;top:0;z-index:2}
+.strip .nm{font-weight:700;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .back{display:inline-flex;align-items:center;gap:.3rem;color:var(--brown)}
+.notice{background:var(--card);border:1px solid var(--card-edge);border-left:4px solid var(--amber);border-radius:.5rem;padding:.6rem .8rem;margin-bottom:.6rem;display:flex;gap:.6rem;align-items:flex-start;flex-wrap:wrap}
+.notice.esc{border-left-color:var(--crimson)}.notice.go{border-left-color:var(--blue)}
+.notice .t{flex:1 1 18rem;min-width:0}.notice .a{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:.75rem;align-items:start}
+.card{background:var(--card);border:1px solid var(--card-edge);border-radius:.5rem;padding:.8rem .9rem;margin-bottom:.6rem}
+.card>h3{font-size:1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.card>h3 .sp{flex:1}
+details.card>summary{list-style:none;cursor:pointer}details.card>summary::-webkit-details-marker{display:none}
+dl.sum{margin:0;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.45rem .6rem;font-size:.92rem}
+dl.sum dt{color:var(--meta);font-size:.82rem;padding-top:.15rem}dl.sum dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+.req p{margin:.3rem 0}.att{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.task{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--card-edge);align-items:start}
+.task:first-of-type{border-top:0}.task .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--field-edge);font-size:.72rem;margin-top:.1rem}
+.task.done .n{background:var(--sage);border-color:var(--sage)}
+.task .tt{font-weight:600}.task .meta{display:block}
+.prog{display:flex;gap:.25rem;margin-top:.35rem;flex-wrap:wrap}.prog span{font-size:.74rem;border:1px solid var(--field-edge);border-radius:99px;padding:0 .5rem}.prog .on{background:var(--sage);border-color:var(--sage)}
+.bar2{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--card-edge);margin-top:.4rem;padding-top:.7rem}
+.bar2 .why{flex:1 1 14rem;font-size:.84rem;color:var(--meta)}
+.thread{list-style:none;margin:0;padding:0}
+.thread li{padding:.55rem 0;border-top:1px solid var(--card-edge);display:grid;grid-template-columns:30px minmax(0,1fr);gap:.6rem}
+.thread li:first-child{border-top:0}
+.thread .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sec);border:1px solid var(--sec-edge)}
+.thread .ev{color:var(--meta)}
+.reply{margin-top:.6rem;border-top:1px solid var(--card-edge);padding-top:.6rem}
+.reply textarea{min-height:76px;resize:vertical}
+.pop{background:var(--card);border:1px solid var(--field-edge);border-radius:.6rem;padding:.8rem .9rem;max-width:460px;box-shadow:0 2px 0 rgba(42,29,20,.12)}
+.pop h3{display:flex;align-items:center;font-size:1rem;margin-bottom:.4rem}.pop h3 .sp{flex:1}
+.notes{background:var(--card);border:1px solid var(--card-edge);border-radius:.5rem;padding:.7rem .9rem;margin-top:.6rem;font-size:.9rem}.notes h3{font-size:1rem;margin-bottom:.3rem}.notes li{margin:.2rem 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}.cols>div:last-child{order:-1}}
+@media (max-width:767px){
+ .doc{padding:8px 0}.doc>h1,.doc>.lede,.cap{margin-left:.5rem;margin-right:.5rem}
+ .shell{border-left:0;border-right:0;border-radius:0}.page{padding:.5rem 3px}
+ .tb,.tags,.cnt{padding:0 .4rem}.tb .field.srch{width:100%;order:3}
+ .strip,.card,.notice,.empty{margin-left:0;margin-right:0;border-radius:.5rem}
+ .card{padding:.7rem}.notice{margin-bottom:3px}.card{margin-bottom:3px}
+ .bar .menu .lbl{display:none}
+ /* table -> cards, edge to edge, 3px apart */
+ table.q,table.q tbody{display:block;background:none;border:0}table.q thead{display:none}
+ table.q tr.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .5rem;background:var(--card);border:1px solid var(--card-edge);border-radius:.5rem;padding:.6rem .7rem;margin-bottom:3px}
+ table.q td{display:block;border:0;padding:0;height:auto;font-size:.9rem}table.q tr.row:hover td{background:none}
+ td.c-subj{grid-column:1;grid-row:1}td.c-link{grid-column:2;grid-row:1;text-align:right}
+ td.c-num{grid-column:1;grid-row:2}td.c-st{grid-column:1;grid-row:3}td.c-cat{grid-column:1;grid-row:4}
+ td.c-as{grid-column:1;grid-row:5}td.c-date{grid-column:1;grid-row:6}td.c-due{grid-column:1;grid-row:7}td.c-badge{grid-column:1;grid-row:8;margin-top:.2rem}
+ td.c-acts{grid-column:2;grid-row:2 / span 4;align-self:start}td.c-acts .acts{flex-direction:column;align-items:flex-end}
+ td.c-link .lk{display:inline-flex}
+ .pgfull{display:none}
+ dl.sum{grid-template-columns:6rem minmax(0,1fr)}.two{grid-template-columns:1fr}
+ .task{grid-template-columns:24px minmax(0,1fr)}.task .acts{grid-column:2;justify-content:flex-start}
+ .strip .btn .t{display:none}.strip{padding:.35rem .4rem}
+ .pop{max-width:none;margin:0 3px}
+}
+@media (min-width:768px){td.c-link{display:none}td.c-num:before,td.c-st:before,td.c-cat:before,td.c-as:before,td.c-date:before,td.c-due:before{content:none}}
+@media (max-width:767px){td.c-num:before{content:"Ticket # ";color:var(--meta);font-size:.8rem}td.c-st:before{content:"Status ";color:var(--meta);font-size:.8rem}td.c-cat:before{content:"Category ";color:var(--meta);font-size:.8rem}td.c-as:before{content:"Assigned ";color:var(--meta);font-size:.8rem}td.c-date:before{content:"Received ";color:var(--meta);font-size:.8rem}td.c-due:before{content:"Due ";color:var(--meta);font-size:.8rem}td.c-st{display:flex;gap:.3rem;align-items:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="diag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5M7 10h2l1-2 2 4 1-2h1"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M10 7L4 12l6 5M4 12h10a6 6 0 016 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4M8 11l-2 2a3.5 3.5 0 005 5l2-2M16 13l2-2a3.5 3.5 0 00-5-5l-2 2"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><path d="M19 11l-7 7a4 4 0 01-6-6l8-8a3 3 0 014 4l-8 8a1.5 1.5 0 01-2-2l7-7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/></symbol>
+<symbol id="hex" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></symbol>
+<symbol id="dia" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z"/></symbol>
+<symbol id="sq" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+<symbol id="ci" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+</defs></svg>
+
+<div class="doc">
+<h1>Support queue and ticket page: mockup (step 4)</h1>
+<p class="lede">Static mockup for Jason's review, Design stage only. Two pages, each at 1280 and 390 (resize the window, or see the screenshots). Proposed home: module 8 Back-Office, section Support: <code>/admin/backoffice/support</code> (queue) and <code>/admin/backoffice/support/&lt;id&gt;</code> (ticket). Times are shown in the viewer's zone, labelled (here MST), every one a <code>data-tv-time</code> element. Sample tickets are invented.</p>
+
+<!-- ================= A. QUEUE ================= -->
+<div class="cap">A. Queue list · <code>/admin/backoffice/support</code> · sorted Critical first, then highest tier first (0184 §1)</div>
+<div class="shell" id="queue">
+ <div class="bar"><b>Traversence</b><span class="sp"></span><button class="menu" type="button"><span class="lbl">Back-Office</span> <svg class="i"><use href="#down"/></svg></button><button class="menu" type="button" aria-current="page"><span class="lbl">Support</span> <svg class="i"><use href="#down"/></svg></button></div>
+ <div class="page">
+  <div class="tb">
+   <h2>Support queue</h2>
+   <input class="field srch" type="search" placeholder="Filter this list" aria-label="Filter this list" data-spell-off>
+   <button class="btn alt" type="button" aria-haspopup="true"><svg class="i"><use href="#filter"/></svg>Open · All (14) <svg class="i"><use href="#down"/></svg></button>
+   <a class="btn" href="#"><svg class="i"><use href="#plus"/></svg>New ticket</a>
+  </div>
+  <div class="tags"><span class="tag x">Status: open <button class="ic" style="width:20px;height:20px;border:0;background:none" title="Remove filter: Status open" aria-label="Remove filter Status open"><svg class="i" style="width:12px;height:12px"><use href="#x"/></svg></button></span><span class="meta" style="align-self:center">The filter button holds Status, Category, Channel, Area, Assigned, Priority and saved views; each tick applies at once.</span></div>
+  <table class="q">
+   <thead><tr><th>Ticket #</th><th>Subject</th><th>Category</th><th>Assigned</th><th>Status</th><th>Date</th><th>Due</th><th>Badge ▼</th><th class="r"><span class="vh">Actions</span></th></tr></thead>
+   <tbody>
+    <tr class="row"><td class="c-num">TRV-20261218-00031</td><td class="c-subj subj"><a href="#t-esc">Order paid but still shows Unpaid</a><span class="meta">Business · Market 360° › Orders</span></td><td class="c-link"><a class="btn alt lk" href="#t-esc">Open</a></td><td class="c-cat">Issue</td><td class="c-as">Commerce executive</td>
+     <td class="c-st"><span class="st esc"><svg class="i"><use href="#up"/></svg>Escalated</span></td><td class="c-date"><time datetime="2026-12-18T21:41:00Z" data-tv-time>Dec 18, 2:41 PM MST</time></td><td class="c-due late"><time datetime="2026-12-18T22:11:00Z" data-tv-time>Dec 18, 3:11 PM MST</time> · 39 min over</td>
+     <td class="c-badge"><span class="badge b-critical"><svg viewBox="0 0 24 24"><use href="#hex"/><text x="12" y="15.5">IV</text></svg>Critical IV</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Run diagnostic" aria-label="Run diagnostic"><svg class="i"><use href="#diag"/></svg></button><button class="ic" title="More: Escalate, Respond, Copy ticket link" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261218-00029</td><td class="c-subj subj"><a href="#t-res">Event page map shows the wrong town</a><span class="meta">Staff · Let's Explore 360° › Events</span></td><td class="c-link"><a class="btn alt lk" href="#t-res">Open</a></td><td class="c-cat">Correction</td><td class="c-as">Events agent</td>
+     <td class="c-st"><span class="st go"><svg class="i"><use href="#clock"/></svg>Resolving</span></td><td class="c-date"><time datetime="2026-12-18T20:05:00Z" data-tv-time>Dec 18, 1:05 PM MST</time></td><td class="c-due"><time datetime="2026-12-18T22:05:00Z" data-tv-time>Dec 18, 3:05 PM MST</time> · 12 min left</td>
+     <td class="c-badge"><span class="badge b-urgent"><svg viewBox="0 0 24 24"><use href="#dia"/><text x="12" y="15.5">II</text></svg>Urgent II</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Run diagnostic" aria-label="Run diagnostic"><svg class="i"><use href="#diag"/></svg></button><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261218-00030</td><td class="c-subj subj"><a href="#t-pend">Where do I change my listing's opening hours?</a><span class="meta">Customer · Get Local 360° › Listings</span></td><td class="c-link"><a class="btn alt lk" href="#t-pend">Open</a></td><td class="c-cat">Question</td><td class="c-as">Support agent</td>
+     <td class="c-st"><span class="st pend"><svg class="i"><use href="#clock"/></svg>Pending · Requester reply</span></td><td class="c-date"><time datetime="2026-12-17T23:10:00Z" data-tv-time>Dec 17, 4:10 PM MST</time></td><td class="c-due"><time datetime="2026-12-19T23:10:00Z" data-tv-time>Dec 19, 4:10 PM MST</time> · reminder</td>
+     <td class="c-badge"><span class="badge b-urgent"><svg viewBox="0 0 24 24"><use href="#dia"/><text x="12" y="15.5">II</text></svg>Urgent II</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Send the reminder now" aria-label="Send the reminder now"><svg class="i"><use href="#reply"/></svg></button><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261218-00028</td><td class="c-subj subj"><a href="#">Add a reason list to refunds</a><span class="meta">Founder · Back-Office › Orders · started expedited</span></td><td class="c-link"><a class="btn alt lk" href="#">Open</a></td><td class="c-cat">Request</td><td class="c-as">Jason</td>
+     <td class="c-st"><span class="st go"><svg class="i"><use href="#clock"/></svg>Evaluating</span></td><td class="c-date"><time datetime="2026-12-18T19:20:00Z" data-tv-time>Dec 18, 12:20 PM MST</time></td><td class="c-due"><time datetime="2026-12-19T00:20:00Z" data-tv-time>Dec 18, 5:20 PM MST</time> · 1 h 30 left</td>
+     <td class="c-badge"><span class="badge b-due"><svg viewBox="0 0 24 24"><use href="#sq"/><text x="12" y="15.5">V</text></svg>Due V</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Run diagnostic" aria-label="Run diagnostic"><svg class="i"><use href="#diag"/></svg></button><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261218-00027</td><td class="c-subj subj"><a href="#">Payout total is one order short</a><span class="meta">Business · Market 360° › Payouts</span></td><td class="c-link"><a class="btn alt lk" href="#">Open</a></td><td class="c-cat">Billing</td><td class="c-as">Payouts agent</td>
+     <td class="c-st"><span class="st pend"><svg class="i"><use href="#clock"/></svg>Pending · Other ticket</span></td><td class="c-date"><time datetime="2026-12-18T18:00:00Z" data-tv-time>Dec 18, 11:00 AM MST</time></td><td class="c-due"><time datetime="2026-12-19T18:00:00Z" data-tv-time>Dec 19, 11:00 AM MST</time></td>
+     <td class="c-badge"><span class="badge b-due"><svg viewBox="0 0 24 24"><use href="#sq"/><text x="12" y="15.5">III</text></svg>Due III</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Open the ticket it waits on: TRV-20261218-00031" aria-label="Open TRV-20261218-00031"><svg class="i"><use href="#link"/></svg></button><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261218-00025</td><td class="c-subj subj"><a href="#">Crawler source went quiet</a><span class="meta">System · Insights &amp; Research › Sources</span></td><td class="c-link"><a class="btn alt lk" href="#">Open</a></td><td class="c-cat">Alert</td><td class="c-as">Sources agent</td>
+     <td class="c-st"><span class="st go"><svg class="i"><use href="#check"/></svg>Verifying</span></td><td class="c-date"><time datetime="2026-12-18T16:30:00Z" data-tv-time>Dec 18, 9:30 AM MST</time></td><td class="c-due"><time datetime="2026-12-19T16:30:00Z" data-tv-time>Dec 19, 9:30 AM MST</time></td>
+     <td class="c-badge"><span class="badge b-routine"><svg viewBox="0 0 24 24"><use href="#ci"/><text x="12" y="15.5">II</text></svg>Routine II</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Run diagnostic" aria-label="Run diagnostic"><svg class="i"><use href="#diag"/></svg></button><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261218-00026</td><td class="c-subj subj"><a href="#">Update the FAQ for group charters</a><span class="meta">Agent · Back-Office › FAQ</span></td><td class="c-link"><a class="btn alt lk" href="#">Open</a></td><td class="c-cat">Request</td><td class="c-as"><span class="meta">Unassigned</span></td>
+     <td class="c-st"><span class="st"><svg class="i"><use href="#plus"/></svg>Incoming</span></td><td class="c-date"><time datetime="2026-12-18T22:30:00Z" data-tv-time>Dec 18, 3:30 PM MST</time></td><td class="c-due"><time datetime="2026-12-19T22:30:00Z" data-tv-time>Dec 19, 3:30 PM MST</time></td>
+     <td class="c-badge"><span class="badge b-routine"><svg viewBox="0 0 24 24"><use href="#ci"/><text x="12" y="15.5">I</text></svg>Routine I</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="Run diagnostic" aria-label="Run diagnostic"><svg class="i"><use href="#diag"/></svg></button><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+    <tr class="row"><td class="c-num">TRV-20261216-00019</td><td class="c-subj subj"><a href="#">Password reset email arrived late</a><span class="meta">Customer · Account</span></td><td class="c-link"><a class="btn alt lk" href="#">Open</a></td><td class="c-cat">Account</td><td class="c-as">Accounts agent</td>
+     <td class="c-st"><span class="st ok"><svg class="i"><use href="#check"/></svg>Resolved</span></td><td class="c-date"><time datetime="2026-12-16T17:00:00Z" data-tv-time>Dec 16, 10:00 AM MST</time></td><td class="c-due"><span class="meta">Closes <time datetime="2026-12-19T17:00:00Z" data-tv-time>Dec 19, 10:00 AM MST</time> unless "not fixed"</span></td>
+     <td class="c-badge"><span class="badge b-routine"><svg viewBox="0 0 24 24"><use href="#ci"/><text x="12" y="15.5">I</text></svg>Routine I</span></td>
+     <td class="c-acts"><div class="acts"><button class="ic" title="More actions" aria-label="More actions"><svg class="i"><use href="#more"/></svg></button></div></td></tr>
+   </tbody>
+  </table>
+  <div class="cnt"><span>1–8 of 14 open · Show <b>25 ▾</b></span><span class="pg pgfull"><span>«</span><span>‹</span><span class="cur">1</span><span>2</span><span>›</span><span>»</span></span><span class="pg" style="display:none"></span></div>
+ </div>
+</div>
+<p class="meta" style="margin:.4rem .5rem">Phone: each row is a card, name as link top left, Open top right, 30px round icon actions down the right edge, 3px between cards (R17; 0058 §11). Columns are the order in Jason's wireframe; the row's other actions (Escalate, Respond, Copy link) sit in ⋯ with words. A greyed ⋯ item says why.</p>
+
+<!-- ================= B. EMPTY ================= -->
+<div class="cap">B. Empty queue (table-standard §11)</div>
+<div class="shell"><div class="bar"><b>Traversence</b><span class="sp"></span><button class="menu" type="button"><span class="lbl">Back-Office</span> <svg class="i"><use href="#down"/></svg></button><button class="menu" type="button"><span class="lbl">Support</span> <svg class="i"><use href="#down"/></svg></button></div>
+ <div class="page"><div class="tb"><h2>Support queue</h2><button class="btn alt" type="button"><svg class="i"><use href="#filter"/></svg>Open · All (0) <svg class="i"><use href="#down"/></svg></button><a class="btn" href="#"><svg class="i"><use href="#plus"/></svg>New ticket</a></div>
+  <div class="empty"><h3>Nothing here yet</h3><p>No open tickets. New requests arrive from the Founder, Staff, Customer, Business, Audit, System and Agent channels the moment they are sent.</p><a class="btn alt" href="#">Show Resolved and Closed tickets</a></div></div></div>
+
+<!-- ================= C. PENDING ================= -->
+<div class="cap">C. Ticket page · Pending · Requester reply · <code>/admin/backoffice/support/TRV-20261218-00030</code></div>
+<div class="shell" id="t-pend"><div class="bar"><b>Traversence</b><span class="sp"></span><button class="menu" type="button"><span class="lbl">Back-Office</span> <svg class="i"><use href="#down"/></svg></button><button class="menu" type="button"><span class="lbl">Support</span> <svg class="i"><use href="#down"/></svg></button></div>
+ <div class="page">
+  <div class="strip"><a class="back" href="#queue"><svg class="i"><use href="#back"/></svg><span>Back</span></a><span class="nm">TRV-20261218-00030</span>
+   <button class="btn" type="button" disabled title="Nothing to save yet"><svg class="i"><use href="#save"/></svg><span class="t">Close</span></button><button class="ic" title="More commands" aria-label="More commands"><svg class="i"><use href="#down"/></svg></button><button class="ic" title="Shortcuts" aria-label="Shortcuts"><svg class="i"><use href="#menu"/></svg></button></div>
+  <div class="notice"><div class="t"><b>Pending · Requester reply.</b> Asked for the listing's name on <time datetime="2026-12-17T23:10:00Z" data-tv-time>Dec 17, 4:10 PM MST</time>. Reminder at 2 days (<time datetime="2026-12-19T23:10:00Z" data-tv-time>Dec 19, 4:10 PM MST</time>), closed with a note at 7 days (<time datetime="2026-12-24T23:10:00Z" data-tv-time>Dec 24, 4:10 PM MST</time>). It resumes by itself when they reply.</div>
+   <div class="a"><button class="btn" type="button">Send reminder now</button><button class="ic" title="Edit what was asked" aria-label="Edit what was asked"><svg class="i"><use href="#edit"/></svg></button><button class="ic" title="More: Change sub-class, Copy link" aria-label="More"><svg class="i"><use href="#more"/></svg></button></div></div>
+  <div class="cols"><div>
+   <div class="card req" id="p-req"><h3>Request</h3><p class="meta">Received <time datetime="2026-12-17T23:02:00Z" data-tv-time>Dec 17, 4:02 PM MST</time> · Customer channel · from a signed-in member (sample: "Member 4821")</p>
+    <p>"I can't find where to change my business's opening hours. The page I'm on only shows the address."</p><p class="meta">URL: <a href="#">/listing/edit.php?l=…</a></p>
+    <div class="att"><span class="tag"><svg class="i" style="width:14px;height:14px"><use href="#clip"/></svg>screenshot-1.png</span></div></div>
+   <div class="card" id="p-tasks"><h3>Resolution tasks <span class="tag">1 of 3 complete</span></h3>
+    <div class="task done"><span class="n"><svg class="i" style="width:12px;height:12px"><use href="#check"/></svg></span><div><div class="tt">Confirm which listing and page</div><span class="meta">Support agent · Done <time datetime="2026-12-17T23:09:00Z" data-tv-time>Dec 17, 4:09 PM MST</time></span></div><span class="st ok"><svg class="i"><use href="#check"/></svg>Done</span></div>
+    <div class="task"><span class="n">2</span><div><div class="tt">Ask the member for the listing's name</div><span class="meta">Support agent · waiting on the member</span></div><span class="st pend"><svg class="i"><use href="#clock"/></svg>Waiting</span></div>
+    <div class="task"><span class="n">3</span><div><div class="tt">Reply with the steps to change opening hours</div><span class="meta">Support agent · starts when task 2 is done</span></div><span class="st">Not started</span></div>
+    <div class="bar2"><button class="btn" type="button" disabled aria-disabled="true" title="2 tasks are not complete">Mark Done</button><span class="why">Mark Done is greyed: 2 of 3 tasks are not complete (2 Waiting, 3 Not started). It starts Verifying.</span></div></div>
+   <div class="card" id="p-thread"><h3>Activity and response</h3>
+    <ul class="thread">
+     <li><span class="dot"><svg class="i"><use href="#reply"/></svg></span><div><b>Reply sent to the member</b> · Support agent <span class="meta"><time datetime="2026-12-17T23:10:00Z" data-tv-time>Dec 17, 4:10 PM MST</time></span><div>"Thanks. Which listing is this for? I can then point you to the right page." <span class="meta">Delivered by the site's email and the member's account inbox.</span></div></div></li>
+     <li><span class="dot"><svg class="i"><use href="#clock"/></svg></span><div class="ev"><b>Status: Resolving → Pending · Requester reply</b> · code · <time datetime="2026-12-17T23:10:00Z" data-tv-time>Dec 17, 4:10 PM MST</time> · reason: waiting on the listing's name</div></li>
+     <li><span class="dot"><svg class="i"><use href="#clock"/></svg></span><div class="ev"><b>Status: Diagnosing → Evaluating → Resolving</b> · Support agent · <time datetime="2026-12-17T23:09:00Z" data-tv-time>Dec 17, 4:09 PM MST</time> · cause found: the page was the address editor</div></li>
+     <li><span class="dot"><svg class="i"><use href="#plus"/></svg></span><div class="ev"><b>Received</b> · Customer channel · Category Question, Area Get Local 360° › Listings · badge Urgent II · <time datetime="2026-12-17T23:02:00Z" data-tv-time>Dec 17, 4:02 PM MST</time></div></li>
+    </ul>
+    <div class="reply"><label for="p-r">Reply to the member</label><textarea id="p-r" class="field" data-spell placeholder="Write a reply. It is sent by the site's email and goes to their account inbox."></textarea>
+     <div class="bar2" style="border:0;padding-top:.5rem;margin:0"><button class="btn" type="button"><svg class="i"><use href="#reply"/></svg>Respond to the member</button><span class="why">A reply counts only once delivered; a bounce escalates the ticket (0184 §5).</span></div></div></div>
+  </div>
+  <div>
+   <div class="card" id="p-sum"><h3>Ticket <span class="sp"></span><span class="badge b-urgent"><svg viewBox="0 0 24 24"><use href="#dia"/><text x="12" y="15.5">II</text></svg>Urgent II</span></h3>
+    <dl class="sum"><dt>Ticket #</dt><dd>TRV-20261218-00030</dd><dt>Sent by</dt><dd>Member 4821</dd><dt>Channel</dt><dd>Customer</dd><dt>Category</dt><dd>Question</dd><dt>Area</dt><dd>Get Local 360° › Listings</dd><dt>Assigned</dt><dd>Support agent</dd><dt>Date</dt><dd><time datetime="2026-12-17T23:02:00Z" data-tv-time>Dec 17, 4:02 PM MST</time></dd><dt>Due</dt><dd><time datetime="2026-12-18T00:02:00Z" data-tv-time>Dec 17, 5:02 PM MST</time> · paused while Pending</dd></dl>
+    <div class="two"><div><label for="p-st">Status</label><select id="p-st" class="field"><option>Pending · Requester reply</option><option>Resolving (they replied)</option><option disabled>Verifying: 2 tasks not complete</option><option>Closed (with reason)</option></select></div><div><label for="p-pr">Priority</label><select id="p-pr" class="field"><option>Urgent</option><option>Critical</option><option>Due</option><option>Routine</option></select></div></div>
+    <div class="bar2" style="border:0;margin:0;padding-top:.6rem"><button class="btn alt" type="button"><svg class="i"><use href="#diag"/></svg>Diagnostic</button><button class="btn alt" type="button"><svg class="i"><use href="#up"/></svg>Escalate</button></div></div>
+  </div></div>
+ </div></div>
+<div class="notes"><h3>Notes on C (flagged for Jason)</h3><ul>
+ <li><b>Status dropdown.</b> Your wireframe has one; 0184 §2 says only code moves status. Shown as: lists only the legal next statuses from that status, an illegal one greyed with its reason, every choice writes a thread line (time, who, reason). Suggest a change to 0184 §2 if you want it this way; otherwise remove it and keep the notice line.</li>
+ <li><b>Buttons.</b> Diagnostic and Escalate sit in the Ticket panel, Respond in the thread, Mark Done under the tasks (section buttons name the section, R15). Save (with a count of edits) or Close is in the command strip.</li>
+</ul></div>
+
+<!-- ================= D. ESCALATED ================= -->
+<div class="cap">D. Ticket page · Escalated · <code>/admin/backoffice/support/TRV-20261218-00031</code></div>
+<div class="shell" id="t-esc"><div class="bar"><b>Traversence</b><span class="sp"></span><button class="menu" type="button"><span class="lbl">Back-Office</span> <svg class="i"><use href="#down"/></svg></button><button class="menu" type="button"><span class="lbl">Support</span> <svg class="i"><use href="#down"/></svg></button></div>
+ <div class="page">
+  <div class="strip"><a class="back" href="#queue"><svg class="i"><use href="#back"/></svg><span>Back</span></a><span class="nm">TRV-20261218-00031</span>
+   <button class="btn" type="button"><svg class="i"><use href="#save"/></svg><span class="t">Save (1)</span></button><button class="ic" title="More commands" aria-label="More commands"><svg class="i"><use href="#down"/></svg></button><button class="ic" title="Shortcuts" aria-label="Shortcuts"><svg class="i"><use href="#menu"/></svg></button></div>
+  <div class="notice esc"><div class="t"><b>Escalated to Tier IV (Commerce executive).</b> Badge raised Critical III → Critical IV at <time datetime="2026-12-18T21:56:00Z" data-tv-time>Dec 18, 2:56 PM MST</time>. Time allowed 30 min; it is 39 min over, so it goes up another tier (Tier V is Jason) at the next check.</div>
+   <div class="a"><button class="btn" type="button">Open the escalation note</button><button class="ic" title="Edit the reason" aria-label="Edit the reason"><svg class="i"><use href="#edit"/></svg></button><button class="ic" title="More" aria-label="More"><svg class="i"><use href="#more"/></svg></button></div></div>
+  <div class="cols"><div>
+   <div class="card req"><h3>Request</h3><p class="meta">Received <time datetime="2026-12-18T21:41:00Z" data-tv-time>Dec 18, 2:41 PM MST</time> · Business channel · from a business owner (sample: "Business 207")</p>
+    <p>"A customer paid for order 1183 at 2:30 but my orders list still says Unpaid. Two other orders did the same."</p><p class="meta">URL: <a href="#">/admin/market/orders</a></p><div class="att"><span class="tag"><svg class="i" style="width:14px;height:14px"><use href="#clip"/></svg>orders-list.png</span></div></div>
+   <div class="card"><h3>Resolution tasks <span class="tag">1 of 4 complete</span></h3>
+    <div class="task done"><span class="n"><svg class="i" style="width:12px;height:12px"><use href="#check"/></svg></span><div><div class="tt">Diagnose: payment webhook reaches the site</div><span class="meta">Orders agent · Done</span></div><span class="st ok"><svg class="i"><use href="#check"/></svg>Done</span></div>
+    <div class="task"><span class="n">2</span><div><div class="tt">Get a decision: correct the three orders by hand now?</div><span class="meta">Commerce executive (Tier IV)</span></div><span class="st esc"><svg class="i"><use href="#up"/></svg>Escalated</span></div>
+    <div class="task"><span class="n">3</span><div><div class="tt">Claim files: <code>Orders::markPaid</code> (reserved)</div><span class="meta">Orders agent · reserved at plan approval; locks at Build start</span><div class="acts" style="justify-content:flex-start;margin-top:.3rem"><button class="ic" title="Release part" aria-label="Release part"><svg class="i"><use href="#x"/></svg></button><button class="ic" title="Lock to reserve (greyed: nothing is building)" aria-label="Lock" disabled><svg class="i"><use href="#lock"/></svg></button></div></div><span class="st">Not started</span></div>
+    <div class="task"><span class="n">4</span><div><div class="tt">Build a change: match payment events to orders</div><span class="meta">Release progress shows here, not as the ticket's status</span><div class="prog"><span>Plan</span><span>Design</span><span>Build</span><span>Package</span><span>Release</span><span>Verifying</span></div></div><span class="st">Not started</span></div>
+    <div class="bar2"><button class="btn" type="button" disabled aria-disabled="true" title="3 tasks are not complete">Mark Done</button><span class="why">Greyed: 3 of 4 tasks are not complete. Mark Done starts Verifying.</span></div></div>
+   <div class="card"><h3>Activity and response</h3><ul class="thread">
+    <li><span class="dot"><svg class="i"><use href="#up"/></svg></span><div class="ev"><b>Escalated III → IV</b> · Orders lead · <time datetime="2026-12-18T21:56:00Z" data-tv-time>Dec 18, 2:56 PM MST</time> · path: decision tree, money affected, needs executive ruling</div></li>
+    <li><span class="dot"><svg class="i"><use href="#clock"/></svg></span><div class="ev"><b>Status: Resolving → Escalated</b> · code · <time datetime="2026-12-18T21:56:00Z" data-tv-time>Dec 18, 2:56 PM MST</time></div></li>
+    <li><span class="dot"><svg class="i"><use href="#diag"/></svg></span><div><b>Diagnostic run: Go</b> · Orders agent · <time datetime="2026-12-18T21:50:00Z" data-tv-time>Dec 18, 2:50 PM MST</time><div class="meta">Evidence: webhook log shows 3 payment events received, 0 matched an order.</div></div></li>
+    </ul><div class="reply"><label for="d-r">Reply to the business</label><textarea id="d-r" class="field" data-spell placeholder="Write a reply."></textarea><div class="bar2" style="border:0;padding-top:.5rem;margin:0"><button class="btn" type="button"><svg class="i"><use href="#reply"/></svg>Respond to the business</button></div></div></div>
+  </div><div>
+   <div class="card"><h3>Ticket <span class="sp"></span><span class="badge b-critical"><svg viewBox="0 0 24 24"><use href="#hex"/><text x="12" y="15.5">IV</text></svg>Critical IV</span></h3>
+    <dl class="sum"><dt>Ticket #</dt><dd>TRV-20261218-00031</dd><dt>Sent by</dt><dd>Business 207</dd><dt>Channel</dt><dd>Business</dd><dt>Category</dt><dd>Issue</dd><dt>Area</dt><dd>Market 360° › Orders</dd><dt>Assigned</dt><dd>Commerce executive</dd><dt>Date</dt><dd><time datetime="2026-12-18T21:41:00Z" data-tv-time>Dec 18, 2:41 PM MST</time></dd><dt>Due</dt><dd class="due late"><time datetime="2026-12-18T22:11:00Z" data-tv-time>Dec 18, 3:11 PM MST</time> · 39 min over</dd></dl>
+    <div class="two"><div><label for="d-st">Status</label><select id="d-st" class="field"><option>Escalated</option><option>Resolving (higher tier acted)</option></select></div><div><label for="d-pr">Priority</label><select id="d-pr" class="field"><option>Critical</option><option>Urgent</option><option>Due</option><option>Routine</option></select></div></div>
+    <div class="bar2" style="border:0;margin:0;padding-top:.6rem"><button class="btn alt" type="button"><svg class="i"><use href="#diag"/></svg>Diagnostic</button><button class="btn alt" type="button"><svg class="i"><use href="#up"/></svg>Escalate</button></div></div>
+  </div></div>
+ </div></div>
+
+<!-- ================= E. RESOLVING / MARK DONE ================= -->
+<div class="cap">E. Ticket page · Resolving, Mark Done greyed, then enabled · <code>/admin/backoffice/support/TRV-20261218-00029</code></div>
+<div class="shell" id="t-res"><div class="bar"><b>Traversence</b><span class="sp"></span><button class="menu" type="button"><span class="lbl">Back-Office</span> <svg class="i"><use href="#down"/></svg></button><button class="menu" type="button"><span class="lbl">Support</span> <svg class="i"><use href="#down"/></svg></button></div>
+ <div class="page">
+  <div class="strip"><a class="back" href="#queue"><svg class="i"><use href="#back"/></svg><span>Back</span></a><span class="nm">TRV-20261218-00029</span>
+   <button class="btn" type="button" disabled><svg class="i"><use href="#save"/></svg><span class="t">Close</span></button><button class="ic" title="More commands" aria-label="More commands"><svg class="i"><use href="#down"/></svg></button><button class="ic" title="Shortcuts" aria-label="Shortcuts"><svg class="i"><use href="#menu"/></svg></button></div>
+  <div class="notice go"><div class="t"><b>Resolving.</b> 2 of 4 tasks complete. Time allowed 2 h; 12 min left (due <time datetime="2026-12-18T22:05:00Z" data-tv-time>Dec 18, 3:05 PM MST</time>). Next: finish the correction task.</div><div class="a"><button class="btn" type="button">Run diagnostic</button><button class="ic" title="Edit tasks" aria-label="Edit tasks"><svg class="i"><use href="#edit"/></svg></button><button class="ic" title="More" aria-label="More"><svg class="i"><use href="#more"/></svg></button></div></div>
+  <div class="card"><h3>Resolution tasks <span class="tag">2 of 4 complete</span></h3>
+   <div class="task done"><span class="n"><svg class="i" style="width:12px;height:12px"><use href="#check"/></svg></span><div><div class="tt">Correct the event's town in the data</div><span class="meta">Events agent · data backed up first, with Undo</span></div><span class="acts"><button class="ic" title="Undo this correction" aria-label="Undo this correction"><svg class="i"><use href="#back"/></svg></button></span></div>
+   <div class="task done"><span class="n"><svg class="i" style="width:12px;height:12px"><use href="#check"/></svg></span><div><div class="tt">Check the map pin matches the town</div><span class="meta">Events agent · Done</span></div><span class="st ok"><svg class="i"><use href="#check"/></svg>Done</span></div>
+   <div class="task"><span class="n">3</span><div><div class="tt">Tell the organiser the page is fixed</div><span class="meta">Events agent · reply goes once the check below passes</span></div><span class="st go">Working</span></div>
+   <div class="task"><span class="n">4</span><div><div class="tt">Confirm the page at 1280 and 390 as Staff</div><span class="meta">Verifier · /events/…, element: map town label, expected "Libby"</span></div><span class="st">Not started</span></div>
+   <div class="bar2"><button class="btn" type="button" disabled aria-disabled="true" title="2 tasks are not complete">Mark Done</button><span class="why">Greyed: 2 tasks are not complete (3 Working, 4 Not started).</span></div></div>
+  <div class="cap" style="margin-left:0">Same card when every task is complete</div>
+  <div class="card"><h3>Resolution tasks <span class="tag">4 of 4 complete</span></h3><div class="bar2" style="border:0;margin:0;padding:0"><button class="btn" type="button">Mark Done</button><span class="why">Starts Verifying: each Done-when item is checked and recorded as Go or No-go with evidence.</span></div></div>
+  <div class="cap" style="margin-left:0">Escalate opens this panel, never a browser dialog (TvAsk; closes with ×, Esc or a click outside)</div>
+  <div class="pop" role="dialog" aria-labelledby="esc-h"><h3 id="esc-h">Escalate this ticket <span class="sp"></span><button class="ic" title="Close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></h3>
+   <p class="meta" style="margin:0 0 .5rem">Raises Urgent II to Urgent III. The thread records the reason and the decision-tree path.</p><label for="esc-r">Reason (required)</label><textarea id="esc-r" class="field" data-spell rows="3"></textarea>
+   <div class="bar2" style="border:0;padding-top:.6rem;margin:0"><button class="btn" type="button" disabled title="Give a reason first">Escalate to Tier III</button><button class="btn alt" type="button">Cancel</button></div></div>
+ </div></div>
+</div>
+</body></html>
