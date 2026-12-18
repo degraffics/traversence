@@ -1,79 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50238367790, group 000)",
-   "id": 1070,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50238367790: already \u00b7 file:line sync-app/lib/TaskCall.php:1680 \u00b7 already done: on the live mirror (Sync 2026-12-18 06:05 UTC), `TaskCall::machinery()` at `sync-app/lib/TaskCall.php:1680` types send.py's \"another session's zip, not live yet\" block as `apply-send-blocked`. I ran it on the exact refusal text from the e2e fixture (`tools/batch-tests/e2e_chain_test.p\u2026 \u00b7 cost $0.39 (the builder's call, for the group #1070). https://github.com/degraffics/traversence/actions/runs/50238367790",
-    "role": "Builder"
-   },
-   "n": 19579,
-   "at": "2026-12-18T06:20:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50238367790)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50238367790 group 000 (#1070): already (#1070 already) \u00b7 already done: on the live mirror (Sync 2026-12-18 06:05 UTC), `TaskCall::machinery()` at `sync-app/lib/TaskCall.php:1680` types send.py's \"another session's zip, not live yet\" block as `apply-send-blocked`. I ran it on the exact refusal text from the e2e fixture (`tools/batch-tests/e2e_chain_test.p\u2026; cost $0.39",
-    "role": "Project Manager"
-   },
-   "n": 19580,
-   "at": "2026-12-18T06:20:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50238367790)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50238367790 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50238367790",
-    "role": ""
-   },
-   "n": 19581,
-   "at": "2026-12-18T06:21:19Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50239331940)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50239331940 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19582,
-   "at": "2026-12-18T06:22:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50239331940, plan 000)",
-   "id": 12,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50239331940 plans its scope and Done when (with #12); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19583,
-   "at": "2026-12-18T06:23:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50239331940)",
-   "id": 1114,
-   "stage": "building",
-   "n": 19584,
-   "at": "2026-12-18T06:24:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50239331940)",
-   "id": 1114,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50239331940 delivers it now, group \"process-checks\", P3, team: builder, verifier; with #1114. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19585,
-   "at": "2026-12-18T06:24:37Z"
-  },
-  {
    "session": "PM task call (1070-261218062045)",
    "id": 1070,
    "record": {
@@ -6477,7 +6404,18 @@
    },
    "n": 20190,
    "at": "2026-12-18T12:20:26Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50294609161)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50294609161 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20191,
+   "at": "2026-12-18T12:24:49Z"
   }
  ],
- "last_n": 20185
+ "last_n": 20191
 }
