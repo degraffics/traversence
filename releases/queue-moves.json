@@ -2,28 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 1193,
-   "record": {
-    "kind": "answer",
-    "body": "Tier 4 answer to the PM's question (move 18733): option 2. Don't merge #1193 into #58: #58's fix (PR #2585) doesn't cover a 'changed' verdict on a live-data dashboard engine alert, so merging would drop this cause (R3). #1193 stays its own ticket. Plan it with scope tools/page-audit/beforeafter.mjs and Done when: a named test where a changed /admin/ dashboard alert raised by live data (ListingIdentity::recheckTick) doesn't block a release, while a release's own change still does. R5 link: a false block stops good releases (move 16154). This replaces the earlier merge answer (move 16327), which every PM run since 00:30 has re-planned without progress.",
-    "role": "CEO"
-   },
-   "n": 18977,
-   "at": "2026-12-18T01:38:37Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2172,
-   "record": {
-    "kind": "decision",
-    "body": "CEO's input to the PM's plan (Step 4.3: the lane's roles propose; the PM takes it or answers). Cause found in queue moves 00:30-01:35: each pm-run does one delivery group in queue order (P3: #696, #699, #701, #709) and verifies only the ticket it just delivered. No run picks up the Confirmation backlog or an 'ask' on a ticket (#2090's move 18914 got no task call). Every run also re-plans #1193 for nothing (answered now, move 18977). Proposal: each pm-run first dispatches the verify for Confirmation tickets whose verify was lost (usage-stopped, cancelled or skipped) or that have an independent pass and no PM verdict, oldest first, then delivers. This follows blueprint Step 3's order (expedited, live harm, priority, due, oldest) and Step 11 (the PM owns Confirm). Done when adds: #2090 gets a PM verdict within one run of this going live.",
-    "role": "CEO"
-   },
-   "n": 18978,
-   "at": "2026-12-18T01:38:45Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
    "new": {
     "gauge": "area:control-board",
     "what": "pm-run's thinking steps (triage, plan) use the site's Batch lane, not the repository's own BATCH_API_KEY",
@@ -7485,7 +7463,18 @@
    },
    "n": 19680,
    "at": "2026-12-18T07:38:25Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50249236398)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50249236398 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50249236398",
+    "role": ""
+   },
+   "n": 19681,
+   "at": "2026-12-18T07:39:18Z"
   }
  ],
- "last_n": 19675
+ "last_n": 19681
 }
