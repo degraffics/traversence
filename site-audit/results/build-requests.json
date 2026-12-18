@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:18:27.976Z",
+ "at": "2026-12-18T04:24:43.237Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6099,7 +6099,7 @@
    "tier": 3,
    "build_brief": "Add goal measure and due date to the queue. app/migrations/2026-12-11_goal_fields.sql (new, guarded via information_schema, safe twice): control_gauge_tasks.due_on DATE NULL and goal_measure VARCHAR(400) NULL. app/lib/GaugeTasks.php::edit,gate,goalGaps: edit accepts goal_measure beside due_on; new goalGaps($pdo) lists open tickets with no parent goal or no decision (adrs or none), and goal parents missing owner/measure/due/decision. app/lib/ControlGauges.php::queueGauge: reads goalGaps for the area:goals gauge (zero missing = pass). app/admin/control-console.php::tv_cb_wq_sections,tv_cb_wq_trow: goal parents show owner, measure, due and decision lines; each open ticket shows its goal and decision or No decision applies. Test the apply session adds: tools test for goalGaps (ticket without goal/decision counted; goal with all four not counted) plus a migration-twice check. Follow-up: seeding owners/measures/dates on the existing goal parents is data work via queue.py, not this release.",
    "done_when": "On the live Work queue every goal is a parent task showing owner, measure, due date and decision; every open ticket shows a goal and a decision (or 'No decision applies'); the area:goals gauge reports zero open tickets missing either.",
-   "session": "PM task call (750-261218041437)",
+   "session": "PM task call (750-261218041853)",
    "returned": "",
    "help": [
     "Help request: task call 750-261211023006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6374,41 +6374,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Waiting on its verify",
-   "late": false
-  },
-  {
-   "id": 772,
-   "at_utc": "2026-12-10T08:30:05Z",
-   "gauge": "area:gate-security",
-   "build": "",
-   "item": "Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "what": "Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "was": "task",
-   "why": "Stalled 6 days at Planning; it needs a goal, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
-   "source": "the Project Manager (stall of task #224)",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "api/search.php (the ?removed= block, lines 66-71): the staff id is passed to SuggestionFlags::remove only when the request is a POST and its X-CSRF-Token matches the session's csrf_token (hash_equals, as Response::requireCsrf; not called itself, since a failed token must still count the visitor's x, never reject it); otherwise remove(..., null) counts the visitor x and records no staff block, never who. A GET ?removed= is always the visitor count. Header comment updated. js/search-panel.js::clicks (line 1175): the x sends a POST via fetch (keepalive, credentials include, X-CSRF-Token from the session's csrf as the suggestion.php call at 1184 gets it, fetched once from /api/auth/session.php csrf_token when missing) in place of sendBeacon GET; a visitor with no token still counts. SuggestionFlags.php unchanged: remove($staff null) already counts a visitor. Test (apply session adds tools/ test): GET and POST-without-token with a staff session leave blocked=0 and removed_n+1; POST with token blocks with blocked_by; byte-check api/search.php. Follow-up (not in scope): other GET beacons in search.php (?count=1) are not state-changing for staff.",
-   "done_when": "On live, a ?removed= request carrying a staff session but no valid CSRF token records no staff block (visitor × still counted, never who); the staff block is a CSRF-checked POST. Confirmed by a test and a byte-check of api/search.php.",
-   "session": "PM task call (772-261218041758)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "In progress",
    "late": false
   },
   {
@@ -9265,7 +9230,7 @@
    "build_brief": "",
    "done_when": "On live, a batch of 10+ jobs sharing files reports cache_read_input_tokens on every job after the first and a hit rate of at least 80% of its input on its ticket; its cost record shows the cached share; tested on staging with a real batch.",
    "session": "",
-   "returned": "Returned to the queue Dec 17, 04:19 UTC: Session (session_01CXLi5iz9Eg3j6ppHUUXqXc) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11753,7 +11718,7 @@
    }
   ],
   "untyped": {
-   "count": 368,
+   "count": 367,
    "last_day": [
     {
      "record": 35639,
@@ -11905,10 +11870,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17610,
+   "agent": 17619,
    "escalation": 241,
    "substitution": 567,
-   "person": 3013,
+   "person": 3021,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12019,10 +11984,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 442,
+    "agent": 451,
     "escalation": 7,
     "substitution": 13,
-    "person": 320,
+    "person": 328,
     "governance": 3
    }
   ],
@@ -12096,12 +12061,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1029,
+    "person": 1035,
     "governance": 21
    },
    {
     "role": "Guard rails",
-    "agent": 1037,
+    "agent": 1039,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12125,10 +12090,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14658,
+    "agent": 14661,
     "escalation": 167,
     "substitution": 369,
-    "person": 1121,
+    "person": 1122,
     "governance": 106
    },
    {
@@ -12136,7 +12101,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 69,
-    "person": 369,
+    "person": 370,
     "governance": 24
    },
    {
@@ -12173,7 +12138,7 @@
    },
    {
     "role": "before-and-after check",
-    "agent": 14,
+    "agent": 15,
     "escalation": 0,
     "substitution": 3,
     "person": 55,
@@ -12213,7 +12178,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 663,
+    "agent": 666,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13089,13 +13054,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 161,
+    "person": 167,
     "governance": 2
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 15,
+    "agent": 17,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13104,10 +13069,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 287,
+    "agent": 290,
     "escalation": 7,
     "substitution": 9,
-    "person": 95,
+    "person": 96,
     "governance": 1
    },
    {
@@ -13116,7 +13081,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 3,
-    "person": 47,
+    "person": 48,
     "governance": 0
    },
    {
@@ -13140,7 +13105,7 @@
    {
     "day": "2026-12-18",
     "role": "before-and-after check",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13158,7 +13123,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 71,
+    "agent": 74,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13358,8 +13323,8 @@
   "briefs_being_completed": 7,
   "building": 4,
   "implementation": 0,
-  "confirmation": 76,
+  "confirmation": 75,
   "stuck": 45,
-  "done": 966
+  "done": 967
  }
 }
