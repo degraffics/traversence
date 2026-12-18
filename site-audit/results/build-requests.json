@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:53:48.919Z",
+ "at": "2026-12-18T02:59:56.800Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -248,14 +248,6 @@
    "tier": 2,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:40Z"
-  },
-  {
-   "id": 710,
-   "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 725,
@@ -5061,9 +5053,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #378, #382.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "work-queue-new-710.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
@@ -5071,7 +5063,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5080,9 +5072,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on its release",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11350,6 +11342,39 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2179,
+   "at_utc": "2026-12-18T02:54:03Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once",
+   "what": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once",
+   "was": "task",
+   "why": "ADR check: already set. R6 (the session manager watches the others), blueprint Step 12 (escalation starts on 'a ticket past its expected time'; Critical within 30 min), R38 (events, not timers). This makes the watch a code check so it doesn't depend on a session. Suggested Done when: a named test where (a) a Critical ticket at Planning or Building with no plan past its expected time, and (b) the s",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 02:54 UTC · Create new ticket, draft #30",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "An alarm when the PM stalls: a Critical ticket unplanned past its expected time, or the plan slot held by one ticket past its norm, opens one ticket to the CEO lane at once: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11453,6 +11478,29 @@
     "reopened": 0
    },
    {
+    "type": "session-rule",
+    "label": "A session broke a working rule (its rule code on the incident)",
+    "step": "session",
+    "role": "project-manager",
+    "total": 7,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "builder session (release #476, #609)": 1,
+     "CEO": 1,
+     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
+     "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
+     "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1
+    },
+    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
+    "ticket": {
+     "id": 1115,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1115"
+    },
+    "reopened": 0
+   },
+   {
     "type": "mirror-unreadable",
     "label": "A task call couldn't read the live mirror",
     "step": "collect",
@@ -11470,29 +11518,6 @@
      "id": 891,
      "state": "building",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-891"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "session-rule",
-    "label": "A session broke a working rule (its rule code on the incident)",
-    "step": "session",
-    "role": "project-manager",
-    "total": 6,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "builder session (release #476, #609)": 1,
-     "CEO": 1,
-     "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
-     "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
-     "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1
-    },
-    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
-    "ticket": {
-     "id": 1115,
-     "state": "building",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-1115"
     },
     "reopened": 0
    },
@@ -11689,13 +11714,13 @@
    "apply call": 2,
    "release check (before and after)": 2,
    "CEO review": 2,
+   "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
    "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
    "collect (DraftCheck::scopeFor)": 1,
    "builder session": 1,
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1,
    "CEO": 1,
-   "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
    "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
    "the reader, fixed: folded sections opened (#2067 r2j)": 1,
    "Builder (r3)": 1,
@@ -11917,8 +11942,8 @@
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
+   "session-rule (7): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
-   "session-rule (6): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -11939,10 +11964,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17510,
+   "agent": 17512,
    "escalation": 241,
    "substitution": 560,
-   "person": 2904,
+   "person": 2915,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12053,17 +12078,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 342,
+    "agent": 344,
     "escalation": 7,
     "substitution": 6,
-    "person": 211,
+    "person": 222,
     "governance": 1
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 19,
+    "agent": 20,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12130,7 +12155,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 980,
+    "person": 982,
     "governance": 19
    },
    {
@@ -12167,10 +12192,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14584,
+    "agent": 14585,
     "escalation": 167,
     "substitution": 364,
-    "person": 1083,
+    "person": 1089,
     "governance": 106
    },
    {
@@ -12178,7 +12203,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 349,
+    "person": 352,
     "governance": 24
    },
    {
@@ -13102,7 +13127,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 7,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13123,7 +13148,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 112,
+    "person": 114,
     "governance": 0
    },
    {
@@ -13138,10 +13163,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 213,
+    "agent": 214,
     "escalation": 7,
     "substitution": 4,
-    "person": 57,
+    "person": 63,
     "governance": 1
    },
    {
@@ -13150,7 +13175,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 27,
+    "person": 30,
     "governance": 0
    },
    {
@@ -13382,7 +13407,7 @@
   "planning": 174,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 1,
+  "implementation": 2,
   "confirmation": 72,
   "stuck": 45,
   "done": 981
