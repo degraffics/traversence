@@ -70,6 +70,14 @@
    "event": "task_done",
    "evidence": "Diagnosed in handoffs/support-step5-r5i/build/app/lib/ReleaseWatch.php: markDelivery() (l.331-355) loops over every file in the delivery record and returns silently if mirrorPath($p)==='' (l.343). mirrorPath() (l.288-294) returns '' for any path under app/migrations/ (migrations run and go, never sync, l.291). So any delivery whose files include a migration hits that early return: never marked live, no error logged. Deliveries with no migration (r2-r5, e.g. ab2cd2241 r5t) are marked live. Fix: in the loop, skip (continue) files where the path is under app/migrations/ (not mirrored by design) instead of returning, but require at least one mirrored file compared to match; optionally check the migration ran via the migrations table. Needs a test with a delivery containing app/migrations/*.sql plus a mirrored file.",
    "session": "st-30-261218210007"
+  },
+  {
+   "n": 10,
+   "event": "verify",
+   "work": 2263,
+   "evidence": "Support live read for support-step5-r5t.zip (#2263 r5i): Go \u00b7 per item: /admin/dashboard/support/2 at 1280: Go; /admin/dashboard/support/2 at 390: Go \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50387372983",
+   "session": "support-live-read (workflow run 50387224382)",
+   "go": true
   }
  ]
 }
