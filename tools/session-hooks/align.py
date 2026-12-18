@@ -44,6 +44,34 @@ def git(root, *a, timeout=20):
     return r.returncode, r.stdout.strip()
 
 
+# One place for a role's parameters (move 20507, h1/h2): every hook reads them here and falls back to the generic gates. h2 adds the merged role
+# source (the playbook roster, TaskCall::RULES, TeamRunner::ruleData and DesignGate::ROLES) at releases/roles.json; nothing else changes.
+ROLES_FILE = os.path.join('releases', 'roles.json')
+GENERIC = {'role': 'generic', 'tier': None, 'tools': None, 'areas': None, 'budget': None,
+           'outputs': ['a record on the ticket (queue.py record)'], 'escalation': 'the Project Manager, on the ticket\'s thread'}
+
+
+def role_of(env):
+    """The session's role: QUEUE_ROLE when its task names one (h2 reads it from the ticket task); '' is generic."""
+    return (env.get('QUEUE_ROLE') or '').strip()
+
+
+def role_params(role, root=ROOT):
+    """{role, tier, tools (None: any), areas (None: any), budget, outputs, escalation} for a role; the generic gates when there is no role, no
+    roles file yet, or the role isn't in it. A role's entry overrides only the keys it names."""
+    p = dict(GENERIC)
+    if not role:
+        return p
+    try:
+        r = (json.load(open(os.path.join(root, ROLES_FILE), encoding='utf-8')).get('roles') or {}).get(role)
+    except (OSError, ValueError):
+        r = None
+    if isinstance(r, dict):
+        p.update({k: v for k, v in r.items() if k in p})
+        p['role'] = role
+    return p
+
+
 # --------------------------------------------------------------------------------------------------------------- PreToolUse
 def segments(command):
     """The simple commands in a shell line: heredoc bodies dropped, split on ; && || | & and newlines outside quotes, $( ), backticks and
@@ -204,6 +232,7 @@ def pre(event, env, root=ROOT):
     if not held(env) or event.get('tool_name') != 'Bash':
         return 0, ''
     c = cfg(root)
+    rp = role_params(role_of(env), root)
     command = str((event.get('tool_input') or {}).get('command') or '')
     for seg in segments(command):
         tk = words(seg)
@@ -211,6 +240,9 @@ def pre(event, env, root=ROOT):
             continue
         cmd = os.path.basename(tk[0])
         why = ''
+        if rp['tools'] is not None and cmd not in rp['tools']:
+            return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s). Next: do it through the role that owns it, or '
+                       'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), rp['escalation']))
         if cmd == 'git' and 'push' in tk:
             why = push_problem(tk, event.get('cwd') or root, c)
             if why:
@@ -287,10 +319,12 @@ def stop(event, env, root=ROOT, fetch=True):
     if recorded_since(moves(root, fetch), sid, t):
         return 0, ''
     tk = env.get('QUEUE_TICKET') or (re.search(r'-(\d{3,5})$', current_branch(root)) or [None, '<ticket>'])[1]
+    rp = role_params(role_of(env), root)
     return 2, ('Refused by the session-alignment hook (#2276 move 20505): this session changed something (%s) and has not recorded it on its ticket since. '
+               'Required before it ends (%s role): %s. '
                'Record what changed and where it is: python3 tools/page-audit/queue.py record %s result --note "<what is done, its link, what is needed>"'
                ' (a failure: kind incident). Next: record it on the ticket, then end the turn; owner this session, now.' % (
-                   time.strftime('%H:%M UTC', time.gmtime(t)), tk))
+                   time.strftime('%H:%M UTC', time.gmtime(t)), rp['role'], '; '.join(rp['outputs']), tk))
 
 
 # --------------------------------------------------------------------------------------------------------------- SessionStart
@@ -308,6 +342,9 @@ def start(event, env, root=ROOT):
         except Exception:   # noqa: BLE001 - the list may not be readable here
             line = ''
     out.append('Your ticket: ' + (line or ('#%s (not on the open list: ask the Project Manager on its thread)' % tk if tk else 'none named. Take one from the queue (python3 tools/page-audit/queue.py); no ticket, no work (R5, 0184).')))
+    rp = role_params(role_of(env), root)
+    out.append('Your role: %s (tier %s; tools %s; areas %s; budget %s). Required outputs: %s. Escalate to: %s.' % (
+        rp['role'], rp['tier'] or 'per ticket', ', '.join(rp['tools']) if rp['tools'] else 'any gated tool', ', '.join(rp['areas']) if rp['areas'] else 'your scope', rp['budget'] or 'the session norm', '; '.join(rp['outputs']), rp['escalation']))
     try:
         brief = json.load(open(os.path.join(root, 'tools', 'page-audit', 'rules-brief.json'), encoding='utf-8'))
         out.append('Rules every task works under (tools/page-audit/rules-brief.json):')
