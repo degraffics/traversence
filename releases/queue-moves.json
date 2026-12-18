@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50287100206)",
-   "id": 7,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50287100206 delivers it now, group \"after-launch-ui\", P3, team: builder, design, verifier; with #7, #9. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 20140,
-   "at": "2026-12-18T11:39:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50287100206)",
    "id": 9,
    "stage": "building",
    "n": 20141,
@@ -4333,7 +4322,18 @@
    "note": "Back to Building for release 2 (Tier IV go recorded above).",
    "n": 20539,
    "at": "2026-12-18T20:56:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "id": 2290,
+   "record": {
+    "kind": "decision",
+    "body": "Tier IV go, release 2: cause shown in code (Notify::hasDevice needs failed_at IS NULL; WebPush::sendToUser retries after 1 day; locked out since 2026-12-09). Fix: hasDevice retries after 1 day, HTTP code logged, Sent log push outcomes, FounderMail filters unsent before its 20 cap. Branch claude/2290-sent-push; tests pass. Moved to Building (move 20539).",
+    "role": "Senior CEO"
+   },
+   "n": 20540,
+   "at": "2026-12-18T20:56:20Z"
   }
  ],
- "last_n": 20539
+ "last_n": 20540
 }
