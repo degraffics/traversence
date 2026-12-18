@@ -61,7 +61,7 @@ $gauges([], [['id' => 'sm-2026-11-26-1', 'at' => '2026-11-26T09:00:00Z', 'subjec
     ['id' => 'bad id!', 'subject' => 'x', 'body' => 'x'], ['id' => 'sm-2', 'subject' => '', 'body' => 'no subject']]);
 $out = FounderMail::tick($pdo); $m = end(Notify::$sent);
 $t('a message: emailed once by its id, its subject and plain-text body with links and its one button, to the Founder', count(Notify::$sent) === 3 && $m['kind'] === 'founder.message' && $m['words']['title'] === 'Three clicks to start the Team' && str_contains($m['words']['body'], 'https://traversence.com/admin/config/staging#against') && str_contains($m['words']['body'], "Button: Start the Team\nhttps://traversence.com/admin/config/staging#against") && $m['to'] === ['staff' => [6]], [$out, $m]);
-$t('… a bad id and one with no subject are skipped (a message with no action is held, not sent)', count($out) === 1 && count(Notify::$sent) === 3, $out);
+$t('… a bad id and one with no subject are skipped', count($out) === 1 && count(Notify::$sent) === 3, $out);
 $t('… again: nothing', FounderMail::tick($pdo) === [] && count(Notify::$sent) === 3);
 // a Tier 3 decision
 $r = GaugeTasks::add($pdo, 'area:backlog', 'May staff text go to Gemini\'s paid key?', 'why', '0164 §0.8', 'Jason (test)', 1, '', 'resolution');
@@ -92,7 +92,12 @@ $t('… its `link` is read as its url (the button is its link)', str_contains($m
 $t('… read fresh through the contents API, never the 10-minute copy', $seen && str_contains($seen[0], 'api.github.com/repos/degraffics/traversence/contents/releases/batch.json'), $seen);
 $t('… the ping again (and the 10-minute job): nothing more', FounderMail::onPush($pdo) === [] && FounderMail::tick($pdo) === [] && count(Notify::$sent) === $n0 + 1);
 $main = json_encode(['messages' => [['id' => 'push-2', 'subject' => 'Live: r5 proven', 'body' => 'b', 'link' => 'https://x.test/y']]]);
-$t('a status-only message with no action: held for the digest, never sent, held once', count(FounderMail::onPush($pdo)) === 1 && count(Notify::$sent) === $n0 + 1 && FounderMail::onPush($pdo) === []);
+$lines = FounderMail::onPush($pdo); $m = end(Notify::$sent);
+$t('a message with no action (a "Live:" status, `link` only): sent at once like any other, with an Open button, never held for the digest (0184 §7 note)', $lines === ['Emailed the Founder message push-2.'] && count(Notify::$sent) === $n0 + 2 && str_contains($m['words']['body'], "Button: Open\nhttps://x.test/y") && !FounderMail::sent($pdo, 'held:message:push-2') && FounderMail::onPush($pdo) === [], [$lines, $m]);
+$main = json_encode(['messages' => [['id' => 'push-2b', 'subject' => 'No link at all', 'body' => 'plain words']]]);
+$lines = FounderMail::onPush($pdo); $m = end(Notify::$sent);
+$t('… and one with no action and no link: its words alone, no button line', $lines === ['Emailed the Founder message push-2b.'] && $m['words']['body'] === 'plain words', [$lines, $m]);
+$n0 = count(Notify::$sent);
 // a send that fails is a ticket event with its next step, once a day per message, never only a log line
 require_once $app . '/lib/SupportQueue.php'; require_once $app . '/lib/SupportIntake.php';
 SupportQueue::ensure($pdo);
@@ -109,8 +114,8 @@ Notify::$fail = false;
 $lines = FounderMail::onPush($pdo);
 $t('… and once Notify works again the same message goes (it was never marked sent)', $lines === ['Emailed the Founder message push-3.'] && count(Notify::$sent) === $n0 + 1, $lines);
 // the endpoint and the ping that calls it
-$ep = (string) file_get_contents(dirname(__DIR__, 2) . '/handoffs/2283-build/website/api/founder-pull.php'); $wf = (string) @file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/founder-ping.yml');
-$t('the endpoint: POST only, never on staging, at most every 20 seconds, calls onPush, a stop is reported as a ticket event', str_contains($ep, "requireMethod('POST')") && str_contains($ep, 'if (Staging::here()) { http_response_code(404); exit; }') && str_contains($ep, '< 20') && str_contains($ep, 'FounderMail::onPush') && str_contains($ep, 'FounderMail::report'));
-$t('the workflow: a push of releases/batch.json to main calls /api/founder-pull.php (and is the only path it listens to)', str_contains($wf, "paths: ['releases/batch.json']") && str_contains($wf, 'branches: [main]') && str_contains($wf, 'https://traversence.com/api/founder-pull.php'));
+$ep = (string) file_get_contents(dirname(__DIR__, 2) . '/handoffs/2283-build2/website/api/queue-pull.php'); $wf = (string) @file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/queue-ping.yml');
+$t('the one ping route: queue-pull.php is POST only, never on staging, at most every 20 seconds, calls FounderMail::onPush, and a stop is reported as a ticket event', str_contains($ep, "requireMethod('POST')") && str_contains($ep, 'if (Staging::here()) { http_response_code(404); exit; }') && str_contains($ep, '< 20') && str_contains($ep, 'FounderMail::onPush') && str_contains($ep, 'FounderMail::report'));
+$t('queue-ping.yml (the one ping workflow) listens to releases/batch.json on main and calls queue-pull.php; there is no second founder workflow or endpoint', str_contains($wf, "'releases/batch.json'") && str_contains($wf, 'branches: [main]') && str_contains($wf, 'https://traversence.com/api/queue-pull.php') && !is_file(dirname(__DIR__, 2) . '/.github/workflows/founder-ping.yml'));
 exec('rm -rf ' . escapeshellarg($tmp));
 echo "\n$pass passed, $fail failed\n"; exit($fail ? 1 : 0);
