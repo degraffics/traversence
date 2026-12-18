@@ -6,7 +6,7 @@
     "zip": "direct-upload-fallback-2261.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -101,6 +101,11 @@
             "at": "2026-12-18T16:14:49+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks found a problem: Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary).."
+        },
+        {
+            "at": "2026-12-18T16:14:53+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary).). Nothing on the live site changed; the session that built it sends a fixed build (5 files back to live's copy on staging)."
         }
     ]
 }
