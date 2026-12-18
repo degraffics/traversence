@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T00:35:49.370Z",
+ "at": "2026-12-18T00:52:42.394Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -224,14 +224,6 @@
    "tier": 3,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:37Z"
-  },
-  {
-   "id": 699,
-   "what": "decisions/0182 releases 4, 5 and 7: rules.json in each Task Brief, recurring jobs out of sessions, session manager retired",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 701,
@@ -3307,7 +3299,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/backoffice/orders shows 'Test copy' on an order with proofs and finishes in under 30 s on staging; order-copy-test passes (proofs copied inside S3 by S3::copy, the copy's proof rows and files match the source's)",
-   "session": "PM task call (171-261217224511)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "customer-service-manager",
@@ -3326,7 +3318,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Waiting on approval",
    "late": false
   },
   {
@@ -3630,7 +3622,7 @@
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.",
-   "session": "PM task call (200-261217224517)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 200-261213025310 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -4795,11 +4787,11 @@
    "owner": "system · System Architect",
    "release": "b696.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Lanes match G1/V12: it-manager is read-only (RETIRED_LANES already maps it to release-qa-lead), so no code sets it on a new ticket. TeamRoster.php::lane: audit tickets return release-qa-lead, not it-manager. SiteHealth.php: LANE const and laneFor fallback become release-qa-lead. TaskCall.php (reader-fault ticket, ~l.866): setLane release-qa-lead. Releases.php (before-and-after ticket, ~l.2030): UPDATE lane = 'release-qa-lead'. control-console.php: TV_WQ_LANE_AREA/lane label keep it-manager only to display old tickets; new lanes never offered. Test the apply session adds: tools/team-tests lane test that no new audit, site-health, reader-fault or before-after ticket gets it-manager, and RETIRED_LANES re-lanes old ones. Follow-ups, no site file: incidents #272, #276, #277, #278 closed with corrections recorded; the CEO brief's 0179 cite for in-tier data fixes (not found in app/lib; the Project Manager must locate the brief text or ticket it as a decision/doc change); 0180 appendix already marked superseded.",
    "done_when": "0180's 32-role appendix is marked superseded by G1 (V12; already so at decisions/0180 Appendix); queue lanes match G1 with it-manager read-only, so new tickets no longer land in its lane; incidents #272, #276, #277, #278 each closed with the correction recorded; the CEO's brief cites 0179 for in-tier data fixes.",
-   "session": "",
+   "session": "PM task call (696-261218004757)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4812,9 +4804,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -4865,9 +4857,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #397, #398, #399, #423.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "rules-699.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 3,
    "build_brief": "Part 1 of 0182 builds 4/5 (site side). app/data/rules.json (new): the rules as [id, words, source, kinds] seeded from TaskCall::RULES, plus 'check' (the test that enforces it, or '' = ticket needed). app/lib/TaskCall.php: rules(kind) reads rules.json (falls back to RULES if missing/invalid), scoped by kind; briefFrom uses it for section 3; new ruleGaps() lists rules with no check. app/lib/ReleaseWatch.php::onLive: on the Live event also run the delivery verify and the release-live claim return (what checkout.py release-live does), recorded on the ticket; failure recorded, no retry loop (0182 2.4). Tests (apply session adds): tools/pm-task/test_rules_json.py (rules.json schema, every RULES id present) and a task-call-test.php case for scoped briefs. Follow-ups, own releases: (a) tools-only: tools/page-audit/rules_gen.py generating rules.json from CLAUDE.md+decisions, and send.py reading it; (b) Tier 4 reviews as batch jobs (TeamRunner/BatchRun); (c) build 7: retire session manager, open items to tickets (handoffs/session-manager.md). Q: mirror files checked: TaskCall.php, ReleaseWatch.php, PmCommand.php.",
    "done_when": "rules.json is generated in the repo from CLAUDE.md and the decisions and read by send.py (and scoped into each Task Brief); delivery verify, release-live and Tier 4 reviews run on events or as batch jobs; the session manager is retired with its open items as tickets (0182 build 4, 5, 7; Settled 6).",
@@ -4875,7 +4867,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4884,9 +4876,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11325,39 +11317,6 @@
    "late": false
   },
   {
-   "id": 2163,
-   "at_utc": "2026-12-18T00:30:30Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a runaway loop of verify calls",
-   "what": "Guard rail: a runaway loop of verify calls",
-   "was": "task",
-   "why": "Tripped on #139: a runaway loop: 6 verify calls on it at confirmation with no stage move (the most is 6: twice its kind's measured 1, and at least guard_loop_calls 6). Only that ticket is paused; nothing else stops (decisions/0183 §5). One ticket for the cause: a later trip of the same kind is said here, never opened again (#2031). Find the cause and resolve it within the ticket's terms (rework, o",
-   "source": "The system: a guard rail (cause:a-runaway-loop-of-verify-calls, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2164,
    "at_utc": "2026-12-18T00:30:47Z",
    "gauge": "area:alarms",
@@ -11982,10 +11941,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17270,
+   "agent": 17293,
    "escalation": 239,
    "substitution": 554,
-   "person": 2747,
+   "person": 2765,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12096,10 +12055,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 102,
+    "agent": 125,
     "escalation": 5,
     "substitution": 0,
-    "person": 54,
+    "person": 72,
     "governance": 0
    }
   ],
@@ -12173,12 +12132,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 893,
+    "person": 903,
     "governance": 19
    },
    {
     "role": "Guard rails",
-    "agent": 1024,
+    "agent": 1026,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12210,10 +12169,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14435,
+    "agent": 14450,
     "escalation": 165,
     "substitution": 360,
-    "person": 1044,
+    "person": 1050,
     "governance": 105
    },
    {
@@ -12221,7 +12180,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 66,
-    "person": 332,
+    "person": 334,
     "governance": 24
    },
    {
@@ -12290,7 +12249,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 606,
+    "agent": 612,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13157,13 +13116,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 25,
+    "person": 35,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 2,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13172,10 +13131,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 64,
+    "agent": 79,
     "escalation": 5,
     "substitution": 0,
-    "person": 18,
+    "person": 24,
     "governance": 0
    },
    {
@@ -13184,7 +13143,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 10,
+    "person": 12,
     "governance": 0
    },
    {
@@ -13208,7 +13167,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 14,
+    "agent": 20,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13395,12 +13354,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 175,
+  "planning": 173,
   "briefs_being_completed": 4,
   "building": 4,
   "implementation": 2,
-  "confirmation": 72,
+  "confirmation": 73,
   "stuck": 42,
-  "done": 982
+  "done": 981
  }
 }
