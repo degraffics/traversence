@@ -1,49 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50142979010, plan 000)",
-   "id": 2144,
-   "goal": "No call goes past the site's $40 AI cap in a month, and verifies and PM work run on their own pools, so the cap never blocks them (for the team and the CFO)",
-   "n": 18057,
-   "at": "2026-12-17T19:55:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010, plan 000)",
-   "id": 2144,
-   "done_when": "/admin/config/ai shows 'What the site spends on AI, feature by feature'; ai-cap-hold-test passes (AiClient::allow refuses at the cap with one hold line, and a second refused call in the same month adds no second line); ai-cap-pools-test passes (no verify or PM step calls the site's AI pool: they use the plan pool or the Batch API credit); the cap and its reset date are recorded on this ticket by the CFO",
-   "n": 18058,
-   "at": "2026-12-17T19:55:17Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010, plan 000)",
-   "id": 2144,
-   "scope": "app/lib/AiClient.php, app/lib/ClaudeCalls.php, app/admin/sections.php, tools/money-review-tests/ai-cap-hold-test.php, tools/money-review-tests/ai-cap-pools-test.php",
-   "n": 18059,
-   "at": "2026-12-17T19:55:18Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010, plan 000)",
-   "id": 2144,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written. AiClient::allow already refuses at the cap (AiClient.php:178-179, traverse-3way-sync/sync-app/lib/AiClient.php); the build adds a one-hold-line guard and two checks (hold, pools). Cited: decisions/0163 \u00a77, 0160 note 2026-11-21 ($40 cap), 0183 note 8 (two pools), 0180.",
-    "role": "project-manager"
-   },
-   "n": 18060,
-   "at": "2026-12-17T19:55:23Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50142979010 plan 000 (#2144): done \u00b7 1 planned, 0 asked \u00b7 cost $0.21",
-    "role": ""
-   },
-   "n": 18061,
-   "at": "2026-12-17T19:55:26Z"
-  },
-  {
    "session": "Project Manager (pm-run 50142979010)",
    "id": 2109,
    "record": {
@@ -10040,7 +9997,15 @@
    },
    "n": 18998,
    "at": "2026-12-18T01:54:56Z"
+  },
+  {
+   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo, on Jason's 01:50 directio",
+   "id": 2172,
+   "done_when": "lost-verify-2172-test passes; the Report shows '#2090' under Done",
+   "terms_why": "The triage verdict (apply-50204049995) held #2172 because its Done when named no test, so delivery skipped it twice (runs 50204375867 and 50204656206). This names the test (re-dispatch of a lost verify, and Critical before P3 in delivery) and a Report read; the scope and brief are unchanged (move 18983).",
+   "n": 18999,
+   "at": "2026-12-18T01:55:33Z"
   }
  ],
- "last_n": 18998
+ "last_n": 18999
 }
