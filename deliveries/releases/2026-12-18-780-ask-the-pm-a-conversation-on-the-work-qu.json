@@ -6,52 +6,62 @@
     "zip": "ask-the-pm-741.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 10:35:01",
     "staged_at": "2026-12-18 10:35:02",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 10:41:03",
+    "live_at": "2026-12-18 10:41:03",
     "files": {
         "app/lib/PmAsk.php": {
             "sha": "073a650e35778ed4c9237d91a611b3f0b2f630a4a409e364419dd187690065b1",
             "size": 12298,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/TaskThread.php": {
             "sha": "c831016679942e52a62f0f08f26c07e28cdb11248d90849e83ad09c86081617c",
             "size": 4970,
-            "live_was": "e5d8f5844e40cb3c8ae056f4e5329a8139207c9f6ae601dc16a144a13580ee02"
+            "live_was": "e5d8f5844e40cb3c8ae056f4e5329a8139207c9f6ae601dc16a144a13580ee02",
+            "existed": true,
+            "old_sha": "e5d8f5844e40cb3c8ae056f4e5329a8139207c9f6ae601dc16a144a13580ee02"
         },
         "app/admin/control-console.php": {
             "sha": "45a8e8bcd4a699edc1374164429e2e77540f7d8323dfd522a2a0e335bd9e7084",
             "size": 394392,
-            "live_was": "4d0ccb85a9c7f30b2488ad47fd86ad98a45151f0c70344934acda961629ad1c7"
+            "live_was": "4d0ccb85a9c7f30b2488ad47fd86ad98a45151f0c70344934acda961629ad1c7",
+            "existed": true,
+            "old_sha": "4d0ccb85a9c7f30b2488ad47fd86ad98a45151f0c70344934acda961629ad1c7"
         },
         "app/ui/faq/180-work-queue/0010-can-i-ask-the-pm-what-happened.md": {
             "sha": "09c5af0c07a9fa3d17d690c53ce1048f845404bc835a5a4fe31f2ee43148db64",
             "size": 601,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/admin/api.php": {
             "sha": "c7b98ba1e50332fe50a0f9d310951e5589c7628adcf6a3ee8e3e1e59c76cc671",
             "size": 68222,
-            "live_was": "fd5754f1d8e810e110968759c8a20243d06705169eb3303769d76f0dd2051132"
+            "live_was": "fd5754f1d8e810e110968759c8a20243d06705169eb3303769d76f0dd2051132",
+            "existed": true,
+            "old_sha": "fd5754f1d8e810e110968759c8a20243d06705169eb3303769d76f0dd2051132"
         },
         "website/js/admin-control.js": {
             "sha": "47302c2b1a7c9c517922fb7747d714dcc7ba6f0956ae043e0a7d02d269bd3e0a",
             "size": 127408,
-            "live_was": "9e4aae0862647a08a8623bacec75e118c2984794a44fc45674c920d8d4a5e47a"
+            "live_was": "9e4aae0862647a08a8623bacec75e118c2984794a44fc45674c920d8d4a5e47a",
+            "existed": true,
+            "old_sha": "9e4aae0862647a08a8623bacec75e118c2984794a44fc45674c920d8d4a5e47a"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T10:35:02+00:00",
+        "where": "live",
+        "at": "2026-12-18T10:41:07+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,7 +71,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -101,6 +111,41 @@
             "at": "2026-12-18T10:35:02+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T10:35:04+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T10:38:34+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T10:38:38+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #741's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #741 (queue.py record 741 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #780: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T10:41:03+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0182 (PM answers from the records, Settled 6), R0/R36 (code, $0, no AI call), 0180 §1; PmAsk answers from records only and records a direction as a decision on the ticket), 2026-12-18 10:41:03 UTC, ticket #741."
+        },
+        {
+            "at": "2026-12-18T10:41:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T10:41:03+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T10:41:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
