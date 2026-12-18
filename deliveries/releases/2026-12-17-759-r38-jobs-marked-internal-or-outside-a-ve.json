@@ -6,37 +6,42 @@
     "zip": "r38-timing-692.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 05:26:07",
     "staged_at": "2026-12-18 05:26:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 05:32:21",
+    "live_at": "2026-12-18 05:32:21",
     "files": {
         "app/lib/Scheduler.php": {
             "sha": "d44eee34f867bc49147cffb2ff7cb208c1894f5177de6e0de84cbe72dd4ae0fb",
             "size": 65564,
-            "live_was": "b5ffee5f3a78bfd6c5c493aba8f624b26390b5430838f70343b117b295c106b9"
+            "live_was": "b5ffee5f3a78bfd6c5c493aba8f624b26390b5430838f70343b117b295c106b9",
+            "existed": true,
+            "old_sha": "b5ffee5f3a78bfd6c5c493aba8f624b26390b5430838f70343b117b295c106b9"
         },
         "app/ui/faq/140-how-the-site-works/0199-how-quickly-do-site-updates-go-live.md": {
             "sha": "d58078c7d96a30b42cd92ba9c4fedb1adf531e2f1832d8452a42a364203cab93",
             "size": 559,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/api/releases-pull.php": {
             "sha": "c2ff559c931abab20110d7d5ccbb310ad73bfbe8fafddab947f7f951820d348a",
             "size": 4572,
-            "live_was": "011b612b71a60d6dbc6844bef72ad0bc448bb2720acacf81f8f099cab708e269"
+            "live_was": "011b612b71a60d6dbc6844bef72ad0bc448bb2720acacf81f8f099cab708e269",
+            "existed": true,
+            "old_sha": "011b612b71a60d6dbc6844bef72ad0bc448bb2720acacf81f8f099cab708e269"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T05:26:09+00:00",
+        "where": "live",
+        "at": "2026-12-18T05:32:24+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,41 @@
             "at": "2026-12-18T05:26:09+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T05:26:11+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T05:29:25+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T05:29:29+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #692's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #692 (queue.py record 692 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #759: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T05:32:21+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0182 Settled 1 (events first, 5-minute backstop only) and CLAUDE.md R38; the release marks Scheduler::JOBS internal/outside with limits, keeps the verdict ping out of the), 2026-12-18 05:32:21 UTC, ticket #692."
+        },
+        {
+            "at": "2026-12-18T05:32:21+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T05:32:21+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T05:32:24+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
