@@ -1,62 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50255342327)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50255342327 group 000 (#1381, #2071): done (#1381 done; #2071 done) \u00b7 alarms-1381-2071.zip; cost $0.32",
-    "role": "Project Manager"
-   },
-   "n": 19775,
-   "at": "2026-12-18T08:23:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50255342327)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50255342327 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50255342327",
-    "role": ""
-   },
-   "n": 19776,
-   "at": "2026-12-18T08:24:31Z"
-  },
-  {
-   "session": "PM task call (1229-261218081612)",
-   "id": 1229,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read for guide_live_tick",
-    "role": "PM task call"
-   },
-   "n": 19777,
-   "at": "2026-12-18T08:25:04Z"
-  },
-  {
-   "session": "PM task call (1229-261218081612)",
-   "id": 1229,
-   "record": {
-    "kind": "result",
-    "body": "verify-scheduler-1280.txt:131-139: Guide weather and roads still shows 'Stopped: ran past its 45 s limit, stopped by the dispatcher \u00b7 1 stopped in the last day', last run Dec 18 1:15 am (before release 773 Live 08:12Z, ticket.json). No full day since the fix; set-aside clearing not shown. Waits on guide_live_tick's 15-min runs over the next day.",
-    "role": "PM task call"
-   },
-   "n": 19778,
-   "at": "2026-12-18T08:25:14Z"
-  },
-  {
-   "session": "PM task call (1229-261218081612)",
-   "id": 1229,
-   "record": {
-    "kind": "end",
-    "body": "verify: not yet observable",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 19779,
-   "at": "2026-12-18T08:25:16Z"
-  },
-  {
    "session": "PM task call (1229-261218081612)",
    "id": 1229,
    "record": {
@@ -6392,7 +6336,18 @@
    },
    "n": 20375,
    "at": "2026-12-18T14:23:50Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50314890106)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50314890106 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20376,
+   "at": "2026-12-18T14:25:17Z"
   }
  ],
- "last_n": 20375
+ "last_n": 20376
 }
