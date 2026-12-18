@@ -1,106 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2125-261217194518)",
-   "id": 2125,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2125-261217194518: failed \u00b7 the three catcher tests pass and release 713 is live and byte-checked, but the NOBODY re-run in `research/ai-results/2109/inventory.md` is not shown: it still lists 1919. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50141855553",
-    "role": "PM task call"
-   },
-   "n": 18047,
-   "at": "2026-12-17T19:54:21Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gktChW7eYsFnNsyX5)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to decisions/0180's note of 2026-12-03 (line 306) and decisions/0183 \u00a74.4 (lines 15, 89, 274): replace '$50 a month' for the Batch API with 'the month's batch limit (Thresholds batch_month_usd), within Jason's Anthropic Console limit of $109 a month (2026-12-16; Thresholds console_month_usd), shared with the site's AI (ai_month_usd $40), so batches get at most $69 while the AI keeps its $40'. Item (5) of the reopen, as the CFO worded it (move 15172); not applied to the decisions here: it goes to its tier (CFO) as this suggestion.",
-    "role": ""
-   },
-   "n": 18048,
-   "at": "2026-12-17T19:54:23Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gktChW7eYsFnNsyX5)",
-   "id": 2033,
-   "record": {
-    "kind": "decision",
-    "body": "Build choices, each from the CFO's approval (move 15172): (1) BatchRun::send refuses when batches this month + the site's AI (its month spend or its ai_month_usd kept for it, whichever is more, so batches never starve the $40) + this batch would pass the Console limit; the Console limit is recorded as Thresholds console_month_usd (109 USD default, standing every month, January 2027 included, changed only by a new Console reading), so it is a setting with history, not a constant; (2) batch_month_usd range 0-109 and never above console_month_usd, default 69 (=109-40, the CFO's 'equivalently'); (3) the notes say 109 is the standing Console limit, not 'for December'; a new Console reading recorded in console_month_usd also lifts a usage-limit hold; (4) 'the batch's $50' becomes 'the month's batch limit' in BatchRun.php (:374, :420, :421), team-console.php and TeamRunner.php's agent text; FAQ 0890 updated (R16). ApiBalance's batch earmark shows the effective limit (BatchRun::limitUsd). Plus R17: /admin/config/thresholds at 390.",
-    "role": ""
-   },
-   "n": 18049,
-   "at": "2026-12-17T19:54:25Z"
-  },
-  {
-   "session": "PM task call (139-261217194516)",
-   "id": 139,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 18050,
-   "at": "2026-12-17T19:54:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010, plan 000)",
-   "id": 2144,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50142979010 plans its scope and Done when (with #2144).",
-    "role": "project-manager"
-   },
-   "n": 18051,
-   "at": "2026-12-17T19:54:31Z"
-  },
-  {
-   "session": "PM task call (139-261217194516)",
-   "id": 139,
-   "record": {
-    "kind": "result",
-    "body": "Release 673 (meeting-kit-139.zip) live 2026-12-17 10:23Z, byte-checked. The promotions page (dw-admin-growth-promotions-1280.txt) shows only the 'Open the meeting kit' link. The five rows with their live pass/fail sit behind /admin/promotions.php?kit=1&listing=<n>, which was not read. Not shown: all five rows. No test listing number was supplied.",
-    "role": "PM task call"
-   },
-   "n": 18052,
-   "at": "2026-12-17T19:54:35Z"
-  },
-  {
-   "session": "PM task call (139-261217194516)",
-   "id": 139,
-   "record": {
-    "kind": "end",
-    "body": "unread: kit rows",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 18053,
-   "at": "2026-12-17T19:54:37Z"
-  },
-  {
-   "session": "PM task call (2110-261217194026)",
-   "id": 2110,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read for /admin/config/team",
-    "role": "PM task call"
-   },
-   "n": 18054,
-   "at": "2026-12-17T19:54:40Z"
-  },
-  {
-   "session": "PM task call (2110-261217194026)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "Seen: /admin/config/team (dw-admin-config-team-1280.txt): 'Active only (44)', 'On standby (0)' - no role on standby. Release team-vet-2110.zip Live, byte-checked (ticket.json). Not shown: 'Passed' under Test ticket per role (the 'Passed' matches on the page are other lines; layers are collapsed so no per-role Test ticket column is in the text); failed-role tickets and the active/failed/why count on the ticket (none seen in queue.json). Verifier read pass only checked the quoted word.",
-    "role": "PM task call"
-   },
-   "n": 18055,
-   "at": "2026-12-17T19:54:52Z"
-  },
-  {
    "session": "PM task call (2110-261217194026)",
    "id": 2110,
    "record": {
@@ -10134,7 +10034,14 @@
    },
    "n": 18996,
    "at": "2026-12-18T01:54:14Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50204656206)",
+   "id": 4,
+   "stage": "building",
+   "n": 18997,
+   "at": "2026-12-18T01:54:54Z"
   }
  ],
- "last_n": 18993
+ "last_n": 18997
 }
