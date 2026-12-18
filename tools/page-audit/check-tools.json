@@ -9,35 +9,30 @@
   "checks": {
     "_about": "The code checks releases/rules.json's enforcement may name (tools/page-audit/rules_check.py). 'in' is rules_check when it runs the check itself against a map (and a zip), else the tool that enforces it elsewhere; 'file' must exist.",
     "placement": {
-      "status": "to_build",
       "in": "rules_check",
       "file": "tools/page-audit/rules_check.py",
       "stage": "Planning",
       "does": "admin_section: map.placement {module, aos_workspace, quote} with the module 0109 maps to that AOS §8 workspace; public_page: map.public_page names its pages.md row and its 0114 menu"
     },
     "manifest_only": {
-      "status": "to_build",
       "in": "rules_check",
       "file": "tools/page-audit/rules_check.py",
       "stage": "Planning",
       "does": "an admin_section map has a manifest step (no admin page outside the manifests; map_check proves the section exists)"
     },
     "signed_in_live": {
-      "status": "to_build",
       "in": "rules_check",
       "file": "tools/page-audit/rules_check.py",
       "stage": "Planning",
       "does": "an admin_section or public_page map has a Done-when run by a live-read tool, signed in for admin pages, signed in or out for public ones"
     },
     "phone_390": {
-      "status": "to_build",
       "in": "rules_check",
       "file": "tools/page-audit/rules_check.py",
       "stage": "Planning",
       "does": "a page map has a Done-when at width 390"
     },
     "no_dialogs": {
-      "status": "to_build",
       "in": "rules_check",
       "file": "tools/page-audit/rules_check.py",
       "stage": "Package",

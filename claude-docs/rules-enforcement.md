@@ -55,19 +55,19 @@ What failed on 2026-12-18 is first.
 |---|---|---|---|
 | R3 | admin_section, public_page, endpoint, migration, email, worker | code: zip_drops, package_gate | The zip check refuses dropped functions, constants and FAQ questions; package_gate refuses a removal with no prior_ruling. |
 | R3a | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: ticket_gate | Stage go/no-go is code on the queue (ticket.py, queue.py); planning cites are not read. |
-| R7 | admin_section, public_page, endpoint | code: integration_map, signed_in_live (to build), phone_390 (to build) | Boundaries and state are not judged; the map, a signed-in live read and a 390 check are required. |
+| R7 | admin_section, public_page, endpoint | code: integration_map, signed_in_live, phone_390 | Boundaries and state are not judged; the map, a signed-in live read and a 390 check are required. |
 | R10 | admin_section, public_page, endpoint, migration, email, worker | code: package_gate, claims | Stale base and claim before writing are code; byte-for-byte differ is send.py. |
-| R14 | admin_section | code: manifest_only (to build), placement (to build) | The map must name a manifest step that exists in app/admin/manifests.php; its module must match the AOS workspace. |
-| R17 | admin_section, public_page | code: phone_390 (to build), brand_design | The map must name a 390 check; page-check.mjs and design-rules.mjs read scroll, edges and emoji on rendered pages. |
-| R24 | admin_section, public_page, endpoint | code: no_dialogs (to build) | alert(), confirm() and prompt() in the files a zip changes are refused; page-check.mjs also reads rendered pages. |
+| R14 | admin_section | code: manifest_only, placement | The map must name a manifest step that exists in app/admin/manifests.php; its module must match the AOS workspace. |
+| R17 | admin_section, public_page | code: phone_390, brand_design | The map must name a 390 check; page-check.mjs and design-rules.mjs read scroll, edges and emoji on rendered pages. |
+| R24 | admin_section, public_page, endpoint | code: no_dialogs | alert(), confirm() and prompt() in the files a zip changes are refused; page-check.mjs also reads rendered pages. |
 | Q-LANE | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: ticket_gate | send.py refuses a send with no ticket (test_send_ticket.py). |
-| AOS-8 | admin_section | code: placement (to build); cite: `placement` | The Support queue sat in Back-Office although workspace 1 (Dashboard) is the home of task queues; the plan now cites a §8 line and its module must be that workspace's. |
-| D0109 | admin_section | code: placement (to build) | The module-to-workspace table in rules.json comes from here and from manifests.php. |
-| D0109-manifests | admin_section | code: manifest_only (to build) | - |
-| D0114 | public_page | code: placement (to build); cite: `public_page.menu` | A public page names its 0114 menu. |
-| PAGES | public_page | code: placement (to build); cite: `public_page.pages_entry` | - |
+| AOS-8 | admin_section | code: placement; cite: `placement` | The Support queue sat in Back-Office although workspace 1 (Dashboard) is the home of task queues; the plan now cites a §8 line and its module must be that workspace's. |
+| D0109 | admin_section | code: placement | The module-to-workspace table in rules.json comes from here and from manifests.php. |
+| D0109-manifests | admin_section | code: manifest_only | - |
+| D0114 | public_page | code: placement; cite: `public_page.menu` | A public page names its 0114 menu. |
+| PAGES | public_page | code: placement; cite: `public_page.pages_entry` | - |
 | D0184-3-map | admin_section, public_page, endpoint | code: integration_map | map_check.py; send.py refuses a send with no map. |
-| D0184-3-signed-in | admin_section, public_page | code: signed_in_live (to build) | The blank Support page, releases #789 to #791. |
+| D0184-3-signed-in | admin_section, public_page | code: signed_in_live | The blank Support page, releases #789 to #791. |
 | D0184-5 | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: playbook | playbook_check.py reads the playbooks; a session's own result is not read. |
 
 ## Every rule and its quote

@@ -27,13 +27,13 @@ class T(unittest.TestCase):
 
     def test_a_cite_rule_with_no_field_is_refused_with_its_quote(self):
         go, res, _ = rc.judge(PUBLIC, None)
-        d = [r for r in res if r[0] == 'D0114' and not r[1]]
-        self.assertFalse(go); self.assertTrue(d and 'public_page.menu' in d[0][2] and 'Nothing is listed in both' in d[0][2])
+        d = [r for r in res if r[0] == 'D0114' and not r[1] and 'public_page.menu' in r[2]]
+        self.assertFalse(go); self.assertTrue(d and 'Nothing is listed in both' in d[0][2])
 
     def test_a_filled_cite_passes_and_a_false_quote_is_refused(self):
-        m = dict(PUBLIC, public_page={'menu': 'compass', 'pages_entry': '/place/new.php', 'quote': 'x'})
+        m = dict(PUBLIC, public_page={'menu': 'compass', 'pages_entry': '/place/landmark.php', 'quote': 'Nothing is listed in both.'})
         _, res, _ = rc.judge(m, None)
-        self.assertTrue(all(ok for i, ok, _w in res if i in ('D0114', 'PAGES')))
+        self.assertTrue(all(ok for i, ok, _w in res if i in ('D0114', 'PAGES')), res)
         m = {'path': ADMIN['path'], 'placement': {'quote': 'invented words'}}
         _, res, _ = rc.judge(m, None)
         self.assertTrue([r for r in res if r[0] == 'AOS-8' and not r[1] and 'quote is not in' in r[2]])
