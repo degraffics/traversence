@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "Staging (staging.trvgo.us) didn't answer from about 00:27 to 00:45 UTC on 2026-12-18",
-    "why": "Evidence: release #738's after look, run https://github.com/degraffics/traversence/actions/runs/50192463700 (from 00:27, cancelled at its 45 min limit). The guest's / and /faq.php timed out on staging at both widths, with net::ERR_CONNECTION_TIMED_OUT at https://staging.trvgo.us/, and the staff sign-in TRV-0002 couldn't reach the site 3 of 3. The check counted 30 'could sign in before and can't af",
-    "source": "#2110 r3 (the CEO's ask, 2026-12-18 01:17 UTC)",
-    "goal": "",
-    "type": "issue",
-    "words": "Evidence: release #738's after look, run https://github.com/degraffics/traversence/actions/runs/50192463700 (from 00:27, cancelled at its 45 min limit). The guest's / and /faq.php timed out on staging at both widths, with net::ERR_CONNECTION_TIMED_OUT at https://staging.trvgo.us/, and the staff sign-in TRV-0002 couldn't reach the site 3 of 3. The check counted 30 'could sign in before and can't after' problems and withdrew #738 (#2110 r3) at 01:15. Recovery: release #741's before look, run https://github.com/degraffics/traversence/actions/runs/50196231085 (00:52), read staging normally (57 views twice). The cause (host, PHP workers, database connections, a job on staging) and its owner are unknown. Live answered at 23:51 (live read 50186616565). A staging outage withdraws whatever release is being checked, so it needs its own cause found.",
-    "refs": []
-   },
-   "n": 18943,
-   "at": "2026-12-18T01:18:05Z"
-  },
-  {
    "session": "Project Manager (pm-run 50199727015)",
    "id": 2035,
    "record": {
@@ -7480,7 +7465,18 @@
    },
    "n": 19643,
    "at": "2026-12-18T07:18:01Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50246999901)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50246999901 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19644,
+   "at": "2026-12-18T07:19:06Z"
   }
  ],
- "last_n": 19642
+ "last_n": 19644
 }
