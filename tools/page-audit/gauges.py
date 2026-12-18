@@ -220,7 +220,7 @@ def _batch(path=None):
 
 def _messages(path=None):
     """The session manager's messages for the Founder (releases/batch.json "messages"; notify-founder, Jason 2026-11-25): the
-    site emails each id once, to the Founder only (FounderMail). [{id, at, subject, body}], checked field by field."""
+    site emails each id once, to the Founder only (FounderMail). [{id, at, subject, body, action, url}], checked field by field."""
     try:
         d = json.load(open(path or os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'batch.json')))
     except (OSError, ValueError):
@@ -228,7 +228,8 @@ def _messages(path=None):
     out = []
     for m in (d.get('messages') or [])[:20] if isinstance(d, dict) else []:
         if isinstance(m, dict) and re.match(r'^[A-Za-z0-9._:-]{1,80}$', str(m.get('id') or '')) and str(m.get('subject') or '').strip():
-            out.append({'id': str(m['id']), 'at': str(m.get('at') or ''), 'subject': str(m['subject'])[:200], 'body': str(m.get('body') or '')[:2000]})
+            out.append({'id': str(m['id']), 'at': str(m.get('at') or ''), 'subject': str(m['subject'])[:200], 'body': str(m.get('body') or '')[:2000],
+                        'action': str(m.get('action') or '')[:60], 'url': str(m.get('url') or m.get('link') or '')[:300]})   # the one action and its link (#199): FounderMail holds a message without them, so gauges.json's copy must keep them
     return out
 
 

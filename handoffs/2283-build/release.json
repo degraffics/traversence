@@ -1,0 +1,31 @@
+{
+ "title": "Founder messages reach Jason within minutes: the merge of a message sends it",
+ "ticket": "2283",
+ "why": "Jason, 2026-12-18 ~19:00 UTC: \"Never got the push\". The 19:00 message (ceo-2026-12-18-r5-live) was held by the one-action rule (it carried \"link\", no \"action\"/\"url\") and the path had up to an hour of lag (gauges.json kept an hour, batch.json 10 minutes, the job on a 15-minute scheduler call). R38, events not timers: the push that merges releases/batch.json calls /api/founder-pull.php (.github/workflows/founder-ping.yml), which reads main now and sends each new message once by the site's email and push (FounderMail::onPush). \"link\" is read as \"url\". A send that fails is a ticket event with its next step (FounderMail::report), once per message and day. The 10-minute job stays as the backstop.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/FounderMail.php",
+  "website/api/founder-pull.php"
+ ],
+ "tests": [
+  "tools/notify-founder-tests/founder.php",
+  "tools/notify-founder-tests/messages-direct.php"
+ ],
+ "evidence": "founder.php 29/29 on MariaDB against a tree of the live mirror (Sync 2026-12-18) plus this zip: the push sends a message only on main once, from the contents API; link read as url; a status-only message with no action held once; a failed send is a thread line and an escalation on the ticket, once a day, and the message goes once Notify works again; the endpoint (POST, 404 on staging, 20 s) and the workflow (releases/batch.json only). messages-direct.php 9/9.",
+ "changes": [
+  {
+   "what": "A Founder message merged to releases/batch.json is sent within minutes by the site's email and push; nothing visible changes on a page",
+   "where": "/admin/config/communications"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/communications",
+   "shows": "Communications",
+   "what": "the page still draws"
+  }
+ ],
+ "done_when_live": "A test message with an action and url merged to releases/batch.json shows in /admin/api/comms.php?lazy=sent (live-read read=sent, to_log=true) within 5 minutes of its merge.",
+ "map": "handoffs/2283-map.json"
+}
