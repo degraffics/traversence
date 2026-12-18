@@ -1,0 +1,46 @@
+{
+    "id": 787,
+    "title": "Support queue: data model and status engine (no page yet)",
+    "why": "Support queue step 5, r1 of r1–r5 (decisions/0184 §1–§2; plan handoffs/support-step5-plan.md, Go by the Senior CEO 2026-12-18). New tables only (support_tickets, support_ticket_seq, support_tasks, support_thread, support_ticket_links) and SupportQueue: intake with a Ticket # TRV-YYYYMMDD-NNNNN, and apply(), the one function that writes a status, on an event, with every transition of 0184 §2 as data. Nothing is visible yet: the list is r2, the ticket page r3. The Work queue's tables and code are not touched; the five tables are named in staging-tables.php as records (R14).",
+    "proposals": "",
+    "zip": "support-step5-r1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-18_support_queue.sql": {
+            "sha": "4d6e835e2b22362c933f905dc612fb20e1d54b6a1f5982d4e22f99b9c44f590e",
+            "size": 3078,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "f30c22336982aa779b44af8d1603014e1055b0124d53a0258b4c11e99089dd95",
+            "size": 35870,
+            "live_was": "f5b4db4f74352aad5d6b0675826532a2312dec4785efe55032246d4731e5972e"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac",
+            "size": 21956,
+            "live_was": null
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-18_support_queue.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T16:16:12+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r1.zip: 3 files."
+        }
+    ]
+}
