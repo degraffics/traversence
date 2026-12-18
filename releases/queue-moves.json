@@ -9540,6 +9540,17 @@
    },
    "n": 19022,
    "at": "2026-12-18T02:09:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iiNhgGfT7N5n7EgV9)",
+   "id": 2172,
+   "record": {
+    "kind": "decision",
+    "body": "Stopped on the CEO's order; nothing sent, claims returned. Why do-groups skipped #2172 with --tickets 2172 (runs 50205340112, 50205785723, 50206221904): triage.py do_groups only considers tickets with a Do verdict in committed triage runs (do_verdicts); #2172 was made after, so it was never a candidate and not even counted in 'skipped' (all jobs skipped, 'deliver' skipped). Fix drafted in the working tree only (not pushed): a ticket named by --tickets, or Critical/expedited, with no verdict becomes a Do candidate on its own words. Also drafted: triage.lost_verifies/lost_verify (Confirmation tickets with a lost verify or an independent 'Verify: pass' with no PM verdict, Critical/expedited first, then oldest), TaskCall::markVerifyLost/redispatchLost/lostFrom (mark on usage-stopped/cancelled/skipped verify; redispatch once per event, never past GAP), and tools/pm-run-tests/lost-verify-2172-test.py (7 pass; tools/pm-run 106 pass). send.py refused: the pipeline e2e chain test needs a MariaDB (none here; I had just installed one). Files: /home/user/traversence (triage.py, pm-run-tests/) and zip build dir in my scratchpad.",
+    "role": "builder"
+   },
+   "n": 19023,
+   "at": "2026-12-18T02:10:04Z"
   }
  ],
  "last_n": 19020
