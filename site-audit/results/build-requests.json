@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:13:30.267Z",
+ "at": "2026-12-18T08:14:49.542Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -7875,41 +7875,6 @@
    "late": false
   },
   {
-   "id": 1209,
-   "at_utc": "2026-12-12T13:13:02Z",
-   "gauge": "area:corrections",
-   "build": "",
-   "item": "Make this a check or rule: A ticket at the wrong stage",
-   "what": "Make this a check or rule: A ticket at the wrong stage",
-   "was": "task",
-   "why": "Corrected 2 times (on #1126; made by Builder (r3) 1, Releases live → stage (r3) 1). Points to: GaugeTasks::move and PmCommand::reconcile. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (4)).",
-   "source": "The system: the daily audit's corrections tally (item 9, #612): wrong-stage",
-   "owner": "system · Project Manager",
-   "release": "q1209-wrong-stage.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "PmCommand::mismatches: add a 'stage-evidence' mismatch, so a ticket whose stage disagrees with its own evidence is flagged by code at once, never found later as a wrong-stage correction: stage implementation or confirmation with no release named and no 'Landed on main' record (a tools-only ticket's evidence), or stage building with a named release already live and byte-checked. Pure on its inputs (the ticket row and records, as mismatches is now). PmCommand::reconcile: add the kind to its $act map and FLAG_WORDS so it raises one incident on the ticket and clears itself once the stage and evidence agree (the existing open/cleared flag logic needs no other change). GaugeTasks::move already refuses skipped and system-only moves, so it is left as is. Tests: the apply session adds a case to tools/corrections-tests/test_queue_corrections.py (or beside the PmCommand tests) for each mismatch and for the clear. Follow-up, not this release: have Corrections wrong-stage point to the new check by name.",
-   "done_when": "PmCommand::reconcile raises a pm_flags row for a ticket whose recorded stage disagrees with its records, shown on the Work queue's live row and cleared when fixed; tools/corrections-tests/corrections_db.php has a passing 'wrong-stage' case (N of N) named on this ticket; a later 'wrong-stage' correction after the ticket is done reopens it (Corrections::REPEAT, Corrections.php:44)",
-   "session": "PM task call (1209-261218080733)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 1214,
    "at_utc": "2026-12-12T16:09:46Z",
    "gauge": "area:records",
@@ -11354,7 +11319,7 @@
     "logic": "GaugeTasks::move and PmCommand::reconcile",
     "ticket": {
      "id": 1209,
-     "state": "confirmation",
+     "state": "done",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1209"
     },
     "reopened": 0
@@ -11709,7 +11674,7 @@
    "session-rule (7): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 done",
-   "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 confirmation",
+   "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 done",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
@@ -11728,10 +11693,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17933,
+   "agent": 17938,
    "escalation": 241,
    "substitution": 584,
-   "person": 3284,
+   "person": 3285,
    "governance": 202
   },
   "agent_share": 0.956,
@@ -11842,10 +11807,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 765,
+    "agent": 770,
     "escalation": 7,
     "substitution": 30,
-    "person": 591,
+    "person": 592,
     "governance": 7
    }
   ],
@@ -11919,12 +11884,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1149,
+    "person": 1150,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1056,
+    "agent": 1057,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11948,7 +11913,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14825,
+    "agent": 14828,
     "escalation": 167,
     "substitution": 377,
     "person": 1202,
@@ -12036,7 +12001,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 731,
+    "agent": 732,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12939,13 +12904,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 281,
+    "person": 282,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 34,
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12954,7 +12919,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 454,
+    "agent": 457,
     "escalation": 7,
     "substitution": 17,
     "person": 176,
@@ -13026,7 +12991,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 139,
+    "agent": 140,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13226,8 +13191,8 @@
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 1,
-  "confirmation": 86,
+  "confirmation": 85,
   "stuck": 45,
-  "done": 971
+  "done": 966
  }
 }
