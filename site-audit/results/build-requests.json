@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:07:55.124Z",
+ "at": "2026-12-18T08:13:30.267Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8033,7 +8033,7 @@
    "owner": "system · Project Manager",
    "release": "guide-live-tick-in-time.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Answer to the draft's Thresholds ask: TICK_WEATHER_BUDGET=150, TICK_WEATHER_MIN=30 and MIN_POINT_S=15 are not tunable limits but fixed run-safety margins derived from the Routine class's 300 s kill timer (app/lib/Dispatcher.php CLASSES, decisions/0182); each constant's comment cites that source, so no Thresholds key and Thresholds.php stays out of scope. Files: app/scripts/guide_live_tick.php: time the roads step; weather budget = TICK_WEATHER_BUDGET minus roads seconds, min TICK_WEATHER_MIN; wrap the weather step in try/catch Throwable (log, report 'not read', exit 0); keep the one-line echo. app/lib/Weather.php::warm: wrap each point in try/catch Throwable (a throw counts as bad, loop continues); stop when the budget is spent and skip a point when under MIN_POINT_S remain; at()/build() and the 12 h last-good fallback unchanged. Test: the apply session adds a tools/ test that warm survives a throwing point and honours the budget, and that the tick exits 0 when weather throws. Follow-up: clearing the ticket-608 set-aside happens after the first clean runs, not in this release.",
    "done_when": "Scheduled tasks (site-audit/results/jobs.json, System Configuration) shows guide_live_tick finishing ok on its 15-minute line with no crash result for a day, and its ticket-608 dispatcher set-aside is cleared.",
@@ -8052,9 +8052,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -9815,7 +9815,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11121,50 +11121,11 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A check or rule in code or rules.json stops this error, named on this ticket with its test\": it names no page, quoted words, test or live-read read the verifier can read; \"a correction of this type after it is done reopens this ticket\": it names no page, quoted words, test or live-read read the verifier can read. Write each as",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2198,
-   "at_utc": "2026-12-18T08:00:15Z",
-   "gauge": "area:corrections",
-   "build": "",
-   "item": "Make this a check or rule: A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
-   "what": "Make this a check or rule: A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
-   "was": "task",
-   "why": "Corrected 47 times (on #3, #4, #14, #43, #48, #86, #90, #139, #153, #199, #614, #685, #710, #742, #842, #921, #924, #1010, #1126, #1207, #2067, #2090, #2110, #2144; made by TaskCall 38, the live read (#2067 r2j) 7, the reader, fixed: a GET form read by its address (#2067 r2j) 1, the reader, fixed: folded sections opened (#2067 r2j) 1). Points to: live-read.mjs reads every page the Done when names ",
-   "source": "The system: the daily audit's corrections tally (item 9, #612): verify-unread",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A check or rule in code or rules.json stops this error, named on this ticket with its test\": it names no page, quoted words, test or live-read read the verifier can read; \"a correction of this type after it is done reopens this ticket\": it names no page, quoted words, test or live-read read the verifier can read. Write each as",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2198 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   },
@@ -11246,7 +11207,7 @@
     "logic": "live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j)",
     "ticket": {
      "id": 2198,
-     "state": "planning",
+     "state": "withdrawn",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-2198"
     },
     "reopened": 0
@@ -11615,7 +11576,7 @@
    }
   ],
   "untyped": {
-   "count": 267,
+   "count": 265,
    "last_day": [
     {
      "record": 36313,
@@ -11741,7 +11702,7 @@
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
-   "verify-unread (47): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 planning",
+   "verify-unread (47): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
@@ -11767,11 +11728,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17929,
+   "agent": 17933,
    "escalation": 241,
-   "substitution": 583,
-   "person": 3277,
-   "governance": 200
+   "substitution": 584,
+   "person": 3284,
+   "governance": 202
   },
   "agent_share": 0.956,
   "days": [
@@ -11881,11 +11842,11 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 761,
+    "agent": 765,
     "escalation": 7,
-    "substitution": 29,
-    "person": 584,
-    "governance": 5
+    "substitution": 30,
+    "person": 591,
+    "governance": 7
    }
   ],
   "roles": [
@@ -11958,7 +11919,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1145,
+    "person": 1149,
     "governance": 22
    },
    {
@@ -11987,19 +11948,19 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14823,
+    "agent": 14825,
     "escalation": 167,
-    "substitution": 376,
-    "person": 1200,
-    "governance": 107
+    "substitution": 377,
+    "person": 1202,
+    "governance": 108
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 407,
-    "governance": 24
+    "person": 408,
+    "governance": 25
    },
    {
     "role": "Sales Director",
@@ -12075,7 +12036,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 729,
+    "agent": 731,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12978,7 +12939,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 277,
+    "person": 281,
     "governance": 3
    },
    {
@@ -12993,11 +12954,11 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 452,
+    "agent": 454,
     "escalation": 7,
-    "substitution": 16,
-    "person": 174,
-    "governance": 2
+    "substitution": 17,
+    "person": 176,
+    "governance": 3
    },
    {
     "day": "2026-12-18",
@@ -13005,8 +12966,8 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 85,
-    "governance": 0
+    "person": 86,
+    "governance": 1
    },
    {
     "day": "2026-12-18",
@@ -13065,7 +13026,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 137,
+    "agent": 139,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13082,6 +13043,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2162,
+    "at_utc": "2026-12-18T08:08:25Z",
+    "who": "Verifier (session_01CXLi5kkDPdyQgvt98yUacB)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2162,
     "at_utc": "2026-12-18T07:44:16Z",
@@ -13249,24 +13217,17 @@
     "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
     "step": "release",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2161,
-    "at_utc": "2026-12-18T02:23:05Z",
-    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "move:hold",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 156,
+  "planning": 155,
   "briefs_being_completed": 9,
   "building": 7,
-  "implementation": 2,
-  "confirmation": 85,
+  "implementation": 1,
+  "confirmation": 86,
   "stuck": 45,
-  "done": 970
+  "done": 971
  }
 }
