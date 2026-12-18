@@ -6,37 +6,42 @@
     "zip": "b57-6-13-jobs.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 06:57:17",
     "staged_at": "2026-12-18 06:57:19",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 07:00:24",
+    "live_at": "2026-12-18 07:00:24",
     "files": {
         "app/lib/Dispatcher.php": {
             "sha": "21d0e087dc4836eb31abe36886443282168d64eb1b316795113154f423cd0012",
             "size": 45200,
-            "live_was": "42859d32a23cc914b31ff5d62bc38cba3103543c847f5c13f1f11db77bcff6c6"
+            "live_was": "42859d32a23cc914b31ff5d62bc38cba3103543c847f5c13f1f11db77bcff6c6",
+            "existed": true,
+            "old_sha": "42859d32a23cc914b31ff5d62bc38cba3103543c847f5c13f1f11db77bcff6c6"
         },
         "app/lib/Scheduler.php": {
             "sha": "55d825fb3bf1c3375ef957356994dbe48ae61cc4b32806f75c97c8cc8467270c",
             "size": 65596,
-            "live_was": "d44eee34f867bc49147cffb2ff7cb208c1894f5177de6e0de84cbe72dd4ae0fb"
+            "live_was": "d44eee34f867bc49147cffb2ff7cb208c1894f5177de6e0de84cbe72dd4ae0fb",
+            "existed": true,
+            "old_sha": "d44eee34f867bc49147cffb2ff7cb208c1894f5177de6e0de84cbe72dd4ae0fb"
         },
         "app/ui/faq/140-how-the-site-works/1010-does-a-plan-renewal-or-earned-storage-get-skipped-if-the-site-is-busy.md": {
             "sha": "a676f0275187051c124b36d4cc3b89c1f6286ab33fa1a4de9427d35fe07b0be1",
             "size": 448,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T06:57:19+00:00",
+        "where": "live",
+        "at": "2026-12-18T07:00:27+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +96,31 @@
             "at": "2026-12-18T06:57:19+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T06:57:21+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T07:00:24+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T07:00:24+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T07:00:24+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T07:00:27+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
