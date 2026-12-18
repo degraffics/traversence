@@ -1,103 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 862,
-   "scope": "app/lib/Vectors.php, app/lib/Preflight.php, app/lib/SearchIndex.php",
-   "n": 18568,
-   "at": "2026-12-17T22:38:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 2071,
-   "goal": "Releases' 10-minute job looks in git reliably, so its alarm stops raising and clearing (decisions/0171 \u00a75, \u00a77) for the operators.",
-   "n": 18569,
-   "at": "2026-12-17T22:38:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 2071,
-   "scope": "app/lib/ControlAlarms.php, app/scripts/releases_tick.php, app/lib/Scheduler.php",
-   "n": 18570,
-   "at": "2026-12-17T22:38:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 862,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from Preflight::supabase (the line's catch-up and lock-down reading, decisions/0163 \u00a710 and 0164 \u00a75.2); the 3-an-hour catch-up rate is the cause for the builder to measure",
-    "role": "project-manager"
-   },
-   "n": 18571,
-   "at": "2026-12-17T22:38:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 2071,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when and scope written from ControlAlarms' rel:job:quiet watch (30-minute rule) and releases_tick; decisions/0171 \u00a75, \u00a77",
-    "role": "project-manager"
-   },
-   "n": 18572,
-   "at": "2026-12-17T22:38:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 12,
-   "record": {
-    "kind": "question",
-    "body": "Ticket #12 was parked by the PM (After launch, R5: a plain-name label is no checklist item, live harm or money link; 0181 \u00a73(D)). The triage now says Do, but nothing names the gate it ticks. Who decides: the Tier 4 executive, to lift the park or keep it. Meanwhile ready to plan: scope app/lib/ControlLedger.php and app/lib/ControlAlarms.php (titles '/api/<ep> keeps failing' show the raw path); Done when '/admin/config/ledger shows' a plain name.",
-    "role": ""
-   },
-   "n": 18573,
-   "at": "2026-12-17T22:38:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 2071,
-   "done_when": "/admin/config/releases shows 'Check for builds'; releases-quiet-test passes",
-   "n": 18574,
-   "at": "2026-12-17T22:38:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 2071,
-   "scope": "app/lib/ControlAlarms.php, app/scripts/releases_tick.php, app/lib/Scheduler.php",
-   "n": 18575,
-   "at": "2026-12-17T22:38:51Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 2132,
-   "stage": "building",
-   "n": 18576,
-   "at": "2026-12-17T22:38:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244)",
-   "id": 2132,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50174314244 delivers it now, group \"restore dropped admin content\", P2, team: builder, design, verifier; with #2132. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18577,
-   "at": "2026-12-17T22:38:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50174314244, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50174314244 plan 000 (#862, #2071, #12): done \u00b7 2 planned, 1 asked \u00b7 cost $0.33",
-    "role": ""
-   },
-   "n": 18578,
-   "at": "2026-12-17T22:38:58Z"
-  },
-  {
    "session": "PM task call (139-261217223014)",
    "id": 139,
    "record": {
@@ -8815,7 +8718,18 @@
    },
    "n": 19387,
    "at": "2026-12-18T04:38:26Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50225698919)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM triage run 50225698919 (the deciding PM, Part 1): 2 tickets: 1 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50225698919/ on main; applied as triage-2035-50225698919. Undo: queue.py undo-review 2035 triage-2035-50225698919",
+    "role": ""
+   },
+   "n": 19388,
+   "at": "2026-12-18T04:39:01Z"
   }
  ],
- "last_n": 19387
+ "last_n": 19388
 }
