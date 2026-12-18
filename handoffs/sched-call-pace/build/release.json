@@ -1,0 +1,26 @@
+{
+ "ticket": 2285,
+ "title": "The one scheduler call is held at every minute: a drifted line is put back and ticketed",
+ "why": "#2285 (the senior CEO, 2026-12-18): the one scheduler call's cron line on live read every 15 minutes (dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01; Scheduled tasks read 'Every 15 minutes') while Scheduler::JOBS sets 'minute'. Cause: scheduler_call was in neither PACED nor CRITICAL, so keepPace() never looked at it; syncLines() only adds a missing line and never re-times one; Scheduler::change() marks 'changed' only for PACED jobs, so an edit of the line in cPanel left no mark and no log (job_setup read 'added'). Every fast job (support_tick, releases_tick, founder_mail_tick, control_tick, notify_release) ran at 1/15th of its pace.",
+ "changes": [
+  {
+   "what": "The one scheduler call's cron line is held at every minute (Scheduler::CRITICAL and PACED): on its own run, at most every 10 minutes, and hourly in sync(), a line at any other pace is put back through the cPanel API, whatever a 'changed' or 'removed' mark says.",
+   "where": "https://traversence.com/admin/config/scheduler?panel=1"
+  },
+  {
+   "what": "A put-back is a ticket event: it raises the alarm 'The one scheduler call had drifted from every minute' (ControlAlarms), as well as the logbook line.",
+   "where": "https://traversence.com/admin/config/control"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Admin's test: Scheduled tasks reads 'The one scheduler call: Every minute' within 10 minutes of the release going live (the call's own next run, or the hourly sync, puts the line back), and dispatch_runs shows a fast-class row each minute. 18:00:01 crash (run 4674): all 8 fast jobs 'crash' in 0 s in the same second the routine class (run 4675) started, while the routine job ran fine (82 s) and 18:15 ran the same jobs ok; Dispatcher::spawn() returns crash at once only when the process can't start or exits non-zero immediately, so a start refused at the hourly boundary. Not changed here: the per-job note isn't readable through the rows API, so that part is an inference. Tests (MariaDB 10.11, cPanel stubbed): tools/scheduler-tests/scheduler_call_pace_test.php 9 passed; founder_mail_tick, notify_release and work_orders_tick tests give the same result on the live lib and on this one (2 environment fails each, the temp path has no app/scripts). Cost: at most one cPanel read per 10 minutes. Way back: Roll back (the previous Scheduler.php).",
+ "data_reason": "",
+ "scope": [
+  "app/lib/Scheduler.php"
+ ],
+ "tests": [
+  "tools/scheduler-tests/scheduler_call_pace_test.php"
+ ],
+ "evidence": "scheduler_call_pace_test.php: 9 passed on this Scheduler.php over the live mirror's lib (MariaDB 10.11, cPanel stubbed): */15 line put back to every minute on the call's own run with a 'added' and a 'changed' mark, alarm scheduler_call_pace raised, logbook line, no cPanel read within 10 minutes, a missing line not added by keepPace while measuring; php -l clean; founder_mail_tick, notify_release and work_orders_tick tests give the same 2 environment failures on the live lib as on this one; map_check.py handoffs/2285-map.json: Go."
+}
