@@ -6,37 +6,41 @@
     "zip": "rules-699.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 00:56:37",
     "staged_at": "2026-12-18 00:56:39",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 01:03:28",
+    "live_at": "2026-12-18 01:03:28",
     "files": {
         "app/data/rules.json": {
             "sha": "fde1b2913088b1e288e0fa64ee93a20ada543e3869006e2ced7381f5c75e718f",
             "size": 24589,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq/070-suggestions-and-corrections/0040-what-happens-to-the-rules-our-team-s-automated-helpers-follo.md": {
             "sha": "e767d0a9f29f80f84c392b766551a4af12f473aceb4757b365ab634d4bf8d61a",
             "size": 299,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/TaskCall.php": {
             "sha": "ddf85e4e1e43fbb8c20a4d0d4d9021e351b2b71007d44b07f683104acdde1491",
             "size": 302944,
-            "live_was": "5b7b10e04864df3cc54fd9190de906013ae738147f8ccede7b66ff13c41ff22e"
+            "live_was": "5b7b10e04864df3cc54fd9190de906013ae738147f8ccede7b66ff13c41ff22e",
+            "existed": true,
+            "old_sha": "5b7b10e04864df3cc54fd9190de906013ae738147f8ccede7b66ff13c41ff22e"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T00:56:39+00:00",
+        "where": "live",
+        "at": "2026-12-18T01:03:32+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +50,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +90,41 @@
             "at": "2026-12-18T00:56:39+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T00:56:41+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T01:00:11+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T01:00:15+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #699's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #699 (queue.py record 699 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #741: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T01:03:28+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0182 §2 item 5 and Build order 4 (rules.json generated from CLAUDE.md and decisions, read by the site and send.py, scoped into briefs); R0 and 0182 §2.2/§2.4 rules carrie), 2026-12-18 01:03:28 UTC, ticket #699."
+        },
+        {
+            "at": "2026-12-18T01:03:28+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T01:03:28+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T01:03:31+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
