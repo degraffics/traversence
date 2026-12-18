@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:10:04.465Z",
+ "at": "2026-12-18T03:27:27.963Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -256,14 +256,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T08:26:50Z"
-  },
-  {
-   "id": 737,
-   "what": "V12 is the roster everywhere: 0180 marked superseded, code's roles and lanes match, no IT Manager",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T08:26:51Z"
   },
   {
    "id": 741,
@@ -5051,7 +5043,7 @@
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
-   "session": "PM task call (710-261218030956)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5621,7 +5613,7 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #439.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "claim-privacy-732.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": 4,
@@ -5686,7 +5678,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Escalated",
+   "status": "Waiting on the PM",
    "late": false
   },
   {
@@ -5820,9 +5812,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #177, #271, #272, #277, #424.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "v12-roster-737.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 3,
    "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); lane() maps stored it-manager via RETIRED_LANES and the 'audit' fallback to release-qa-lead; LANE_ROUTES/LANE_NAMES move it-manager to release-qa-lead, data/address/nations/privacy territories to data-trust-lead (first); new retireLanes() reassigns open it-manager tickets (data_reason, ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name. SiteHealth LANE, TaskCall reader fault, Releases before-after SQL literal, BeforeAfter owner default: release-qa-lead. TeamRunner: l.2253 compares to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager. ANSWER to the draft's question: ItManager::SLUG is 'it-manager' and applies() (l.91) tests lane()===SLUG, so it WOULD stop matching once lane() never returns it-manager; fix in this release: ItManager::applies matches lane in [release-qa-lead, data-trust-lead] (propose keeps SLUG as the role slug), so no follow-up ticket. Apply session adds tools/team-tests/lanes-v12.php (LANES has both V12 leads, refuses it-manager, retireLanes twice moves nothing, applies() true for release-qa-lead) and the 0180 appendix supersede mark + CEO claims correction (0180:320-321, docs, not site files).",
    "done_when": "0180's §5 role table and 32-role appendix are marked superseded by G1 inline (line 194 is; the appendix is to be checked). TeamRoster::LANES lists release-qa-lead and data-trust-lead and refuses it-manager, proven by a test. No open ticket is laned to it-manager (11). The CEO's two standby claims (0180:320-321) are recorded as corrected, citing 0180:320.",
@@ -5832,7 +5824,7 @@
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5841,9 +5833,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6330,7 +6322,7 @@
    "build_brief": "New app/lib/AuthThrottle.php: check(kind,key,max,window), fail(), clear(), cooldown(); table keyed by one-way HMAC of kind+key (decisions/0052). New migration app/migrations/755_auth_throttle.sql (CREATE TABLE IF NOT EXISTS, safe twice). app/lib/staging-tables.php: class auth_throttle (R14/0165 §3, zip check blocks otherwise). app/lib/Thresholds.php: add GATES keys auth_login_email_max 8, auth_login_ip_max 30, auth_window_min 15, auth_pw_max 5, guest_code_tries 12, resend_cooldown_min 10, resend_day_max 5 (Tier 4 to confirm). login.php: check before Auth::attemptLogin, fail on 401, clear on success, 429 too_many with wait; drop stale TODO. change-password.php and email/request-change.php: shared 'pw' bucket per user id before the password check, fail on wrong, clear on success, 429. GuestInquiries::byCode: replace session gq_tries with AuthThrottle on IP hash + code-hash prefix (12/h, survives new sessions). ListingMessages::resendConfirm: cooldown per code plus per-address daily cap. leave.php: map throttle errors to 429. Tests: apply session adds tools/ test of repeated failures refused per file. Answers prior draft questions: staging-tables.php and Thresholds.php now in scope. Follow-up: other endpoints' guessing limits not in this release.",
    "done_when": "On live, N wrong sign-in passwords for one email, or from one address, get a refused (429) answer with a retry time, and the right password is refused until the lockout ends; N wrong current-password tries on change-password.php are refused the same way, and request-change.php shares that count; wrong guest codes at listing/api/leave.php are refused after N tries, and a resend (ListingMessages::resendConfirm) inside the cooldown is refused with the wait shown; N, the lockout minutes and the cooldown seconds are Thresholds settings read by AuthThrottle (none only in code), the refusals say how to go on (R26); tests prove repeated failures are refused and a success clears the count; a re-check of login.php:14,27-31, change-password.php:24-28, request-change.php:29-34 and leave.php:46,48,57 finds each defect gone; live, synced and byte-checked",
    "session": "",
-   "returned": "Returned to the queue Dec 17, 03:22 UTC: PM task call (755-261217032016) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 755-261217043421 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10913,7 +10905,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "done_when": "A verify that can't read its page, or a question already answered, isn't run again until something changes: its check passes on live and stays passing.",
+   "done_when": "verify-repeat-gate-2160-test passes",
    "session": "",
    "returned": "",
    "help": [],
@@ -10985,7 +10977,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "done_when": "A page the verify can't read goes to the audit team member who reads it as a person; ticket records are read from the ticket thread: its check passes on live and stays passing.",
+   "done_when": "audit-route-2162-test passes",
    "session": "",
    "returned": "",
    "help": [],
@@ -11170,7 +11162,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "done_when": "pm-run's thinking steps (triage, plan) use the site's Batch lane, not the repository's own BATCH_API_KEY: its check passes on live and stays passing.",
+   "done_when": "site-batch-lane-2174-test passes",
    "session": "",
    "returned": "",
    "help": [],
@@ -11297,6 +11289,72 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2181,
+   "at_utc": "2026-12-18T03:16:56Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Decide: Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
+   "what": "Decide: Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
+   "was": "task",
+   "why": "The Project Manager asks the Founder to approve task #733 (Tier 5, decisions/0182 Settled 3): The queue review (#618, the CEO's review, queue move 1764): replaces #175, #205.",
+   "source": "the Project Manager (approval of task #733)",
+   "owner": "",
+   "release": "",
+   "ticket": "resolution",
+   "stage": "brief",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Resolution · Brief",
+   "status": "Brief being written",
+   "late": false
+  },
+  {
+   "id": 2182,
+   "at_utc": "2026-12-18T03:26:01Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket",
+   "what": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket",
+   "was": "task",
+   "why": "ADR check: already set. Blueprint Step 3 order (expedited first) and Step 4 (the PM plans every do ticket); #2616 already added named and expedited candidates to do_groups. So this repairs a set rule. The run writes no reason on the tickets, so the cause is unseen: do-groups' skipped map goes only to dg.txt in the run. Done when: a named test where do-groups with --tickets naming an unplanned expe",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 03:26 UTC · Create new ticket, draft #31",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket: its check passes on live and stays passing.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11331,11 +11389,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 42,
-    "new_since_last_audit": 42,
+    "total": 43,
+    "new_since_last_audit": 43,
     "trend": "new",
     "by": {
-     "TaskCall": 33,
+     "TaskCall": 34,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11627,7 +11685,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 171,
+   "TaskCall": 172,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11726,16 +11784,17 @@
     "ticket": 2061,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): Release scope (2) needs tools/page-audit/land.py and triage.py, which were not given; send them to change tools-only landing and question routing."
-   },
-   {
-    "ticket": 21,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 402,
+   "count": 399,
    "last_day": [
+    {
+     "record": 35493,
+     "ticket": 710,
+     "kind": "outcome",
+     "words": "Task call 710-261218030956: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
     {
      "record": 35360,
      "ticket": 744,
@@ -11849,18 +11908,12 @@
      "ticket": 701,
      "kind": "incident",
      "words": "0182: PM task call (701-261218005705) · task #701 · 2026-12-18 01:06 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 35017,
-     "ticket": 701,
-     "kind": "outcome",
-     "words": "Task call 701-261218005705: failed · the built stylesheet is in the mirror, but no layout-shift setting is on the live …"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (42): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (43): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -11886,11 +11939,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17526,
+   "agent": 17539,
    "escalation": 241,
    "substitution": 561,
-   "person": 2929,
-   "governance": 196
+   "person": 2949,
+   "governance": 197
   },
   "agent_share": 0.956,
   "days": [
@@ -12000,17 +12053,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 358,
+    "agent": 371,
     "escalation": 7,
     "substitution": 7,
-    "person": 236,
-    "governance": 1
+    "person": 256,
+    "governance": 2
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 20,
+    "agent": 21,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12077,12 +12130,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 989,
-    "governance": 19
+    "person": 998,
+    "governance": 20
    },
    {
     "role": "Guard rails",
-    "agent": 1035,
+    "agent": 1036,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12114,10 +12167,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14592,
+    "agent": 14600,
     "escalation": 167,
     "substitution": 365,
-    "person": 1095,
+    "person": 1102,
     "governance": 106
    },
    {
@@ -12125,7 +12178,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 353,
+    "person": 357,
     "governance": 24
    },
    {
@@ -12194,7 +12247,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 649,
+    "agent": 652,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13049,7 +13102,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13070,13 +13123,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 121,
-    "governance": 0
+    "person": 130,
+    "governance": 1
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13085,10 +13138,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 221,
+    "agent": 229,
     "escalation": 7,
     "substitution": 5,
-    "person": 69,
+    "person": 76,
     "governance": 1
    },
    {
@@ -13097,7 +13150,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 31,
+    "person": 35,
     "governance": 0
    },
    {
@@ -13139,7 +13192,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 57,
+    "agent": 60,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13335,10 +13388,10 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 173,
-  "briefs_being_completed": 5,
+  "planning": 174,
+  "briefs_being_completed": 6,
   "building": 2,
-  "implementation": 1,
+  "implementation": 2,
   "confirmation": 72,
   "stuck": 45,
   "done": 981
