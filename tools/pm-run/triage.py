@@ -1236,6 +1236,20 @@ def lost_verifies(q, only=None):
 
 
 
+NAMED = 'PM run (named): '
+PLAN_STEP_WHYS = ('its scope or Done when is missing: its plan step', 'an Audit ticket: its plan opens its Work ticket')
+
+
+def named_note(acts, t, why):
+    """#2182: a ticket pm-run was asked for by number (tickets=) that is neither planned nor delivered gets one note on it saying why,
+    never silence; the same reason is not written twice (the kind of reason, before any ':' detail, is the key)."""
+    key = NAMED + why.split(':')[0]
+    if any(key in _line(h) for h in t.get('history') or []) or any(x['id'] == t['id'] and key in x['note'] for x in acts):
+        return
+    acts.append({'id': t['id'], 'kind': 'decision', 'note': key + '. Named for this run (tickets=) but not planned or delivered now: ' + short(why, 300) +
+                 '. It is taken when that clears (#2182).'})
+
+
 def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None, run='', held=None):
     """Pure-ish: the Do tickets ready to deliver, grouped (the triage's group, at most GROUP_MAX a release), the most urgent first.
     Ready: still open in the queue, its goal, Done when and scope written (#2061 r2e: the plan step writes them first), no session or
@@ -1292,6 +1306,8 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
                          '(the executive over its lane, with the Prior Ruling Check), never a builder (#637, run 49969130394).'})
         if why in ('its scope or Done when is missing: its plan step', 'an Audit ticket: its plan opens its Work ticket') and plans is not None:
             plans.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
+        if why and only and i in only and t and not (plans is not None and why in PLAN_STEP_WHYS):
+            named_note(acts, t, why)   # #2182: a ticket the run was asked for by number says why it is not delivered, on the ticket
         if why:
             skipped[why if not why.startswith(('watched: ', 'held: ', 'stage order: ', 'a watched condition now')) else why.split(':')[0]] = skipped.get(why if not why.startswith(('watched: ', 'held: ', 'stage order: ', 'a watched condition now')) else why.split(':')[0], 0) + 1
             continue
@@ -1326,6 +1342,11 @@ def do_groups(q, done_dir, most=1, only=None, plans=None, acts=None, moves=None,
         if st == 'again':
             t = dict(t, retake=again, retake_by=retake_by(t))   # pm-run answers its earlier question and frees the earlier run's claims
         ready.append((PRIO.get(v.get('priority'), 3), int(t.get('priority') or 4), i, v, t))
+    for i in sorted(only or ()):   # #2182: a named ticket with no candidate (not open, at Confirmation, no Do verdict) is told why too
+        if i not in vs:
+            t = live.get(i)
+            named_note(acts, t or {'id': i, 'history': []}, 'not open' if not t else 'at Confirmation' if at_confirmation(t) else
+                       'no Do verdict and not Critical or expedited: its triage decides')
     ready.sort(key=order_key)
     groups, seen = [], set()
     for p, qp, i, v, t in ready:
