@@ -171,6 +171,14 @@ $p2 = $mk('tv-q.zip'); BeforeAfter::begin($pdo, $p2, 'tv-q.zip', $sha, false); $
 $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['ba:' . $p2, json_encode($d)]);
 $r3 = $pull($p2, 'block');
 $t('(b) an after block on main reaches the same decision step as a block (it withdraws there), never as a pass', str_contains($r3, 'DECIDED #' . $p2 . ' block') && !str_contains($r3, 'pass'), $r3);
+// #692 (R38): a verdict's ping under a minute after the last look in git is not held by that pace: the release still moves on (here an
+// after pass decided) in the same call, and the answer says "advanced" with the 429, so a build's ping still waits and asks again
+$p3 = $mk('tv-r.zip'); BeforeAfter::begin($pdo, $p3, 'tv-r.zip', $sha, false); $d = $ba($p3); $d['phase'] = 'after'; $d['asked_at'] = time() - 120; $d['before_seconds'] = 10;
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['ba:' . $p3, json_encode($d)]);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['git_seen_ping', json_encode(['at' => time()])]);
+$r4 = (string) shell_exec('TV_TEST=1 ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/tickverdict-pull.php') . ' ' . escapeshellarg($root) . ' ' . $p3 . ' pass 2>&1');
+$t('#692: a ping under a minute after the last look still decides the verdict in its call (an after pass)', str_contains($r4, 'DECIDED #' . $p3 . ' pass') && $ba($p3) === null, [$r4, $ba($p3)]);
+$t('#692: … and says too_soon with advanced true; no look in git was made (no inbox listing asked)', str_contains($r4, 'too_soon') && str_contains($r4, '"advanced":true') && !str_contains($r4, 'releases/inbox'), $r4);
 $src = (string) file_get_contents($root . '/website/api/releases-pull.php');
 $t('(b) the endpoint runs advance under the ping\'s grant and reads nothing from the request', str_contains($src, 'Releases::asPing(fn () => BeforeAfter::advance($pdo))') && !preg_match('/\$_(GET|POST|REQUEST|COOKIE)|php:\/\/input|Response::(json|input|unwrap)/', $src));
 $t('G27: the endpoint runs the release watch too (the 3-way sync pings it on its commit), after advance', str_contains($src, 'ReleaseWatch::tick($pdo)') && strpos($src, 'ReleaseWatch::tick($pdo)') > strpos($src, 'BeforeAfter::advance($pdo)'));
