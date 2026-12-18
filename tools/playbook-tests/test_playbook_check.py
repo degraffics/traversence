@@ -19,7 +19,7 @@ class T(unittest.TestCase):
     def test_shipped_playbook_passes_and_lists_gaps(self):
         errs, gaps, unchecked = pc.check(DOC)
         self.assertEqual(errs, [])
-        self.assertEqual(len(gaps), 4)
+        self.assertEqual(len(gaps), 5)
         self.assertTrue(any('data-correction' in g.lower() for g in gaps))
         self.assertTrue(any('hub audit check' in g.lower() for g in gaps))
         self.assertEqual(len(unchecked), 2)
@@ -28,7 +28,7 @@ class T(unittest.TestCase):
         self.assertTrue(any('no tool' in e for e in refused(lambda s: s[0].pop('tool'))))
 
     def test_tool_not_in_registry_refused(self):
-        def m(s): s[9]['tool'] = {'kind': 'live_read', 'ref': 'nonesuch'}
+        def m(s): s[10]['tool'] = {'kind': 'live_read', 'ref': 'nonesuch'}
         self.assertTrue(any('nonesuch' in e for e in refused(m)))
 
     def test_missing_repo_tool_refused(self):
@@ -83,7 +83,7 @@ class T(unittest.TestCase):
 
     def test_hub_example_steps_are_present(self):
         ids = [s['id'] for s in DOC['playbooks'][0]['steps']]
-        self.assertEqual(ids, ['issue.d1', 'issue.d2', 'issue.d3', 'issue.e1', 'issue.e2', 'issue.r1', 'issue.r2', 'issue.r3', 'issue.v1', 'issue.v2'])
+        self.assertEqual(ids, ['issue.d1', 'issue.d2', 'issue.d3', 'issue.e1', 'issue.e2', 'issue.r0', 'issue.r1', 'issue.r2', 'issue.r3', 'issue.v1', 'issue.v2'])
 
 
 if __name__ == '__main__':

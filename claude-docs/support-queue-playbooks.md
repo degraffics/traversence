@@ -46,20 +46,23 @@ Times below are Critical / Urgent / Due / Routine, in minutes or hours. **Code o
 
 | Step | Who | How | Must return | By when | What code does with it |
 |---|---|---|---|---|---|
-| **r1** Build the two missing tools, only while they don't exist | **Session as** Build & QA Sessions (21; no TeamRunner step) | **Tools to build:** the **hub audit check** (read-only, recurring) and a **data-correction action with backup and Undo** | Named tests pass; evidence attached | 15 min / 30 / 2 h / 8 h | Rework; two failures escalate. A child ticket may carry it: this ticket waits Pending · Other ticket |
-| **r2** Package, release, byte check. **Code only** | `send.py`, Releases, ReleaseWatch (accountable: Release & QA Engineering Lead) | `smoke` (check-tools.json) | Zip accepted; changed pages load; live and byte-checked | 15 min / 30 / 2 h / 8 h | A failed smoke check rolls back and returns to Resolving with the reason |
-| **r3** Correct the listings' hub assignment. **Code only** | The data-correction action, called by the CIO (6) | **Tool to build** (same as r1) | Backup id; before and after per listing; the after-value read back equals the corrected one; Undo offered | 10 min / 30 / 5 h / 5 h | No-go: restore the backup; escalate on two failures. Data fixes go live once their checks pass, backed up, with Undo, in the digest (R5) |
+| **r0** Fix the cause: the crawler assigns only Open hubs | **Session as** Build & QA Sessions (21) | Full change process (Build, Package, Release) with its own integration map (`map_check.py`); **tool to build:** the crawler change (`workers/crawler/`) with named tests | Tests pass: only Open hubs are assigned; a listing outside every Open hub is held unassigned, never forced into the nearest hub (0164, R28). Evidence: test output, map, package | 12 min / 40 / 6 h 40 / 6 h 40 | Rework; two failures escalate. May run as a child ticket: this ticket waits Pending · Other ticket |
+| **r1** Build the two missing tools, only while they don't exist | **Session as** Build & QA Sessions (21; no TeamRunner step) | **Tools to build:** the **hub audit check** (read-only, recurring) and a **data-correction action with backup and Undo** | Named tests pass; evidence attached | 10 min / 25 / 2 h / 5 h | Rework; two failures escalate. A child ticket may carry it: this ticket waits Pending · Other ticket |
+| **r2** Package, release, byte check. **Code only** | `send.py`, Releases, ReleaseWatch (accountable: Release & QA Engineering Lead) | `smoke` (check-tools.json) | Zip accepted; changed pages load; live and byte-checked | 10 min / 25 / 2 h / 5 h | A failed smoke check rolls back and returns to Resolving with the reason |
+| **r3** Correct the existing listings' hub assignment (after r0, so it stays corrected). **Code only** | The data-correction action, called by the CIO (6) | **Tool to build** (same as r1) | Backup id; before and after per listing; the after-value read back equals the corrected one; Undo offered | 5 min / 25 / 5 h / 5 h | No-go: restore the backup; escalate on two failures. Data fixes go live once their checks pass, backed up, with Undo, in the digest (R5) |
 
 ### Verifying (allowed 5 min / 15 min / 1 h / 4 h)
 
 | Step | Who | How | Must return | By when | What code does with it |
 |---|---|---|---|---|---|
-| **v1** Verify. **Code only** | The fixed Verify procedure (accountable: Operations & Reconciliation Manager, 23, step `audit`) | **Tool to build:** the hub audit check, read on live | Listings shown publicly in a hub that is not Open: 0. Each Done-when Go or No-go with evidence | 3 min / 10 / 45 / 3 h | Go: on to v2. No-go: back to Resolving, the gap named. "Couldn't check": Escalated |
+| **v1** Verify. **Code only** | The fixed Verify procedure (accountable: Operations & Reconciliation Manager, 23, step `audit`) | **Tool to build:** the hub audit check, read on live | Listings shown publicly in a hub that is not Open: 0, and still 0 on the next recurring run. Each Done-when Go or No-go with evidence | 3 min / 10 / 45 / 3 h | Go: on to v2. No-go: back to Resolving, the gap named. "Couldn't check": Escalated |
 | **v2** Delivered reply. **Code only** | `SupportQueue` reply via `Notify::send` (accountable: Customer Support Specialists, 18, step `support`) | `live_read: support` | Delivered by the site's email and the requester's inbox; recorded in the thread | 1 min / 3 / 10 / 30 | Go: Resolved (never without a delivered reply, 0184 §5). A bounce escalates |
 
 Any step past its time escalates one tier, and a No-go that isn't listed above escalates too (0184 §2; 0183 §7). Only a true Tier V question reaches Jason, as a Decision Brief through the CEO (R20).
 
 ## What doesn't exist yet (the gaps the check lists)
+
+0. **The crawler fix itself** (r0): the crawler assigning only Open hubs, with its named tests.
 
 1. **A read-only hub data diagnosis** (d2): lists listings whose hub is not Open, the run that assigned them, and the routes that could change it.
 2. **A data-correction action with backup first and an Undo** (r1, r3): the Correct data action's tool for this kind of fix.
