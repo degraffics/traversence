@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 50288262351 group 000 (#2110): partial (#2110 partial) \u00b7 team-vet-2110-r4.zip. Partial: it clears the 43-role failure for every role whose test is one ticket's step, but two roles stay untested. The System Architect's handoff step is off at the Planning ceiling, which only the Founder raises. Ops Reconciliation's work is the daily audit, not one ticket's\u2026 \u00b7 not landed on main: the branch claude/team-vet-2110-r4 it names team-vet-layer2-2110-test (team-vet-layer2-2110-test passes); team-vet-layer3-2110-test (team-vet-layer3-2110-test passes); team-vet-layer4-2110-test (team-vet-layer4-2110-test passes), which are not in the commit being landed: the staging look would withdraw it (\"no such test in the repo\", #677, #678). Write the test under tools/<area>-tests/ and commit it beside the zip (#2067 r2i); cost $1.78",
-    "role": "Project Manager"
-   },
-   "n": 20159,
-   "at": "2026-12-18T11:53:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50288262351)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50288262351 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan skipped. https://github.com/degraffics/traversence/actions/runs/50288262351",
     "role": ""
    },
@@ -4357,7 +4346,24 @@
    },
    "n": 20558,
    "at": "2026-12-18T21:15:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "One incident register: the single source the system learns from",
+    "why": "Jason, 2026-12-18 ~21:20: 'shouldnt the incident report be all encompassing \u2026 one true source to learn from?' R3 check: nothing sets a single register yet (git grep). Three records exist: ticket incidents (QueueDispatch.php:471), Corrections (Corrections.php, #612) and IR-#### (ControlIncidents.php; 0175's note of 2026-11-21). Suggest a change to 0175: the IR register becomes the one source. All t",
+    "source": "Jason 2026-12-18; decisions/0175 note 2026-11-21; #612; QueueDispatch.php:471",
+    "goal": "",
+    "level": "due",
+    "done_when": "Every rule break, agent correction and system trip appears once in the IR register with its evidence and repeat count; a repeat opens its 'make this a check' task; the resulting rule shows in rules-brief.json.",
+    "type": "idea",
+    "words": "Jason, 2026-12-18 ~21:20: 'shouldnt the incident report be all encompassing \u2026 one true source to learn from?' R3 check: nothing sets a single register yet (git grep). Three records exist: ticket incidents (QueueDispatch.php:471), Corrections (Corrections.php, #612) and IR-#### (ControlIncidents.php; 0175's note of 2026-11-21). Suggest a change to 0175: the IR register becomes the one source. All three writers feed it with nothing parallel added. Each entry records kind, rule or cause, who or what, evidence, and repeat counts per rule, role and cause. A repeat opens 'Make this a check or rule' (Corrections' REPEAT), and the resulting rule lands in rules-brief.json. Under 0184, an alert or failure escalates its ticket. Order: after #2263 r5h.",
+    "refs": []
+   },
+   "n": 20559,
+   "at": "2026-12-18T21:16:36Z"
   }
  ],
- "last_n": 20558
+ "last_n": 20559
 }
