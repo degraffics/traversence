@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T21:13:02.853Z",
+ "at": "2026-12-18T23:00:49.278Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10,12 +10,12 @@
    "at_utc": "2026-12-18T03:26:01Z"
   },
   {
-   "id": 2199,
-   "what": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
-   "owner": "system · System Architect",
-   "tier": 1,
-   "offered_utc": "",
-   "at_utc": "2026-12-18T08:07:16Z"
+   "id": 2244,
+   "what": "Two gaps found 2026-12-18: (1) a skip reason 'its question waits for its answer' names no question: its text must appear on the ticket's export and in queue-moves so any session can read it; (2) queue.py pm <id> reopen applies only to Done tickets, so a Confirmation ticket after a failed verify has no documented path back to Planning (#2110 needed a hand stage move, move 20103). Related: #2199.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-18T23:00:15Z",
+   "at_utc": "2026-12-18T11:42:17Z"
   },
   {
    "id": 47,
@@ -378,14 +378,6 @@
    "at_utc": "2026-12-11T18:53:02Z"
   },
   {
-   "id": 1241,
-   "what": "Tier 4 review of task #1216: Alarm: Bluehost stays down",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-12T20:35:11Z"
-  },
-  {
    "id": 1286,
    "what": "Tier 4 review of task #728: AI credits and spend caps hold on a database error and under parallel asks",
    "owner": "system · System Architect",
@@ -631,7 +623,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Jumps to the exact card",
-   "session": "",
+   "session": "PM task call (7-261218230019)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -701,7 +693,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "QuickBooks etc. open in the browser",
-   "session": "",
+   "session": "PM task call (9-261218230028)",
    "returned": "",
    "help": [],
    "lane": "",
@@ -1532,7 +1524,7 @@
    "tier": null,
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a ⓘ button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest ↗' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/…-tests check that the rules sit in client-order.php (class names, ⓘ, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
    "done_when": "Order details, Files and Shipping pass at 390",
-   "session": "",
+   "session": "PM task call (48-261218230033)",
    "returned": "Returned to the queue Dec 18, 12:03 UTC: PM task call (48-261217133009) was silent on it.",
    "help": [
     "Help request: task call 48-261217094651 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -1635,7 +1627,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (58-261218225819)",
    "returned": "Returned to the queue Dec 18, 18:30 UTC: Builder (session_01CXLi5kk7RuUPKte8WzvQbE) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -1654,7 +1646,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -2405,7 +2397,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -3802,7 +3794,9 @@
    "done_when": "A report in site-audit/ lists every flag the page tree's run raises (unlisted, missing, archived in a menu, removed but reachable, dead menu/rail links), each page with its address and the flag, taken from the live mirror (traverse-3way-sync/); no new check added.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (escalation): 3 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -5286,7 +5280,7 @@
    "tier": 3,
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "done_when": "A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.",
-   "session": "",
+   "session": "PM task call (722-261218225939)",
    "returned": "Returned to the queue Dec 18, 14:00 UTC: PM task call (722-261218020041) was silent on it.",
    "help": [
     "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6181,7 +6175,7 @@
    "tier": 5,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "",
+   "session": "PM task call (759-261218223101)",
    "returned": "Returned to the queue Dec 18, 18:45 UTC: PM task call (759-261217234502) was silent on it.",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -6362,7 +6356,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 7:00 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/adm",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 7:00 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/adm",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6397,7 +6391,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 7:00 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/co",
+   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 7:00 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/co",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
@@ -6432,7 +6426,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 951 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 582.5 h (about 3 an hour, done in about 191 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 903 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 588.6 h (about 3 an hour, done in about 193 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -7094,7 +7088,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 7:15 PM UTC · last started Dec 18, 7:00 PM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/conf",
+   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 7:15 PM UTC · last started Dec 18, 7:00 PM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/conf",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053-2.zip",
@@ -7902,7 +7896,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 6:55 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 6:55 PM UTC · last started Dec 18, 6:45 PM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -7944,13 +7938,13 @@
    "tier": null,
    "build_brief": "Task #1241: Tier 4 review of task #1216: Alarm: Bluehost stays down\nWhy: Tier 4 review (decisions/0180 §4) of task #1216: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3657). (source: the CIO (Tier 4 review of task #1216))\nGoal: Protects the live site's availability (live harm if hosting stays down, R5): the CIO with the CTO review the alarm 'Bluehost stays down' (task #1216) before it is closed, per decisions/0180 §4 (Tier 4 review) and decisions/0171 §7's note of 2026-12-09 (stays-down alarms open a ticket; a page-load/database duty part down is Critical); Bluehost has no backup (decisions/0163, services table: 'no back\nDone when: The Tier 4 review's 5 checks (logbook run #3657) are recorded on this ticket with the CIO's and CTO's verdict, and the Bluehost alarm is cleared on the board (alarm closed by itself, 0171 §7 note) or its live-harm state is passed to Tier 5 as a Decision Brief.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "The Tier 4 review's 5 checks (logbook run #3657) are recorded on this ticket with the CIO's and CTO's verdict, and the Bluehost alarm is cleared on the board (alarm closed by itself, 0171 §7 note) or its live-harm state is passed to Tier 5 as a Decision Brief.",
-   "session": "",
+   "session": "PM task call (1241-261218230037)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"No site file and no repository tooling file to scope: #1241 is a Tier 4 review of alarm #1216 (decisions/0180 §4), so queue.py plan would be refused. As answered on questions #21130, #21403 and #21628, it should be routed as a review task (no draft, no scope) by the Project Manager. Who decides: th…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7959,9 +7953,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8022,7 +8016,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The ticket's thread shows the ADR manager's check (cited decisions, 'already set' or 'open') and the Tier 4 review with its Prior Ruling Check recorded before any live release (decisions/0180 §4).",
-   "session": "",
+   "session": "PM task call (1257-261218230043)",
    "returned": "Returned to the queue Dec 18, 10:46 UTC: PM task call (1257-261217224544) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -8035,7 +8029,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Waiting on approval",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8190,7 +8184,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 18, 6:15 PM UTC · last started Dec 18, 5:15 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/con",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 18, 6:15 PM UTC · last started Dec 18, 5:15 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/con",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8293,7 +8287,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:55 PM UTC · last started Dec 18, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6154. Opened by the ",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:55 PM UTC · last started Dec 18, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6154. Opened by the s",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8328,7 +8322,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 18, 4:45 PM UTC · last started Dec 18, 3:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6137. Opened by the system;",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 18, 10:18 PM UTC · last started Dec 18, 9:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6172. Opened by the system",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053.zip",
@@ -8369,7 +8363,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 4:45 PM UTC · last started Dec 18, 3:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6138. Opened by the system; it",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 10:18 PM UTC · last started Dec 18, 9:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6173. Opened by the system; i",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-1381-2071.zip",
@@ -9009,7 +9003,7 @@
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "session": "",
+   "session": "PM task call (2067-261218225918)",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -9383,8 +9377,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (2086-261218101547)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 22:16 UTC: PM task call (2086-261218101547) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9402,7 +9396,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -9938,7 +9932,7 @@
    "shown": "planning",
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
-   "late": false
+   "late": true
   },
   {
    "id": 2157,
@@ -10821,11 +10815,11 @@
    "tier": 1,
    "build_brief": "Task #2199: After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session\nWhy: ADR check: already set. Blueprint Step 11: the PM calls the audit team after Publish, the Verifier member checks each Done-when item, and only the team's pass sets Done; R0: code does the routine work. This repairs a set rule. Suggested Done when: a named test where a ticket at Confirmation whose PM verify ended done (passHeld empty) gets one Verifier call dispatched (a task call kind 'independent (source: CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 08:07 UTC · Create new ticket, draft #34)\nGoal: Live harm: no ticket with a release reaches Done unless a session happens to verify it independently\nIn scope: In scope:\nAfter a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. What happens when a review asks for changes after a ticket is Done?\", faq.md#i-m-on-the-traversence-team-what-happens-when-a-review-asks-; 0089 (No session files for machines; empty sessions go after a day), decisions/0089-no-session-files-for-machines.md; \"I'm on the Traversence team. When does a release count as live, and who runs the sync after it?\", faq.md#i-m-on-the-traversence-team-when-does-a-release-count-as-liv; \"I'm on the Traversence team. How does the Project Manager choose between a session, the Batch API or.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session: its check passes on live and stays passing.\nDecisions: 0089 No session files for machines; empty sessions go after a day; 0110 Data separation: three realms (member, business, admin), walls in the database, not only in the code; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session: its check passes on live and stays passing.",
-   "session": "",
+   "session": "PM task call (2199-261218225929)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 1,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10834,9 +10828,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Next up",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11062,7 +11056,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "done_when": "question-text-export-test passes; reopen-confirmation-test passes",
@@ -11070,16 +11064,16 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 1,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-18T23:00:15Z",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Next up",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11090,7 +11084,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 2, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11194,45 +11188,6 @@
    "late": false
   },
   {
-   "id": 2256,
-   "at_utc": "2026-12-18T14:00:02Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guide weather and roads keeps flapping",
-   "what": "Alarm: Guide weather and roads keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads set aside by the scheduler (4 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6087. Opened by the system; it closes by its",
-   "source": "The system: an alarm (dispatch:guide_live_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2256 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2258,
    "at_utc": "2026-12-18T15:06:21Z",
    "gauge": "area:issues",
@@ -11307,7 +11262,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -11865,12 +11820,12 @@
    "was": "task",
    "why": "Jason, 2026-12-18 ~20:00 UTC: 'I have not recieved a push, so what has gone live?' #2283 closed on email-only evidence (move 20514). Map handoffs/2283-push-map.json (PR #2759): the push channel exists; Notify::pushOn needs a live push_subs row, and with none Notify::send writes no push route and no reason.",
    "source": "Session (session_01CXLi5jFyjTWkF398hP2WKw), in Create new ticket, 2026-12-18 20:16 UTC · Create new ticket, draft #37",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #2290: Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\nWhy: Jason, 2026-12-18 ~20:00 UTC: 'I have not recieved a push, so what has gone live?' #2283 closed on email-only evidence (move 20514). Map handoffs/2283-push-map.json (PR #2759): the push channel exists; Notify::pushOn needs a live push_subs row, and with none Notify::send writes no push route and no reason. (source: Session (session_01CXLi5jFyjTWkF398hP2WKw), in Create new ticket, 2026-12-18 20:16 UTC · Create new ticket, draft #37)\nGoal: Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\nIn scope: In scope:\nFounder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Traversence team. What does the Founder get a push or email for?\", faq.md#i-m-on-the-traversence-team-what-does-the-founder-get-a-push).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Changing public addresses beyond what this names: its own ticket, with its review (0180 §4).\nDone when: A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
    "done_when": "A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
    "session": "PM task call (2290-261218202435)",
    "returned": "",
@@ -11883,6 +11838,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
    "status": "In progress",
@@ -11935,7 +11892,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3183 overlapping job run(s), 10 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3184 overlapping job run(s), 10 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11963,7 +11920,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "Next up",
    "late": false
   },
   {
@@ -12045,11 +12002,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 1,
    "build_brief": "",
    "done_when": "Release #784 clears by itself on live, with evidence; a passing re-check sets paused=0; a couldn't-check re-runs on the next tick within limits; a timeout on an unchanged page never pauses; #2258's 'Jason presses re-check' step dropped.",
-   "session": "",
+   "session": "PM task call (2300-261218212113)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -12058,16 +12015,109 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2300 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
+   "late": false
+  },
+  {
+   "id": 2301,
+   "at_utc": "2026-12-18T21:16:48Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "One incident register: the single source the system learns from",
+   "what": "One incident register: the single source the system learns from",
+   "was": "task",
+   "why": "Jason, 2026-12-18 ~21:20: 'shouldnt the incident report be all encompassing … one true source to learn from?' R3 check: nothing sets a single register yet (git grep). Three records exist: ticket incidents (QueueDispatch.php:471), Corrections (Corrections.php, #612) and IR-#### (ControlIncidents.php; 0175's note of 2026-11-21). Suggest a change to 0175: the IR register becomes the one source. All t",
+   "source": "Session (session_01CXLi5iRtWcnwyUVJ9brSka), in Create new ticket, 2026-12-18 21:16 UTC · Create new ticket, draft #39",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "Every rule break, agent correction and system trip appears once in the IR register with its evidence and repeat count; a repeat opens its 'make this a check' task; the resulting rule shows in rules-brief.json.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2303,
+   "at_utc": "2026-12-18T21:30:03Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "Planning sets each release's run profile (route, model, expected context, cost) as its guard rail",
+   "what": "Planning sets each release's run profile (route, model, expected context, cost) as its guard rail",
+   "was": "task",
+   "why": "Jason, ~21:30: 'we need to adjust for condensing... planning should anticipate the build method, session, llm, batch etc. and based on usage controls it would set expected parameters to ward off issues and losses.' He also accepted that one builder may run past 200k to finish a release, handing off only at its handoff point. Already set (R3): 0183 §1/§10 (cheapest route and model), §4 (measured no",
+   "source": "Session (session_01CXLi5iRtWcnwyUVJ9brSka), in Create new ticket, 2026-12-18 21:30 UTC · Create new ticket, draft #40",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "Every approved plan carries a run profile; each release's actual usage is compared against it on the ticket; a drift past it pauses that call only and opens its cause; R6 cites the plan's limit.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2306,
+   "at_utc": "2026-12-18T23:00:21Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Anthropic's own usage and cost in the operations register (Admin API key)",
+   "what": "Anthropic's own usage and cost in the operations register (Admin API key)",
+   "was": "task",
+   "why": "Jason converted the Claude Console to a team organization on 2026-12-18 ~22:59 UTC (now 'Traversence.com', same organization ID). That removes decisions/0163 §7's blocker ('No Admin API key: the Console is an individual account'). Plan already set: future-considerations.md 'The Claude Console as an organization': ANTHROPIC_ADMIN_KEY in .env, read-only use for usage and cost, kept only in the passw",
+   "source": "Session (session_01CXLi5iRtWcnwyUVJ9brSka), in Create new ticket, 2026-12-18 23:00 UTC · Create new ticket, draft #41",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "Jason enters the key through the site; the Anthropic row shows Anthropic's own usage and cost beside the site's count; the existing ANTHROPIC_API_KEY is unchanged and AI features still answer.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Jason enters the key through the site\": it names no page, quoted words, test or live-read read the verifier can read; \"the Anthropic row shows Anthropic's own usage and cost beside the site's count\": it names no page, quoted words, test or live-read read the verifier can read; \"the existing ANTHROPIC_API_KEY is unchanged and A",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -12104,10 +12154,12 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 49,
+    "total": 51,
     "new_since_last_audit": 47,
     "trend": "new",
     "by": {
+     "Design reviewer / Build / support-live-read": 1,
+     "Design reviewer / Build / support-live-read (r5f3)": 1,
      "TaskCall": 40,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
@@ -12171,12 +12223,13 @@
     "label": "An apply blocked at send (its files held by another release)",
     "step": "apply",
     "role": "release-qa-lead",
-    "total": 9,
+    "total": 10,
     "new_since_last_audit": 2,
     "trend": "up",
     "by": {
      "apply call": 1,
      "release check (before and after)": 2,
+     "Senior CEO / batch.py": 1,
      "TaskCall": 6
     },
     "logic": "TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts",
@@ -12232,10 +12285,11 @@
     "label": "A cause named and fixed before it was verified",
     "step": "review",
     "role": "project-manager",
-    "total": 5,
+    "total": 6,
     "new_since_last_audit": 0,
     "trend": "same",
     "by": {
+     "Builder #2290 release 2 / senior CEO go": 1,
      "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 3,
      "CEO review": 1,
      "GaugeTasks::advance": 1
@@ -12423,13 +12477,17 @@
    "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
    "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
    "senior CEO": 2,
+   "Senior CEO / batch.py": 1,
    "collect (DraftCheck::scopeFor)": 1,
    "builder session": 1,
+   "Builder #2290 release 2 / senior CEO go": 1,
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1,
    "CEO": 1,
    "r5f builder": 1,
    "senior CEO (builder brief)": 1,
+   "Design reviewer / Build / support-live-read": 1,
+   "Design reviewer / Build / support-live-read (r5f3)": 1,
    "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
    "the reader, fixed: folded sections opened (#2067 r2j)": 1,
    "Builder (r3)": 1,
@@ -12439,6 +12497,11 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 265,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
    {
     "ticket": 2110,
     "type": "",
@@ -12451,8 +12514,98 @@
    }
   ],
   "untyped": {
-   "count": 235,
+   "count": 220,
    "last_day": [
+    {
+     "record": 39647,
+     "ticket": 265,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 39557,
+     "ticket": 722,
+     "kind": "incident",
+     "words": "0182: ticket #722 · task #722 · 2026-12-18 22:31 UTC · No activity for 17.8 hours at Confirmation (Priority 3: its stal…"
+    },
+    {
+     "record": 39548,
+     "ticket": 15,
+     "kind": "incident",
+     "words": "0182: ticket #15 · task #15 · 2026-12-18 22:25 UTC · No activity for 12.1 hours at Building (Priority 4: its stall time…"
+    },
+    {
+     "record": 39547,
+     "ticket": 16,
+     "kind": "incident",
+     "words": "0182: ticket #16 · task #16 · 2026-12-18 22:25 UTC · No activity for 12.1 hours at Building (Priority 4: its stall time…"
+    },
+    {
+     "record": 39546,
+     "ticket": 19,
+     "kind": "incident",
+     "words": "0182: ticket #19 · task #19 · 2026-12-18 22:25 UTC · No activity for 12.1 hours at Building (Priority 4: its stall time…"
+    },
+    {
+     "record": 39539,
+     "ticket": 2086,
+     "kind": "incident",
+     "words": "R6: PM task call (2086-261218101547) · task #2086 · 2026-12-18 22:16 UTC · claim held with no sign of work since Dec 18…"
+    },
+    {
+     "record": 39538,
+     "ticket": 2086,
+     "kind": "incident",
+     "words": "0182: ticket #2086 · task #2086 · 2026-12-18 22:16 UTC · No activity for 17.2 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 39535,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2026-12-18 22:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 39534,
+     "ticket": 723,
+     "kind": "incident",
+     "words": "0182: ticket #723 · task #723 · 2026-12-18 22:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 39533,
+     "ticket": 731,
+     "kind": "incident",
+     "words": "0182: ticket #731 · task #731 · 2026-12-18 22:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 39532,
+     "ticket": 734,
+     "kind": "incident",
+     "words": "0182: ticket #734 · task #734 · 2026-12-18 22:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 39531,
+     "ticket": 736,
+     "kind": "incident",
+     "words": "0182: ticket #736 · task #736 · 2026-12-18 22:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 39529,
+     "ticket": 2276,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #2276 · 2026-12-18 21:51 UTC · Batch request 2 (research/ai-results/cap-drafts-2026-12-18/job…"
+    },
+    {
+     "record": 39528,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #2263 · 2026-12-18 21:51 UTC · Batch request 1 (research/ai-results/cap-drafts-2026-12-18/job…"
+    },
+    {
+     "record": 39502,
+     "ticket": 2300,
+     "kind": "incident",
+     "words": "0182: ticket #2300 · task #2300 · 2026-12-18 21:21 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 39455,
      "ticket": 2033,
@@ -12482,108 +12635,18 @@
      "ticket": 759,
      "kind": "incident",
      "words": "R6: PM task call (759-261217234502) · task #759 · 2026-12-18 18:45 UTC · claim held with no sign of work since Dec 18, …"
-    },
-    {
-     "record": 39345,
-     "ticket": 759,
-     "kind": "incident",
-     "words": "0182: ticket #759 · task #759 · 2026-12-18 18:45 UTC · No activity for 8.5 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 39343,
-     "ticket": 1123,
-     "kind": "incident",
-     "words": "R6: PM task call (1123-261218064335) · task #1123 · 2026-12-18 18:45 UTC · claim held with no sign of work since Dec 18…"
-    },
-    {
-     "record": 39342,
-     "ticket": 1123,
-     "kind": "incident",
-     "words": "0182: ticket #1123 · task #1123 · 2026-12-18 18:45 UTC · No activity for 12 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 39333,
-     "ticket": 58,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5kk7RuUPKte8WzvQbE) · task #58 · 2026-12-18 18:30 UTC · claim held with no sign of work sinc…"
-    },
-    {
-     "record": 39330,
-     "ticket": 2276,
-     "kind": "incident",
-     "words": "R6: Session (session_01CXLi5jT7TjcWQMj9JmXkaZ) · task #2276 · 2026-12-18 18:26 UTC · claim held after the session ended…"
-    },
-    {
-     "record": 39315,
-     "ticket": 106,
-     "kind": "incident",
-     "words": "0182: ticket #106 · task #106 · 2026-12-18 18:04 UTC · At Planning with its release mail106.zip already named: it belon…"
-    },
-    {
-     "record": 39313,
-     "ticket": 950,
-     "kind": "incident",
-     "words": "R6: PM task call (950-261218060009) · task #950 · 2026-12-18 18:01 UTC · claim held with no sign of work since Dec 18, …"
-    },
-    {
-     "record": 39312,
-     "ticket": 950,
-     "kind": "incident",
-     "words": "0182: ticket #950 · task #950 · 2026-12-18 18:01 UTC · No activity for 12 hours at Building (Priority 4: its stall time…"
-    },
-    {
-     "record": 39294,
-     "ticket": 2271,
-     "kind": "incident",
-     "words": "0182: ticket #2271 · task #2271 · 2026-12-18 17:41 UTC · At Planning with its release smoke-signin-2271.zip already nam…"
-    },
-    {
-     "record": 39292,
-     "ticket": 877,
-     "kind": "incident",
-     "words": "R6: PM task call (877-261218053928) · task #877 · 2026-12-18 17:41 UTC · claim held with no sign of work since Dec 18, …"
-    },
-    {
-     "record": 39291,
-     "ticket": 877,
-     "kind": "incident",
-     "words": "0182: ticket #877 · task #877 · 2026-12-18 17:41 UTC · No activity for 12 hours at Building (Priority 4: its stall time…"
-    },
-    {
-     "record": 39269,
-     "ticket": 822,
-     "kind": "incident",
-     "words": "R6: PM task call (822-261218044522) · task #822 · 2026-12-18 16:45 UTC · claim held with no sign of work since Dec 18, …"
-    },
-    {
-     "record": 39267,
-     "ticket": 105,
-     "kind": "incident",
-     "words": "R6: PM task call (105-261218044512) · task #105 · 2026-12-18 16:45 UTC · claim held with no sign of work since Dec 18, …"
-    },
-    {
-     "record": 39264,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "R6: PM task call (637-261218044502) · task #637 · 2026-12-18 16:45 UTC · claim held with no sign of work since Dec 18, …"
-    },
-    {
-     "record": 39263,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "0182: ticket #637 · task #637 · 2026-12-18 16:45 UTC · At Confirmation with no release named and no \"Landed on main\" re…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
-   "verify-unread (49): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
+   "verify-unread (51): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "session-rule (11): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
-   "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
+   "apply-send-blocked (10): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
-   "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 done",
+   "review-unverified-cause (6): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 done",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 done",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
@@ -12603,10 +12666,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20167,
+   "agent": 20298,
    "escalation": 241,
-   "substitution": 655,
-   "person": 3794,
+   "substitution": 675,
+   "person": 3799,
    "governance": 239
   },
   "agent_share": 0.957,
@@ -12717,17 +12780,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2999,
+    "agent": 3130,
     "escalation": 7,
-    "substitution": 101,
-    "person": 1101,
+    "substitution": 121,
+    "person": 1106,
     "governance": 44
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 28,
+    "agent": 31,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12793,13 +12856,13 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 13,
-    "substitution": 25,
-    "person": 1406,
+    "substitution": 28,
+    "person": 1407,
     "governance": 26
    },
    {
     "role": "Guard rails",
-    "agent": 1112,
+    "agent": 1120,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12823,9 +12886,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16673,
+    "agent": 16738,
     "escalation": 167,
-    "substitution": 404,
+    "substitution": 407,
     "person": 1295,
     "governance": 113
    },
@@ -12833,8 +12896,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 121,
-    "person": 490,
+    "substitution": 135,
+    "person": 494,
     "governance": 53
    },
    {
@@ -12879,7 +12942,7 @@
    },
    {
     "role": "failed runs (#2061)",
-    "agent": 24,
+    "agent": 25,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12895,7 +12958,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 754,
+    "agent": 796,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12911,7 +12974,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 891,
+    "agent": 903,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13766,7 +13829,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 16,
+    "agent": 19,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13813,14 +13876,14 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 2,
-    "person": 538,
+    "substitution": 5,
+    "person": 539,
     "governance": 7
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 90,
+    "agent": 98,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13838,9 +13901,9 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 2302,
+    "agent": 2367,
     "escalation": 7,
-    "substitution": 44,
+    "substitution": 47,
     "person": 269,
     "governance": 8
    },
@@ -13849,8 +13912,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 55,
-    "person": 168,
+    "substitution": 69,
+    "person": 172,
     "governance": 29
    },
    {
@@ -13901,7 +13964,7 @@
    {
     "day": "2026-12-18",
     "role": "failed runs (#2061)",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13910,7 +13973,7 @@
    {
     "day": "2026-12-18",
     "role": "result vs time (#2067)",
-    "agent": 248,
+    "agent": 290,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13919,7 +13982,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 299,
+    "agent": 311,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13936,6 +13999,146 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:50:36Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "release",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:43:57Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:43:53Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2300,
+    "at_utc": "2026-12-18T21:41:39Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T21:41:36Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:39:27Z",
+    "who": "Session (session_01CXLi5hNwsx4Ka1LTfYdwyd)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:37:11Z",
+    "who": "session_01CXLi5hNwsx4Ka1LTfYdwyd",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2290,
+    "at_utc": "2026-12-18T21:36:33Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:35:13Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:31:54Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka-builder)",
+    "step": "release",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:31:25Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:26:04Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2301,
+    "at_utc": "2026-12-18T21:23:03Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2300,
+    "at_utc": "2026-12-18T21:19:35Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2300,
+    "at_utc": "2026-12-18T21:15:46Z",
+    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:15:04Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2276,
+    "at_utc": "2026-12-18T21:15:01Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:14:58Z",
+    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:13:46Z",
+    "who": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-18T21:13:02Z",
+    "who": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2276,
     "at_utc": "2026-12-18T21:11:06Z",
@@ -13970,157 +14173,17 @@
     "who": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:58:37Z",
-    "who": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:57:57Z",
-    "who": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
-    "step": "release",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:56:31Z",
-    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:56:29Z",
-    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-    "step": "move:building",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:56:00Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:54:47Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:54:12Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:50:29Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:50:10Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:42:52Z",
-    "who": "builder (session_01CXLi5iu49NQhNimF4AYfNH)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:41:51Z",
-    "who": "builder (session_01CXLi5iu49NQhNimF4AYfNH)",
-    "step": "release",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:36:16Z",
-    "who": "builder (session_01CXLi5iu49NQhNimF4AYfNH)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:28:59Z",
-    "who": "Session (session_01CXLi5mJhFzxzYyt6wifw6Y)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:27:35Z",
-    "who": "Session (session_01CXLi5hcc9iMgQ8iHDVhAL3)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:22:49Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T20:22:22Z",
-    "who": "builder (session_01CXLi5iu49NQhNimF4AYfNH)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2290,
-    "at_utc": "2026-12-18T20:20:32Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2283,
-    "at_utc": "2026-12-18T20:16:50Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2276,
-    "at_utc": "2026-12-18T20:06:00Z",
-    "who": "Session (session_01CXLi5jUdV7xpMSeYTGRr2M)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2276,
-    "at_utc": "2026-12-18T20:05:56Z",
-    "who": "Session (session_01CXLi5jUdV7xpMSeYTGRr2M)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 172,
+  "planning": 171,
   "briefs_being_completed": 9,
-  "building": 2,
+  "building": 4,
   "implementation": 0,
-  "confirmation": 101,
+  "confirmation": 102,
   "stuck": 44,
-  "done": 994
+  "done": 997
  }
 }
