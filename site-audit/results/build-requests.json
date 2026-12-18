@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:47:07.027Z",
+ "at": "2026-12-18T11:00:43.882Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -5643,7 +5643,7 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "PM task call (741-261218104324)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -6299,7 +6299,7 @@
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "joblate-one-call-test passes (a job the one scheduler call runs, with no cron line of its own, is judged by the scheduler's own cadence and raises no 'joblate:guide_finds_tick' alarm while it runs on time); /admin/config/scheduler shows 'Find it and guide drafts'; live: its alarm clears and is not raised again for a day, and the ticket closes by itself",
@@ -6314,21 +6314,10 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Change: (1) the disabled 'Check and start again' in state 4 is at .45 opacity, below readable contrast: raise it to at least 4.5:1 or drop the button and keep the reason line. (2) Pill 'Down · stays down' repeats itself: use 'Down' or 'Still down'. (3) Pill text is .72rem: raise to .8rem."
-    },
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Change: (1) the 24-bar strip is colour-only with the meaning only in a hover title (no hover on a phone): add a visible caption '24 h ago → now · red = alarm hour' and a text count, so it works for colour-blind staff and at 390. (2) State 4's disabled button explains itself only in a title: the reason line above is good, so keep it and mark the button 'Held until the limit resets' visibly."
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
    "status": "In progress",
    "late": false
   },
@@ -8496,7 +8485,7 @@
    "item": "Alarm: Mailboxes in Pulse keeps flapping",
    "what": "Alarm: Mailboxes in Pulse keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Mailboxes in Pulse is late (due Dec 18, 10:35 AM UTC · last started Dec 18, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6042. Opened by",
+   "why": "It stays down: open since Dec 18, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Mailboxes in Pulse is late (due Dec 18, 10:50 AM UTC · last started Dec 18, 10:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6042. Opened by",
    "source": "The system: an alarm (joblate:mail_sync)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10763,11 +10752,11 @@
    "owner": "system · Project Manager",
    "release": "resource-guides-palette-2188.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/resource-guides.php shows 'Resource guides'; the release check on /admin/resource-guides.php reports no off-palette colours on live",
-   "session": "",
+   "session": "PM task call (2188-261218105255)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10776,17 +10765,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2188 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11294,15 +11277,15 @@
    "late": false
   },
   {
-   "id": 2239,
-   "at_utc": "2026-12-18T10:45:04Z",
+   "id": 2241,
+   "at_utc": "2026-12-18T11:00:05Z",
    "gauge": "area:alarms",
    "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
+   "item": "Alarm: Guides on demand (job) stays down",
+   "what": "Alarm: Guides on demand (job) stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 09:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 46 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
+   "why": "It stays down: open since Dec 18, 09:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 18, 10:20 AM UTC · last started Dec 18, 10:15 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6021. Opened by t",
+   "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
@@ -11323,46 +11306,7 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2239 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2240,
-   "at_utc": "2026-12-18T10:45:10Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10) is not ready",
-   "what": "Pre-flight: Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10) is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10)\" is not ready: Out of budget: Claude (AI) is at its cap: until January 1.. It holds only what it's for (anthropic); the rest can start Its line: https://traversence.com/admin/config/preflight#pf-so-anthropic-anthropic-clau-a33d599c. A person's step stays in Pulse: Service register: https://traversence.com/admin/config/regist",
-   "source": "The system: a red pre-flight line (pf:so:anthropic-anthropic-clau-a33d599c)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expecte",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2240 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2241 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11404,11 +11348,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 48,
+    "total": 49,
     "new_since_last_audit": 47,
     "trend": "new",
     "by": {
-     "TaskCall": 39,
+     "TaskCall": 40,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11708,7 +11652,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 177,
+   "TaskCall": 178,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11780,8 +11724,20 @@
    }
   ],
   "untyped": {
-   "count": 284,
+   "count": 283,
    "last_day": [
+    {
+     "record": 37062,
+     "ticket": 741,
+     "kind": "outcome",
+     "words": "Task call 741-261218104324: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
+    },
+    {
+     "record": 37041,
+     "ticket": 848,
+     "kind": "incident",
+     "words": "0182: ticket #848 · task #848 · 2026-12-18 10:57 UTC · At Planning with its release alarms-841.zip already named: it be…"
+    },
     {
      "record": 36983,
      "ticket": 1257,
@@ -11889,24 +11845,12 @@
      "ticket": 2085,
      "kind": "outcome",
      "words": "Task call 2085-261218091703: failed · the Control Board shows 'Each gauge' and 'read', but control-gauge-age-test doesn…"
-    },
-    {
-     "record": 36635,
-     "ticket": 3,
-     "kind": "incident",
-     "words": "R6: PM task call (3-261217140002) · task #3 · 2026-12-18 09:30 UTC · claim held with no sign of work since Dec 17, 21:3…"
-    },
-    {
-     "record": 36634,
-     "ticket": 6,
-     "kind": "incident",
-     "words": "R6: PM task call (6-261217133003) · task #6 · 2026-12-18 09:30 UTC · claim held with no sign of work since Dec 17, 21:3…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
-   "verify-unread (48): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
+   "verify-unread (49): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
@@ -11932,10 +11876,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18274,
+   "agent": 18332,
    "escalation": 241,
    "substitution": 588,
-   "person": 3496,
+   "person": 3515,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -12046,10 +11990,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1106,
+    "agent": 1164,
     "escalation": 7,
     "substitution": 34,
-    "person": 803,
+    "person": 822,
     "governance": 9
    }
   ],
@@ -12123,12 +12067,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1262,
+    "person": 1275,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1073,
+    "agent": 1075,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12152,10 +12096,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14998,
+    "agent": 15046,
     "escalation": 167,
     "substitution": 381,
-    "person": 1254,
+    "person": 1257,
     "governance": 110
    },
    {
@@ -12163,7 +12107,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 442,
+    "person": 443,
     "governance": 25
    },
    {
@@ -12184,7 +12128,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 21,
+    "agent": 22,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12195,7 +12139,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 133,
+    "person": 135,
     "governance": 10
    },
    {
@@ -12240,7 +12184,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 800,
+    "agent": 807,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13143,13 +13087,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 394,
+    "person": 407,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 51,
+    "agent": 53,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13167,10 +13111,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 627,
+    "agent": 675,
     "escalation": 7,
     "substitution": 21,
-    "person": 228,
+    "person": 231,
     "governance": 5
    },
    {
@@ -13179,7 +13123,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 120,
+    "person": 121,
     "governance": 1
    },
    {
@@ -13203,7 +13147,7 @@
    {
     "day": "2026-12-18",
     "role": "Ticket guard",
-    "agent": 20,
+    "agent": 21,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13215,7 +13159,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 21,
+    "person": 23,
     "governance": 0
    },
    {
@@ -13239,7 +13183,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 208,
+    "agent": 215,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13435,12 +13379,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 156,
+  "planning": 153,
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 0,
-  "confirmation": 93,
+  "confirmation": 95,
   "stuck": 45,
-  "done": 996
+  "done": 994
  }
 }
