@@ -1,0 +1,14 @@
+{
+ "title": "Support queue: the tickets leave Diagnosing by themselves (the ADR check, the imported ticket's confirm task, a catch-up run by code)",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "switch": "",
+ "proposals": [],
+ "why": "Support step 5, r5h (#2263; the Senior CEO's order, move 20549, Jason: 'we need to get the r5h done'). Cause, read from the live tickets (live-read 50390284070): TRV-20261218-00001..00012 sat in Diagnosing because (1) the Diagnostic's ADR check read decision 0184 as 'replaced by 0184' (the register lists it as replaced by itself) and so gave No-go on every ticket that names it, (2) their 'Confirm category and area (needs mapping: ...)' task had gone to a session call that never returned, and (3) nothing ran either again. Now: AdrCheck treats a decision replaced by itself as standing; an imported ticket's flagged confirm task is settled by code (category and area in their lists), the provisional values stated on its evidence; SupportRun::reclaim, run by the clock's sweep, runs a stopped Diagnosing task again by code (the confirm task once code can settle it, the Diagnostic once more after a No-go; a second No-go waits for the Project Manager). A new ticket with flags still goes to a session.",
+ "scope": ["app/lib/SupportRun.php", "app/lib/AdrCheck.php"],
+ "tests": ["tools/support-step5-tests/r5h.php", "tools/support-step5-tests/r5t.php", "tools/support-step5-tests/r5f.php"],
+ "evidence": "r5h.php (9 checks on MariaDB): the register's self-replacement reads as standing; the stuck confirm task is done by code with the provisional values on its evidence; the Blocked Diagnostic runs again and its run-2 lines are on the thread; a genuine No-go is read twice and then waits; a new flagged ticket still goes to a session; r5t 55 and r5f 45 pass.",
+ "changes": [{"what": "Tickets stuck in Diagnosing are run again by code: the ADR check no longer asks the ADR manager about a decision replaced by itself; an imported ticket's confirm task is settled by code; a stopped Diagnosing task is reclaimed once", "where": "/admin/dashboard/support"}],
+ "done_when": [{"page": "/admin/dashboard/support", "shows": "Evaluating", "what": "the queue list draws; tickets TRV-20261218-00001..00012 are no longer all Diagnosing"}],
+ "done_when_live": "support-live-read: /admin/dashboard/support?sq_st=all shows TRV-20261218-00001..00012 out of Diagnosing, each with its Diagnostic lines (run 2) and its confirm task's evidence on the thread."
+}
