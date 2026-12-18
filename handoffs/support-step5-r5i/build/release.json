@@ -1,0 +1,32 @@
+{
+ "title": "Support queue: the release's own Done-when is read automatically after Live, Go or No-go per item, named on the release record",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "why": "Support step 5, r5i (#2263; Senior CEO, move 20499): #804's automatic read read ticket 3, not 00013, so no Done-when was verified by code. After a Support release goes live, support-live-read.yml now runs tools/page-audit/support_verify.py: it reads each page the release's own Done-when names (donewhen.pages, live-read.yml read=verify as the test Executive, 1280 and 390, with the quoted words), records Go or No-go per item with the run link on the release's ticket, and its run is red on a No-go. A release whose Done-when names a Support page triggers it whatever files it carries; the workflow also re-verifies several deliveries in one run (input zips). The release record's 'Pages answer' couldn't-check line names that run and its verdict (ReleaseWatch::supportReadLine/supportRead, Releases::smokeItem).",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/ReleaseWatch.php",
+  "app/lib/Releases.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5i.php",
+  "tools/release-tests/smoke-signin-2271.php"
+ ],
+ "evidence": "r5i.php 16/16 and smoke-signin-2271.php on a tree of the live mirror plus this zip.",
+ "changes": [
+  {
+   "what": "The release record's Pages answer line names the automatic Support live read and its Go/No-go",
+   "where": "/admin/dashboard/support/2"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "shows": "Change status",
+   "what": "the page still draws; this release's own automatic run read it and recorded Go or No-go on #2263"
+  }
+ ],
+ "done_when_live": "The automatic support-live-read.yml run for this delivery reads /admin/dashboard/support/2 at 1280 and 390 and records Go/No-go on #2263.",
+ "map": "handoffs/2263-r5i-map.json"
+}

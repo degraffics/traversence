@@ -4,7 +4,7 @@
 // Run: php smoke-signin-2271.php <app dir or Releases.php>   (the method is lifted and run on its own)
 $f = $argv[1] ?? ''; if (is_dir($f)) $f .= '/lib/Releases.php';
 $src = file_get_contents($f) or exit("FAIL: can't read $f\n");
-preg_match('/    public static function smokeItem\(array \$answers, string \$host\): array\n    \{.*?\n    \}\n/s', $src, $m) or exit("FAIL: smokeItem() not found\n");
+preg_match('/    public static function smokeItem\(array \$answers, string \$host(?:, string \$read = \'\')?\): array\n    \{.*?\n    \}\n/s', $src, $m) or exit("FAIL: smokeItem() not found\n");
 eval('class RelStub { ' . $m[0] . ' }');
 $bad = 0; $t = function (string $what, bool $ok) use (&$bad) { echo ($ok ? 'ok   ' : 'FAIL ') . $what . "\n"; if (!$ok) $bad++; };
 $ans = fn (array ...$a) => array_map(fn ($x) => $x + [2 => '', 3 => ''], $a);
@@ -30,5 +30,5 @@ $r = RelStub::smokeItem($ans(['/', 200], ['/faq.php', 0]), 'traversence.com');
 $t('some pages gave no answer: false', $r[1] === false && str_contains($r[2], '1 gave no answer'));
 $r = RelStub::smokeItem($ans(['/p.php', 200, '<b>Fatal error</b>: x']), 'traversence.com');
 $t('a fatal in the body: false', $r[1] === false);
-$t('checks() uses it and fetch() keeps the Location header', substr_count($src, 'self::smokeItem(') === 1 && str_contains($src, 'CURLOPT_HEADERFUNCTION') && !str_contains($src, "[\$code, \$body] = self::fetch("));
+$t('checks() uses it and fetch() keeps the Location header', substr_count($src, 'self::smokeItem(') === 2 && str_contains($src, 'CURLOPT_HEADERFUNCTION') && !str_contains($src, "[\$code, \$body] = self::fetch("));
 exit($bad ? 1 : 0);

@@ -1,0 +1,168 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "release": "r5i",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:smokeItem"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:http"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:onLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:checks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/Releases.php:smokeItem",
+  "app/lib/Releases.php:checks",
+  "app/lib/ReleaseWatch.php:http",
+  "app/lib/ReleaseWatch.php:onLive",
+  "app/lib/ReleaseWatch.php:runSince"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ReleaseWatch.php:supportReadLine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "supportRead",
+     "supportReadLine",
+     "support-live-read",
+     "display_title",
+     "Pages answer",
+     "smokeItem"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Releases.php",
+     "app/lib/ReleaseWatch.php",
+     ".github/workflows/support-live-read.yml",
+     "tools/release-tests/smoke-signin-2271.php",
+     "decisions/0184-the-support-queue.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ReleaseWatch.php:supportRead",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "supportRead",
+     "supportReadLine",
+     "support-live-read",
+     "display_title",
+     "Pages answer",
+     "smokeItem"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Releases.php",
+     "app/lib/ReleaseWatch.php",
+     ".github/workflows/support-live-read.yml",
+     "tools/release-tests/smoke-signin-2271.php",
+     "decisions/0184-the-support-queue.md"
+    ]
+   }
+  }
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep 'smokeItem|Pages answer|support-live-read|live-read.yml' on the mirror (sync-app/lib) and the repository (.github/workflows, tools/page-audit, tools/release-tests)",
+   "ReleaseWatch (onLive, runSince, http), Releases::smokeItem and ::checks, #2271's smoke-signin-2271.php, support-live-read.yml and tools/page-audit/support_live.py",
+   "tools/page-audit/donewhen.py pages(), tools/pm-task/verifier_read.py (run_all, judge, note, GH), live-read.yml read=verify and its run-name 'Live read <read> <call>', queue.py record"
+  ],
+  "found": [
+   "Releases::smokeItem (pure) already turns a page sent to sign-in into null 'Couldn't check N pages (...)', and its line already says the signed-in read of them (live-read support) judges them, but names no run and no verdict: the line is a promise, not evidence.",
+   "support-live-read.yml (#2271) starts live-read.yml read=support on a delivery's Live event; support_live.py decides which deliveries.",
+   "ReleaseWatch already talks to GitHub Actions (http, runSince for the sync's runs); nothing reads live-read.yml's runs.",
+   "donewhen.pages() already turns a Done-when into the pages and quoted words a live read opens; verifier_read.run_all() already dispatches live-read.yml read=verify, waits, judges each page by code and records on the ticket: #804's automatic read used none of it (read=support reads ticket 3, the newest)."
+  ],
+  "decision": "Extend in place (Senior CEO, widened scope): tools/page-audit/support_verify.py (thin) feeds the release's own Done-when (release.json in its delivered zip) through donewhen.pages() into verifier_read.run_all(), records Go/No-go per item with the run link on the release's ticket; support-live-read.yml runs it after the Live event (and on dispatch for several zips at once); support_live.py also triggers on a release whose Done-when names a Support page. On the site, ReleaseWatch::supportReadLine/supportRead name that run and its Go/No-go on the release record's couldn't-check line (Releases::smokeItem takes it as one argument)."
+ },
+ "gaps": [
+  {
+   "name": "The couldn't-check line is a promise",
+   "what": "#804's \"/admin/dashboard/support/2 (302)\" names no run and no verdict.",
+   "suggest": "The line carries the run and its verdict; when no run was started (the delivery has no Support file by support_live.py) it says so."
+  },
+  {
+   "name": "live-read.yml's run is not tied to a delivery",
+   "what": "supportRead must tell which run belongs to which release.",
+   "suggest": "live-read.yml's run-name already carries inputs.call: support-live-read.yml passes the delivery's zip name as -f call=<zip> (one flag); supportRead matches the run by it."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the release's Pages answer line on the Releases page, for a release that touches a Support page",
+   "expected": "names the support-live-read.yml run and reads Go, No-go or running",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the same line, no sideways scroll",
+   "expected": "the line wraps; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "ReleaseWatch::supportRead and smokeItem",
+   "expected": "a gated page names the run and its verdict; no run says none started; a pass is unchanged",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r5i.php"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the release r5i's own automatic support-live-read.yml run",
+   "expected": "it read this release's Done-when pages and recorded Go or No-go per item on #2263",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "roles": []
+}

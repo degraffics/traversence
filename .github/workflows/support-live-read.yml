@@ -4,15 +4,23 @@
 # live-read.yml with read=support (the test Executive reads /admin/dashboard/support?sq_st=all (every status) and its newest ticket at 1280 and 390, keeping screenshots and
 # HTML for one day as the run's artifact). Reads only; nothing on the site changes. The decision of which files count is tools/page-audit/support_live.py.
 name: Support live read
+# #2263 r5i: the run is named for its delivery (a push run takes the delivery commit's own title, "Delivery <zip>: live ..."; a dispatch the zips it re-verifies),
+# so the release record names this run (ReleaseWatch::supportRead) and its conclusion is the Go (green) or No-go (red).
+run-name: ${{ inputs.zips != '' && format('Support live read {0}', inputs.zips) || github.event.head_commit.message }}
 
 on:
   push:
     branches: [main]
     paths: ['deliveries/*.json']
   workflow_dispatch:
+    inputs:
+      zips:
+        description: 'Re-verify these deliveries by their Done-when pages (comma-separated zip names, e.g. support-step5-r5f.zip,support-step5-r5g.zip)'
+        type: string
+        default: ''
 
 permissions:
-  contents: read
+  contents: write   # r5i: the per-item Go/No-go is recorded on the release's ticket (queue.py record)
   actions: write
 
 concurrency:
@@ -22,7 +30,7 @@ concurrency:
 jobs:
   start:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,10 +38,19 @@ jobs:
       - name: Which delivery just went live with Support files
         id: which
         run: |
-          python3 tools/page-audit/support_live.py "${{ github.event.before }}" "${{ github.sha }}" | tee out.txt
+          if [ -n "${{ inputs.zips }}" ]; then echo "${{ inputs.zips }}" | tr ',' '\n' | sed 's/^/SUPPORT /' | tee out.txt
+          else python3 tools/page-audit/support_live.py "${{ github.event.before }}" "${{ github.sha }}" | tee out.txt; fi
           echo "go=$(grep -c '^SUPPORT ' out.txt || true)" >> "$GITHUB_OUTPUT"
+          echo "zips=$(grep '^SUPPORT ' out.txt | awk '{print $2}' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       - name: Start the Support read
         if: steps.which.outputs.go != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run live-read.yml --repo "${{ github.repository }}" --ref main -f read=support
+      - name: Read each release's own Done-when pages; Go or No-go per item, recorded on its ticket (#2263 r5i)
+        if: steps.which.outputs.go != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "support-live-read"; git config user.email "support-live-read@users.noreply.github.com"
+          python3 tools/page-audit/support_verify.py run ${{ steps.which.outputs.zips }} --record

@@ -153,7 +153,7 @@ def check_phone_390(ctx):
     return True, 'a 390 Done-when is named'
 
 
-DIALOG = re.compile(r'(?<![\w$.])(?:window\s*\.\s*)?(alert|confirm|prompt)\s*\(')
+DIALOG = re.compile(r'(?<![\w$.:>])(?:window\s*\.\s*)?(alert|confirm|prompt)\s*\(')
 DIALOG_OK = ('app/ui/js/tv-ask.js', 'website/js/tv-ask.js')   # the one place that replaces them
 
 
