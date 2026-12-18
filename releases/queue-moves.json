@@ -3,16 +3,6 @@
   {
    "session": "Project Manager (pm-run 50289983447)",
    "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50289983447.json",
-    "sha1": "5553ed57e84893fb379f41687ec42a642661b43b"
-   },
-   "n": 20164,
-   "at": "2026-12-18T11:59:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50289983447)",
-   "id": 2035,
    "record": {
     "kind": "result",
     "body": "PM triage run 50289983447 sent to the site as triage-2035-50289983447: 4 tickets: 3 do, 0 merge, 1 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked; cost $0.24 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50289983447",
@@ -4365,7 +4355,24 @@
    },
    "n": 20563,
    "at": "2026-12-18T21:26:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "new": {
+    "gauge": "area:costs",
+    "what": "Planning sets each release's run profile (route, model, expected context, cost) as its guard rail",
+    "why": "Jason, ~21:30: 'we need to adjust for condensing... planning should anticipate the build method, session, llm, batch etc. and based on usage controls it would set expected parameters to ward off issues and losses.' He also accepted that one builder may run past 200k to finish a release, handing off only at its handoff point. Already set (R3): 0183 \u00a71/\u00a710 (cheapest route and model), \u00a74 (measured no",
+    "source": "Jason 2026-12-18 ~21:30; decisions/0183 \u00a71 \u00a74 \u00a75 \u00a710; 0184 \u00a73; R6",
+    "goal": "",
+    "level": "due",
+    "done_when": "Every approved plan carries a run profile; each release's actual usage is compared against it on the ticket; a drift past it pauses that call only and opens its cause; R6 cites the plan's limit.",
+    "type": "idea",
+    "words": "Jason, ~21:30: 'we need to adjust for condensing... planning should anticipate the build method, session, llm, batch etc. and based on usage controls it would set expected parameters to ward off issues and losses.' He also accepted that one builder may run past 200k to finish a release, handing off only at its handoff point. Already set (R3): 0183 \u00a71/\u00a710 (cheapest route and model), \u00a74 (measured norms), \u00a74.6 (caching), \u00a75 (2x-norm guard rail), TaskCall::KINDS, ExpectedTime.php, UsageMeter, R6 (200k, handoff points). Gap: Planning doesn't set these per release. Suggest a change to 0184 \u00a73 (Planning): an approved plan carries a run profile: the route (code, Batch, session or agent call) and the model; expected context, turns, time and cost from measured norms; releases sized below the model's condense point with margin; handoff points. Actual vs planned is tracked, and a drift past the plan pauses only that call and opens its cause (0183 \u00a75). R6's '200k' becomes 'the plan's limit'. After #2263 r5h.",
+    "refs": []
+   },
+   "n": 20564,
+   "at": "2026-12-18T21:29:39Z"
   }
  ],
- "last_n": 20563
+ "last_n": 20564
 }
