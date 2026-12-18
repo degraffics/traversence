@@ -10281,6 +10281,17 @@
    "build_brief": "1) TaskCall.php: a verify call whose outcome is usage-stopped, cancelled or skipped (no verdict) leaves its ticket marked 'verify lost'; on the next capacity event (UsageMeter release, or the next pm-run start), the verify is dispatched again, at most once per event, never past r6h's live-read gap. 2) triage.py do_groups and the pm-run deliver order: before new delivery, each run takes Confirmation tickets with a lost verify, or an independent 'Verify: pass' and no PM verdict, oldest first, and dispatches their verify; Critical and expedited tickets come before P3 (blueprint Step 3 order). 3) tools/pm-run/test_lost_verify_2172.py: #2090's history (move 18414 usage-stopped, 18521 independent pass) gets a verify dispatched first; a Critical ready ticket is delivered before a P3 one. Prior evidence: CEO input move 18978.",
    "n": 18983,
    "at": "2026-12-18T01:49:34Z"
+  },
+  {
+   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo, on Jason's 01:50 directio",
+   "id": 2172,
+   "record": {
+    "kind": "decision",
+    "body": "Plan written (Step 4) by the CEO session as the Project Manager's role, on Jason's direct order at ~01:50 UTC ('Fix this!!! Now!'), because the PM's one plan slot per run went to #1193 all night (moves 18862-18965) and #2172 sat unplanned. ADR check: already set, blueprint Steps 3, 11 and 12 (order; the PM owns Confirm; a lost call escalates), so it implements set rules: Tier 1-2, no Tier 4 territory beyond the CTO's normal release review. Route: build by agent, via pm-run deliver, tickets=2172.",
+    "role": "Project Manager"
+   },
+   "n": 18984,
+   "at": "2026-12-18T01:49:37Z"
   }
  ],
  "last_n": 18983
