@@ -24,7 +24,8 @@ export const look = () => {
       const chain = []; for (let e = m; e && e !== document.documentElement; e = e.parentElement) { const c = getComputedStyle(e); chain.push(`${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''} ${Math.round(e.getBoundingClientRect().width)}px ${c.display}${c.display.includes('grid') ? ' cols ' + c.gridTemplateColumns : ''}${c.display.includes('flex') ? ' ' + c.flexDirection : ''}`); }
       const beside = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 20 && b.height > 20 && b.left >= r.right - 1 && b.top < r.bottom && b.bottom > r.top && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 6).map((e) => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : ''} left ${Math.round(e.getBoundingClientRect().left)}`);
       const cut = [...document.querySelectorAll('body *')].filter((e) => e.children.length === 0 && e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1 && /ellipsis/.test(getComputedStyle(e).textOverflow)).slice(0, 8).map((e) => (e.textContent || '').trim().slice(0, 40));
-      return { mainLeft: Math.round(r.left), mainWidth: Math.round(r.width), share: +(r.width / vw).toFixed(2), beside, chain: chain.slice(0, 8), cut };
+      const numCut = [...document.querySelectorAll('.st-mh b, .st-sj .t')].filter((e) => e.offsetParent !== null && (e.scrollWidth > e.clientWidth + 1 || /ellipsis/.test(getComputedStyle(e).textOverflow) && e.scrollWidth > e.clientWidth)).map((e) => (e.textContent || '').trim().slice(0, 40));
+      return { st: !!document.querySelector('.st-t'), numCut, mainLeft: Math.round(r.left), mainWidth: Math.round(r.width), share: +(r.width / vw).toFixed(2), beside, chain: chain.slice(0, 8), cut };
     })(),
     fonts: { body: document.body ? getComputedStyle(document.body).fontSize : '',
       ticketNumber: (() => { const el = [...document.querySelectorAll('h1, h2, h3, a, span, strong, td, dd, div')].find((e) => e.children.length === 0 && /^TRV-\d{8}-\d+$/.test((e.textContent || '').trim())); return el ? getComputedStyle(el).fontSize : ''; })() } };
@@ -48,6 +49,17 @@ export async function readDw(p, d, w, SITE, OUT) {
   try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch {}
   const why = status >= 400 || status === 0 ? `HTTP ${status}` : /\/admin\/login\.php/.test(r.url) ? 'sent to sign in' : r.text.trim().length < 40 ? 'the page showed almost nothing' : '';
   const hay = (r.text + '\n' + r.controls.join('\n')).toLowerCase();
-  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, layout: r.layout, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })) };
+  // #2263 r5f3: layout checks a page can fail (Jason's phone screenshot passed on words alone): no sideways scroll on any page; on the Support
+  // ticket page at phone width its main column fills the screen (>=95%), nothing sits beside it, and its number and subject aren't cut
+  const lay = [];
+  if (!why) {
+    lay.push({ words: 'layout: no sideways scroll', found: !!r.wide });
+    if (r.layout && r.layout.st && w <= 500) {
+      lay.push({ words: 'layout: main column at least 95% of the screen width', found: r.layout.share >= 0.95 });
+      lay.push({ words: 'layout: nothing beside the main column', found: (r.layout.beside || []).length === 0 });
+      lay.push({ words: 'layout: ticket number and subject not cut', found: (r.layout.numCut || []).length === 0 });
+    }
+  }
+  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, layout: r.layout, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })).concat(lay) };
 }
 
