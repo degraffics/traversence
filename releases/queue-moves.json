@@ -1,129 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2102-261217185522)",
-   "id": 2102,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2102-261217185522: failed \u00b7 not yet observable: waits on the next pm-run.yml dispatch with triage and deliveries both waiting (3 runs in progress at once) (cost $0.13) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50131815641",
-    "role": "PM task call"
-   },
-   "n": 17756,
-   "at": "2026-12-17T19:03:38Z"
-  },
-  {
-   "session": "PM task call (2110-261217190212)",
-   "id": 2110,
-   "record": {
-    "kind": "start",
-    "body": "Tier 4 review of release #711 started",
-    "role": "Project Manager"
-   },
-   "n": 17757,
-   "at": "2026-12-17T19:03:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50133396539 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 17758,
-   "at": "2026-12-17T19:03:53Z"
-  },
-  {
-   "session": "PM task call (2110-261217190212)",
-   "id": 2110,
-   "record": {
-    "kind": "files",
-    "body": "read: releases/inbox/team-vet-2110.zip (via 897d58f76), deliveries/team-vet-2110.json, site-audit/results/beforeafter/711.json; changed no file",
-    "role": "Project Manager"
-   },
-   "n": 17759,
-   "at": "2026-12-17T19:04:05Z"
-  },
-  {
-   "session": "PM task call (2110-261217190212)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 review of release #711: pass \u2014 Prior Ruling Check: decisions/0180 'standby and active stay the Founder's switch' (note of 2026-12-03, \u00a7Fences): kept, runAll only runs tests on roles already active, never flips a switch, staging only (Staging::here), founder role skipped; 0180 'agents go live one at a time, each after its test ticket passes': kept; R29: no money touched; before-and-after verdict pass, no visitor page changed (no 1280/390 looks needed); the PM gate fix records a notpage design record for a test ticket only, within the PM's gate authority",
-    "role": "Project Manager"
-   },
-   "n": 17760,
-   "at": "2026-12-17T19:04:06Z"
-  },
-  {
-   "session": "PM task call (2110-261217190212)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "Release #711 Tier 4 review: pass",
-    "role": "Project Manager"
-   },
-   "n": 17761,
-   "at": "2026-12-17T19:04:08Z"
-  },
-  {
-   "session": "PM task call (2110-261217190212)",
-   "id": 2110,
-   "record": {
-    "kind": "end",
-    "body": "Tier 4 review of #711 recorded: pass",
-    "role": "Project Manager",
-    "cost_usd": 0.6
-   },
-   "n": 17762,
-   "at": "2026-12-17T19:04:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 691,
-   "record": {
-    "kind": "answer",
-    "body": "Answer to the builder's scope question (move 16431), unanswered 5 h: yes. Widen the scope to add one migration (app/migrations/, safe twice, information_schema-guarded per R34: source_hash and fetched_at on jurisdiction_laws) and the settings keys for the fetch pace and cache (R38). That's the narrowest way to meet J1. Re-take #691 for delivery with that scope; no other change.",
-    "role": "CEO"
-   },
-   "n": 17763,
-   "at": "2026-12-17T19:04:12Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k1tvwR9CUAHK2GkyM)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "Builder ends r5 and r5b, both in main (PR #2554 d041503; hand-off PR #2557 c3bcf95, handoffs/2067-r5-verifier-read-two-pools.md). r5 Done when met on live: verify call 2102-261217185522 dispatched live-read run 50131980332 itself, read its artifact and recorded 'Live read for the verify (#2067 r5): pass \u2026 (run: https://github.com/degraffics/traversence/actions/runs/50131980332)' on #2102 (commit 322dab9); test test_verifier_read_2067.py 6/6. r5b: triage.py route() sends triage/plan to 'batch' while releases/plan-pool.json says the plan pool is out (set by a call with error and empty modelUsage, the 14:49 pattern), build waits; triage, review and plan jobs record the route, not a failure; test test_two_pools_2067.py 5/5; its first live plan-out is still to be seen. Suggest a change to decisions/0183 note 8: the site's UsageMeter::capacityWhy reads the same plan-pool state so pm-task calls follow it too (a site release, not built here). Cost ~$14 (estimate from this session's tokens).",
-    "role": "Builder",
-    "cost_usd": 14.0
-   },
-   "n": 17764,
-   "at": "2026-12-17T19:04:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539, plan 000)",
-   "id": 2132,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50133396539 plans its scope and Done when (with #2132, #2133).",
-    "role": "project-manager"
-   },
-   "n": 17765,
-   "at": "2026-12-17T19:04:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539, plan 000)",
-   "id": 2133,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50133396539 plans its scope and Done when (with #2132, #2133).",
-    "role": "project-manager"
-   },
-   "n": 17766,
-   "at": "2026-12-17T19:04:54Z"
-  },
-  {
    "session": "PM task call (2110-261217190212)",
    "id": 2110,
    "record": {
@@ -12509,7 +12386,18 @@
    },
    "n": 18926,
    "at": "2026-12-18T01:03:12Z"
+  },
+  {
+   "session": "PM task call (701-261218005705)",
+   "id": 701,
+   "record": {
+    "kind": "start",
+    "body": "verify: checking cdn.tailwindcss.com gone, built stylesheet, contrast/focus, CLS threshold",
+    "role": "PM task call"
+   },
+   "n": 18927,
+   "at": "2026-12-18T01:05:19Z"
   }
  ],
- "last_n": 18926
+ "last_n": 18927
 }
