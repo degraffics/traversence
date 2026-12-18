@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:52:00.466Z",
+ "at": "2026-12-18T03:55:26.281Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5914,11 +5914,11 @@
    "owner": "system · System Architect",
    "release": "chain-test-742.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
    "done_when": "The Work queue page on live shows the team_runner switch state (On/Off, read from Switches) in a visible line; a test ticket flagged 'the chain test (staging)' on staging shows chain:pm-gate, chain:tier4-verdict, chain:publish and chain:sync records each with role and time on the ticket thread; the chain test status reads 'passed' only when all four records exist, else 'waiting' at the first missing step",
-   "session": "",
+   "session": "PM task call (742-261218035238)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -5933,9 +5933,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -10722,7 +10722,7 @@
    "tier": 1,
    "build_brief": "",
    "done_when": "Admin → Crawler → Review (/admin/crawler-review.php) takes about 40 s to open, so the release check times out on it at 390: its check passes on live and stays passing.",
-   "session": "",
+   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -10741,7 +10741,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11929,10 +11929,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17571,
+   "agent": 17577,
    "escalation": 241,
-   "substitution": 564,
-   "person": 2982,
+   "substitution": 565,
+   "person": 2985,
    "governance": 198
   },
   "agent_share": 0.956,
@@ -12043,10 +12043,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 403,
+    "agent": 409,
     "escalation": 7,
-    "substitution": 10,
-    "person": 289,
+    "substitution": 11,
+    "person": 292,
     "governance": 3
    }
   ],
@@ -12120,7 +12120,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1015,
+    "person": 1016,
     "governance": 21
    },
    {
@@ -12149,10 +12149,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14626,
+    "agent": 14632,
     "escalation": 167,
-    "substitution": 368,
-    "person": 1111,
+    "substitution": 369,
+    "person": 1112,
     "governance": 106
    },
    {
@@ -12160,7 +12160,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 362,
+    "person": 363,
     "governance": 24
    },
    {
@@ -13113,7 +13113,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 147,
+    "person": 148,
     "governance": 2
    },
    {
@@ -13128,10 +13128,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 255,
+    "agent": 261,
     "escalation": 7,
-    "substitution": 8,
-    "person": 85,
+    "substitution": 9,
+    "person": 86,
     "governance": 1
    },
    {
@@ -13140,7 +13140,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 40,
+    "person": 41,
     "governance": 0
    },
    {
@@ -13199,6 +13199,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T03:52:40Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2174,
     "at_utc": "2026-12-18T03:27:54Z",
@@ -13366,13 +13373,6 @@
     "who": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2034,
-    "at_utc": "2026-12-17T19:44:44Z",
-    "who": "Verifier (session_01CXLi5mDzVC4JD5t6xwrvbf)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
@@ -13381,8 +13381,8 @@
   "planning": 174,
   "briefs_being_completed": 7,
   "building": 2,
-  "implementation": 1,
-  "confirmation": 73,
+  "implementation": 0,
+  "confirmation": 74,
   "stuck": 45,
   "done": 965
  }
