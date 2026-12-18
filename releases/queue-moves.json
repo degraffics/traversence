@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50175276760)",
-   "id": 41,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50175276760 delivers it now, group \"cleanup\", P3, team: builder, verifier; with #41. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18612,
-   "at": "2026-12-17T22:43:30Z"
-  },
-  {
-   "session": "Builder (pm-run 50175276760, group 000)",
-   "id": 41,
-   "record": {
-    "kind": "question",
-    "body": "Not deliverable as one release: removing website/user/api/notices.php is a drop (zip check blocks it; --drops needs the Tier 4 executive's Prior Ruling Check on the ticket, citing the ADR the removal carries out) and decisions/0137 \u00a76 (line 445) names it as the Notices off-switch endpoint; nothing on the live mirror calls it (checked sync-storage, sync-app, sync-trvgo), but Notices::setPref/setDelivery are used by Notify.php. Needed: Tier 4 Prior Ruling Check (or a decision superseding 0137 \u00a76). The other items in item 6 (S3 bucket emptying + AWS key narrowing, .env leftovers, Default place row, merged GitHub branches, _moved_* drops, records requests, Wikimedia, 0164 \u00a77.1 OK) are Jason's or need his OK and have no tickets of their own yet: each needs its own Work-queue ticket for Done when to hold.",
-    "role": "Builder"
-   },
-   "n": 18613,
-   "at": "2026-12-17T22:44:06Z"
-  },
-  {
    "session": "Builder (pm-run 50175276760, group 000)",
    "id": 41,
    "record": {
@@ -8455,7 +8433,18 @@
    },
    "n": 19396,
    "at": "2026-12-18T04:43:30Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50226403428)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50226403428 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50226403428",
+    "role": ""
+   },
+   "n": 19397,
+   "at": "2026-12-18T04:44:09Z"
   }
  ],
- "last_n": 19396
+ "last_n": 19397
 }
