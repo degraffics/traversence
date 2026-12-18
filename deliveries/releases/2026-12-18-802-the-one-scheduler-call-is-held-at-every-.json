@@ -1,0 +1,34 @@
+{
+    "id": 802,
+    "title": "The one scheduler call is held at every minute: a drifted line is put back and ticketed",
+    "why": "#2285 (the senior CEO, 2026-12-18): the one scheduler call's cron line on live read every 15 minutes (dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01; Scheduled tasks read 'Every 15 minutes') while Scheduler::JOBS sets 'minute'. Cause: scheduler_call was in neither PACED nor CRITICAL, so keepPace() never looked at it; syncLines() only adds a missing line and never re-times one; Scheduler::change() marks 'changed' only for PACED jobs, so an edit of the line in cPanel left no mark and no log (job_setup read 'added'). Every fast job (support_tick, releases_tick, founder_mail_tick, control_tick, notify_release) ran at 1/15th of its pace.",
+    "proposals": "",
+    "zip": "sched-call-pace.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Scheduler.php": {
+            "sha": "dd9d3f61b475e4e8a7b3a607b413ec4b93223d5f027a57b6a350546bf7fad56b",
+            "size": 67856,
+            "live_was": "f64613ebf4ae65b79a7e46972901f29725b5857c88356bbb973d30e1041bc060"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T19:26:32+00:00",
+            "by": 0,
+            "msg": "Uploaded sched-call-pace.zip: 1 files."
+        }
+    ]
+}
