@@ -1,0 +1,768 @@
+{
+ "title": "Support queue: playbooks",
+ "version": 1,
+ "decision": "decisions/0184 §8 (playbooks start from the roles' rules); ticket #2272",
+ "_about": "One playbook per category (0184 §1). Each step is a task with an action from releases/support-queue-actions.json, an owner on the roster, a tool from tools/page-audit/check-tools.json or listed as 'to_build', a required output (fields, Go/No-go, evidence), a time per priority, and what happens on No-go and on time exceeded. Checked by tools/page-audit/playbook_check.py. Times are minutes; 'due' (Resolving, Due) means by the ticket's due date.",
+ "schema": {
+  "step": {
+   "id": "unique, <playbook>.<n>",
+   "action": "an id in releases/support-queue-actions.json",
+   "status": "a status of 0184 §2 the step runs in",
+   "part": "what this step is, in words",
+   "owner": "{kind: code|role|session, role (roster name), number (0180 roster number, null where V12 gave none), teamrunner_step (or null)}; kind code also names `code` and an `accountable` role",
+   "trigger": "{status, after: a previous step id or null}",
+   "inputs": "list",
+   "tool": "{kind, ref}; kinds below",
+   "output": "{fields[], go_no_go: true, evidence: kind}",
+   "time": "{C,U,D,R} minutes; each at most its status's allowance and the steps in one status sum to at most it",
+   "on_no_go": "{action, detail}",
+   "on_time_exceeded": "{action: escalate, detail}",
+   "depends_on": "[step ids, earlier in the list]",
+   "code_only": "true exactly when owner.kind is code",
+   "condition": "optional: when the step applies"
+  },
+  "tool_kinds": {
+   "live_read": "ref is an option in check-tools.json live_read",
+   "smoke": "ref 'smoke'",
+   "test": "ref is a file matching check-tools.json tests_glob that exists",
+   "repo_tool": "ref is a file in this repo that exists",
+   "live_code": "code that lives on the server (not in this repo): named, not checked here",
+   "to_build": "does not exist yet: listed as a gap"
+  },
+  "evidence_kinds": [
+   "page_read",
+   "screenshot",
+   "record",
+   "query_result",
+   "test_output",
+   "delivery_log",
+   "citation"
+  ],
+  "no_go_actions": [
+   "close",
+   "escalate",
+   "rework",
+   "pending",
+   "decision-brief"
+  ]
+ },
+ "status_allowances_min": {
+  "Diagnosing": {
+   "C": 15,
+   "U": 60,
+   "D": 240,
+   "R": 1440
+  },
+  "Evaluating": {
+   "C": 15,
+   "U": 60,
+   "D": 240,
+   "R": 1440
+  },
+  "Resolving": {
+   "C": 45,
+   "U": 120,
+   "D": "due",
+   "R": 1440
+  },
+  "Verifying": {
+   "C": 5,
+   "U": 15,
+   "D": 60,
+   "R": 240
+  }
+ },
+ "status_allowances_source": "decisions/0184 §2 (Incoming and Escalated have no steps: pickup and the higher tier's work are code and the escalation role's)",
+ "roster": {
+  "source": "decisions/0180 appendix table (Nov 26 numbers, 11 retired) and its note of 2026-12-03 (V12; the five V12 roles have no number in this repo)",
+  "roles": [
+   {
+    "number": 1,
+    "name": "Founder / Chair"
+   },
+   {
+    "number": 2,
+    "name": "Chief Executive Officer"
+   },
+   {
+    "number": 3,
+    "name": "Chief Operating Officer"
+   },
+   {
+    "number": 4,
+    "name": "Chief Financial Officer"
+   },
+   {
+    "number": 5,
+    "name": "Chief Technology Officer"
+   },
+   {
+    "number": 6,
+    "name": "Chief Information Officer"
+   },
+   {
+    "number": 7,
+    "name": "Chief Marketing Officer"
+   },
+   {
+    "number": 8,
+    "name": "Project Manager"
+   },
+   {
+    "number": 9,
+    "name": "Customer Service Manager"
+   },
+   {
+    "number": 10,
+    "name": "Accounting Manager"
+   },
+   {
+    "number": 12,
+    "name": "Editorial Director"
+   },
+   {
+    "number": 13,
+    "name": "Marketing Director"
+   },
+   {
+    "number": 14,
+    "name": "Sales Director"
+   },
+   {
+    "number": 15,
+    "name": "Cognitive Load & Simplicity Guardian"
+   },
+   {
+    "number": 16,
+    "name": "Operations & Policy Director"
+   },
+   {
+    "number": 17,
+    "name": "Order & Fulfillment Lead"
+   },
+   {
+    "number": 18,
+    "name": "Customer Support Specialists"
+   },
+   {
+    "number": 19,
+    "name": "Finance, Tax & Billing Ops"
+   },
+   {
+    "number": 20,
+    "name": "System Architect"
+   },
+   {
+    "number": 21,
+    "name": "Build & QA Sessions"
+   },
+   {
+    "number": 22,
+    "name": "Staging & Release Workers"
+   },
+   {
+    "number": 23,
+    "name": "Operations & Reconciliation Manager"
+   },
+   {
+    "number": 24,
+    "name": "Schema & Migration Guards"
+   },
+   {
+    "number": 25,
+    "name": "Privacy & Decision 0066 Guards"
+   },
+   {
+    "number": 26,
+    "name": "Front-End Content Writers"
+   },
+   {
+    "number": 27,
+    "name": "Public UI/UX Designers"
+   },
+   {
+    "number": 28,
+    "name": "Executive Translator & Briefing Lead"
+   },
+   {
+    "number": 29,
+    "name": "Brand & Campaign Strategists"
+   },
+   {
+    "number": 30,
+    "name": "SEO, Taxonomy & Funnel Analysts"
+   },
+   {
+    "number": 31,
+    "name": "Merchant Onboarding Specialists"
+   },
+   {
+    "number": 32,
+    "name": "Partnerships & Retention Leads"
+   },
+   {
+    "number": null,
+    "name": "Release & QA Engineering Lead"
+   },
+   {
+    "number": null,
+    "name": "Data & Trust Governance Lead"
+   },
+   {
+    "number": null,
+    "name": "Intake, Backlog & Prioritization Lead"
+   },
+   {
+    "number": null,
+    "name": "Data & Ingestion Quality Specialist"
+   },
+   {
+    "number": null,
+    "name": "Trust, Safety & Dispute Specialist"
+   }
+  ]
+ },
+ "categories": {
+  "Issue": "drafted",
+  "Request": "not drafted (0184 §8: first batch)",
+  "Question": "not drafted (0184 §8: first batch)",
+  "Correction": "not drafted",
+  "Account": "not drafted",
+  "Billing": "not drafted",
+  "Report": "not drafted",
+  "Decision": "not drafted",
+  "Alert": "not drafted"
+ },
+ "playbooks": [
+  {
+   "category": "Issue",
+   "example": "Geo-hub listings populated outside their area gate: the crawler assigns hubs not activated or released, and no front-end or back-end route can fix them (Jason, 2026-12-18)",
+   "steps": [
+    {
+     "id": "issue.d1",
+     "action": "diagnose",
+     "status": "Diagnosing",
+     "part": "ADR check and duplicate check (Diagnose steps 1-2)",
+     "owner": {
+      "kind": "code",
+      "code": "TicketGuard (one open ticket per cause) + the ADR manager's check (R20)",
+      "accountable": "Project Manager",
+      "number": 8,
+      "teamrunner_step": "gate"
+     },
+     "trigger": {
+      "status": "Diagnosing",
+      "after": null
+     },
+     "inputs": [
+      "Ticket request as received",
+      "Channel",
+      "Category and area set at intake",
+      "decisions/, faq.md, Terms/Privacy, OutsideServices.php"
+     ],
+     "tool": {
+      "kind": "live_code",
+      "ref": "TicketGuard + ADR manager (live; not in this repo)"
+     },
+     "output": {
+      "fields": [
+       "duplicate: none or ticket #",
+       "already set: source cited or 'open'",
+       "citations (file and section)"
+      ],
+      "go_no_go": true,
+      "evidence": "citation"
+     },
+     "time": {
+      "C": 1,
+      "U": 5,
+      "D": 20,
+      "R": 60
+     },
+     "on_no_go": {
+      "action": "close",
+      "detail": "Duplicate: merged into the open ticket. Already set: Closed with the citation (0184 §2, Diagnosing leaves to Closed)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2; 0183 §7)"
+     },
+     "depends_on": [],
+     "code_only": true
+    },
+    {
+     "id": "issue.d2",
+     "action": "diagnose",
+     "status": "Diagnosing",
+     "part": "Locate the cause in the data (Diagnose step 3)",
+     "owner": {
+      "kind": "session",
+      "role": "Data & Ingestion Quality Specialist",
+      "number": null,
+      "teamrunner_step": null
+     },
+     "trigger": {
+      "status": "Diagnosing",
+      "after": "issue.d1"
+     },
+     "inputs": [
+      "The ticket's URL, listing or hub named",
+      "decisions/0164 (hub stages Planned, Seeding, Opening budget, Soft open, Open)",
+      "The crawler's assignment source (workers/crawler/)",
+      "app/admin/manifests.php (to see whether any route edits hub assignment)"
+     ],
+     "tool": {
+      "kind": "to_build",
+      "ref": "Read-only hub data diagnosis: lists listings whose hub is not Open, with the assigning crawler run, and says whether an admin route can change the assignment"
+     },
+     "output": {
+      "fields": [
+       "hub, its stage on the readiness meter",
+       "count of listings assigned to a hub not Open, with ids (first 50)",
+       "the crawler run or rule that assigned them",
+       "admin routes that can edit the assignment: none or named"
+      ],
+      "go_no_go": true,
+      "evidence": "query_result"
+     },
+     "time": {
+      "C": 12,
+      "U": 45,
+      "D": 200,
+      "R": 1200
+     },
+     "on_no_go": {
+      "action": "escalate",
+      "detail": "Cause not found: one tier up, with what was tried (Diagnose failure rule)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2; 0183 §7)"
+     },
+     "depends_on": [
+      "issue.d1"
+     ],
+     "code_only": false
+    },
+    {
+     "id": "issue.d3",
+     "action": "diagnose",
+     "status": "Diagnosing",
+     "part": "Confirm category and area (Diagnose step 4)",
+     "owner": {
+      "kind": "code",
+      "code": "SupportQueue Diagnostic (r4a) moves the status",
+      "accountable": "Project Manager",
+      "number": 8,
+      "teamrunner_step": "gate"
+     },
+     "trigger": {
+      "status": "Diagnosing",
+      "after": "issue.d2"
+     },
+     "inputs": [
+      "issue.d2's result",
+      "Category and area at intake"
+     ],
+     "tool": {
+      "kind": "live_code",
+      "ref": "SupportQueue::diagnostic (live since r4a, handoffs/support-step5-handoff.md)"
+     },
+     "output": {
+      "fields": [
+       "category confirmed or corrected",
+       "area confirmed (module/section in manifests.php)",
+       "status moved to Evaluating"
+      ],
+      "go_no_go": true,
+      "evidence": "record"
+     },
+     "time": {
+      "C": 1,
+      "U": 5,
+      "D": 20,
+      "R": 60
+     },
+     "on_no_go": {
+      "action": "escalate",
+      "detail": "Category or area can't be confirmed: one tier up."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.d2"
+     ],
+     "code_only": true
+    },
+    {
+     "id": "issue.e1",
+     "action": "plan",
+     "status": "Evaluating",
+     "part": "Prior Ruling Check (Plan step 1, Tier IV)",
+     "owner": {
+      "kind": "session",
+      "role": "Chief Information Officer",
+      "number": 6,
+      "teamrunner_step": "tier4-data"
+     },
+     "trigger": {
+      "status": "Evaluating",
+      "after": "issue.d3"
+     },
+     "inputs": [
+      "The cause from issue.d2",
+      "The ADRs it touches (0164 hub stages, 0166/0042 taxonomy if cited by issue.d1)",
+      "Whether a data mutation or a rule change is needed"
+     ],
+     "tool": {
+      "kind": "repo_tool",
+      "ref": "tools/page-audit/queue.py"
+     },
+     "output": {
+      "fields": [
+       "implements/enforces/repairs ADR <n>, or goes to Tier V",
+       "ruling cited"
+      ],
+      "go_no_go": true,
+      "evidence": "citation"
+     },
+     "time": {
+      "C": 4,
+      "U": 15,
+      "D": 60,
+      "R": 300
+     },
+     "on_no_go": {
+      "action": "decision-brief",
+      "detail": "A true Tier V ruling: ADR manager first, then the CEO's Decision Brief (R20); nothing enters Design with a ruling pending."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.d3"
+     ],
+     "code_only": false
+    },
+    {
+     "id": "issue.e2",
+     "action": "plan",
+     "status": "Evaluating",
+     "part": "Scope, Done-when, integration map, claims (Plan steps 2-7)",
+     "owner": {
+      "kind": "session",
+      "role": "Project Manager",
+      "number": 8,
+      "teamrunner_step": "gate"
+     },
+     "trigger": {
+      "status": "Evaluating",
+      "after": "issue.e1"
+     },
+     "inputs": [
+      "issue.d2's diagnosis and issue.e1's ruling",
+      "Existing tools reusable (cited)",
+      "check-tools.json and map_check.py's template (handoffs/<ticket>-map.json)"
+     ],
+     "tool": {
+      "kind": "repo_tool",
+      "ref": "tools/page-audit/map_check.py"
+     },
+     "output": {
+      "fields": [
+       "scope and in-scope files",
+       "each Done-when as page, account, width, element, expected value, stage, tool",
+       "integration map passing map_check.py",
+       "Claim files task: parts reserved",
+       "new tools each named, built before Design"
+      ],
+      "go_no_go": true,
+      "evidence": "record"
+     },
+     "time": {
+      "C": 9,
+      "U": 40,
+      "D": 170,
+      "R": 1100
+     },
+     "on_no_go": {
+      "action": "pending",
+      "detail": "Missing ruling or undefined item: Pending · Requester reply or Other ticket (0184 §2); a Done-when with no tool is a No-go (0184 §3 note)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.e1"
+     ],
+     "code_only": false
+    },
+    {
+     "id": "issue.r1",
+     "action": "build",
+     "status": "Resolving",
+     "part": "Build the missing tools (only if absent)",
+     "owner": {
+      "kind": "session",
+      "role": "Build & QA Sessions",
+      "number": 21,
+      "teamrunner_step": null
+     },
+     "trigger": {
+      "status": "Resolving",
+      "after": "issue.e2"
+     },
+     "inputs": [
+      "The approved plan and integration map",
+      "Newest live copy of each in-scope file"
+     ],
+     "tool": {
+      "kind": "to_build",
+      "ref": "Hub audit check (read-only, recurring) and a data-correction action with backup and Undo; each with its named tests"
+     },
+     "output": {
+      "fields": [
+       "named tests pass",
+       "render or output matches the plan",
+       "evidence attached to the package"
+      ],
+      "go_no_go": true,
+      "evidence": "test_output"
+     },
+     "time": {
+      "C": 15,
+      "U": 30,
+      "D": 120,
+      "R": 480
+     },
+     "on_no_go": {
+      "action": "rework",
+      "detail": "Rework in the same call; two failures in the stage escalate (Build failure rule)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2). While a child ticket carries the build, this ticket waits Pending · Other ticket."
+     },
+     "depends_on": [
+      "issue.e2"
+     ],
+     "code_only": false,
+     "condition": "only while the two tools are not built"
+    },
+    {
+     "id": "issue.r2",
+     "action": "release",
+     "status": "Resolving",
+     "part": "Package, release and byte check of the tools",
+     "owner": {
+      "kind": "code",
+      "code": "send.py, Releases, ReleaseWatch (R10)",
+      "accountable": "Release & QA Engineering Lead",
+      "number": null,
+      "teamrunner_step": null
+     },
+     "trigger": {
+      "status": "Resolving",
+      "after": "issue.r1"
+     },
+     "inputs": [
+      "The release zip with real paths",
+      "release.json naming the ticket"
+     ],
+     "tool": {
+      "kind": "smoke",
+      "ref": "smoke"
+     },
+     "output": {
+      "fields": [
+       "zip check accepted",
+       "changed pages load without a server error",
+       "live and byte-checked"
+      ],
+      "go_no_go": true,
+      "evidence": "delivery_log"
+     },
+     "time": {
+      "C": 15,
+      "U": 30,
+      "D": 120,
+      "R": 480
+     },
+     "on_no_go": {
+      "action": "rework",
+      "detail": "A failed smoke check rolls back and returns the ticket to Resolving with the reason (Release failure rule)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.r1"
+     ],
+     "code_only": true,
+     "condition": "only while the two tools are not built"
+    },
+    {
+     "id": "issue.r3",
+     "action": "correct-data",
+     "status": "Resolving",
+     "part": "Correct the listings' hub assignment",
+     "owner": {
+      "kind": "code",
+      "code": "the data-correction action, called by the owner",
+      "accountable": "Chief Information Officer",
+      "number": 6,
+      "teamrunner_step": "tier4-data"
+     },
+     "trigger": {
+      "status": "Resolving",
+      "after": "issue.r2"
+     },
+     "inputs": [
+      "The listing ids and their corrected hub or unassigned state, from issue.d2",
+      "The ticket's data_reason (R11)",
+      "0066 held names and 0164's never-overwrite rule"
+     ],
+     "tool": {
+      "kind": "to_build",
+      "ref": "Data-correction action with backup first and an Undo (same tool as issue.r1)"
+     },
+     "output": {
+      "fields": [
+       "backup id",
+       "before and after values per listing",
+       "after-value read back equals the corrected value",
+       "Undo offered"
+      ],
+      "go_no_go": true,
+      "evidence": "record"
+     },
+     "time": {
+      "C": 10,
+      "U": 30,
+      "D": 300,
+      "R": 300
+     },
+     "on_no_go": {
+      "action": "rework",
+      "detail": "Restore from the backup; a major data change goes to the CIO; two failures escalate (Correct data failure rule)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.r2"
+     ],
+     "code_only": true
+    },
+    {
+     "id": "issue.v1",
+     "action": "verify",
+     "status": "Verifying",
+     "part": "Hub audit check as the Done-when",
+     "owner": {
+      "kind": "code",
+      "code": "Verify, a fixed code procedure (0184 §5)",
+      "accountable": "Operations & Reconciliation Manager",
+      "number": 23,
+      "teamrunner_step": "audit"
+     },
+     "trigger": {
+      "status": "Verifying",
+      "after": "issue.r3"
+     },
+     "inputs": [
+      "Each Done-when as a defined check",
+      "The live release record"
+     ],
+     "tool": {
+      "kind": "to_build",
+      "ref": "Hub audit check: no listing is public in a hub that is not Open"
+     },
+     "output": {
+      "fields": [
+       "count of listings in a non-Open hub shown publicly: expected 0",
+       "each Done-when item Go or No-go"
+      ],
+      "go_no_go": true,
+      "evidence": "query_result"
+     },
+     "time": {
+      "C": 3,
+      "U": 10,
+      "D": 45,
+      "R": 180
+     },
+     "on_no_go": {
+      "action": "rework",
+      "detail": "Back to Resolving with the gap named; 'couldn't check' is Escalated (Verify failure rule)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.r3"
+     ],
+     "code_only": true
+    },
+    {
+     "id": "issue.v2",
+     "action": "reply",
+     "status": "Verifying",
+     "part": "Delivered reply to the requester",
+     "owner": {
+      "kind": "code",
+      "code": "SupportQueue reply through Notify::send (r4b)",
+      "accountable": "Customer Support Specialists",
+      "number": 18,
+      "teamrunner_step": "support"
+     },
+     "trigger": {
+      "status": "Verifying",
+      "after": "issue.v1"
+     },
+     "inputs": [
+      "The thread",
+      "The requester's channel and account"
+     ],
+     "tool": {
+      "kind": "live_read",
+      "ref": "support"
+     },
+     "output": {
+      "fields": [
+       "message delivered (email and account inbox)",
+       "delivery recorded in the thread"
+      ],
+      "go_no_go": true,
+      "evidence": "record"
+     },
+     "time": {
+      "C": 1,
+      "U": 3,
+      "D": 10,
+      "R": 30
+     },
+     "on_no_go": {
+      "action": "escalate",
+      "detail": "A bounce escalates; no ticket reaches Resolved without a delivered reply (0184 §5)."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.v1"
+     ],
+     "code_only": true
+    }
+   ]
+  }
+ ]
+}
