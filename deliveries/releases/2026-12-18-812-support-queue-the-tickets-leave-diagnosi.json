@@ -1,0 +1,39 @@
+{
+    "id": 812,
+    "title": "Support queue: the tickets leave Diagnosing by themselves (the ADR check, the imported ticket's confirm task, a catch-up run by code)",
+    "why": "Support step 5, r5h (#2263; the Senior CEO's order, move 20549, Jason: 'we need to get the r5h done'). Cause, read from the live tickets (live-read 50390284070): TRV-20261218-00001..00012 sat in Diagnosing because (1) the Diagnostic's ADR check read decision 0184 as 'replaced by 0184' (the register lists it as replaced by itself) and so gave No-go on every ticket that names it, (2) their 'Confirm category and area (needs mapping: ...)' task had gone to a session call that never returned, and (3) nothing ran either again. Now: AdrCheck treats a decision replaced by itself as standing; an imported ticket's flagged confirm task is settled by code (category and area in their lists), the provisional values stated on its evidence; SupportRun::reclaim, run by the clock's sweep, runs a stopped Diagnosing task again by code (the confirm task once code can settle it, the Diagnostic once more after a No-go; a second No-go waits for the Project Manager). A new ticket with flags still goes to a session.",
+    "proposals": "",
+    "zip": "support-step5-r5h.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/AdrCheck.php": {
+            "sha": "e5b497fa6c24279568a6402e50f6b2006882c551ad5be4cf3bf8f54e07ba3815",
+            "size": 19323,
+            "live_was": "2af52bf6beab63502844515a328c4ec874a96e395db608b007cac7791de3e3d4"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "9aa175b5606594e559b58bf4cafa205724a0de94b02124601608762ebc9c12c3",
+            "size": 21366,
+            "live_was": "52baee852cdce002f170d781f9b0cfb891bc8afc63218074fe7779b3c76279f2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T21:31:46+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5h.zip: 2 files."
+        }
+    ]
+}
