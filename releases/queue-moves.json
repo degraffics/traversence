@@ -1,40 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (4-261218020755)",
-   "id": 4,
-   "record": {
-    "kind": "result",
-    "body": "Release #744 live, byte-checked 3 files (live-read/ticket.json). Mirror: sync-app/lib/ControlDiagnose.php (steps outside in, 'first' = first non-ok step carries its fixes, Check beside each) and tv_cb_diagnose in admin/control-console.php:715 under each alarm. Run here against test DB lv_main: steps() for site:db gives 1 step first=itself; wf:W0 gives rw:beat,nd:pages,wf:W0 with first=rw:beat; wf:W1 gives svc steps then needs, first=svc:overture. Not shown: the rendered 'Diagnose, outside in' control on the live Control Board (verify-alarms/control text has none; alarm rows sit in folded details so hidden text isn't read) and fix buttons on live. tools/control-board-tests/diagnose-steps.php is not in the repo, so no test case was run.",
-    "role": "PM task call"
-   },
-   "n": 19037,
-   "at": "2026-12-18T02:17:07Z"
-  },
-  {
-   "session": "PM task call (4-261218020755)",
-   "id": 4,
-   "record": {
-    "kind": "end",
-    "body": "verify: code live and working on test DB; rendered control not visible in live text",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 19038,
-   "at": "2026-12-18T02:17:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50207311359)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50207311359 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50207311359",
-    "role": ""
-   },
-   "n": 19039,
-   "at": "2026-12-18T02:17:28Z"
-  },
-  {
    "session": "Project Manager (pm-run 50208213787)",
    "id": 2035,
    "record": {
@@ -7681,7 +7647,18 @@
    },
    "n": 19759,
    "at": "2026-12-18T08:16:41Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50255342327)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50255342327 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19760,
+   "at": "2026-12-18T08:17:40Z"
   }
  ],
- "last_n": 19759
+ "last_n": 19760
 }
