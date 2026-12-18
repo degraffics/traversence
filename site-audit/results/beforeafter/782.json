@@ -1,9 +1,99 @@
 {
  "release": "782",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T11:36:16.186Z",
+ "verdict": "block",
+ "first": "Done when: what the ticket asked for: /admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (executive, /admin/config/scheduler, desktop)",
+ "blocks": [
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/scheduler",
+   "size": "desktop",
+   "what": "/admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page",
+   "before": "",
+   "after": "\"Payment reminders\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/scheduler",
+   "size": "phone",
+   "what": "/admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page",
+   "before": "",
+   "after": "\"Payment reminders\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
+ "done_when": [
+  {
+   "what": "/admin/config/scheduler shows 'Payment reminders'",
+   "page": "/admin/config/scheduler",
+   "shows": "Payment reminders",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "pay-wait-tick-schedule-test passes",
+   "test": "tools/scheduler-tests/pay-wait-tick-schedule-test.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "on live, Payment reminders (pay_wait_tick) runs on its 15-minute schedule (Scheduled tasks shows it not late) and the alarm at /admin/config/control#cb-alarm-3862 clears and is not raised again for a day (control_fix_tries, decisions/0171 §7 note 2026-12-09)",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "/admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (/admin/config/scheduler, desktop)",
+  "/admin/config/scheduler shows 'Payment reminders': \"Payment reminders\" isn't on the page (/admin/config/scheduler, phone)"
+ ],
+ "notes": [
+  "executive|/admin/config/scheduler|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 106,
- "run": "https://github.com/degraffics/traversence/actions/runs/50285803487",
- "signins_failed": {}
+ "seconds": 361,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50286569962",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/scheduler",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/782/admin-config-scheduler-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/782/admin-config-scheduler-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/scheduler",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/782/admin-config-scheduler-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/782/admin-config-scheduler-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/782/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/782/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/782/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/782/faq-php-390-after.jpg"
+  }
+ ]
 }
