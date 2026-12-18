@@ -1,0 +1,39 @@
+{
+    "id": 799,
+    "title": "Support queue: a failed import or clock part is a recorded No-go and never stops the rest",
+    "why": "Support queue step 5, r5c (#2263; the Senior CEO, ~18:40 UTC: Jason's 12 and the proof are not on the list). The clock's script ran the import, the proof and the clock one after the other with nothing caught: one Work ticket the door refused made runApproved throw and ended the script before the proof and the clock, with nothing recorded (a silent stop, 0184 §5's note). Now each Work ticket, and each of the three parts, is its own try; a refused or missing Work ticket, or a part that stops, is recorded once as 'No-go: … Owner: … Next step: …' in the Control log (proc 'support intake', its time is the log's) and named in the script's output. The proof's missing-member line is r5b's. Whether the import was already working is for the verifier's live read: this release does not change what a working import makes.",
+    "proposals": "",
+    "zip": "support-step5-r5c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/scripts/support_tick.php": {
+            "sha": "afdefd2097937300f2970ce8975fc7e1bedc93facef62373dfe4929ff552161e",
+            "size": 3315,
+            "live_was": "e6c8b2074996ee594648e62785d265ccfb6fab5b32d241af39030f328ead7455"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "42bd0061c697fb41c6c789eb658e9bc8ac5cec160226f687bd531aaa333647d6",
+            "size": 15572,
+            "live_was": "b2da83a6c5e4370526e07d00e4fb062290f733c90ce7c99ee2d4260002587886"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T18:44:08+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5c.zip: 2 files."
+        }
+    ]
+}
