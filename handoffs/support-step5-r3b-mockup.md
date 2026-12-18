@@ -1,0 +1,8 @@
+# Support queue step 5, r3b: Related tickets panel, mockup (Design gate)
+
+Ticket #2263. `design/support-queue-related.html` = v3 plus the panel (Jason, 2026-12-18 ~16:10 UTC, "Add Related panel"). Nothing built. Screenshots (dsf 1) in `handoffs/support-step5-related/`: `related-1280-default.png`, `related-1280-ticked.png` (Merge pressed: the Undo line), `related-390-folded.png`, `related-390-open.png`, `related-390-ticked.png` (viewport at the bottom, above the sticky bar).
+- Left column under Details: "Related tickets (n)", folding; three group rows that open to their members (table-standard §8): **Linked** (open: waits on, fix tickets it opened, merged duplicates, a group link; each row says why), **Same Area**, **Same Category** (folded; other open tickets only).
+- Row: checkbox, badge, ticket # (the link; a click opens that ticket), short subject, status chip. A Merged row is struck through and its checkbox disabled.
+- Ticking shows the action bar: Merge into this ticket (Work-queue consolidate semantics; Undo line after), Link, Add the same task to all. At 390 the bar is Merge plus a ⋯ menu (Link, Add the same task to all).
+- Details open on desktop; at 390 Details and Related are folded (Related full-width bar "Related tickets (8)"). Checks (Chromium): 7 pass: no sideways scroll at 1280 and 390 (default, open, ticked), Related below Details in the left column, folded state at 390, ⋯ menu at 390.
+- Build notes for r3b: `SupportQueue::merge()/unmerge()` on `support_tickets.merged_into` (QueueReview::consolidate is keyed to control_gauge_tasks), `support_ticket_links` for waits_on/opened/group; thread line on both tickets; "Add the same task" in one transaction.
