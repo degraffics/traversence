@@ -6,37 +6,42 @@
     "zip": "ses-team-late-857-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 05:59:06",
     "staged_at": "2026-12-18 05:59:08",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 06:04:13",
+    "live_at": "2026-12-18 06:04:13",
     "files": {
         "app/lib/Dispatcher.php": {
             "sha": "42859d32a23cc914b31ff5d62bc38cba3103543c847f5c13f1f11db77bcff6c6",
             "size": 44625,
-            "live_was": "f7447c666f652b7a17ecccae9db48258b542d02cbb41ac46fcb58fad10297e29"
+            "live_was": "f7447c666f652b7a17ecccae9db48258b542d02cbb41ac46fcb58fad10297e29",
+            "existed": true,
+            "old_sha": "f7447c666f652b7a17ecccae9db48258b542d02cbb41ac46fcb58fad10297e29"
         },
         "app/lib/ControlAlarms.php": {
             "sha": "a748c10780a50b2efc4e70a90f83acaa86c48a46cdcecb348a9be8ef2aac6c0f",
             "size": 125098,
-            "live_was": "f434bfe31e574dcd009e48f03197cdcee44362fdc45eb9862b834e759357575b"
+            "live_was": "f434bfe31e574dcd009e48f03197cdcee44362fdc45eb9862b834e759357575b",
+            "existed": true,
+            "old_sha": "f434bfe31e574dcd009e48f03197cdcee44362fdc45eb9862b834e759357575b"
         },
         "app/ui/faq/140-how-the-site-works/0990-why-would-a-background-job-be-reported-late.md": {
             "sha": "82fdf9c341f3dbb46489d37bb1b9a655bf20f5f31eeff45fb80de2d4efd775c9",
             "size": 442,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T05:59:08+00:00",
+        "where": "live",
+        "at": "2026-12-18T06:04:16+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +91,31 @@
             "at": "2026-12-18T05:59:08+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T05:59:10+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T06:04:13+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T06:04:13+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T06:04:13+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T06:04:16+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
