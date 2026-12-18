@@ -1,0 +1,74 @@
+{
+    "id": 801,
+    "title": "Support queue: every task runs by its agent, the clock waits for its worker, one number, smaller text",
+    "why": "Support step 5, r5f (#2263; Jason: 'expecting me to manually do a task is a complete failure', 'Make the font size a little smaller', 'Redundancy'). SupportRun runs each support task on the event that creates it (SupportQueue::addTask): code settles 'Confirm category and area' with its evidence; a flagged one goes to a session (repository_dispatch support-task, .github/workflows/support-task.yml), which records its outcome through releases/support-moves.json (tools/page-audit/support_move.py), applied by queue-pull (SupportRun::fromGit), refused without evidence, each move number claimed once. The Agent column states the true state (running (call id) / Done · evidence / No-go · Next); the tick box is gone, a Blocked task has Run. A role with no runner (correct-data) shows its No-go and opens its runner ticket through intake. The clock: an import waits (capacity_wait) until its first task's runner has run (0184 §2, 0183 §4.5); TRV-20261218-00002 stays Escalated. Text one step smaller in the console (brand §7 gives no scale: a Suggest a change). The ticket page drops its title and breadcrumb: the number shows once.",
+    "proposals": "",
+    "zip": "support-step5-r5f.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "b16ed708674ae7f5b9751e2cb7d37db5e8b62c3b429fb3f16b8d381d81fdc908",
+            "size": 46183,
+            "live_was": "dbfd21441464f32db8d862e2a0a2816807a819f1370fcfec67d1372ab354a718"
+        },
+        "app/admin/support-console.php": {
+            "sha": "f49fbe7b8ecba87b34028f729715623f83ef7650d5d5c0214b9564830195465b",
+            "size": 24665,
+            "live_was": "5b0dfc0ccfd05e1bb2e499848b43c2643488ff01526d4501df73e33efddfa276"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "5dee0907caf61c91b52618f87a3588ad157b56e35b30ecc7917549b54b43088b",
+            "size": 16794,
+            "live_was": "bb69426dbad5052244bae4f4f1712af56681c923e1a38169ba043cf84e5b1b7b"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "1012fe304c41decfb5635baa5999f1dc619ee305d4e87483bd830539150d9d35",
+            "size": 14435,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "ef82790cd08abf9beb42712a0a9e2cebefb87794b90d058f158db510d0b7566d",
+            "size": 35895,
+            "live_was": "f30c22336982aa779b44af8d1603014e1055b0124d53a0258b4c11e99089dd95"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "a2b688a61c643bf62d46d9bd0dbf7d0d03b7be6308784c125e13f10cad5036ea",
+            "size": 83325,
+            "live_was": "283a18fad327fdb48fc8cd26696cf57a85dcf02e36e4b3d3a93ef6306373a86b"
+        },
+        "website/admin/support-ticket.php": {
+            "sha": "f1e8676070f356c0fa6e187d8fd5661e16eeb6a5a7030e73c415b8526fa0e20e",
+            "size": 1664,
+            "live_was": "c9a3269cb88fe1b9a752caf75e1f21f4d9fd7330eb1ec6af930617a806653246"
+        },
+        "website/api/queue-pull.php": {
+            "sha": "963b31851738fc2578540ba326087a9490f060e5c6f1d6f90b0a611dea0de81e",
+            "size": 3186,
+            "live_was": "ca4054e33b8225da156c02a062cbad1d71175ef2b893055142ee34c470643622"
+        },
+        "website/api/support.php": {
+            "sha": "fd9d32f728382c3ee676b372f3e4a20861bab8ef428d8be99fd417713d6e0dde",
+            "size": 7517,
+            "live_was": "95dd9e684ca6cf0ab7e6c95c6b33acdd9dcd69a38fb103ceddf0a91a49c9c3dc"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T19:24:48+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5f.zip: 9 files."
+        }
+    ]
+}
