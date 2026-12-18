@@ -1,0 +1,39 @@
+{
+    "id": 760,
+    "title": "Review opens quickly: at most 100 cards of each kind, no pipeline pass in its load",
+    "why": "#2157 r3, on the CEO's answer (2026-12-18 05:21). Admin → Crawler → Review took 40–60 s to open. It drew every suggested source as a card with no cap (2,820 on live, read 50231074430), so the page held 3,400+ cards, and its script walked each one before the page loaded. (1) Each kind but the crawler's listings (already capped) now draws at most 100 cards, sources with the most confirmations first. Each kind's chip keeps its true count, and a line says where the rest are ('All sources' for sources, Places for clusters) or that they come next as these are answered. (2) r2's parts are kept: no pipeline pass in the load (listings_tick runs it every 15 minutes, not woken from here), each part of the load timed into page_cache 'timing:crawler-review', and the newest finds read for at most 10 s, with what's left said. New FAQ 0405. Replaces #754 and #758.",
+    "proposals": "",
+    "zip": "crawler-review-2157-3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/admin/crawler-review.php": {
+            "sha": "10a522444fb768cc5ba1914492967b0b395cc2b37a6349dfb6e11d69ac0e6e48",
+            "size": 58967,
+            "live_was": "cfe28e7357e69f4b3b04f0a10623f7bbc2eab1b4b4eec2be723a1f20e5b44f83"
+        },
+        "app/ui/faq/030-the-directory-get-local/0405-i-m-on-the-traversence-team-when-does-review-merge-the-obvio.md": {
+            "sha": "12d7b9efd2c6d578ea88b79e37166ac73fdc44df1128415652d849f80fe01977",
+            "size": 1092,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T05:23:21+00:00",
+            "by": 0,
+            "msg": "Uploaded crawler-review-2157-3.zip: 2 files."
+        }
+    ]
+}
