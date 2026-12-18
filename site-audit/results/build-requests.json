@@ -1,6 +1,14 @@
 {
- "at": "2026-12-18T01:41:08.248Z",
+ "at": "2026-12-18T01:55:01.847Z",
  "ready_to_run": [
+  {
+   "id": 2172,
+   "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T01:22:08Z"
+  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -104,6 +112,14 @@
    "tier": 4,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:43Z"
+  },
+  {
+   "id": 4,
+   "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T12:45:03Z",
+   "at_utc": "2026-11-24T12:56:42Z"
   },
   {
    "id": 15,
@@ -648,14 +664,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-17T13:15:26Z"
-  },
-  {
-   "id": 2172,
-   "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
-   "owner": "system · Project Manager",
-   "tier": 1,
-   "offered_utc": "",
-   "at_utc": "2026-12-18T01:22:08Z"
   }
  ],
  "requests": [
@@ -713,13 +721,13 @@
    "tier": null,
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "done_when": "Opens from any issue · first failing step offers its fix",
-   "session": "PM task call (4-261217134501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 01:48 UTC: PM task call (4-261217134501) was silent on it.",
    "help": [
     "Help request: task call 4-261211150024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -728,9 +736,9 @@
    "offered_utc": "2026-12-17T12:45:03Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Escalated",
    "late": false
   },
   {
@@ -3155,8 +3163,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Still to do (a partial delivery, pm-run 49970395989): the paid-API rung in `STEP_AI['stall']` needs a Founder tree re-approval, and the remaining steps-to-jobs moves are not built",
-   "session": "PM task call (160-261217134511)",
-   "returned": "Returned to the queue Dec 17, 03:42 UTC: PM task call (160-261217034002) was silent on it.",
+   "session": "PM task call (160-261218015131)",
+   "returned": "Returned to the queue Dec 18, 01:50 UTC: PM task call (160-261217134511) was silent on it.",
    "help": [
     "Help request: task call 160-261217040248 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -3190,8 +3198,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "https://traversence.com/terms.php#fix-credit-refund shows the standard-order section (scope, all sales final, eligibility and time limits, remedies, refunds) with anchors fix-credit-refund, what-is-a-fix, shipping-delays and client-orders still present; the Terms says credits last 12 months and the deposit is non-refundable once the vendor's work order is scheduled for production, with no [confirm with counsel] on it and the 'Last updated' date filled instead of [date of publishing]; faq.php#what-if-something-s-wrong-with-my-order says 12 months, not 90 days; Orders::CREDIT_DAYS (sync-app/lib/Orders.php:134) is 12 months and a newly issued credit shows its expiry date; the order cancel window uses the same production-scheduled moment (0178 §2 amended)",
-   "session": "PM task call (161-261217134512)",
-   "returned": "",
+   "session": "PM task call (161-261218015124)",
+   "returned": "Returned to the queue Dec 18, 01:50 UTC: PM task call (161-261217134512) was silent on it.",
    "help": [
     "Help request: task call 161-261217033043 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -3338,7 +3346,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "The queue is a table in four sections in the palette at 1280 and 390 with no sideways scroll; filters and / search work; assign, move and dispatch update the row in place with a toast; live, synced, byte-checked",
-   "session": "",
+   "session": "PM task call (186-261218015108)",
    "returned": "Returned to the queue Dec 18, 01:39 UTC: PM task call (186-261217133021) was silent on it.",
    "help": [
     "Help request: task call 186-261217001502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4131,7 +4139,7 @@
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
    "done_when": "The nightly full pass runs clean; alarm 2061 clears on its next good run; a check covers mixed collations",
-   "session": "",
+   "session": "PM task call (367-261218015115)",
    "returned": "Returned to the queue Dec 18, 01:39 UTC: PM task call (367-261217133030) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -7382,8 +7390,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/queue-dispatch-tests/question-verdict.php: the apply brief says an existing test under tools/ asserting the replaced behaviour is updated by the apply session, and fail only on the draft's own fault. On live after Live: #372's next apply updates collation.php's checks and sends, or ends on a real fault of the draft.",
-   "session": "PM task call (994-261217134528)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 01:51 UTC: PM task call (994-261217134528) was silent on it.",
    "help": [
     "Help request: task call 994-261212000146 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -8289,39 +8297,6 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Waiting on approval",
-   "late": false
-  },
-  {
-   "id": 1193,
-   "at_utc": "2026-12-12T05:37:07Z",
-   "gauge": "area:audit",
-   "build": "",
-   "item": "/admin/: This page changed, and the change doesn't name it",
-   "what": "/admin/: This page changed, and the change doesn't name it",
-   "was": "task",
-   "why": "Found by the release check on release #557, which didn't cause it (on a page this release's changed code doesn't run), so it never blocked that release. Fix it at its cause in its own release. The findings: https://github.com/degraffics/traversence/blob/main/site-audit/results/beforeafter/audit.json",
-   "source": "the daily audit (ba-audit:6a47b4c46860eb1c)",
-   "owner": "system · release check",
-   "release": "",
-   "ticket": "audit",
-   "stage": "found",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Audit · Found",
-   "status": "Queued",
    "late": false
   },
   {
@@ -9480,8 +9455,8 @@
    "tier": null,
    "build_brief": "ADR check: already set: 0183 §5 (a trip records on its ticket, pauses only the offender), 0182 Settled 6 (one ticket per finding). One release. GaugeTasks::add: TicketGuard for system-made tickets (source 'The system…'/system who): no nesting under a system-made parent, one open per path+subject (openFor widened to subject+kind); a repeat trip updates the open ticket (condition/note) not a new row; growth check pauses a path past ticket_spawn_hour (seed 20/h in Thresholds), opens one ticket, Undo lifts. FlowGuard::trip,sweep: slow/late/over-cost trips are a condition + record on the ticket; ticket trips share one cause ticket per kind. TeamRunner::accept: privacy and tier4-data accepts (lines ~2873,2941) go on the ticket as records, not new tickets; split/ONB/retention children keep one per subject. BeforeAfter: one ba-late ticket per release (auditOpen). Releases (onItsTicket, new, beside the line-1914 add): check findings about a release go on its ticket. SystemTickets::onAlarm and ReleaseWatch: use the guard (one per subject+kind). Unstick/check never targets a system-made ticket (guard in the targets query). Test the apply session adds: tools/ticket-guard-tests (DB test + simulated flood: late/stalled/over-cost gain a condition and no ticket; second trip updates; flood pauses the path). Follow-up: the queue-cleanup ticket (move 13468) and the 24h live check.",
    "done_when": "Tests: a late, stalled, over-cost or check-stopped ticket gains a condition and no new ticket; a second trip on the same subject and kind updates the open ticket; an Unstick or check never targets a system-made ticket; the growth check alarms and pauses a spawning path in a simulated flood. On live, 24 h after Live: system-made tickets opened are <= one per subject and kind, and none nested.",
-   "session": "PM task call (2031-261217134542)",
-   "returned": "Returned to the queue Dec 17, 04:30 UTC: PM task call (2031-261217042533) was silent on it.",
+   "session": "PM task call (2031-261218015439)",
+   "returned": "Returned to the queue Dec 18, 01:53 UTC: PM task call (2031-261217134542) was silent on it.",
    "help": [
     "Help request: task call 2031-261217042533 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -11453,7 +11428,7 @@
    "help": [],
    "lane": "project-manager",
    "ready": true,
-   "priority": 4,
+   "priority": 1,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -11465,35 +11440,74 @@
    "late": false
   },
   {
-   "id": 2173,
-   "at_utc": "2026-12-18T01:25:33Z",
-   "gauge": "area:alarms",
+   "id": 2174,
+   "at_utc": "2026-12-18T01:47:14Z",
+   "gauge": "area:issues",
    "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "item": "pm-run's thinking steps (triage, plan) use the site's Batch lane, not the repository's own BATCH_API_KEY",
+   "what": "pm-run's thinking steps (triage, plan) use the site's Batch lane, not the repository's own BATCH_API_KEY",
    "was": "task",
-   "why": "The deciding PM's deliver run (asked at 01:25 UTC: a change on #709: a start record) ended and the same work waits, unchanged: #15, #16, #19, #21, #85, #86, #137, #169, #171, #188, #191, #214, #260, #265, #612, #667, #688, #689, #690, #692 and 109 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #20",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "why": "ADR check: already set. decisions/0183 note 8 (batch-first) and #2033 r3 (release #731: the site's continuous Batch feeder, its ledger and cap) set the site's Batch lane as the one lane for thinking work. This removes a second, broken lane. Done when: a pm-run triage records 'route: batch' through the site's lane, its batch shows in ai_batches with its cost under #2033's cap, and pm-run.yml no lon",
+   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:47 UTC · Create new ticket, draft #28",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
-   "tier": null,
+   "tier": 2,
    "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "done_when": "pm-run's thinking steps (triage, plan) use the site's Batch lane, not the repository's own BATCH_API_KEY: its check passes on live and stays passing.",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
+   "expedited_utc": "2026-12-18T01:47:25Z",
+   "expedited_why": "Jason, 2026-12-18 ~01:47 UTC in the CEO session: 'Leave it with you, use the site's Batch lane'",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2175,
+   "at_utc": "2026-12-18T01:54:26Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Before-and-after check: a live-data dashboard alert change on /admin/ is named, not blocking",
+   "what": "Before-and-after check: a live-data dashboard alert change on /admin/ is named, not blocking",
+   "was": "task",
+   "why": "Opened from Audit #1193 (at found) by the plan step: /admin/: This page changed, and the change doesn't name it",
+   "source": "task #1193 (Audit)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "beforeafter-alert-1193-test passes: a changed /admin/ dashboard alert raised by live data doesn't block a release, and a release's own change on /admin/ still does",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2175 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -11933,8 +11947,38 @@
    }
   ],
   "untyped": {
-   "count": 403,
+   "count": 407,
    "last_day": [
+    {
+     "record": 35148,
+     "ticket": 2031,
+     "kind": "incident",
+     "words": "R6: PM task call (2031-261217134542) · task #2031 · 2026-12-18 01:53 UTC · claim held with no sign of work since Dec 17…"
+    },
+    {
+     "record": 35144,
+     "ticket": 994,
+     "kind": "incident",
+     "words": "R6: PM task call (994-261217134528) · task #994 · 2026-12-18 01:51 UTC · claim held with no sign of work since Dec 17, …"
+    },
+    {
+     "record": 35123,
+     "ticket": 160,
+     "kind": "incident",
+     "words": "R6: PM task call (160-261217134511) · task #160 · 2026-12-18 01:50 UTC · claim held with no sign of work since Dec 17, …"
+    },
+    {
+     "record": 35122,
+     "ticket": 161,
+     "kind": "incident",
+     "words": "R6: PM task call (161-261217134512) · task #161 · 2026-12-18 01:50 UTC · claim held with no sign of work since Dec 17, …"
+    },
+    {
+     "record": 35116,
+     "ticket": 4,
+     "kind": "incident",
+     "words": "R6: PM task call (4-261217134501) · task #4 · 2026-12-18 01:48 UTC · claim held with no sign of work since Dec 17, 13:4…"
+    },
     {
      "record": 35108,
      "ticket": 186,
@@ -12024,36 +12068,6 @@
      "ticket": 2067,
      "kind": "outcome",
      "words": "Task call 2067-261218000804: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
-    },
-    {
-     "record": 34781,
-     "ticket": 161,
-     "kind": "incident",
-     "words": "0182: ticket #161 · task #161 · 2026-12-18 00:03 UTC · No activity for 8.1 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 34776,
-     "ticket": 118,
-     "kind": "incident",
-     "words": "0182: ticket #118 · task #118 · 2026-12-18 00:03 UTC · No activity for 8.1 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 34773,
-     "ticket": 2031,
-     "kind": "incident",
-     "words": "0182: ticket #2031 · task #2031 · 2026-12-18 00:03 UTC · No activity for 10.1 hours at Confirmation (Priority 2: its st…"
-    },
-    {
-     "record": 34768,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "0182: ticket #89 · task #89 · 2026-12-18 00:03 UTC · No activity for 10.3 hours at Confirmation (Priority 2: its stall …"
-    },
-    {
-     "record": 34761,
-     "ticket": 260,
-     "kind": "incident",
-     "words": "0182: ticket #260 · task #260 · 2026-12-18 00:03 UTC · No activity for 15.2 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12085,10 +12099,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17359,
+   "agent": 17373,
    "escalation": 239,
    "substitution": 555,
-   "person": 2808,
+   "person": 2824,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12199,17 +12213,17 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 191,
+    "agent": 205,
     "escalation": 5,
     "substitution": 1,
-    "person": 115,
+    "person": 131,
     "governance": 1
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12276,7 +12290,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 927,
+    "person": 936,
     "governance": 19
    },
    {
@@ -12313,10 +12327,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14499,
+    "agent": 14510,
     "escalation": 165,
     "substitution": 360,
-    "person": 1062,
+    "person": 1065,
     "governance": 106
    },
    {
@@ -12324,7 +12338,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 340,
+    "person": 344,
     "governance": 24
    },
    {
@@ -12393,7 +12407,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 621,
+    "agent": 623,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13248,7 +13262,7 @@
    {
     "day": "2026-12-18",
     "role": "ADR check",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13260,7 +13274,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 59,
+    "person": 68,
     "governance": 0
    },
    {
@@ -13275,10 +13289,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 128,
+    "agent": 139,
     "escalation": 5,
     "substitution": 0,
-    "person": 36,
+    "person": 39,
     "governance": 1
    },
    {
@@ -13287,7 +13301,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 18,
+    "person": 22,
     "governance": 0
    },
    {
@@ -13320,7 +13334,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 29,
+    "agent": 31,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13507,12 +13521,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 177,
+  "planning": 178,
   "briefs_being_completed": 5,
-  "building": 3,
+  "building": 2,
   "implementation": 0,
   "confirmation": 76,
   "stuck": 42,
-  "done": 981
+  "done": 983
  }
 }
