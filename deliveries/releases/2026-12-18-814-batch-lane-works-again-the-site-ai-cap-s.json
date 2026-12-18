@@ -1,0 +1,34 @@
+{
+    "id": 814,
+    "title": "Batch lane works again: the site-AI cap's trip no longer holds Batch",
+    "why": "Jason, 2026-12-18 ~22:35 UTC: \"we still need batch to work, so what is needed to get that working?\" Cause (live, Batch (site) incident on #2263 at 21:51 UTC): 'Paused by the system (a trip): Anthropic (Claude) is out of budget (since Dec 18, 7:15 AM UTC)'. That trip is the site-AI month cap (Operations ops:cap:anthropic, Thresholds ai_month_usd $40), which pauses service:anthropic; BatchRun asked Automation::provider('claude') and ServiceHealth::allowed (which answers that pause first), so every submit and every status look was held: no batch sent since 06:43 UTC and about 30 rows left 'sent'. 0183 §5: a trip pauses only the offender. Now BatchRun::laneOff: a person's pause, any other system pause, a ServiceHealth hold and an open issue still hold Batch; the cap's 'out of budget' trip does not. Batch stays under its own limits (batch_month_usd, console_month_usd, the usage-limit hold), checked at every send. The site's AI features stay paused at their cap.",
+    "proposals": "",
+    "zip": "batch-lane-held.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BatchRun.php": {
+            "sha": "3300851cc446d7f97468c9e085aa7ddb28ad2c1ba305fce042b7236a5e92029e",
+            "size": 66276,
+            "live_was": "eb7d8b77b96ec031043f4d221a60b05ecc79c4bccf690f2f38051b4027bfca20"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T22:44:39+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-lane-held.zip: 1 files."
+        }
+    ]
+}
