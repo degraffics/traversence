@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:31:51.313Z",
+ "at": "2026-12-18T02:34:24.028Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -6532,10 +6532,11 @@
    "tier": null,
    "build_brief": "Guides.php::draftTick: the auto pick (today busiest first among auto_tiers [4,5], so the zone, tier 3 geo_hub, is never auto-written) becomes ring order: ring 1 = the Ancient Borderlands geo_hub (tier 3), ring 2 = micro-clusters (tier 4), ring 3 = 1A towns (tier 5); a ring opens only when every place in the one before has a guide (draft_status set or sections written) or is skipped (no coordinates, sole-town, under min_listings); inside a ring still busiest first; the zone skips the min_listings test. Gathering and writing keep the guide_draft_auto gate (AiClient::allow), so spend stays under the $40 cap with no new tool. ContentTemplates.php::placeGuide: auto_tiers default [3,4,5] (tier 3 added), note says the ring order. The saved template overrides the code default, so draftTick also forces tier 3 in while it is unwritten. Tested by the apply session adding tools/guide-tests/test_guide_rings.py (zone first, cluster only once the zone has a guide, towns only after clusters, cap-off writes nothing). Out of scope, follow-up: a ring-progress line in the admin and the launch-area limit (200 mi of Four Corners, 0181 section 3) for ring 3; other tiers stay as the cap allows.",
    "done_when": "Guides exist live for the zone, then the ~13 cluster guides, then 1A's towns, in that order, with the month's AI spend at or under $40 in the AI-cap gauge (decisions/0181 E1)",
-   "session": "PM task call (767-261218022357)",
+   "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 767-261211153915 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 767-261211153915 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 767-261218022357 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "accounting-manager",
    "ready": false,
@@ -10159,43 +10160,6 @@
    "late": false
   },
   {
-   "id": 2090,
-   "at_utc": "2026-12-17T12:29:37Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
-   "what": "The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site",
-   "was": "task",
-   "why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Task #2090: The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site\nWhy: Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).\nGoal: Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader\nDone when: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "PM task call (2090-261218022227)",
-   "returned": "",
-   "help": [
-    "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "2026-12-17T12:29:41Z",
-   "expedited_why": "Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report … generated from site actual data and available from session or site request'",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T20:45:17Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 2093,
    "at_utc": "2026-12-17T12:56:00Z",
    "gauge": "area:releases",
@@ -11865,8 +11829,20 @@
    }
   ],
   "untyped": {
-   "count": 406,
+   "count": 408,
    "last_day": [
+    {
+     "record": 35355,
+     "ticket": 767,
+     "kind": "incident",
+     "words": "0182: PM task call (767-261218022357) · task #767 · 2026-12-18 02:33 UTC · its check failed or it gave no verdict: Rele…"
+    },
+    {
+     "record": 35354,
+     "ticket": 767,
+     "kind": "outcome",
+     "words": "Task call 767-261218022357: failed · Release 536 is live and byte-checked, and the AI cap holds at $39.95 of $40.00. Th…"
+    },
     {
      "record": 35337,
      "ticket": 921,
@@ -11974,18 +11950,6 @@
      "ticket": 696,
      "kind": "outcome",
      "words": "Task call 696-261218004757: failed · incidents #272/#276/#277/#278 closure and the CEO brief's 0179 cite are not shown;…"
-    },
-    {
-     "record": 34923,
-     "ticket": 695,
-     "kind": "incident",
-     "words": "0182: PM task call (695-261218002716) · task #695 · 2026-12-18 00:33 UTC · its check failed or it gave no verdict: not …"
-    },
-    {
-     "record": 34922,
-     "ticket": 695,
-     "kind": "outcome",
-     "words": "Task call 695-261218002716: failed · not yet observable: the audit report is shown (35 pages, each with a proposed fold…"
     }
    ]
   },
@@ -12017,10 +11981,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17477,
+   "agent": 17482,
    "escalation": 241,
    "substitution": 559,
-   "person": 2876,
+   "person": 2880,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12131,10 +12095,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 309,
+    "agent": 314,
     "escalation": 7,
     "substitution": 5,
-    "person": 183,
+    "person": 187,
     "governance": 1
    }
   ],
@@ -12208,7 +12172,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 965,
+    "person": 967,
     "governance": 19
    },
    {
@@ -12245,10 +12209,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14562,
+    "agent": 14567,
     "escalation": 167,
     "substitution": 363,
-    "person": 1077,
+    "person": 1079,
     "governance": 106
    },
    {
@@ -13201,7 +13165,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 97,
+    "person": 99,
     "governance": 0
    },
    {
@@ -13216,10 +13180,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 191,
+    "agent": 196,
     "escalation": 7,
     "substitution": 3,
-    "person": 51,
+    "person": 53,
     "governance": 1
    },
    {
@@ -13461,8 +13425,8 @@
   "briefs_being_completed": 5,
   "building": 2,
   "implementation": 0,
-  "confirmation": 73,
+  "confirmation": 72,
   "stuck": 45,
-  "done": 981
+  "done": 982
  }
 }
