@@ -1,5 +1,5 @@
 {
- "_about": "The rules registry (queue ticket #2276; Jason 2026-12-18). Every build-governing rule: id, source (file, section, exact quote), applies_to (change kinds), enforcement: {code:[check names in tools/page-audit/check-tools.json \"checks\"]} and/or {cite:{field,quote}}, or \"memory\" (a gap). rules_check.py reads it; test_rules.py keeps each quote in its source file and each CLAUDE.md rule in here. harm_rank orders the gaps (1 = worst: what failed today first, then privacy, money and data harm).",
+ "_about": "The rules registry (queue ticket #2276; Jason 2026-12-18). Every build-governing rule: id, source (file, section, exact quote), applies_to (change kinds), enforcement: {code:[check names in tools/page-audit/check-tools.json \"checks\"]} and/or {cite:{field,quote}}, or \"memory\" (a gap). rules_check.py reads it; test_rules.py keeps each quote in its source file and each CLAUDE.md rule in here. harm_rank orders the gaps (1 = worst: what failed today first, then privacy, money and data harm). decisions_no_rule {decisions/<file>.md: reason} records a decision read and found to hold no build rule; rules_drift.py refuses a changed decision that has neither a rule here nor an entry there.",
  "kinds": [
   "admin_section",
   "public_page",
@@ -1015,5 +1015,6 @@
    },
    "note": "playbook_check.py reads the playbooks; a session's own result is not read."
   }
- ]
+ ],
+ "decisions_no_rule": {}
 }

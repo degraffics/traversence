@@ -73,6 +73,9 @@ def registry_errors(root=ROOT):
                 errs.append('%s: cite needs a map field and the quote it must carry' % rid)
         else:
             errs.append('%s: enforcement must be {code:[...]}, {cite:{...}} or "memory"' % rid)
+    for f, why in (reg.get('decisions_no_rule') or {}).items():
+        if not (f.startswith('decisions/') and os.path.isfile(os.path.join(root, f))) or not str(why).strip():
+            errs.append('decisions_no_rule %s: must be an existing decisions/ file with a reason' % f)
     return errs
 
 
