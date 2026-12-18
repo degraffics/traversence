@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T12:16:20.040Z",
+ "at": "2026-12-18T12:30:59.004Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -1980,8 +1980,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Both Winslow paths pass with no such note",
-   "session": "PM task call (92-261218003005)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 12:30 UTC: PM task call (92-261218003005) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -2046,8 +2046,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Every 1A town has data, then the rings outward",
-   "session": "PM task call (94-261218003013)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 12:30 UTC: PM task call (94-261218003013) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -4847,7 +4847,9 @@
    "done_when": "Every line on the decision tree panel (admin team console) matches decisions/0180 V12 (36 roles, no IT Manager, eight middle managers) and decisions/0182's Settled list (limits-bound spend, no daily batch, PM obtains Tier 3-5 approvals); the wording change leaves the tree fingerprint unchanged.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 711-261218121955 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "editorial-director",
    "ready": false,
    "priority": 3,
@@ -6310,7 +6312,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 11:15 AM UTC · last started Dec 18, 11:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/a",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 12:15 PM UTC · last started Dec 18, 12:00 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6345,7 +6347,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 11:15 AM UTC · last started Dec 18, 11:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 12:15 PM UTC · last started Dec 18, 12:00 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/a",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
@@ -7141,7 +7143,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 11:15 AM UTC · last started Dec 18, 11:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/co",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 12:15 PM UTC · last started Dec 18, 12:00 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/adm",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053-2.zip",
@@ -7171,6 +7173,11 @@
      "role": "cognitive-load",
      "name": "Simplicity Guardian (15)",
      "ask": "Review the mockup (design/mockups/1053/1053-261211024747-1280.png design/mockups/1053/1053-261211024747-390.png design/mockups/1053/1053-261211024747.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1053 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/1053/1053-261211024747-1280.png design/mockups/1053/1053-261211024747-390.png design/mockups/1053/1053-261211024747.html) for the page as a visitor signed out sees it; record it: queue.py design 1053 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -7590,8 +7597,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (1189-261218003022)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 12:30 UTC: PM task call (1189-261218003022) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -7609,7 +7616,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -7949,7 +7956,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 11:10 AM UTC · last started Dec 18, 11:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Takedowns and the guide audit is late (due Dec 18, 12:10 PM UTC · last started Dec 18, 12:00 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://travers",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8348,7 +8355,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 11:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 18, 11:55 AM UTC · last started Dec 18, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6054. Opened ",
+   "why": "It keeps flapping: raised 16 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 11:55 AM UTC · last started Dec 18, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6054. Opened by th",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8461,7 +8468,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 3:46 AM UTC · last started Dec 18, 3:45 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-5920. Opened by the system; it closes by i",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 12:16 PM UTC · last started Dec 18, 12:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6066. Opened by ",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "batch-look-budget-1488.zip",
@@ -8697,7 +8704,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 11:50 AM UTC · last started Dec 18, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by ",
+   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 12:20 PM UTC · last started Dec 18, 12:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by ",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -11260,7 +11267,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 11:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 2, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It stays down: open since Dec 18, 11:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11700,8 +11707,44 @@
    }
   ],
   "untyped": {
-   "count": 277,
+   "count": 276,
    "last_day": [
+    {
+     "record": 37544,
+     "ticket": 1189,
+     "kind": "incident",
+     "words": "R6: PM task call (1189-261218003022) · task #1189 · 2026-12-18 12:30 UTC · claim held with no sign of work since Dec 18…"
+    },
+    {
+     "record": 37537,
+     "ticket": 94,
+     "kind": "incident",
+     "words": "R6: PM task call (94-261218003013) · task #94 · 2026-12-18 12:30 UTC · claim held with no sign of work since Dec 18, 00…"
+    },
+    {
+     "record": 37532,
+     "ticket": 48,
+     "kind": "incident",
+     "words": "0182: ticket #48 · task #48 · 2026-12-18 12:30 UTC · No activity for 12 hours at Confirmation (Priority 4: its stall ti…"
+    },
+    {
+     "record": 37530,
+     "ticket": 92,
+     "kind": "incident",
+     "words": "R6: PM task call (92-261218003005) · task #92 · 2026-12-18 12:30 UTC · claim held with no sign of work since Dec 18, 00…"
+    },
+    {
+     "record": 37507,
+     "ticket": 711,
+     "kind": "incident",
+     "words": "0182: PM task call (711-261218121955) · task #711 · 2026-12-18 12:29 UTC · its check failed or it gave no verdict: The …"
+    },
+    {
+     "record": 37506,
+     "ticket": 711,
+     "kind": "outcome",
+     "words": "Task call 711-261218121955: failed · The live decision tree still shows the retired \"daily batch\" in the \"A staging Pub…"
+    },
     {
      "record": 37342,
      "ticket": 48,
@@ -11785,42 +11828,6 @@
      "ticket": 1257,
      "kind": "incident",
      "words": "R6: PM task call (1257-261217224544) · task #1257 · 2026-12-18 10:46 UTC · claim held with no sign of work since Dec 17…"
-    },
-    {
-     "record": 36973,
-     "ticket": 2188,
-     "kind": "incident",
-     "words": "0182: ticket #2188 · task #2188 · 2026-12-18 10:43 UTC · At Planning with its release resource-guides-palette-2188.zip …"
-    },
-    {
-     "record": 36932,
-     "ticket": 3,
-     "kind": "outcome",
-     "words": "Task call 3-261218101511: failed · the machinery: the live site could not be read for what this ticket's Done when name…"
-    },
-    {
-     "record": 36869,
-     "ticket": 842,
-     "kind": "incident",
-     "words": "0182: PM task call (842-261218101517) · task #842 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 36868,
-     "ticket": 842,
-     "kind": "outcome",
-     "words": "Task call 842-261218101517: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trave…"
-    },
-    {
-     "record": 36863,
-     "ticket": 1207,
-     "kind": "incident",
-     "words": "0182: PM task call (1207-261218101521) · task #1207 · 2026-12-18 10:17 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 36862,
-     "ticket": 1207,
-     "kind": "outcome",
-     "words": "Task call 1207-261218101521: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
     }
    ]
   },
@@ -11852,10 +11859,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18572,
+   "agent": 18672,
    "escalation": 241,
    "substitution": 588,
-   "person": 3604,
+   "person": 3619,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -11966,10 +11973,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1404,
+    "agent": 1504,
     "escalation": 7,
     "substitution": 34,
-    "person": 911,
+    "person": 926,
     "governance": 9
    }
   ],
@@ -12000,7 +12007,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 33,
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12008,7 +12015,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 20,
+    "agent": 22,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12043,12 +12050,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1320,
+    "person": 1328,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1075,
+    "agent": 1087,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12072,10 +12079,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 15275,
+    "agent": 15358,
     "escalation": 167,
     "substitution": 381,
-    "person": 1280,
+    "person": 1282,
     "governance": 110
    },
    {
@@ -12083,7 +12090,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 446,
+    "person": 447,
     "governance": 25
    },
    {
@@ -12115,7 +12122,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 153,
+    "person": 157,
     "governance": 10
    },
    {
@@ -12160,7 +12167,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 818,
+    "agent": 819,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13033,7 +13040,7 @@
    {
     "day": "2026-12-18",
     "role": "Chief Information Officer",
-    "agent": 2,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13042,7 +13049,7 @@
    {
     "day": "2026-12-18",
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 2,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13063,13 +13070,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 452,
+    "person": 460,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 53,
+    "agent": 65,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13087,10 +13094,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 904,
+    "agent": 987,
     "escalation": 7,
     "substitution": 21,
-    "person": 254,
+    "person": 256,
     "governance": 5
    },
    {
@@ -13099,7 +13106,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 124,
+    "person": 125,
     "governance": 1
    },
    {
@@ -13135,7 +13142,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 41,
+    "person": 45,
     "governance": 0
    },
    {
@@ -13159,7 +13166,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 226,
+    "agent": 227,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13361,6 +13368,6 @@
   "implementation": 0,
   "confirmation": 94,
   "stuck": 44,
-  "done": 998
+  "done": 999
  }
 }
