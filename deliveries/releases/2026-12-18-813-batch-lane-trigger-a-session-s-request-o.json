@@ -1,0 +1,34 @@
+{
+    "id": 813,
+    "title": "Batch lane trigger: a session's request on main is sent by the site's own Batch lane",
+    "why": "Senior CEO hand-off 2026-12-18e item 0 (Jason, 2026-12-18 ~21:50 UTC: \"let's make this now so we can continue up to our cap\"). Cause: a session's own key is refused by its organization's network policy (403, move 20574), and the site's lane (BatchRun, #286: the site sends batches with its own key) lost its only caller, AuditClock::batch(), when pm-run was switched off. Now: tools/batch/request.py appends a request to releases/batch-requests.json; batch_tick (every minute, live) reads it from main through DocsRepo's 10-minute copy and sends each new request once with BatchRun::submit (the same month cap, hold, duplicate check and ticket records). A refusal is an incident on its ticket, said once, never retried (0182 section 2.4); requests over 72 hours old are not sent. No page, endpoint, table or migration changes.",
+    "proposals": "",
+    "zip": "batch-lane-trigger.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BatchRun.php": {
+            "sha": "eb7d8b77b96ec031043f4d221a60b05ecc79c4bccf690f2f38051b4027bfca20",
+            "size": 64530,
+            "live_was": "884760354cbe98c47afc4a4eb16e1cf848ffd7f33500ffd13cdf047d49155d4b"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T21:50:21+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-lane-trigger.zip: 1 files."
+        }
+    ]
+}
