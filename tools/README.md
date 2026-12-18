@@ -31,7 +31,7 @@ folders are added, moved or removed. `page-audit/` and `batch/` are in the root 
 | `tools/posts-tests/` | `pdo-error.php`: user/api/posts.php's database errors logged, never shown (8 checks, no database) |
 | `tools/path-checker-tests/` | The path checker's own tests (the launch plan's C.2); index in its README |
 | `tools/release-tests/` | The release pipeline's record in git: `record.php` (a release record refused as stale is read and written again; one that won't save is said on its card and saved by the 10-minute job; Release #301's missing Live, 2026-11-26; 15 checks, a fake GitHub) |
-| `tools/notify-founder-tests/` | notify-founder's test: `founder.php` (the site emails the Founder itself: today's batch, a Tier 3 decision and the session manager's messages, each once, to the Founder alone, never from staging; 15 checks on MariaDB) |
+| `tools/notify-founder-tests/` | notify-founder's test: `founder.php` (the site emails the Founder itself: today's batch, a Tier 3 decision and the session manager's messages, each once, to the Founder alone, never from staging; 29 checks on MariaDB, brought to the live FounderMail 2026-12-18 (#2283): the push's own read (`onPush`, from main now), `link` read as `url`, a failed send as a ticket event; `messages-direct.php`: 9) |
 | `tools/config-rail-tests/` | config-rail's test (Jason, 2026-11-25: System Configuration's pages in the side menu): `config-rail.cjs` with `router.php` (the real shell and menu at 1280 and 390: order, current page, greyed with why, 20 checks) |
 | `tools/piece3-tests/` | Piece 3's tests (decisions/0179 rule 2); index in its README |
 | `tools/staging-tests/` | decisions/0165's tests (staging in safe mode); index in its README |
