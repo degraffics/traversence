@@ -24,6 +24,10 @@ ok(!str_contains($get, "Dispatcher::wake(\$pdo, 'listings_tick')"), '… nor wak
 ok(str_contains($code, "register_shutdown_function") && str_contains($code, "'timing:crawler-review'") && substr_count($get, '$tvMark(') >= 5, 'each part of the load is timed and kept server-side (page_cache timing:crawler-review), even when the page is stopped part way');
 ok((bool) preg_match('/\$tvLoopEnd = microtime\(true\) \+ (\d+);/', $get, $m) && (int) $m[1] <= 15 && str_contains($get, 'if (microtime(true) > $tvLoopEnd) { $tvUnread++; continue; }'), '… the window\'s finds are read for at most 15 s, the rest counted');
 ok(str_contains($src, 'data-tv-label="Not read yet:"'), '… and what wasn\'t read is said on the page (never a silent short list)');
+// r3 (the CEO's answer, 2026-12-18 05:21): no kind draws all it has; 2,820 suggested sources made 3,400+ cards on live
+ok((bool) preg_match('/const TV_CAP = (\d+);/', $code, $m) && (int) $m[1] > 0 && (int) $m[1] <= 100, 'each kind but the capped listings draws at most 100 cards');
+ok(str_contains($get, 'All<b><?= array_sum($counts) ?></b>') && ($ci = strpos($get, 'foreach ($items as $it) $counts[$it[\'kind\']]++;')) !== false && $ci < (int) strpos($get, 'const TV_CAP'), '… its chip keeps the true count (counted before the cap)');
+ok(str_contains($get, "'source' => ['/admin/sources.php', 'All sources']") && str_contains($get, 'show here as you answer these'), '… and a line says where the rest are (All sources) or that they come next: no dead end (R26)');
 $tick = (string) @file_get_contents("$app/scripts/listings_tick.php");
 ok(str_contains($tick, 'AutoImport::advance('), 'listings_tick still runs the pass (nothing dropped)');
 $disp = (string) @file_get_contents("$app/lib/Dispatcher.php");
