@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (139-261217211514)",
-   "id": 139,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 139-261217211514: failed \u00b7 the machinery: usage-stopped (Claude's usage or rate limit stopped the session before its verdict) (cost $0.00) (limit five_hour rejected, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50159384899",
-    "role": "PM task call"
-   },
-   "n": 18418,
-   "at": "2026-12-17T21:25:36Z"
-  },
-  {
    "session": "system \u00b7 failed runs (#2061)",
    "id": 139,
    "record": {
@@ -8525,7 +8514,24 @@
    },
    "n": 19209,
    "at": "2026-12-18T03:25:19Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket",
+    "why": "pm-run 50216831960 (dispatched 03:23 UTC with mode deliver, tickets=2162,2160,2174, groups 3, after PR #2616 made named and expedited tickets candidates) ended in about a minute with deliver skipped and plan skipped. Earlier named runs for #2172 did the same (50205340112, 50205785723, 50206221904). #2162 has been expedited since 00:15, #2160 since 01:22 and #2174 since 01:47, all still at Planning",
+    "source": "Senior CEO's rule, 2026-12-18 03:23 UTC; pm-run 50216831960",
+    "goal": "Live harm: expedited tickets on Jason's direction are never planned or delivered, even when named",
+    "goal_words": "Live harm: expedited tickets on Jason's direction are never planned or delivered, even when named",
+    "level": "critical",
+    "type": "issue",
+    "words": "ADR check: already set. Blueprint Step 3 order (expedited first) and Step 4 (the PM plans every do ticket); #2616 already added named and expedited candidates to do_groups. So this repairs a set rule. The run writes no reason on the tickets, so the cause is unseen: do-groups' skipped map goes only to dg.txt in the run. Done when: a named test where do-groups with --tickets naming an unplanned expedited ticket sends it to the plan step (plans) and the plan job runs; and each named ticket a run doesn't take gets a one-line reason on its History.",
+    "refs": []
+   },
+   "n": 19210,
+   "at": "2026-12-18T03:25:49Z"
   }
  ],
- "last_n": 19209
+ "last_n": 19210
 }
