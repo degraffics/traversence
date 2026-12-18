@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T08:18:04.811Z",
+ "at": "2026-12-18T08:24:58.599Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -394,14 +394,6 @@
    "at_utc": "2026-12-13T12:15:02Z"
   },
   {
-   "id": 1381,
-   "what": "Alarm: Lead scores keeps flapping",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-13T16:45:08Z"
-  },
-  {
    "id": 1488,
    "what": "Alarm: The batches' look keeps flapping",
    "owner": "system · Project Manager",
@@ -424,14 +416,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-14T10:01:02Z"
-  },
-  {
-   "id": 2071,
-   "what": "Alarm: Releases keeps flapping",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-17T08:15:12Z"
   },
   {
    "id": 2073,
@@ -8513,9 +8497,9 @@
    "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 6:30 AM UTC · last started Dec 18, 5:30 AM UTC · held back 3 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/cont",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "alarms-1381-2071.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Cause: sales_tick starts at :17 with the pile-up of other hourly jobs (board-phone.md: only 4 starts in a month); ControlAlarms flags a job late at 65 min (hourly+5), so one slow cron start raises/clears joblate:sales_tick repeatedly. Fix = take it off the :17 pile-up, as daily_report does. Scheduler.php: JOBS['sales_tick'] preset 'hourly' -> 'hourly2' (:02, PRESETS already has it; late limit 180 unchanged); add 'sales_tick' to PACED so keepPace() rewrites its live cron line to :02 once (a person's Change on Scheduled tasks still stands). sales_tick.php: header comment cron line 17 -> 2. No change to ControlAlarms (late rule is right) or Leads. Follow-up (not in scope): decisions/0113 table row says :17, update with the release note; the 0108 daily-score rule is unchanged. Test the apply session adds: tools/scheduler-tests/test_sales_tick_pace.py checking JOBS preset is hourly2, sales_tick in PACED, presetOf matches PRESETS['hourly2']. Confirm: job_runs shows sales_tick started at :02 within the hour, joblate:sales_tick cleared and not raised for a day.",
    "done_when": "The Lead scores alarm (joblate:sales_tick) has cleared on /admin/config/control#cb-alarm-4385 and is not raised again for a day (0171 §7 note); sales_tick shows a run within its hourly cadence.",
@@ -8523,7 +8507,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -8532,9 +8516,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9220,9 +9204,9 @@
    "why": "It stays down: open since Dec 18, 08:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The 10-minute release job hasn't looked in git since Dec 18, 7:45 AM UTC (Last looked 2026-12-18 07:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://",
    "source": "The system: an alarm (rel:job:quiet)",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "alarms-1381-2071.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Task #2071: Alarm: Releases keeps flapping\nWhy: It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The 10-minute release job hasn't looked in git since Dec 17, 7:45 AM UTC (Last looked 2026-12-17 07:45 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://traver (source: The system: an alarm (rel:job:quiet))\nGoal: Releases runs without its alarm (decisions/0171 §5, §7).\nDone when: Its alarm clears and is not raised again for a day; the ticket closes by itself.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
@@ -9230,7 +9214,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9239,9 +9223,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Delayed",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11693,10 +11677,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17941,
+   "agent": 17945,
    "escalation": 241,
-   "substitution": 584,
-   "person": 3290,
+   "substitution": 587,
+   "person": 3299,
    "governance": 202
   },
   "agent_share": 0.956,
@@ -11807,10 +11791,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 773,
+    "agent": 777,
     "escalation": 7,
-    "substitution": 30,
-    "person": 597,
+    "substitution": 33,
+    "person": 606,
     "governance": 7
    }
   ],
@@ -11876,7 +11860,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 5,
-    "person": 58,
+    "person": 60,
     "governance": 0
    },
    {
@@ -11884,7 +11868,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1155,
+    "person": 1158,
     "governance": 22
    },
    {
@@ -11913,10 +11897,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14830,
+    "agent": 14833,
     "escalation": 167,
-    "substitution": 377,
-    "person": 1202,
+    "substitution": 380,
+    "person": 1206,
     "governance": 108
    },
    {
@@ -12001,7 +11985,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 733,
+    "agent": 734,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12895,7 +12879,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 8,
+    "person": 10,
     "governance": 0
    },
    {
@@ -12904,7 +12888,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 287,
+    "person": 290,
     "governance": 3
    },
    {
@@ -12919,10 +12903,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 459,
+    "agent": 462,
     "escalation": 7,
-    "substitution": 17,
-    "person": 176,
+    "substitution": 20,
+    "person": 180,
     "governance": 3
    },
    {
@@ -12991,7 +12975,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 141,
+    "agent": 142,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13008,6 +12992,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T08:20:27Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2192,
+    "at_utc": "2026-12-18T08:19:20Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2110,
+    "at_utc": "2026-12-18T08:19:05Z",
+    "who": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2162,
     "at_utc": "2026-12-18T08:08:25Z",
@@ -13161,36 +13166,15 @@
     "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
     "step": "answer",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2160,
-    "at_utc": "2026-12-18T03:27:42Z",
-    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2110,
-    "at_utc": "2026-12-18T03:00:21Z",
-    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2172,
-    "at_utc": "2026-12-18T02:53:03Z",
-    "who": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-    "step": "release",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 155,
+  "planning": 153,
   "briefs_being_completed": 9,
   "building": 7,
-  "implementation": 1,
+  "implementation": 3,
   "confirmation": 85,
   "stuck": 45,
   "done": 966
