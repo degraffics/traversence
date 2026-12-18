@@ -1,40 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (724-261218024216)",
-   "id": 724,
-   "record": {
-    "kind": "files",
-    "body": "none changed (verify only)",
-    "role": "PM task call"
-   },
-   "n": 19131,
-   "at": "2026-12-18T02:47:09Z"
-  },
-  {
-   "session": "PM task call (724-261218024216)",
-   "id": 724,
-   "record": {
-    "kind": "result",
-    "body": "Release #746 live 2026-12-18T02:39:55Z, byte-checked (live-read/ticket.json). Mirror shows: webhook charge.refunded (market-webhook.php:38) and Square refund.created/updated COMPLETED (:64) call MarketCheckout::confirmAndMarkRefunded (:848), which re-asks the gateway (MarketPay::refundedInFull, full amount only so a part stays paid) and UPDATEs status refunded only WHERE status='paid', so a retry changes nothing. KindCheckout.php:291 returns 'isn't paid (refunded)' on checkIn and :307 returns 'This order isn't paid.' for downloads. Not exercised: no test under tools/market-tests runs a refund webhook and no sandbox check is written for #724, so this is code reading, not a run.",
-    "role": "PM task call"
-   },
-   "n": 19132,
-   "at": "2026-12-18T02:47:11Z"
-  },
-  {
-   "session": "PM task call (724-261218024216)",
-   "id": 724,
-   "record": {
-    "kind": "end",
-    "body": "verify done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 19133,
-   "at": "2026-12-18T02:47:15Z"
-  },
-  {
    "session": "Project Manager (pm-run 50211513567)",
    "id": 2035,
    "record": {
@@ -7233,7 +7199,18 @@
    },
    "n": 19812,
    "at": "2026-12-18T08:47:01Z"
+  },
+  {
+   "session": "PM task call (1488-261218084146)",
+   "id": 1488,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1488-261218084146: failed \u00b7 not yet observable: waits on the batches' look (batch_tick) running after release #776's Live at 08:39Z, then a day with no alarm. The alarm is still open, and the job's last run, Dec 17 11:45 pm, was stopped at its 45 s limit. (cost $0.12) (limit seven_day allowed_warning 76%, resets 2026-12-23T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50259118749",
+    "role": "PM task call"
+   },
+   "n": 19813,
+   "at": "2026-12-18T08:47:31Z"
   }
  ],
- "last_n": 19812
+ "last_n": 19813
 }
