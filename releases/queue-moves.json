@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50293172913)",
-   "id": 5,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50293172913 delivers it now, group \"after-launch\", P3, team: builder, verifier; with #5. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 20186,
-   "at": "2026-12-18T12:18:27Z"
-  },
-  {
    "session": "Builder (pm-run 50293172913, group 000)",
    "id": 5,
    "record": {
@@ -4402,7 +4391,20 @@
    },
    "n": 20585,
    "at": "2026-12-18T23:31:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "what": "Site down: admin, login, search and health return 500 (a .env line with no name)",
+   "record": {
+    "kind": "incident",
+    "body": "R21: the instruction to hand-edit .env was unsafe. Who: senior CEO session_01CXLi5iRtWcnwyUVJ9brSka. Evidence: outage 23:09-23:31 UTC after Jason's .env edit. Action/lesson: never send Jason to hand-edit .env without (a) naming the exact single line to add or change and saying every other line stays untouched, including '#' comments, and (b) a check right after the save (the pages that load .env answer). Prefer the site's own key writer (EnvSettings::setKey) once the key is registered.",
+    "role": "Senior CEO",
+    "etype": "session-rule",
+    "eby": "Senior CEO"
+   },
+   "n": 20586,
+   "at": "2026-12-18T23:31:28Z"
   }
  ],
- "last_n": 20585
+ "last_n": 20586
 }
