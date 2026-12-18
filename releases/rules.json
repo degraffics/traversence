@@ -55,6 +55,78 @@
    "none"
   ]
  },
+ "new_kinds": {
+  "_about": "NEW-NEEDS-SEARCH (#2276 move 20473; R3 \"never invent what is already set\"). map_check.py refuses a new[] item whose kind already exists. detect: how a new item is recognised as this kind whatever it declares (path_regex on its file, fn_regex on its function). existing: where the kind already lives: refs (\"path:function\" on the live mirror), docs_glob (files in this repo), jobs (Scheduler::JOBS keys on the mirror). mode: \"any\" refuses when anything exists; \"overlap\" refuses only when the new item shares a significant word with an existing one (scheduler jobs are added by design). Edit the kinds here, not in map_check.py.",
+  "ping_workflow": {
+   "label": "a ping workflow",
+   "detect": {
+    "path_regex": "^\\.github/workflows/[\\w.-]*ping[\\w.-]*\\.ya?ml$"
+   },
+   "existing": {
+    "docs_glob": ".github/workflows/*-ping.yml"
+   },
+   "mode": "any"
+  },
+  "dispatcher_sender": {
+   "label": "a dispatcher or sender",
+   "detect": {
+    "fn_regex": "^(send\\w*|notify\\w*|deliver\\w*|dispatch\\w*|email\\w*|push\\w*)$",
+    "path_regex": "^app/lib/(Notify|Mailer|Dispatcher|QueueDispatch|\\w*Mail\\w*|Sms\\w*|Push\\w*)\\.php"
+   },
+   "existing": {
+    "refs": [
+     "app/lib/Notify.php:send",
+     "app/lib/Mailer.php:send",
+     "app/lib/FounderMail.php:messages",
+     "app/lib/QueueDispatch.php",
+     "app/lib/Dispatcher.php"
+    ]
+   },
+   "mode": "any"
+  },
+  "intake_path": {
+   "label": "an intake path",
+   "detect": {
+    "fn_regex": "^(receive|intake\\w*|failure|noGo)$",
+    "path_regex": "^app/lib/\\w*Intake\\w*\\.php"
+   },
+   "existing": {
+    "refs": [
+     "app/lib/SupportIntake.php:receive",
+     "app/lib/SupportIntake.php:noGo",
+     "app/lib/TicketIntake.php:start"
+    ]
+   },
+   "mode": "any"
+  },
+  "scheduler_job": {
+   "label": "a scheduler job",
+   "detect": {
+    "path_regex": "^app/scripts/\\w+\\.php$",
+    "fn_regex": "^\\w+_tick$"
+   },
+   "existing": {
+    "jobs": "app/lib/Scheduler.php"
+   },
+   "mode": "overlap"
+  }
+ },
+ "failure_ticket": {
+  "_about": "FAILURE-IS-A-TICKET (#2276 move 20476). rules_check.failure_problems reads these regexes (on code with comments blanked): a log_only call in a block with no ticket_events match is refused. SupportQueue::open called directly is not an event. log_failure_words decides which ControlLog::add lines are failures (ControlAlarms::raise and error_log always are). replacement is the one call that makes a failure a ticket.",
+  "log_only": [
+   "\\bControlLog::add\\s*\\(",
+   "\\bControlAlarms::raise\\s*\\(",
+   "\\berror_log\\s*\\("
+  ],
+  "ticket_events": [
+   "\\bSupportIntake::receive\\s*\\(\\s*['\\\"]system['\\\"]",
+   "\\bSupportIntake::failure\\s*\\(",
+   "\\bSupportQueue::(?:escalate|addTask|addTaskAll)\\s*\\(",
+   "(?:self|static|\\w+)::ticketEvent\\s*\\("
+  ],
+  "log_failure_words": "fail|error|couldn.?t|could not|cannot|can.?t|unable|refus|denied|stopp|broke|timed? ?out|timeout|invalid|missing|not (?:sent|delivered|saved|found)|didn.?t|never",
+  "replacement": "SupportIntake::failure"
+ },
  "rules": [
   {
    "id": "R0",
@@ -1060,6 +1132,54 @@
    "enforcement": "memory",
    "note": "Tier V notifies Jason on its ticket (push and email, R19); the daily summary is not his channel. A gap until the escalation to Tier V is checked to notify on the ticket.",
    "harm_rank": 37
+  },
+  {
+   "id": "NEW-NEEDS-SEARCH",
+   "source": {
+    "file": "CLAUDE.md",
+    "section": "R3",
+    "quote": "Never invent what's already set:"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "new_needs_search"
+    ]
+   },
+   "note": "Every new[] item in a map carries the grep terms it ran over decisions/, tools/, .github/ and the live mirror and what they returned; map_check refuses a new item whose kind (a ping workflow, a dispatcher or sender, an intake path, an overlapping scheduler job) already exists, naming it. #2283's founder-ping.yml against queue-ping.yml is the test case."
+  },
+  {
+   "id": "FAILURE-IS-A-TICKET",
+   "source": {
+    "file": "handoffs/senior-ceo-2026-12-18c.md",
+    "section": "1. Rulings and directions from Jason this session",
+    "quote": "a log line alone is a dead end"
+   },
+   "applies_to": [
+    "admin_section",
+    "public_page",
+    "endpoint",
+    "migration",
+    "data_fix",
+    "email",
+    "worker",
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "failure_is_ticket"
+    ]
+   },
+   "note": "A failure path a release adds that writes only ControlLog::add, ControlAlarms::raise or error_log, with no SupportIntake::receive('system', ...) or failure(), or escalation or task on the ticket, is refused (file:line, the replacement filled in, Next: rework in Build). Code live already has is never refused retroactively; handoffs/failure-inventory-2276.md ranks what is there. SupportIntake::failure arrives with r5e (#2263)."
   }
  ],
  "decisions_no_rule": {

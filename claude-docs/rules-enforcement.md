@@ -4,7 +4,7 @@
 
 Each rule is enforced in one of three ways: **code** (a named check refuses the build), **cite** (the plan must fill a map field with the rule's quote), or **memory** (nothing checks it: a gap).
 
-54 rules: 17 enforced by code, 3 with a required citation (some both), 37 gaps.
+56 rules: 19 enforced by code, 3 with a required citation (some both), 37 gaps.
 
 ## Gaps, worst harm first
 
@@ -71,6 +71,8 @@ What failed on 2026-12-18 is first.
 | D0184-3-signed-in | admin_section, public_page | code: signed_in_live | The blank Support page, releases #789 to #791. |
 | D0184-5 | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: playbook | playbook_check.py reads the playbooks; a session's own result is not read. |
 | NO-DEAD-END | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: dead_ends, next_lines | R26 extended from pages to process: every playbook No-go, time-exceeded and couldn't-check result, every action-catalogue failure and every gate-tool refusal names its next step, owner and time. |
+| NEW-NEEDS-SEARCH | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: new_needs_search | Every new[] item in a map carries the grep terms it ran over decisions/, tools/, .github/ and the live mirror and what they returned; map_check refuses a new item whose kind (a ping workflow, a dispatcher or sender, an intake path, an overlapping scheduler job) already exists, naming it. #2283's founder-ping.yml against queue-ping.yml is the test case. |
+| FAILURE-IS-A-TICKET | admin_section, public_page, endpoint, migration, data_fix, email, worker, content | code: failure_is_ticket | A failure path a release adds that writes only ControlLog::add, ControlAlarms::raise or error_log, with no SupportIntake::receive('system', ...) or failure(), or escalation or task on the ticket, is refused (file:line, the replacement filled in, Next: rework in Build). Code live already has is never refused retroactively; handoffs/failure-inventory-2276.md ranks what is there. SupportIntake::failure arrives with r5e (#2263). |
 
 ## Every rule and its quote
 
@@ -130,6 +132,8 @@ What failed on 2026-12-18 is first.
 | D0184-5 | decisions/0184-the-support-queue.md, §5 | A result without evidence is never a Go. |
 | NO-DEAD-END | decisions/0184-the-support-queue.md, §5 note 2026-12-18 | no gos have steps included to resolve failed instances. no deadends! |
 | D0184-7 | decisions/0184-the-support-queue.md, §7 note 2026-12-18 | Only Tier V reaches Jason, and it reaches him on its ticket. |
+| NEW-NEEDS-SEARCH | CLAUDE.md, R3 | Never invent what's already set: |
+| FAILURE-IS-A-TICKET | handoffs/senior-ceo-2026-12-18c.md, 1. Rulings and directions from Jason this session | a log line alone is a dead end |
 
 ## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)
 

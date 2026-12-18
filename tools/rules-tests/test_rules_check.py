@@ -59,7 +59,7 @@ class T(unittest.TestCase):
 
     def test_send_and_playbook_check_call_it(self):
         s = open(os.path.join(ROOT, 'tools/page-audit/send.py')).read()
-        self.assertIn('rules_check.check(f, zpath, DOCS)', s)
+        self.assertIn('rules_check.check(f, zpath, DOCS, mirror=mirror)', s)
         p = open(os.path.join(ROOT, 'tools/page-audit/playbook_check.py')).read()
         self.assertIn('rules_registry.registry_errors()', p)
 
