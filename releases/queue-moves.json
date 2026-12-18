@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50287100206)",
    "id": 9,
-   "stage": "building",
-   "n": 20141,
-   "at": "2026-12-18T11:39:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50287100206)",
-   "id": 9,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50287100206 delivers it now, group \"after-launch-ui\", P3, team: builder, design, verifier; with #7, #9. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -4333,7 +4326,18 @@
    },
    "n": 20540,
    "at": "2026-12-18T20:56:20Z"
+  },
+  {
+   "session": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
+   "id": 2263,
+   "record": {
+    "kind": "release",
+    "body": "r5t sent (support-step5-r5t.zip, PR #2771 merged; map handoffs/2263-r5t-map.json): playbook steps for each status are pulled onto the ticket on entering it (SupportQueue::load, idempotent by task text, by dependency; conditional steps only via the new \u22ef Add a task); SupportQueue::derive moves the status by the one engine on every task start/done, delivered reply, release Live and Verify Go/No-go (new support-moves events release_live and verify, written by support_verify.py); Escalated lasts only while its named question is open; the clock counts last activity; the clock script runs a catch-up (deriveAll). The nine playbooks ship as app/data/support-queue-playbooks.json. Also: only 'Confirm category and area' is settled by the category check (before, every diagnose task got that evidence); the ADR and duplicate check runs by code through the Diagnostic. Tests: r5t.php 55 checks on MariaDB; r5, r5a, r5d, r5f, r5g, r5i, r4b, page, ticket, api pass; r4a and related.php keep the one failure they had before. Not verified: the builder never verifies; effect on the imported tickets shows at the clock's next run after Live.",
+    "role": "builder"
+   },
+   "n": 20541,
+   "at": "2026-12-18T20:57:45Z"
   }
  ],
- "last_n": 20540
+ "last_n": 20541
 }
