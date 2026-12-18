@@ -12,10 +12,10 @@ on:
       read:
         description: 'What to read'
         type: choice
-        options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify, report, expected]
+        options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify, report, expected, support]
         default: orders
       order_id:
-        description: "The order's number (for: order), the crawler run's (for: ir0001, default 1290), the search (for: rows), a service's name (for: card), or a ticket (for: verify: its releases and sandbox checks, ticket.json)"
+        description: "The order's number (for: order), the crawler run's (for: ir0001, default 1290), the search (for: rows), a service's name (for: card), or a ticket (for: verify: its releases and sandbox checks, ticket.json), or a support ticket's number (for: support; none = the first the list links to)"
         type: string
         default: ''
       table:

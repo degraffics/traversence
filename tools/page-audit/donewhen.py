@@ -458,24 +458,29 @@ def first_error(text):
     return m.group(0).strip()[:160] if m else ''
 
 
-def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120):
+def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False):
     """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
     if not tests:
         return []
     root = tempfile.mkdtemp(prefix='dw-')
     try:
-        for src, dst in (('sync-app', 'app'), ('sync-storage', 'website'), ('sync-trvgo', 'trvgo')):
-            s = os.path.join(mirror, src)
-            if os.path.isdir(s):
-                shutil.copytree(s, os.path.join(root, dst), symlinks=True)
-        if zip_path and os.path.exists(zip_path):
-            with zipfile.ZipFile(zip_path) as z:
-                for n in z.namelist():
-                    if n.endswith('/') or n == 'release.json' or n.split('/')[0] not in ('app', 'website', 'trvgo') or '..' in n.split('/'):
-                        continue
-                    d = os.path.join(root, n); os.makedirs(os.path.dirname(d), exist_ok=True)
-                    with open(d, 'wb') as f:
-                        f.write(z.read(n))
+        if strict_lay:   # ticket #2271: the tree live has (no app/migrations/), from the mirror and the zip only (layover.py)
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import layover
+            layover.build(mirror, zip_path, root)
+        else:
+            for src, dst in (('sync-app', 'app'), ('sync-storage', 'website'), ('sync-trvgo', 'trvgo')):
+                s = os.path.join(mirror, src)
+                if os.path.isdir(s):
+                    shutil.copytree(s, os.path.join(root, dst), symlinks=True)
+            if zip_path and os.path.exists(zip_path):
+                with zipfile.ZipFile(zip_path) as z:
+                    for n in z.namelist():
+                        if n.endswith('/') or n == 'release.json' or n.split('/')[0] not in ('app', 'website', 'trvgo') or '..' in n.split('/'):
+                            continue
+                        d = os.path.join(root, n); os.makedirs(os.path.dirname(d), exist_ok=True)
+                        with open(d, 'wb') as f:
+                            f.write(z.read(n))
         out = []
         for t in tests:
             f = os.path.join(docs, t['test'])

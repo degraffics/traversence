@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""The integration map's check (decisions/0184 §3's note, Jason 2026-12-18; ticket #2271). Planning's Go requires a map; code checks it, not a session.
+
+    python3 tools/page-audit/map_check.py handoffs/<ticket>-map.json --mirror <traverse-3way-sync checkout> [--zip release.zip] [--docs <repo>]
+
+The map is handoffs/<ticket>-map.json (fixed template; `--template` prints one):
+  path[]       the page or endpoint end to end, each step {"kind": manifest|route|render|endpoint|library|table|file, "name": ...}
+                 manifest  "<module>/<section>"  (a section key in app/admin/manifests.php, live or zip)
+                 route/render/endpoint/library/file   a site path (app/..., website/..., trvgo/...), optionally "path:function"
+                 table     a table name: must be created by code live keeps (a CREATE TABLE outside app/migrations/, live or zip)
+  data[]       {"kind": "table"|"file", "name", "access": "read"|"write", "where": "live-code"|"zip"} where it lives on live: live keeps no
+                 app/migrations/, so a table whose only CREATE is in a migration is a No-go (the Support page blank of releases #789-#791)
+  reuse[]      "path:function" that exists on live or in the zip
+  new[]        "path:function" that must exist in the zip
+  done_when[]  {"page","account","width","element","expected","stage","tool"}; tool is in tools/page-audit/check-tools.json
+Output: Go/No-go with the reason per item; exit 0 only for Go. Pure: reads the mirror and the zip, never the network.
+"""
+import argparse, fnmatch, json, os, re, sys, zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
+TO_MIRROR = {'app/': 'sync-app/', 'website/': 'sync-storage/', 'trvgo/': 'sync-trvgo/'}
+KINDS = ('manifest', 'route', 'render', 'endpoint', 'library', 'table', 'file')
+FILE_KINDS = ('route', 'render', 'endpoint', 'library', 'file')
+TEMPLATE = {
+    'ticket': 0,
+    'path': [{'kind': 'manifest', 'name': '<module>/<section>'}, {'kind': 'render', 'name': 'app/admin/<file>.php'},
+             {'kind': 'endpoint', 'name': 'website/api/<file>.php'}, {'kind': 'library', 'name': 'app/lib/<Class>.php'}, {'kind': 'table', 'name': '<table>'}],
+    'data': [{'kind': 'table', 'name': '<table>', 'access': 'read|write', 'where': 'live-code|zip'}],
+    'reuse': ['app/lib/<Class>.php:<function>'],
+    'new': ['app/lib/<Class>.php:<function>'],
+    'done_when': [{'page': '/admin/<module>/<section>', 'account': 'executive', 'width': 1280, 'element': '<what to find>', 'expected': '<what it shows>', 'stage': 'Verify', 'tool': 'live-read:<option>'}],
+}
+
+
+class Tree:
+    """Live (the mirror) with the zip laid over it, as site paths. Live keeps no app/migrations/ (its migrations run at release and go)."""
+    def __init__(self, mirror, zpath=None):
+        self.mirror = mirror
+        self.zip = {}
+        self._code = None
+        self.tables = {}
+        if zpath:
+            with zipfile.ZipFile(zpath) as z:
+                for n in z.namelist():
+                    if not n.endswith('/') and n != 'release.json':
+                        self.zip[n] = z.read(n).decode('utf-8', 'replace')
+
+    def live_file(self, p):
+        for k, v in TO_MIRROR.items():
+            if p.startswith(k):
+                return os.path.join(self.mirror, v + p[len(k):])
+        return None
+
+    def read(self, p):
+        """(text, where) where is 'zip' or 'live' (None when absent); the zip's copy wins; app/migrations/ is never live."""
+        if p in self.zip:
+            return self.zip[p], 'zip'
+        f = self.live_file(p)
+        if f and os.path.isfile(f) and not p.startswith('app/migrations/'):
+            return open(f, encoding='utf-8', errors='replace').read(), 'live'
+        return None, None
+
+    def code_files(self):
+        if self._code is None:
+            self._code = list(self._walk())
+        return self._code
+
+    def _walk(self):
+        """Every site file's (path, text) that live keeps or the zip carries (php/js/mjs/py), zip's copy replacing live's."""
+        seen = set()
+        for p, t in self.zip.items():
+            seen.add(p)
+            if not p.startswith('app/migrations/'):   # live keeps none: code can't lean on them
+                yield p, t
+        for k, v in TO_MIRROR.items():
+            base = os.path.join(self.mirror, v)
+            for root, _, fs in os.walk(base):
+                for f in fs:
+                    if not f.endswith(('.php', '.js', '.mjs', '.py', '.json')):
+                        continue
+                    p = k + os.path.relpath(os.path.join(root, f), base).replace(os.sep, '/')
+                    if p in seen or p.startswith('app/migrations/'):
+                        continue
+                    try:
+                        yield p, open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+                    except OSError:
+                        pass
+
+
+def has_function(text, fn):
+    f = re.escape(fn)
+    return bool(re.search(r'\bfunction\s+&?%s\s*\(|\b(?:const|let|var)\s+%s\b|[\'"]?\b%s[\'"]?\s*(?::|=)\s*(?:async\s+)?(?:function|\()|\bdef\s+%s\s*\(|\bconst\s+%s\b' % (f, f, f, f, f), text))
+
+
+def split_ref(ref):
+    p, _, fn = str(ref).partition(':')
+    return p.strip(), fn.strip()
+
+
+def table_where(tree, name):
+    """('code'|'migration-only'|None, file): where a CREATE TABLE for `name` is, searched through live's code and the zip."""
+    cache, key = tree.tables, name
+    if key not in cache:
+        pat = re.compile(r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?%s`?\s*\(' % re.escape(name), re.I)
+        hit = None
+        for p, t in tree.code_files():
+            if pat.search(t):
+                hit = p; break
+        mig = next((p for p, t in tree.zip.items() if p.startswith('app/migrations/') and pat.search(t)), None)
+        cache[key] = ('code', hit) if hit else (('migration-only', mig) if mig else (None, None))
+    return cache[key]
+
+
+def judge(m, tree, tools_reg, docs=DOCS):
+    """[(item, ok, reason)] for a loaded map."""
+    out = []
+    add = lambda item, ok, why: out.append((item, ok, why))
+    if not isinstance(m, dict):
+        return [('map', False, 'the map isn\'t a JSON object')]
+    for key in ('path', 'data', 'reuse', 'new', 'done_when'):
+        if not isinstance(m.get(key), list):
+            add('map.' + key, False, 'the map has no "%s" list (the fixed template: map_check.py --template)' % key)
+    if not m.get('path'):
+        add('map.path', False, 'path[] is empty: a page or endpoint has a path end to end')
+    for s in m.get('path') or []:
+        k, n = (s.get('kind'), str(s.get('name', '')).strip()) if isinstance(s, dict) else (None, '')
+        item = 'path %s %s' % (k, n)
+        if k not in KINDS or not n:
+            add(item, False, 'a step needs a kind (%s) and a name' % '|'.join(KINDS)); continue
+        if k == 'manifest':
+            mod, _, sec = n.partition('/')
+            text, where = tree.read('app/admin/manifests.php')
+            if text is None: add(item, False, 'app/admin/manifests.php is neither on live nor in the zip')
+            elif re.search(r"'%s'\s*=>" % re.escape(sec), text) and re.search(r"'%s'\s*=>" % re.escape(mod), text): add(item, True, 'section in the manifests (%s)' % where)
+            else: add(item, False, '"%s" is not a module/section in app/admin/manifests.php (%s): no admin page outside the manifests (R14)' % (n, where))
+        elif k == 'table':
+            w, f = table_where(tree, n)
+            if w == 'code': add(item, True, 'created by %s' % f)
+            elif w == 'migration-only': add(item, False, 'its only CREATE is in %s: live keeps no app/migrations/ (migrations run at release and go), so code that expects the table can\'t rely on the file; create it in code live keeps (an ensure/DDL in a library)' % f)
+            else: add(item, False, 'no CREATE TABLE `%s` on live or in the zip' % n)
+        else:
+            p, fn = split_ref(n)
+            text, where = tree.read(p)
+            if text is None: add(item, False, '%s is not on live or in the zip' % p)
+            elif fn and not has_function(text, fn): add(item, False, '%s (%s) has no %s' % (p, where, fn))
+            else: add(item, True, '%s on %s' % (p, where))
+    for d in m.get('data') or []:
+        k, n = (d.get('kind'), str(d.get('name', '')).strip()) if isinstance(d, dict) else (None, '')
+        item = 'data %s %s %s' % (k, n, (d or {}).get('access') if isinstance(d, dict) else '')
+        if k not in ('table', 'file') or not n or d.get('access') not in ('read', 'write') or d.get('where') not in ('live-code', 'zip'):
+            add(item, False, 'data needs kind table|file, a name, access read|write and where live-code|zip (where it lives on live)'); continue
+        if k == 'table':
+            w, f = table_where(tree, n)
+            if w == 'migration-only': add(item, False, 'lives only in a migration (%s); live keeps no migrations' % f)
+            elif w is None: add(item, False, 'no CREATE TABLE `%s` on live or in the zip' % n)
+            elif d['where'] == 'zip' and f not in tree.zip: add(item, False, 'says it lives in the zip but %s is live\'s' % f)
+            elif d['where'] == 'live-code' and f in tree.zip: add(item, False, 'says it is already on live but %s is in the zip (new)' % f)
+            else: add(item, True, 'created by %s' % f)
+        else:
+            text, where = tree.read(n)
+            if text is None: add(item, False, '%s is not on live or in the zip' % n)
+            elif (where == 'zip') != (d['where'] == 'zip'): add(item, False, 'says "%s" but it is in the %s' % (d['where'], where))
+            else: add(item, True, '%s on %s' % (n, where))
+    for r in m.get('reuse') or []:
+        p, fn = split_ref(r); text, where = tree.read(p)
+        if not fn: add('reuse ' + str(r), False, 'cite file:function')
+        elif text is None: add('reuse ' + str(r), False, '%s is not on live or in the zip' % p)
+        elif p in tree.zip and tree.live_file(p) and not os.path.isfile(tree.live_file(p)): add('reuse ' + str(r), False, '%s is new in the zip: list it under new[], not reuse[]' % p)
+        elif not has_function(text, fn): add('reuse ' + str(r), False, 'no %s in %s' % (fn, p))
+        else: add('reuse ' + str(r), True, 'found in %s' % where)
+    for r in m.get('new') or []:
+        p, fn = split_ref(r)
+        if not fn: add('new ' + str(r), False, 'cite file:function'); continue
+        text = tree.zip.get(p)
+        if text is None: add('new ' + str(r), False, '%s is not in the zip: a new item is built before Design' % p)
+        elif not has_function(text, fn): add('new ' + str(r), False, 'no %s in the zip\'s %s' % (fn, p))
+        else: add('new ' + str(r), True, 'in the zip')
+    if not m.get('done_when'):
+        add('done_when', False, 'a map with no done_when[]: a Done-when with no tool to run it is a No-go at Planning')
+    for i, d in enumerate(m.get('done_when') or []):
+        item = 'done_when[%d] %s' % (i, d.get('page', '') if isinstance(d, dict) else '')
+        if not isinstance(d, dict): add(item, False, 'not an object'); continue
+        miss = [k for k in ('page', 'account', 'width', 'element', 'expected', 'stage', 'tool') if d.get(k) in (None, '', [])]
+        if miss: add(item, False, 'missing ' + ', '.join(miss)); continue
+        if d['account'] not in tools_reg['accounts']: add(item, False, 'account %r is not one of %s' % (d['account'], ', '.join(tools_reg['accounts']))); continue
+        if d['width'] not in tools_reg['widths']: add(item, False, 'width %r is not 1280 or 390' % d['width']); continue
+        if d['stage'] not in tools_reg['stages']: add(item, False, 'stage %r is not one of %s' % (d['stage'], ', '.join(tools_reg['stages']))); continue
+        if not str(d['page']).startswith('/'): add(item, False, 'page must be a path such as /admin/backoffice/support'); continue
+        t = str(d['tool'])
+        if t.startswith('live-read:') and t[10:] in tools_reg['live_read']: add(item, True, 'tool %s (live-read option)' % t)
+        elif t in tools_reg['smoke']: add(item, True, 'tool %s (the site\'s smoke check)' % t)
+        elif fnmatch.fnmatch(t, tools_reg['tests_glob']) and os.path.isfile(os.path.join(docs, t)): add(item, True, 'tool %s (test file)' % t)
+        else: add(item, False, 'tool %r is not in tools/page-audit/check-tools.json (live-read:<option>, smoke, or an existing tools/*-tests/ file)' % t)
+    return out
+
+
+def check(map_path, mirror, zpath=None, docs=DOCS):
+    """(go, [(item, ok, reason)]) for the map file."""
+    try:
+        m = json.load(open(map_path, encoding='utf-8'))
+    except (OSError, ValueError) as e:
+        return False, [('map', False, '%s can\'t be read as JSON (%s)' % (map_path, str(e)[:80]))]
+    reg = json.load(open(os.path.join(HERE, 'check-tools.json'), encoding='utf-8'))
+    res = judge(m, Tree(mirror, zpath), reg, docs)
+    return all(ok for _i, ok, _w in res), res
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('map', nargs='?')
+    ap.add_argument('--mirror', default='')
+    ap.add_argument('--zip', default='')
+    ap.add_argument('--docs', default=DOCS)
+    ap.add_argument('--template', action='store_true')
+    a = ap.parse_args(argv)
+    if a.template:
+        print(json.dumps(TEMPLATE, indent=2)); return 0
+    if not a.map or not a.mirror:
+        ap.error('a map file and --mirror')
+    go, res = check(a.map, a.mirror, a.zip or None, a.docs)
+    for item, ok, why in res:
+        print('%s  %s: %s' % ('Go   ' if ok else 'No-go', item, why))
+    print('Go' if go else 'No-go: %d item%s failed' % (sum(1 for r in res if not r[1]), '' if sum(1 for r in res if not r[1]) == 1 else 's'))
+    return 0 if go else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
