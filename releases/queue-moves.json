@@ -1,35 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "Move 18752's checks. (1) Timing: a live read of /admin/crawler-review.php (run 50186616565, 23:51 UTC, live without r3) took ~40 s at 1280 and ~44 s at 390. Every other admin page in that run opened in 5\u201311 s. The page is at the 45 s goto limit on its own, and staging is slower. No session can read staging, so this is live's timing. (2) Overlap: r3's at-once run is live's half (runOnStaging), and live never had r3 (#732 and #735 withdrew before Publish), so it can't have run during either after look. On staging, r3 changes team_vet_tick only when live starts it (a budget from the environment), and crawler-review loads none of r3's files: no admin-kit.js (only router.php loads it), no tools.php, no TeamVet. It is in r3's look only through reach.py's name match on admin-kit.js. The releases that passed in those hours (#733, #736) looked at 57 views that didn't include crawler-review, so they aren't a control. Not caused by r3: the timeout has its own ticket (move 18785), and r3 is sent once more with this evidence in its release.json.",
-    "role": "Builder"
-   },
-   "n": 18786,
-   "at": "2026-12-17T23:56:47Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50187432258)",
-   "id": 694,
-   "stage": "building",
-   "n": 18787,
-   "at": "2026-12-17T23:57:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50187432258)",
-   "id": 694,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50187432258 delivers it now, group \"scheduler\", P3, team: builder, verifier; with #694. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18788,
-   "at": "2026-12-17T23:57:34Z"
-  },
-  {
    "session": "Builder (pm-run 50187432258, group 000)",
    "id": 694,
    "record": {
@@ -8004,7 +7975,18 @@
    },
    "n": 19532,
    "at": "2026-12-18T05:56:42Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50235947138, plan 000)",
+   "id": 2176,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50235947138 plans its scope and Done when (with #2176); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 19533,
+   "at": "2026-12-18T05:57:52Z"
   }
  ],
- "last_n": 19532
+ "last_n": 19533
 }
