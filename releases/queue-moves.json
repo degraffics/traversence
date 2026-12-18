@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50287100206)",
-   "id": 1241,
-   "record": {
-    "kind": "question",
-    "body": "PM review route (#2061): this ticket is a review's record, not a build: its Tier 4 review records the verdicts (the executive over its lane, with the Prior Ruling Check), never a builder (#637, run 49969130394).",
-    "role": "Project Manager"
-   },
-   "n": 20136,
-   "at": "2026-12-18T11:37:21Z"
-  },
-  {
    "session": "Project Manager (pm-run 50287100206, plan 000)",
    "id": 98,
    "record": {
@@ -4332,7 +4321,18 @@
    },
    "n": 20535,
    "at": "2026-12-18T20:50:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
+   "id": 2290,
+   "record": {
+    "kind": "result",
+    "body": "Diagnosis, no build: lock-out. Notify::hasDevice needs failed_at IS NULL while WebPush::sendToUser retries after 1 day, so after row 5's 5 fails (Dec 9 16:00) no push is ever attempted or logged. No 404/410 (row kept). HTTP code not logged. No push-code change since Nov 19. Proposed: hasDevice retry rule, log the code, keep skip route and push in the Sent log. Awaiting go and #2290 back at Building.",
+    "role": ""
+   },
+   "n": 20536,
+   "at": "2026-12-18T20:54:01Z"
   }
  ],
- "last_n": 20535
+ "last_n": 20536
 }
