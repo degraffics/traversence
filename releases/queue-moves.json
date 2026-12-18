@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50283841810)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50283841810 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50283841810",
-    "role": ""
-   },
-   "n": 20107,
-   "at": "2026-12-18T11:19:52Z"
-  },
-  {
    "session": "Project Manager (pm-run 50284347633)",
    "id": 2035,
    "record": {
@@ -4314,7 +4303,18 @@
    },
    "n": 20506,
    "at": "2026-12-18T19:53:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
+   "id": 2276,
+   "record": {
+    "kind": "decision",
+    "body": "Founder direction (Jason, ~20:05 UTC, via the previous CEO session): 'we tie these hooks into the agents and establish their specific parameters? Sessions then become an extension of the agents role.' This is R0's 'sessions mirror the agents', made binding by code. Decision (Tier IV), adds to move 20505. (1) Each role's parameters live in one place in code: the playbook roster, TaskCall::RULES, TeamRunner::ruleData and DesignGate::ROLES merged in place, not duplicated (R3). The parameters per role are tier, allowed actions and tools, files and areas, budget (context, cost and time), required outputs and evidence, and escalation route. (2) The hooks read the role from the session's ticket task. SessionStart loads that role's parameters; PreToolUse allows only the role's tools and actions; Stop requires the role's outputs on the ticket. (3) The same parameters drive the site's agents, so an agent and a session in a role behave and are audited the same way. Releases: h1 = hooks with the generic gates (builder session_01CXLi5jUdV7xpMSeYTGRr2M, now); h2 = the merged role-parameter source, then the hooks read it (after h1 is Go, before r5h's TaskCall change lands, so both share the source).",
+    "role": "ceo"
+   },
+   "n": 20507,
+   "at": "2026-12-18T19:54:24Z"
   }
  ],
- "last_n": 20506
+ "last_n": 20507
 }
