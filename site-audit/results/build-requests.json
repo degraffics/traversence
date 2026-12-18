@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T11:17:01.706Z",
+ "at": "2026-12-18T11:18:32.900Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -9630,7 +9630,7 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "planning",
    "tier": 5,
    "build_brief": "Task #2110: Every Team role active: each standby role made active and its test ticket run (Run a test ticket, TeamVet); a role whose test fails stays on its ticket for a fix\nWhy: Jason's ruling, 2026-12-17 ~15:00 UTC (relayed by the senior CEO): 'we shouldn't have any role switched off if we want a fully functional system.' decisions/0180 §5: standby until the Founder makes a role active; this is his making them active.\nGoal: Every Team role is active with a passing test ticket, so no lane's work is passed upward because its roles are on standby (Jason, for the whole team)\nIn scope: app/admin/tools.php, app/lib/TeamVet.php, app/lib/TeamRunner.php\nDone when: /admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
    "done_when": "/admin/config/team shows 'On standby (0)'; /admin/config/team shows 'Test ticket: Passed' beside each active role; team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:'); each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs); tools/team-vet-tests/standin_2110_r3.php passes",
@@ -9645,13 +9645,19 @@
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2110 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11835,7 +11841,7 @@
    "agent": 18381,
    "escalation": 241,
    "substitution": 588,
-   "person": 3535,
+   "person": 3539,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -11949,7 +11955,7 @@
     "agent": 1213,
     "escalation": 7,
     "substitution": 34,
-    "person": 842,
+    "person": 846,
     "governance": 9
    }
   ],
@@ -12023,7 +12029,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1287,
+    "person": 1290,
     "governance": 22
    },
    {
@@ -12055,7 +12061,7 @@
     "agent": 15093,
     "escalation": 167,
     "substitution": 381,
-    "person": 1260,
+    "person": 1261,
     "governance": 110
    },
    {
@@ -13043,7 +13049,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 419,
+    "person": 422,
     "governance": 3
    },
    {
@@ -13070,7 +13076,7 @@
     "agent": 722,
     "escalation": 7,
     "substitution": 21,
-    "person": 234,
+    "person": 235,
     "governance": 5
    },
    {
@@ -13335,11 +13341,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 153,
+  "planning": 154,
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 0,
-  "confirmation": 94,
+  "confirmation": 93,
   "stuck": 45,
   "done": 995
  }
