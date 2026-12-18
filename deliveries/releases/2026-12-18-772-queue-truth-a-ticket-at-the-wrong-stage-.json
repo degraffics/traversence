@@ -6,42 +6,49 @@
     "zip": "q1209-wrong-stage.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 08:01:28",
     "staged_at": "2026-12-18 08:01:29",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 08:05:08",
+    "live_at": "2026-12-18 08:05:08",
     "files": {
         "app/lib/Corrections.php": {
             "sha": "5d280eb4adfb8c2806ff65f5a654fceb3514dc86ea91d3e36f1b0e0f91f35632",
             "size": 28459,
-            "live_was": "65b342b9c91be2beb30ba91fd69bfb35da10d3325f0d519abbf3a810e902bdcd"
+            "live_was": "65b342b9c91be2beb30ba91fd69bfb35da10d3325f0d519abbf3a810e902bdcd",
+            "existed": true,
+            "old_sha": "65b342b9c91be2beb30ba91fd69bfb35da10d3325f0d519abbf3a810e902bdcd"
         },
         "app/lib/PmCommand.php": {
             "sha": "7a6a1e1e2342ca140f2c72b3bdd5580841d013c184e90423117a66be184c3a4f",
             "size": 31449,
-            "live_was": "a001fa0d901b3f0150c10d7bc863f995d91b3ea0d124d7fc41dc2c634d6e2410"
+            "live_was": "a001fa0d901b3f0150c10d7bc863f995d91b3ea0d124d7fc41dc2c634d6e2410",
+            "existed": true,
+            "old_sha": "a001fa0d901b3f0150c10d7bc863f995d91b3ea0d124d7fc41dc2c634d6e2410"
         },
         "app/lib/GaugeTasks.php": {
             "sha": "03b6ff43a379daec0eb95fdba66ed7d96ae45964cc91e528321e7717d188b443",
             "size": 167414,
-            "live_was": "1724b905153ace60c6117fe52efd95f0c04bc5dd39a6cfe0aaa6d15250e3d89e"
+            "live_was": "1724b905153ace60c6117fe52efd95f0c04bc5dd39a6cfe0aaa6d15250e3d89e",
+            "existed": true,
+            "old_sha": "1724b905153ace60c6117fe52efd95f0c04bc5dd39a6cfe0aaa6d15250e3d89e"
         },
         "app/ui/faq/170-team/0080-what-happens-when-a-ticket-is-at-the-wrong-stage.md": {
             "sha": "1d7bef088c193682e54db24280a6f7edb9b2e2cf7e1248f582fd6540e47eebf9",
             "size": 546,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T08:01:30+00:00",
+        "where": "live",
+        "at": "2026-12-18T08:05:12+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,31 @@
             "at": "2026-12-18T08:01:30+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T08:01:32+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T08:05:08+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T08:05:08+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T08:05:08+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T08:05:11+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
