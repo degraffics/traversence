@@ -1,35 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50211513567)",
-   "id": 726,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery ended failed with no release, so pm-run 50211513567 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 19125,
-   "at": "2026-12-18T02:45:35Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50211513567)",
-   "id": 726,
-   "stage": "building",
-   "n": 19126,
-   "at": "2026-12-18T02:45:37Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50211513567)",
-   "id": 726,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50211513567 delivers it now, group \"ai-credits\", P1, team: builder, tier4, verifier (Tier 4: CFO); with #726. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19127,
-   "at": "2026-12-18T02:45:39Z"
-  },
-  {
    "session": "Builder (pm-run 50211513567, group 000)",
    "id": 726,
    "record": {
@@ -7239,7 +7210,18 @@
    },
    "n": 19807,
    "at": "2026-12-18T08:44:56Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50259632722)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50259632722 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19808,
+   "at": "2026-12-18T08:45:58Z"
   }
  ],
- "last_n": 19807
+ "last_n": 19808
 }
