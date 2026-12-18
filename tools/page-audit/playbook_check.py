@@ -10,6 +10,7 @@ a depends_on that is unknown or later; code_only that disagrees with the owner's
 Lists each 'to_build' tool as a gap and each 'live_code' tool as not checked here (exit 0 when nothing is refused). Pure: reads this repo only.
 """
 import fnmatch, glob, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -119,6 +120,11 @@ def check(pb, root=ROOT):
 def main(argv):
     path = argv[1] if len(argv) > 1 else os.path.join(ROOT, 'releases', 'support-queue-playbooks.json')
     errs, gaps, unchecked = check(load(path))
+    import rules_registry   # the rules registry (#2276): refusals and gaps print beside the playbooks'
+    for e in rules_registry.registry_errors():
+        errs.append('rules.json: ' + e)
+    reg = rules_registry.load()
+    gaps += ['rule %s: %s' % (r['id'], r['source']['quote'][:80]) for r in sorted((r for r in reg['rules'] if r['enforcement'] == 'memory'), key=lambda r: r['harm_rank'])]
     for g in gaps:
         print('GAP (tool to build): ' + g)
     for u in unchecked:

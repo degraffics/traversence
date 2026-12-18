@@ -37,6 +37,7 @@ MAP = {'ticket': 1, 'path': [{'kind': 'manifest', 'name': 'backoffice/support'},
        'data': [{'kind': 'table', 'name': 'support_tickets', 'access': 'write', 'where': 'live-code'}], 'reuse': ['app/lib/SupportQueue.php:merge'], 'new': [],
        'done_when': [{'page': '/admin/backoffice/support', 'account': 'executive', 'width': 390, 'element': 'table', 'expected': 'rows', 'stage': 'Verify', 'tool': 'live-read:support'}]}
 REG = json.load(open(os.path.join(PA, 'check-tools.json')))
+PLACEMENT = {'module': 'backoffice', 'aos_workspace': 9, 'quote': 'Inventory ledgers, COGS accounting'}   # a fixture, not a ruling on where Support belongs
 
 
 def run(m, zfiles=None, mirror=MIRROR):
@@ -189,7 +190,7 @@ class SendMapRule(unittest.TestCase):
             json.dump(with_(reuse=['app/lib/SupportQueue.php:gone']), open(f, 'w'))
             r = send.map_problems({'map': 'handoffs/zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR)
             self.assertEqual(len(r), 1); self.assertIn('No-go', r[0]); self.assertIn('gone', r[0])
-            json.dump(MAP, open(f, 'w'))
+            json.dump(dict(MAP, placement=PLACEMENT), open(f, 'w'))   # the rules registry (#2276) asks an admin map for its AOS §8 placement
             self.assertEqual(send.map_problems({'map': 'handoffs/zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR), [])
         finally:
             if os.path.exists(f): os.remove(f)
