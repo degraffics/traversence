@@ -133,6 +133,7 @@ Each one comes from a request Jason had to send. Build to them, and the session 
   - **Lay-over** (`layover.py`): the test tree is the live mirror plus the zip only, never `app/migrations/`, `handoffs/`, `tools/` or `design/`; `send.py` runs a map-named release's named tests on it.
   - **Runtime-path lint** (`package_gate.runtime_reads`): the door refuses zip code that reads, at run time, `app/migrations/`, `handoffs/`, `tools/` or `design/` (`"runtime_paths_ok"` lists the rare exception).
   - **Support live read** (`live-read.yml` `support`, started by `support-live-read.yml` on a delivery's Live push): the test Executive reads the Support list and one ticket at 1280 and 390; a blank page is an error, not a pass.
+  - **Smoke check** (`Releases::smokeItem`, release smoke-signin-2271): a page that sends the check to sign-in (a login redirect, or 401/403 on an admin page) is "couldn't check", never "pages answer"; the site cannot sign in on live (test logins are never kept on the server), so the signed-in read is `live-read` `support` and the map's done_when tool.
 - **A build that fails on staging is yours to clear, not Jason's** (Jason, 2026-11-18: "having to require me to remove
   bad releases is not helpful. Since you create them, you need a way to deal with issues"). It withdraws itself (the
   site, since release releases-self-withdraw). Watch its record in `deliveries/releases/` after the merge. On
