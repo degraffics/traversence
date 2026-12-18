@@ -1,9 +1,53 @@
 {
  "release": "742",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T01:22:48.238Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "a long session's records are checked at each event and a breach past 200k is recorded with context and cost; after the fix no breach",
+   "test": "tools/queue-dispatch-tests/context-guide.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "A long test session shows the session manager checking its own usage at each event and handing off at the first handoff point past 200k context, with its cost recorded",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "repeated after the fix, the check shows no breach",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 57,
- "seconds": 94,
- "run": "https://github.com/degraffics/traversence/actions/runs/50199584144",
- "signins_failed": {}
+ "seconds": 303,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50200190418",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/742/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/742/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/742/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/742/faq-php-390-after.jpg"
+  }
+ ]
 }
