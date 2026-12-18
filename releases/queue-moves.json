@@ -4,98 +4,6 @@
    "session": "PM task call (744-261218022229)",
    "id": 744,
    "record": {
-    "kind": "result",
-    "body": "FAIL. Seen: dispatcher live since release 491 (2026-12-10, byte-checked); one scheduler call on (live-read/verify-scheduler-1280.txt) running fast/routine/heavy with expiring locks, fastest-first ageing, crash recording, 2-strike breaker raising an alarm and a ticket (mirror app/lib/Dispatcher.php). Not true: (1) run budget, kill timers and STRIKES are hard-coded constants (Dispatcher::CLASSES, STRIKES), not Thresholds settings: the Thresholds page (dw-admin-config-thresholds-1280.txt) has only per-job alarm-class rows, no budget/timeout/strike setting; (2) old cron lines not all removed: '8 with no class keep their own line'; (3) jobs run past kill timers: queue_drain_tick 46s/45, staging_carry_tick 1151s/300, staging_night_tick 1801s/1800; 6-7 stopped per day for fast jobs; several not measured. Verifier live read passed (run 50209077171) for pages only.",
-    "role": "PM task call"
-   },
-   "n": 19095,
-   "at": "2026-12-18T02:32:55Z"
-  },
-  {
-   "session": "PM task call (744-261218022229)",
-   "id": 744,
-   "record": {
-    "kind": "end",
-    "body": "verify fail; nothing changed",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 19096,
-   "at": "2026-12-18T02:32:57Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50210066262, plan 000)",
-   "id": 710,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because its releases were withdrawn on staging twice: the PM chooses split, rescope or close, an agent's step, not the scope call's (#2067 r2i; decisions/0183 \u00a75). pm-run 50210066262 plans its scope and Done when (with #710).",
-    "role": "project-manager"
-   },
-   "n": 19097,
-   "at": "2026-12-18T02:33:04Z"
-  },
-  {
-   "session": "PM task call (2090-261218022227)",
-   "id": 2090,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2090-261218022227: done \u00b7 Report page, numbers, session command and Objectives all verified on live and in the tests (cost $0.18) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50208856778",
-    "role": "PM task call"
-   },
-   "n": 19098,
-   "at": "2026-12-18T02:33:17Z"
-  },
-  {
-   "session": "PM task call (767-261218022357)",
-   "id": 767,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 767-261218022357: failed \u00b7 Release 536 is live and byte-checked, and the AI cap holds at $39.95 of $40.00. The zone guide has 0 written and 0 live, and the 27 cluster guides have 0 live. Only 6 of the 93 town guides are live, so the rings are out of order and the Done when isn't met. (cost $0.13) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50209062329",
-    "role": "PM task call"
-   },
-   "n": 19099,
-   "at": "2026-12-18T02:33:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50210066262, plan 000)",
-   "id": 710,
-   "scope": "app/admin/control-console.php; website/js/admin-control.js; app/admin/tools.php; faq.md; tools/queue-table-tests/new-work-710-test.php",
-   "n": 19100,
-   "at": "2026-12-18T02:33:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50210066262, plan 000)",
-   "id": 710,
-   "record": {
-    "kind": "decision",
-    "body": "PM replan (#2067): rescope \u2014 both withdrawals came from a staging check that looked for 'New' on /admin/config/control among live tickets, and staging holds no ticket entered within the window, so the Done when couldn't pass there whatever was built. Done when now rests on a test with a fixture ticket entered a minute ago (badge, entered time, Entered sort first; 1280 and 390), and the scope adds that test file. Work unchanged; its deliveries start afresh.",
-    "role": "project-manager"
-   },
-   "n": 19101,
-   "at": "2026-12-18T02:33:44Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50210066262, plan 000)",
-   "id": 710,
-   "done_when": "new-work-710-test passes: it renders the Work queue from a fixture holding one ticket entered a minute ago and two older, and shows the new one with a New badge and its entered time, and the Entered sort puts it first (checked at 1280 and 390 on the fixture, not on staging's live tickets)",
-   "n": 19102,
-   "at": "2026-12-18T02:33:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50210066262, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50210066262 plan 000 (#710): done \u00b7 0 split, 1 rescoped, 0 closed, 0 asked \u00b7 cost $0.21",
-    "role": ""
-   },
-   "n": 19103,
-   "at": "2026-12-18T02:33:52Z"
-  },
-  {
-   "session": "PM task call (744-261218022229)",
-   "id": 744,
-   "record": {
     "kind": "outcome",
     "body": "Task call 744-261218022229: failed \u00b7 the run budget and timeouts are fixed in code, not Thresholds settings; 8 jobs keep their own cron lines; and 3 jobs run past their kill timers. (cost $0.18) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50208860008",
     "role": "PM task call"
@@ -7361,7 +7269,18 @@
    },
    "n": 19789,
    "at": "2026-12-18T08:32:46Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50257803154)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50257803154 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19790,
+   "at": "2026-12-18T08:33:53Z"
   }
  ],
- "last_n": 19789
+ "last_n": 19790
 }
