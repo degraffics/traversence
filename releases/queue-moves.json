@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50293172913, plan 000)",
-   "id": 102,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50293172913 plans its scope and Done when (with #102); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 20184,
-   "at": "2026-12-18T12:16:57Z"
-  },
-  {
    "session": "Project Manager (pm-run 50293172913)",
    "id": 5,
    "stage": "building",
@@ -4398,7 +4387,18 @@
    },
    "n": 20583,
    "at": "2026-12-18T23:19:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "what": "Site down: admin, login, search and health return 500 (a .env line with no name)",
+   "record": {
+    "kind": "decision",
+    "body": "Fix scope: loadEnv skips a line with an empty or invalid name and raises it as a ticket event through SupportIntake::failure (failure is a ticket), not only a log line. Recovery evidence: /admin/login.php and /api/search.php return 200, plus a support live-read run.",
+    "role": "Senior CEO"
+   },
+   "n": 20584,
+   "at": "2026-12-18T23:19:51Z"
   }
  ],
- "last_n": 20583
+ "last_n": 20584
 }
