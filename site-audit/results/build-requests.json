@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:04:31.253Z",
+ "at": "2026-12-18T06:05:59.457Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6497,11 +6497,11 @@
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Cause: joblate (ControlAlarms::tick) judges every job late at due+5min, but a routine job (ses_setup_tick) starts on a 15min cron with a 720s budget, so it slips, raises, then clears at next start. 1) ControlAlarms.php::tick: both lateness checks (candidate pass and cron-line pass) use Dispatcher::graceFor(job) instead of the fixed 300s when non-null (routine 900+720, fast 60+50 s; heavy/undispatched keep 300); cron-line wording unchanged; a job never starts earlier. 2) Dispatcher.php: new graceFor(job) (class cycle+budget, null for heavy/undispatched) and deferNote(pdo,job) beside now(); tick() records a budget-deferred job (last_result 'deferred', last_note 'deferred by the routine budget') without touching strikes; ControlAlarms adds that note to the joblate 'means' line. ses_setup_tick.php stays unchanged (still routine, calls AWS/cPanel). Draft question (OLD blocks ending mid-line): every OLD block must be whole lines copied verbatim from the live file, including the long 'means' raise line in ControlAlarms (quote full line, not a prefix). Test: apply session adds tools/ test asserting graceFor values, a routine job 20min past due not raised, one 40min past due raised, and the deferred note. Follow-up: none.",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
+   "session": "PM task call (857-261218060553)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -7273,9 +7273,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8956,7 +8956,7 @@
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Cause (live mirror): joblate:team_tick is raised in ControlAlarms::tick when MAX(started_at) of job_runs is older than the cron preset + 5 min; the job flaps when the live cron line drifts/skips (Scheduler::keepPace only re-times a line on the job's own run, and only if it ever starts) so the alarm raises, clears on the next start, and re-raises (control_fix_tries per day trips the ticket). No new file; no site change outside these two.\n1. app/lib/Scheduler.php::keepPace,sync: when joblate has raised for a PACED job (line missing or off its preset), re-time or re-add the line from the board's own tick, not only from the job's run (a job that isn't starting can't repair itself); log it in ControlLog; leave 'changed'/'removed' alone.\n2. app/lib/ControlAlarms.php::tick (late block): for a PACED job, call Scheduler::keepPace($pdo,$job,true) before raising joblate; raise only when the line is at its preset and still late; keep one alarm key (no clear/raise churn within the 5-minute margin).\nTest (apply session adds a tools/ test): stub Scheduler::$cpanel with a drifted team_tick line and old job_runs row; tick re-times it and raises no joblate; a line at preset with a stale run still raises once; a changed/removed line is untouched; run existing scheduler and control-alarm tests. Follow-up: if live shows lines correct yet starts skipped, that is the host's cron (Bluehost), not code; ticket #2028 stays with the Project Manager.",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
@@ -11685,10 +11685,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17792,
+   "agent": 17800,
    "escalation": 241,
    "substitution": 577,
-   "person": 3166,
+   "person": 3169,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11799,10 +11799,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 624,
+    "agent": 632,
     "escalation": 7,
     "substitution": 23,
-    "person": 473,
+    "person": 476,
     "governance": 4
    }
   ],
@@ -11905,10 +11905,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14734,
+    "agent": 14740,
     "escalation": 167,
     "substitution": 370,
-    "person": 1177,
+    "person": 1178,
     "governance": 106
    },
    {
@@ -11916,7 +11916,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 396,
+    "person": 398,
     "governance": 24
    },
    {
@@ -11993,7 +11993,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 698,
+    "agent": 700,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12902,10 +12902,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 363,
+    "agent": 369,
     "escalation": 7,
     "substitution": 10,
-    "person": 151,
+    "person": 152,
     "governance": 1
    },
    {
@@ -12914,7 +12914,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 74,
+    "person": 76,
     "governance": 0
    },
    {
@@ -12965,7 +12965,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 106,
+    "agent": 108,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13161,11 +13161,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 160,
+  "planning": 159,
   "briefs_being_completed": 7,
   "building": 6,
   "implementation": 1,
-  "confirmation": 79,
+  "confirmation": 80,
   "stuck": 45,
   "done": 970
  }
