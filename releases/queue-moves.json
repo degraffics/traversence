@@ -1,31 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2157,
-   "done_when": "/admin/crawler-review.php shows 'Review' at 1280 and 390 within the release check's 45 s on staging; tools/crawler-review-tests/review_load_2157.php passes; listings_tick runs (the pass Review no longer runs while it opens)",
-   "n": 19291,
-   "at": "2026-12-18T04:01:55Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2157,
-   "scope": "website/admin/crawler-review.php (its load wakes listings_tick instead of running AutoImport::advance); app/ui/faq/030-the-directory-get-local/0405-\u2026 (new FAQ, R16); tools/crawler-review-tests/review_load_2157.php",
-   "n": 19292,
-   "at": "2026-12-18T04:01:57Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2157,
-   "record": {
-    "kind": "decision",
-    "body": "Measured on live (live read 50220919068, 03:59 UTC): /admin/crawler.php opened in ~5 s, and it runs the same rail count (tv_listings_need_person over every staged row), so that count isn't the cost. /admin/crawler-review.php took ~59 s at 1280 and didn't open at 390. What only Review does on load is AutoImport::advance(, 150): a JSON_EXTRACT filter and a sort over every staged row's raw_payload (32,083 staged, live read 50220521377). ADR check: decisions/0076 sets the pass, not where it runs. listings_tick (Scheduler::JOBS, 'without anyone opening Review') already runs the same pass every 15 min. R0 (the code's jobs do routine work) and R38 (events): the page wakes listings_tick instead of running it. Kept: the pass itself, its job, the window and every count. Dropped from the page: only the 'merged on opening' banner, since that pass no longer runs in the load; the job's runs carry what it did (FAQ 0405). Not folded in (CEO, 03:52): reach.py's name match of crawler-review to admin-kit.js is a separate fix.",
-    "role": "Builder"
-   },
-   "n": 19293,
-   "at": "2026-12-18T04:02:00Z"
-  },
-  {
    "session": "PM task call (742-261218035651)",
    "id": 742,
    "record": {
@@ -7083,7 +7058,18 @@
    },
    "n": 19960,
    "at": "2026-12-18T10:01:13Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50271657423, plan 000)",
+   "id": 2230,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50271657423 plans its scope and Done when (with #2230); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 19961,
+   "at": "2026-12-18T10:02:14Z"
   }
  ],
- "last_n": 19960
+ "last_n": 19961
 }
