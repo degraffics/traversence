@@ -142,27 +142,6 @@
    }
   },
   {
-   "path": "app/lib/FounderMail.php",
-   "functions": [
-    "(top)",
-    "messages",
-    "once",
-    "statusOnly",
-    "tick"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5h7Thz8PNSeDJmprFA",
-   "why": "release founder-push-2283.zip",
-   "since": "2026-12-18T19:27:36Z",
-   "expires": "2026-12-18T23:46:07Z",
-   "release": "founder-fold-2283.zip",
-   "callers": {
-    "tick": [
-     "app/scripts/founder_mail_tick.php"
-    ]
-   }
-  },
-  {
    "path": "website/api/founder-pull.php",
    "functions": [],
    "kind": "add",
@@ -248,14 +227,16 @@
   {
    "path": "app/lib/Notify.php",
    "functions": [
+    "deliverPush",
+    "hasDevice",
     "send"
    ],
    "kind": "change",
    "session": "session_01CXLi5hjbbemgfyPghkstzF",
    "why": "release push-nodevice-2290.zip",
    "since": "2026-12-18T20:20:51Z",
-   "expires": "2026-12-19T00:20:51Z",
-   "release": "push-nodevice-2290.zip",
+   "expires": "2026-12-19T01:00:07Z",
+   "release": "push-fix-2290.zip",
    "callers": {
     "send": [
      "app/lib/BizMessages.php",
@@ -379,6 +360,36 @@
      "website/api/support.php"
     ]
    }
+  },
+  {
+   "path": "app/lib/WebPush.php",
+   "functions": [
+    "sendToUser"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hjbbemgfyPghkstzF",
+   "why": "release push-fix-2290.zip",
+   "since": "2026-12-18T21:00:07Z",
+   "expires": "2026-12-19T01:00:07Z",
+   "release": "push-fix-2290.zip",
+   "callers": {
+    "sendToUser": [
+     "app/lib/Notify.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/FounderMail.php",
+   "functions": [
+    "messages"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hjbbemgfyPghkstzF",
+   "why": "release push-fix-2290.zip",
+   "since": "2026-12-18T21:00:07Z",
+   "expires": "2026-12-19T01:00:07Z",
+   "release": "push-fix-2290.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
@@ -1124,6 +1135,30 @@
   }
  ],
  "freed": [
+  {
+   "path": "app/lib/FounderMail.php",
+   "functions": [
+    "(top)",
+    "messages",
+    "once",
+    "statusOnly",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5h7Thz8PNSeDJmprFA",
+   "why": "release founder-push-2283.zip",
+   "since": "2026-12-18T19:27:36Z",
+   "expires": "2026-12-18T23:46:07Z",
+   "release": "founder-fold-2283.zip",
+   "callers": {
+    "tick": [
+     "app/scripts/founder_mail_tick.php"
+    ]
+   },
+   "freed_why": "its release founder-fold-2283.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5hjbbemgfyPghkstzF",
+   "freed_at": "2026-12-18T21:00:07Z"
+  },
   {
    "path": "app/data/support-queue-playbooks.json",
    "functions": [
