@@ -128,5 +128,11 @@ BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $an
 BatchRun::tick($pdo);
 $t($paths1158 && $paths1158[0] === 'research/ai-results/site-draft-374/a.md' && !preg_grep('/:/', $paths1158), "a 'site:' batch name saves under site-draft-374");
 $t(!str_contains($pdo->sqls(), "status = 'failed'") && str_contains($pdo->sqls(), 'DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? MINUTE)'), 'a row put back to sent is looked at again, not ended, on its first save trouble');
+// #1488: a run out of time starts no new look; the rows it did not touch stay due (next_at not moved)
+$many = [$due[0], array_merge($due[0], ['id' => 8, 'batch_id' => 'msgbatch_y']), array_merge($due[0], ['id' => 9, 'batch_id' => 'msgbatch_z'])];
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $pdo->due = $many; $looks = 0; BatchRun::$budget = 0.05;
+BatchRun::$fake = function ($m, $u, $j) use (&$looks) { $looks++; usleep(120000); return [200, json_encode(['processing_status' => 'in_progress'])]; };
+$o = BatchRun::tick($pdo); BatchRun::$budget = null;
+$t($looks === 1 && str_contains(implode(' ', $o), 'Out of time'), 'a run past its budget looks at no further batch and says the rest waits (' . $looks . ' looks)');
 @unlink($lib . '/BatchRun.php');
 echo $fail ? "$fail failing\n" : "all passed\n"; exit($fail ? 1 : 0);
