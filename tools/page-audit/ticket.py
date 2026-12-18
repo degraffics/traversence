@@ -13,7 +13,7 @@ hour and within minutes when a ticket becomes Ready to Run). Name a ticket by:
 A ticket the seeds wrote (handoffs/task-seed-*/items.json) counts once the list names it.
 Anything else is refused: "No ticket, no work: open it through Create new ticket first."
 """
-import glob, json, os, re
+import functools, glob, inspect, json, os, re
 
 DOCS = os.environ.get('TICKET_DOCS') or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # TICKET_DOCS: tests only
 LIST = os.path.join('site-audit', 'results', 'build-requests.json')
@@ -21,6 +21,21 @@ MOVES = os.path.join('releases', 'queue-moves.json')
 OPEN = ('planning', 'building', 'implementation')
 NO = 'No ticket, no work: open it through Create new ticket first (https://traversence.com/admin/config/control#cb-wq), or queue.py new.'
 HOW = NO   # kept for the callers that print it
+
+
+def _docs_now(fn):
+    """A default of `docs=DOCS` is read once, at import: a test that points DOCS elsewhere afterwards (or another test that imported this first)
+    left closed_within, listed and the rest reading the wrong tree, so test_verifier_closed_2067 failed only in a full page-audit run (#2276).
+    This reads DOCS when the function is called with no docs."""
+    sig = inspect.signature(fn)
+
+    @functools.wraps(fn)
+    def w(*a, **k):
+        b = sig.bind_partial(*a, **k)
+        if b.arguments.get('docs') is None:
+            b.arguments['docs'] = DOCS
+        return fn(*b.args, **b.kwargs)
+    return w
 
 
 # #2067 r6e (move 18504, incident 18503): the blueprint's stages build in order (decisions/0183's note of 2026-12-17;
@@ -64,6 +79,7 @@ def _load(docs, rel):
         return None
 
 
+@_docs_now
 def listed(docs=DOCS):
     """{id: {'what', 'stage', 'ticket'}} from the site's list in git; {} when there's no list."""
     d = _load(docs, LIST) or {}
@@ -76,6 +92,7 @@ def listed(docs=DOCS):
     return out
 
 
+@_docs_now
 def pending(docs=DOCS):
     """Titles a session opened with queue.py new that the site's list doesn't show yet (their ids are pending)."""
     d = _load(docs, MOVES) or {}
@@ -93,6 +110,7 @@ def pending(docs=DOCS):
     return out
 
 
+@_docs_now
 def seeded(docs=DOCS):
     """The titles the seeds wrote: goals and their tickets (kept for the tools that list them)."""
     out = set()
@@ -121,6 +139,7 @@ def site_apply(i, env=None):
     return env.get('KIND') == 'apply' and env.get('GITHUB_ACTIONS') == 'true' and t.isdigit() and int(t) == i
 
 
+@_docs_now
 def resolve(v, docs=DOCS, ids_only=False):
     """(id or None, pending title or '', why refused or ''). An id must be listed and open; a title resolves to its listed id,
     or passes as pending (queue.py new, not listed yet) unless ids_only."""
@@ -150,6 +169,7 @@ def resolve(v, docs=DOCS, ids_only=False):
     return None, '', '"ticket" is "%s", which isn\'t an open ticket\'s id or title. %s' % (s[:80], NO)
 
 
+@_docs_now
 def closed_within(i, minutes=30, docs=DOCS, now=None):
     """#2067 r6d: ticket i left the site's list (closed, Done) within the last `minutes`: the newest list on main doesn't name it,
     and the first version that stopped naming it was committed in that window. #2030: PM task call's pass closed it at 20:49 UTC, and the independent
@@ -188,6 +208,7 @@ def closed_within(i, minutes=30, docs=DOCS, now=None):
     return False
 
 
+@_docs_now
 def check(v, docs=DOCS, ids_only=False):
     """'' when v names an open ticket (or a pending one); else why it's refused."""
     return resolve(v, docs, ids_only)[2]
