@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:08:40.831Z",
+ "at": "2026-12-18T03:10:04.465Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5051,7 +5051,7 @@
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
-   "session": "",
+   "session": "PM task call (710-261218030956)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5648,7 +5648,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Waiting on approval",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11155,41 +11155,6 @@
    "late": false
   },
   {
-   "id": 2172,
-   "at_utc": "2026-12-18T01:22:08Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
-   "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
-   "was": "task",
-   "why": "ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so",
-   "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:22 UTC · Create new ticket, draft #27",
-   "owner": "system · System Architect",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 1,
-   "build_brief": "Task #2172: A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event\nWhy: ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so (source: CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 01:22 UTC · Create new ticket, draft #27)\nGoal: Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running\nIn scope: app/lib/TaskCall.php, tools/pm-run/triage.py, .github/workflows/pm-run.yml, tools/pm-run-tests/lost-verify-2172-test.py\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: lost-verify-2172-test passes; the Report shows '#2090' under Done\nDecisions: 0021 The MVP Launch Line — Core Value, Post-Launch Deferral, and the \"No Split Loops\" Rule; 0084 The crawler's web search can't run past its allowance; listings keep the other names they go by; 0166 Provider-neutral payments and bookkeeping: our own ledger, connectors, and QuickBooks set up once",
-   "done_when": "lost-verify-2172-test passes; the Report shows '#2090' under Done",
-   "session": "PM task call (2172-261218030215)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 1,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 2174,
    "at_utc": "2026-12-18T01:47:14Z",
    "gauge": "area:issues",
@@ -11921,10 +11886,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17522,
+   "agent": 17526,
    "escalation": 241,
    "substitution": 561,
-   "person": 2927,
+   "person": 2929,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12035,10 +12000,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 354,
+    "agent": 358,
     "escalation": 7,
     "substitution": 7,
-    "person": 234,
+    "person": 236,
     "governance": 1
    }
   ],
@@ -12117,7 +12082,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1034,
+    "agent": 1035,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12149,10 +12114,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14590,
+    "agent": 14592,
     "escalation": 167,
     "substitution": 365,
-    "person": 1094,
+    "person": 1095,
     "governance": 106
    },
    {
@@ -12160,7 +12125,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 67,
-    "person": 352,
+    "person": 353,
     "governance": 24
    },
    {
@@ -12229,7 +12194,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 648,
+    "agent": 649,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13111,7 +13076,7 @@
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13120,10 +13085,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 219,
+    "agent": 221,
     "escalation": 7,
     "substitution": 5,
-    "person": 68,
+    "person": 69,
     "governance": 1
    },
    {
@@ -13132,7 +13097,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 30,
+    "person": 31,
     "governance": 0
    },
    {
@@ -13174,7 +13139,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 56,
+    "agent": 57,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13374,8 +13339,8 @@
   "briefs_being_completed": 5,
   "building": 2,
   "implementation": 1,
-  "confirmation": 73,
+  "confirmation": 72,
   "stuck": 45,
-  "done": 980
+  "done": 981
  }
 }
