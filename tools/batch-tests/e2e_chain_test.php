@@ -48,6 +48,8 @@ declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); if (!is_dir($app . '/lib')) { fwrite(STDERR, "usage: php e2e_chain_test.php <root>/app\n"); exit(2); }
 putenv('TV_TEST=1'); putenv('ANTHROPIC_API_KEY=test-key');
 require_once $app . '/lib/Database.php';
+if (is_file($app . '/lib/BatchRun.php')) { require_once $app . '/lib/BatchRun.php'; if (property_exists('BatchRun', 'oldQueueOff')) BatchRun::$oldQueueOff = '';   // the old queue's batch flows stay checked (#2263, 2026-12-18: stopped on live by BatchRun::$oldQueueOff)
+}
 $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('DROP DATABASE IF EXISTS lv_main'); $pdo->exec('CREATE DATABASE lv_main CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); $pdo->exec('USE lv_main');
 $pdo->exec("CREATE TABLE team_roster (id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(60))");
