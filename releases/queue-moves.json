@@ -1,72 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50123196891, group 000)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50123196891: question \u00b7 #2110 needs a person-attended session: someone has to make each standby role active on /admin/config/team and run its test ticket there. Then they record the active / failed / why count on the ticket. No code change delivers it. \u00b7 cost $0.16 (the builder's call, for the group #2110). https://github.com/degraffics/traversence/actions/runs/50123196891",
-    "role": "Builder"
-   },
-   "n": 17536,
-   "at": "2026-12-17T18:17:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50123196891)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50123196891 group 000 (#2110): question (#2110 question) \u00b7 #2110 needs a person-attended session: someone has to make each standby role active on /admin/config/team and run its test ticket there. Then they record the active / failed / why count on the ticket. No code change delivers it.; cost $0.16",
-    "role": "Project Manager"
-   },
-   "n": 17537,
-   "at": "2026-12-17T18:17:03Z"
-  },
-  {
-   "session": "PM task call (2067-261217181549)",
-   "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "answering #32543",
-    "role": "PM task call"
-   },
-   "n": 17538,
-   "at": "2026-12-17T18:17:11Z"
-  },
-  {
-   "session": "PM task call (2090-261217181505)",
-   "id": 2090,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2090-261217181505: done \u00b7 COO answer recorded on #2090: re-take verify using a live-read `read=report` run as its evidence; no replan, split or Tier 5 needed. (cost $0.12) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50123689512",
-    "role": "PM task call"
-   },
-   "n": 17539,
-   "at": "2026-12-17T18:17:14Z"
-  },
-  {
-   "session": "PM task call (8-261217181514)",
-   "id": 8,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 8-261217181514: done \u00b7 COO answer recorded on #8: the earlier replan stands. A Builder adds the missing test and FAQ file. Confirm then waits on the next Live event that has an open request. (cost $0.11) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50123723797",
-    "role": "PM task call"
-   },
-   "n": 17540,
-   "at": "2026-12-17T18:17:21Z"
-  },
-  {
-   "session": "PM task call (2067-261217181549)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 \u00a72 Plan row (terms lock at exit; a later change is a recorded change by the ticket's owner, \u00a71.4), so the PM's plan correctly leaves Done when as restored (move 14809) and the owner (CEO) records any change; it is not tier 5. ADR check of the plan's gaps: (a) the decision attached is a plan-time entry for the owner; 0183 \u00a72 (stages, Done-when items marked pre-stage/staging/live) and 0182 \u00a72.5 (stage moves by code only) are what the ticket's words rest on, and no ADR names #2067 itself, so nothing is invented here. (b) Per-part staging checks, from files present in the repo: r2e = tools/deciding-pm-tests/r2e_b_2067_db.php (+ expected_2067*_db.php); r3 = tools/deciding-pm-tests/r3_2067_db.php and r3b_2067_db.php; r4 = tools/control-board-tests/r4a-f.php and tools/dispatcher-tests/r4.php, r4-page.php (note: no tools/*/r4.php exists outside these two folders); r5 = tools/page-audit/test_audit_plan_2067.py DOES NOT EXIST, so r5's check is a --adds (new test) the owner must name in scope, not an existing test. Done-when (2) five tickets Do to Done and (3) two clean hours are live-only (--live-only); (1), (4), (5) are checkable on staging with the tests above. Suggest a change to #2067's Done when: the owner records these per-item stage marks as one recorded change; the PM proceeds on the restored text meanwhile.",
-    "role": "PM task call"
-   },
-   "n": 17541,
-   "at": "2026-12-17T18:17:24Z"
-  },
-  {
    "session": "PM task call (2067-261217181549)",
    "id": 2067,
    "record": {
@@ -13918,7 +13852,18 @@
    },
    "n": 18839,
    "at": "2026-12-18T00:16:59Z"
+  },
+  {
+   "session": "PM task call (2067-261218000804)",
+   "id": 2067,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read/ and running tests",
+    "role": "PM task call"
+   },
+   "n": 18840,
+   "at": "2026-12-18T00:17:25Z"
   }
  ],
- "last_n": 18839
+ "last_n": 18840
 }
