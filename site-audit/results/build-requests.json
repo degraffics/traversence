@@ -1,10 +1,10 @@
 {
- "at": "2026-12-18T13:15:42.454Z",
+ "at": "2026-12-18T13:17:18.888Z",
  "ready_to_run": [
   {
    "id": 2182,
    "what": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": 2,
    "offered_utc": "",
    "at_utc": "2026-12-18T03:26:01Z"
@@ -3785,8 +3785,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test in tools/piece3-tests/ covers a section missing from the live manifest read as new, and a real drop still fails.",
-   "session": "PM task call (280-261217224535)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 13:15 UTC: PM task call (280-261217224535) was silent on it.",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: no page changes. #280's Done when changes only the Piece 3 before-and-after comparison rule and its test in tools/piece3-tests/; /admin/config/identity is only the example read as new (already answered by the Project Manager on #5569, #14123, #14520). Nothing to draw; the Project Manager de…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
     "Help request: task call 280-261217053002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -4666,8 +4666,8 @@
    "tier": 2,
    "build_brief": "Replace the Play CDN with one built stylesheet (decisions/0135, 0098; prior plan research/ai-results/job19-decided-not-live/dnl-stylesheet-tailwind.md). New app/ui/site-css.php: tv_site_css_tag() prints one render-blocking <link> to /css/site.css with a content-hash ?v=, plus fixed font and width hints against layout shift. New website/css/site.css: built output (tailwindcss CLI v3 over the site's files, pinned like the CDN; the build config/script are tools files the apply session adds). app/ui/page-shell.php: drop the cdn script and inline tailwind.config (keep type tokens in the build), echo tv_site_css_tag(); add a visible :focus-visible ring and AA-contrast text colours. app/ui/auth-nav.php: remove the $loadTailwind CDN echo, use the tag. app/ui/csp.php and app/lib/StagingGate.php: remove cdn.tailwindcss.com from script-src. website/index.php, website/directory/classic.php, website/user/dashboard.php, website/listing/confirm-referral.php: swap the CDN script for the tag. app/lib/service-defs.php and app/lib/OutsideServices.php: retire the tailwind outside-service row. Test (added by apply session): tools/css-tests/stylesheet-test.php checks no cdn.tailwindcss.com in the site, every literal utility class is in the built CSS, tag has hash, contrast of core tokens >=4.5:1, focus ring present; a 1280/390 browser check on shared layout, directory, hub, login, /trip/ reads layout shift against the Thresholds setting (Tier 4 on #618). Follow-ups: app/lib/Preflight.php tailwind reach check (line 1156) removed in a later release (file cap); layout-shift Thresholds value decided on #618.",
    "done_when": "No page loads cdn.tailwindcss.com and one built stylesheet serves the site; contrast and focus pass on the core pages at 1280 and 390; layout shift on the shared layout, directory, hub, login and /trip/ is under a Thresholds setting (suggested for Tier 4 on #618).",
-   "session": "PM task call (701-261218011541)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 18, 13:15 UTC: PM task call (701-261218011541) was silent on it.",
    "help": [
     "Help request: task call 701-261218005705 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -4683,7 +4683,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10612,12 +10612,12 @@
    "was": "task",
    "why": "ADR check: already set. Blueprint Step 3 order (expedited first) and Step 4 (the PM plans every do ticket); #2616 already added named and expedited candidates to do_groups. So this repairs a set rule. The run writes no reason on the tickets, so the cause is unseen: do-groups' skipped map goes only to dg.txt in the run. Done when: a named test where do-groups with --tickets naming an unplanned expe",
    "source": "CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 03:26 UTC · Create new ticket, draft #31",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #2182: pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket\nWhy: ADR check: already set. Blueprint Step 3 order (expedited first) and Step 4 (the PM plans every do ticket); #2616 already added named and expedited candidates to do_groups. So this repairs a set rule. The run writes no reason on the tickets, so the cause is unseen: do-groups' skipped map goes only to dg.txt in the run. Done when: a named test where do-groups with --tickets naming an unplanned expe (source: CEO (session_01CXLi5mM77PWuhiT35XmXdo), in Create new ticket, 2026-12-18 03:26 UTC · Create new ticket, draft #31)\nGoal: Live harm: expedited tickets on Jason's direction are never planned or delivered, even when named\nIn scope: In scope:\npm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Money, billing, refunds above the threshold, contracts beyond what this names: its own ticket, with its review (0180 §4).\nDone when: pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket: its check passes on live and stays passing.\nDecisions: 0116 The catalog in the business portal (step 2, first tool)",
    "done_when": "pm-run with tickets= naming expedited tickets plans or delivers them, or records why not on each ticket: its check passes on live and stays passing.",
    "session": "",
    "returned": "",
@@ -10630,6 +10630,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Waiting on its release",
@@ -11254,7 +11256,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 11:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11731,6 +11733,30 @@
    "count": 265,
    "last_day": [
     {
+     "record": 37899,
+     "ticket": 280,
+     "kind": "incident",
+     "words": "R6: PM task call (280-261217224535) · task #280 · 2026-12-18 13:15 UTC · claim held with no sign of work since Dec 18, …"
+    },
+    {
+     "record": 37898,
+     "ticket": 280,
+     "kind": "incident",
+     "words": "0182: ticket #280 · task #280 · 2026-12-18 13:15 UTC · No activity for 11.3 hours at Confirmation (Priority 2: its stal…"
+    },
+    {
+     "record": 37897,
+     "ticket": 701,
+     "kind": "incident",
+     "words": "R6: PM task call (701-261218011541) · task #701 · 2026-12-18 13:15 UTC · claim held with no sign of work since Dec 18, …"
+    },
+    {
+     "record": 37896,
+     "ticket": 701,
+     "kind": "incident",
+     "words": "0182: ticket #701 · task #701 · 2026-12-18 13:15 UTC · At Confirmation with no release named and no \"Landed on main\" re…"
+    },
+    {
      "record": 37893,
      "ticket": 707,
      "kind": "incident",
@@ -11825,30 +11851,6 @@
      "ticket": 1321,
      "kind": "incident",
      "words": "0182: ticket #1321 · task #1321 · 2026-12-18 11:45 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 37245,
-     "ticket": 747,
-     "kind": "incident",
-     "words": "R6: PM task call (747-261217234521) · task #747 · 2026-12-18 11:45 UTC · claim held with no sign of work since Dec 17, …"
-    },
-    {
-     "record": 37243,
-     "ticket": 2102,
-     "kind": "incident",
-     "words": "R6: PM task call (2102-261217234513) · task #2102 · 2026-12-18 11:45 UTC · claim held with no sign of work since Dec 17…"
-    },
-    {
-     "record": 37062,
-     "ticket": 741,
-     "kind": "outcome",
-     "words": "Task call 741-261218104324: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 37041,
-     "ticket": 848,
-     "kind": "incident",
-     "words": "0182: ticket #848 · task #848 · 2026-12-18 10:57 UTC · At Planning with its release alarms-841.zip already named: it be…"
     }
    ]
   },
