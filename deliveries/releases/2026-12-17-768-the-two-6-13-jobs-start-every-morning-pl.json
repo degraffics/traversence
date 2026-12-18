@@ -1,0 +1,44 @@
+{
+    "id": 768,
+    "title": "The two 6:13 jobs start every morning: Plans and renewals and Earned storage run from the one scheduler",
+    "why": "billing_tick had no class and no AUTO line (only a hand-made cron line ran it) and earned_storage_tick was Heavy (1-5 am only), so neither started at 6:13 on live. Both are Routine jobs now, due when their 6:13 has passed and they have not run that day (a missed start is made up); billing_tick is in AUTO and never on staging.",
+    "proposals": "",
+    "zip": "b57-6-13-jobs.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha": "21d0e087dc4836eb31abe36886443282168d64eb1b316795113154f423cd0012",
+            "size": 45200,
+            "live_was": "42859d32a23cc914b31ff5d62bc38cba3103543c847f5c13f1f11db77bcff6c6"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "55d825fb3bf1c3375ef957356994dbe48ae61cc4b32806f75c97c8cc8467270c",
+            "size": 65596,
+            "live_was": "d44eee34f867bc49147cffb2ff7cb208c1894f5177de6e0de84cbe72dd4ae0fb"
+        },
+        "app/ui/faq/140-how-the-site-works/1010-does-a-plan-renewal-or-earned-storage-get-skipped-if-the-site-is-busy.md": {
+            "sha": "a676f0275187051c124b36d4cc3b89c1f6286ab33fa1a4de9427d35fe07b0be1",
+            "size": 448,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T06:52:38+00:00",
+            "by": 0,
+            "msg": "Uploaded b57-6-13-jobs.zip: 3 files."
+        }
+    ]
+}
