@@ -1,102 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50216046479)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50216046479 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19199,
-   "at": "2026-12-18T03:18:29Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "start",
-    "body": "verify: reading live-read/ for New badge, entered time, sort by newest",
-    "role": "PM task call"
-   },
-   "n": 19200,
-   "at": "2026-12-18T03:18:44Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "result",
-    "body": "unread: the rendered Work queue (New badge, 'Entered' time, Newest sort at 1280/390) is not in live-read/ (donewhen.json lists no pages; verify-control text has no queue rows; verifier.json has no reads). Code is live: release #749 live 2026-12-18T03:07:50Z, byte-checked (ticket.json); mirror has isNew/entered in control-console.php:1972-1975 and the Newest sort/New chip in admin-control.js:752,780.",
-    "role": "PM task call"
-   },
-   "n": 19201,
-   "at": "2026-12-18T03:18:54Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "end",
-    "body": "verify ended unread",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 19202,
-   "at": "2026-12-18T03:18:55Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50216046479, plan 000)",
-   "id": 2040,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50216046479 plans its scope and Done when (with #2040, #2106); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19203,
-   "at": "2026-12-18T03:19:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50216046479, plan 000)",
-   "id": 2106,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50216046479 plans its scope and Done when (with #2040, #2106); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19204,
-   "at": "2026-12-18T03:19:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50216046479)",
-   "id": 737,
-   "stage": "building",
-   "n": 19205,
-   "at": "2026-12-18T03:20:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50216046479)",
-   "id": 737,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50216046479 delivers it now, group \"roster\", P3, team: builder, verifier; with #737. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19206,
-   "at": "2026-12-18T03:20:44Z"
-  },
-  {
-   "session": "PM task call (710-261218030956)",
-   "id": 710,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 710-261218030956: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the Work queue page (Control Board queue section) wasn't in the live read at 1280 or 390, so the badge, the sort and the one-minute timing couldn't be judged; the code is live and byte-checked (release #749). (cost $0.12) (limit five_hour allowed, resets 2026-12-18T08:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50215019527",
-    "role": "PM task call"
-   },
-   "n": 19207,
-   "at": "2026-12-18T03:20:59Z"
-  },
-  {
    "session": "Project Manager (pm-run 50216831960)",
    "id": 2035,
    "record": {
@@ -7354,7 +7258,18 @@
    },
    "n": 19894,
    "at": "2026-12-18T09:17:51Z"
+  },
+  {
+   "session": "PM task call (1381-261218091013)",
+   "id": 1381,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read/ for joblate:sales_tick",
+    "role": "PM task call"
+   },
+   "n": 19895,
+   "at": "2026-12-18T09:21:15Z"
   }
  ],
- "last_n": 19893
+ "last_n": 19895
 }
