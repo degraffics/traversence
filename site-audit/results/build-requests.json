@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:22:10.554Z",
+ "at": "2026-12-18T06:28:06.435Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1692,7 +1692,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -7327,7 +7327,7 @@
    "tier": null,
    "build_brief": "Cause: ClaudeCalls::evaluate (alarm svc:claude:calls, proc svc:anthropic) runs only after a call, and summary()'s streak counts consecutive 'fail' rows with no age limit, so once calls stop (held/paused, or all refused) the alarm can never re-read and stays open though nothing is calling. Refused 27 in a row also means Anthropic's key/credit is refused: a person's fix at the register, not code (follow-up, outside this release).\n1) app/lib/ClaudeCalls.php::summary: count the streak only over fail rows inside the last RATE_HOURS (add the window to the recent query), so an old streak ages out.\n2) app/lib/ClaudeCalls.php::judge: keep bands; when streak is 0 and calls are 0 return 'none' so evaluate clears.\n3) app/lib/ClaudeCalls.php::evaluate: treat 'none' like 'good' (clear the open alarm with a reason 'No failing calls in the window'); it already clears on good.\n4) app/lib/Operations.php::alarms: call ClaudeCalls::evaluate($pdo) once per run (5-minute control_tick and Pulse read) so the alarm is re-judged without a call (R38: event plus watch).\nTested by the apply session adding tools/ test claude-calls-tests/test_alarm_ages_out.py (streak older than 24h and no calls = band none and alarm cleared; 5 fresh fails = poor; one ok after fails = good). No FAQ change (internal).",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
+   "session": "PM task call (1061-261218062314)",
    "returned": "",
    "help": [
     "Help request: task call 1061-261211144006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7345,43 +7345,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Waiting on its verify",
-   "late": false
-  },
-  {
-   "id": 1070,
-   "at_utc": "2026-12-11T05:45:10Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Unstick task #822: An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help",
-   "what": "Unstick task #822: An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help",
-   "was": "task",
-   "why": "Stalled 12 hours at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead.",
-   "source": "the Project Manager (stall of task #822)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Gap: TaskCall::machinery() types 'held by another release/session' and 'send.py refused ... claim/held', but not zipcheck.py:403's words ('another session's zip, not live yet, has the same files'), so that refusal stays untyped and counts toward MAX_FAILS. Also TaskCall::outcome() records the help question (helpWords) even for typed machinery failures. Release #501's answers on #822 are not in the mirror's TaskCall; not covered. 1) TaskCall.php::machinery: add a match for /another session.s zip, not live yet|has the same files|BLOCK another session/i returning 'apply-send-blocked' (already in MACHINERY, so failures()/kindFailures() skip it once Corrections::tag types it). 2) TaskCall.php::outcome: for $type==='apply-send-blocked', record a decision 'Task call <call>: its files are held by another session's zip, not live yet: the machinery's wait, not counted, no help request; the apply starts once it is live' and return $status before the helpWords question, as the site-unreachable branch does (also keep QueueDispatch::incident's note text apart: 'the machinery's wait'). 3) TaskCall.php::held: unchanged. Test: apply session adds tools/pm-task/ test: machinery() returns apply-send-blocked for zipcheck's BLOCK line; an outcome with it adds no failures() count and no help question at 2 such calls. Follow-up: making zipcheck/send.py wording an exported constant shared with the PHP is left out.",
-   "done_when": "A task call whose send.py is refused only by the zipcheck 'another session's zip, not live yet, has the same files' block is recorded as a wait, not an incident: it adds no failure toward the 2-failure escalation and opens no help request (unit test in tools/; or release #501's answers on #822 cited if it already covers this)",
-   "session": "PM task call (1070-261218062045)",
-   "returned": "",
-   "help": [
-    "Help request: task call 1070-261211155002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "In progress",
    "late": false
   },
   {
@@ -7414,9 +7377,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11671,10 +11634,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17830,
+   "agent": 17836,
    "escalation": 241,
    "substitution": 577,
-   "person": 3185,
+   "person": 3189,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11785,10 +11748,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 662,
+    "agent": 668,
     "escalation": 7,
     "substitution": 23,
-    "person": 492,
+    "person": 496,
     "governance": 4
    }
   ],
@@ -11862,12 +11825,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1103,
+    "person": 1104,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1048,
+    "agent": 1049,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11891,10 +11854,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14759,
+    "agent": 14762,
     "escalation": 167,
     "substitution": 370,
-    "person": 1181,
+    "person": 1183,
     "governance": 106
    },
    {
@@ -11923,7 +11886,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11934,7 +11897,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 121,
+    "person": 122,
     "governance": 10
    },
    {
@@ -11979,7 +11942,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 707,
+    "agent": 708,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12873,13 +12836,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 235,
+    "person": 236,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 26,
+    "agent": 27,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12888,10 +12851,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 388,
+    "agent": 391,
     "escalation": 7,
     "substitution": 10,
-    "person": 155,
+    "person": 157,
     "governance": 1
    },
    {
@@ -12923,11 +12886,20 @@
    },
    {
     "day": "2026-12-18",
+    "role": "Ticket guard",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
     "role": "Unrouted",
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 9,
+    "person": 10,
     "governance": 0
    },
    {
@@ -12951,7 +12923,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 115,
+    "agent": 116,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13147,12 +13119,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 157,
+  "planning": 156,
   "briefs_being_completed": 7,
-  "building": 6,
+  "building": 7,
   "implementation": 0,
-  "confirmation": 83,
+  "confirmation": 82,
   "stuck": 45,
-  "done": 968
+  "done": 969
  }
 }
