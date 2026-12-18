@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The package check at the door (the support queue, step 3, 2026-12-18): each refusal states its reason, a clean package passes, and send.py
-runs the door before it claims or sends anything. Run: python3 tools/page-audit/test_package_gate.py"""
+runs the door before it claims or sends anything. Run: python3 tools/support-step3-tests/test_package_gate.py"""
 import json, os, subprocess, sys, tempfile, unittest, zipfile
 from datetime import datetime, timezone
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
 sys.path.insert(0, HERE)
 import package_gate as pg  # noqa: E402
 
