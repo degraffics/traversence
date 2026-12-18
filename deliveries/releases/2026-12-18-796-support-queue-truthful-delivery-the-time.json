@@ -1,0 +1,69 @@
+{
+    "id": 796,
+    "title": "Support queue: truthful delivery, the time-allowed clock, and the live proof ticket",
+    "why": "Support queue step 5, r5 (decisions/0184 §2, §5; integration map handoffs/2263-r5-map.json). (1) The mail path says what happened: Mailer::send returns 'held: test account' or 'held: staging' when it sends nothing on purpose, Notify records exactly that on the route, and Respond's Go rests on the account-inbox row read back plus the email truly sent or that stated hold; the thread's words say only what is known ('In their Pulse; email accepted by the mail server'). (2) The time-allowed clock, run by code every 5 minutes (Scheduler job support_tick, AUTO, Fast): a status past its time allowed escalates one tier with a thread line, Resolved closes on the third day, Pending · Requester reply is reminded at 2 days and closed at 7, a Scheduled date resumes on its date, Other ticket resumes when its ticket closes, and a held reply email is tried again at 10, 20, 40, 80 and 160 minutes, then it gives up and escalates. (3) The proof: the clock's first live run opens ONE Founder/Request ticket 'Test ticket: new support queue' with open() and moves it by the queue's own actions to Resolved (Diagnostic, two tasks, Mark Done, a reply to the test member's account inbox, Verify by the fixed procedure); nothing else on live.",
+    "proposals": "",
+    "zip": "support-step5-r5.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "fe53db556562ebc0f540e621641f6e696a079705c395c935306cc8da2a9c5c0c",
+            "size": 46501,
+            "live_was": "36c19a4eb596f40765d0b6143891c387cf63ee7fbc26bbcd9e25a5353a34cd8e"
+        },
+        "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md": {
+            "sha": "fa1c27751c9d28249648adaef4ddd3cabfc621a8ef146e5f6b047accc9280df6",
+            "size": 2172,
+            "live_was": "28225fa60e831488c7e775c63e99b749d4b01bc85dfe19c09b15fa01c240a6b9"
+        },
+        "app/scripts/support_tick.php": {
+            "sha": "dae7aadf4bf8cb924da4c1bc14cfdbc26883e1e882a17712f3e07ac41cd0a83c",
+            "size": 1478,
+            "live_was": null
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "f64613ebf4ae65b79a7e46972901f29725b5857c88356bbb973d30e1041bc060",
+            "size": 66621,
+            "live_was": "55d825fb3bf1c3375ef957356994dbe48ae61cc4b32806f75c97c8cc8467270c"
+        },
+        "app/lib/Notify.php": {
+            "sha": "48212052c8e74d140fcf9270ed0aa1ff90e35acf8eb123efd1113960ef3e8446",
+            "size": 66528,
+            "live_was": "6b66b4e7698b8f7f4b87e9fe5e4711cb5b621b74b8ecf220062395dc360021f7"
+        },
+        "app/lib/Dispatcher.php": {
+            "sha": "9f9649c90e3fd0ed86ee70dd067df7ba3ca357d71753d0430210adf134bcbb61",
+            "size": 45226,
+            "live_was": "21d0e087dc4836eb31abe36886443282168d64eb1b316795113154f423cd0012"
+        },
+        "app/lib/Mailer.php": {
+            "sha": "7add4c09e903540e85644b628b5fb2b104c263b993d8af8506c85b4bcd89bf52",
+            "size": 23717,
+            "live_was": "77eb6f58a9be7e7cd1c19de04e9138452a6a01b21dff3d9b680ba4cc62e6afeb"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "e219f8bab3b5e94b334ac64681031eea04df85c87c53460138971901b5e3fc53",
+            "size": 88541,
+            "live_was": "94acfdb54a5bb71943f1a0d5bf660ea24c965de29d6774a342d0d006646449b7"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T18:03:50+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5.zip: 8 files."
+        }
+    ]
+}
