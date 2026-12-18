@@ -1,0 +1,32 @@
+{
+ "title": "Support queue: a close by ruling says so, and the proof ticket's false label is corrected",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "why": "Support step 5, r5g (#2263; the Senior CEO, live run 50369646184): TRV-20261218-00013's thread read 'Status Resolved \u2192 Closed: The requester confirmed: test ticket, proof done' though no requester confirmed (r5d used the 'confirmed' event). New event closed_by_ruling (Resolved \u2192 Closed, reason required) words 'Closed by ruling'; closeProofOnce uses it, and for a ticket already closed adds one 'Correction:' thread line once (the old line stays). Built over r5f's SupportQueue and SupportIntake.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportIntake.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5g.php",
+  "tools/support-step5-tests/r5d.php",
+  "tools/support-step5-tests/r5f.php"
+ ],
+ "evidence": "r5g.php 6/6, r5d 13/13 on the mirror plus r5f plus this zip.",
+ "changes": [
+  {
+   "what": "A ticket closed by ruling reads Closed by ruling; the proof ticket gets a correcting line",
+   "where": "/admin/dashboard/support/2"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "shows": "Support queue",
+   "what": "the Support queue still draws"
+  }
+ ],
+ "done_when_live": "The live-read `support` run reads TRV-20261218-00013's thread: the old status line stays and a new 'Correction:' line says it was closed by ruling, not confirmed by a requester."
+}
