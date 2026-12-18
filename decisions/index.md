@@ -1,6 +1,6 @@
 # Decision register
 
-Decision 0145 §1a. Generated on 2026-12-18 07:16 UTC from `decisions/` and the live mirror (`6070bb0`). Don't edit by hand:
+Decision 0145 §1a. Generated on 2026-12-18 19:01 UTC from `decisions/` and the live mirror (`2bd3e50`). Don't edit by hand:
 edit the decision, and this follows. "Missing files" are files a decision names that the site no longer has: the
 decision may be stale, or the file moved.
 
@@ -184,8 +184,9 @@ decision may be stale, or the file moved.
 | 0176 | [0176: The dispatcher presents and routes every thread](0176-the-dispatcher-presents-and-routes-every-thread.md) | accepted |  | 9 | 2 |  |
 | 0177 | [0177: One order, several destinations: invoices, tax and the deposit](0177-one-order-several-destinations.md) | accepted |  | 1 | 0 |  |
 | 0178 | [0178: Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance](0178-order-money-policy.md) | accepted |  | 14 | 1 |  |
-| 0179 | [0179: Publish authority and escalation: what the team finishes alone, and what comes to Jason](0179-publish-authority-and-escalation.md) | accepted | 0183 | 3 | 0 |  |
+| 0179 | [0179: Publish authority and escalation: what the team finishes alone, and what comes to Jason](0179-publish-authority-and-escalation.md) | accepted | 0183, 0184 | 3 | 0 |  |
 | 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted | 0183, 2026 | 15 | 0 |  |
 | 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted | 0183 | 4 | 0 |  |
 | 0182 | [0182: The system runs the work; the PM is in full command and calls sessions for tasks](0182-the-system-runs-the-work-pm-in-full-command.md) | accepted | 0183 | 4 | 0 |  |
-| 0183 | [0183: The operating model: four code-checked stages, flow on real capacity, guard rails on harm](0183-the-operating-model.md) | accepted | 0183, 2026 |  | 0 |  |
+| 0183 | [0183: The operating model: four code-checked stages, flow on real capacity, guard rails on harm](0183-the-operating-model.md) | accepted | 0183, 0184, 2026 |  | 0 |  |
+| 0184 | [0184: The support queue: a ticket is the request; development is one kind of task](0184-the-support-queue.md) | accepted | 0184 | 4 | 1 |  |
