@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:05:59.457Z",
+ "at": "2026-12-18T06:13:29.978Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -320,14 +320,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T22:32:26Z"
-  },
-  {
-   "id": 1061,
-   "what": "Alarm: Anthropic (Claude) stays down",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-11T04:00:07Z"
   },
   {
    "id": 1070,
@@ -6501,7 +6493,7 @@
    "tier": null,
    "build_brief": "Cause: joblate (ControlAlarms::tick) judges every job late at due+5min, but a routine job (ses_setup_tick) starts on a 15min cron with a 720s budget, so it slips, raises, then clears at next start. 1) ControlAlarms.php::tick: both lateness checks (candidate pass and cron-line pass) use Dispatcher::graceFor(job) instead of the fixed 300s when non-null (routine 900+720, fast 60+50 s; heavy/undispatched keep 300); cron-line wording unchanged; a job never starts earlier. 2) Dispatcher.php: new graceFor(job) (class cycle+budget, null for heavy/undispatched) and deferNote(pdo,job) beside now(); tick() records a budget-deferred job (last_result 'deferred', last_note 'deferred by the routine budget') without touching strikes; ControlAlarms adds that note to the joblate 'means' line. ses_setup_tick.php stays unchanged (still routine, calls AWS/cPanel). Draft question (OLD blocks ending mid-line): every OLD block must be whole lines copied verbatim from the live file, including the long 'means' raise line in ControlAlarms (quote full line, not a prefix). Test: apply session adds tools/ test asserting graceFor values, a routine job 20min past due not raised, one 40min past due raised, and the deferred note. Follow-up: none.",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "PM task call (857-261218060553)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -7256,11 +7248,11 @@
    "owner": "a staff member",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Cause: #525's staging check found no 'Claude this week' on /admin/config/thresholds (phone); the block is in sections.php tv_admin_mod_thresholds and the mirror has it, so find why it didn't render on staging (UsageMeter::report throwing or its table/state missing as the migration was taken off staging; or a POST/early path). Changes: sections.php::tv_admin_mod_thresholds wraps the UsageMeter block in try/catch so the section always shows (a plain 'Not measured yet' with the 38% reading seed and the form on error); UsageMeter.php::report/addReading create their search_index_state row on first use (no migration) and seed the 38% reading at 2026-12-10 23:15 UTC if none; the other five files are resent as built (caps removed in Thresholds/TeamRunner/DraftCheck, stop in TaskCall::start, claude_week in health.php). Build as -2: release.json replaces the withdrawn caps-usage-1014.zip. Test the apply session adds: a tools test that renders tv_admin_mod_thresholds with an empty state and with a failing UsageMeter and asserts 'Claude this week', the calibration and the reading field are present, plus pausedWhy at 75%. Follow-up: none.",
    "done_when": "A fixed build of #525 (new name -2, release.json \"replaces\" the withdrawn zip) is Live and byte-checked, its staging before-and-after check passes, and Thresholds & gates shows 'Claude this week' (measured share, calibration from the 38% reading, a field for the next reading).",
-   "session": "",
+   "session": "PM task call (1047-261218060557)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -7335,9 +7327,9 @@
    "why": "It stays down: open since Dec 11, 03:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Anthropic (Claude) at 99%: $39.95 of $40.00 (99%). What to do: Nothing to do yet: raise the cap if the work needs more, or pause it; it climbs to the next level or clears by itself Its alarm: https://traversence.com/admin/config/control#cb-alarm-3869. Opened by th",
    "source": "The system: an alarm (ops:cap:anthropic)",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "claude-alarm-1061.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Cause: ClaudeCalls::evaluate (alarm svc:claude:calls, proc svc:anthropic) runs only after a call, and summary()'s streak counts consecutive 'fail' rows with no age limit, so once calls stop (held/paused, or all refused) the alarm can never re-read and stays open though nothing is calling. Refused 27 in a row also means Anthropic's key/credit is refused: a person's fix at the register, not code (follow-up, outside this release).\n1) app/lib/ClaudeCalls.php::summary: count the streak only over fail rows inside the last RATE_HOURS (add the window to the recent query), so an old streak ages out.\n2) app/lib/ClaudeCalls.php::judge: keep bands; when streak is 0 and calls are 0 return 'none' so evaluate clears.\n3) app/lib/ClaudeCalls.php::evaluate: treat 'none' like 'good' (clear the open alarm with a reason 'No failing calls in the window'); it already clears on good.\n4) app/lib/Operations.php::alarms: call ClaudeCalls::evaluate($pdo) once per run (5-minute control_tick and Pulse read) so the alarm is re-judged without a call (R38: event plus watch).\nTested by the apply session adding tools/ test claude-calls-tests/test_alarm_ages_out.py (streak older than 24h and no calls = band none and alarm cleared; 5 fresh fails = poor; one ok after fails = good). No FAQ change (internal).",
    "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
@@ -7347,7 +7339,7 @@
     "Help request: task call 1061-261211144006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7356,9 +7348,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11533,8 +11525,20 @@
    }
   ],
   "untyped": {
-   "count": 311,
+   "count": 313,
    "last_day": [
+    {
+     "record": 36088,
+     "ticket": 857,
+     "kind": "outcome",
+     "words": "Task call 857-261218060553: failed · not yet observable: waits on a full day after release #763 went Live at 2026-12-18…"
+    },
+    {
+     "record": 36081,
+     "ticket": 2028,
+     "kind": "outcome",
+     "words": "Task call 2028-261218060558: failed · not yet observable: waits on 24 hours of no re-raise after release #763 went Live…"
+    },
     {
      "record": 36051,
      "ticket": 2071,
@@ -11642,18 +11646,6 @@
      "ticket": 22,
      "kind": "outcome",
      "words": "Task call 22-261218034520: failed · thread and four stages are live, but role queues (#146) and the Dec 15 cutover aren…"
-    },
-    {
-     "record": 35493,
-     "ticket": 710,
-     "kind": "outcome",
-     "words": "Task call 710-261218030956: failed · the machinery: the live site could not be read for what this ticket's Done when na…"
-    },
-    {
-     "record": 35360,
-     "ticket": 744,
-     "kind": "incident",
-     "words": "0182: PM task call (744-261218022229) · task #744 · 2026-12-18 02:34 UTC · its check failed or it gave no verdict: the …"
     }
    ]
   },
@@ -11685,10 +11677,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17800,
+   "agent": 17820,
    "escalation": 241,
    "substitution": 577,
-   "person": 3169,
+   "person": 3177,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11799,10 +11791,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 632,
+    "agent": 652,
     "escalation": 7,
     "substitution": 23,
-    "person": 476,
+    "person": 484,
     "governance": 4
    }
   ],
@@ -11876,12 +11868,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1095,
+    "person": 1099,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1045,
+    "agent": 1048,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11905,10 +11897,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14740,
+    "agent": 14754,
     "escalation": 167,
     "substitution": 370,
-    "person": 1178,
+    "person": 1181,
     "governance": 106
    },
    {
@@ -11948,7 +11940,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 118,
+    "person": 119,
     "governance": 10
    },
    {
@@ -11993,7 +11985,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 700,
+    "agent": 703,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12887,13 +12879,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 227,
+    "person": 231,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 23,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12902,10 +12894,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 369,
+    "agent": 383,
     "escalation": 7,
     "substitution": 10,
-    "person": 152,
+    "person": 155,
     "governance": 1
    },
    {
@@ -12941,7 +12933,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 7,
     "governance": 0
    },
    {
@@ -12965,7 +12957,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 108,
+    "agent": 111,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13161,10 +13153,10 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 159,
+  "planning": 158,
   "briefs_being_completed": 7,
   "building": 6,
-  "implementation": 1,
+  "implementation": 2,
   "confirmation": 80,
   "stuck": 45,
   "done": 970
