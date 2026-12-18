@@ -141,6 +141,14 @@
    "event": "task_done",
    "evidence": "Read decisions/0184 \u00a71 Request playbook (line 41: TRV-20261218-00002 is the Direct upload ticket) and \u00a76 with its 2026-12-18 note (direct upload is the Release step's fallback, ticket number comes with it, package or manual upload through send.py's refusals, each use opens a linked fix ticket). Task 4 (move n7) fixed Request, config/directupload, tier 3. Origin Work #2261 (queue moves 20411-20413; release #788 live). Latest ask: handoffs/support-step5-r5e-handoff.md line 12, Jason: make the font size a little smaller at 390 and 1280 (console CSS in app/admin/support-ticket-console.php and support-console.php, not in this repo, not checked). Understood: a small visual release, brand scale kept, render 1280 and 390 as evidence.",
    "session": "st-38-261218213505"
+  },
+  {
+   "n": 19,
+   "task": 41,
+   "ticket": 7,
+   "event": "task_done",
+   "evidence": "Diagnosed from the repo (handoffs/2263-r4b-map.json gaps, handoffs/2263-r5-map.json gap 'Inbound mail and a bounce after SMTP accept', decisions/0184 \u00a75 line 114; the support_moves entry for task 9 types this ticket Request, Tier 4, territory 5 Privacy and identity). Asked: (1) a support@ reader (cPanel, R35) files each incoming message on its ticket's thread, keyed by ticket number in subject and reply-to ('support:<ticket_no>' token), calling SupportQueue::inbound; (2) a ticket in Pending \u00b7 Requester reply returns by itself to where it was, with an inbound thread line (map test row: 'goes back to where it was and the thread has an inbound line'); gap 2: a bounce after SMTP accept (Notify 'system' engine writes 'sent', only SesMail reads bounces) must show 'Not delivered.', go Escalated, tier +1, either by sending support.reply by the 'ses' engine or reading Bluehost bounce mail into comms_route. Existing parts to extend: SesInbound.php, MailImap.php, Mailboxes.php, CPanelMail, SupportQueue::inbound and the staff act 'inbound' in website/api/support.php (names from the map; app/ code is not in this repo, so not re-read). Open: which bounce route (ses vs reading bounce mail) is a 0184 \u00a75 change, a Suggest-a-change for its tier; test and staging accounts are held by Mailer (not real mail). Not checked: live app/ code.",
+   "session": "st-41-261218213510"
   }
  ]
 }
