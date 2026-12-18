@@ -1,83 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50199727015)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50199727015 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50199727015",
-    "role": ""
-   },
-   "n": 18947,
-   "at": "2026-12-18T01:20:55Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2160,
-   "expedite": "Jason, 2026-12-18 ~00:57 UTC in the CEO session: '0 done is driving me crazy!'; with his 2026-12-17 ~12:20 direction on #2035 that no ticket sits unattended. Expedited by the CEO within its authority (senior CEO, 01:21 UTC): the verify bottleneck keeps hi",
-   "n": 18948,
-   "at": "2026-12-18T01:21:52Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2161,
-   "expedite": "Jason, 2026-12-18 ~00:57 UTC in the CEO session: '0 done is driving me crazy!'; with his 2026-12-17 ~12:20 direction on #2035 that no ticket sits unattended. Expedited by the CEO within its authority (senior CEO, 01:21 UTC): the verify bottleneck keeps hi",
-   "n": 18949,
-   "at": "2026-12-18T01:21:54Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "A ticket at Confirmation whose verify was lost (usage stop, cancelled run) gets its verify dispatched again on the next event",
-    "why": "#2090 has had an independent 'Verify: pass' since 22:31 UTC (move 18521), but the PM verify 2090-261217211334 was usage-stopped at 21:23 and never re-dispatched. The Report at 00:56 shows 0 verified Done since midnight, with 68 at Confirmation and 62 past expected time.",
-    "source": "CEO session_01CXLi5mM77PWuhiT35XmXdo; the Report at 00:56 UTC; #2090 move 18914",
-    "goal": "Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running",
-    "goal_words": "Live harm: no ticket reaches Done while evidence-complete tickets wait at Confirmation with no verify running",
-    "level": "critical",
-    "type": "issue",
-    "words": "ADR check: already set. claude-docs/ticket-blueprint.md Step 12 lists 'a lost call' and 'a ticket past its expected time' as escalation starts, and Step 3/11 make the PM own Confirm; r6b (release #720) re-takes dispatches. So this implements a set rule. Different cause from #2160 (that one is verify-unread loops and repeat answers; this is a verify lost to a usage stop and never re-dispatched), so it's its own ticket. Evidence: #2090 moves 18414 (usage-stopped), 18521 (independent pass), 18914 (CEO's ask). Done when: a usage-stopped or cancelled verify is re-dispatched on the next capacity event, shown on #2090 reaching a PM verdict, plus a named test; and a count of Confirmation tickets with complete evidence but no running verify, which reads 0.",
-    "refs": []
-   },
-   "n": 18950,
-   "at": "2026-12-18T01:21:56Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50200384777)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50200384777 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 18951,
-   "at": "2026-12-18T01:22:02Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2090,
-   "record": {
-    "kind": "incident",
-    "body": "R20 (words kept true): Done is reported only once code has set Done. Who: the CEO session_01CXLi5mM77PWuhiT35XmXdo. Evidence: at 00:20 UTC its check-in to the senior CEO called #2090 Done, from its absence in an export, while the ticket was at Confirmation; it reached Jason. Action: corrected to the senior CEO at 01:21. From now on the CEO checks the ticket's state before saying Done.",
-    "role": "CEO",
-    "etype": "session-rule",
-    "eby": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)"
-   },
-   "n": 18952,
-   "at": "2026-12-18T01:22:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50200384777)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50200384777: 1 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
-    "role": ""
-   },
-   "n": 18953,
-   "at": "2026-12-18T01:22:13Z"
-  },
-  {
    "session": "Project Manager (pm-run 50200384777)",
    "id": 2035,
    "record": {
@@ -7558,7 +7481,14 @@
    },
    "n": 19655,
    "at": "2026-12-18T07:20:49Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50246999901)",
+   "id": 1053,
+   "stage": "building",
+   "n": 19656,
+   "at": "2026-12-18T07:22:43Z"
   }
  ],
- "last_n": 19648
+ "last_n": 19656
 }
