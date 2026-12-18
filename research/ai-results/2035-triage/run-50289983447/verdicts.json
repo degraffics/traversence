@@ -1,0 +1,50 @@
+{
+ "tickets": [
+  {
+   "id": 2245,
+   "verdict": "close",
+   "why": "Alarm for guide_ondemand_tick running late; its cause is already ticketed in #1220 (job runs past its time limit). A guard's trip is a state on its ticket, not a new ticket (Jason, 2026-12-16)."
+  },
+  {
+   "id": 195,
+   "verdict": "do",
+   "why": "Waits on its staged sub-tickets (umbrella, watched condition, #195 history 2026-12-17); still wanted: decisions/0166 §2-3 and 0181 §1 item 5 (Money gate). Re-timed: waits on the Bookkeeper stage tickets' release, 2026-12-31.",
+   "group": "bookkeeper",
+   "priority": "P2",
+   "scope": "ok",
+   "done_when": "missing: umbrella clauses ('standard approved', 'every stage has tickets') name no page, test or live-read a verifier can read",
+   "team": [
+    "builder",
+    "verifier",
+    "tier4"
+   ],
+   "tier4_exec": "CFO"
+  },
+  {
+   "id": 2244,
+   "verdict": "do",
+   "why": "Real process gap: a skip reason names no question, and queue.py pm <id> reopen covers only Done tickets (#2110 needed a hand move). Not set in decisions; related #2199.",
+   "group": "queue-tooling",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: name the tests, e.g. 'queue-reopen-test passes' and the queue-moves export showing the question's text",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  },
+  {
+   "id": 2246,
+   "verdict": "do",
+   "why": "Real defect: /api/crawl/refresh counted 3 for 2 received, flapping 3 times a day; the endpoint's counting needs a fix (the alarm's own text). Keeps listings current (decisions/0163).",
+   "group": "crawler-counting",
+   "priority": "P3",
+   "scope": "ok",
+   "done_when": "missing: 'Its alarm clears' is unreadable; name a committed test (e.g. 'crawl-refresh-count-test passes': counted equals received)",
+   "team": [
+    "builder",
+    "verifier"
+   ]
+  }
+ ]
+}
