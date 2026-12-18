@@ -1,0 +1,59 @@
+{
+    "id": 809,
+    "title": "Support queue: the status follows the work (playbook steps pulled on each status, derived on every task, release and Verify event)",
+    "why": "Support step 5, r5t (#2263; the Senior CEO's approved plan, moves 20516/20517). Cause: SupportIntake::tasksFor loaded only the Diagnosing steps, nothing loaded Evaluating, Resolving or Verifying, and SupportQueue had no activity-derived move (only the clock's time_exceeded and a person's higher_tier_acted), so tickets stalled after intake and every move needed a person. Now: on entering a working status the category's playbook steps are pulled onto the ticket (once, by dependency order; a step with a condition only when a person adds it from the new ⋯ Add a task); SupportQueue::derive moves the ticket through the one engine on every task start/done, delivered reply, release Live and Verify Go/No-go (a first task picks up Incoming; every task done moves Diagnosing, Evaluating, Resolving on; Verify Go with all verify tasks done is verify_pass; a No-go is verify_fail); Escalated lasts only while its named question is open (escalate and the clock name who is asked; an answer or no open question ends it); the clock's time allowed counts the last activity. The nine categories' playbooks (PR #2762) ship as app/data/support-queue-playbooks.json. The Diagnostic (ADR and duplicate check) is run by code, and only 'Confirm category and area' is settled by the category check (before, every diagnose task got that evidence).",
+    "proposals": "",
+    "zip": "support-step5-r5t.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "de835dbad9b576d276491ca4ad099e865f84d16cea002205c78dca366551b0c1",
+            "size": 47246,
+            "live_was": "e2f6643cdb6860065e73759157bc300edba595b4ec8ecbf5b4fe9c22945a8815"
+        },
+        "app/scripts/support_tick.php": {
+            "sha": "fd6dea937c2f32f0ee820a32fc25d18d01ed45fa37add0947578d52f1e94bf82",
+            "size": 3672,
+            "live_was": "19123080e21ab2abf22cb9be09fe73263c3aaba7cb0ffb72377fb350fa9bfd1d"
+        },
+        "app/data/support-queue-playbooks.json": {
+            "sha": "c2eae03a53ff518b76ead873160d6bf5cc15656ccd0e6194360d6b4370d4673a",
+            "size": 203632,
+            "live_was": "47f58a1a6aaf23e36dabe7c6ac75c697eb30158fe95e1f88d6bd469b3451e50f"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "5a45cf6ad0de24457ba4c9da8dc14b29d55803f640db7766713600d79b6bafb4",
+            "size": 19176,
+            "live_was": "74f26a408bcaea0b5e7c973985c7994b175cd5dbf1d14257cbfd72865e10f87b"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "52baee852cdce002f170d781f9b0cfb891bc8afc63218074fe7779b3c76279f2",
+            "size": 18830,
+            "live_was": "1012fe304c41decfb5635baa5999f1dc619ee305d4e87483bd830539150d9d35"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "5f35d4e722b60baf49c5d8273eb97a4cc5174511e4bc1ff5445f5e0e012c0722",
+            "size": 99269,
+            "live_was": "a74793b9b9c6a6bd221f48e83d5dbda2cfda4c2551ee432f3c0c325d93386772"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T20:57:49+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5t.zip: 6 files."
+        }
+    ]
+}
