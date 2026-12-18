@@ -80,6 +80,10 @@ Build's tests and Release's smoke check. Only pages a release changes can block 
 An environment failure is "couldn't check", never "failed"; an alert from it escalates the ticket it affects and never opens
 a new one.
 
+**Note, 2026-12-18 (Jason, ~17:25 UTC; the table above is kept):** "planning, design, and build must understand all aspects of what is to be deployed. So no gate ever loaded the page signed in on live is not acceptable. The scope of work must understand how it integrates into the system and data & structures. What tools exist and can be reapplied vs what needs new tools and functions." The case was the blank Support page, releases #789 to #791, fixed in #792. Planning, Design and Build must understand all of what is deployed, so:
+- **Planning's Go requires an integration map: the path end to end (for an admin page: manifests, router, section render, endpoint, library, tables); the data and structures it reads and writes, and where they live on live versus in the repo (for example, migrations run at release and aren't kept on live); the existing tools and functions it reuses, cited; the new tools and functions it needs, each built before Design; and, for each Done-when, the tool and account that will run it on live.** A Done-when with no tool to run it is a No-go at Planning.
+- **Design and Build each confirm the integration map before they pass their gates.** A mismatch with the map is a No-go there, back to Planning.
+
 ### 4. Claims as a task
 
 Approving the plan creates a **Claim files** task listing each part (code by function, `faq.md` by section, a page by section;

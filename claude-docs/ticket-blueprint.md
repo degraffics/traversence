@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 44), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 47), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
 
 # A ticket, start to finish
 
@@ -69,17 +69,17 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 
 - **Does:** runs the decision tree; cites the decisions it rests on; settles governance (lane, tier, high-risk territory, the Prior Ruling Check); obtains any ruling, including Tier V; sets the scope and the files touched; writes each Done-when item as a defined check.
 - **Claims:** on approval, the parts it will change (by function or section) are **reserved** through a Claim files task.
-- **Gate:** every decision settled and cited, and no open governance question. Nothing enters Design with a ruling pending.
+- **Gate:** every decision settled and cited, and no open governance question. Nothing enters Design with a ruling pending. Go also requires an integration map: the path end to end (for an admin page: manifests, router, section render, endpoint, library, tables); the data and structures it reads and writes, and where they live on live versus in the repo (for example, migrations run at release and aren't kept on live); the existing tools and functions it reuses, cited; the new tools and functions it needs, each built before Design; and, for each Done-when, the tool and account that will run it on live. A Done-when with no tool to run it is a No-go at Planning (Jason, 2026-12-18 ~17:25 UTC).
 
 ## B. Design
 
 - **Does:** the mockup at 1280 and 390, every state (empty, error, recovery), wording, brand, simplicity, what each account type sees, and privacy and held names on every surface.
-- **Gate:** design approved, plus the Tier IV sign-off if a high-risk territory is touched.
+- **Gate:** design approved, plus the Tier IV sign-off if a high-risk territory is touched. Design confirms the integration map before it passes.
 
 ## C. Build
 
 - **Does:** claims become **locked**. The builder works from the newest live copy, renders the changed pages at 1280 and 390 against the approved mockup, runs the named tests and access tests, checks migrations run twice safely, and attaches the evidence.
-- **Gate:** every test passes, and the evidence is in the package.
+- **Gate:** every test passes, and the evidence is in the package. Build confirms the integration map before it passes.
 
 ## D. Package
 
