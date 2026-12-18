@@ -1,0 +1,35 @@
+{
+ "title": "Support queue: the proof ticket's code removed (the ticket stays)",
+ "ticket": "2263",
+ "more": "the Work queue's cutover",
+ "why": "Support queue step 5, r5d (#2263; the Senior CEO, ~18:45 UTC: r5b Go on live, TRV-20261218-00013 'Test ticket: new support queue' Resolved with a delivered reply, live-read run 50363659877). R11: one-off self-running code is removed once it has run. SupportQueue::proof(), PROOF_SUBJECT and the call and output line in app/scripts/support_tick.php are deleted; the ticket stays. The import and the clock are untouched.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/scripts/support_tick.php"
+ ],
+ "tests": [
+  "tools/support-step5-tests/r5d.php",
+  "tools/support-step5-tests/r5c.php",
+  "tools/support-step5-tests/r5.php",
+  "tools/support-step5-tests/r4b.php",
+  "tools/support-step5-tests/r4a.php"
+ ],
+ "evidence": "r5d.php 6/6 (no proof(), no PROOF_SUBJECT, no call or output line; import and tick still run, each recorded on failure; php -l clean); r5 45, r5c 9, r4a 33, r4b 39 still pass on a tree of the live mirror (Sync 18:46 UTC) plus this zip. The old proof test r5b.php is removed with the code.",
+ "changes": [
+  {
+   "what": "The one-time proof ticket's code is removed; nothing visible changes",
+   "where": "/admin/dashboard/support"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "shows": "Support queue",
+   "what": "the Support queue still draws"
+  }
+ ],
+ "done_when_live": "The live-read `support` run reads /admin/dashboard/support?sq_st=all signed in at 1280 and 390: still 13 tickets (the 12 imports and the Resolved proof), none new.",
+ "map": "handoffs/2263-r5d-map.json"
+}
