@@ -293,3 +293,26 @@ Jason, 2026-12-17 ~17:4x UTC (relayed by the senior CEO): "yes, send it with tha
 - **D. The rule/FAQ mismatches,** and a code check for each step that holds a ticket when the step is skipped.
 
 The trial is scored through Dec 23 on three measures: first-time-right at 70% or better, Jason's requests live within their expected time, and the open queue falling.
+
+## Note, 2026-12-18: converted to the support queue (Jason; decisions/0184)
+
+Jason, 2026-12-18: a **support queue** replaces the development Work queue as the place every request is taken in and
+managed ([0184](0184-the-support-queue.md); `claude-docs/support-queue-design.md`). This note converts this decision in
+place; no text above is deleted (R3).
+
+**Kept unchanged:** §1 (principles), the tiers (0180), §4 capacity and Delayed (§4.5), §5 guard rails, §6 claims (extended by
+0184 §4: parts reserved at plan approval, locked at Build start, controlled from a "Claim files" task), §7 escalation, §8
+learning, §9 measures, §12 to §14.
+
+**Converted:**
+
+| Here | Now |
+|---|---|
+| "Work queue", "ticket" as a development item | A support-queue ticket; development is one kind of resolution task (0184 §1) |
+| §2's four stages Plan, Build, Implement, Confirm, moved by code | **[Replaced by 0184 §3 (2026-12-18)]** Planning, Design, Build, Package, Release, Verifying; each a go/no-go with evidence. Only code moves a status (0184 §2) |
+| §2's BEFORE check on staging and AFTER audit on live | **[Replaced by 0184 §3]** the staging look is retired; checks move to Design, Build, Release's smoke check and Verifying |
+| Stage (Plan..Done) and condition (Moving, Delayed, Escalated) as fields (note of 2026-12-12, item 1) | **[Replaced by 0184 §2]** one **status** of nine; Delayed kept, mapped to Pending or a capacity wait |
+| Time allowed per stage (note, item 2) | Seeds kept; now per status (0184 §2) |
+| "Done is set by code, only on a pass" | Resolved is set by code, only on a Verifying Go (and a delivered Reply) |
+
+The blueprint (`claude-docs/ticket-blueprint.md`) carries the same conversion and keeps its decision tree.

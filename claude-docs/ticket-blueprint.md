@@ -8,9 +8,26 @@ This is the blueprint every ticket, agent and session must follow, from request 
 
 *Diagram: Only a change that passes on live reaches Done (a ticket's path · the stages and the two loops back to Build)*
 
+> **Converted to the support queue, 2026-12-18 (Jason; decisions/0184, 0183's note).** The decision tree (Step 2), the tiers,
+> intake (Step 1), escalation (Step 12), the audit (Step 13) and the time-allowed seeds are kept. Phases 1–4 (Plan, Build,
+> Implement, Confirm) and "Done" are **replaced** (text kept below, marked) by the stages and statuses here:
+>
+> | Old (below) | Now |
+> |---|---|
+> | Work queue; every request a ticket | Support queue; a ticket is the request, development is one task kind |
+> | Phase 1 Plan (Steps 4–5) | Planning (ADR and governance check, rulings, scope, Done-when as defined checks, files reserved) then Design (mockup at 1280 and 390, approved) |
+> | Phase 2 Build (Steps 6–7) | Build (render against the mockup, tests, evidence), then Package (code check at the door) |
+> | Phase 3 Implement (Steps 8–10), BEFORE check, staging look | Release: environment pre-check, apply, smoke check, publish, sync, byte check; auto-rollback on a failed smoke check. The staging before-and-after look is retired |
+> | Phase 4 Confirm (Step 11), AFTER audit, Done | Verifying: a go/no-go per Done-when item with evidence; Resolved (needs a delivered Reply); then Closed |
+> | Stage plus condition (Moving, Delayed, Escalated) | One status: Incoming, Diagnosing, Evaluating, Resolving, Escalated, Pending · action (Requester reply, Other ticket, Outside service, Scheduled date), Verifying, Resolved, Closed |
+> | Priority | Badge: priority plus tier I–V, e.g. Critical III |
+> | Step 3 "do, merge, close, done, Tier 5" | Diagnosing and Evaluating set the category, area and tasks; the same verdicts apply |
+>
+> Time allowed per status is in 0184 §2; the old table below is its seed. Actions: `claude-docs/support-queue-actions.md`.
+
 ## The rules every step follows
 
-- **The Work queue is the only lane.** Every request becomes a ticket, and every action is recorded on it.
+- **The Work queue is the only lane.** Every request becomes a ticket, and every action is recorded on it. **[Converted 2026-12-18: the support queue; 0184.]**
 - **The tiers and the ADRs are the framework.** Each role checks and handles requests under its own explicit rules. Code does the routine work, agents support it, and the executives and Jason decide.
 - **Every request has an expected response.** Each step names who is asked, what they must return and the time allowed. A missing or invalid answer ends the call, is recorded, and goes back to the PM.
 - **Events, not timers.** Each step starts the moment the step before it passes.
@@ -81,7 +98,7 @@ Every ticket answers these questions in order before any work starts. The answer
 - **The PM decides one verdict:** do, merge, close (with its reason), done (with the release cited) or Tier 5. The lane’s Tier 4 executive spot-checks the closes before they apply. Every close is listed in the digest with an Undo.
 - **Result:** a *do* ticket gets its expected time, by priority, and goes to Step 4.
 
-# Phase 1: Plan (Steps 4–5)
+# Phase 1: Plan (Steps 4–5) **[Replaced 2026-12-18: Planning and Design, 0184 §3]**
 
 ## Step 4. The PM writes the plan
 
@@ -122,7 +139,7 @@ The deciding PM writes every plan itself. The lane’s roles support it, each wi
 
 **Gate (code):** all set, then the terms lock and the ticket moves to Build.
 
-# Phase 2: Build (Steps 6–7)
+# Phase 2: Build (Steps 6–7) **[Replaced: Build and Package, 0184 §3]**
 
 ## Step 6. Build
 
@@ -137,7 +154,7 @@ The release can’t be sent with failing or missing tests. Short capacity means 
 
 This gate allows only in-scope files, requires the named tests committed and passing, and requires the chain test and zip check to pass. A fail goes back to Step 6 in the same call.
 
-# Phase 3: Implement (Steps 8–10)
+# Phase 3: Implement (Steps 8–10) **[Replaced: Release; the staging look is retired, 0184 §3]**
 
 ## Step 8. Staging checks (code)
 
@@ -162,7 +179,7 @@ The release lands on staging within a minute.
 
 The release publishes the moment every check and review passes. The 3-way sync runs, the site byte-checks every file, and the file claims are returned.
 
-# Phase 4: Confirm (Step 11)
+# Phase 4: Confirm (Step 11) **[Replaced: Verifying, 0184 §3]**
 
 ## Step 11. The audit team confirms on live
 
