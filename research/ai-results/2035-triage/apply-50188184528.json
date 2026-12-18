@@ -1,0 +1,22 @@
+{
+ "key": "triage-2035-50188184528",
+ "ticket": 2035,
+ "review_move": 18797,
+ "groups": [],
+ "done": [],
+ "retire": [],
+ "keep": [
+  2157,
+  2158
+ ],
+ "notes": [
+  {
+   "id": 2157,
+   "note": "PM triage (#2035): Do: Live read 50186616565 shows crawler-review.php ~40-44 s vs 5-11 s elsewhere, withdrawing #2110 r3 twice (#732, #735). Real, not done; unblocks releases. Admin staff page only. · group: admin page speed · P3 · scope: ok · Done when: missing: a measured open time (e.g. under 15 s at 1280 and 390 in a live read) rather than 'its check passes' · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50188184528"
+  },
+  {
+   "id": 2158,
+   "note": "PM triage (#2035): Do: A real failing job: the scheduler set notify_release aside after 2 failed starts (#608), so held quiet-hours email may not go out. No duplicate open; cause not recorded elsewhere. Unsure close vs do: do. · group: scheduled job failures · P3 · scope: missing: which process fails to start and the fix point (job in Scheduler::JOBS, R35) · Done when: missing: notify_release runs on live twice in a row without being set aside, and a held email is delivered · team: the builder, the verifier · Undo: queue.py undo-review 2035 triage-2035-50188184528"
+  }
+ ]
+}
