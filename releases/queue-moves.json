@@ -1,197 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2032-261217191505)",
-   "id": 2032,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call: ADR check on #2032 overdue verdict",
-    "role": "PM task call"
-   },
-   "n": 17800,
-   "at": "2026-12-17T19:16:04Z"
-  },
-  {
-   "session": "PM task call (2090-261217191502)",
-   "id": 2090,
-   "record": {
-    "kind": "start",
-    "body": "COO Tier 4 answer call started",
-    "role": "PM task call"
-   },
-   "n": 17801,
-   "at": "2026-12-17T19:16:06Z"
-  },
-  {
-   "session": "PM task call (280-261217191508)",
-   "id": 280,
-   "record": {
-    "kind": "start",
-    "body": "COO answer call start",
-    "role": "PM task call"
-   },
-   "n": 17802,
-   "at": "2026-12-17T19:16:11Z"
-  },
-  {
-   "session": "PM task call (2032-261217191505)",
-   "id": 2032,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set, my answers of 2026-12-17 17:16 (move 17286) and 18:17 (move 17548), no change: do not close, confirm, split or replan #2032. Release #607 (batch-lane-2032) is Live (2026-12-16 16:26 UTC); the Done when was NOT met in the 14:49-17:00 UTC hold (no PM step went by Batch: the PM's plan route is 'agent', decisions/0183 note 8's two-pool rule not applied). It is not stalled but waiting on a named event: the Builder's #2067 r5b release (two-pool rule; started 18:43 UTC, move 17654), then the next real usage hold, when a PM/ADR-check step must go by Batch and apply. Until then the Verifier's overdue verdict is 'waits on that watched condition' (0183 \u00a77), not a lost ticket. The PM re-takes #2032 at Building only after r5b is Live. R5 link already set: Jason's ruling 2026-12-10, #628 move 1990 (3). I do not move the stage (R0). R29 untouched. Not tier 5; no new rule.",
-    "role": "PM task call"
-   },
-   "n": 17803,
-   "at": "2026-12-17T19:16:13Z"
-  },
-  {
-   "session": "PM task call (2032-261217191505)",
-   "id": 2032,
-   "record": {
-    "kind": "files",
-    "body": "none (no files changed)",
-    "role": "PM task call"
-   },
-   "n": 17804,
-   "at": "2026-12-17T19:16:15Z"
-  },
-  {
-   "session": "PM task call (2032-261217191505)",
-   "id": 2032,
-   "record": {
-    "kind": "result",
-    "body": "Answer recorded: waits on #2067 r5b then next hold; no files changed.",
-    "role": "PM task call"
-   },
-   "n": 17805,
-   "at": "2026-12-17T19:16:17Z"
-  },
-  {
-   "session": "PM task call (2032-261217191505)",
-   "id": 2032,
-   "record": {
-    "kind": "end",
-    "body": "COO answer recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 17806,
-   "at": "2026-12-17T19:16:19Z"
-  },
-  {
-   "session": "PM task call (2090-261217191502)",
-   "id": 2090,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set, same as my answer of 18:16 UTC (move 17524): don't replan, split or close; the build is live (release #692/#695/#702, byte-checked; handoffs/2090-report/handoff.md 'How it ended'). It waits on one named event: a live-read.yml run with read=report (.github/workflows/live-read.yml) whose REPORT BEGIN/END text matches the site's Report and the live records read the same minute (Done when 2-4). Nothing since 18:17 UTC moved it, so the Project Manager dispatches that run now and re-takes verify (Confirm) against its artifact, not the lazy page read; if the run fails or is refused, that is recorded as a help request, not retried in a loop (0182 \u00a72.4). Re-taking, routing and the watched condition are Tier 1-2 PM/Tier 4 lane moves (0183 \u00a77); R5 link set by Jason 2026-12-10, #628 move 1990 (3). No new rule or money (R29 n/a). Nothing for Tier 5.",
-    "role": "PM task call"
-   },
-   "n": 17807,
-   "at": "2026-12-17T19:16:22Z"
-  },
-  {
-   "session": "PM task call (2090-261217191502)",
-   "id": 2090,
-   "record": {
-    "kind": "end",
-    "body": "answered: dispatch live-read read=report, then re-take verify",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 17808,
-   "at": "2026-12-17T19:16:24Z"
-  },
-  {
-   "session": "PM task call (280-261217191508)",
-   "id": 280,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: already set and built, so no re-take, split or close. The fix and its test are in main (handoffs/session-jobs/handoff-280-new-section.md: beforeafter.mjs reads exp.new_pages; reach.py new_sections() adds admin sections absent from the live manifest; tools/piece3-tests/new-section.test.mjs, reach_test.py 25/25). Rule: decisions/0179 rule 4 (Piece 3 blocks a real drop) and R3; this keeps drops failing. It waits on one named event (a watched condition): the Confirm run of new-section.test.mjs where playwright is installed (it is not in a task-call sandbox, ERR_MODULE_NOT_FOUND), plus Release #408's page set compared again with /admin/config/identity read as new. Overdue is the PM's to re-run on a runner with playwright; no Founder ruling needed. R5 link: already set, #628 move 1990 (3).",
-    "role": "PM task call"
-   },
-   "n": 17809,
-   "at": "2026-12-17T19:16:28Z"
-  },
-  {
-   "session": "PM task call (280-261217191508)",
-   "id": 280,
-   "record": {
-    "kind": "result",
-    "body": "answer recorded; new-section.test.mjs not runnable here (playwright missing)",
-    "role": "PM task call"
-   },
-   "n": 17810,
-   "at": "2026-12-17T19:16:30Z"
-  },
-  {
-   "session": "PM task call (280-261217191508)",
-   "id": 280,
-   "record": {
-    "kind": "end",
-    "body": "answer recorded; no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.15
-   },
-   "n": 17811,
-   "at": "2026-12-17T19:16:33Z"
-  },
-  {
-   "session": "PM task call (722-261217191510)",
-   "id": 722,
-   "record": {
-    "kind": "start",
-    "body": "COO answer to #32975",
-    "role": "PM task call"
-   },
-   "n": 17812,
-   "at": "2026-12-17T19:16:36Z"
-  },
-  {
-   "session": "PM task call (722-261217191510)",
-   "id": 722,
-   "record": {
-    "kind": "decision",
-    "body": "the COO (the executive the question names) Tier 4 answer: Re-take it with scope unchanged (app/lib/ReleaseKind.php, BeforeAfter.php, Releases.php); no split, rescope or close. Already set: goal is Jason's order of 2026-12-02 (decisions/0179 note 'fix the release bottleneck', order 2, amending rule 2) and the 0179 note of 2026-12-03 (before-and-after is only the narrowed regression check on pages the release changes; access rule and 0066 held names block on every page). R5 link already set: Jason's ruling of 2026-12-10, #628 move 1990 (3). Batch msgbatch_013bcijzQWFZVABsdEea6Ac6 draft (research/ai-results/site-draft-722/draft-722.md) is ready to apply: ReleaseKind::touchesPages, BeforeAfter::begin skips the look when no page is touched, Releases::rule2 publishes on code tests; tier/territory/data-change gates unchanged so money, security, private data, access and 0066 still run. Draft treats every app/lib file as page-rendering except a small set, erring toward looking: acceptable, within Done when. Needs a test per case (tools/release-tests/). Not tier 5: nothing new is decided. It waits on no outside event; the earlier re-take (move 16575) produced no build, so the PM should re-take it now.",
-    "role": "PM task call"
-   },
-   "n": 17813,
-   "at": "2026-12-17T19:16:45Z"
-  },
-  {
-   "session": "PM task call (722-261217191510)",
-   "id": 722,
-   "record": {
-    "kind": "result",
-    "body": "COO answer recorded: re-take, scope unchanged",
-    "role": "PM task call"
-   },
-   "n": 17814,
-   "at": "2026-12-17T19:16:47Z"
-  },
-  {
-   "session": "PM task call (722-261217191510)",
-   "id": 722,
-   "record": {
-    "kind": "end",
-    "body": "answered: re-take",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 17815,
-   "at": "2026-12-17T19:16:49Z"
-  },
-  {
-   "session": "PM task call (2032-261217191505)",
-   "id": 2032,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2032-261217191505: done \u00b7 COO answer recorded on #2032: it waits on #2067 r5b going Live and then the next real usage hold. It is not closed, confirmed or replanned, and no files changed. (cost $0.13) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50135797048",
-    "role": "PM task call"
-   },
-   "n": 17816,
-   "at": "2026-12-17T19:17:06Z"
-  },
-  {
    "session": "PM task call (280-261217191508)",
    "id": 280,
    "record": {
@@ -12186,7 +11995,18 @@
    },
    "n": 18939,
    "at": "2026-12-18T01:16:04Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50199727015)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50199727015 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 18940,
+   "at": "2026-12-18T01:17:12Z"
   }
  ],
- "last_n": 18932
+ "last_n": 18940
 }
