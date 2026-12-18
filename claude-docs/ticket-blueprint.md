@@ -2,9 +2,9 @@
 
 # A ticket, start to finish
 
-Dec 17, 2026 · @Jason (reshaped 2026-12-18)
+Dec 17, 2026 · @Jason
 
-Every request becomes a support-queue ticket and moves through set statuses to Closed. When resolving it means changing the site, that work runs through a separate change process with a gate at every stage. Reshaped 2026-12-18 to the approved support-queue concept (decisions/0184, `claude-docs/support-queue-design.md`).
+Every request becomes a support-queue ticket and moves through set statuses to Closed. When resolving it means changing the site, that work runs through a separate change process with a gate at every stage. Reshaped 2026-12-18 to the approved support-queue concept (decisions/0184, `claude-docs/support-queue-design.md`). The repo copy is `claude-docs/ticket-blueprint.md`.
 
 **Two layers:**
 
@@ -30,7 +30,7 @@ Every request becomes a support-queue ticket and moves through set statuses to C
 
 ## 3. Evaluating
 
-- **What happens:** review the diagnosis and decide the tasks that will resolve it, from the category's playbook. Each task has an owner, a defined action and a Done when written as a check (page, account, width, element, expected value, stage; decisions/0184 §8).
+- **What happens:** review the diagnosis and decide the tasks that will resolve it, from the category's playbook. Each task has an owner, a defined action and a Done when written as a check (page, account, element, expected value).
 - **Applies the decision tree** (Step 2 below, kept), which sets who decides, at what tier, and whether a ruling is needed.
 - **Go:** tasks set (Resolving). **No-go:** a ruling is needed above this tier (Escalated).
 
@@ -115,7 +115,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 
 # Part 4. How we know it works
 
-- **Success comes in three steps.** First it works: a ticket goes from start to finish fast and accurately, without the system breaking. Then it's consistent: every ticket goes the same way. Then it's productive. Each manual task is replaced by an autonomous agent that proves it is reliable and productive (decisions/0184 §8). *[Replaces the 2026-12-18 six-measure list.]*
+- **Success comes in three steps.** First it works: a ticket goes from start to finish fast and accurately, without the system breaking. Then it's consistent: every ticket goes the same way. Then it's productive. Each manual task is replaced by an autonomous agent that proves it is reliable and productive. *[Replaces the 2026-12-18 six-measure list.]*
 - **Until the queue page is built:** tickets are made with the existing tools, one session per task is started from its ticket, and the gates are applied by hand and recorded.
 - **Done-when items** use the fixed form in the design: page, account, width, element, expected value, stage.
 - **The repo is the source of truth:** `claude-docs` and decisions/0184. The Claude Doc is a working view of it.
