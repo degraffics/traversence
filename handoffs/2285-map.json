@@ -1,0 +1,62 @@
+{
+ "ticket": 2285,
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/), 2026-12-18; live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/scheduler"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php:run"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php:keepPace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php:syncLines"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ControlAlarms.php:raise"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/scheduler_call.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:callAll"
+  }
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/Scheduler.php:keepPace",
+  "app/lib/Scheduler.php:presetOf",
+  "app/lib/ControlAlarms.php:raise"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/config/scheduler?panel=1",
+   "account": "executive",
+   "width": 1280,
+   "element": "The one scheduler call",
+   "expected": "Every minute",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/api/data.php?table=dispatch_runs",
+   "account": "executive",
+   "width": 1280,
+   "element": "fast-class rows",
+   "expected": "one row each minute for 10 minutes",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  }
+ ],
+ "note": "job_setup and dispatch_runs are written by Scheduler::ensure()/Dispatcher::ensure() through Database::t(), no literal CREATE TABLE for the check to match; this build adds no table."
+}
