@@ -7658,6 +7658,17 @@
    },
    "n": 19740,
    "at": "2026-12-18T08:07:06Z"
+  },
+  {
+   "session": "Verifier (session_01CXLi5kkDPdyQgvt98yUacB)",
+   "id": 2162,
+   "record": {
+    "kind": "result",
+    "body": "Verified against the live mirror (traverse-3way-sync, sync-app). (1) Byte match: TaskCall.php 276ce1a8\u2026, TeamRunner.php 6e10a3a8\u2026, FAQ 0060 ae2b28b6\u2026 all equal deliveries/wq2162.json: pass. (2) audit-route-2162-test.py run against the mirror's sync-app: 5 of 5 pass. (3) Code path, 2nd unread: TaskCall::onVerifyUnread (l.2492-2501) opens the gap ('Live-read gap (#2067 r6g)') on the 2nd unread of a page: pass. (4) Walk start: FAIL. Right after the gap (l.2502-2504) the only added step is QueueDispatch::record of auditRouteLine(), a text decision 'Audit route (#2162)\u2026'. Nothing starts the account advocate's walk: no TeamRunner call, and TeamRunner only gains auditReader() (l.43, returns STEPS['audit'][0]). The plan (move 19346 brief item 1) says onVerifyUnread starts the walk for the account type the Done when names (Business owner / Staff views / Guest). Not built. (5) Walk pass records 'Live-read gap closed': FAIL. GAP_END is written by no code in the mirror (grep sync-app: only read/compared at l.1299, 2455, 2497), so the gap is lifted only by a person recording it, as before. The test never covers either behaviour (it checks auditReader(), wantsThread, the route-line text, and live-read.mjs strings only). (6) Verify saves the thread: pass. live-read.mjs l.198-208, READ==='verify' && TICKET>0, writes ticket-thread.json/.txt from control_ticket_sessions, GET only. (7) FAQ 0060 shipped: pass. Gap: items 4 and 5 of the plan's brief (the walk start and its closing of the gap) are missing, so the unread page is routed in words only and still waits on a person. Verify: fail",
+    "role": "Verifier"
+   },
+   "n": 19741,
+   "at": "2026-12-18T08:08:12Z"
   }
  ],
  "last_n": 19736
