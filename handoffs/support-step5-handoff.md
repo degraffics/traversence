@@ -37,3 +37,10 @@ Due dates C same day / U 1d / D 3d / R 7d; the number's day is UTC; new tables, 
 - A reviewer's comparison against the wireframe found what my tests did not (no header icons): re-read the wireframe against the built page, header by header, before sending.
 - Name an unchanged default in a test (no arrow in the default order; an arrow only for a chosen sort).
 - Gates: a ticket carrying several releases needs `"more"` in each release.json; `done_when` needs a `{"page","shows"}` check; the R14 zip check wants new tables classed in `staging-tables.php` and new admin pages in `site-audit/pages.md`.
+
+## Fixes to r3 for r3b's zip (the Senior CEO, 2026-12-18 ~16:47 UTC; r3 compared with v3), each with a test
+1. **390 tasks: one line each** (v3): checkbox, name truncated with …, status chip, ▾; timestamp, agent and evidence go inside the ▾ detail (a row that opens in place). Same for the thread at 390 as v3 draws it. Test at 390: each task row is one line (its height under ~48px, no wrapped timestamp/agent/evidence) and the detail holds them.
+2. **Times through `data-tv-time`/TvTime in the viewer's zone, in v3's short form** (`12/17/26 4:05 PM MST`), never a fixed "UTC" string (R27), in Tasks and the Thread at both widths (`SupportQueue` times are UTC in the table; the page renders `<time datetime="…Z" data-tv-time>` whose text is the short form, TvTime fills the zone). Test: no "UTC" text in the tasks/thread cells.
+3. **Subject editing belongs behind ✎ on the Subject bar**, opening in place; remove the Subject input from inside the Request block (r3 `#st-subj`). Save still posts `subject`.
+4. **Thread Agent column on desktop** gets a minimum width so "Support agent" doesn't wrap. Test at 1280.
+The list and header work, the escaping and the wireframe match were confirmed right.
