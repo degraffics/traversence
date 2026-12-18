@@ -8985,6 +8985,14 @@
    "build_brief": "The behaviour already shipped off-process: r6g, tools/pm-task/gate.py (PR #2605, independent pass move 18763), and r6h, TaskCall::GAP, skippedByGate and onVerifyUnread (release #739, independent pass move 18820). Don't rebuild it. Write tools/pm-run-tests/verify-repeat-gate-2160-test.py: (a) gate.py skips a verify after 2 verify-unread on one page with nothing changed (#139's history) and lifts on 'Live-read gap closed'; (b) gate.py skips a scope/collect/approve call whose newest question is answered (#99, #151 style); (c) TaskCall's skip line parks uncounted. Fix only what the test shows is wrong.",
    "n": 19345,
    "at": "2026-12-18T04:25:12Z"
+  },
+  {
+   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo; fast route for an expedit",
+   "id": 2162,
+   "scope": "app/lib/TaskCall.php, app/lib/TeamRunner.php, tools/page-audit/live-read.mjs, tools/pm-run-tests/audit-route-2162-test.py",
+   "build_brief": "Blueprint Step 11 (Jason 00:12: the audit team reads like a person). (1) TaskCall::onVerifyUnread: when it opens a live-read gap (the 2nd unread of one page), it also starts the account advocate's walk (TeamRunner) for the account type the Done when names (Business owner for a listing/kit page, Staff views for /admin/, Guest otherwise). The walk's result goes on the ticket; its pass records 'Live-read gap closed (#2067 r6g)', which lifts the gap so the verify runs again with the walk as evidence. (2) live-read.mjs saves the ticket's thread (from /api/queue-read.php) beside the pages for every verify, so records on the thread (a CFO record, an Editor review) can be judged. (3) tools/pm-run-tests/audit-route-2162-test.py covers both, from #139's and #2144's histories.",
+   "n": 19346,
+   "at": "2026-12-18T04:25:14Z"
   }
  ],
  "last_n": 19345
