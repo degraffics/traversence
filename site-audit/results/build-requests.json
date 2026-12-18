@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T13:35:49.234Z",
+ "at": "2026-12-18T13:45:42.773Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8358,7 +8358,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 1:16 PM UTC · last started Dec 18, 1:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6066. Opened by th",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 1:31 PM UTC · last started Dec 18, 1:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6066. Opened by th",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "batch-look-budget-1488.zip",
@@ -8594,7 +8594,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 1:20 PM UTC · last started Dec 18, 1:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by th",
+   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 1:35 PM UTC · last started Dec 18, 1:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by th",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -11197,11 +11197,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/thresholds shows 'Thresholds & gates' with no white text on #c85a17 (4.26:1) in the before-and-after contrast check",
-   "session": "",
+   "session": "PM task call (2252-261218133646)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -11210,17 +11210,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2252 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11254,6 +11248,45 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2253 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2254,
+   "at_utc": "2026-12-18T13:45:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: W2 Keeping listings current stays down",
+   "what": "Alarm: W2 Keeping listings current stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 18, 12:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/identity: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "source": "The system: an alarm (ep:crawl/identity:count)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2254 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11666,8 +11699,14 @@
    }
   ],
   "untyped": {
-   "count": 271,
+   "count": 264,
    "last_day": [
+    {
+     "record": 38137,
+     "ticket": 2252,
+     "kind": "incident",
+     "words": "0182: ticket #2252 · task #2252 · 2026-12-18 13:36 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 38097,
      "ticket": 89,
@@ -11781,12 +11820,6 @@
      "ticket": 694,
      "kind": "incident",
      "words": "R6: PM task call (694-261217235836) · task #694 · 2026-12-18 12:02 UTC · claim held with no sign of work since Dec 17, …"
-    },
-    {
-     "record": 37319,
-     "ticket": 694,
-     "kind": "incident",
-     "words": "0182: ticket #694 · task #694 · 2026-12-18 12:02 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -11818,13 +11851,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 19130,
+   "agent": 19256,
    "escalation": 241,
    "substitution": 588,
-   "person": 3691,
+   "person": 3703,
    "governance": 204
   },
-  "agent_share": 0.958,
+  "agent_share": 0.959,
   "days": [
    {
     "day": "2026-12-05",
@@ -11932,10 +11965,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1962,
+    "agent": 2088,
     "escalation": 7,
     "substitution": 34,
-    "person": 998,
+    "person": 1010,
     "governance": 9
    }
   ],
@@ -12009,7 +12042,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1366,
+    "person": 1374,
     "governance": 22
    },
    {
@@ -12038,7 +12071,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 15805,
+    "agent": 15927,
     "escalation": 167,
     "substitution": 381,
     "person": 1284,
@@ -12049,7 +12082,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 454,
+    "person": 458,
     "governance": 25
    },
    {
@@ -12126,7 +12159,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 830,
+    "agent": 834,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13029,7 +13062,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 498,
+    "person": 506,
     "governance": 3
    },
    {
@@ -13053,7 +13086,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 1434,
+    "agent": 1556,
     "escalation": 7,
     "substitution": 21,
     "person": 258,
@@ -13065,7 +13098,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 132,
+    "person": 136,
     "governance": 1
    },
    {
@@ -13125,7 +13158,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 238,
+    "agent": 242,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13325,8 +13358,8 @@
   "briefs_being_completed": 9,
   "building": 6,
   "implementation": 0,
-  "confirmation": 95,
+  "confirmation": 96,
   "stuck": 44,
-  "done": 1003
+  "done": 1002
  }
 }
