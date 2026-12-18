@@ -157,6 +157,14 @@
    "event": "task_done",
    "evidence": "CIO Prior Ruling Check (0180 \u00a73): PASSES, stays Tier 2-4. The change (pm-run's thinking steps, triage and plan, run on the site's Batch lane) implements an existing rule and does not amend, weaken or override an ADR, create new policy or act irreversibly. Cited: decisions/0180 line 416 'Batched, not real time' (Jason 2026-11-27: non-urgent API work through the Message Batches API at half price); 0180 note of 2026-12-03 (Batch API $50 a month, every job names its ticket); 0183 \u00a74 (Batch API cap, BatchRun); 0180 \u00a76 (reasoning stays in Claude sessions; Batch is the cheaper lane for thinking-only kinds, with session fallback when BatchFeeder::why holds, per handoffs/2067-r6i-design.md). High-risk territory check (0180 \u00a74): touches TaskCall/BatchFeeder/UsageMeter/pm-task.yml only; no money/billing, data mutation, routing, tribal land (0066), privacy/identity or mission surface, so no extra Tier 4 territory review. Spend bounded by the existing $50/month Batch cap. Limit: the ticket thread was not readable from the repo, so the request was taken from its title and the same subject as ticket 11's check. List as 'Kept in Tier 4 by the Prior Ruling Check: 0180 \u00a73, Batched-not-real-time note'.",
    "session": "st-34-261218213502"
+  },
+  {
+   "n": 21,
+   "task": 37,
+   "ticket": 12,
+   "event": "task_done",
+   "evidence": "Prior Ruling Check (Tier IV): ticket asks that a verify that can't read its page, or an already-answered question, isn't run again until something changes. Already set, not new: handoffs/2067-r6g-repeat-gate.md (tools/pm-task/gate.py: 2 verify-unread on one page stops the 3rd verify; answered question not re-asked; lifted by edit, plan, release or 'Live-read gap closed') and 2067-r6h-gap-parks-verify.md (TaskCall::liveGap). Test tools/pm-run-tests/verify-repeat-gate-2160-test.py: 5 of 6 pass here; test_taskcall_records_the_same_gap needs the sibling traverse-3way-sync checkout (absent), so TaskCall.php side not re-read. Open per r6g: site-side onAsked reading 'asked' on a verify, and Corrections::reverify restarting after a verify-unread retype. Ruling: no new decision needed; plan only closes those two gaps. Limit: ticket thread is on the live site and was not readable; judged from the title and repo.",
+   "session": "st-37-261218213503"
   }
  ]
 }
