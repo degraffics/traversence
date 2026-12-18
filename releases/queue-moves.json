@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kBdZvaRs23jnFrHST)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "r6d live: release #733 (wq2067-r6d.zip), byte-checked, sync d50019f; PR #2594 in main; hand-off handoffs/2067-r6d-verify-pass-holds.md (PR #2597). Claims returned. Verify is another session's.",
-    "role": "builder"
-   },
-   "n": 18657,
-   "at": "2026-12-17T23:01:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50177709306)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50177709306 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50177709306",
-    "role": ""
-   },
-   "n": 18658,
-   "at": "2026-12-17T23:02:05Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "r6d is live (release #733, move 18657). Its independent verify waits on a live event: the next PM verify that records an item 'not shown', or the next independent 'Verify: fail' on a closed ticket. A fresh verifier checks it then. r6e (stage-order gate, move 18504) is with builder session_01CXLi5h6Hmqy7AxF3n34BKW on Sonnet, from 23:02 UTC.",
-    "role": "CEO/PM"
-   },
-   "n": 18659,
-   "at": "2026-12-17T23:02:25Z"
-  },
-  {
    "session": "PM task call (2067-261217230105)",
    "id": 2067,
    "record": {
@@ -8353,7 +8320,18 @@
    },
    "n": 19431,
    "at": "2026-12-18T05:01:21Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50228884997, plan 000)",
+   "id": 2081,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50228884997 plans its scope and Done when (with #2081, #2086, #2095, #2101); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 19432,
+   "at": "2026-12-18T05:02:29Z"
   }
  ],
- "last_n": 19431
+ "last_n": 19432
 }
