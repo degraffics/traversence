@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50215239242, group 000)",
-   "id": 733,
-   "record": {
-    "kind": "decision",
-    "body": "Cause of both stops (read from deliveries/releases/2026-12-02-369-*.json and -380-*.json): the before-and-after check's 'could sign in before and can't after' on a test account (#369: viewer, run 46895787219; #380: ops-staff, run 46909642640). Every other check passed on both. #369 changed only app/migrations/2026-12-02_task_seed_10.sql (rows into control_gauge_tasks) and #380 only GaugeTasks.php/staging-tables.php/queue-pull.php, none touching sign-in, so each was a staging sign-in that could not reach staging, not a real access loss (same block withdrew unrelated #472; its resend with changed notes, #476, passed: handoffs/queue-truth-609/README.md). #380 is superseded by live: GaugeTasks::fromGit (traverse-3way-sync sync-app/lib/GaugeTasks.php:1533), table control_gauge_task_git (staging-tables.php OWN), website/api/queue-pull.php (carried live by release #390 staging-preview.zip, Sync 2026-12-03 02:11 UTC). #369 is not resent as is: the queue now takes tickets from git (queue.py new, numbered 2000+), and the migration's MAX(id)+1 inserts would collide; its nine items are ticketed through the queue, with fixes live for sign-up #378, order Save #371, Get Local #370, home credit #374, market search #375, place pop-up #376. Three have no live fix on the mirror (Pulse dialog role, listing Open now, test-copy proofs).",
-    "role": "Builder"
-   },
-   "n": 19194,
-   "at": "2026-12-18T03:16:18Z"
-  },
-  {
-   "session": "Builder (pm-run 50215239242, group 000)",
-   "id": 733,
-   "record": {
-    "kind": "question",
-    "body": "Correction to my note above: I could not read the live queue from this session, so 'ticketed through the queue' for #369's nine items is unverified. Needed from the PM/ADR manager: check whether tickets exist for the three items with no live fix (Pulse open case keeps role=dialog under a tool pop-up, pulse-ui.php:619; listing page lacks the card's Open now line, listing/view.php; test copy of an order over 30 s, ClientOrders::duplicate); if not, ticket them with queue.py new. Then #369 is recorded superseded by the live fix releases #370/#371/#374/#375/#376/#378 for the other six, and the migration is retired (not resent: its MAX(id)+1 inserts would collide with git-numbered tickets).",
-    "role": "Builder"
-   },
-   "n": 19195,
-   "at": "2026-12-18T03:16:24Z"
-  },
-  {
-   "session": "Builder (pm-run 50215239242, group 000)",
-   "id": 733,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50215239242: question \u00b7 #733: #380 is superseded by live (fromGit, `control_gauge_task_git` and `queue-pull.php` in #390). For #369, do tickets exist for its three items with no live fix (Pulse dialog role, listing Open now, test-copy proofs)? If not, ticket them with `queue.py new`, then #369 is recorded superseded by #3\u2026 \u00b7 cost $0.33 (the builder's call, for the group #733). https://github.com/degraffics/traversence/actions/runs/50215239242",
-    "role": "Builder"
-   },
-   "n": 19196,
-   "at": "2026-12-18T03:16:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50215239242)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50215239242 group 000 (#733): question (#733 question) \u00b7 #733: #380 is superseded by live (fromGit, `control_gauge_task_git` and `queue-pull.php` in #390). For #369, do tickets exist for its three items with no live fix (Pulse dialog role, listing Open now, test-copy proofs)? If not, ticket them with `queue.py new`, then #369 is recorded superseded by #3\u2026; cost $0.33",
-    "role": "Project Manager"
-   },
-   "n": 19197,
-   "at": "2026-12-18T03:16:35Z"
-  },
-  {
    "session": "Project Manager (pm-run 50215239242)",
    "id": 2035,
    "record": {
@@ -7309,7 +7265,18 @@
    },
    "n": 19885,
    "at": "2026-12-18T09:15:52Z"
+  },
+  {
+   "session": "Builder (pm-run 50263898892, group 000)",
+   "id": 2084,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50263898892: already \u00b7 file:line sections.php:1368; a passing test (test passes) \u00b7 #2084 already done: sections.php:1368\u20131383 on the live mirror has \"Claude this week\", \"Your reading\" and \"Save the reading\"; claude-week-panel-test passes 8 of 8; #2085 already done: control-console.php:1386 has \"Each gauge\" and \"read \u2026 ago\"; control-gauge-age-test passes 5 of 5; both tests are com\u2026 \u00b7 cost $0.19 (the builder's call, for the group #2084, #2085). https://github.com/degraffics/traversence/actions/runs/50263898892",
+    "role": "Builder"
+   },
+   "n": 19886,
+   "at": "2026-12-18T09:16:40Z"
   }
  ],
- "last_n": 19880
+ "last_n": 19886
 }
