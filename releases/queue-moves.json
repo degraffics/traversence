@@ -1,57 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50235947138)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50235947138 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19532,
-   "at": "2026-12-18T05:56:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235947138, plan 000)",
-   "id": 2176,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50235947138 plans its scope and Done when (with #2176); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19533,
-   "at": "2026-12-18T05:57:52Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2110,
-   "record": {
-    "kind": "release",
-    "body": "Resent team-vet-2110-r3-5.zip (PR 2637, in main), files unchanged, built on Sync 05:57 UTC, now that #2157 r3 is live as #760. Live copies of the 5 files are unchanged since r3's base.",
-    "role": "Builder"
-   },
-   "n": 19534,
-   "at": "2026-12-18T05:58:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235947138)",
-   "id": 950,
-   "stage": "building",
-   "n": 19535,
-   "at": "2026-12-18T05:58:49Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50235947138)",
-   "id": 950,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50235947138 delivers it now, group \"roster and escalation line\", P3, team: builder, verifier; with #950. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19536,
-   "at": "2026-12-18T05:58:51Z"
-  },
-  {
    "session": "Builder (pm-run 50235947138, group 000)",
    "id": 950,
    "record": {
@@ -6679,7 +6628,18 @@
    },
    "n": 20162,
    "at": "2026-12-18T11:55:47Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50289983447)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM triage run 50289983447 (the deciding PM, Part 1): 4 tickets: 3 do, 0 merge, 1 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50289983447/ on main; applied as triage-2035-50289983447. Undo: queue.py undo-review 2035 triage-2035-50289983447",
+    "role": ""
+   },
+   "n": 20163,
+   "at": "2026-12-18T11:59:05Z"
   }
  ],
- "last_n": 20162
+ "last_n": 20163
 }
