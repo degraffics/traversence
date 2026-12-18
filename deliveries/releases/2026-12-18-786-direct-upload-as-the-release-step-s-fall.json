@@ -1,0 +1,111 @@
+{
+    "id": 786,
+    "title": "Direct upload as the Release step's fallback: entered from a ticket, claims read, two ways to send",
+    "why": "Ticket #2261, Jason's rulings of 2026-12-18 (recorded on the ticket): direct upload is the Release step's fallback, used only when the normal release path can't carry the fix (staging down or \"couldn't check\", the fix is to the release path itself, staging can't reproduce the issue, a known-good file must be restored), and \"mostly good, but we should have manual upload as an option to push files when these events are triggered.\" The page is entered from a ticket (?ticket=N, linked from the old Work queue's ticket view; never typed, never made here), names each missing prerequisite with its way forward (R26), reads the claims in git and never writes them, sends the ticket's own package or files chosen by hand through the same refusals, then moves the ticket to Confirmation (the live Verifying), logs the delivery, and opens a linked ticket through TicketIntake citing the reason. The status lines are next steps. Plan: handoffs/direct-upload-r3-plan.md; mockup v2 approved by Jason (\"Approve both\"): design/direct-upload-r3.html.",
+    "proposals": "",
+    "zip": "direct-upload-fallback-2261.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "withdrawn",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-18 16:14:45",
+    "staged_at": "2026-12-18 16:14:47",
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DirectUpload.php": {
+            "sha": "21a12e29960815ebffd42cc311461410f2483c0cfe6713bacc46665954b93b33",
+            "size": 29425,
+            "live_was": "9c4596e51eb93017eb07325742c3d12d926d68df157a15cfc56bcf6cac0c1789"
+        },
+        "app/lib/upload-targets.php": {
+            "sha": "18e153f2ba3674ec415131f6bc6b9afae61f9ed66347569e00082b58f117f2c1",
+            "size": 46369,
+            "live_was": "37c7d607341c35b0f9116d1d81afd462084cced1ac7833a28d09c31bdc50d542"
+        },
+        "app/admin/direct-upload-console.php": {
+            "sha": "05fb8ef2863820dff6008fab07dea627e45c9399c9fbc26b8dc89771b5028f1b",
+            "size": 17482,
+            "live_was": "a8e69d4c7396e7facfb3cddba7d1a97946c68847073f954063c0aa9401584684"
+        },
+        "app/admin/control-console.php": {
+            "sha": "c0d37f0cebf62600c89502ee714d1f70ff8b0d5a9e049b37810446808e151149",
+            "size": 394924,
+            "live_was": "45a8e8bcd4a699edc1374164429e2e77540f7d8323dfd522a2a0e335bd9e7084"
+        },
+        "website/api/direct-upload.php": {
+            "sha": "320043e78f3cb278369c39ec67d13dce4a4bcdd18312c2166a4da5852ec75657",
+            "size": 2104,
+            "live_was": "7044311d8d673b32da1c9202d6ca0068707a86fa3f6dd0615b1ecf6b4a1fd002"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": false,
+        "where": "staging",
+        "at": "2026-12-18T16:14:49+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "3 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                false,
+                "Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary)."
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "5 files read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "Stopped by a check above"
+            ]
+        ],
+        "first_fail": "Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary)."
+    },
+    "log": [
+        {
+            "at": "2026-12-18T16:14:43+00:00",
+            "by": 0,
+            "msg": "Uploaded direct-upload-fallback-2261.zip: 5 files."
+        },
+        {
+            "at": "2026-12-18T16:14:45+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/direct-upload-fallback-2261.zip (git cb6df2d92a)."
+        },
+        {
+            "at": "2026-12-18T16:14:45+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-18T16:14:49+00:00",
+            "by": 0,
+            "msg": "Put on staging (5 files); its checks found a problem: Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary).."
+        },
+        {
+            "at": "2026-12-18T16:14:53+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary).). Nothing on the live site changed; the session that built it sends a fixed build (5 files back to live's copy on staging)."
+        }
+    ]
+}

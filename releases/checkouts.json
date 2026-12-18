@@ -160,35 +160,21 @@
    "callers": {}
   },
   {
-   "path": "app/lib/upload-targets.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "support-step3",
-   "why": "release support-step3-r2.zip",
-   "since": "2026-12-18T15:39:26Z",
-   "expires": "2026-12-18T19:41:33Z",
-   "release": "support-step3-r2.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/DirectUpload.php",
    "functions": [
-    "(top)",
     "apply",
-    "begin",
     "checkStart",
-    "context"
+    "history"
    ],
    "kind": "change",
-   "session": "support-step3",
-   "why": "release support-step3-r2.zip",
-   "since": "2026-12-18T15:39:26Z",
-   "expires": "2026-12-18T19:41:33Z",
-   "release": "support-step3-r2.zip",
+   "session": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "why": "release direct-upload-fallback-2261.zip",
+   "since": "2026-12-18T16:13:18Z",
+   "expires": "2026-12-18T20:13:18Z",
+   "release": "direct-upload-fallback-2261.zip",
    "callers": {
-    "begin": [
+    "history": [
+     "app/admin/direct-upload-console.php",
      "website/api/direct-upload.php"
     ],
     "apply": [
@@ -200,16 +186,114 @@
    }
   },
   {
+   "path": "app/lib/upload-targets.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "why": "release direct-upload-fallback-2261.zip",
+   "since": "2026-12-18T16:13:18Z",
+   "expires": "2026-12-18T20:13:18Z",
+   "release": "direct-upload-fallback-2261.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/direct-upload-console.php",
+   "functions": [
+    "(top)",
+    "ok",
+    "tv_admin_mod_directupload",
+    "wake"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "why": "release direct-upload-fallback-2261.zip",
+   "since": "2026-12-18T16:13:18Z",
+   "expires": "2026-12-18T20:13:18Z",
+   "release": "direct-upload-fallback-2261.zip",
+   "callers": {
+    "ok": [
+     "app/admin/control-console.php",
+     "app/lib/Books.php",
+     "app/lib/FixFollow.php",
+     "app/ui/card-scanner.php",
+     "app/ui/pulse-ui.php",
+     "website/admin/cluster-tools.php",
+     "website/community/group.php",
+     "website/js/admin-control.js",
+     "website/js/listing-leave.js",
+     "website/js/tv-copy.js",
+     "website/js/tv-proof.js",
+     "website/js/tv-upload.js",
+     "website/js/vendor-bill.js"
+    ],
+    "wake": [
+     "website/js/tv-upload.js"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [
+    "tv_cb_wq_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "why": "release direct-upload-fallback-2261.zip",
+   "since": "2026-12-18T16:13:18Z",
+   "expires": "2026-12-18T20:13:18Z",
+   "release": "direct-upload-fallback-2261.zip",
+   "callers": {
+    "tv_cb_wq_page": [
+     "app/admin/design-review.php"
+    ]
+   }
+  },
+  {
    "path": "website/api/direct-upload.php",
    "functions": [
     "(top)"
    ],
    "kind": "change",
-   "session": "support-step3",
-   "why": "release support-step3-r2.zip",
-   "since": "2026-12-18T15:39:26Z",
-   "expires": "2026-12-18T19:41:33Z",
-   "release": "support-step3-r2.zip",
+   "session": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "why": "release direct-upload-fallback-2261.zip",
+   "since": "2026-12-18T16:13:18Z",
+   "expires": "2026-12-18T20:13:18Z",
+   "release": "direct-upload-fallback-2261.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/migrations/2026-12-18_support_queue.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hwyVQYtNrfYa6msKA",
+   "why": "release support-step5-r1.zip",
+   "since": "2026-12-18T16:13:37Z",
+   "expires": "2026-12-18T20:14:11Z",
+   "release": "support-step5-r1.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hwyVQYtNrfYa6msKA",
+   "why": "release support-step5-r1.zip",
+   "since": "2026-12-18T16:13:37Z",
+   "expires": "2026-12-18T20:14:11Z",
+   "release": "support-step5-r1.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/staging-tables.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hwyVQYtNrfYa6msKA",
+   "why": "release support-step5-r1.zip",
+   "since": "2026-12-18T16:14:11Z",
+   "expires": "2026-12-18T20:14:11Z",
+   "release": "support-step5-r1.zip",
    "callers": {}
   }
  ],
@@ -956,6 +1040,68 @@
   }
  ],
  "freed": [
+  {
+   "path": "website/api/direct-upload.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "support-step3",
+   "why": "release support-step3-r2.zip",
+   "since": "2026-12-18T15:39:26Z",
+   "expires": "2026-12-18T19:41:33Z",
+   "release": "support-step3-r2.zip",
+   "callers": {},
+   "freed_why": "its release support-step3-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "freed_at": "2026-12-18T16:13:18Z"
+  },
+  {
+   "path": "app/lib/upload-targets.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "support-step3",
+   "why": "release support-step3-r2.zip",
+   "since": "2026-12-18T15:39:26Z",
+   "expires": "2026-12-18T19:41:33Z",
+   "release": "support-step3-r2.zip",
+   "callers": {},
+   "freed_why": "its release support-step3-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "freed_at": "2026-12-18T16:13:18Z"
+  },
+  {
+   "path": "app/lib/DirectUpload.php",
+   "functions": [
+    "(top)",
+    "apply",
+    "begin",
+    "checkStart",
+    "context"
+   ],
+   "kind": "change",
+   "session": "support-step3",
+   "why": "release support-step3-r2.zip",
+   "since": "2026-12-18T15:39:26Z",
+   "expires": "2026-12-18T19:41:33Z",
+   "release": "support-step3-r2.zip",
+   "callers": {
+    "begin": [
+     "website/api/direct-upload.php"
+    ],
+    "apply": [
+     "app/lib/upload-targets.php"
+    ],
+    "checkStart": [
+     "app/lib/upload-targets.php"
+    ]
+   },
+   "freed_why": "its release support-step3-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5hoZDbebhsoUoTdbkK",
+   "freed_at": "2026-12-18T16:13:18Z"
+  },
   {
    "path": "app/lib/Thresholds.php",
    "functions": [],
