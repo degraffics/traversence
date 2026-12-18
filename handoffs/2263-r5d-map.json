@@ -23,6 +23,14 @@
   {
    "kind": "table",
    "name": "support_tickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:closeProofOnce"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
   }
  ],
  "data": [
@@ -43,14 +51,17 @@
   "app/lib/SupportQueue.php:tick",
   "app/lib/SupportQueue.php:open",
   "app/lib/SupportIntake.php:runApproved",
-  "app/lib/SupportIntake.php:noGo"
+  "app/lib/SupportIntake.php:noGo",
+  "app/lib/SupportQueue.php:apply"
  ],
- "new": [],
+ "new": [
+  "app/lib/SupportIntake.php:closeProofOnce"
+ ],
  "gaps": [
   {
-   "name": "Removal only",
-   "what": "proof() and its call go; the proof ticket TRV-20261218-00013 stays on the queue (seen Resolved on live, run 50363659877).",
-   "suggest": "None."
+   "name": "Closing is one-off code",
+   "what": "closeProofOnce is a one-time step (Senior CEO's Tier IV ruling, #2263: close TRV-20261218-00013 so Jason's open list shows his 12); safe twice (only a Resolved proof ticket is touched).",
+   "suggest": "Remove closeProofOnce and its call in a later release once the ticket reads Closed on live."
   }
  ],
  "done_when": [
@@ -59,7 +70,7 @@
    "account": "executive",
    "width": 1280,
    "element": "the Support queue list, status all",
-   "expected": "still lists the 12 imports and the proof ticket (Resolved), nothing new made",
+   "expected": "the list says 12 open; the proof ticket TRV-20261218-00013 is Closed (status=all)",
    "stage": "Verify",
    "tool": "live-read:support"
   },

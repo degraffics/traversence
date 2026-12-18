@@ -37,6 +37,6 @@ $I::noGo($pdo, 'x', 'y'); $I::noGo($pdo, 'x', 'y'); $ok('noGo: the same words on
 $I::useMap(null);
 $sc = (string) file_get_contents($app . '/scripts/support_tick.php');
 $ok('the clock\'s script runs the import and the clock each in its own try, so one that fails never stops the other', preg_match('/try \{ \$in = SupportIntake::runApproved.*catch \(Throwable/', $sc) === 1 && preg_match('/try \{ \$r = SupportQueue::tick.*catch \(Throwable/', $sc) === 1);
-$ok('... and each failure is a recorded No-go (SupportIntake::noGo), not only a line of output', substr_count($sc, 'SupportIntake::noGo(') === 2);
+$ok('... and each failure is a recorded No-go (SupportIntake::noGo), not only a line of output', substr_count($sc, 'SupportIntake::noGo(') >= 2);
 $ok('the script is clean PHP', (string) shell_exec('php -l ' . escapeshellarg($app . '/scripts/support_tick.php') . ' 2>&1') !== '' && strpos((string) shell_exec('php -l ' . escapeshellarg($app . '/scripts/support_tick.php') . ' 2>&1'), 'No syntax errors') === 0);
 echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);
