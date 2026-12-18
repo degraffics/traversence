@@ -108,6 +108,8 @@ For a rare urgent fix, Jason (or a session on his recorded direction) may send f
 ticket (who, why, files). It never skips the code check's refusals on dropped files, secrets or `bootstrap-super-admin.php`
 (R10), and the ticket still goes to Verifying afterwards.
 
+**Note, 2026-12-18 (Jason, ~16:00 UTC; the earlier text above is kept):** The direct upload is the Release step's fallback, started from its ticket (the ticket number comes with it, never typed). It is used only when the normal release path can't carry the fix: staging is down or "couldn't check", the fix is to the release path itself, staging can't reproduce the issue, or a known-good file is being restored after a sync revert or failed rollback. It sends either the ticket's package (already through the door) or files uploaded manually ("we should have manual upload as an option to push files when these events are triggered"), both through the same refusals. Every use opens a linked ticket to fix whatever forced the bypass. The emailed step-up code was removed on Jason's ruling of 2026-12-18 ~15:45 UTC ("uneccessary. I am logged in and this gate is not needed.").
+
 ### 7. Pulse, ownership and intake
 
 Pulse becomes an inbox for receiving and managing communications, not for processing tasks (its redesign is deferred; R22's
