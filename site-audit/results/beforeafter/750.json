@@ -1,10 +1,35 @@
 {
  "release": "750",
- "at": "2026-12-18T03:32:58.401Z",
- "verdict": "incomplete",
- "first": "",
- "blocks": [],
- "blocks_total": 0,
+ "at": "2026-12-18T03:45:43.146Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/crawler-review.php",
+   "size": "phone",
+   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "before": "200",
+   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "ops-staff",
+   "page": "/admin/crawler-review.php",
+   "size": "phone",
+   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "before": "200",
+   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
  "done_when": [
   {
    "what": "live runs staging's copy at once in a clean environment; the Team list's Test ticket column, open layers and staging's newer result",
@@ -43,9 +68,11 @@
  "notes": [
   "Done-when checks not read (no view of the after look opened their page as their account): tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
   "Done-when tests not run: tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
+  "executive|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
   "executive|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
   "executive|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
   "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "ops-staff|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
   "ops-staff|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
   "ops-staff|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)"
  ],
@@ -55,8 +82,8 @@
  "audit": [],
  "visitor_changed": [],
  "views": 191,
- "seconds": 1593,
- "run": "https://github.com/degraffics/traversence/actions/runs/50216521867",
+ "seconds": 1597,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50218108435",
  "phase": "after-done",
  "screens": [
   {
