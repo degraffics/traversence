@@ -5,28 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "PM run 50257803154 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19790,
-   "at": "2026-12-18T08:33:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50257803154)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50257803154: 3 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
-    "role": ""
-   },
-   "n": 19791,
-   "at": "2026-12-18T08:34:04Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50257803154)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
     "body": "PM triage run 50257803154 (the deciding PM, Part 1): 3 tickets: 2 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50257803154/ on main; applied as triage-2035-50257803154. Undo: queue.py undo-review 2035 triage-2035-50257803154",
     "role": ""
    },
@@ -6387,7 +6365,18 @@
    },
    "n": 20390,
    "at": "2026-12-18T14:33:28Z"
+  },
+  {
+   "session": "Builder (pm-run 50315898916, group 000)",
+   "id": 7,
+   "record": {
+    "kind": "question",
+    "body": "Builder (pm-run 50315898916) can't claim any file for #7 or #9: checkout.py refuses because the site's ticket list (site-audit/results/build-requests.json, exported 2026-12-18 14:00Z) still shows both at hold, though the PM has moved them to Building five times (moves 20139 to 20389, last 14:33Z). The stage move isn't taking effect on the site, so the list never shows Building. Needs the session manager (or whoever owns the export or the move) to find why stage building reverts to hold for #7 and #9. Nothing built or sent; the design is ready: fix find.php (its services lookup points at the retired config/services section, so cards are never found), add key names, accounts, alarms and workflows, / opens the admin search; tv-outside.js for the \u2197 with service and account and the phone first-tap hint.",
+    "role": "Builder"
+   },
+   "n": 20391,
+   "at": "2026-12-18T14:36:16Z"
   }
  ],
- "last_n": 20387
+ "last_n": 20391
 }
