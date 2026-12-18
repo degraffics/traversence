@@ -1,4 +1,4 @@
-<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 39), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
+<!-- Exported from the Claude Doc https://claude.ai/artifact/KX4buBpoff2pzRL5ohV2T9 (rev 43), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. Parts 1-4 below are the reshaped blueprint; the earlier (2026-12-17) text follows in full as "Earlier text, kept" (R3), with what each part replaced marked. -->
 
 # A ticket, start to finish
 
@@ -92,7 +92,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 - **Gate:** live and byte-checked, and the claims return automatically. A failed smoke check rolls back automatically.
 - **Then:** the ticket moves to Verifying.
 
-**Exception: the direct upload.** For a rare urgent fix, Jason uploads files directly. It bypasses staging and verification, is logged as a delivery so the sync keeps it, and is recorded on its ticket with a backup and Undo.
+**Exception: the direct upload.** For a rare urgent fix, Jason uploads files directly. It bypasses staging and Verifying, is logged as a delivery so the sync keeps it, is byte-checked, and is recorded on its ticket (who, why, files) with a backup and Undo. It never skips the code check's refusals (dropped files, secrets, bootstrap-super-admin.php), and the ticket still goes to Verifying afterwards.
 
 # Part 3. Rules that apply throughout
 
@@ -123,7 +123,7 @@ Each stage has one job and a gate. A release receives valid, ready files; proble
 # Where this stands (2026-12-18)
 
 - [x] Concept approved; old agent pipeline switched off; governance converted (PR #2668: decision 0184, the action catalogue)
-- [ ] Release-path fixes (step 3, being built)
+- [ ] Release-path fixes (step 3): r1 is live as release #784, byte-checked and independently verified 2026-12-18 ~15:30 UTC; r2, the direct upload page, is being built
 - [ ] Mockup of the queue and ticket page (step 4)
 - [ ] Build the page as a direct release, then define the migration map and migrate (step 5)
 - [ ] Remove the old Work queue page (step 6)
