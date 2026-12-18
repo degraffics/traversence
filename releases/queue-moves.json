@@ -4,83 +4,6 @@
    "session": "Project Manager (pm-run 50179013618)",
    "id": 2035,
    "record": {
-    "kind": "decision",
-    "body": "PM triage run 50179013618 (the deciding PM, Part 1): 1 tickets: 0 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50179013618/ on main; applied as triage-2035-50179013618. Undo: queue.py undo-review 2035 triage-2035-50179013618",
-    "role": ""
-   },
-   "n": 18670,
-   "at": "2026-12-17T23:06:11Z"
-  },
-  {
-   "session": "PM task call (2067-261217230105)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "Tests on the live mirror: r2e_b 22/22, r3 27/27, expected 53/53, r5_audit_path 5/5 pass. Live: verifier.json expected read pass (290 open, 198 on time, 84 late; run 50178991245) shows r4's summary; an Overdue record on a past-expected ticket is not shown in live-read/queue.json; a 'Live read for the verify (#2067 r5)' record not shown in queue.json; r2e/r3 live proof, five consecutive Do-to-Done tickets with zero session touches and two clean hours not shown (no counter in live-read/); ticket has 4 open questions. Waits on: more live runs/time.",
-    "role": "PM task call"
-   },
-   "n": 18671,
-   "at": "2026-12-17T23:06:12Z"
-  },
-  {
-   "session": "PM task call (2067-261217230105)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: tests pass, live parts not yet observable",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 18672,
-   "at": "2026-12-17T23:06:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50179013618)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50179013618.json",
-    "sha1": "27606cb2d750c5110f13548e45d52e72287434d0"
-   },
-   "n": 18673,
-   "at": "2026-12-17T23:06:20Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50179013618)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50179013618 sent to the site as triage-2035-50179013618: 1 tickets: 0 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked; cost $0.23 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50179013618",
-    "role": ""
-   },
-   "n": 18674,
-   "at": "2026-12-17T23:06:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "Causes: r6b's verifier read now runs before the staging gate (3 stale tests); plan-slot test read the live ticket list (local=True). Fixed in the tests; code right. Tools-only.",
-    "role": ""
-   },
-   "n": 18675,
-   "at": "2026-12-17T23:06:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6Hmqy7AxF3n34BKW)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "Done: https://github.com/degraffics/traversence/pull/2599 merged; tools/pm-run 101/101. handoffs/2067-r6f-pm-run-tests.md",
-    "role": ""
-   },
-   "n": 18676,
-   "at": "2026-12-17T23:06:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50179013618)",
-   "id": 2035,
-   "record": {
     "kind": "result",
     "body": "PM run 50179013618 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50179013618",
     "role": ""
@@ -8316,7 +8239,18 @@
    },
    "n": 19441,
    "at": "2026-12-18T05:06:02Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50229620949)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50229620949 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19442,
+   "at": "2026-12-18T05:06:53Z"
   }
  ],
- "last_n": 19441
+ "last_n": 19442
 }
