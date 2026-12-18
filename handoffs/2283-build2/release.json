@@ -1,0 +1,36 @@
+{
+ "title": "Founder messages: one ping route (queue-ping), every message sent at once, none held",
+ "ticket": "2283",
+ "why": "The senior CEO's directions of 2026-12-18 (19:28, 19:32; Jason: the digest is no longer his channel, 0184 §7 note; one ping workflow, not a second): a message in releases/batch.json is sent at once by email and push with or without an action ('link' read as 'url'; an 'Open' button when it has a link and no action); the push of batch.json pings through queue-ping.yml to queue-pull.php, which calls FounderMail::onPush; website/api/founder-pull.php and founder-ping.yml are removed (Prior Ruling Check on #2283, move 20495). A failed send is still a ticket event with its next step.",
+ "switch": "",
+ "proposals": [],
+ "scope": [
+  "app/lib/FounderMail.php",
+  "website/api/queue-pull.php",
+  "website/api/founder-pull.php"
+ ],
+ "tests": [
+  "tools/notify-founder-tests/founder.php",
+  "tools/notify-founder-tests/messages-direct.php"
+ ],
+ "evidence": "founder.php 30/30 on MariaDB against a tree of the live mirror (Sync 2026-12-18 19:42) plus this zip: a message with no action and a link only is sent once with an Open button, one with neither is sent as its words, none held; the push read, link as url, failure as a ticket event, queue-pull.php (POST, 404 on staging, 20 s, onPush, report) and queue-ping.yml on batch.json; no founder-ping workflow. messages-direct.php 9/9.",
+ "changes": [
+  {
+   "what": "A Founder message merged to releases/batch.json is sent within minutes by the site's email and push; nothing visible changes on a page",
+   "where": "/admin/config/communications"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/communications",
+   "shows": "Communications",
+   "what": "the page still draws"
+  }
+ ],
+ "done_when_live": "ceo-2026-12-18-r5-live re-sent by its merge shows in /admin/api/comms.php?lazy=sent (live-read read=sent, to_log=true) within 5 minutes.",
+ "map": "handoffs/2283-r2-map.json",
+ "removes": [
+  "website/api/founder-pull.php"
+ ],
+ "prior_ruling": "0184 §7 note; the senior CEO's Prior Ruling Check, #2283 move 20495"
+}

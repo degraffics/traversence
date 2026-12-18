@@ -1,0 +1,118 @@
+{
+ "ticket": 2283,
+ "release": "founder-fold",
+ "checked_against": "degraffics/traverse-3way-sync main (sync-app/, sync-storage/), 2026-12-18; live keeps no app/migrations",
+ "trigger": "push of releases/batch.json to main → .github/workflows/queue-ping.yml (the one ping workflow; founder-ping.yml removed) → POST /api/queue-pull.php → FounderMail::onPush",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/communications"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/FounderMail.php:onPush"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DocsRepo.php:now"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/FounderMail.php:messages"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:send"
+  },
+  {
+   "kind": "table",
+   "name": "founder_mail_sent"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/comms-console.php:tv_comms_lazy"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "founder_mail_sent",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/DocsRepo.php:now",
+  "app/lib/FounderMail.php:messages",
+  "app/lib/FounderMail.php:once",
+  "app/lib/Notify.php:send",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:escalate",
+  "app/lib/SupportIntake.php:noGo"
+ ],
+ "new": [
+  "app/lib/FounderMail.php:onPush",
+  "app/lib/FounderMail.php:report"
+ ],
+ "causes": [
+  {
+   "cause": "Jason via the senior CEO (19:28): sending a message to the digest is a dead end (0184 §7 note); a message in batch.json is sent at once, with or without an action.",
+   "fix": "FounderMail::messages sends every valid message (button 'Open' when it has a link and no action); statusOnly and the held: path removed."
+  },
+  {
+   "cause": "Senior CEO (19:32): founder-ping.yml duplicates queue-ping.yml.",
+   "fix": "batch.json joins queue-ping.yml's paths; queue-pull.php calls FounderMail::onPush; founder-pull.php and founder-ping.yml are removed (Prior Ruling Check: move 20495)."
+  }
+ ],
+ "gaps": [
+  {
+   "name": "SupportIntake::failure (r5e)",
+   "what": "The one-call failure path is not live yet.",
+   "suggest": "ticketEvent() calls SupportIntake::failure when it exists, else records on ticket #2283's own support ticket, else SupportIntake::noGo."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/api/comms.php?lazy=sent",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Sent log row for the test message merged to releases/batch.json",
+   "expected": "the test message's subject is listed as sent to the Founder within 5 minutes of its merge",
+   "stage": "Verify",
+   "tool": "live-read:sent"
+  },
+  {
+   "page": "/admin/config/communications",
+   "account": "executive",
+   "width": 390,
+   "element": "the Sent view (Sent: everything the site emailed) with the test message listed",
+   "expected": "the row reads without sideways scroll; nothing on the page changed",
+   "stage": "Verify",
+   "tool": "live-read:sent"
+  },
+  {
+   "page": "/admin/api/comms.php?lazy=sent",
+   "account": "executive",
+   "width": 1280,
+   "element": "FounderMail: the push, a message only on main, `link` as url, a status-only message held, a failed send as a ticket event",
+   "expected": "30 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/notify-founder-tests/founder.php"
+  }
+ ],
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "SMTP/Twilio notifications"
+ }
+}
