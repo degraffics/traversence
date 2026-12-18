@@ -1,37 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "Builder ends r6c, in main (PR #2583; hand-off PR #2587, handoffs/2067-r6c-repo-tickets-close-on-verify.md, with What the system learned). Release #728 wq2067-r6c.zip Live 21:01:11 UTC, Sync 21:02 (14cbd6a), all 3 files byte-match, site byte check 54f764e53. (a) DecidingPm::confirmOne closes a ticket with no site file and no release on its verifier's pass (a verifier session's record or its verify call's), citing the commit or PR in main GitHub confirms (DraftCheck::onMain/prOnMain, R2); its pre-build sketch step confirmed as no screen; a site-file ticket still needs its release. (b) verifyVerdict reads a final 'Verify: pass' / 'Verify: fail \u2014 \u2026', never mid-sentence. #2109 read live after Live: still at Confirmation, closes on the PM's next drain. Not in r6c (move 18321's item, for r6d): a verify call's 'done \u2026 not shown' still counts as a pass in GaugeTasks::verifyPassed, TaskCall::lastVerifyFailed and DecidingPm::verifyCallPass; TaskCall.php was held by team-vet-standin-2110-r2.zip when r6c was sent.",
-    "role": "Builder",
-    "context_k": 175
-   },
-   "n": 18382,
-   "at": "2026-12-17T21:10:33Z"
-  },
-  {
-   "session": "PM task call (2067-261217210348)",
-   "id": 2067,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2067-261217210348: failed \u00b7 not yet observable: waits on the verifier's live reads of r2e, r3 and r5, the five-ticket Do-to-Done count and two clean hours (tests pass; only r4's expected-time read is shown on live) (cost $0.16) (limit five_hour allowed_warning 99%, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50157154546",
-    "role": "PM task call"
-   },
-   "n": 18383,
-   "at": "2026-12-17T21:10:48Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hKMKoTEbV3FgBwFXK)",
-   "id": 2033,
-   "stage": "building",
-   "note": "r3 plan set (Done when move 18380, ADR check 18379); building the Batch feeder",
-   "n": 18384,
-   "at": "2026-12-17T21:11:16Z"
-  },
-  {
    "session": "Builder (pm-run 50157373090, group 000)",
    "id": 82,
    "record": {
@@ -8628,7 +8597,18 @@
    },
    "n": 19182,
    "at": "2026-12-18T03:10:28Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50214442875)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50214442875 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50214442875",
+    "role": ""
+   },
+   "n": 19183,
+   "at": "2026-12-18T03:11:23Z"
   }
  ],
- "last_n": 19181
+ "last_n": 19183
 }
