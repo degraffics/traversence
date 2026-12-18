@@ -135,7 +135,7 @@ try {
         if (read.text.trim().length < 150) fail(`${path} at ${w}px shows next to nothing (${read.text.trim().length} characters): a blank page, not a pass.`);
       }
       try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch (e) { console.log(`${w}px ${path}: no screenshot (${String(e.message || e).slice(0, 80)}); its text is kept`); }   // a long JSON page can't be shot whole (#153's check, 2026-12-02)
-      const line = `${w}px ${path}: HTTP ${res.status()}, landed on ${read.url}, ${read.text.length} characters, ${read.links.length} admin links, no sideways scroll: ${read.wide}, writes refused: ${refused}`;
+      const line = `${w}px ${path}: HTTP ${res.status()}, landed on ${read.url}, ${read.text.length} characters, ${read.links.length} admin links, no sideways scroll: ${read.wide} (page ${read.scrollW} wide in ${read.viewW}${read.wide ? '' : '; past the edge: ' + (read.sticksOut || []).join('; ')}), font size: body ${read.fonts?.body || '?'}, ticket number ${read.fonts?.ticketNumber || 'none on page'}, writes refused: ${refused}`;
       summary.push(line); console.log(line);
       if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's text; the session deletes this run's log once read)`); console.log(read.text); console.log('::endgroup::'); }
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent the test Executive back to sign in.`);
