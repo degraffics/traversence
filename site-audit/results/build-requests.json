@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:48:58.026Z",
+ "at": "2026-12-18T02:51:37.991Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -248,6 +248,14 @@
    "tier": 2,
    "offered_utc": "2026-12-18T00:30:46Z",
    "at_utc": "2026-12-10T08:26:40Z"
+  },
+  {
+   "id": 710,
+   "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-18T00:30:46Z",
+   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 725,
@@ -5053,9 +5061,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #378, #382.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "new-work-710-3.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
@@ -5063,7 +5071,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5072,9 +5080,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -11818,7 +11826,7 @@
    }
   ],
   "untyped": {
-   "count": 405,
+   "count": 404,
    "last_day": [
     {
      "record": 35360,
@@ -11970,10 +11978,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17502,
+   "agent": 17505,
    "escalation": 241,
    "substitution": 559,
-   "person": 2898,
+   "person": 2900,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12084,10 +12092,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 334,
+    "agent": 337,
     "escalation": 7,
     "substitution": 5,
-    "person": 205,
+    "person": 207,
     "governance": 1
    }
   ],
@@ -12161,7 +12169,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 975,
+    "person": 977,
     "governance": 19
    },
    {
@@ -12198,7 +12206,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14579,
+    "agent": 14582,
     "escalation": 167,
     "substitution": 363,
     "person": 1082,
@@ -13154,7 +13162,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 107,
+    "person": 109,
     "governance": 0
    },
    {
@@ -13169,7 +13177,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 208,
+    "agent": 211,
     "escalation": 7,
     "substitution": 3,
     "person": 56,
@@ -13410,10 +13418,10 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 174,
+  "planning": 175,
   "briefs_being_completed": 5,
   "building": 2,
-  "implementation": 1,
+  "implementation": 0,
   "confirmation": 73,
   "stuck": 45,
   "done": 981
