@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T05:55:43.405Z",
+ "at": "2026-12-18T05:57:18.108Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -6726,7 +6726,7 @@
    "owner": "system · Project Manager",
    "release": "draft-shape-888.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Type draft-data-shape (Corrections::TYPES names the logic: DraftCheck's collect carries called signatures; a check uses them as typed).\n1. DraftCheck.php: new const SHAPE_RULE and one more RULES entry ['R7 shape', 'A value is used as its signature types it: a function returning an array or ?type is never read as a string, and null is never read as empty (check null, and use count/foreach for lists)', 'decisions/0182 §2.1, Corrections draft-data-shape'].\n2. collect: new helper calledSignatures(text, read) next to collect finds each Class::method( call in the carried files, reads app/lib/Class.php through the mirror, and stores that method's declaration line and its @return docblock line in ctx['sigs'] (capped by draft_excerpt_lines; a class that can't be read is listed as unread, not guessed).\n3. prompt: adds a SIGNATURES CALLED section (class::method, params, return type) before the files; formatWords tells the drafter to use them as typed and to put any unseen signature under PLAN as Assumes.\n4. check: new helper shapeMisuse(changes, sigs) flags NEW text that casts (string), implodes-as-scalar, trim()s or concatenates a call whose signature returns array, or tests empty() on a call that returns ?type, and returns ['questions', 'file: Class::method returns array/null, read as a string/empty'] so the draft goes back with the reason.\nTest (added by the apply session, tools/draft-tests/): shapeMisuse flags (string)Class::list() on an array return and empty() on a nullable return, passes the typed use; collect's ctx carries the signature; prompt shows it. Done-when: named on #888 with that test.\nFollow-up (not here): other task-call steps (review, apply) reading signatures.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
@@ -6743,9 +6743,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11392,7 +11392,7 @@
     "logic": "DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given",
     "ticket": {
      "id": 888,
-     "state": "implementation",
+     "state": "confirmation",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-888"
     },
     "reopened": 0
@@ -11711,7 +11711,7 @@
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
-   "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 implementation",
+   "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 confirmation",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
   ]
@@ -11728,10 +11728,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17778,
+   "agent": 17781,
    "escalation": 241,
    "substitution": 576,
-   "person": 3156,
+   "person": 3157,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11842,10 +11842,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 610,
+    "agent": 613,
     "escalation": 7,
     "substitution": 22,
-    "person": 463,
+    "person": 464,
     "governance": 4
    }
   ],
@@ -11919,7 +11919,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1090,
+    "person": 1091,
     "governance": 22
    },
    {
@@ -11948,7 +11948,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14726,
+    "agent": 14728,
     "escalation": 167,
     "substitution": 369,
     "person": 1172,
@@ -12036,7 +12036,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 695,
+    "agent": 696,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12930,7 +12930,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 222,
+    "person": 223,
     "governance": 3
    },
    {
@@ -12945,7 +12945,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 355,
+    "agent": 357,
     "escalation": 7,
     "substitution": 9,
     "person": 146,
@@ -13008,7 +13008,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 103,
+    "agent": 104,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13207,8 +13207,8 @@
   "planning": 161,
   "briefs_being_completed": 7,
   "building": 5,
-  "implementation": 3,
-  "confirmation": 78,
+  "implementation": 2,
+  "confirmation": 79,
   "stuck": 45,
   "done": 970
  }
