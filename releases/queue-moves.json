@@ -1,59 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2162,
-   "record": {
-    "kind": "decision",
-    "body": "Independent verifier dispatched as the PM's request (blueprint Step 11; the senior CEO's stopgap, 08:06 UTC): a Sonnet session acting as the audit team's Verifier, which didn't build #757. The PM's verify passed twice (04:51, 07:50), but #2162 waits on 'its verifier's pass on live' and no code dispatches one.",
-    "role": "CEO"
-   },
-   "n": 19736,
-   "at": "2026-12-18T08:06:41Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "After a PM verify pass, code dispatches the audit team's independent verifier, so Done is reached without a session",
-    "why": "#2162's PM verify passed at 04:51 and 07:50 and it stays at Confirmation, 'expected: when its verifier's pass on live'. #2090 closed only because a session verifier happened to pass it (move 18521). #2033, #2032 and #2034 will wait the same way. Nothing in code starts the independent verifier.",
-    "source": "Senior CEO, 2026-12-18 08:06 UTC; #2090, #2162",
-    "goal": "Live harm: no ticket with a release reaches Done unless a session happens to verify it independently",
-    "goal_words": "Live harm: no ticket with a release reaches Done unless a session happens to verify it independently",
-    "level": "critical",
-    "type": "issue",
-    "words": "ADR check: already set. Blueprint Step 11: the PM calls the audit team after Publish, the Verifier member checks each Done-when item, and only the team's pass sets Done; R0: code does the routine work. This repairs a set rule. Suggested Done when: a named test where a ticket at Confirmation whose PM verify ended done (passHeld empty) gets one Verifier call dispatched (a task call kind 'independent-verify', or the team's verifier role), never a session that built its release; and its pass closes the ticket through DecidingPm.",
-    "refs": []
-   },
-   "n": 19737,
-   "at": "2026-12-18T08:06:44Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2079,
-   "lane": "it-manager",
-   "n": 19738,
-   "at": "2026-12-18T08:07:01Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2171,
-   "lane": "it-manager",
-   "n": 19739,
-   "at": "2026-12-18T08:07:04Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2079,
-   "record": {
-    "kind": "decision",
-    "body": "Re-routed to the IT Manager's lane (Staging & Release Workers; senior CEO 08:06 UTC): staging's test-account sign-in failures now block every release. #2110 r3 (release #769) sat 3 looks 'the test accounts couldn't sign in' (07:50-07:58) and was routed to the Founder, which is mis-routed: it's not his question. #2171's 00:27-00:45 outage looks like the same cause (staging not answering, sign-in failing 3 of 3). Prioritise this ahead of other Release & QA work: it unblocks one of Jason's requests (#2110). Check the test accounts, sessions, two-step and rate limits, and staging's database connections against both incidents.",
-    "role": "CEO"
-   },
-   "n": 19740,
-   "at": "2026-12-18T08:07:06Z"
-  },
-  {
    "session": "Verifier (session_01CXLi5kkDPdyQgvt98yUacB)",
    "id": 2162,
    "record": {
@@ -6455,7 +6402,18 @@
    },
    "n": 20342,
    "at": "2026-12-18T14:06:40Z"
+  },
+  {
+   "session": "PM task call (1236-261218140052)",
+   "id": 1236,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): fail \u00b7 verify call 1236-261218140052 \u00b7 verify: fail, 2 page(s) read; quoted words missing: \"Takedowns and the guide audit\" not on /admin/social/takedowns at 1280; \"Takedowns and the guide audit\" not on /admin/social/takedowns at 390 (run: https://github.com/degraffics/traversence/actions/runs/50310911923). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 20343,
+   "at": "2026-12-18T14:07:22Z"
   }
  ],
- "last_n": 20342
+ "last_n": 20343
 }
