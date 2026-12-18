@@ -8,7 +8,7 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/Corrections.php")) { fwrite(STDERR, "usage: php corrections_db.php <app folder>\n"); exit(2); }
-foreach (['Database', 'ControlLog', 'GaugeTasks', 'QueueTruth', 'QueueDispatch', 'TeamRoster', 'Corrections'] as $c) require_once "$app/lib/$c.php";
+foreach (['Database', 'ControlLog', 'GaugeTasks', 'QueueTruth', 'QueueDispatch', 'TeamRoster', 'PmCommand', 'Corrections'] as $c) require_once "$app/lib/$c.php";
 $pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';charset=utf8mb4', getenv('DB_USERNAME') ?: 't', getenv('DB_PASSWORD') ?: 't', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $pdo->exec('DROP DATABASE IF EXISTS cor_test'); $pdo->exec('CREATE DATABASE cor_test CHARACTER SET utf8mb4'); $pdo->exec('USE cor_test');
 $pdo->exec("SET time_zone = '+00:00'");
@@ -52,6 +52,8 @@ $ok(str_contains($res[0] ?? '', 'refused') && str_contains($res[0] ?? '', 'No re
 $res = GaugeTasks::fromGit($pdo, $mv(4, ['id' => $c, 'record' => ['kind' => 'incident', 'body' => 'R7: the review approved SQL unrun', 'etype' => 'review-sql-unrun', 'eby' => 'CEO review']]));
 $ok(str_contains($res[0] ?? '', 'recorded (incident, review-sql-unrun)') && $pdo->query("SELECT etype FROM control_ticket_sessions WHERE task_id = $c AND kind = 'incident'")->fetchColumn() === 'review-sql-unrun', 'a record move carries its type through (' . ($res[0] ?? '') . ')');
 
+// the PM's own 0182 incident on that failed call is typed by TaskCall now, a second record of the type: left out, this tests the audit's tally
+$pdo->exec("DELETE FROM control_ticket_sessions WHERE kind = 'incident' AND eby = 'TaskCall'");
 // 4. the audit: one of a type opens nothing; the second opens one ticket for its owning role; again: still one
 $line = Corrections::audit($pdo);
 $ok(!str_contains($line, 'opened') && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE gauge = 'area:corrections'")->fetchColumn() === 0, 'one correction of each type: tallied, no ticket (' . $line . ')');
@@ -94,7 +96,7 @@ $dds = current(array_filter($rep['types'] ?? [], fn ($t) => $t['type'] === 'draf
 $ok($dds && $dds['total'] === 3 && $dds['trend'] === 'up' && $dds['new_since_last_audit'] === 2 && $dds['by'] === ['batch draft' => 3], 'by type: its total, trend against the audit\'s previous day, and who made it');
 $ok($dds && $dds['logic'] === Corrections::TYPES['draft-data-shape'][3] && $dds['ticket']['id'] === (int) $tk['id'] && $dds['reopened'] === 1, 'each pattern names the logic it points to and its ticket');
 $ok(($rep['by_role_or_step']['batch draft'] ?? 0) === 3 && ($rep['by_role_or_step']['CEO review'] ?? 0) === 3, 'by role or step');
-$ok(count($rep['drafts_returned_last_day']) === 3 && ($rep['untyped']['count'] ?? 0) === 2 /* the R6 below, and the PM's own 0182 incident on the failed call */ && $rep['untyped']['last_day'][0]['words'] === 'R6: silent claim', 'the drafts returned in the last day, and a correction with no type counted for the PM to type');
+$ok(count($rep['drafts_returned_last_day']) === 3 && ($rep['untyped']['count'] ?? 0) === 1 /* the R6 below: the failed call's own records are typed */ && $rep['untyped']['last_day'][0]['words'] === 'R6: silent claim', 'the drafts returned in the last day, and a correction with no type counted for the PM to type');
 $ok(count($rep['proposals']) >= 2 && str_contains(implode(' ', $rep['proposals']), 'DraftCheck'), 'its proposals: each repeated type with the logic to change');
 $g = GaugeTasks::report($pdo);
 $ok(isset($g['corrections']['types']) && count($g['corrections']['types']) === count($rep['types']), 'the PM\'s status report (GaugeTasks::report → build-requests.json) carries it');
@@ -113,6 +115,44 @@ $src = (string) file_get_contents("$app/scripts/team_audit_tick.php");
 $ok(strpos($src, "Scheduler::run('team_audit_tick')") < strpos($src, 'Staging::here()) {') && !preg_match('/!Staging::here\(\)\)\s*exit/', $src) && str_contains($src, 'Corrections::audit'), 'team_audit_tick records its run first and tallies on live (it exited there before)');
 require_once "$app/lib/Scheduler.php";
 $ok(!in_array('team_audit_tick', Scheduler::QUIET, true) && isset(Scheduler::JOBS['team_audit_tick']) && in_array('team_audit_tick', Scheduler::AUTO, true), 'it is no longer quiet: a missed day shows as late on the board');
+
+// 8. #1209 'wrong-stage': a ticket whose recorded stage disagrees with its records is flagged (PmCommand::reconcile → pm_flags), shown on its
+// Work-queue row and cleared when fixed; a later 'wrong-stage' correction after the ticket is done reopens it (Corrections::REPEAT)
+$ws0 = $f; $now = time(); $at = gmdate('Y-m-d H:i:s', $now - 600);
+$ok(isset(Corrections::TYPES['wrong-stage']) && PmCommand::FLAG_WORDS['wrong-stage'] !== '', 'wrong-stage is a typed correction and a named flag');
+$m = fn (array $r, array $recs = []) => PmCommand::mismatches($r + ['ticket' => 'work', 'stage_at' => $at, 'at' => $at, 'priority' => 2], $recs, $now);
+$ok(isset($m(['stage' => 'planning', 'rel' => 'rel-1.zip'])['wrong-stage']), 'Planning with a release named: wrong stage');
+$ok(isset($m(['stage' => 'confirmation', 'rel' => ''])['wrong-stage']) && isset($m(['stage' => 'implementation', 'rel' => ''])['wrong-stage']), 'Implementation or Confirmation with no release and no landing: wrong stage');
+$ok(!isset($m(['stage' => 'confirmation', 'rel' => ''], [['session' => 'PM', 'at' => $at, 'kind' => 'result', 'body' => 'Landed on main: abc123']])['wrong-stage']), 'a tools-only ticket (Landed on main) is at its stage');
+$ok(isset($m(['stage' => 'implementation', 'rel' => 'rel-1.zip'], [['session' => 'ReleaseWatch', 'at' => gmdate('Y-m-d H:i:s', $now - 60), 'kind' => 'outcome', 'body' => 'Release #1 synced and byte-checked by the site']])['wrong-stage']), 'byte-checked after it moved to Implementation: wrong stage');
+$ok(!isset($m(['stage' => 'implementation', 'rel' => 'rel-2.zip'], [['session' => 'ReleaseWatch', 'at' => gmdate('Y-m-d H:i:s', $now - 3600), 'kind' => 'outcome', 'body' => 'Release #1 synced and byte-checked by the site']])['wrong-stage']), 'an older release\'s byte-check (a retake) is no wrong stage');
+$ok(!isset($m(['stage' => 'building', 'rel' => 'rel-1.zip'])['wrong-stage']) && !isset($m(['stage' => 'planning', 'rel' => ''])['wrong-stage']) && !isset($m(['stage' => '', 'rel' => ''])['wrong-stage']), 'Building with a release, Planning with none, and no stage: all true');
+$w = GaugeTasks::add($pdo, 'area:records', 'Ticket W', 'test', 'test', 'tester', 0);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'implementation', rel = '', stage_at = ? WHERE id = ?")->execute([$at, $w]);
+$out = PmCommand::reconcile($pdo, GaugeTasks::task($pdo, $w), $now);
+$open = (int) $pdo->query("SELECT COUNT(*) FROM pm_flags WHERE task_id = $w AND kind = 'wrong-stage' AND cleared_at IS NULL")->fetchColumn();
+$ok($open === 1 && str_contains(implode(' ', $out), 'a ticket at the wrong stage raised'), 'reconcile raises one pm_flags row (' . implode(' ', $out) . ')');
+PmCommand::reconcile($pdo, GaugeTasks::task($pdo, $w), $now);
+$ok((int) $pdo->query("SELECT COUNT(*) FROM pm_flags WHERE task_id = $w AND kind = 'wrong-stage'")->fetchColumn() === 1, 'again: still one flag');
+$row = current(array_filter(GaugeTasks::queue($pdo), fn ($x) => (int) $x['id'] === $w));
+$ok($row && isset($row['flags']['wrong stage']) && str_contains($row['flags']['wrong stage'], 'Implementation'), 'the Work queue\'s live row carries it');
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'building' WHERE id = ?")->execute([$w]);
+$out = PmCommand::reconcile($pdo, GaugeTasks::task($pdo, $w), $now);
+$ok((int) $pdo->query("SELECT COUNT(*) FROM pm_flags WHERE task_id = $w AND kind = 'wrong-stage' AND cleared_at IS NULL")->fetchColumn() === 0 && str_contains(implode(' ', $out), 'cleared'), 'fixed: the flag is cleared (' . implode(' ', $out) . ')');
+$row = current(array_filter(GaugeTasks::queue($pdo), fn ($x) => (int) $x['id'] === $w));
+$ok($row && !isset($row['flags']['wrong stage']), 'and gone from the row');
+// the type's second correction opens its ticket; a third after it is done reopens it
+QueueDispatch::record($pdo, $a, 'CEO (s1)', 'incident', 'R7: ticket at Confirmation with no release', 'CEO', ['etype' => 'wrong-stage', 'eby' => 'routing']);
+QueueDispatch::record($pdo, $b, 'CEO (s1)', 'incident', 'R7: ticket at Planning with a release', 'CEO', ['etype' => 'wrong-stage', 'eby' => 'routing']);
+$line = Corrections::audit($pdo);
+$wp = $pdo->query("SELECT task_id FROM correction_patterns WHERE etype = 'wrong-stage'")->fetchColumn();
+$ok($wp && str_contains($line, 'opened #' . $wp . ' wrong-stage'), 'the second wrong-stage correction opens its ticket (' . $line . ')');
+$pdo->exec('UPDATE control_ticket_sessions SET at = at - INTERVAL 2 HOUR');
+$pdo->prepare("UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP() - INTERVAL 1 HOUR, done_how = 'Done: the check', stage = 'confirmation' WHERE id = ?")->execute([(int) $wp]);
+QueueDispatch::record($pdo, $c, 'CEO (s1)', 'incident', 'R7: wrong stage again', 'CEO', ['etype' => 'wrong-stage', 'eby' => 'routing']);
+$line = Corrections::audit($pdo);
+$ok(GaugeTasks::task($pdo, (int) $wp)['cleared_at'] === null && str_contains($line, 'reopened #' . $wp . ' wrong-stage'), 'a wrong-stage correction after it is done reopens it (' . $line . ')');
+echo 'wrong-stage cases: ' . ($f === $ws0 ? 'all passed' : ($f - $ws0) . ' failed') . "\n";
 
 $pdo->exec('DROP DATABASE cor_test');
 echo $f ? "\n$f failed\n" : "\nall passed\n";
