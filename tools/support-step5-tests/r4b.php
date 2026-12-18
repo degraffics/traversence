@@ -66,7 +66,7 @@ $ok('privacy: plain words, a traversence.com address and a ticket number pass', 
 // ---- Respond: delivered only when the route says so ---------------------------------------------------------------------------------------
 $r = $S::reply($pdo, $a, 'Your hours now save. Thank you for telling us.', 'Support agent', 'America/Phoenix', $seam($good));
 $rl = $lines($a, 'reply');
-$ok('Respond: a delivered route (Pulse delivered, email sent) stores delivered = 1 and the delivery words', $r['ok'] && $r['delivered'] && count($rl) === 1 && (int) $rl[0]['delivered'] === 1 && strpos($rl[0]['delivery'], 'Pulse: delivered. Email: sent') !== false && $rl[0]['agent'] === 'Support agent', $rl);
+$ok('Respond: a delivered route (Pulse delivered, email sent) stores delivered = 1 and the delivery words', $r['ok'] && $r['delivered'] && count($rl) === 1 && (int) $rl[0]['delivered'] === 1 && strpos($rl[0]['delivery'], 'In their Pulse; email accepted by the mail server') !== false && $rl[0]['agent'] === 'Support agent', $rl);
 $ok('Respond: the send got the ticket\'s thing key (ticket number and count), a title naming the subject, and the body as written', count($calls) === 1 && $calls[0]['thing'] === 'support:' . $S::ticket($pdo, $a)['ticket_no'] . ':1' && strpos($calls[0]['title'], 'Hours will not save') !== false && $calls[0]['body'] === 'Your hours now save. Thank you for telling us.', $calls);
 $ok('Respond: hasDeliveredReply is now true; the ticket did not move or escalate', $S::hasDeliveredReply($pdo, $a) && $status($a) === 'Diagnosing' && $tierOf($a) === 1);
 $S::reply($pdo, $a, 'One more thing: it also works on the phone.', 'Support agent', '', $seam($good));
@@ -133,7 +133,7 @@ $r = $S::reply($pdo, $rA, 'Your hours save now.', 'Support agent', '');
 $mid = (int) $pdo->query("SELECT id FROM comms_messages WHERE kind = 'support.reply' AND to_user = 8")->fetchColumn();
 $route = $pdo->query("SELECT via, stage FROM comms_route WHERE message_id = $mid ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 $stages = array_map(fn ($x) => $x['via'] . ':' . $x['stage'], $route);
-$ok('real Notify to a test account: Pulse created, addressed, delivered and the email "sent" (Mailer drops a test address, so nobody is emailed) → delivered', in_array('pulse:delivered', $stages, true) && in_array('email:sent', $stages, true) && $r['delivered'] === true && $S::hasDeliveredReply($pdo, $rA), [$stages, $r]);
+$ok('real Notify to a test account: Pulse created, addressed, delivered and the email "held: test account" (Mailer sends a test address nothing and says so, never "sent") → delivered on the stated hold', in_array('pulse:delivered', $stages, true) && in_array('email:held', $stages, true) && !in_array('email:sent', $stages, true) && $r['delivered'] === true && strpos($lines($rA, 'reply')[0]['delivery'], 'held: test account') !== false && $S::hasDeliveredReply($pdo, $rA), [$stages, $r]);
 $ok('the message is in the member\'s Pulse with the ticket thread key and the dashboard link', (string) $pdo->query("SELECT CONCAT(thread, '|', url, '|', sender_name) FROM comms_messages WHERE id = $mid")->fetchColumn() === 'support:' . $S::ticket($pdo, $rA)['ticket_no'] . '|/user/dashboard.php#pulse|Traversence support');
 $rB = $mk('Real path, no address', ['sender_uid' => 9]); $to($rB, 'Diagnosing');
 $r = $S::reply($pdo, $rB, 'Your hours save now.', 'Support agent', '');

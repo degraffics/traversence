@@ -80,13 +80,13 @@ for (const w of [1280, 390]) {
   p = await open('r4b-lines');
   await p.evaluate(() => { document.getElementById('st-thread').open = true; document.getElementById('st-thread').classList.add('all'); });
   const th = await p.locator('#st-thread').innerText();
-  ok(`${w}: the thread shows the reply with "Delivered." and the requester's reply`, th.includes('Your hours now save. Delivered.') && th.includes('Thank you, I can see it.') && th.includes('Maria Member'), th);
+  ok(`${w}: the thread shows the reply with what is known (In their Pulse; email accepted by the mail server) and the requester's reply`, th.includes('Your hours now save. In their Pulse; email accepted by the mail server.') && th.includes('Thank you, I can see it.') && th.includes('Maria Member'), th);
   ok(`${w}: no sideways scroll with the lines`, await sw(p));
   await p.close();
   p = await open('r4b-bounce');
   await p.evaluate(() => { document.getElementById('st-thread').open = true; document.getElementById('st-thread').classList.add('all'); });
   const tb = await p.locator('#st-thread').innerText();
-  ok(`${w}: the thread shows "Not delivered." for a bounced reply and the Escalated move`, tb.includes('Hello Not delivered.') && tb.includes('Escalated'), tb);
+  ok(`${w}: the thread shows "Not delivered." for a bounced reply and the Escalated move`, tb.includes('Hello Not delivered:') && tb.includes('Escalated'), tb);
   if (w === 1280) await shot(p, 'r4b-bounce');
   await p.close();
 
