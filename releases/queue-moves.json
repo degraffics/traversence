@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "PM run 50279546723 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20052,
-   "at": "2026-12-18T10:49:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50279546723)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
     "body": "PM triage run 50279546723: 2 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
     "role": ""
    },
@@ -4272,7 +4261,18 @@
    },
    "n": 20451,
    "at": "2026-12-18T17:51:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gzUWzYLEwJUYkL8HQ)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Named gaps for r4b (suggestions in handoffs/2263-r4b-map.json): (1) no inbound channel: suggest routing support@ through Mailboxes to SupportQueue::inbound keyed by the support:<ticket_no> thread token, and answering in the member's Pulse; (2) no bounce read-back after SMTP accept on system mail: suggest sending support.reply by the ses engine or reading Bluehost bounce mail into comms_route; (3) Mailer drops test/staging mail while Notify writes 'sent': suggest Notify write email 'held' (test account) when Mailer skips; (4) a held email is never re-read: suggest r5 tick() re-reads undelivered replies.",
+    "role": ""
+   },
+   "n": 20452,
+   "at": "2026-12-18T17:51:55Z"
   }
  ],
- "last_n": 20451
+ "last_n": 20452
 }
