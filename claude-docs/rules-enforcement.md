@@ -133,8 +133,8 @@ What failed on 2026-12-18 is first.
 | D0184-5 | decisions/0184-the-support-queue.md, §5 | A result without evidence is never a Go. |
 | NO-DEAD-END | decisions/0184-the-support-queue.md, §5 note 2026-12-18 | no gos have steps included to resolve failed instances. no deadends! |
 | D0184-7 | decisions/0184-the-support-queue.md, §7 note 2026-12-18 | Only Tier V reaches Jason, and it reaches him on its ticket. |
-| NEW-NEEDS-SEARCH | CLAUDE.md, R3 | Never invent what's already set: |
-| FAILURE-IS-A-TICKET | handoffs/senior-ceo-2026-12-18c.md, 1. Rulings and directions from Jason this session | a log line alone is a dead end |
+| NEW-NEEDS-SEARCH | decisions/0184-the-support-queue.md, §5 note 2026-12-18 (NEW-NEEDS-SEARCH) | Anything new must cite an R3 search first |
+| FAILURE-IS-A-TICKET | decisions/0184-the-support-queue.md, §5 note 2026-12-18 (FAILURE-IS-A-TICKET) | So a failure is never a log line alone |
 | HANDOFF-NO-PROCEDURE | releases/queue-moves.json, #2276 move 20500 | hand-offs carry only state and pointers, never procedures |
 
 ## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)
