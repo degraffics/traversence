@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T05:34:47.766Z",
+ "at": "2026-12-18T05:41:11.679Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -280,14 +280,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T09:30:25Z"
-  },
-  {
-   "id": 877,
-   "what": "Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T12:30:30Z"
   },
   {
    "id": 887,
@@ -4494,43 +4486,6 @@
    "late": false
   },
   {
-   "id": 692,
-   "at_utc": "2026-12-10T08:26:37Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit",
-   "what": "R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #192, #267, #268, #269, #299.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "r38-timing-692.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "Files: app/lib/Scheduler.php::JOBS,AUTO (add a KIND map: each job internal or outside, with outside jobs carrying limit and pace text; a function kinds() the Scheduled tasks page and tests read); app/lib/Dispatcher.php::wake,CLASS_OF (wake(releases_tick) callable by events; add a wake for every internal job a ping can reach); app/lib/BeforeAfter.php::advance,tickPace (verdict read from main publishes on pass or withdraws on block now; wakes releases_tick when a verdict is committed); app/lib/Releases.php::tick,checkedByAdvocates (timer stays the fallback only; unchanged outcome); website/api/releases-pull.php (the ping: the 60 s \"too soon\" 429 refuses a verdict ping that follows a build ping, so a verdict is never refused, only a repeat build look; wake the dispatcher); app/scripts/releases_tick.php (comment/early-exit unchanged, runs as fallback). Outside jobs (GitHub, cPanel, QuickBooks, NWS, AZ511, Wikimedia, openrouteservice, Supabase) documented in KIND with their limit and pace; none changed beyond that. Test the apply session adds: tools/piece3-tests/ verdict-on-main test: a pass verdict publishes and a block withdraws within 60 s of the ping even right after a build ping; plus a Scheduler test that every JOBS key has a KIND. Follow-up: moving every internal routine job off its cron timer onto events is left to later tickets, one per job.",
-   "done_when": "Scheduler::JOBS is listed with each job marked internal or outside; every internal job fires on its event within seconds, the timer only as fallback; a release with a verdict on main publishes or withdraws within 1 minute (tested); outside jobs are documented with their limit and pacing, none hammering a service.",
-   "session": "PM task call (692-261218053434)",
-   "returned": "",
-   "help": [
-    "Help request: task call 692-261211181503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 693,
    "at_utc": "2026-12-10T08:26:37Z",
    "gauge": "area:ladder",
@@ -6713,11 +6668,11 @@
    "tier": null,
    "build_brief": "Confirmed live (release #490): DbUpdates::all() marks a file 'run' only by its db_updates_log ok+same hash, or (no row-writing, all tables/columns/indexes present) via DbCopies::writesData; ranAlready() returns false for data files; autoRun()'s 1050/1060/1061/1091 catch skips data files and records the failure. No behaviour change needed. Draft: app/lib/DbUpdates.php only, a comment on all() and autoRun() naming decisions/0162 note 2026-12-10, so #697 can move on. Zip-check refusal (tools/page-audit/zipcheck.py): ruled out, since the runtime now always runs a data file, so a file whose tables exist is harmless, and zipcheck has no live schema. Test: the apply session adds a tools/migration-tests case (a data file with CREATE TABLE IF NOT EXISTS on an existing table plus INSERT stays notrun and runs its inserts). No follow-up.",
    "done_when": "decisions/0162's 2026-12-10 note (release #490, live) is confirmed in DbUpdates: a data file is never marked applied because its tables exist, and the zip check's refusal of such a file is either built or ruled out; #697 can then move on.",
-   "session": "",
+   "session": "PM task call (877-261218053928)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6726,9 +6681,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11631,7 +11586,7 @@
    }
   ],
   "untyped": {
-   "count": 328,
+   "count": 322,
    "last_day": [
     {
      "record": 35859,
@@ -11783,10 +11738,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17756,
+   "agent": 17765,
    "escalation": 241,
    "substitution": 576,
-   "person": 3134,
+   "person": 3141,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11897,10 +11852,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 588,
+    "agent": 597,
     "escalation": 7,
     "substitution": 22,
-    "person": 441,
+    "person": 448,
     "governance": 4
    }
   ],
@@ -11974,12 +11929,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1080,
+    "person": 1084,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1041,
+    "agent": 1042,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12003,10 +11958,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14708,
+    "agent": 14714,
     "escalation": 167,
     "substitution": 369,
-    "person": 1160,
+    "person": 1163,
     "governance": 106
    },
    {
@@ -12091,7 +12046,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 692,
+    "agent": 694,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12985,13 +12940,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 212,
+    "person": 216,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 19,
+    "agent": 20,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13000,10 +12955,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 337,
+    "agent": 343,
     "escalation": 7,
     "substitution": 9,
-    "person": 134,
+    "person": 137,
     "governance": 1
    },
    {
@@ -13063,7 +13018,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 100,
+    "agent": 102,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13259,11 +13214,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 163,
+  "planning": 162,
   "briefs_being_completed": 7,
-  "building": 4,
+  "building": 5,
   "implementation": 2,
-  "confirmation": 79,
+  "confirmation": 78,
   "stuck": 45,
   "done": 970
  }
