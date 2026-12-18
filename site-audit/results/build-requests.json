@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T00:18:08.645Z",
+ "at": "2026-12-18T00:28:09.663Z",
  "ready_to_run": [
   {
    "id": 82,
@@ -224,14 +224,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T08:26:37Z"
-  },
-  {
-   "id": 695,
-   "what": "Every existing page in its place: one stray-page audit, then each page folded in or retired",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-17T22:15:10Z",
-   "at_utc": "2026-12-10T08:26:38Z"
   },
   {
    "id": 696,
@@ -4774,15 +4766,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 4,
    "build_brief": "Tools-only: no site file, no site release; the report is a repository file. Answers to the draft's questions: the mirror root is the --mirror argument (a traverse-3way-sync checkout), as routes-check.py takes it; reach.index(mirror) returns (texts, used_by) keyed by 'website/…' and 'app/…' paths and its site_files() already includes app/admin/manifests.php, so manifests count as links with no extra path; reach.page_url(path) gives a page's address or None for endpoints. Registers: pages.md and archive.md are read as text the way routes-check.py's routes_named() and its 'url in archive' test do (import them, do not re-parse); page-tree.md rows are '| `/addr` | `file` | Session | Bar | Listed | Decisions |'.\ntools/page-audit/stray-pages.py (new, beside routes-check.py): main() takes --mirror and --docs, calls reach.index, writes site-audit/stray-pages.md (one table: page, kind, evidence, proposal; header says generated, do not edit) and site-audit/results/stray-pages.json. orphans(texts,used_by): a page_url() page whose used_by holds no other page or manifests.php and not a router-reached admin/portal page (routes-check's rewrite list). duplicates(texts): pages with equal <title>/h1 or one address from two files (foo.php and foo/index.php). strays(): pages in neither pages.md nor archive.md (routes-check evidence). propose(row): 'fold into <page>' (a duplicate's twin, or the page that links most to it) or 'retire' (orphan with no archive entry, or forwarding only), always with the evidence; nothing applied. Read only.\ntools/page-audit/test_stray_pages.py (the apply session adds it): a fixture mirror with one orphan, one duplicate, one stray, one linked page and one manifest-linked page; asserts each lands in the right kind with a proposal and the linked ones are absent; and a second run gives identical output.\ntools/page-audit/README.md: one index line for stray-pages.py. Follow-up, not this release: each fold or retire ships as its own ticketed release from the report (R3 prior ruling check and archive.md first).",
    "done_when": "One audit report lists every orphan, duplicate and stray page, each with a proposed fold or retire; each fold or retire then ships as its own release (ticket's words, #618).",
-   "session": "",
+   "session": "PM task call (695-261218002716)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4791,9 +4783,9 @@
    "offered_utc": "2026-12-17T22:15:10Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on its release",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9955,7 +9947,7 @@
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "session": "PM task call (2067-261218000804)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -11333,11 +11325,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 38,
-    "new_since_last_audit": 38,
+    "total": 39,
+    "new_since_last_audit": 39,
     "trend": "new",
     "by": {
-     "TaskCall": 29,
+     "TaskCall": 30,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11628,7 +11620,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 167,
+   "TaskCall": 168,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11734,8 +11726,14 @@
    }
   ],
   "untyped": {
-   "count": 392,
+   "count": 391,
    "last_day": [
+    {
+     "record": 34843,
+     "ticket": 2067,
+     "kind": "outcome",
+     "words": "Task call 2067-261218000804: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
     {
      "record": 34781,
      "ticket": 161,
@@ -11849,18 +11847,12 @@
      "ticket": 199,
      "kind": "outcome",
      "words": "Task call 199-261217223016: failed · code and Live byte-check match the ticket, but the founder notice tests are red (8…"
-    },
-    {
-     "record": 34262,
-     "ticket": 160,
-     "kind": "incident",
-     "words": "0182: ticket #160 · task #160 · 2026-12-17 22:30 UTC · No activity for 5.5 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
-   "verify-unread (38): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (39): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
@@ -11886,10 +11878,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17218,
+   "agent": 17226,
    "escalation": 239,
    "substitution": 554,
-   "person": 2722,
+   "person": 2739,
    "governance": 195
   },
   "agent_share": 0.956,
@@ -12000,10 +11992,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 50,
+    "agent": 58,
     "escalation": 5,
     "substitution": 0,
-    "person": 29,
+    "person": 46,
     "governance": 0
    }
   ],
@@ -12077,7 +12069,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 880,
+    "person": 889,
     "governance": 19
    },
    {
@@ -12114,10 +12106,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14412,
+    "agent": 14419,
     "escalation": 165,
     "substitution": 360,
-    "person": 1037,
+    "person": 1042,
     "governance": 105
    },
    {
@@ -12125,7 +12117,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 66,
-    "person": 328,
+    "person": 330,
     "governance": 24
    },
    {
@@ -12157,7 +12149,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 23,
-    "person": 112,
+    "person": 113,
     "governance": 10
    },
    {
@@ -12194,7 +12186,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 598,
+    "agent": 599,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13061,16 +13053,16 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 12,
+    "person": 21,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 41,
+    "agent": 48,
     "escalation": 5,
     "substitution": 0,
-    "person": 11,
+    "person": 16,
     "governance": 0
    },
    {
@@ -13079,13 +13071,22 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 8,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-18",
+    "role": "Unrouted",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
     "governance": 0
    },
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 6,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13272,11 +13273,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 175,
+  "planning": 174,
   "briefs_being_completed": 4,
   "building": 4,
   "implementation": 1,
-  "confirmation": 70,
+  "confirmation": 71,
   "stuck": 42,
   "done": 983
  }
