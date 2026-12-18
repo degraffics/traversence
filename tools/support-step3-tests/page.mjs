@@ -5,7 +5,10 @@
 //   php tools/support-step3-tests/page.php <app> /tmp/pg && node tools/support-step3-tests/page.mjs /tmp/pg
 import { createRequire } from 'module'; const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const dir = process.argv[2]; let fails = 0, n = 0;
+// the runner passes <site root>/app (as for page.php): the states' pages are then written here first; a directory of them (page.php's outdir) is used as it is
+import fs0 from 'fs'; import os0 from 'os'; import cp0 from 'child_process'; import path0 from 'path';
+let dir = process.argv[2]; let fails = 0, n = 0;
+if (!fs0.existsSync(dir + '/ready.html')) { const out = fs0.mkdtempSync(path0.join(os0.tmpdir(), 'du-pg-')); const r = cp0.spawnSync('php', [path0.join(path0.dirname(new URL(import.meta.url).pathname), 'page.php'), dir, out], { encoding: 'utf8' }); if (r.status !== 0) { console.log(r.stdout + r.stderr); process.exit(1); } dir = out; }
 const ok = (name, c, got) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + name + (!c && got !== undefined ? ' — ' + JSON.stringify(got).slice(0, 300) : '')); if (!c) fails++; };
 const b = await chromium.launch();
 const open = async (w, name, answer) => {
