@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Builder (pm-run 50287100206, group 000)",
-   "id": 7,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50287100206: question \u00b7 #7 and #9 can't be claimed because the site's ticket list still shows both at hold (last exported 11:18Z, before the PM moved them to Building at 11:39Z); needs a fresh export or a PM re-delivery. \u00b7 cost $0.74 (the builder's call, for the group #7, #9). https://github.com/degraffics/traversence/actions/runs/50287100206",
-    "role": "Builder"
-   },
-   "n": 20151,
-   "at": "2026-12-18T11:48:37Z"
-  },
-  {
-   "session": "Builder (pm-run 50287100206, group 000)",
    "id": 9,
    "record": {
     "kind": "result",
@@ -4347,7 +4336,24 @@
    },
    "n": 20550,
    "at": "2026-12-18T21:10:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A release's paused live check clears itself on a passing re-check (#784)",
+    "why": "Jason: 'Paused requiring a button is absurd \u2026 it should clear on recheck.' Releases.php (a) checks ~1413 / publish ~1696 set paused=1 on failure, and a passing re-check never clears it; (b) only the button re-runs a live check; (c) a timeout on an unchanged page (/, /faq.php) counted as a failure, against decisions/0184 \u00a73 (couldn't check never blocks).",
+    "source": "decisions/0184 \u00a73; R38; #2258 move 20469",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "Release #784 clears by itself on live, with evidence; a passing re-check sets paused=0; a couldn't-check re-runs on the next tick within limits; a timeout on an unchanged page never pauses; #2258's 'Jason presses re-check' step dropped.",
+    "type": "issue",
+    "words": "Jason: 'Paused requiring a button is absurd \u2026 it should clear on recheck.' Releases.php (a) checks ~1413 / publish ~1696 set paused=1 on failure, and a passing re-check never clears it; (b) only the button re-runs a live check; (c) a timeout on an unchanged page (/, /faq.php) counted as a failure, against decisions/0184 \u00a73 (couldn't check never blocks).",
+    "refs": []
+   },
+   "n": 20551,
+   "at": "2026-12-18T21:11:54Z"
   }
  ],
- "last_n": 20550
+ "last_n": 20551
 }
