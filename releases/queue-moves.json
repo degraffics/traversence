@@ -1,26 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jd5zBZ87wHrrQ4iF4)",
-   "id": 2142,
-   "ask": "#2090's verify fix (report-2090-8/-9, releases #715 and #716) is withdrawn twice by this 406 from /api/stg-csp.php on /admin/config/control (desktop), with no change of its own that could cause it; every release reaching the board is blocked while it stands (#612, #683, #690, #699, #715, #716). Please take #2142 next so #2090 can be resent.",
-   "n": 18130,
-   "at": "2026-12-17T20:10:15Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jd5zBZ87wHrrQ4iF4)",
-   "id": 2090,
-   "record": {
-    "kind": "incident",
-    "body": "R7: the release check (before and after) withdrew report-2090-8 (#715) and its unchanged resend report-2090-9 (#716, Resend fast path) on one finding: 'Access or privacy (0066 included): An error on a view that worked: 406 /api/stg-csp.php (executive, /admin/config/control, desktop)'. Evidence: https://github.com/degraffics/traversence/actions/runs/50144685431 and site-audit/results/beforeafter/716.json. Not these lines (Report.php text and one FAQ entry; no script, style, frame or outside link); the same 406 withdrew #612, #683, #690, #699 and is open as #2142. Access findings block whatever the cause, so a resend can't pass until #2142 is fixed. Tests and every Done-when check passed on staging. Action: asked #2142 to be taken next; resend report-2090-10 (same files, replaces -9) once it is live.",
-    "role": "builder",
-    "etype": "apply-send-blocked",
-    "eby": "release check (before and after)"
-   },
-   "n": 18131,
-   "at": "2026-12-17T20:10:25Z"
-  },
-  {
    "id": 2090,
    "record": {
     "kind": "start",
@@ -9551,7 +9531,18 @@
    },
    "n": 19023,
    "at": "2026-12-18T02:10:04Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50206509582)",
+   "id": 2035,
+   "record": {
+    "kind": "result",
+    "body": "PM run 50206509582 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50206509582",
+    "role": ""
+   },
+   "n": 19024,
+   "at": "2026-12-18T02:10:42Z"
   }
  ],
- "last_n": 19020
+ "last_n": 19024
 }
