@@ -1,80 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (888-261218055728)",
-   "id": 888,
-   "record": {
-    "kind": "start",
-    "body": "verify #888",
-    "role": "PM task call"
-   },
-   "n": 19542,
-   "at": "2026-12-18T06:02:31Z"
-  },
-  {
-   "session": "PM task call (888-261218055728)",
-   "id": 888,
-   "record": {
-    "kind": "result",
-    "body": "Release #762 live 2026-12-18 05:55Z, byte-checked (live-read/ticket.json). DraftCheck::shapeMisreads + check() refusal in traverse-3way-sync/sync-app/lib/DraftCheck.php:655-690; test tools/batch-tests/shape_test.php run vs live mirror: 14 passed, 0 failed. Reopen-on-recurrence is Corrections' draft-data-shape, not shown here.",
-    "role": "PM task call"
-   },
-   "n": 19543,
-   "at": "2026-12-18T06:02:41Z"
-  },
-  {
-   "session": "PM task call (888-261218055728)",
-   "id": 888,
-   "record": {
-    "kind": "end",
-    "body": "verify pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19544,
-   "at": "2026-12-18T06:02:43Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50236645259, plan 000)",
-   "id": 2178,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50236645259 plans its scope and Done when (with #2178); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 19545,
-   "at": "2026-12-18T06:02:57Z"
-  },
-  {
-   "session": "PM task call (888-261218055728)",
-   "id": 888,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 888-261218055728: done \u00b7 shape check is live (release #762, byte-checked) and its test passes 14/0 against the live mirror (cost $0.12) (limit five_hour allowed, resets 2026-12-18T08:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50236150757",
-    "role": "PM task call"
-   },
-   "n": 19546,
-   "at": "2026-12-18T06:03:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50236645259)",
-   "id": 1047,
-   "stage": "building",
-   "n": 19547,
-   "at": "2026-12-18T06:04:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50236645259)",
-   "id": 1047,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50236645259 delivers it now, group \"usage measure\", P3, team: builder, design, verifier; with #1047. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 19548,
-   "at": "2026-12-18T06:04:52Z"
-  },
-  {
    "session": "Builder (pm-run 50236645259, group 000)",
    "id": 1047,
    "record": {
@@ -6616,7 +6542,18 @@
    },
    "n": 20166,
    "at": "2026-12-18T12:02:11Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50291420217)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50291420217 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 20167,
+   "at": "2026-12-18T12:04:55Z"
   }
  ],
- "last_n": 20166
+ "last_n": 20167
 }
