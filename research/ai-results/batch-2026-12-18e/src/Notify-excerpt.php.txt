@@ -1,0 +1,121 @@
+        }
+        if (!$def[6] || in_array($def[2], self::ALWAYS, true)) return true;   // can't be turned off: Critical, or the kind's own rule
+        if (self::ready($pdo)) {
+            $st = $pdo->prepare('SELECT is_on FROM comms_prefs WHERE user_id = ? AND kind = ? AND via = ?'); $st->execute([$u, $kind, 'email']);
+            $v = $st->fetchColumn();
+            if ($v !== false) return (bool) (int) $v;
+        }
+        if ($def[7] === 'ses') return Notices::delivery($pdo, $u) === 'email';   // notices: the "by email as they happen" choice from before
+        return (bool) $def[5];
+    }
+
+    /** Whether this kind reaches this person by push: only with a device; then their choice, else on for Alert and up. */
+    public static function pushOn(PDO $pdo, int $u, string $kind): bool
+    {
+        $def = self::kinds()[$kind] ?? null;
+        if (!$def || in_array($kind, self::NO_PUSH, true) || !self::hasDevice($pdo, $u)) return false;
+        if (in_array($def[2], self::ALWAYS, true)) return true;
+        if (self::ready($pdo)) {
+            $st = $pdo->prepare('SELECT is_on FROM comms_prefs WHERE user_id = ? AND kind = ? AND via = ?'); $st->execute([$u, $kind, 'push']);
+            $v = $st->fetchColumn();
+            if ($v !== false) return (bool) (int) $v;
+        }
+        return in_array($def[2], self::PUSH_DEFAULT, true);
+    }
+
+    /** Why a push that would go by default did not (ticket 2283: the Sent log said nothing): the person has no device. A route row, so the Sent log shows it. */
+    private static function noDevice(PDO $pdo, int $mid, int $u, string $kind): void
+    {
+        $def = self::kinds()[$kind] ?? null;
+        if (!$def || in_array($kind, self::NO_PUSH, true) || self::hasDevice($pdo, $u)) return;
+        if (!in_array($def[2], self::PUSH_DEFAULT, true)) return;   // a level push isn't on for: nothing was expected
+        $row = null;
+        try { $st = $pdo->prepare('SELECT failed_at, fails FROM push_subs WHERE user_id = ? ORDER BY id DESC LIMIT 1'); $st->execute([$u]); $row = $st->fetch(PDO::FETCH_ASSOC) ?: null; } catch (Throwable) { $row = null; }
+        if ($row) { self::route($pdo, $mid, 'push', 'skipped', 'Push skipped: the device was marked failed on ' . substr((string) $row['failed_at'], 0, 16) . ' UTC after ' . (int) $row['fails'] . ' fails; tried again after 1 day'); return; }
+        self::route($pdo, $mid, 'push', 'skipped', 'No device: turn push on at https://traversence.com/user/dashboard.php (Communications)');
+    }
+
+    /** Whether this person has a live push device (FounderMail::report reads it). */
+    public static function deviceFor(PDO $pdo, int $u): bool { return self::hasDevice($pdo, $u); }
+
+    private static function hasDevice(PDO $pdo, int $u): bool
+    {
+        try { $st = $pdo->prepare('SELECT 1 FROM push_subs WHERE user_id = ? AND (failed_at IS NULL OR failed_at < UTC_TIMESTAMP() - INTERVAL 1 DAY) LIMIT 1'); $st->execute([$u]); return (bool) $st->fetchColumn(); } catch (Throwable) { return false; }
+    }
+
+    /** Message control (0172 §4.3): why a kind or a channel is paused now, or ''. */
+    private static function pausedFor(PDO $pdo, string $kind, string $via): string
+    {
+        if (!is_file(__DIR__ . '/CommsSetup.php')) return '';
+        require_once __DIR__ . '/CommsSetup.php';
+        if (CommsSetup::paused($pdo, 'kind:' . $kind)) return 'Paused by message control: this kind';
+        if (CommsSetup::paused($pdo, 'channel:' . $via)) return 'Paused by message control: ' . $via;
+        return '';
+    }
+
+    /** Pushes one message now to the person's devices (WebPush) and writes how it went on its route. */
+    private static function deliverPush(PDO $pdo, int $mid, ?string $wasLevel = null): bool
+    {
+        $st = $pdo->prepare('SELECT * FROM comms_messages WHERE id = ?'); $st->execute([$mid]);
+        $m = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$m) return false;
+        try {
+            require_once __DIR__ . '/WebPush.php';
+            $url = str_starts_with((string) $m['url'], 'http') ? (string) $m['url'] : self::SITE . ((string) $m['url'] !== '' ? $m['url'] : '/user/dashboard.php#pulse');
+            $u = (int) $m['to_user']; $lvl = (string) $m['lvl'];
+            // one notification per thing (2026-11-19, Chrome's "possible spam" on Jason's phone): its tag is the thing, so a
+            // repeat or an update replaces it; it alerts again only when the level rises, or for Critical (alarm.escalated)
+            $tag = 't' . substr(sha1($u . '|' . (string) $m['thing']), 0, 12);
+            $prev = $pdo->prepare('SELECT lvl FROM comms_messages WHERE to_user = ? AND thing = ? AND id < ? ORDER BY id DESC LIMIT 1'); $prev->execute([$u, (string) $m['thing'], $mid]);
+            $was = $wasLevel ?? $prev->fetchColumn();   // a thread updated in place passes the level it had (0176 §1)
+            $rank = array_flip(array_keys(self::LEVELS));   // critical 0 … special 5: lower is louder
+            $renotify = $lvl === 'critical' || ($was !== false && ($rank[$lvl] ?? 9) < ($rank[(string) $was] ?? 9));
+            // a thread's push is its title and status only (decisions/0176 §2): the status is the first line of its words
+            $pbody = str_starts_with((string) $m['kind'], 'founder.') ? self::buttonOf((string) $m['body'])[0] : (string) $m['body'];   // no button lines in a push (#199)
+            $pbody = in_array((string) $m['kind'], self::IN_PLACE, true) ? (string) strtok($pbody, "\n") : $pbody;
+            // an alarm's push: "SYSTEM ALARM: <item>", its body starting with the action (decisions/0176's note, 2026-11-20:
+            // "Push shortened"; a phone cuts a title at about 40 characters)
+            // its action may hold a colon ("Down: the system is still trying", the one engine's §5.4), so it's matched by name
+            $ptitle = preg_match('/^SYSTEM ALARM NOTICE: (.+?): (?:Paused by the system|Down: the system is still trying|Tripped: nothing is held|Retries unsuccessful, now admin required|Recovered|Closed|Fixed by .+)$/u', (string) $m['title'], $nm) ? 'SYSTEM ALARM: ' . $nm[1] : (string) $m['title'];
+            $msg = ['title' => $ptitle, 'body' => mb_substr($pbody, 0, 240), 'url' => $url,
+                    'stop' => self::stopUrl($mid, $u), 'tag' => $tag, 'renotify' => $renotify, 'level' => $lvl];
+            // a pace per person: past PUSH_PACE pushes in PUSH_WINDOW minutes the rest fold into one summary that updates
+            // quietly ("4 new in your Pulse"); Critical always goes on its own. Nothing is dropped: each is still in Pulse
+            // and email, and its route says it went in the summary.
+            $summary = 0;
+            if ($lvl !== 'critical') {
+                $since = gmdate('Y-m-d H:i:s', time() - self::PUSH_WINDOW * 60);
+                $c = $pdo->prepare("SELECT SUM(r.detail NOT LIKE 'In a summary%') AS one, SUM(r.detail LIKE 'In a summary%') AS folded FROM comms_route r JOIN comms_messages x ON x.id = r.message_id
+                                    WHERE x.to_user = ? AND r.via = 'push' AND r.stage = 'sent' AND r.happened_at >= ? AND r.message_id <> ?");
+                $c->execute([$u, $since, $mid]); $cnt = $c->fetch(PDO::FETCH_ASSOC) ?: [];
+                if ((int) ($cnt['one'] ?? 0) + (int) ($cnt['folded'] ?? 0) >= self::PUSH_PACE) {
+                    $summary = (int) ($cnt['folded'] ?? 0) + 1;
+                    $msg = ['title' => $summary . ' new in your Pulse', 'body' => 'The latest: ' . mb_substr((string) $m['title'], 0, 200), 'url' => self::SITE . '/user/dashboard.php#pulse',
+                            'stop' => self::stopUrl($mid, $u), 'tag' => 'summary', 'renotify' => false, 'level' => 'notice'];
+                }
+            }
+            $r = WebPush::sendToUser($pdo, $u, $msg);
+            if (!empty($r['none'])) { self::route($pdo, $mid, 'push', 'skipped', 'No device to push to'); return false; }
+            if (($r['held'] ?? 0) > 0 && !($r['sent'] ?? 0)) { self::route($pdo, $mid, 'push', 'held', 'Held on staging'); return false; }
+            $ok = (int) ($r['sent'] ?? 0) > 0;
+            self::route($pdo, $mid, 'push', $ok ? 'sent' : 'failed', $ok ? ($summary ? 'In a summary push (' . $summary . ' new in ' . self::PUSH_WINDOW . ' minutes), to ' : 'Pushed to ') . (int) $r['sent'] . ' device' . ((int) $r['sent'] === 1 ? '' : 's') . ((int) ($r['failed'] ?? 0) ? ', ' . (int) $r['failed'] . ' failed' : '') : 'Push failed: ' . ((string) ($r['codes'] ?? '') !== '' ? 'HTTP ' . $r['codes'] : 'no device took it'));
+            return $ok;
+        } catch (Throwable $e) { self::route($pdo, $mid, 'push', 'failed', mb_substr($e->getMessage(), 0, 200)); return false; }
+    }
+
+    /** A kind's body for Pulse (BODIES), or null when the kind has none: then its title, words and link are shown. */
+    public static function body(PDO $pdo, array $m, int $viewer): ?array
+    {
+        $b = self::BODIES[(string) $m['kind']] ?? null;
+        if (!$b || !is_file(__DIR__ . '/' . $b[0])) return null;
+        try { require_once __DIR__ . '/' . $b[0]; return ($b[1] . '::' . $b[2])($pdo, $m, $viewer); }
+        catch (Throwable $e) { error_log('Notify body ' . $m['kind'] . ': ' . $e->getMessage()); return null; }
+    }
+
+    /** One of this person's messages, or null (Pulse opens a row with it). */
+    public static function one(PDO $pdo, int $u, int $mid): ?array
+    {
+        if (!self::ready($pdo)) return null;
+        $st = $pdo->prepare('SELECT * FROM comms_messages WHERE id = ? AND to_user = ?'); $st->execute([$mid, $u]);
+        $m = $st->fetch(PDO::FETCH_ASSOC);
+        return $m ?: null;

@@ -1,0 +1,91 @@
+        if ($cost === null && in_array($kind, ['outcome', 'result'], true) && preg_match('/\bcost(?:_usd)?:? \$?(\d{1,5}(?:\.\d{1,4})?)\b/i', $body, $m)) $cost = round((float) $m[1], 2);
+        $stage = (string) ($t['stage'] ?? ''); $sa = trim((string) ($t['stage_at'] ?? ''));
+        $ss = $sa !== '' && ($u = strtotime($sa . ' UTC')) !== false ? max(0, $at - $u) : null;
+        $whoAll = trim($role . ($who !== '' && $who !== $role ? ($role !== '' ? ' · ' : '') . $who : ''));
+        return ['role' => mb_substr($given, 0, 80), 'who' => mb_substr($whoAll, 0, 80), 'who_id' => mb_substr($who, 0, 80), 'link' => mb_substr($link, 0, 255), 'why_ref' => mb_substr($why, 0, 120),
+            'at' => gmdate('Y-m-d H:i:s', $at), 'stage' => mb_substr($stage, 0, 20), 'stage_s' => $ss, 'cost_usd' => $cost];
+    }
+
+    /**
+     * #2067 r3: the one writer of a ticket's record (who, what, where, when, why: fiveW). record() and every quiet writer (DecidingPm::note,
+     * helpRequest and its run questions, QueueReview's results, ExpectedTime's escalation) insert through here, so no record has its own
+     * format. It only writes: the History line and the events that follow are the caller's (record() starts them; a quiet note starts none).
+     * Returns the record's id.
+     */
+    public static function insertRecord(PDO $pdo, int $id, string $session, string $kind, string $body, string $role = '', array $x = []): int
+    {
+        self::ensureRecords($pdo);
+        $t = []; try { $st = $pdo->prepare('SELECT stage, stage_at FROM control_gauge_tasks WHERE id = ?'); $st->execute([$id]); $t = $st->fetch(PDO::FETCH_ASSOC) ?: []; } catch (Throwable $e) {}
+        $w = self::fiveW($session, $role, $kind, $body, $x, $t);
+        $ck = isset($x['context_k']) && is_numeric($x['context_k']) ? max(0, min(100000, (int) $x['context_k'])) : null;
+        $pdo->prepare('INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body, context_k, cost_usd, rule, who_ref, who_id, stage, stage_s, link, why_ref) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([$id, $w['at'], mb_substr($session, 0, 120), $w['role'], mb_substr($kind, 0, 12), mb_substr($body, 0, 8000), $ck, $w['cost_usd'], mb_substr((string) ($x['rule'] ?? ''), 0, 20), mb_substr((string) ($x['who_ref'] ?? ''), 0, 120),
+                $w['who'], $w['stage'], $w['stage_s'], $w['link'], $w['why_ref']]);
+        return (int) $pdo->lastInsertId();
+    }
+
+    /** One session record on a ticket: kept in its table and as a History line (the PM's learning reads the table). */
+    public static function record(PDO $pdo, int $id, string $session, string $kind, string $body, string $role = '', array $x = []): int
+    {
+        self::ensureRecords($pdo);
+        if (!isset(self::RECORD_KINDS[$kind])) throw new RuntimeException('A record is one of: ' . implode(', ', array_keys(self::RECORD_KINDS)) . '.');
+        $body = trim($body); if ($body === '') throw new RuntimeException('Say what to record.');
+        if (!GaugeTasks::task($pdo, $id)) throw new RuntimeException('No ticket #' . $id . '.');
+        // #1114 (Corrections review-unverified-cause): an incident, decision or result that names a cause as fixed cites the record proving it
+        if (in_array($kind, ['incident', 'decision', 'result'], true) && $session !== self::BY) { require_once __DIR__ . '/Corrections.php'; if (($why = Corrections::unverifiedCause($body)) !== '') throw new RuntimeException($why); }
+        // a hand-off's spend (an "end" record: context in thousands of tokens, cost in US dollars; plan O3) and an incident's rule
+        $ck = isset($x['context_k']) && is_numeric($x['context_k']) ? max(0, min(100000, (int) $x['context_k'])) : null;   // any record may carry the session's context (R6's check on each event, #709)
+        $cu = isset($x['cost_usd']) && is_numeric($x['cost_usd']) ? round(max(0.0, min(100000.0, (float) $x['cost_usd'])), 2) : null;
+        $rule = ''; $ref = '';
+        // a correction's error type and the role or step that made it (item 9, #612): checked against the fixed list first
+        $etype = trim((string) ($x['etype'] ?? '')); if ($etype !== '') { require_once __DIR__ . '/Corrections.php'; $etype = Corrections::check($etype); }
+        if ($kind === 'incident') { $rule = (string) ($x['rule'] ?? (preg_match('/^(R\d{1,2}[a-z]?|0\d{3})\b/', $body, $mm) ? $mm[1] : ''));
+            if ($rule === '') throw new RuntimeException('An incident starts with its rule ("R6: …").');
+            // who broke it: given, else the words between the rule and the first " · " ("R4: <session> · …"), else the recorder
+            $ref = (string) ($x['who'] ?? (preg_match('/^\S+:\s*([^·]{2,120}?)\s*·/u', $body, $mw) ? trim($mw[1]) : $session)); }
+        $rid = self::insertRecord($pdo, $id, $session, $kind, $body, $role, ['context_k' => $ck, 'cost_usd' => $cu, 'rule' => $rule, 'who_ref' => $ref] + $x);
+        if ($ck !== null && $kind !== 'incident') { try { self::overGuide($pdo, $id, $session, $ck, $cu, $kind); } catch (Throwable $x) { error_log('context guide #' . $id . ': ' . $x->getMessage()); } }
+        if ($etype !== '') { try { Corrections::tag($pdo, $rid, $etype, (string) ($x['eby'] ?? '')); } catch (Throwable $e) { error_log('correction type #' . $id . ': ' . $e->getMessage()); } }
+        if ($kind === 'answer') $pdo->prepare("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL")->execute([$id]);
+        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' · ' . $session . ' ' . self::RECORD_KINDS[$kind] . ': ' . mb_strimwidth($body, 0, 300, '…'), $session);
+        // an ADR answer or a tests result can complete a design review: the PM's approval is the site's own then (#200 r2, move 171)
+        if (in_array($kind, ['answer', 'result'], true) && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { require_once __DIR__ . '/DesignGate.php'; DesignGate::autoApprove($pdo, $id); } catch (Throwable $x) { error_log('design auto-approve #' . $id . ': ' . $x->getMessage()); } }
+        // an answer can free a ticket held at Planning (the ADR manager's check, #187): its scope gate runs again at once (R38)
+        if ($kind === 'answer' && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { self::dispatch($pdo, $id, $session, '', false); } catch (Throwable $x) {} }
+        // a task call's outcome, a fetched batch answer, an answered help request: the PM acts at once (decisions/0182 §2, R38)
+        if (in_array($kind, ['outcome', 'result', 'answer', 'decision'], true)) { try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onRecord($pdo, $id, $session, $kind, $body); } catch (Throwable $x) { error_log('task call #' . $id . ': ' . $x->getMessage()); } }
+        self::teamStep($pdo, $id, $kind === 'answer');   // a record is an event too: the ticket's next agent step runs now (decisions/0182 release 0)
+        // every record is an event for the Project Manager (decisions/0182 Settled 1 and 7, R38)
+        try { PmCommand::onEvent($pdo, $id, 'a ' . $kind . ' record'); } catch (Throwable $x) { error_log('pm event #' . $id . ': ' . $x->getMessage()); }
+        return $rid;
+    }
+
+    /**
+     * Record an incident (plan "Incidents"): the rule, who broke it (a session or a release), the ticket, the time (UTC, the
+     * record's own), what happened, the evidence link and the action taken; its words end with how many came before it, per
+     * rule and per who ("R6's 3rd; this session's 2nd"), so repeats show. Returns the record's id.
+     */
+    public static function incident(PDO $pdo, int $id, string $rule, string $who, string $what, string $evidence, string $action, string $by = self::BY, string $role = 'the queue'): int
+    {
+        self::ensureRecords($pdo);
+        $code = preg_match('/^(R\d{1,2}[a-z]?|0\d{3})\b/', trim($rule), $mm) ? $mm[1] : mb_substr(trim($rule), 0, 20);   // "R10 (the sync…)" is kept as R10
+        $n = function (string $col, string $v) use ($pdo): int { $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE kind = 'incident' AND $col = ?"); $st->execute([$v]); return (int) $st->fetchColumn() + 1; };
+        $ord = fn (int $k) => $k . (($k % 100 >= 11 && $k % 100 <= 13) ? 'th' : ([1 => 'st', 2 => 'nd', 3 => 'rd'][$k % 10] ?? 'th'));
+        $body = $rule . ': ' . $who . ' · task #' . $id . ' · ' . gmdate('Y-m-d H:i') . ' UTC · ' . trim($what) . ' · evidence: ' . (trim($evidence) !== '' ? trim($evidence) : 'none') . ' · action: ' . trim($action)
+            . ' (' . $code . '\'s ' . $ord($n('rule', $code)) . ' incident; ' . (stripos($who, 'release') === 0 ? 'this release' : 'this session') . '\'s ' . $ord($n('who_ref', $who)) . ').';
+        return self::record($pdo, $id, $by, 'incident', $body, $role, ['rule' => $code, 'who' => $who]);
+    }
+
+    /**
+     * R6's hand-off guide on each event (#709): a record that carries its session's context (thousands of tokens) is checked against
+     * the guide (Thresholds handoff_context_k, 200). Past it, one R6 incident per session names the context and the cost so far, and
+     * says the session hands off at its next handoff point (never mid-build); an "end" record is the hand-off itself and is never a
+     * breach. The session manager is checked the same way as any session. Returns true when this record opened the incident.
+     */
+    public static function overGuide(PDO $pdo, int $id, string $session, int $contextK, ?float $costUsd = null, string $kind = ''): bool
+    {
+        if ($kind === 'end' || $session === '' || $session === self::BY) return false;
+        require_once __DIR__ . '/Thresholds.php';
+        $guide = (int) Thresholds::get($pdo, 'handoff_context_k'); if ($guide <= 0 || $contextK <= $guide) return false;
+        $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE kind = 'incident' AND rule = 'R6' AND who_ref = ? AND body LIKE '%context guide%' AND at > UTC_TIMESTAMP() - INTERVAL 1 DAY");
+        $st->execute([$session]); if ((int) $st->fetchColumn() > 0) return false;   // once per session a day: the repeat is the same breach
