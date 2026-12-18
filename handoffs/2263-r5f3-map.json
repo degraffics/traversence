@@ -1,0 +1,10 @@
+{
+ "ticket": 2263,
+ "release": "r5f3",
+ "finding": "Confirmed by live-read run 50379697983: /admin/dashboard/support/13 (TRV-20261218-00013) at 1280 is 1772px wide in a 1280 window (sideways scroll); at 390 it fits (390 in 390). Computed font size: body 16px, ticket number 16px at both widths (the 'font size couldn't be checked' item is answered). Cause: in sync-app/admin/support-ticket-console.php the Resolution tasks table (table.g) sets white-space:nowrap on td.ag (line ~59, min-width 8.5rem) and SupportRun::agentLine() returns 'Done · <evidence>' for a Done task, a long sentence, so the Agent column cannot wrap and pushes thead, tr and the table to 1772px (th.ag right 1658, th right 1727, table.g right 1772). Evidence text grew by 59 characters with r5g/r5f (6401 to 6460 chars). The 390 layout (grid rows) is unaffected.",
+ "path": [{"kind": "file", "name": "app/admin/support-ticket-console.php"}],
+ "change": ".st table.g td.ag{white-space:nowrap;min-width:8.5rem} becomes .st table.g td.ag{min-width:8.5rem;max-width:28rem;white-space:normal;overflow-wrap:anywhere}, and .st table.g{width:100%;border-collapse:collapse} gains table-layout:auto kept with the wrapped cell; the stt and ts columns stay nowrap. No markup, data or library change; extends the existing rule in place.",
+ "done_when": "/admin/dashboard/support/13 at 1280 shows no sideways scroll (scroll width equals window width) and at 390 none; body and ticket-number font size 16px at both; the Agent cell's full evidence text is still on the page.",
+ "pages": ["/admin/dashboard/support/13"],
+ "verify": "support-live-read.yml dispatched with the new zip's name; the line 'page N wide in M' per width (live-read.mjs, r5f2)."
+}
