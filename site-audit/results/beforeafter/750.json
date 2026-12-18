@@ -1,9 +1,105 @@
 {
  "release": "750",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T03:32:58.401Z",
+ "verdict": "incomplete",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "done_when": [
+  {
+   "what": "live runs staging's copy at once in a clean environment; the Team list's Test ticket column, open layers and staging's newer result",
+   "test": "tools/team-vet-tests/standin_2110_r3.php",
+   "where": "staging",
+   "ok": null,
+   "why": "could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te"
+  },
+  {
+   "what": "/admin/config/team shows 'On standby (0)'",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "/admin/config/team shows 'Test ticket: Passed' beside each active role",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "team_audit_tick's test tickets run at once through its stand-in team_vet_tick, whose run on live gives the tally ('Scoped pass: on the staging copy: Test tickets:')",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "each role whose test didn't pass has its own ticket, its number in team_vet_tick's run note (live-read rows job_runs)",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "tools/team-vet-tests/standin_2110_r3.php passes",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [
+  "Done-when checks not read (no view of the after look opened their page as their account): tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
+  "Done-when tests not run: tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
+  "executive|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "ops-staff|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "ops-staff|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 191,
- "seconds": 471,
- "run": "https://github.com/degraffics/traversence/actions/runs/50214000238",
- "signins_failed": {}
+ "seconds": 1593,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50216521867",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/750/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/750/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/750/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/750/faq-php-390-after.jpg"
+  },
+  {
+   "page": "/admin/",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/750/admin-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/750/admin-1280-after.jpg"
+  },
+  {
+   "page": "/admin/",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/750/admin-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/750/admin-390-after.jpg"
+  },
+  {
+   "page": "/admin/client-order.php",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/750/admin-client-order-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/750/admin-client-order-php-1280-after.jpg"
+  },
+  {
+   "page": "/admin/client-order.php",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/750/admin-client-order-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/750/admin-client-order-php-390-after.jpg"
+  }
+ ]
 }
