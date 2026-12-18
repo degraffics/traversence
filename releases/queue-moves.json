@@ -1,62 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (2067-261218000804)",
-   "id": 2067,
-   "record": {
-    "kind": "result",
-    "body": "Tests pass against the live mirror's sync-app: r2e_b 22/22, r3 27/27, expected 53/53, r5_audit_path 5/5. Live: the 'expected' verifier read passed (live-read/verifier.json: 286 open, 191 on time, 87 late), which shows r4's summary only. Not shown in live-read/: an Overdue record on a past-expected ticket (queue.json has none), a 'Live read for the verify (#2067 r5)' record, r2e re-take on a real ticket, r3 kicks, five Do-to-Done tickets with zero touches, two clean hours (no per-record data, only ticket rows). The verifier's Report text (live-read/verifier/report/report.txt) is missing.",
-    "role": "PM task call"
-   },
-   "n": 18841,
-   "at": "2026-12-18T00:18:00Z"
-  },
-  {
-   "session": "PM task call (2067-261218000804)",
-   "id": 2067,
-   "record": {
-    "kind": "end",
-    "body": "verify ended unread: live parts not readable from live-read/",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 18842,
-   "at": "2026-12-18T00:18:03Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50190928337)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50190928337 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 18843,
-   "at": "2026-12-18T00:18:15Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50190928337)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50190928337: 4 tickets (0 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
-    "role": ""
-   },
-   "n": 18844,
-   "at": "2026-12-18T00:18:26Z"
-  },
-  {
-   "session": "PM task call (2067-261218000804)",
-   "id": 2067,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2067-261218000804: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the tests pass, but live-read/ has no Overdue or r5 record, no r2e or r3 per-ticket records, no five-ticket count and no two-hour clean window, and the verifier Report text is missing. (cost $0.17) (limit five_hour allowed, resets 2026-12-18T03:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50189498360",
-    "role": "PM task call"
-   },
-   "n": 18845,
-   "at": "2026-12-18T00:19:24Z"
-  },
-  {
    "session": "Project Manager (pm-run 50190928337)",
    "id": 2035,
    "record": {
@@ -7877,7 +7821,18 @@
    },
    "n": 19578,
    "at": "2026-12-18T06:17:58Z"
+  },
+  {
+   "session": "Builder (pm-run 50238367790, group 000)",
+   "id": 1070,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50238367790: already \u00b7 file:line sync-app/lib/TaskCall.php:1680 \u00b7 already done: on the live mirror (Sync 2026-12-18 06:05 UTC), `TaskCall::machinery()` at `sync-app/lib/TaskCall.php:1680` types send.py's \"another session's zip, not live yet\" block as `apply-send-blocked`. I ran it on the exact refusal text from the e2e fixture (`tools/batch-tests/e2e_chain_test.p\u2026 \u00b7 cost $0.39 (the builder's call, for the group #1070). https://github.com/degraffics/traversence/actions/runs/50238367790",
+    "role": "Builder"
+   },
+   "n": 19579,
+   "at": "2026-12-18T06:20:31Z"
   }
  ],
- "last_n": 19577
+ "last_n": 19579
 }
