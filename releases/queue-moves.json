@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50206509582)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50206509582 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50206509582",
-    "role": ""
-   },
-   "n": 19024,
-   "at": "2026-12-18T02:10:42Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2172,
-   "record": {
-    "kind": "release",
-    "body": "On Jason's direct order (~02:08 UTC: 'Rewrite the code to fix this, give me a zip and I will upload it'), the CEO wrote the fix and handed Jason lost-verify-2172.zip for a hand upload, outside send.py and staging. The file is app/lib/TaskCall.php, built on the live copy of release #741 (sha256 ddf85e4e\u2026), new sha256 cb5e4c03\u2026, php -l clean. Changes: (1) resume() starts a Confirmation verify as the deciding PM's (onLive $pm = true), so a stale session name or the dispatch switch no longer drops a verify after a usage stop; (2) new lostVerifySweep(): a Confirmation ticket whose latest verify ended on the machinery (usage-stopped, call-lost, site-unreachable, live-read-empty, mirror-unreadable; never verify-unread) with no call or Delayed wait holding it gets its verify again, oldest first, at most 3 verify calls in 6 hours per ticket; it runs first in the drain's reworkSweep and in resumeDelayed whenever capacity is free. Still owed after upload: the 3-way sync record and byte check, the named test tools/pm-run-tests/lost-verify-2172-test.py, an FAQ entry, and the independent verify (the Report shows '#2090' under Done).",
-    "role": "CEO"
-   },
-   "n": 19025,
-   "at": "2026-12-18T02:10:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50207311359)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50207311359 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 19026,
-   "at": "2026-12-18T02:11:45Z"
-  },
-  {
    "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
    "id": 2172,
    "record": {
@@ -7687,7 +7654,18 @@
    },
    "n": 19747,
    "at": "2026-12-18T08:10:22Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50254354145)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50254354145 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19748,
+   "at": "2026-12-18T08:11:46Z"
   }
  ],
- "last_n": 19747
+ "last_n": 19748
 }
