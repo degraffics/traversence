@@ -6,32 +6,35 @@
     "zip": "guide-live-tick-in-time.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 08:08:38",
     "staged_at": "2026-12-18 08:08:39",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 08:12:08",
+    "live_at": "2026-12-18 08:12:08",
     "files": {
         "app/ui/faq/020-exploring-places/0520-why-does-a-guide-s-weather-sometimes-say-it-is-a-little-out.md": {
             "sha": "0990b5c6aa443190c781ca880e43ad1e68ade9ef46dfdd8746cb6b673e2dbd1f",
             "size": 406,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/scripts/guide_live_tick.php": {
             "sha": "3a19d332a71bec7fb8b5f5ab7249c679461890a54541eeac97fed9c1fe3a2430",
             "size": 2022,
-            "live_was": "f1b3e1b722d68520b0fb032dcd553ee54b5a80eecfdd41d054e3a4443e5ada36"
+            "live_was": "f1b3e1b722d68520b0fb032dcd553ee54b5a80eecfdd41d054e3a4443e5ada36",
+            "existed": true,
+            "old_sha": "f1b3e1b722d68520b0fb032dcd553ee54b5a80eecfdd41d054e3a4443e5ada36"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T08:08:40+00:00",
+        "where": "live",
+        "at": "2026-12-18T08:12:12+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,36 @@
             "at": "2026-12-18T08:08:40+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T08:08:41+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T08:09:53+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 08:08 UTC: https://github.com/degraffics/traversence/actions/runs/50254084398."
+        },
+        {
+            "at": "2026-12-18T08:12:08+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T08:12:08+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T08:12:08+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T08:12:12+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
