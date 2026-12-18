@@ -1,67 +1,6 @@
 {
  "moves": [
   {
-   "session": "Verifier (session_01CXLi5kkDPdyQgvt98yUacB)",
-   "id": 2162,
-   "record": {
-    "kind": "result",
-    "body": "Verified against the live mirror (traverse-3way-sync, sync-app). (1) Byte match: TaskCall.php 276ce1a8\u2026, TeamRunner.php 6e10a3a8\u2026, FAQ 0060 ae2b28b6\u2026 all equal deliveries/wq2162.json: pass. (2) audit-route-2162-test.py run against the mirror's sync-app: 5 of 5 pass. (3) Code path, 2nd unread: TaskCall::onVerifyUnread (l.2492-2501) opens the gap ('Live-read gap (#2067 r6g)') on the 2nd unread of a page: pass. (4) Walk start: FAIL. Right after the gap (l.2502-2504) the only added step is QueueDispatch::record of auditRouteLine(), a text decision 'Audit route (#2162)\u2026'. Nothing starts the account advocate's walk: no TeamRunner call, and TeamRunner only gains auditReader() (l.43, returns STEPS['audit'][0]). The plan (move 19346 brief item 1) says onVerifyUnread starts the walk for the account type the Done when names (Business owner / Staff views / Guest). Not built. (5) Walk pass records 'Live-read gap closed': FAIL. GAP_END is written by no code in the mirror (grep sync-app: only read/compared at l.1299, 2455, 2497), so the gap is lifted only by a person recording it, as before. The test never covers either behaviour (it checks auditReader(), wantsThread, the route-line text, and live-read.mjs strings only). (6) Verify saves the thread: pass. live-read.mjs l.198-208, READ==='verify' && TICKET>0, writes ticket-thread.json/.txt from control_ticket_sessions, GET only. (7) FAQ 0060 shipped: pass. Gap: items 4 and 5 of the plan's brief (the walk start and its closing of the gap) are missing, so the unread page is routed in words only and still waits on a person. Verify: fail",
-    "role": "Verifier"
-   },
-   "n": 19741,
-   "at": "2026-12-18T08:08:12Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2162,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 review: changes. The independent Verifier failed it (move 19741): the release's bytes match and audit-route-2162-test passes 5/5, but onVerifyUnread only records an 'Audit route' line. It never starts the account advocate's walk (TeamRunner), and nothing writes 'Live-read gap closed', so a person still has to lift the gap. Plan item 1 (move 19347) is unbuilt, and the test doesn't cover it. Rework: start the walk on the gap's opening, write the gap close on the walk's pass, and add both to audit-route-2162-test so it fails on #757's code.",
-    "role": "CEO"
-   },
-   "n": 19742,
-   "at": "2026-12-18T08:08:29Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5mM77PWuhiT35XmXdo)",
-   "id": 2162,
-   "deciding_pm": "reopen:2162",
-   "n": 19743,
-   "at": "2026-12-18T08:08:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50253492317)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50253492317 (the deciding PM, Part 1): 2 tickets: 1 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50253492317/ on main; applied as triage-2035-50253492317. Undo: queue.py undo-review 2035 triage-2035-50253492317",
-    "role": ""
-   },
-   "n": 19744,
-   "at": "2026-12-18T08:09:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50253492317)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50253492317.json",
-    "sha1": "ddb901422e3f5f5fe064c5ab1e649555f846d043"
-   },
-   "n": 19745,
-   "at": "2026-12-18T08:09:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50253492317)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50253492317 sent to the site as triage-2035-50253492317: 2 tickets: 1 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked; cost $0.24 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50253492317",
-    "role": ""
-   },
-   "n": 19746,
-   "at": "2026-12-18T08:09:44Z"
-  },
-  {
    "session": "Project Manager (pm-run 50253492317)",
    "id": 2035,
    "record": {
@@ -6431,7 +6370,14 @@
    },
    "n": 20345,
    "at": "2026-12-18T14:08:11Z"
+  },
+  {
+   "session": "Builder (pm-run 50311348138, group 000)",
+   "id": 2253,
+   "release": "b2253.zip",
+   "n": 20346,
+   "at": "2026-12-18T14:10:00Z"
   }
  ],
- "last_n": 20343
+ "last_n": 20346
 }
