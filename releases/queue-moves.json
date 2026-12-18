@@ -3,28 +3,6 @@
   {
    "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
    "id": 2067,
-   "record": {
-    "kind": "start",
-    "body": "r6c (Builder session_01CXLi5hWTpmCTFAagV6vs4L, blueprint stage A, the CEO/PM's brief and move 18216): (a) DecidingPm::confirm closes a ticket with no site files in scope and no release on the verifier's pass, citing its commit or PR in main (GitHub compare, the site's git merge-base --is-ancestor, R2), never one with site files without its release; cases #2109 (verify call 2109-261217195724 passed, move 18119; independent verifier move 17967) and #2124; (b) verifyVerdict reads a final 'Verify: pass' / 'Verify: fail \u2014 \u2026' at the end of a longer record, never a mid-sentence mention. Built on Sync 0b585a2 (20:26 UTC). Live read 20:3x UTC: #2109 at Confirmation since 19:57:24, rel '', not Done; #2124 closed 18:40 by GaugeTasks::advance as 'Done: confirmed' (no scope, no commit cited).",
-    "role": "Builder"
-   },
-   "n": 18252,
-   "at": "2026-12-17T20:35:24Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check for r6c: already set, cited, nothing new. decisions/0183 \u00a72: 'Done is set by code, only on a pass' (the verify's pass is the gate, not a release). decisions/0182 Settled 7 (\u00a71 item 7): a stage moves only on evidence (tests, Live, byte-check); for repository work the evidence is the change on main (#1136: GaugeTasks::landedOnMain, DraftCheck::onMain \u2014 GitHub compare main...<sha> 'behind'/'identical', the site's git merge-base --is-ancestor). CLAUDE.md R2: main is the one copy; work is saved only when merge-base --is-ancestor says main holds it. DraftCheck::mirrorPath: app/, website/, trvgo/ are site files, which reach the site only through a release (TaskCall::landed's refusal). DecidingPm::verifyVerdict's words: #2029 move 13977, #2030, #2032; r6c adds the verifier sessions' closing line (#2109 moves 17949, 17967). Gap, built here: confirmOne knew only a live release as evidence, so a docs/tools ticket with a verifier pass sat open (#2109) or closed with no evidence cited (#2124, 'Done: confirmed').",
-    "role": "ADR manager"
-   },
-   "n": 18253,
-   "at": "2026-12-17T20:35:32Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hWTpmCTFAagV6vs4L)",
-   "id": 2067,
    "stage": "building",
    "note": "r6c (blueprint stage A, the CEO/PM's brief, move 18216): the next part of #2067's machinery is built now; r6b (release #720) stays live.",
    "n": 18254,
@@ -9161,7 +9139,18 @@
    },
    "n": 19106,
    "at": "2026-12-18T02:35:00Z"
+  },
+  {
+   "session": "Builder (pm-run 50210066262, group 000)",
+   "id": 726,
+   "record": {
+    "kind": "result",
+    "body": "PM delivery run 50210066262: failed \u00b7 no claim for #726: it cites no commit, file:line on the live mirror, passing test or live-read row \u00b7 #726 already done: the live mirror's `app/lib/AiCredits.php` (Sync 2026-12-18 02:07 UTC) has all four fixes. A database error sets `$failed` and `why='error'` (lines 19, 49, 53, 73, 75). `spend()` takes the member and pot locks and re-reads the state (lines 121-143). A business's cover is held on t\u2026 \u00b7 cost $0.14 (the builder's call, for the group #726). https://github.com/degraffics/traversence/actions/runs/50210066262",
+    "role": "Builder"
+   },
+   "n": 19107,
+   "at": "2026-12-18T02:35:34Z"
   }
  ],
- "last_n": 19105
+ "last_n": 19107
 }
