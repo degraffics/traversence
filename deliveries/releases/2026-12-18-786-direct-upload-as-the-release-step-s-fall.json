@@ -6,13 +6,13 @@
     "zip": "direct-upload-fallback-2261.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 16:14:45",
-    "staged_at": null,
+    "staged_at": "2026-12-18 16:14:47",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -43,7 +43,44 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": false,
+        "where": "staging",
+        "at": "2026-12-18T16:14:49+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "3 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                false,
+                "Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary)."
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "5 files read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "Stopped by a check above"
+            ]
+        ],
+        "first_fail": "Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary)."
+    },
     "log": [
         {
             "at": "2026-12-18T16:14:43+00:00",
@@ -59,6 +96,11 @@
             "at": "2026-12-18T16:14:45+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-18T16:14:49+00:00",
+            "by": 0,
+            "msg": "Put on staging (5 files); its checks found a problem: Access: no guard loosened: Fewer guards than the live copy: app/admin/direct-upload-console.php: Access::can 1 → 0. Put the check back (or send the release again with it moved, naming where in its summary).."
         }
     ]
 }
