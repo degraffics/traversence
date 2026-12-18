@@ -1,9 +1,95 @@
 {
  "release": "754",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T04:20:30.838Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/crawler-review.php",
+   "size": "phone",
+   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "before": "200",
+   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "ops-staff",
+   "page": "/admin/crawler-review.php",
+   "size": "phone",
+   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "before": "200",
+   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 2,
+ "done_when": [
+  {
+   "what": "/admin/crawler-review.php shows 'Review' at 1280 and 390 within the release check's 45 s on staging",
+   "page": "/admin/crawler-review.php",
+   "shows": "Review",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "Review's load runs no pass itself and wakes listings_tick; listings_tick still runs it",
+   "test": "tools/crawler-review-tests/review_load_2157.php",
+   "where": "staging",
+   "ok": true
+  },
+  {
+   "what": "tools/crawler-review-tests/review_load_2157.php passes",
+   "where": "live",
+   "ok": null
+  },
+  {
+   "what": "listings_tick runs (the pass Review no longer runs while it opens)",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [],
+ "notes": [
+  "executive|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
+  "ops-staff|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 223,
- "run": "https://github.com/degraffics/traversence/actions/runs/50221716152",
- "signins_failed": {}
+ "seconds": 867,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50223017962",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/crawler-review.php",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/754/admin-crawler-review-php-390-before.jpg",
+   "after": ""
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/754/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/754/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/754/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/754/faq-php-390-after.jpg"
+  }
+ ]
 }
