@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:31:04.143Z",
+ "at": "2026-12-18T10:41:41.940Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -420,7 +420,7 @@
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
    "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "session": "PM task call (3-261218101511)",
+   "session": "",
    "returned": "Returned to the queue Dec 18, 09:30 UTC: PM task call (3-261217140002) was silent on it.",
    "help": [
     "Help request: task call 3-261217084906 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -5639,7 +5639,7 @@
    "owner": "system · System Architect",
    "release": "ask-the-pm-741.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
@@ -5656,9 +5656,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -10561,7 +10561,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
+   "hold": "Still missing: its verifier can't read this clause of its Done when: \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, o…\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -10786,7 +10786,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11292,45 +11292,6 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2238,
-   "at_utc": "2026-12-18T10:27:01Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Split from task #2178: The ADR check (by the site): open: nothing set covers \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery\" beyon",
-   "what": "Split from task #2178: The ADR check (by the site): open: nothing set covers \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery\" beyon",
-   "was": "task",
-   "why": "Trimmed from task #2178 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR check (by the site): open: nothing set covers \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery\" beyond CLAUDE.md R31; anything it adds is a \"Suggest a change to <decision>\" decided b",
-   "source": "the Cognitive Load & Simplicity Guardian (split of task #2178)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2238 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -11365,11 +11326,11 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 47,
+    "total": 48,
     "new_since_last_audit": 47,
     "trend": "new",
     "by": {
-     "TaskCall": 38,
+     "TaskCall": 39,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
@@ -11669,7 +11630,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 176,
+   "TaskCall": 177,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11743,6 +11704,12 @@
   "untyped": {
    "count": 286,
    "last_day": [
+    {
+     "record": 36932,
+     "ticket": 3,
+     "kind": "outcome",
+     "words": "Task call 3-261218101511: failed · the machinery: the live site could not be read for what this ticket's Done when name…"
+    },
     {
      "record": 36869,
      "ticket": 842,
@@ -11856,18 +11823,12 @@
      "ticket": 2084,
      "kind": "incident",
      "words": "0182: PM task call (2084-261218091657) · task #2084 · 2026-12-18 09:29 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 36623,
-     "ticket": 2084,
-     "kind": "outcome",
-     "words": "Task call 2084-261218091657: failed · the three panel texts are live on /admin/config/thresholds at 1280 and 390, but c…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
-   "verify-unread (47): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
+   "verify-unread (48): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
@@ -11893,10 +11854,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18237,
+   "agent": 18262,
    "escalation": 241,
    "substitution": 588,
-   "person": 3474,
+   "person": 3486,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -12007,10 +11968,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1069,
+    "agent": 1094,
     "escalation": 7,
     "substitution": 34,
-    "person": 781,
+    "person": 793,
     "governance": 9
    }
   ],
@@ -12028,7 +11989,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 212,
+    "person": 213,
     "governance": 23
    },
    {
@@ -12084,7 +12045,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1248,
+    "person": 1257,
     "governance": 22
    },
    {
@@ -12113,10 +12074,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14966,
+    "agent": 14989,
     "escalation": 167,
     "substitution": 381,
-    "person": 1247,
+    "person": 1249,
     "governance": 110
    },
    {
@@ -12201,7 +12162,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 795,
+    "agent": 797,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13068,7 +13029,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 16,
+    "person": 17,
     "governance": 0
    },
    {
@@ -13104,7 +13065,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 380,
+    "person": 389,
     "governance": 3
    },
    {
@@ -13128,10 +13089,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 595,
+    "agent": 618,
     "escalation": 7,
     "substitution": 21,
-    "person": 221,
+    "person": 223,
     "governance": 5
    },
    {
@@ -13200,7 +13161,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 203,
+    "agent": 205,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13396,12 +13357,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 155,
+  "planning": 154,
   "briefs_being_completed": 9,
   "building": 7,
-  "implementation": 1,
-  "confirmation": 92,
+  "implementation": 0,
+  "confirmation": 93,
   "stuck": 45,
-  "done": 995
+  "done": 996
  }
 }
