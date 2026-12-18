@@ -1,102 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (741-261218104324)",
-   "id": 741,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 741-261218104324: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): /admin/config/work-queue (the read landed on /admin/config/control, so the live Ask box wasn't seen); code and DB tests pass (16/16) and release #780 is live and byte-checked. (cost $0.15) (limit seven_day allowed_warning 77%, resets 2026-12-23T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50278662381",
-    "role": "PM task call"
-   },
-   "n": 20071,
-   "at": "2026-12-18T10:59:48Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50281100882)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50281100882 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20072,
-   "at": "2026-12-18T10:59:52Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50281100882, plan 000)",
-   "id": 1673,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50281100882 plans its scope and Done when (with #1673); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 20073,
-   "at": "2026-12-18T11:00:48Z"
-  },
-  {
-   "session": "PM task call (2188-261218105255)",
-   "id": 2188,
-   "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read and mirror",
-    "role": "PM task call"
-   },
-   "n": 20074,
-   "at": "2026-12-18T11:01:39Z"
-  },
-  {
-   "session": "PM task call (2188-261218105255)",
-   "id": 2188,
-   "record": {
-    "kind": "result",
-    "body": "pass: live-read/dw-admin-resource-guides.php-1280/390.txt show 'Resource guides' (donewhen.json found:true). Mirror sync-storage/admin/resource-guides.php has no #7a5a00/#7a6348/#fff4cc (nor any hex colour). Release 781 live 2026-12-18T10:50:51Z, byte-checked (live-read/ticket.json). Verifier run 50280411268 failed only on /admin/explore/place_guides, a page the Done when doesn't name.",
-    "role": "PM task call"
-   },
-   "n": 20075,
-   "at": "2026-12-18T11:01:51Z"
-  },
-  {
-   "session": "PM task call (2188-261218105255)",
-   "id": 2188,
-   "record": {
-    "kind": "end",
-    "body": "verify done: pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 20076,
-   "at": "2026-12-18T11:01:53Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50281100882)",
-   "id": 5,
-   "stage": "building",
-   "n": 20077,
-   "at": "2026-12-18T11:02:28Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50281100882)",
-   "id": 5,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50281100882 delivers it now, group \"after-launch\", P3, team: builder, verifier; with #5. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 20078,
-   "at": "2026-12-18T11:02:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50281579345)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50281579345 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20079,
-   "at": "2026-12-18T11:02:32Z"
-  },
-  {
    "session": "PM task call (2188-261218105255)",
    "id": 2188,
    "record": {
@@ -4287,7 +4191,111 @@
    },
    "n": 20470,
    "at": "2026-12-18T18:47:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kVDk453XcvFHPAehQ)",
+   "id": 2263,
+   "record": {
+    "kind": "question",
+    "body": "r5d (remove SupportQueue::proof(), built and tested, handoffs/support-step5-r5d.zip) is refused by the zip check as a removal of earlier work (PROOF_SUBJECT, proof). R3 needs the Tier 4 executive's Prior Ruling Check recorded on #2263 citing the ADR the removal carries out (R11 dead code is deleted; 0184 \u00a75 proof). Waiting for it, then send.py --drops app/lib/SupportQueue.php:proof,app/lib/SupportQueue.php:PROOF_SUBJECT.",
+    "role": ""
+   },
+   "n": 20471,
+   "at": "2026-12-18T18:49:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Prior Ruling Check (Tier IV, senior CEO, 18:55 UTC) for r5d's removal of SupportQueue::proof() and PROOF_SUBJECT (send.py --drops app/lib/SupportQueue.php:proof,app/lib/SupportQueue.php:PROOF_SUBJECT): proof() was built as step 5's one-time live Done-when ('once; nothing after it', support_tick.php r5; handoffs/senior-ceo-2026-12-18b.md \u00a73 item 1: remove once confirmed). Its purpose is met: live-read run 50363659877 (18:44 UTC) shows TRV-20261218-00013 Resolved, 'Verified: every item Go'. Removal carries out R11 (dead code is deleted) and R3 (--drops after this check). No ruling keeps it. Decision: Go for r5d with those --drops. Also decided: r5e on this ticket \u2014 every failure path on the support_tick/intake path (r5c's 'No-go' lines, r5b's missing member) becomes a ticket event, not only a Control log line: escalate the affected ticket with a thread line naming the next step, or with no ticket, SupportIntake::receive as a System ticket (0184 \u00a73: an alert escalates the ticket it affects; R0: no finding lives only in a log; 0184 \u00a75 note: no dead ends). Owner r5a builder, next release after r5d.",
+    "role": "ceo"
+   },
+   "n": 20472,
+   "at": "2026-12-18T18:53:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2276,
+   "record": {
+    "kind": "decision",
+    "body": "Senior CEO, 18:55 UTC (Jason's question 'any failure is written control log vs incident report?', relayed): add rule FAILURE-IS-A-TICKET to releases/rules.json, enforced by rules_check.py in send.py: in changed files, a failure path that writes only ControlLog::add or error_log with no ticket event (SupportQueue escalate, a thread line, or SupportIntake::receive('system', \u2026)) is refused; with a test. And inventory today's log-only failure paths as conversions ranked by harm. Cites 0184 \u00a73 (alert escalates the ticket it affects), R0, 0184 \u00a75 note. Tier IV; owner senior CEO, builder session to be started from this ticket after r5e.",
+    "role": "ceo"
+   },
+   "n": 20473,
+   "at": "2026-12-18T18:53:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2276,
+   "record": {
+    "kind": "decision",
+    "body": "Addition (senior CEO, 19:00 UTC): FAILURE-IS-A-TICKET accepts only SupportIntake::receive('system', \u2026) or an escalation of the affected ticket; SupportQueue::open called directly does not satisfy it. The 'system' source map is built in r5e (#2263).",
+    "role": "ceo"
+   },
+   "n": 20474,
+   "at": "2026-12-18T18:56:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Senior CEO, 19:02 UTC (Jason's screenshot: '13 vs 12 expected'): the 13th is the proof ticket TRV-20261218-00013 (Resolved counts as open until Closed, 0184 \u00a72). Prior Ruling Check: 0184 \u00a72 statuses (Closed by code), R11 (one-off data change safe twice, data_reason), no ruling keeps a test ticket in the Founder's open list. Decision: r5d closes 00013 once through SupportQueue::apply (reason 'test ticket, proof done', thread line, never deleted). Done when: /admin/dashboard/support, Test Executive, 1280+390, the count line reads '1\u201312 of 12 open' and 00013 shows Closed under status=all.",
+    "role": "ceo"
+   },
+   "n": 20475,
+   "at": "2026-12-18T18:58:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2276,
+   "record": {
+    "kind": "decision",
+    "body": "Senior CEO, 19:05 UTC (Jason: 'No Go, is there a way to address this incident eliminating a dead end?'). The refusal itself must not be a dead end (0184 \u00a75 note, R26). So: (1) one call for every failure: SupportIntake::failure($pdo, component, kind, rawRecord, ?affectedTicket) \u2014 escalates the affected ticket with a thread line, or receives it through the 'system' source; it is the only accepted form, so there is one right way. (2) FAILURE-IS-A-TICKET's refusal names the file and line, the exact replacement call filled in from that line, and 'Next: rework in Build, owner the release's builder, within Build's time allowed'; send.py records it on the release's ticket and the ticket stays in Resolving/Build with the gap named. (3) 'Some other way' means SupportQueue::open called directly, which skips the intake map (area, priority, tier, repeats); the refusal says that and gives the replacement. (4) Existing log-only paths are converted from the ranked inventory, each its own ticket \u2014 never refused retroactively. Test: a refused fixture shows the file:line, the replacement and the Next line; a converted fixture passes.",
+    "role": "ceo"
+   },
+   "n": 20476,
+   "at": "2026-12-18T19:00:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Founder messages reach Jason within minutes, not up to an hour: FounderMail reads releases/batch.json 'messages' through gauges.json, which the site keeps for an hour; read messages on the push's ping instead (R38: events, not timers).",
+    "why": "Jason, 2026-12-18 ~19:00 UTC: 'Never got the push'. Session pushes don't reach his phone (no Remote Control); the site's route is the standing one (R19) but lags up to an hour. Tier IV, decided by the senior CEO; Prior Ruling Check: R19, R38, 0184 \u00a77 note (Tier V notifies him by the site's push and email).",
+    "source": "",
+    "goal": "Support queue: only Tier V reaches Jason",
+    "goal_words": "Support queue: only Tier V reaches Jason",
+    "level": "urgent",
+    "asked_by": "Jason (Founder)",
+    "done_when": "A message merged to releases/batch.json reaches the Founder's email and push within 5 minutes; tools/notify-founder-tests/founder.php passes"
+   },
+   "n": 20477,
+   "at": "2026-12-18T19:01:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2276,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-18 ~19:10 UTC: 'Intake is the only way in vs tasks/escalation per ticket.' Recorded as stated: a new ticket enters only through SupportIntake (receive, and failure() routes there when no ticket is affected); on an existing ticket, a failure is a task or an escalation on that ticket, never a new ticket. FAILURE-IS-A-TICKET checks exactly that.",
+    "role": "ceo"
+   },
+   "n": 20478,
+   "at": "2026-12-18T19:03:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Senior CEO, 19:15 UTC (Jason: 'How to actually run tasks?', screenshot of TRV-20261218-00003's task 'Confirm category and area', agent Project Manager, Evidence None yet). Finding from the live code (sync-app/admin/support-ticket-console.php:141,225): a task runs only by hand on the page (tick \u2192 evidence prompt \u2192 task_done; Mark Done \u2192 Verifying). The agent named on a task executes nothing: the agent pipeline is off (0184 \u00a78) and no session can act on a support ticket (live-read refuses writes; queue.py moves reach only the old Work queue). Gap: R0 'sessions mirror the agents' has no route on the new queue. Decision (Tier IV; 0184 \u00a75, \u00a78, R0, R23): r5f, after r5d/r5e: (1) a repo-side move file for support tickets (releases/support-moves.json, applied by the site on the push's ping like queue-moves.json) with the same engine actions and refusals (task_done needs evidence, apply() decides status); (2) each task row gets a Run button that starts the task's agent role (until agents exist: offers the session hand-off for that ticket and task); (3) the thread shows who ran it. Also flagged: the clock escalates the imported tickets one tier per time allowed (Incoming Urgent 15 min; Escalated +1 tier per 120 min, to Tier V) while nothing works them; r5f's plan must settle whether imported tickets start their clock at import or when a worker exists, cited, before Tier V notify (move 20464) ships.",
+    "role": "ceo"
+   },
+   "n": 20479,
+   "at": "2026-12-18T19:05:29Z"
   }
  ],
- "last_n": 20470
+ "last_n": 20479
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T07:16:29Z",
+ "generated_at": "2026-12-18T19:01:51Z",
  "version": 2,
  "generated_by": "tools/page-audit/gauges.py",
  "note": "The gauges' configuration (handoffs/control-board-plan/step3/sections/gauge-lifecycle.md), compact: the site computes every stage from it (app/lib/ControlGauges.php); each gauge's detail is in gauges-items.json.",
@@ -96,7 +96,7 @@
      4
     ],
     [
-     "110110",
+     "110010",
      1,
      2
     ],
@@ -3801,6 +3801,12 @@
  },
  "messages": [
   {
+   "id": "ceo-2026-12-18-r5-live",
+   "at": "2026-12-18T19:00:00Z",
+   "subject": "Live: support queue r5 proven — your 12 tickets are in",
+   "body": "The proof ticket TRV-20261218-00013 went through every step on live and is Resolved (6:45 PM UTC, 'Verified: every item Go'). Your 12 tickets are in the Support queue under Dashboard; those needing mapping carry a 'Confirm category and area' task. Next: remove the proof code (r5d), then make every failure on this path escalate a ticket instead of only logging (r5e). Nothing needs you. https://traversence.com/admin/dashboard/support?sq_st=all"
+  },
+  {
    "id": "test-foundermail-2026-12-09-ceo",
    "at": "2026-12-09T16:00:00Z",
    "subject": "Test: FounderMail works again (CEO session)",
@@ -3913,17 +3919,11 @@
    "at": "2026-12-02T07:20:00Z",
    "subject": "Live: #357 waves 2–4 hold their listed permission levels (under your delegation)",
    "body": "Release #357 is live: every role in waves 2 to 4 now holds the level its approved step asks for (Staff, Manager or Executive, as listed), only where it had none, each logged as given under your ruling of 2026-11-28. Nothing for you to set on the Permissions page. https://traversence.com/admin/config/releases"
-  },
-  {
-   "id": "sm-2026-12-02-live-356",
-   "at": "2026-12-02T06:35:00Z",
-   "subject": "Live: #356 agent 02's fix (Staging & Release Workers can now see stopped releases)",
-   "body": "Release #356 is live: live keeps a read-only release summary that staging copies each night, so agent 02's release watch has something to read from tomorrow. It replaces #351, #353 and #355, which had stalled because a release sent while another was still pending couldn't publish (now logged in IT's lane). https://traversence.com/admin/config/releases"
   }
  ],
  "answers": [],
  "fence": {
-  "at": "2026-12-18T07:16:29Z",
+  "at": "2026-12-18T19:01:51Z",
   "backend": [
    "app/admin/Access.php",
    "app/admin/AdminModules.php",
@@ -3938,6 +3938,7 @@
    "app/admin/control-console.php",
    "app/admin/crawler-console.php",
    "app/admin/design-review.php",
+   "app/admin/direct-upload-console.php",
    "app/admin/identity-console.php",
    "app/admin/inbox-console.php",
    "app/admin/index-console.php",
@@ -3953,6 +3954,8 @@
    "app/admin/public-lock-console.php",
    "app/admin/section-about.php",
    "app/admin/sections.php",
+   "app/admin/support-console.php",
+   "app/admin/support-ticket-console.php",
    "app/admin/team-console.php",
    "app/admin/tools.php",
    "app/admin/widgets.php",
@@ -3967,7 +3970,6 @@
    "app/data/word-senses.php",
    "app/lib/Contacts.php",
    "app/lib/ControlConsistency.php",
-   "app/lib/HeldNames.php",
    "app/lib/LadderReport.php",
    "app/lib/ListingBulk.php",
    "app/lib/MemberPulse.php",
@@ -3978,6 +3980,7 @@
    "app/lib/SearchDemand.php",
    "app/lib/StatusReport.php",
    "app/lib/StrayFolders.php",
+   "app/lib/SupportIntake.php",
    "app/lib/Upgrades.php",
    "app/lib/Verification.php",
    "app/lib/crawler/ClusterAdmin.php",
@@ -4055,6 +4058,7 @@
    "app/scripts/standing_tick.php",
    "app/scripts/status_report.php",
    "app/scripts/supabase_keepalive.php",
+   "app/scripts/support_tick.php",
    "app/scripts/system_start_tick.php",
    "app/scripts/takedowns_tick.php",
    "app/scripts/team_audit_tick.php",
@@ -4175,6 +4179,7 @@
    "website/admin/staff.php",
    "website/admin/stories.php",
    "website/admin/suggestion.php",
+   "website/admin/support-ticket.php",
    "website/admin/vendors.php",
    "website/admin/w.php",
    "website/js/pulse-msg.js",
