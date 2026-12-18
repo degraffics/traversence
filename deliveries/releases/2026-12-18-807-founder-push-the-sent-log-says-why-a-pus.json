@@ -1,0 +1,39 @@
+{
+    "id": 807,
+    "title": "Founder push: the Sent log says why a push was skipped (no device)",
+    "why": "Jason, 2026-12-18 ~20:00 UTC: 'I have not recieved a push.' Notify::send wrote no push route when the person has no push device, so the Sent log showed email only and gave no reason. It now writes a skipped push route naming https://traversence.com/user/dashboard.php, and FounderMail::report says once a day that the Founder has no push device. Map handoffs/2283-push-map.json; test tools/notify-founder-tests/nodevice.php 3/3.",
+    "proposals": "",
+    "zip": "push-nodevice-2290.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Notify.php": {
+            "sha": "ee259898f22b79507b2eed0c7a16f339e44e5024bbcd32883f82df16cd0242d2",
+            "size": 67493,
+            "live_was": "48212052c8e74d140fcf9270ed0aa1ff90e35acf8eb123efd1113960ef3e8446"
+        },
+        "app/lib/FounderMail.php": {
+            "sha": "1e685bd40f2bdf31551cfd56a4e431aa8d8b446a02c2c0015c7e31ec78e7f674",
+            "size": 17932,
+            "live_was": "12d8fa98e65f403fbd0f173777db3528a8461ec2bf7cf3b237cd229f2ce41c99"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T20:22:45+00:00",
+            "by": 0,
+            "msg": "Uploaded push-nodevice-2290.zip: 2 files."
+        }
+    ]
+}
