@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T07:58:04.159Z",
+ "at": "2026-12-18T08:00:52.231Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1871,7 +1871,7 @@
    "tier": 2,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "done_when": "directory-filter-10k-test passes (a test under tools/listing-tests seeds 10,000 listings and times /api/search_listings.php with a category, a place and an open-now filter, each under the time recorded on the ticket); /directory shows 'Get Local' and filtering by a category lists results with no sideways scroll at 390; live: the measured filter time at 10,000 rows is recorded on the ticket",
-   "session": "PM task call (86-261218074441)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7821,7 +7821,7 @@
    "tier": null,
    "build_brief": "Already set: call-lost is stopped by QueueDispatch::lostCalls + TaskCall::onLost (#1136, order 11); the 70 corrections predate or outrun it. This ticket closes the gap, not a new rule.\nQueueDispatch::lostCalls: confirm it runs on every sweep and event (R38), and that a call that never started (no start record) is lost at its kind's minutes + CADENCE_MIN, not only one that started and went silent.\nTaskCall::onLost: keep one retry; a second lost call in a row opens one help request; the call stays the machinery's (not counted against the ticket); no retry loop (0182 §2.4).\nCorrections.php (call-lost entry): name this ticket and its test as the stopping rule, so a later call-lost correction reopens #1207 and is not re-ticketed as new.\nTest (added by the apply session, tools/): a call with no outcome past its limit is marked call-lost once, retried once, and a second becomes one help request; a call that never started is covered.\nFollow-up (not in this release): cause of runs never starting (Actions dispatch or report-job failures).",
    "done_when": "pipeline-repairs-lost-call-test passes (tools/pipeline-repairs-tests/lost-call.php: a call with no outcome past its kind's minutes plus QueueDispatch::CADENCE_MIN is marked call-lost, not counted against the ticket, its kind restarted once, a second in a row goes to a help request); /admin/queue/corrections shows 'A task call came back with no outcome'",
-   "session": "PM task call (1207-261218074334)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -7836,7 +7836,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11095,13 +11095,85 @@
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
    "late": false
+  },
+  {
+   "id": 2197,
+   "at_utc": "2026-12-18T08:00:11Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A task call Claude's usage or rate limit stopped mid-call",
+   "what": "Make this a check or rule: A task call Claude's usage or rate limit stopped mid-call",
+   "was": "task",
+   "why": "Corrected 9 times (on #139, #194, #614, #755, #1199, #1675, #2033, #2090; made by TaskCall 9). Points to: TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns. The fix goes into code or rules (a c",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): usage-stopped",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A check or rule in code or rules.json stops this error, named on this ticket with its test\": it names no page, quoted words, test or live-read read the verifier can read; \"a correction of this type after it is done reopens this ticket\": it names no page, quoted words, test or live-read read the verifier can read. Write each as",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2198,
+   "at_utc": "2026-12-18T08:00:15Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
+   "what": "Make this a check or rule: A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
+   "was": "task",
+   "why": "Corrected 47 times (on #3, #4, #14, #43, #48, #86, #90, #139, #153, #199, #614, #685, #710, #742, #842, #921, #924, #1010, #1126, #1207, #2067, #2090, #2110, #2144; made by TaskCall 38, the live read (#2067 r2j) 7, the reader, fixed: a GET form read by its address (#2067 r2j) 1, the reader, fixed: folded sections opened (#2067 r2j) 1). Points to: live-read.mjs reads every page the Done when names ",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): verify-unread",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A check or rule in code or rules.json stops this error, named on this ticket with its test\": it names no page, quoted words, test or live-read read the verifier can read; \"a correction of this type after it is done reopens this ticket\": it names no page, quoted words, test or live-read read the verifier can read. Write each as",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2198 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
-  "audit_last_run": "2026-12-17 02:04:49",
+  "audit_last_run": "2026-12-18 01:00:11",
   "audit_days": [
-   "2026-12-17",
-   "2026-12-16"
+   "2026-12-18",
+   "2026-12-17"
   ],
   "repeat_opens_ticket": 2,
   "types": [
@@ -11111,8 +11183,8 @@
     "step": "dispatch",
     "role": "release-qa-lead",
     "total": 108,
-    "new_since_last_audit": 4,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "TaskCall": 108
     },
@@ -11129,17 +11201,21 @@
     "label": "A verify call couldn't read a page or run a test its Done when names (a look that couldn't judge, never the ticket's failure)",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 45,
-    "new_since_last_audit": 45,
+    "total": 47,
+    "new_since_last_audit": 47,
     "trend": "new",
     "by": {
-     "TaskCall": 36,
+     "TaskCall": 38,
      "the live read (#2067 r2j)": 7,
      "the reader, fixed: a GET form read by its address (#2067 r2j)": 1,
      "the reader, fixed: folded sections opened (#2067 r2j)": 1
     },
     "logic": "live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j)",
-    "ticket": null,
+    "ticket": {
+     "id": 2198,
+     "state": "planning",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-2198"
+    },
     "reopened": 0
    },
    {
@@ -11167,8 +11243,8 @@
     "step": "apply",
     "role": "release-qa-lead",
     "total": 9,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 2,
+    "trend": "up",
     "by": {
      "apply call": 1,
      "release check (before and after)": 2,
@@ -11188,13 +11264,17 @@
     "step": "dispatch",
     "role": "project-manager",
     "total": 9,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 8,
+    "trend": "up",
     "by": {
      "TaskCall": 9
     },
     "logic": "TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns",
-    "ticket": null,
+    "ticket": {
+     "id": 2197,
+     "state": "planning",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-2197"
+    },
     "reopened": 0
    },
    {
@@ -11203,8 +11283,8 @@
     "step": "session",
     "role": "project-manager",
     "total": 7,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 4,
+    "trend": "up",
     "by": {
      "builder session (release #476, #609)": 1,
      "CEO": 1,
@@ -11268,8 +11348,8 @@
     "step": "routing",
     "role": "project-manager",
     "total": 5,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 3,
+    "trend": "up",
     "by": {
      "Builder (r3)": 1,
      "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
@@ -11425,7 +11505,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 174,
+   "TaskCall": 176,
    "the live read (#2067 r2j)": 7,
    "batch draft": 6,
    "draft": 5,
@@ -11504,6 +11584,18 @@
   "untyped": {
    "count": 267,
    "last_day": [
+    {
+     "record": 36313,
+     "ticket": 1207,
+     "kind": "outcome",
+     "words": "Task call 1207-261218074334: failed · the machinery: the live site could not be read for what this ticket's Done when n…"
+    },
+    {
+     "record": 36308,
+     "ticket": 86,
+     "kind": "outcome",
+     "words": "Task call 86-261218074441: failed · the machinery: the live site could not be read for what this ticket's Done when nam…"
+    },
     {
      "record": 36210,
      "ticket": 2110,
@@ -11611,27 +11703,15 @@
      "ticket": 4,
      "kind": "outcome",
      "words": "Task call 4-261218044534: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/travers…"
-    },
-    {
-     "record": 35719,
-     "ticket": 1031,
-     "kind": "incident",
-     "words": "R6: PM task call (1031-261217134532) · task #1031 · 2026-12-18 04:32 UTC · claim held with no sign of work since Dec 17…"
-    },
-    {
-     "record": 35715,
-     "ticket": 750,
-     "kind": "incident",
-     "words": "0182: PM task call (750-261218041853) · task #750 · 2026-12-18 04:29 UTC · its check failed or it gave no verdict: 8 op…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
-   "verify-unread (45): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · no ticket yet",
+   "verify-unread (47): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 planning",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (9): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
-   "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · no ticket yet",
+   "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
    "session-rule (7): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 done",
@@ -11654,10 +11734,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17911,
+   "agent": 17921,
    "escalation": 241,
    "substitution": 583,
-   "person": 3266,
+   "person": 3270,
    "governance": 199
   },
   "agent_share": 0.956,
@@ -11768,10 +11848,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 743,
+    "agent": 753,
     "escalation": 7,
     "substitution": 29,
-    "person": 573,
+    "person": 577,
     "governance": 4
    }
   ],
@@ -11837,7 +11917,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 5,
-    "person": 56,
+    "person": 58,
     "governance": 0
    },
    {
@@ -11845,7 +11925,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1137,
+    "person": 1139,
     "governance": 22
    },
    {
@@ -11874,7 +11954,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14810,
+    "agent": 14818,
     "escalation": 167,
     "substitution": 376,
     "person": 1199,
@@ -11922,7 +12002,7 @@
    },
    {
     "role": "before-and-after check",
-    "agent": 18,
+    "agent": 19,
     "escalation": 0,
     "substitution": 3,
     "person": 55,
@@ -11962,7 +12042,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 726,
+    "agent": 727,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12856,7 +12936,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 8,
     "governance": 0
    },
    {
@@ -12865,7 +12945,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 269,
+    "person": 271,
     "governance": 3
    },
    {
@@ -12880,7 +12960,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 439,
+    "agent": 447,
     "escalation": 7,
     "substitution": 16,
     "person": 173,
@@ -12934,7 +13014,7 @@
    {
     "day": "2026-12-18",
     "role": "before-and-after check",
-    "agent": 6,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12952,7 +13032,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 134,
+    "agent": 135,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13148,12 +13228,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 154,
+  "planning": 156,
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 2,
   "confirmation": 84,
   "stuck": 45,
-  "done": 971
+  "done": 970
  }
 }
