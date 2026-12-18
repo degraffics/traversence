@@ -14,8 +14,11 @@ declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/TeamVet.php")) { fwrite(STDERR, "usage: php standin_2110_r3.php <app folder>\n"); exit(2); }
 $opt = getopt('', ['dsn::', 'user::', 'pass::']);
-$dsn = $opt['dsn'] ?? 'mysql:host=localhost'; $user = $opt['user'] ?? 'tv'; $pass = $opt['pass'] ?? 'tvpass';
-putenv('TV_TEST=1'); putenv('DB_HOST=localhost'); putenv('DB_DATABASE=lv_main'); putenv('DB_USERNAME=' . $user); putenv('DB_PASSWORD=' . $pass);
+// the release check's test database is a MariaDB service at DB_HOST (127.0.0.1, user tv, password tv; beforeafter.yml's tests step):
+// read from the environment, so the test runs there (#769's look: "could not run: SQLSTATE[HY000] [2002]" on localhost's socket)
+$host = getenv('DB_HOST') ?: 'localhost';
+$dsn = $opt['dsn'] ?? 'mysql:host=' . $host; $user = $opt['user'] ?? (getenv('DB_USERNAME') ?: 'tv'); $pass = $opt['pass'] ?? (getenv('DB_PASSWORD') ?: 'tvpass');
+putenv('TV_TEST=1'); putenv('DB_HOST=' . $host); putenv('DB_DATABASE=lv_main'); putenv('DB_USERNAME=' . $user); putenv('DB_PASSWORD=' . $pass);
 $fails = 0; $n = 0;
 function ok(bool $c, string $what, $got = null): void { global $fails, $n; $n++; echo ($c ? '  ok  ' : 'FAIL  ') . $what . ($c || $got === null ? '' : ' (got ' . json_encode($got) . ')') . "\n"; if (!$c) $fails++; }
 function rmrf(string $d): void { if (!is_dir($d)) { @unlink($d); return; } foreach (scandir($d) as $f) if ($f !== '.' && $f !== '..') rmrf("$d/$f"); @rmdir($d); }
@@ -34,7 +37,7 @@ $j = 'team_vet_tick';
 // the staging copy: a folder laid out as StagingSite::layout says, its own .env naming its own database
 $base = sys_get_temp_dir() . '/stg-2110r3-' . getmypid(); rmrf($base);
 $root = "$base/public_html/traversence"; @mkdir("$root/app", 0777, true);
-file_put_contents("$base/.env", "STAGING=1\nDB_HOST=localhost\nDB_DATABASE=sg_main\nDB_USERNAME=$user\nDB_PASSWORD=$pass\nTV_TEST=1\n");
+file_put_contents("$base/.env", "STAGING=1\nDB_HOST=$host\nDB_DATABASE=sg_main\nDB_USERNAME=$user\nDB_PASSWORD=$pass\nTV_TEST=1\n");
 exec('cp -r ' . escapeshellarg($app) . '/. ' . escapeshellarg("$root/app"));
 StagingSite::ensure($pdo);
 $pdo->prepare("REPLACE INTO staging_state (k, v, updated_at) VALUES ('setup', ?, NOW())")->execute([json_encode(['base' => $base, 'dbs' => ['main' => 'sg_main']])]);
@@ -102,7 +105,7 @@ ok($sb !== [] && empty($sb['open']), 'the roles on standby stay folded ("Quiet b
 $c->exec("REPLACE INTO lv_main.team_settings (k, v, who, at) VALUES ('vet:system-architect', '{\"ok\":1,\"run\":9,\"did\":\"wrote the brief\",\"cost\":0}', 'Publish', UTC_TIMESTAMP() + INTERVAL 1 MINUTE)");
 if (method_exists('TeamVet', 'forget')) TeamVet::forget();
 ok(method_exists('TeamVet', 'cellWords') && str_starts_with(TeamVet::cellWords($pdo, TeamRoster::bySlug($pdo, 'system-architect')), 'Test ticket: Passed'), 'once live\'s own result is newer (a Publish), it is the one shown');
-$kit = (string) @file_get_contents(dirname($app) . '/sync-storage/js/admin-kit.js');
+$kit = (string) (@file_get_contents(dirname($app) . '/sync-storage/js/admin-kit.js') ?: @file_get_contents(dirname($app) . '/website/js/admin-kit.js'));   // the mirror's name, or the release check's
 ok($kit === '' || (str_contains($kit, 'g.open') && str_contains($kit, "(r._shown ? '' : ' hidden')")), 'the list kit opens a group marked open, its members shown (admin-kit.js)');
 
 // ---- Part C: the staging copy's script, for real, from live's process -------------------------------------------------------
