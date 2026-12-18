@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (139-261217211514)",
-   "id": 139,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 139-261217211514 \u00b7 verify: pass, 3 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50159598866). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 18413,
-   "at": "2026-12-17T21:22:10Z"
-  },
-  {
-   "session": "PM task call (2090-261217211334)",
-   "id": 2090,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2090-261217211334: failed \u00b7 the machinery: usage-stopped (Claude's usage or rate limit stopped the session before its verdict) (cost $0.00) (limit five_hour rejected, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50159066918",
-    "role": "PM task call"
-   },
-   "n": 18414,
-   "at": "2026-12-17T21:23:03Z"
-  },
-  {
-   "session": "PM task call (2033-261217211516)",
-   "id": 2033,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2033-261217211516: failed \u00b7 the machinery: usage-stopped (Claude's usage or rate limit stopped the session before its verdict) (cost $0.00) (limit five_hour rejected, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50159397619",
-    "role": "PM task call"
-   },
-   "n": 18415,
-   "at": "2026-12-17T21:23:19Z"
-  },
-  {
-   "session": "system \u00b7 failed runs (#2061)",
-   "id": 2090,
-   "record": {
-    "kind": "result",
-    "body": "Workflow run failed (#2061 r2e): pm-task #2090 verify 2090-261217211334 run 50159066918 (attempt 1) ended failure: \"pm-task #2090 verify 2090-261217211334\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/50159066918",
-    "role": "system \u00b7 failed runs"
-   },
-   "n": 18416,
-   "at": "2026-12-17T21:24:02Z"
-  },
-  {
    "session": "system \u00b7 failed runs (#2061)",
    "id": 194,
    "record": {
@@ -8558,7 +8514,18 @@
    },
    "n": 19207,
    "at": "2026-12-18T03:20:59Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50216831960)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50216831960 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19208,
+   "at": "2026-12-18T03:24:23Z"
   }
  ],
- "last_n": 19205
+ "last_n": 19208
 }
