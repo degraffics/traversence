@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:17:59.321Z",
+ "at": "2026-12-18T02:22:51.235Z",
  "ready_to_run": [
   {
    "id": 2172,
@@ -6093,7 +6093,7 @@
    "tier": 3,
    "build_brief": "",
    "done_when": "Every scheduled job runs through the dispatcher in fast, routine and heavy classes, each locked, fastest first with ageing. A run budget, outside-call timeouts, a circuit breaker that alarms and opens a ticket, and crash recording are in place. The old cron lines are removed. The budget and timeouts are Thresholds settings, suggested for Tier 4 on #618.",
-   "session": "",
+   "session": "PM task call (744-261218022229)",
    "returned": "",
    "help": [
     "Help request: task call 744-261210180614 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7348,41 +7348,6 @@
    "late": false
   },
   {
-   "id": 994,
-   "at_utc": "2026-12-10T21:33:22Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Task calls: the apply session updates an existing test that asserts what the draft replaces, instead of redrafting (help plan G23)",
-   "what": "Task calls: the apply session updates an existing test that asserts what the draft replaces, instead of redrafting (help plan G23)",
-   "was": "task",
-   "why": "Apply call 372-261210180613 applied #372's draft cleanly and ended fail because tools/staging-tests/collation.php still asserts the CONVERT form the draft removes; tests under tools/ are the apply session's (TaskCall collect brief, DraftCheck prompt), so no draft can change them and #372 loops on redrafts (moves 2635-2647).",
-   "source": "releases/help-plan.json G23; #628; #372",
-   "owner": "system · Project Manager",
-   "release": "taskcall-g23-628.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "tools/queue-dispatch-tests/question-verdict.php: the apply brief says an existing test under tools/ asserting the replaced behaviour is updated by the apply session, and fail only on the draft's own fault. On live after Live: #372's next apply updates collation.php's checks and sends, or ends on a real fault of the draft.",
-   "session": "PM task call (994-261218021529)",
-   "returned": "Returned to the queue Dec 18, 01:51 UTC: PM task call (994-261217134528) was silent on it.",
-   "help": [
-    "Help request: task call 994-261212000146 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
-   "late": false
-  },
-  {
    "id": 996,
    "at_utc": "2026-12-10T21:33:25Z",
    "gauge": "area:releases",
@@ -7399,7 +7364,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "A release reads Live, byte-checked within a couple of minutes of its Sync commit; tickPace's test puts a drifted line back; releases-pull.php runs the release watch.",
-   "session": "",
+   "session": "PM task call (996-261218022225)",
    "returned": "",
    "help": [
     "Help request: task call 996-261212000514 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10237,7 +10202,7 @@
    "tier": null,
    "build_brief": "Task #2090: The standard Report: objectives and expectations, done, in progress, needs attention, and the queue's numbers by stage, generated from the site's live data, on request from a session or the site\nWhy: Jason, 2026-12-17 ~12:30 UTC: 'We need a standard format for report. What the current expectations are and current objectives. What's done, what's in progress, what needs attention. Numbers reflecting for queue stages. The report needs to be generated from site actual data and available from session or site request.' Then: 'Reports are different from status checks' (so not #311, the status check).\nGoal: Jason's request (live harm: reports written by hand from session reads aren't the system's knowledge, R0): one standard Report the system generates from its own records, the same for every reader\nDone when: (1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
    "done_when": "(1) /admin/config/control shows 'Report' with the sections 'Objectives', 'Done', 'In progress', 'Needs attention' and 'Numbers' (report-test passes on the live mirror's copy); (2) every number in it equals the live records read the same minute (open tickets by stage, closed or merged, verified Done, first-time-right %, Jason's own requests live), report-numbers-test passes; (3) a session gets the same Report with one command (queue.py report or live-read 'report') and its text matches the site's; (4) 'Objectives' lists the Founder's standing directions in force, each with its measure, read from the recorded rulings, not typed in",
-   "session": "",
+   "session": "PM task call (2090-261218022227)",
    "returned": "",
    "help": [
     "Help request: task call 2090-261217140308 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -12079,10 +12044,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17449,
+   "agent": 17458,
    "escalation": 239,
    "substitution": 558,
-   "person": 2864,
+   "person": 2870,
    "governance": 196
   },
   "agent_share": 0.956,
@@ -12193,10 +12158,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 281,
+    "agent": 290,
     "escalation": 5,
     "substitution": 4,
-    "person": 171,
+    "person": 177,
     "governance": 1
    }
   ],
@@ -12270,7 +12235,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 23,
-    "person": 957,
+    "person": 962,
     "governance": 19
    },
    {
@@ -12307,10 +12272,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14536,
+    "agent": 14544,
     "escalation": 165,
     "substitution": 363,
-    "person": 1075,
+    "person": 1076,
     "governance": 106
    },
    {
@@ -12387,7 +12352,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 634,
+    "agent": 635,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13263,7 +13228,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 89,
+    "person": 94,
     "governance": 0
    },
    {
@@ -13278,10 +13243,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 165,
+    "agent": 173,
     "escalation": 5,
     "substitution": 3,
-    "person": 49,
+    "person": 50,
     "governance": 1
    },
    {
@@ -13332,7 +13297,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 42,
+    "agent": 43,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13523,7 +13488,7 @@
   "briefs_being_completed": 5,
   "building": 2,
   "implementation": 1,
-  "confirmation": 77,
+  "confirmation": 76,
   "stuck": 42,
   "done": 980
  }
