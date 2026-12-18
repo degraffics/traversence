@@ -165,6 +165,14 @@
    "event": "task_done",
    "evidence": "Prior Ruling Check (Tier IV): ticket asks that a verify that can't read its page, or an already-answered question, isn't run again until something changes. Already set, not new: handoffs/2067-r6g-repeat-gate.md (tools/pm-task/gate.py: 2 verify-unread on one page stops the 3rd verify; answered question not re-asked; lifted by edit, plan, release or 'Live-read gap closed') and 2067-r6h-gap-parks-verify.md (TaskCall::liveGap). Test tools/pm-run-tests/verify-repeat-gate-2160-test.py: 5 of 6 pass here; test_taskcall_records_the_same_gap needs the sibling traverse-3way-sync checkout (absent), so TaskCall.php side not re-read. Open per r6g: site-side onAsked reading 'asked' on a verify, and Corrections::reverify restarting after a verify-unread retype. Ruling: no new decision needed; plan only closes those two gaps. Limit: ticket thread is on the live site and was not readable; judged from the title and repo.",
    "session": "st-37-261218213503"
+  },
+  {
+   "n": 22,
+   "event": "verify",
+   "work": 2263,
+   "evidence": "Support live read for support-step5-r5h.zip (#2263 r5i): Go \u00b7 per item: /admin/dashboard/support at 1280: Go; /admin/dashboard/support at 390: Go \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50393010032",
+   "session": "support-live-read (workflow run 50392941035)",
+   "go": true
   }
  ]
 }
