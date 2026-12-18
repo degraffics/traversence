@@ -1,68 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2090,
-   "record": {
-    "kind": "result",
-    "body": "Verify (CEO acting as the Verifier role, R0; the senior CEO's guards: strict, per item, live evidence). (1) pass: live-read run 50137313970 (verify, /admin/config/control?tab=development) shows 'Report: Objectives \u00b7 Done \u00b7 In progress \u00b7 Needs attention \u00b7 Numbers'. (3) pass: queue.py report at 19:22 UTC returns the same Report text. (4) fail: Objectives lists every recorded direction, including one-offs ('Lift A', 'Omit 6'), and most show 'Measure: none recorded with it'; the Done when asks for standing directions, each with its measure. (2) fail: stage counts don't match the same-hour records. The live Report (run 50136508009, 19:20 UTC) shows Planning 140, Building 2, Confirmation 120; the queue export at 19:17 UTC shows planning 89, building 96, confirmation 67, hold 40. Building 2 against 96 is a counting error, or a different stage map that the Report doesn't name. Verify: fail \u2014 (2) the stage counts must equal the queue's own stage records, or name their mapping; (4) only standing directions, each with a measure (or flagged 'no measure set: <owner> to set one'). Back to Building for its builder.",
-    "role": "verifier"
-   },
-   "n": 17865,
-   "at": "2026-12-17T19:27:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2110,
-   "record": {
-    "kind": "result",
-    "body": "Verify (CEO as Verifier, R0). (1) pass: no role on standby. Live-read runs 50129936780/50130190892 and verify read 50134199760 show 'On standby (0)', 'Active only (44)'; 8 Retired per decisions/0180. (2) not yet: 'Passed' under Test ticket for each active role. Release #711 (TeamVet::runAll in staging's daily team_audit_tick) is live and Tier-4-passed, but the job hasn't run since, so 0 Passed (team_settings vet:*, move 17701). (3) partial: the one failure (PM gate test #415) was fixed in #711 rather than ticketed. That's acceptable if its re-run passes. (4) pass: count recorded (move 17701). Verify: fail (not yet) \u2014 waits on team_audit_tick's next run on staging; read team_settings vet:* (live-read read=rows table=team_settings), not the page: the page shows it only in collapsed detail. Watched: re-verify on that job's run event, never on a timer.",
-    "role": "verifier"
-   },
-   "n": 17866,
-   "at": "2026-12-17T19:27:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hHQFMD1MvbchdbjAU)",
-   "id": 2090,
-   "stage": "building",
-   "note": "Verify failed on (2) and (4) (move 17865): back to Building for its builder.",
-   "n": 17867,
-   "at": "2026-12-17T19:27:44Z"
-  },
-  {
-   "session": "PM task call (2126-261217192559)",
-   "id": 2126,
-   "record": {
-    "kind": "start",
-    "body": "answering #33027 scope-step question",
-    "role": "PM task call"
-   },
-   "n": 17868,
-   "at": "2026-12-17T19:27:54Z"
-  },
-  {
-   "id": 2109,
-   "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01ATmYEDZwZwBLtNim4REaNs submitted. Model(s): claude-haiku-5-5. Jobs: 2109-public-1-r2, 2109-public-2-r2, 2109-public-3-r2, 2109-public-4-r2, 2109-public-5-r2, 2109-public-6-r2, 2109-admin-7-r2, 2109-admin-8-r2, 2109-admin-9-r2, 2109-admin-10-r2, 2109-admin-11-r2, 2109-admin-12-r2, 2109-admin-13-r2, 2109-api-admin-14-r2, 2109-api-15-r2, 2109-api-16-r2, 2109-api-auth-17-r2, 2109-api-crawl-18-r2, 2109-api-video-19-r2, 2109-user-20-r2, 2109-user-21-r2. Estimated cost: $0.15 (--max-usd 3.00)."
-   },
-   "session": "Batch (msgbatch_01ATmYEDZwZwBLtNim4REaNs)",
-   "n": 17869,
-   "at": "2026-12-17T19:27:56Z"
-  },
-  {
-   "session": "PM task call (2126-261217192559)",
-   "id": 2126,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 line 288 (Jason, 2026-12-17, 'yes, send it with that order'): blueprint stages are built in order and no later stage starts while an earlier one is open. #2125 (stage B) is sent but not live or confirmed, so it is open and #2126 (stage C) does not start. Agreed with the question: hold #2126 and deliver it again once #2125 is closed (the Project Manager moves it on evidence). R5 link: already set (Jason 2026-12-10, #628 move 1990 (3)). Not tier 5.",
-    "role": "PM task call"
-   },
-   "n": 17870,
-   "at": "2026-12-17T19:28:02Z"
-  },
-  {
    "session": "Project Manager (pm-run 50138363604)",
    "id": 2035,
    "record": {
@@ -11758,7 +11696,18 @@
    },
    "n": 18964,
    "at": "2026-12-18T01:27:33Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50201012884, plan 000)",
+   "id": 1193,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): not planned: question at move 18733 still unanswered (Tier 4 release-check owner: consolidate into #58 with a widened Done when, ticket the refinement with its R5 link, or close as live-data noise). No cause on a site file, so no scope or Done when written (R3).",
+    "role": "project-manager"
+   },
+   "n": 18965,
+   "at": "2026-12-18T01:28:05Z"
   }
  ],
- "last_n": 18964
+ "last_n": 18965
 }
