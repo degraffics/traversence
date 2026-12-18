@@ -6,32 +6,36 @@
     "zip": "support-step5-r5g.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 19:40:49",
     "staged_at": "2026-12-18 19:40:51",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 19:41:02",
+    "live_at": "2026-12-18 19:41:02",
     "files": {
         "app/lib/SupportIntake.php": {
             "sha": "74f26a408bcaea0b5e7c973985c7994b175cd5dbf1d14257cbfd72865e10f87b",
             "size": 17923,
-            "live_was": "5dee0907caf61c91b52618f87a3588ad157b56e35b30ecc7917549b54b43088b"
+            "live_was": "5dee0907caf61c91b52618f87a3588ad157b56e35b30ecc7917549b54b43088b",
+            "existed": true,
+            "old_sha": "5dee0907caf61c91b52618f87a3588ad157b56e35b30ecc7917549b54b43088b"
         },
         "app/lib/SupportQueue.php": {
             "sha": "a74793b9b9c6a6bd221f48e83d5dbda2cfda4c2551ee432f3c0c325d93386772",
             "size": 83527,
-            "live_was": "a2b688a61c643bf62d46d9bd0dbf7d0d03b7be6308784c125e13f10cad5036ea"
+            "live_was": "a2b688a61c643bf62d46d9bd0dbf7d0d03b7be6308784c125e13f10cad5036ea",
+            "existed": true,
+            "old_sha": "a2b688a61c643bf62d46d9bd0dbf7d0d03b7be6308784c125e13f10cad5036ea"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T19:41:01+00:00",
+        "where": "live",
+        "at": "2026-12-18T19:41:06+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -47,21 +51,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +75,21 @@
             "at": "2026-12-18T19:41:01+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T19:41:02+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T19:41:02+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T19:41:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
