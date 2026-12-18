@@ -502,6 +502,59 @@
      "code_only": false
     },
     {
+     "id": "issue.r0",
+     "action": "build",
+     "status": "Resolving",
+     "part": "Fix the cause: the crawler assigns only Open hubs",
+     "owner": {
+      "kind": "session",
+      "role": "Build & QA Sessions",
+      "number": 21,
+      "teamrunner_step": null
+     },
+     "trigger": {
+      "status": "Resolving",
+      "after": "issue.e2"
+     },
+     "inputs": [
+      "issue.d2's cause (the crawler run or rule that assigned the hubs)",
+      "Its own integration map (handoffs/<ticket>-map.json, map_check.py), made by issue.e2",
+      "workers/crawler/ and decisions/0164 (hub stages Planned, Seeding, Opening budget, Soft open, Open); R28 (places come from sources, never forced)",
+      "Newest live copy of each in-scope file"
+     ],
+     "tool": {
+      "kind": "to_build",
+      "ref": "Crawler change and its named tests: the crawler assigns only Open hubs; a listing outside every Open hub is held unassigned, never forced into the nearest hub"
+     },
+     "output": {
+      "fields": [
+       "named tests pass: only Open hubs are assigned",
+       "named tests pass: a listing outside every Open hub stays unassigned",
+       "the full change process's evidence (map, tests, package) attached"
+      ],
+      "go_no_go": true,
+      "evidence": "test_output"
+     },
+     "time": {
+      "C": 12,
+      "U": 40,
+      "D": 400,
+      "R": 400
+     },
+     "on_no_go": {
+      "action": "rework",
+      "detail": "Rework in the same call; two failures in the stage escalate. It goes through the full change process (Build, Package, Release) as its own release, possibly on a child ticket: this ticket then waits Pending · Other ticket."
+     },
+     "on_time_exceeded": {
+      "action": "escalate",
+      "detail": "One tier up (0184 §2)"
+     },
+     "depends_on": [
+      "issue.e2"
+     ],
+     "code_only": false
+    },
+    {
      "id": "issue.r1",
      "action": "build",
      "status": "Resolving",
@@ -514,7 +567,7 @@
      },
      "trigger": {
       "status": "Resolving",
-      "after": "issue.e2"
+      "after": "issue.r0"
      },
      "inputs": [
       "The approved plan and integration map",
@@ -534,10 +587,10 @@
       "evidence": "test_output"
      },
      "time": {
-      "C": 15,
-      "U": 30,
+      "C": 10,
+      "U": 25,
       "D": 120,
-      "R": 480
+      "R": 300
      },
      "on_no_go": {
       "action": "rework",
@@ -548,7 +601,7 @@
       "detail": "One tier up (0184 §2). While a child ticket carries the build, this ticket waits Pending · Other ticket."
      },
      "depends_on": [
-      "issue.e2"
+      "issue.r0"
      ],
      "code_only": false,
      "condition": "only while the two tools are not built"
@@ -587,10 +640,10 @@
       "evidence": "delivery_log"
      },
      "time": {
-      "C": 15,
-      "U": 30,
+      "C": 10,
+      "U": 25,
       "D": 120,
-      "R": 480
+      "R": 300
      },
      "on_no_go": {
       "action": "rework",
@@ -625,7 +678,8 @@
      "inputs": [
       "The listing ids and their corrected hub or unassigned state, from issue.d2",
       "The ticket's data_reason (R11)",
-      "0066 held names and 0164's never-overwrite rule"
+      "0066 held names and 0164's never-overwrite rule",
+      "issue.r0 released: the crawler no longer assigns closed hubs, so the correction stays corrected"
      ],
      "tool": {
       "kind": "to_build",
@@ -642,8 +696,8 @@
       "evidence": "record"
      },
      "time": {
-      "C": 10,
-      "U": 30,
+      "C": 5,
+      "U": 25,
       "D": 300,
       "R": 300
      },
@@ -656,6 +710,7 @@
       "detail": "One tier up (0184 §2)"
      },
      "depends_on": [
+      "issue.r0",
       "issue.r2"
      ],
      "code_only": true
@@ -686,7 +741,7 @@
      },
      "output": {
       "fields": [
-       "count of listings in a non-Open hub shown publicly: expected 0",
+       "count of listings shown publicly in a hub that is not Open: expected 0, and still 0 on the next recurring run (the cause is fixed, so it stays 0)",
        "each Done-when item Go or No-go"
       ],
       "go_no_go": true,
