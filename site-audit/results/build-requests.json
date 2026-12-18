@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T09:32:20.341Z",
+ "at": "2026-12-18T09:46:15.857Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -6344,7 +6344,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 09:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 9:15 AM UTC · last started Dec 18, 9:00 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
+   "why": "It stays down: open since Dec 18, 09:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 18, 9:15 AM UTC · last started Dec 18, 9:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6390,7 +6390,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 09:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 9:15 AM UTC · last started Dec 18, 9:00 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/adm",
+   "why": "It stays down: open since Dec 18, 09:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 18, 9:15 AM UTC · last started Dec 18, 9:00 AM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/adm",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
@@ -7186,7 +7186,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 8:45 AM UTC · last started Dec 18, 8:30 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/conf",
+   "why": "It stays down: open since Dec 18, 09:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 9:30 AM UTC · last started Dec 18, 9:15 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053.zip",
@@ -7992,7 +7992,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 8:40 AM UTC · last started Dec 18, 8:30 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.co",
+   "why": "It stays down: open since Dec 18, 09:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Takedowns and the guide audit is late (due Dec 18, 9:25 AM UTC · last started Dec 18, 9:15 AM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversen",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8476,7 +8476,7 @@
    "tier": null,
    "build_brief": "Cause: sales_tick starts at :17 with the pile-up of other hourly jobs (board-phone.md: only 4 starts in a month); ControlAlarms flags a job late at 65 min (hourly+5), so one slow cron start raises/clears joblate:sales_tick repeatedly. Fix = take it off the :17 pile-up, as daily_report does. Scheduler.php: JOBS['sales_tick'] preset 'hourly' -> 'hourly2' (:02, PRESETS already has it; late limit 180 unchanged); add 'sales_tick' to PACED so keepPace() rewrites its live cron line to :02 once (a person's Change on Scheduled tasks still stands). sales_tick.php: header comment cron line 17 -> 2. No change to ControlAlarms (late rule is right) or Leads. Follow-up (not in scope): decisions/0113 table row says :17, update with the release note; the 0108 daily-score rule is unchanged. Test the apply session adds: tools/scheduler-tests/test_sales_tick_pace.py checking JOBS preset is hourly2, sales_tick in PACED, presetOf matches PRESETS['hourly2']. Confirm: job_runs shows sales_tick started at :02 within the hour, joblate:sales_tick cleared and not raised for a day.",
    "done_when": "The Lead scores alarm (joblate:sales_tick) has cleared on /admin/config/control#cb-alarm-4385 and is not raised again for a day (0171 §7 note); sales_tick shows a run within its hourly cadence.",
-   "session": "PM task call (1381-261218092252)",
+   "session": "PM task call (1381-261218093704)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -8738,7 +8738,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 09:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 9:20 AM UTC · last started Dec 18, 9:15 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6011. Opened by th",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner is late (due Dec 18, 9:20 AM UTC · last started Dec 18, 9:15 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6011. Opened by the syst",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -9444,7 +9444,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/control shows 'Each gauge'; /admin/config/control shows 'read'; control-gauge-age-test passes",
-   "session": "PM task call (2085-261218091703)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 2085-261218091703 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10535,7 +10535,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -11185,45 +11185,6 @@
    "late": false
   },
   {
-   "id": 2227,
-   "at_utc": "2026-12-18T09:30:09Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guide weather and roads stays down",
-   "what": "Alarm: Guide weather and roads stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 18, 08:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/c",
-   "source": "The system: an alarm (job:guide_live_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2227 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2228,
    "at_utc": "2026-12-18T09:31:06Z",
    "gauge": "area:issues",
@@ -11253,6 +11214,84 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2229,
+   "at_utc": "2026-12-18T09:45:42Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: The one scheduler call keeps flapping",
+   "what": "Alarm: The one scheduler call keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 18, 09:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The one scheduler call is slow (183 s (usual 57)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6017. Opened by the system; it clo",
+   "source": "The system: an alarm (jobslow:scheduler_call)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2229 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2230,
+   "at_utc": "2026-12-18T09:45:48Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Server error: /admin/backoffice/qb_items",
+   "what": "Server error: /admin/backoffice/qb_items",
+   "was": "task",
+   "why": "A visitor's request to /admin/backoffice/qb_items ended in a server error (500) 2 times since the last read; a fatal stopped at Books.php:141. The server's error log on Bluehost says why. One open ticket per page: more are said on it (#2125, decisions/0183).",
+   "source": "The system: a server error (/admin/backoffice/qb_items)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "customer-service-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2230 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -11665,8 +11704,14 @@
    }
   ],
   "untyped": {
-   "count": 282,
+   "count": 281,
    "last_day": [
+    {
+     "record": 36660,
+     "ticket": 1381,
+     "kind": "outcome",
+     "words": "Task call 1381-261218092252: failed · not yet observable: waits on the Lead scores alarm (joblate:sales_tick) staying c…"
+    },
     {
      "record": 36644,
      "ticket": 2085,
@@ -11780,12 +11825,6 @@
      "ticket": 723,
      "kind": "incident",
      "words": "0182: ticket #723 · task #723 · 2026-12-18 09:00 UTC · No activity for 15.9 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 36509,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-18 09:00 UTC · No activity for 4.3 hours at Confirmation (Priority 2: its sta…"
     }
    ]
   },
@@ -11817,10 +11856,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18072,
+   "agent": 18080,
    "escalation": 241,
    "substitution": 588,
-   "person": 3389,
+   "person": 3406,
    "governance": 204
   },
   "agent_share": 0.956,
@@ -11931,10 +11970,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 904,
+    "agent": 912,
     "escalation": 7,
     "substitution": 34,
-    "person": 696,
+    "person": 713,
     "governance": 9
    }
   ],
@@ -11952,7 +11991,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 24,
-    "person": 211,
+    "person": 212,
     "governance": 23
    },
    {
@@ -12000,7 +12039,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 5,
-    "person": 62,
+    "person": 63,
     "governance": 0
    },
    {
@@ -12008,7 +12047,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1212,
+    "person": 1220,
     "governance": 22
    },
    {
@@ -12037,10 +12076,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14908,
+    "agent": 14914,
     "escalation": 167,
     "substitution": 381,
-    "person": 1222,
+    "person": 1226,
     "governance": 110
    },
    {
@@ -12048,7 +12087,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 425,
+    "person": 428,
     "governance": 25
    },
    {
@@ -12125,7 +12164,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 752,
+    "agent": 754,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12992,7 +13031,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 15,
+    "person": 16,
     "governance": 0
    },
    {
@@ -13019,7 +13058,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 12,
+    "person": 13,
     "governance": 0
    },
    {
@@ -13028,7 +13067,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 344,
+    "person": 352,
     "governance": 3
    },
    {
@@ -13052,10 +13091,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 537,
+    "agent": 543,
     "escalation": 7,
     "substitution": 21,
-    "person": 196,
+    "person": 200,
     "governance": 5
    },
    {
@@ -13064,7 +13103,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 103,
+    "person": 106,
     "governance": 1
    },
    {
@@ -13124,7 +13163,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 160,
+    "agent": 162,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13320,12 +13359,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 154,
+  "planning": 155,
   "briefs_being_completed": 9,
   "building": 7,
   "implementation": 0,
   "confirmation": 92,
   "stuck": 45,
-  "done": 989
+  "done": 990
  }
 }
