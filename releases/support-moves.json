@@ -149,6 +149,14 @@
    "event": "task_done",
    "evidence": "Diagnosed from the repo (handoffs/2263-r4b-map.json gaps, handoffs/2263-r5-map.json gap 'Inbound mail and a bounce after SMTP accept', decisions/0184 \u00a75 line 114; the support_moves entry for task 9 types this ticket Request, Tier 4, territory 5 Privacy and identity). Asked: (1) a support@ reader (cPanel, R35) files each incoming message on its ticket's thread, keyed by ticket number in subject and reply-to ('support:<ticket_no>' token), calling SupportQueue::inbound; (2) a ticket in Pending \u00b7 Requester reply returns by itself to where it was, with an inbound thread line (map test row: 'goes back to where it was and the thread has an inbound line'); gap 2: a bounce after SMTP accept (Notify 'system' engine writes 'sent', only SesMail reads bounces) must show 'Not delivered.', go Escalated, tier +1, either by sending support.reply by the 'ses' engine or reading Bluehost bounce mail into comms_route. Existing parts to extend: SesInbound.php, MailImap.php, Mailboxes.php, CPanelMail, SupportQueue::inbound and the staff act 'inbound' in website/api/support.php (names from the map; app/ code is not in this repo, so not re-read). Open: which bounce route (ses vs reading bounce mail) is a 0184 \u00a75 change, a Suggest-a-change for its tier; test and staging accounts are held by Mailer (not real mail). Not checked: live app/ code.",
    "session": "st-41-261218213510"
+  },
+  {
+   "n": 20,
+   "task": 34,
+   "ticket": 9,
+   "event": "task_done",
+   "evidence": "CIO Prior Ruling Check (0180 \u00a73): PASSES, stays Tier 2-4. The change (pm-run's thinking steps, triage and plan, run on the site's Batch lane) implements an existing rule and does not amend, weaken or override an ADR, create new policy or act irreversibly. Cited: decisions/0180 line 416 'Batched, not real time' (Jason 2026-11-27: non-urgent API work through the Message Batches API at half price); 0180 note of 2026-12-03 (Batch API $50 a month, every job names its ticket); 0183 \u00a74 (Batch API cap, BatchRun); 0180 \u00a76 (reasoning stays in Claude sessions; Batch is the cheaper lane for thinking-only kinds, with session fallback when BatchFeeder::why holds, per handoffs/2067-r6i-design.md). High-risk territory check (0180 \u00a74): touches TaskCall/BatchFeeder/UsageMeter/pm-task.yml only; no money/billing, data mutation, routing, tribal land (0066), privacy/identity or mission surface, so no extra Tier 4 territory review. Spend bounded by the existing $50/month Batch cap. Limit: the ticket thread was not readable from the repo, so the request was taken from its title and the same subject as ticket 11's check. List as 'Kept in Tier 4 by the Prior Ruling Check: 0180 \u00a73, Batched-not-real-time note'.",
+   "session": "st-34-261218213502"
   }
  ]
 }
