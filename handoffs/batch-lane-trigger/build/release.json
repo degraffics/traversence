@@ -1,0 +1,12 @@
+{
+ "title": "Batch lane trigger: a session's request on main is sent by the site's own Batch lane",
+ "ticket": "2263",
+ "why": "Senior CEO hand-off 2026-12-18e item 0 (Jason, 2026-12-18 ~21:50 UTC: \"let's make this now so we can continue up to our cap\"). Cause: a session's own key is refused by its organization's network policy (403, move 20574), and the site's lane (BatchRun, #286: the site sends batches with its own key) lost its only caller, AuditClock::batch(), when pm-run was switched off. Now: tools/batch/request.py appends a request to releases/batch-requests.json; batch_tick (every minute, live) reads it from main through DocsRepo's 10-minute copy and sends each new request once with BatchRun::submit (the same month cap, hold, duplicate check and ticket records). A refusal is an incident on its ticket, said once, never retried (0182 section 2.4); requests over 72 hours old are not sent. No page, endpoint, table or migration changes.",
+ "switch": "",
+ "proposals": [],
+ "scope": ["app/lib/BatchRun.php"],
+ "tests": ["tools/batch-tests/test_batch_requests.php"],
+ "evidence": "test_batch_requests.php (submit stubbed, no network): fresh requests sent, a 100-hour-old one skipped, sent and refused each say so, a second look sends and says nothing, a new number asks again, an unreadable file takes nothing: all passed. php -l clean. request.py: numbering and refusals checked.",
+ "changes": [{"what": "Sessions can ask the site to run a Batch jobs file (releases/batch-requests.json)", "where": "batch_tick (no page)"}],
+ "done_when_live": "After Live: one request for the saved drafts (claude/cap-batch-drafts-2026-12-18) shows 'sent' on #2263 within about 11 minutes and its answers land in research/ai-results/ on main."
+}
