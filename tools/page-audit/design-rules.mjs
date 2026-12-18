@@ -27,13 +27,26 @@ export const DESIGN_STANDARDS = {
   reading: `Plain words: reading level grade ${READING_MAX} or below on public pages (the Editor)`,
 };
 
+/** #2192 (the CEO, 2026-12-18; #2110 r3's #764 and #767 withdrawn on /directory/'s map): a third-party widget's own colours, drawn by its
+ *  own stylesheet, aren't the page's. [the stylesheet a page loads (its address), the widget's elements]: an off-palette colour inside
+ *  that widget, on a page that loads that stylesheet, isn't counted. Leaflet's come from cdnjs (js/map-view.js), cross-origin, so its
+ *  rules can't be read: the widget's own class stands for them. */
+export const THIRD_PARTY = [
+  ['leaflet(\\.min)?\\.css', '.leaflet-container, .leaflet-control-container'],
+  ['MarkerCluster(\\.Default)?\\.css', '.marker-cluster'],
+];
+
 /** The brand palette's named colours (design/css-theme-brand.md, with the note of 2026-11-19), plus white and black. */
 export const PALETTE = ['#a62b2b', '#8f5600', '#92bea5', '#c85a17', '#efe3c8', '#3e2b1f', '#231d17', '#e6d8b5', '#d8c79d', '#e4dcc5',
   '#ede6d5', '#f6f1e4', '#2a1d14', '#7a6a52', '#7d6b8d', '#3b5a6b', '#6b7f62', '#8c3a23', '#ffffff', '#000000'];
 
 /** The readings on one loaded page (run inside the browser by pageCheck). */
 export function readInPage(arg) {
-  const { phone, admin, palette, typeMin, contrast } = arg;
+  const { phone, admin, palette, typeMin, contrast, third = [] } = arg;
+  // #2192: the third-party widgets this page loads the stylesheet of (THIRD_PARTY); their own elements' colours aren't the page's
+  const hrefs = [...document.querySelectorAll('link[rel~="stylesheet"][href]')].map(l => l.getAttribute('href') || '');
+  const widgets = third.filter(([css]) => hrefs.some(h => new RegExp(css, 'i').test(h))).map(([, sel]) => sel).join(', ');
+  const theirs = el => !!widgets && !!el.closest(widgets);
   const vis = el => { if (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true })) return false; const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !el.closest('[hidden], details:not([open]) > :not(summary)'); };
   const out = { emoji: 0, tables: 0, folds: 0, contrast: 0, type: 0, palette: [], prose: '', eg: {} };
   const eg = (k, s) => { (out.eg[k] = out.eg[k] || []).length < 3 && out.eg[k].push(String(s).replace(/\s+/g, ' ').slice(0, 200)); };
@@ -66,10 +79,10 @@ export function readInPage(arg) {
       const bg = behind(el); if (bg) { const c = over(fg, bg); const L1 = lum(c), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
         const large = px >= 24 || (px >= 18.66 && (parseInt(s.fontWeight, 10) || 400) >= 700);
         if (ratio < (large ? contrast.large : contrast.body) - 0.005) { out.contrast++; eg('contrast', `${ratio.toFixed(2)}:1 ${hex(c)} on ${hex(bg)}: ${t.slice(0, 50)}`); } }
-      if (fg[3] > 0 && !brand.some(b => near(fg, b))) off.add(hex(fg)); }
+      if (fg[3] > 0 && !brand.some(b => near(fg, b)) && !theirs(el)) off.add(hex(fg)); }
   }
   for (const el of document.querySelectorAll('body *')) {   // backgrounds and edges of what's drawn
-    if (!vis(el)) continue; const s = getComputedStyle(el);
+    if (!vis(el) || theirs(el)) continue; const s = getComputedStyle(el);
     const bg = rgba(s.backgroundColor); if (bg && bg[3] > 0 && !brand.some(b => near(bg, b))) off.add(hex(bg));
     if (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none') { const bc = rgba(s.borderTopColor); if (bc && bc[3] > 0 && !brand.some(b => near(bc, b))) off.add(hex(bc)); }
   }
@@ -113,7 +126,7 @@ export async function designReadings(page, size, url) {
   // rows were still loading (aria-busy) and its after look read them loaded: the readings wait for a page's lazy parts to settle (15 s at most)
   // (a closed section's rows stay busy until it opens: only what is shown is waited for)
   await page.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some(el => !el.closest('details:not([open])')), null, { timeout: 15000 }).catch(() => {});
-  const d = await page.evaluate(readInPage, { phone: size === 'phone', admin, palette: PALETTE, typeMin: TYPE_MIN, contrast: CONTRAST });
+  const d = await page.evaluate(readInPage, { phone: size === 'phone', admin, palette: PALETTE, typeMin: TYPE_MIN, contrast: CONTRAST, third: THIRD_PARTY });
   const r = readingLevel(d.prose); delete d.prose;
   return { ...d, grade: r.grade, words: r.words };
 }
