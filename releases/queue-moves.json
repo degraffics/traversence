@@ -1,42 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50151031541)",
-   "id": 82,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its delivery is overdue with no move: The PM acts: its delivery is taken again (no release came from the last one). its release sent (Build, to PRE-STAGE) expected by 2026-12-17 20:03 UTC (Urgent at Build, 105 min (the measured norm of 85)), set by PM task call (82-261217181522)'s outcome at 2026-12-17 18:18 UTC; no\u2026, so pm-run 50151031541 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 18264,
-   "at": "2026-12-17T20:38:58Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50151031541)",
-   "id": 82,
-   "stage": "building",
-   "n": 18265,
-   "at": "2026-12-17T20:39:00Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50151031541)",
-   "id": 82,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50151031541 delivers it now, group \"path checker\", P2, team: builder, verifier; with #82. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18266,
-   "at": "2026-12-17T20:39:02Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
-   "id": 58,
-   "take": true,
-   "n": 18267,
-   "at": "2026-12-17T20:39:06Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kk7RuUPKte8WzvQbE)",
    "id": 58,
    "record": {
@@ -9097,7 +9061,18 @@
    },
    "n": 19111,
    "at": "2026-12-18T02:38:49Z"
+  },
+  {
+   "session": "PM task call (724-261218023658)",
+   "id": 724,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 review of release #746: pass \u2014 Prior Ruling Check: decisions/0098 \u00a72 (status follows the money: paid, part_refunded, refunded) and \u00a73-4 (a refunded order's items switch off); decisions/0098 'Built 2026-10-16' (idempotent, a retry never repeats an effect); decisions/0166 (a refund goes through the original provider; nothing here refunds). The change only reads the gateway (GET) to confirm a full refund before UPDATE ... WHERE status='paid' (once; retries change nothing); partial refunds stay paid; no money moves (R29); KindCheckout.php:291/:307 already refuse non-paid orders. No new money policy.",
+    "role": "CFO"
+   },
+   "n": 19112,
+   "at": "2026-12-18T02:39:08Z"
   }
  ],
- "last_n": 19111
+ "last_n": 19112
 }
