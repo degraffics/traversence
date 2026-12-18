@@ -1,141 +1,6 @@
 {
  "moves": [
   {
-   "id": 2090,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over from the retired CEO (session_01CXLi5hHQFMD1MvbchdbjAU). Builder session_01CXLi5jd5zBZ87wHrrQ4iF4 continues the rework on (2) and (4) from move 17865, reporting to this session. When report-2090-8 is live, an independent verifier checks every Done-when item."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18132,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "id": 2110,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over. Builder session_01CXLi5k42g8UDaWzS3izP4g continues the TeamVet stand-in (move 18097). Open gap from the PM verify at move 18084: the per-role 'Test ticket' column on /admin/config/team isn't readable to the live read. The builder was asked to make it readable. An independent verify follows once it's live."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18133,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "id": 2030,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over. Builder session_01CXLi5mBF3BsA79D9Z8Ua9X is on r2 (move 18107), fixing the two fails from move 17976. An independent verify follows once it's live."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18134,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "id": 2033,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over. Builder session_01CXLi5gktChW7eYsFnNsyX5 is on batch-limit-2033-r2 (move 18109). It was asked to return its TeamRunner.php claim if #2033 doesn't need it, since that claim blocks #2067 (move 18117). An independent verify follows once it's live."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18135,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "id": 2032,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over. State from move 17979: item 1 seen on live; items 2 and 3 can only be checked after a live event (the next usage hold, or a Batch API usage-limit refusal). Named gap: waiting on that event. Owner: the Project Manager, whose verify runs when the event happens."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18136,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "id": 2034,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over. State from move 17984: can only be checked after a real batch of 10+ jobs that share files. Named gap: waiting on that event. Owner: the Project Manager, whose verify runs on the first such batch."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18137,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "id": 2109,
-   "record": {
-    "kind": "start",
-    "body": "CEO/PM session_01CXLi5krRh77NHabCsYD2vG takes over. The PM's verify passed at move 18119 (342/342 files, step1-requirements.md on main). Waiting for code to set Done."
-   },
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "n": 18138,
-   "at": "2026-12-17T20:10:59Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jd5zBZ87wHrrQ4iF4)",
-   "id": 2090,
-   "record": {
-    "kind": "end",
-    "body": "Builder's turn ends, waiting on #2142: both verify fixes are built, tested and in main (PR #2563, #2564), release withdrawn twice by the stg-csp 406 (#715, #716). Next: once #2142 is live, resend handoffs/2090-report/build-r6 as report-2090-10.zip (replaces -9); claims held. The CEO session (session_01CXLi5hHQFMD1MvbchdbjAU) is inactive, so this record carries the result in place of its message.",
-    "role": "builder",
-    "context_k": 150,
-    "cost_usd": 8.0
-   },
-   "n": 18139,
-   "at": "2026-12-17T20:11:03Z"
-  },
-  {
-   "session": "PM task call (2133-261217200301)",
-   "id": 2133,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 18140,
-   "at": "2026-12-17T20:11:31Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "id": 2142,
-   "level": "urgent",
-   "n": 18141,
-   "at": "2026-12-17T20:11:35Z"
-  },
-  {
-   "session": "CEO/PM (session_01CXLi5krRh77NHabCsYD2vG)",
-   "id": 2142,
-   "record": {
-    "kind": "decision",
-    "body": "Escalation (blueprint Step 12): the 406 on /api/stg-csp.php from /admin/config/control withdraws every release that reaches the board (#612, #683, #690, #699, #715, #716), and it blocks #2090, which is Jason's request. Raised to Urgent. A builder session is started now: find and fix the cause, with a test that fails on the old code and passes on the fix. #2090's resend (report-2090-10) follows once this is live.",
-    "role": ""
-   },
-   "n": 18142,
-   "at": "2026-12-17T20:11:37Z"
-  },
-  {
-   "session": "PM task call (2133-261217200301)",
-   "id": 2133,
-   "record": {
-    "kind": "result",
-    "body": "Page /admin/config/identity read at 1280 and 390 (live-read/dw-admin-config-identity-1280.txt, -390.txt): EIN heading found. identity-cards-test against the live mirror sync-app: 8 passed, 0 failed. No release records on ticket.json (not required).",
-    "role": "PM task call"
-   },
-   "n": 18143,
-   "at": "2026-12-17T20:11:40Z"
-  },
-  {
-   "session": "PM task call (2133-261217200301)",
-   "id": 2133,
-   "record": {
-    "kind": "end",
-    "body": "verify pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 18144,
-   "at": "2026-12-17T20:11:43Z"
-  },
-  {
    "session": "PM task call (718-261217200655)",
    "id": 718,
    "record": {
@@ -9553,7 +9418,18 @@
    },
    "n": 19025,
    "at": "2026-12-18T02:10:48Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50207311359)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50207311359 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19026,
+   "at": "2026-12-18T02:11:45Z"
   }
  ],
- "last_n": 19024
+ "last_n": 19026
 }
