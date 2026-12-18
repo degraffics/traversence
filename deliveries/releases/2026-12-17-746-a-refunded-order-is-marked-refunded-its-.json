@@ -6,42 +6,49 @@
     "zip": "market-724-refunded.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 02:34:11",
     "staged_at": "2026-12-18 02:34:13",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 02:39:55",
+    "live_at": "2026-12-18 02:39:55",
     "files": {
         "app/ui/faq/100-buying-and-selling-the-marketplace/0530-what-happens-to-my-tickets-and-downloads-if-my-order-is-refu.md": {
             "sha": "2e7bdfed95889cad76ef4b91c7ba9af97b8b635b7906687f7c6ab825ab9f0ec5",
             "size": 463,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/MarketCheckout.php": {
             "sha": "89bcb0501fedf47d0018cde48255311f497f8bd64d2aba25aef031b99030d9a3",
             "size": 73237,
-            "live_was": "955ac4d9c317badb9da51f4a5ff9baa533c594c0bd4a9f4b878fe80a63abf790"
+            "live_was": "955ac4d9c317badb9da51f4a5ff9baa533c594c0bd4a9f4b878fe80a63abf790",
+            "existed": true,
+            "old_sha": "955ac4d9c317badb9da51f4a5ff9baa533c594c0bd4a9f4b878fe80a63abf790"
         },
         "app/lib/MarketPay.php": {
             "sha": "cb39c4d54fa7c96a730c344d39333ef9a9619e5bf6b5db529c7c2b696a636e84",
             "size": 35347,
-            "live_was": "6943579b234bd58893e062d03d0c7ffe9b842348f08b8453e9ecdd003938fd1f"
+            "live_was": "6943579b234bd58893e062d03d0c7ffe9b842348f08b8453e9ecdd003938fd1f",
+            "existed": true,
+            "old_sha": "6943579b234bd58893e062d03d0c7ffe9b842348f08b8453e9ecdd003938fd1f"
         },
         "website/api/market-webhook.php": {
             "sha": "0cfd8cf3d85b3ca8e224c647422c236a7d121b7da4e09cb9e8b7955a01b28cc9",
             "size": 6347,
-            "live_was": "e46c8782a9dab0277067105353a89c19a7ca0537ff3bf5ebb980e95b7b6b8e0c"
+            "live_was": "e46c8782a9dab0277067105353a89c19a7ca0537ff3bf5ebb980e95b7b6b8e0c",
+            "existed": true,
+            "old_sha": "e46c8782a9dab0277067105353a89c19a7ca0537ff3bf5ebb980e95b7b6b8e0c"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T02:34:13+00:00",
+        "where": "live",
+        "at": "2026-12-18T02:39:59+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,41 @@
             "at": "2026-12-18T02:34:13+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T02:34:15+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T02:36:58+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T02:37:03+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #724's build: Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #724 (queue.py record 724 decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #746: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T02:39:55+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CFO passed it (Prior Ruling Check: decisions/0098 §2 (status follows the money: paid, part_refunded, refunded) and §3-4 (a refunded order's items switch off); decisions/0098 'Built 2026-10-16' (idempotent, a retry n), 2026-12-18 02:39:55 UTC, ticket #724."
+        },
+        {
+            "at": "2026-12-18T02:39:55+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T02:39:55+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T02:39:59+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
