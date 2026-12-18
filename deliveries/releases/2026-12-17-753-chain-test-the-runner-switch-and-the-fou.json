@@ -6,57 +6,69 @@
     "zip": "chain-test-742.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 03:49:08",
     "staged_at": "2026-12-18 03:49:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 03:54:38",
+    "live_at": "2026-12-18 03:54:38",
     "files": {
         "app/lib/ChainTest.php": {
             "sha": "9dba993dd557e0c3bbc95c28d54939f110874a0e016e38073cc8b103309786bb",
             "size": 4804,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/TeamRunner.php": {
             "sha": "2b27b43835a7e6a5ec5ab1c52fd996cb4aff227da9337e1931820156443c483d",
             "size": 280694,
-            "live_was": "31cb2842bc092cec0690b522d5604cc2b8d7663e8dbdc6a457e24836ea67e2f4"
+            "live_was": "31cb2842bc092cec0690b522d5604cc2b8d7663e8dbdc6a457e24836ea67e2f4",
+            "existed": true,
+            "old_sha": "31cb2842bc092cec0690b522d5604cc2b8d7663e8dbdc6a457e24836ea67e2f4"
         },
         "app/lib/ReleaseWatch.php": {
             "sha": "b2c5ba2bb076bf460522a5478df1eba3af4c51f72c0eb8bbbbc1cc72312072e4",
             "size": 39021,
-            "live_was": "8662b8df6ce3c55f0484dd8c1dbb468b25f1f2dee60e588133441201c132776b"
+            "live_was": "8662b8df6ce3c55f0484dd8c1dbb468b25f1f2dee60e588133441201c132776b",
+            "existed": true,
+            "old_sha": "8662b8df6ce3c55f0484dd8c1dbb468b25f1f2dee60e588133441201c132776b"
         },
         "app/admin/control-console.php": {
             "sha": "0267f4ac05657dea0c7262c4655fc173638bbaede1782361553b5dea6eece776",
             "size": 393118,
-            "live_was": "325a2e14d4fc25c9cfe2185014a0c8030c008741670dc912f10321dc15bb00a1"
+            "live_was": "325a2e14d4fc25c9cfe2185014a0c8030c008741670dc912f10321dc15bb00a1",
+            "existed": true,
+            "old_sha": "325a2e14d4fc25c9cfe2185014a0c8030c008741670dc912f10321dc15bb00a1"
         },
         "app/ui/faq/170-team/0040-what-is-the-chain-test-on-the-work-queue.md": {
             "sha": "c5c87abe3f506c9ffe1a218478de4ff8f5a03653cbfd55ca20364a8c1e5d051a",
             "size": 564,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/admin/api.php": {
             "sha": "fd5754f1d8e810e110968759c8a20243d06705169eb3303769d76f0dd2051132",
             "size": 67553,
-            "live_was": "9ceb5c612f31baae2a045ebe1a2e1d73318c55d9d842e51115d87326f2302bff"
+            "live_was": "9ceb5c612f31baae2a045ebe1a2e1d73318c55d9d842e51115d87326f2302bff",
+            "existed": true,
+            "old_sha": "9ceb5c612f31baae2a045ebe1a2e1d73318c55d9d842e51115d87326f2302bff"
         },
         "website/js/admin-control.js": {
             "sha": "9e4aae0862647a08a8623bacec75e118c2984794a44fc45674c920d8d4a5e47a",
             "size": 125947,
-            "live_was": "aba93291c1789b0a26aaf7c2654fc05338bb6171b8a5f2e8f86f6ad31d937484"
+            "live_was": "aba93291c1789b0a26aaf7c2654fc05338bb6171b8a5f2e8f86f6ad31d937484",
+            "existed": true,
+            "old_sha": "aba93291c1789b0a26aaf7c2654fc05338bb6171b8a5f2e8f86f6ad31d937484"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T03:49:10+00:00",
+        "where": "live",
+        "at": "2026-12-18T03:54:41+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,7 +78,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -106,6 +118,41 @@
             "at": "2026-12-18T03:49:10+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T03:49:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T03:52:38+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T03:52:42+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #742's build: Held: it touches ticket-tier, so it waits for the Project Manager's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #742 (queue.py record 742 decision --as \"Project Manager (<session>)\" --note \"Tier 4 review of release #753: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-18T03:54:38+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the Project Manager passed it (Prior Ruling Check: decisions/0182 note of 2026-12-04 (2), release 0 = chain test on staging, which this builds; R0/R3 (additive: new ChainTest.php, try/catch hooks in ReleaseWatch/TeamRunner that onl), 2026-12-18 03:54:38 UTC, ticket #742."
+        },
+        {
+            "at": "2026-12-18T03:54:38+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T03:54:38+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T03:54:41+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
