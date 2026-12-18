@@ -1,0 +1,44 @@
+{
+    "id": 775,
+    "title": "Alarms: Lead scores and Releases jobs stop flapping",
+    "why": "sales_tick's 50 s run was held back by the scheduler call's budget (late alarm); the release job's look wasn't recorded when another taker held the git lock (quiet alarm). #1381, #2071.",
+    "proposals": "",
+    "zip": "alarms-1381-2071.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/010-getting-started/0170-why-might-a-lead-s-score-or-a-new-release-take-a-few-minutes.md": {
+            "sha": "8f7f72a84cd9f1d1a4b35fab3deb675491e9b5bb9b7be12588b0097f7afedcb6",
+            "size": 344,
+            "live_was": null
+        },
+        "app/scripts/sales_tick.php": {
+            "sha": "423067ed7fed57e1a34a374d7981cecea4cb8d541675f91c17038927e9525345",
+            "size": 1232,
+            "live_was": "12ee30acd026edd66fcd9c29a036d93814418ed58b39d393b836debfbcb96ef8"
+        },
+        "app/lib/Releases.php": {
+            "sha": "fe2d3277989c46631578354775bf03e8e5e68080b4bbd1a88d2dca29dcbf1513",
+            "size": 223626,
+            "live_was": "967aa76f8005e6339b7b8932320627bca3bfa02246eef1621a7fa779fd14582a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T08:23:44+00:00",
+            "by": 0,
+            "msg": "Uploaded alarms-1381-2071.zip: 3 files."
+        }
+    ]
+}
