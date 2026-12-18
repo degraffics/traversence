@@ -6,62 +6,77 @@
     "zip": "support-step5-r5.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 18:03:55",
     "staged_at": "2026-12-18 18:03:57",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 18:04:01",
+    "live_at": "2026-12-18 18:04:01",
     "files": {
         "app/admin/support-ticket-console.php": {
             "sha": "fe53db556562ebc0f540e621641f6e696a079705c395c935306cc8da2a9c5c0c",
             "size": 46501,
-            "live_was": "36c19a4eb596f40765d0b6143891c387cf63ee7fbc26bbcd9e25a5353a34cd8e"
+            "live_was": "36c19a4eb596f40765d0b6143891c387cf63ee7fbc26bbcd9e25a5353a34cd8e",
+            "existed": true,
+            "old_sha": "36c19a4eb596f40765d0b6143891c387cf63ee7fbc26bbcd9e25a5353a34cd8e"
         },
         "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md": {
             "sha": "fa1c27751c9d28249648adaef4ddd3cabfc621a8ef146e5f6b047accc9280df6",
             "size": 2172,
-            "live_was": "28225fa60e831488c7e775c63e99b749d4b01bc85dfe19c09b15fa01c240a6b9"
+            "live_was": "28225fa60e831488c7e775c63e99b749d4b01bc85dfe19c09b15fa01c240a6b9",
+            "existed": true,
+            "old_sha": "28225fa60e831488c7e775c63e99b749d4b01bc85dfe19c09b15fa01c240a6b9"
         },
         "app/scripts/support_tick.php": {
             "sha": "dae7aadf4bf8cb924da4c1bc14cfdbc26883e1e882a17712f3e07ac41cd0a83c",
             "size": 1478,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Scheduler.php": {
             "sha": "f64613ebf4ae65b79a7e46972901f29725b5857c88356bbb973d30e1041bc060",
             "size": 66621,
-            "live_was": "55d825fb3bf1c3375ef957356994dbe48ae61cc4b32806f75c97c8cc8467270c"
+            "live_was": "55d825fb3bf1c3375ef957356994dbe48ae61cc4b32806f75c97c8cc8467270c",
+            "existed": true,
+            "old_sha": "55d825fb3bf1c3375ef957356994dbe48ae61cc4b32806f75c97c8cc8467270c"
         },
         "app/lib/Notify.php": {
             "sha": "48212052c8e74d140fcf9270ed0aa1ff90e35acf8eb123efd1113960ef3e8446",
             "size": 66528,
-            "live_was": "6b66b4e7698b8f7f4b87e9fe5e4711cb5b621b74b8ecf220062395dc360021f7"
+            "live_was": "6b66b4e7698b8f7f4b87e9fe5e4711cb5b621b74b8ecf220062395dc360021f7",
+            "existed": true,
+            "old_sha": "6b66b4e7698b8f7f4b87e9fe5e4711cb5b621b74b8ecf220062395dc360021f7"
         },
         "app/lib/Dispatcher.php": {
             "sha": "9f9649c90e3fd0ed86ee70dd067df7ba3ca357d71753d0430210adf134bcbb61",
             "size": 45226,
-            "live_was": "21d0e087dc4836eb31abe36886443282168d64eb1b316795113154f423cd0012"
+            "live_was": "21d0e087dc4836eb31abe36886443282168d64eb1b316795113154f423cd0012",
+            "existed": true,
+            "old_sha": "21d0e087dc4836eb31abe36886443282168d64eb1b316795113154f423cd0012"
         },
         "app/lib/Mailer.php": {
             "sha": "7add4c09e903540e85644b628b5fb2b104c263b993d8af8506c85b4bcd89bf52",
             "size": 23717,
-            "live_was": "77eb6f58a9be7e7cd1c19de04e9138452a6a01b21dff3d9b680ba4cc62e6afeb"
+            "live_was": "77eb6f58a9be7e7cd1c19de04e9138452a6a01b21dff3d9b680ba4cc62e6afeb",
+            "existed": true,
+            "old_sha": "77eb6f58a9be7e7cd1c19de04e9138452a6a01b21dff3d9b680ba4cc62e6afeb"
         },
         "app/lib/SupportQueue.php": {
             "sha": "e219f8bab3b5e94b334ac64681031eea04df85c87c53460138971901b5e3fc53",
             "size": 88541,
-            "live_was": "94acfdb54a5bb71943f1a0d5bf660ea24c965de29d6774a342d0d006646449b7"
+            "live_was": "94acfdb54a5bb71943f1a0d5bf660ea24c965de29d6774a342d0d006646449b7",
+            "existed": true,
+            "old_sha": "94acfdb54a5bb71943f1a0d5bf660ea24c965de29d6774a342d0d006646449b7"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T18:03:59+00:00",
+        "where": "live",
+        "at": "2026-12-18T18:04:05+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -77,21 +92,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "8 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -116,6 +116,21 @@
             "at": "2026-12-18T18:03:59+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T18:04:01+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T18:04:01+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T18:04:05+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
