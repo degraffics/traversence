@@ -6,32 +6,35 @@
     "zip": "claude-alarm-1061.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 06:18:06",
     "staged_at": "2026-12-18 06:18:07",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 06:21:11",
+    "live_at": "2026-12-18 06:21:11",
     "files": {
         "app/ui/faq/140-how-the-site-works/1000-when-claudes-account-limit-is-reached.md": {
             "sha": "17f608e517144978a816a0874d3c9b484b05df2735ad8338fe4160a2fee0c9a3",
             "size": 494,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/ClaudeCalls.php": {
             "sha": "54e674378ce928e05fd5977010e250d3a2fb72f2ca499861fa50b61187030320",
             "size": 13777,
-            "live_was": "6f305ba641e9e3dbd1d300326175eac65ce380d51c3976f4320ba5f73d7f70b0"
+            "live_was": "6f305ba641e9e3dbd1d300326175eac65ce380d51c3976f4320ba5f73d7f70b0",
+            "existed": true,
+            "old_sha": "6f305ba641e9e3dbd1d300326175eac65ce380d51c3976f4320ba5f73d7f70b0"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T06:18:08+00:00",
+        "where": "live",
+        "at": "2026-12-18T06:21:15+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,31 @@
             "at": "2026-12-18T06:18:08+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T06:18:09+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-18T06:21:11+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (57 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-18T06:21:11+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T06:21:11+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T06:21:15+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
