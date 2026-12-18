@@ -6,15 +6,15 @@
     "zip": "support-step5-r1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-18 16:16:15",
     "staged_at": "2026-12-18 16:16:17",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-18 16:16:19",
+    "live_at": "2026-12-18 16:16:20",
     "files": {
         "app/migrations/2026-12-18_support_queue.sql": {
             "sha": "4d6e835e2b22362c933f905dc612fb20e1d54b6a1f5982d4e22f99b9c44f590e",
@@ -24,12 +24,15 @@
         "app/lib/staging-tables.php": {
             "sha": "f30c22336982aa779b44af8d1603014e1055b0124d53a0258b4c11e99089dd95",
             "size": 35870,
-            "live_was": "f5b4db4f74352aad5d6b0675826532a2312dec4785efe55032246d4731e5972e"
+            "live_was": "f5b4db4f74352aad5d6b0675826532a2312dec4785efe55032246d4731e5972e",
+            "existed": true,
+            "old_sha": "f5b4db4f74352aad5d6b0675826532a2312dec4785efe55032246d4731e5972e"
         },
         "app/lib/SupportQueue.php": {
             "sha": "4080e24642e504daaadbe81a88e4e5ded4913dd244451974927c0362c324c3ac",
             "size": 21956,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [
@@ -37,8 +40,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-18T16:16:18+00:00",
+        "where": "live",
+        "at": "2026-12-18T16:16:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,39 +49,14 @@
                 "2 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-18_support_queue.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -103,6 +81,21 @@
             "at": "2026-12-18T16:16:18+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-18T16:16:19+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-18T16:16:20+00:00",
+            "by": 0,
+            "msg": "Published: 2 files, after its 1 migration ran first (2026-12-18_support_queue.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-18T16:16:26+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
