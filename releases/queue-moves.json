@@ -1,94 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50204656206, plan 000)",
-   "new": {
-    "gauge": "area:audit",
-    "what": "Before-and-after check: a live-data dashboard alert change on /admin/ is named, not blocking",
-    "why": "Opened from Audit #1193 (at found) by the plan step: /admin/: This page changed, and the change doesn't name it",
-    "source": "task #1193 (Audit)",
-    "goal": "",
-    "goal_words": "A release isn't blocked by a change on /admin/ that live data raised (a dashboard engine alert from ListingIdentity::recheckTick), while a change the release itself made still blocks it, so good releases ship.",
-    "done_when": "beforeafter-alert-1193-test passes: a changed /admin/ dashboard alert raised by live data doesn't block a release, and a release's own change on /admin/ still does",
-    "replaces": [
-     1193
-    ]
-   },
-   "goal": "A release isn't blocked by a change on /admin/ that live data raised (a dashboard engine alert from ListingIdentity::recheckTick), while a change the release itself made still blocks it, so good releases ship.",
-   "done_when": "beforeafter-alert-1193-test passes: a changed /admin/ dashboard alert raised by live data doesn't block a release, and a release's own change on /admin/ still does",
-   "scope": "tools/page-audit/beforeafter.mjs",
-   "record": {
-    "kind": "decision",
-    "role": "project-manager",
-    "body": "PM plan (#2035): planned \u2014 opened from Audit #1193 (#2067 r2g: an Audit ticket's work goes on the Work ticket it opens); goal, Done when and scope written."
-   },
-   "n": 18993,
-   "at": "2026-12-18T01:54:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50204656206, plan 000)",
-   "id": 1193,
-   "withdraw": "its work goes on the Work ticket it opened, \"Before-and-after check: a live-data dashboard alert change on /admin/ is named, not blocking\" (#2067 r2g; replaced by it)",
-   "n": 18994,
-   "at": "2026-12-18T01:54:07Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50204656206, plan 000)",
-   "id": 1193,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 opened its Work ticket with goal, Done when (named test) and scope tools/page-audit/beforeafter.mjs, from the Tier 4 answer (move 18977); R5 link: a false block stops good releases (move 16154)",
-    "role": "project-manager"
-   },
-   "n": 18995,
-   "at": "2026-12-18T01:54:11Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50204656206, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50204656206 plan 000 (#1193): done \u00b7 1 planned, 0 asked \u00b7 cost $0.14",
-    "role": ""
-   },
-   "n": 18996,
-   "at": "2026-12-18T01:54:14Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50204656206)",
-   "id": 4,
-   "stage": "building",
-   "n": 18997,
-   "at": "2026-12-18T01:54:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50204656206)",
-   "id": 4,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50204656206 delivers it now, group \"Diagnostics & alarms\", P3, team: builder, verifier; with #4. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 18998,
-   "at": "2026-12-18T01:54:56Z"
-  },
-  {
-   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo, on Jason's 01:50 directio",
-   "id": 2172,
-   "done_when": "lost-verify-2172-test passes; the Report shows '#2090' under Done",
-   "terms_why": "The triage verdict (apply-50204049995) held #2172 because its Done when named no test, so delivery skipped it twice (runs 50204375867 and 50204656206). This names the test (re-dispatch of a lost verify, and Critical before P3 in delivery) and a Report read; the scope and brief are unchanged (move 18983).",
-   "n": 18999,
-   "at": "2026-12-18T01:55:33Z"
-  },
-  {
-   "session": "Project Manager (CEO session_01CXLi5mM77PWuhiT35XmXdo, on Jason's 01:50 directio",
-   "id": 2172,
-   "scope": "app/lib/TaskCall.php, tools/pm-run/triage.py, .github/workflows/pm-run.yml, tools/pm-run-tests/lost-verify-2172-test.py",
-   "terms_why": "The test file name now matches the Done when (move 18999).",
-   "n": 19000,
-   "at": "2026-12-18T01:55:41Z"
-  },
-  {
    "session": "Builder (pm-run 50204656206, group 000)",
    "id": 4,
    "release": "diagnose-4.zip",
@@ -7654,7 +7566,14 @@
    },
    "n": 19712,
    "at": "2026-12-18T07:54:06Z"
+  },
+  {
+   "session": "Builder (pm-run 50250638563, group 000)",
+   "id": 1209,
+   "release": "q1209-wrong-stage.zip",
+   "n": 19713,
+   "at": "2026-12-18T07:56:32Z"
   }
  ],
- "last_n": 19708
+ "last_n": 19713
 }
