@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:36:54.182Z",
+ "at": "2026-12-18T03:39:31.271Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5814,11 +5814,11 @@
    "owner": "system · System Architect",
    "release": "v12-roster-737.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); lane() maps stored it-manager via RETIRED_LANES and the 'audit' fallback to release-qa-lead; LANE_ROUTES/LANE_NAMES move it-manager to release-qa-lead, data/address/nations/privacy territories to data-trust-lead (first); new retireLanes() reassigns open it-manager tickets (data_reason, ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name. SiteHealth LANE, TaskCall reader fault, Releases before-after SQL literal, BeforeAfter owner default: release-qa-lead. TeamRunner: l.2253 compares to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager. ANSWER to the draft's question: ItManager::SLUG is 'it-manager' and applies() (l.91) tests lane()===SLUG, so it WOULD stop matching once lane() never returns it-manager; fix in this release: ItManager::applies matches lane in [release-qa-lead, data-trust-lead] (propose keeps SLUG as the role slug), so no follow-up ticket. Apply session adds tools/team-tests/lanes-v12.php (LANES has both V12 leads, refuses it-manager, retireLanes twice moves nothing, applies() true for release-qa-lead) and the 0180 appendix supersede mark + CEO claims correction (0180:320-321, docs, not site files).",
    "done_when": "0180's §5 role table and 32-role appendix are marked superseded by G1 inline (line 194 is; the appendix is to be checked). TeamRoster::LANES lists release-qa-lead and data-trust-lead and refuses it-manager, proven by a test. No open ticket is laned to it-manager (11). The CEO's two standby claims (0180:320-321) are recorded as corrected, citing 0180:320.",
-   "session": "PM task call (737-261218033548)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -5833,9 +5833,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "implementation",
-   "shown_stage": "Implementation",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11793,7 +11793,7 @@
    }
   ],
   "untyped": {
-   "count": 390,
+   "count": 389,
    "last_day": [
     {
      "record": 35493,
@@ -11945,7 +11945,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 17544,
+   "agent": 17550,
    "escalation": 241,
    "substitution": 564,
    "person": 2971,
@@ -12059,7 +12059,7 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 376,
+    "agent": 382,
     "escalation": 7,
     "substitution": 10,
     "person": 278,
@@ -12148,14 +12148,6 @@
     "governance": 0
    },
    {
-    "role": "IT Manager",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 2
-   },
-   {
     "role": "Marketing Director",
     "agent": 0,
     "escalation": 0,
@@ -12173,7 +12165,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14603,
+    "agent": 14609,
     "escalation": 167,
     "substitution": 368,
     "person": 1109,
@@ -12234,6 +12226,14 @@
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "role": "it-manager",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 2
    },
    {
     "role": "result vs time (#2067)",
@@ -12423,15 +12423,6 @@
    },
    {
     "day": "2026-12-10",
-    "role": "IT Manager",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 2
-   },
-   {
-    "day": "2026-12-10",
     "role": "Marketing Director",
     "agent": 0,
     "escalation": 0,
@@ -12483,6 +12474,15 @@
     "substitution": 1,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-10",
+    "role": "it-manager",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 2
    },
    {
     "day": "2026-12-10",
@@ -13144,7 +13144,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 232,
+    "agent": 238,
     "escalation": 7,
     "substitution": 8,
     "person": 83,
@@ -13397,8 +13397,8 @@
   "planning": 173,
   "briefs_being_completed": 6,
   "building": 3,
-  "implementation": 2,
-  "confirmation": 72,
+  "implementation": 1,
+  "confirmation": 73,
   "stuck": 45,
   "done": 982
  }
