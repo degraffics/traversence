@@ -1,49 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ib6Q1gkBncnAetWWy)",
-   "id": 2157,
-   "record": {
-    "kind": "release",
-    "body": "Sent crawler-review-2157-2.zip (#2157 r2; PR 2630, in main), built on Sync 04:18 UTC. Review's load runs no AutoImport::advance and wakes nothing (listings_tick keeps its 15-minute schedule). Each part of the load is timed into page_cache 'timing:crawler-review'. The window loop is bounded at 10 s, and what's left is said ('Not read yet:'). Named test review_load_2157.php: 8/8 on the build, 4 fail on live. Replaces #754.",
-    "role": "Builder"
-   },
-   "n": 19387,
-   "at": "2026-12-18T04:38:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50225698919)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM triage run 50225698919 (the deciding PM, Part 1): 2 tickets: 1 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50225698919/ on main; applied as triage-2035-50225698919. Undo: queue.py undo-review 2035 triage-2035-50225698919",
-    "role": ""
-   },
-   "n": 19388,
-   "at": "2026-12-18T04:39:01Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50225698919)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50225698919.json",
-    "sha1": "6b0d84990e5d2e23924eda2287819e1b989d9c78"
-   },
-   "n": 19389,
-   "at": "2026-12-18T04:39:05Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50225698919)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50225698919 sent to the site as triage-2035-50225698919: 2 tickets: 1 do, 1 merge, 0 close, 0 done, 0 tier5; the executives agreed with 1 of 1 spot-checked; cost $0.21 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50225698919",
-    "role": ""
-   },
-   "n": 19390,
-   "at": "2026-12-18T04:39:06Z"
-  },
-  {
    "session": "Project Manager (pm-run 50225698919)",
    "id": 2035,
    "record": {
@@ -6764,7 +6721,18 @@
    },
    "n": 20025,
    "at": "2026-12-18T10:38:25Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50277756441, plan 000)",
+   "id": 36,
+   "record": {
+    "kind": "decision",
+    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50277756441 plans its scope and Done when (with #36); the site's scope call does it by the Batch API (DecidingPm::plans).",
+    "role": "project-manager"
+   },
+   "n": 20026,
+   "at": "2026-12-18T10:39:31Z"
   }
  ],
- "last_n": 20024
+ "last_n": 20026
 }
