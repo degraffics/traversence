@@ -1,9 +1,104 @@
 {
  "release": "783",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-18T12:48:18.541Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): An error on a view that worked: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' ht (executive, /admin/config/control, desktop)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "desktop",
+   "what": "An error on a view that worked: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' ht",
+   "before": "",
+   "after": "EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' ht",
+   "cause": "access, 0066 and Done when are read on every page"
+  },
+  {
+   "rule": "data",
+   "rule_name": "Missing data or a broken flow",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "phone",
+   "what": "Fewer rows: 235 before, 210 after",
+   "before": "235",
+   "after": "210",
+   "cause": "on a page its changed files draw; absent before"
+  },
+  {
+   "rule": "done",
+   "rule_name": "Done when: what the ticket asked for",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "phone",
+   "what": "/admin/config/control?tab=development shows 'Development': \"Development\" isn't on the page",
+   "before": "",
+   "after": "\"Development\" isn't on the page",
+   "cause": "access, 0066 and Done when are read on every page"
+  }
+ ],
+ "blocks_total": 3,
+ "done_when": [
+  {
+   "what": "/admin/config/control?tab=development shows 'Development'",
+   "page": "/admin/config/control",
+   "shows": "Development",
+   "where": "staging",
+   "ok": false
+  },
+  {
+   "what": "brand-palette-2041-test passes",
+   "where": "live",
+   "ok": null
+  }
+ ],
+ "done_misses": [
+  "/admin/config/control?tab=development shows 'Development': \"Development\" isn't on the page (/admin/config/control, phone)"
+ ],
+ "notes": [
+  "executive|/admin/config/control|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "visitor_changed": [],
  "views": 70,
- "seconds": 108,
- "run": "https://github.com/degraffics/traversence/actions/runs/50297109572",
- "signins_failed": {}
+ "seconds": 372,
+ "run": "https://github.com/degraffics/traversence/actions/runs/50297949936",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/control",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/783/admin-config-control-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/783/admin-config-control-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/control",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/783/admin-config-control-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/783/admin-config-control-390-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/783/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/783/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/783/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/783/faq-php-390-after.jpg"
+  }
+ ]
 }
