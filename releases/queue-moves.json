@@ -1,155 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50133396539, group 000)",
-   "id": 905,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50133396539: failed \u00b7 no claim: it cites no commit, file:line on the live mirror, passing test or live-read row \u00b7 already done: #905 behaviours are on the live mirror, `traverse-3way-sync/sync-app/lib/TaskCall.php`. \u00b7 cost $0.18 (the builder's call, for the group #905). https://github.com/degraffics/traversence/actions/runs/50133396539",
-    "role": "Builder"
-   },
-   "n": 17775,
-   "at": "2026-12-17T19:06:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50133396539 group 000 (#905): failed (#905 failed) \u00b7 already done: #905 behaviours are on the live mirror, `traverse-3way-sync/sync-app/lib/TaskCall.php`.; cost $0.18",
-    "role": "Project Manager"
-   },
-   "n": 17776,
-   "at": "2026-12-17T19:06:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50133396539)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50133396539 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50133396539",
-    "role": ""
-   },
-   "n": 17777,
-   "at": "2026-12-17T19:07:58Z"
-  },
-  {
-   "session": "PM task call (2102-261217190351)",
-   "id": 2102,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2102-261217190351 \u00b7 verify: pass, 1 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50133714564). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 17778,
-   "at": "2026-12-17T19:08:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50134400417 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions)",
-    "role": ""
-   },
-   "n": 17779,
-   "at": "2026-12-17T19:08:55Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417, plan 000)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: agent, because an agent run may start now: on the plan it costs nothing more, answers at once and reads the decisions it cites (writing a ticket's scope and Done when from its words and decisions). pm-run 50134400417 plans its scope and Done when (with #2067).",
-    "role": "project-manager"
-   },
-   "n": 17780,
-   "at": "2026-12-17T19:09:55Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417, plan 000)",
-   "id": 2067,
-   "goal": "Jason's tickets move from Do to live on their own through the deciding PM, with Tier 5 the only stop; each of r2e, r3, r4, r5 proven on live (decisions/0182, 0183)",
-   "n": 17781,
-   "at": "2026-12-17T19:10:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417, plan 000)",
-   "id": 2067,
-   "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "n": 17782,
-   "at": "2026-12-17T19:10:27Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417, plan 000)",
-   "id": 2067,
-   "scope": "app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/",
-   "n": 17783,
-   "at": "2026-12-17T19:10:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417, plan 000)",
-   "id": 2067,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): planned \u2014 goal, Done when (four named tests plus a per-part live check of r2e, r3, r4, r5) and scope written; decision cited: decisions/0183 (operating model, notes on expected time and flow) and 0182; r4 is covered by expected_2067_db-test, r5 by r5_audit_path_2067_db-test",
-    "role": "project-manager"
-   },
-   "n": 17784,
-   "at": "2026-12-17T19:10:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50134400417 plan 000 (#2067): done \u00b7 1 planned, 0 asked \u00b7 cost $0.13",
-    "role": ""
-   },
-   "n": 17785,
-   "at": "2026-12-17T19:10:34Z"
-  },
-  {
-   "session": "PM task call (2110-261217190606)",
-   "id": 2110,
-   "record": {
-    "kind": "decision",
-    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 2110-261217190606 \u00b7 verify: pass, 1 page(s) read at 1280 and 390, every quoted word on them (2 checks) (run: https://github.com/degraffics/traversence/actions/runs/50134199760). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
-    "role": "verifier"
-   },
-   "n": 17786,
-   "at": "2026-12-17T19:11:03Z"
-  },
-  {
-   "session": "PM task call (2102-261217190351)",
-   "id": 2102,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 17787,
-   "at": "2026-12-17T19:11:24Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417)",
-   "id": 2125,
-   "stage": "building",
-   "n": 17788,
-   "at": "2026-12-17T19:11:29Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50134400417)",
-   "id": 2125,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50134400417 delivers it now, group \"blueprint\", P1, team: builder, tier4, verifier (Tier 4: CTO); with #2125, #2126. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 17789,
-   "at": "2026-12-17T19:11:31Z"
-  },
-  {
    "session": "Project Manager (pm-run 50134400417)",
    "id": 2126,
    "stage": "building",
@@ -12347,7 +12198,18 @@
    },
    "n": 18930,
    "at": "2026-12-18T01:06:22Z"
+  },
+  {
+   "session": "PM task call (699-261218010510)",
+   "id": 699,
+   "record": {
+    "kind": "decision",
+    "body": "Live read for the verify (#2067 r5): pass \u00b7 verify call 699-261218010510 \u00b7 verify: pass, 3 page(s) read at 1280 and 390 (run: https://github.com/degraffics/traversence/actions/runs/50198399459). The verifier judges the Done when on these (live-read/verifier.json); this line is its evidence, not its verdict.",
+    "role": "verifier"
+   },
+   "n": 18931,
+   "at": "2026-12-18T01:11:32Z"
   }
  ],
- "last_n": 18930
+ "last_n": 18931
 }
