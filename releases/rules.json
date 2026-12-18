@@ -127,6 +127,45 @@
   "log_failure_words": "fail|error|couldn.?t|could not|cannot|can.?t|unable|refus|denied|stopp|broke|timed? ?out|timeout|invalid|missing|not (?:sent|delivered|saved|found)|didn.?t|never",
   "replacement": "SupportIntake::failure"
  },
+ "handoff_procedure": {
+  "_about": "HANDOFF-NO-PROCEDURE (#2276 move 20500). rules_check.handoff_problems reads a changed handoffs/senior-ceo-*.md: a list item or line that starts with one of verbs, or holds one of phrases, is a procedure (steps to run) and is refused, unless the same line points to the catalogue or the playbooks (pointers). A hand-off holds state and pointers only. Only the files a PR changes are read (rules_drift.py), so earlier hand-offs are never refused retroactively.",
+  "files": "handoffs/senior-ceo-*.md",
+  "verbs": [
+   "run",
+   "re-run",
+   "rerun",
+   "start",
+   "launch",
+   "spawn",
+   "dispatch",
+   "read",
+   "verify",
+   "merge",
+   "call",
+   "send",
+   "wait",
+   "re-verify",
+   "reverify"
+  ],
+  "phrases": [
+   "re-run",
+   "rerun",
+   "then run",
+   "run `",
+   "start a session",
+   "start an independent",
+   "spawn a"
+  ],
+  "pointers": [
+   "releases/support-queue-actions.json",
+   "releases/support-queue-playbooks.json",
+   "support-queue-playbooks",
+   "support-queue-actions",
+   "the catalogue",
+   "the playbook",
+   "playbooks"
+  ]
+ },
  "rules": [
   {
    "id": "R0",
@@ -1180,6 +1219,23 @@
     ]
    },
    "note": "A failure path a release adds that writes only ControlLog::add, ControlAlarms::raise or error_log, with no SupportIntake::receive('system', ...) or failure(), or escalation or task on the ticket, is refused (file:line, the replacement filled in, Next: rework in Build). Code live already has is never refused retroactively; handoffs/failure-inventory-2276.md ranks what is there. SupportIntake::failure arrives with r5e (#2263)."
+  },
+  {
+   "id": "HANDOFF-NO-PROCEDURE",
+   "source": {
+    "file": "releases/queue-moves.json",
+    "section": "#2276 move 20500",
+    "quote": "hand-offs carry only state and pointers, never procedures"
+   },
+   "applies_to": [
+    "content"
+   ],
+   "enforcement": {
+    "code": [
+     "handoff_no_procedure"
+    ]
+   },
+   "note": "A procedure in a hand-off is how a session re-runs by hand what the catalogue's fixed procedure does (the 19:48 session verifier). A changed handoffs/senior-ceo-*.md that carries steps to run is refused unless the line points to the catalogue or a playbook; rules_drift.py runs it on the PR."
   }
  ],
  "decisions_no_rule": {
