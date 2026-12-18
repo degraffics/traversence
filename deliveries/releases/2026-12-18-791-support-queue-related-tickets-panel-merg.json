@@ -1,0 +1,49 @@
+{
+    "id": 791,
+    "title": "Support queue: Related tickets panel (merge, link, add the same task), and the ticket page's four fixes",
+    "why": "Support queue step 5, r3b (decisions/0184; plan handoffs/support-step5-plan.md; mockup design/support-queue-related.html, approved by Jason 2026-12-18 ~16:40 UTC). The ticket page's left column gets a folding Related tickets panel under Details: Linked (what it waits on, fix tickets it opened, merged duplicates, a group link; each row says why), Same Area and Same Category (other open tickets); ticking rows offers Merge into this ticket (SupportQueue::merge/unmerge on support_tickets.merged_into, the Work queue's consolidate guards and wording; its Undo), Link (this ticket waits on one other through apply(), resuming by itself when that ticket closes, or a group) and Add the same task to all (one transaction). Also the Senior CEO's four fixes to r3, compared with the approved v3: at 390 each task is one line (check, name, status chip, a down arrow; time, agent and evidence inside the arrow); times in tasks and thread go through js/tv-time.js in the viewer's zone in the short form (12/17/26 4:05 PM MST), never a fixed UTC; the Subject is edited behind the pencil on the Subject bar, in place, and the input is gone from the Request block; the thread's Agent column has a minimum width.",
+    "proposals": "",
+    "zip": "support-step5-r3b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportQueue.php": {
+            "sha": "cd091987f343f2b84a0ecc97042e6e7d9995142b97e71f4d9a68d8e4799ce6a0",
+            "size": 43037,
+            "live_was": "b528791077ada209b365bd94f6cb5deec287ed683b88b4bad8ad5f28b01bf1d5"
+        },
+        "app/admin/support-ticket-console.php": {
+            "sha": "b9f7f2676ca6bcf155608fb459d15591b516c289806039c31ea34d1d5e966676",
+            "size": 36145,
+            "live_was": "6fd959de04f0da399c162a7817119f8edf51ba55b79733877d3c6a51751e1b83"
+        },
+        "website/api/support.php": {
+            "sha": "9a3116c5bbfd3afc28d2f92e3b63fda4d2000226acd7c8692b804d37467b131f",
+            "size": 4590,
+            "live_was": "4d4aeea1b514d9ad9eff267a43a539d7c85035db16e4540e579f1e6236dfb098"
+        },
+        "website/js/tv-time.js": {
+            "sha": "c19f026a2fcf63d410d5c7f6ffd8725914b69a014d60ce08e0cabd3dd3219835",
+            "size": 3135,
+            "live_was": "1ab1196ffde55eeb948fc4e63ba189b592c966d13d3ee84c1243c37e15bd994c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T16:59:51+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r3b.zip: 4 files."
+        }
+    ]
+}
