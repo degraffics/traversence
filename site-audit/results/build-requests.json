@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:17:48.146Z",
+ "at": "2026-12-18T10:27:33.948Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -248,14 +248,6 @@
    "tier": 3,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T08:26:55Z"
-  },
-  {
-   "id": 843,
-   "what": "Alarm: Staging: the nightly full pass stays down",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T09:30:14Z"
   },
   {
    "id": 864,
@@ -1831,7 +1823,7 @@
    "tier": 2,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "done_when": "directory-filter-10k-test passes (a test under tools/listing-tests seeds 10,000 listings and times /api/search_listings.php with a category, a place and an open-now filter, each under the time recorded on the ticket); /directory shows 'Get Local' and filtering by a category lists results with no sideways scroll at 390; live: the measured filter time at 10,000 rows is recorded on the ticket",
-   "session": "PM task call (86-261218101514)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -5672,9 +5664,9 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6282,7 +6274,7 @@
    "tier": null,
    "build_brief": "OpenLoads::batch: time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); the fold/resolve/stage work runs over rows in chunks until spent, then stops and returns the usual counts plus 'rest' (rows left from the first unread, from the 2000-row slice) and 'secs'; the open_loads totals add only what was done. batchKeep stores that result, so a resent batch number answers the same without redoing it. Rows never dropped silently: 'rest' says what was left. loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s (dataset, key, batch, rows, secs). Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110, seconds), beside draft_max_files; answers the earlier draft's question (file supplied). crawler.py open_load: replace the enumerate loop with a loop that, when a reply carries rest>0, sends the unread rows again as the next batch number (rows[i+done:]), so no row is lost; load_batch unchanged (already retries once). Tests: the apply session adds tools/crawler-tests/test_open_loads_budget.php (budget stops, rest is exact, a resent batch answers the stored result, no budget behaves as before) and a worker test for the resend of rest. Follow-up: geofabrikBatch and other endpoints are out of scope.",
    "done_when": "open-load-batch-test passes; /admin/config/ledger shows '/api/crawl/loads'; live: the next overture_bulk run succeeds and W1's alarm stays clear for a day",
-   "session": "PM task call (842-261218101517)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 842-261218101517 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6299,44 +6291,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
-   "late": false
-  },
-  {
-   "id": 843,
-   "at_utc": "2026-12-10T09:30:14Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Staging: the nightly full pass stays down",
-   "what": "Alarm: Staging: the nightly full pass stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 13, 09:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: the nightly full pass is slow (1801 s (usual 4)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4279. Opened by the system",
-   "source": "The system: an alarm (job:staging_night_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "Changes: (1) app/lib/StagingSync.php::passTable: wrap each of the two key queries (live-vs-base, base-vs-live) in try/catch; on a throw error_log table and message, add 'error_sql' (int count) to the returned counts, and carry on with the keys found, so one table's SQL failure never stops the pass. (2) app/scripts/staging_night_tick.php: wrap each passTable call and each followTables call in try/catch (log table and message, continue); keep failed tables and messages in the 'night' state (errors list) and echo them; exit non-zero only when every table failed, so a partly good night is marked ran and the alarm clears. Answers: no open questions. Test: the apply session adds tools/staging-tests/night_isolation.php (one table's query throws, the rest still pass, state holds the errors, exit 0; all tables fail, exit 1). Follow-up: none.",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 843-261211161502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Escalated",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -7791,7 +7746,7 @@
    "tier": null,
    "build_brief": "Already set: call-lost is stopped by QueueDispatch::lostCalls + TaskCall::onLost (#1136, order 11); the 70 corrections predate or outrun it. This ticket closes the gap, not a new rule.\nQueueDispatch::lostCalls: confirm it runs on every sweep and event (R38), and that a call that never started (no start record) is lost at its kind's minutes + CADENCE_MIN, not only one that started and went silent.\nTaskCall::onLost: keep one retry; a second lost call in a row opens one help request; the call stays the machinery's (not counted against the ticket); no retry loop (0182 §2.4).\nCorrections.php (call-lost entry): name this ticket and its test as the stopping rule, so a later call-lost correction reopens #1207 and is not re-ticketed as new.\nTest (added by the apply session, tools/): a call with no outcome past its limit is marked call-lost once, retried once, and a second becomes one help request; a call that never started is covered.\nFollow-up (not in this release): cause of runs never starting (Actions dispatch or report-job failures).",
    "done_when": "pipeline-repairs-lost-call-test passes (tools/pipeline-repairs-tests/lost-call.php: a call with no outcome past its kind's minutes plus QueueDispatch::CADENCE_MIN is marked call-lost, not counted against the ticket, its kind restarted once, a second in a row goes to a help request); /admin/queue/corrections shows 'A task call came back with no outcome'",
-   "session": "PM task call (1207-261218101521)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: task call 1207-261218101521 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7808,7 +7763,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "In progress",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10139,7 +10094,7 @@
    "tier": 1,
    "build_brief": "",
    "done_when": "/admin/crawler-review.php shows 'Review' at 1280 and 390 within the release check's 45 s on staging; tools/crawler-review-tests/review_load_2157.php passes; listings_tick runs (the pass Review no longer runs while it opens)",
-   "session": "PM task call (2157-261218101502)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -10800,7 +10755,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Waiting on its release",
    "late": false
   },
   {
@@ -11332,7 +11287,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11347,15 +11302,15 @@
    "late": false
   },
   {
-   "id": 2237,
-   "at_utc": "2026-12-18T10:15:53Z",
-   "gauge": "area:preflight",
+   "id": 2238,
+   "at_utc": "2026-12-18T10:27:01Z",
+   "gauge": "area:issues",
    "build": "",
-   "item": "Pre-flight: Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10) is not ready",
-   "what": "Pre-flight: Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10) is not ready",
+   "item": "Split from task #2178: The ADR check (by the site): open: nothing set covers \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery\" beyon",
+   "what": "Split from task #2178: The ADR check (by the site): open: nothing set covers \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery\" beyon",
    "was": "task",
-   "why": "The pre-flight line \"Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10)\" is not ready: Out of budget: Claude (AI) is at its cap: until January 1.. It holds only what it's for (anthropic); the rest can start Its line: https://traversence.com/admin/config/preflight#pf-so-anthropic-anthropic-clau-a33d599c. A person's step stays in Pulse: Service register: https://traversence.com/admin/config/regist",
-   "source": "The system: a red pre-flight line (pf:so:anthropic-anthropic-clau-a33d599c)",
+   "why": "Trimmed from task #2178 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR check (by the site): open: nothing set covers \"A file uploaded by hand is never silently reverted: the sync warns whoever uploaded it, or records it as a delivery\" beyond CLAUDE.md R31; anything it adds is a \"Suggest a change to <decision>\" decided b",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2178)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
@@ -11371,12 +11326,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2237 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2238 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -11946,13 +11901,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18221,
+   "agent": 18232,
    "escalation": 241,
    "substitution": 588,
-   "person": 3447,
+   "person": 3472,
    "governance": 204
   },
-  "agent_share": 0.956,
+  "agent_share": 0.957,
   "days": [
    {
     "day": "2026-12-05",
@@ -12060,10 +12015,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1053,
+    "agent": 1064,
     "escalation": 7,
     "substitution": 34,
-    "person": 754,
+    "person": 779,
     "governance": 9
    }
   ],
@@ -12137,12 +12092,12 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1241,
+    "person": 1247,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1072,
+    "agent": 1073,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12166,10 +12121,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14953,
+    "agent": 14961,
     "escalation": 167,
     "substitution": 381,
-    "person": 1233,
+    "person": 1246,
     "governance": 110
    },
    {
@@ -12177,7 +12132,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 78,
-    "person": 439,
+    "person": 442,
     "governance": 25
    },
    {
@@ -12193,7 +12148,7 @@
     "agent": 0,
     "escalation": 23,
     "substitution": 37,
-    "person": 60,
+    "person": 63,
     "governance": 8
    },
    {
@@ -12254,7 +12209,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 794,
+    "agent": 795,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -12262,7 +12217,7 @@
    },
    {
     "role": "the queue review (#618)",
-    "agent": 463,
+    "agent": 464,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13157,13 +13112,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 373,
+    "person": 379,
     "governance": 3
    },
    {
     "day": "2026-12-18",
     "role": "Guard rails",
-    "agent": 50,
+    "agent": 51,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13181,10 +13136,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 582,
+    "agent": 590,
     "escalation": 7,
     "substitution": 21,
-    "person": 207,
+    "person": 220,
     "governance": 5
    },
    {
@@ -13193,7 +13148,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 117,
+    "person": 120,
     "governance": 1
    },
    {
@@ -13211,7 +13166,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 3,
+    "person": 6,
     "governance": 0
    },
    {
@@ -13253,7 +13208,7 @@
    {
     "day": "2026-12-18",
     "role": "the deciding PM (#2035)",
-    "agent": 202,
+    "agent": 203,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13262,7 +13217,7 @@
    {
     "day": "2026-12-18",
     "role": "the queue review (#618)",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13449,12 +13404,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 157,
+  "planning": 155,
   "briefs_being_completed": 9,
-  "building": 7,
+  "building": 8,
   "implementation": 0,
   "confirmation": 92,
   "stuck": 45,
-  "done": 993
+  "done": 995
  }
 }
