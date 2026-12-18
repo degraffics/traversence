@@ -4,72 +4,6 @@
    "session": "Project Manager (pm-run 50223702435)",
    "id": 2035,
    "record": {
-    "kind": "decision",
-    "body": "PM triage run 50223702435 (the deciding PM, Part 1): 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked. Verdicts, the executives' spot-check and the plan: research/ai-results/2035-triage/run-50223702435/ on main; applied as triage-2035-50223702435. Undo: queue.py undo-review 2035 triage-2035-50223702435",
-    "role": ""
-   },
-   "n": 19335,
-   "at": "2026-12-18T04:22:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50223702435)",
-   "id": 2035,
-   "apply_review": {
-    "path": "research/ai-results/2035-triage/apply-50223702435.json",
-    "sha1": "be609c8807471ce189f64e3e348fd3802049271b"
-   },
-   "n": 19336,
-   "at": "2026-12-18T04:22:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50223702435)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM triage run 50223702435 sent to the site as triage-2035-50223702435: 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked; cost $0.11 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50223702435",
-    "role": ""
-   },
-   "n": 19337,
-   "at": "2026-12-18T04:22:36Z"
-  },
-  {
-   "session": "PM task call (772-261218041758)",
-   "id": 772,
-   "record": {
-    "kind": "start",
-    "body": "verify: read mirror api/search.php and live-read",
-    "role": "PM task call"
-   },
-   "n": 19338,
-   "at": "2026-12-18T04:22:57Z"
-  },
-  {
-   "session": "PM task call (772-261218041758)",
-   "id": 772,
-   "record": {
-    "kind": "result",
-    "body": "Mirror api/search.php:68-76 (the live mirror, byte-for-byte what is live): ?removed= blocks only if canTeach AND POST AND hash_equals(session csrf, $_POST['csrf']); otherwise staff id passed as null (visitor x still counted, never who). search-panel.js:1177 sends it as sendBeacon POST with csrf field; csrf issued in suggest response. tools/search-tests/removed_csrf_test.py run against mirror: ok. Not shown: no release record for #772 in live-read/ticket.json (releases empty), so the Live time isn't recorded there; the fix is present in the mirror regardless.",
-    "role": "PM task call"
-   },
-   "n": 19339,
-   "at": "2026-12-18T04:23:07Z"
-  },
-  {
-   "session": "PM task call (772-261218041758)",
-   "id": 772,
-   "record": {
-    "kind": "end",
-    "body": "verify done: pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 19340,
-   "at": "2026-12-18T04:23:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50223702435)",
-   "id": 2035,
-   "record": {
     "kind": "result",
     "body": "PM run 50223702435 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50223702435",
     "role": ""
@@ -6985,7 +6919,18 @@
    },
    "n": 19995,
    "at": "2026-12-18T10:22:08Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50275292285)",
+   "id": 2035,
+   "record": {
+    "kind": "decision",
+    "body": "PM run 50275292285 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
+    "role": ""
+   },
+   "n": 19996,
+   "at": "2026-12-18T10:23:17Z"
   }
  ],
- "last_n": 19990
+ "last_n": 19996
 }
