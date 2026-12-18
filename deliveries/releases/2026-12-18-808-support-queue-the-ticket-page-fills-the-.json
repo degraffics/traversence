@@ -1,0 +1,34 @@
+{
+    "id": 808,
+    "title": "Support queue: the ticket page fills the phone's width, shows its number and subject in full, and fits at 1280",
+    "why": "Support step 5, r5f3 (#2263; the Senior CEO, Jason's phone screenshot, move 20516, and the 1280 regression, live-read run 50379697983). At 390 the ticket page ran as two columns: the floated Shortcuts (.ab{float:right}) narrowed .st-t to 224px (57%); the number and subject were cut with an ellipsis. At 1280 the Resolution tasks table was 1772px wide: the Agent column was nowrap around a Done task's evidence. The page's CSS now clears the float below 768px, wraps the Agent cell, the subject and the number. Layout checks (no sideways scroll; at 390 main column at least 95%, nothing beside it, number and subject not cut) are in live-read-dw.mjs so Verify fails on them.",
+    "proposals": "",
+    "zip": "support-step5-r5f3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "e2f6643cdb6860065e73759157bc300edba595b4ec8ecbf5b4fe9c22945a8815",
+            "size": 46215,
+            "live_was": "b16ed708674ae7f5b9751e2cb7d37db5e8b62c3b429fb3f16b8d381d81fdc908"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T20:41:20+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5f3.zip: 1 files."
+        }
+    ]
+}
