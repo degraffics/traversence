@@ -1,83 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50142979010)",
-   "id": 1207,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18040,
-   "at": "2026-12-17T19:53:34Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010)",
-   "id": 1047,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18041,
-   "at": "2026-12-17T19:53:36Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010)",
-   "id": 733,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18042,
-   "at": "2026-12-17T19:53:38Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010)",
-   "id": 1070,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/TaskCall.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18043,
-   "at": "2026-12-17T19:53:40Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010)",
-   "id": 2102,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/DecidingPm.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18044,
-   "at": "2026-12-17T19:53:42Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50142979010)",
-   "id": 2126,
-   "record": {
-    "kind": "decision",
-    "body": "PM hold (#2067): not taken now: app/lib/GaugeTasks.php held by session_01CXLi5gZikdzkyPxQVyvXt4 for #2067: session_01CXLi5gZikdzkyPxQVyvXt4 holds it until 2026-12-17T23:45:48Z (it lapses by itself then). It waits on that claim's end (its return kicks the PM) and the next group goes; nothing else stops (decisions/0183 \u00a75).",
-    "role": "project-manager"
-   },
-   "n": 18045,
-   "at": "2026-12-17T19:53:44Z"
-  },
-  {
-   "session": "PM task call (2067-261217194341)",
-   "id": 2067,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 2067-261217194341: failed \u00b7 the machinery: the live site could not be read for what this ticket's Done when names (couldn't judge after 2 tries: verify-unread; #2067 r2j): the \"five consecutive tickets Do to Done with zero session touches\" and \"two clean hours\" counters aren't on any page the job read; the four named tests pass and r2e, r3, r4 and r5 are shown live. (cost $0.16) (limit five_hour allowed, resets 2026-12-17T22:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50141529944",
-    "role": "PM task call"
-   },
-   "n": 18046,
-   "at": "2026-12-17T19:53:46Z"
-  },
-  {
    "session": "PM task call (2125-261217194518)",
    "id": 2125,
    "record": {
@@ -10157,7 +10080,39 @@
    },
    "n": 18992,
    "at": "2026-12-18T01:53:34Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50204656206, plan 000)",
+   "new": {
+    "gauge": "area:audit",
+    "what": "Before-and-after check: a live-data dashboard alert change on /admin/ is named, not blocking",
+    "why": "Opened from Audit #1193 (at found) by the plan step: /admin/: This page changed, and the change doesn't name it",
+    "source": "task #1193 (Audit)",
+    "goal": "",
+    "goal_words": "A release isn't blocked by a change on /admin/ that live data raised (a dashboard engine alert from ListingIdentity::recheckTick), while a change the release itself made still blocks it, so good releases ship.",
+    "done_when": "beforeafter-alert-1193-test passes: a changed /admin/ dashboard alert raised by live data doesn't block a release, and a release's own change on /admin/ still does",
+    "replaces": [
+     1193
+    ]
+   },
+   "goal": "A release isn't blocked by a change on /admin/ that live data raised (a dashboard engine alert from ListingIdentity::recheckTick), while a change the release itself made still blocks it, so good releases ship.",
+   "done_when": "beforeafter-alert-1193-test passes: a changed /admin/ dashboard alert raised by live data doesn't block a release, and a release's own change on /admin/ still does",
+   "scope": "tools/page-audit/beforeafter.mjs",
+   "record": {
+    "kind": "decision",
+    "role": "project-manager",
+    "body": "PM plan (#2035): planned \u2014 opened from Audit #1193 (#2067 r2g: an Audit ticket's work goes on the Work ticket it opens); goal, Done when and scope written."
+   },
+   "n": 18993,
+   "at": "2026-12-18T01:54:07Z"
+  },
+  {
+   "session": "Project Manager (pm-run 50204656206, plan 000)",
+   "id": 1193,
+   "withdraw": "its work goes on the Work ticket it opened, \"Before-and-after check: a live-data dashboard alert change on /admin/ is named, not blocking\" (#2067 r2g; replaced by it)",
+   "n": 18994,
+   "at": "2026-12-18T01:54:07Z"
   }
  ],
- "last_n": 18992
+ "last_n": 18993
 }
