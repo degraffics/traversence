@@ -1,0 +1,39 @@
+{
+    "id": 806,
+    "title": "Support queue: the release's own Done-when is read automatically after Live, Go or No-go per item, named on the release record",
+    "why": "Support step 5, r5i (#2263; Senior CEO, move 20499): #804's automatic read read ticket 3, not 00013, so no Done-when was verified by code. After a Support release goes live, support-live-read.yml now runs tools/page-audit/support_verify.py: it reads each page the release's own Done-when names (donewhen.pages, live-read.yml read=verify as the test Executive, 1280 and 390, with the quoted words), records Go or No-go per item with the run link on the release's ticket, and its run is red on a No-go. A release whose Done-when names a Support page triggers it whatever files it carries; the workflow also re-verifies several deliveries in one run (input zips). The release record's 'Pages answer' couldn't-check line names that run and its verdict (ReleaseWatch::supportReadLine/supportRead, Releases::smokeItem).",
+    "proposals": "",
+    "zip": "support-step5-r5i.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ReleaseWatch.php": {
+            "sha": "13b51bec6a22f10ff0a517b62c2cd7d188f70938369f74343eac009efd8882c5",
+            "size": 42885,
+            "live_was": "b1ac79f5a9d9fed687222567ea18761dfdf58f5df3e826eb8f2c7da10a0ddf16"
+        },
+        "app/lib/Releases.php": {
+            "sha": "5830a1c4cd5f77b8199e6680e36ce5e6fa1f3e5a4b9d734e4514ee47beb94cc8",
+            "size": 232003,
+            "live_was": "ed1822132ffac84801ee790551fe84f3dd4aa7a7115ebe61ae49c2ba171c89a0"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-18T19:55:35+00:00",
+            "by": 0,
+            "msg": "Uploaded support-step5-r5i.zip: 2 files."
+        }
+    ]
+}
