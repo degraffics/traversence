@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:27:33.948Z",
+ "at": "2026-12-18T10:31:04.143Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -232,14 +232,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-10T08:26:50Z"
-  },
-  {
-   "id": 741,
-   "what": "Ask the PM: a conversation on the Work queue page and on each ticket, answered from the records",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "at_utc": "2026-12-10T08:26:52Z"
   },
   {
    "id": 754,
@@ -1596,7 +1588,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -5645,9 +5637,9 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #369, #385.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "ask-the-pm-741.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
@@ -5655,7 +5647,7 @@
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5664,8 +5656,8 @@
    "offered_utc": "2026-12-17T22:00:13Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
+   "shown": "implementation",
+   "shown_stage": "Implementation",
    "status": "In progress",
    "late": false
   },
@@ -10312,7 +10304,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11326,7 +11318,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11901,10 +11893,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18232,
+   "agent": 18237,
    "escalation": 241,
    "substitution": 588,
-   "person": 3472,
+   "person": 3474,
    "governance": 204
   },
   "agent_share": 0.957,
@@ -12015,10 +12007,10 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 1064,
+    "agent": 1069,
     "escalation": 7,
     "substitution": 34,
-    "person": 779,
+    "person": 781,
     "governance": 9
    }
   ],
@@ -12092,7 +12084,7 @@
     "agent": 0,
     "escalation": 13,
     "substitution": 24,
-    "person": 1247,
+    "person": 1248,
     "governance": 22
    },
    {
@@ -12121,10 +12113,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14961,
+    "agent": 14966,
     "escalation": 167,
     "substitution": 381,
-    "person": 1246,
+    "person": 1247,
     "governance": 110
    },
    {
@@ -13112,7 +13104,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 379,
+    "person": 380,
     "governance": 3
    },
    {
@@ -13136,10 +13128,10 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 590,
+    "agent": 595,
     "escalation": 7,
     "substitution": 21,
-    "person": 220,
+    "person": 221,
     "governance": 5
    },
    {
@@ -13406,8 +13398,8 @@
   "needs": 0,
   "planning": 155,
   "briefs_being_completed": 9,
-  "building": 8,
-  "implementation": 0,
+  "building": 7,
+  "implementation": 1,
   "confirmation": 92,
   "stuck": 45,
   "done": 995
