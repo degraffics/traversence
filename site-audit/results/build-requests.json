@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T15:06:54.014Z",
+ "at": "2026-12-18T15:15:46.689Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -7054,7 +7054,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 2:30 PM UTC · last started Dec 18, 2:15 PM UTC · held back 1 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/conf",
+   "why": "It stays down: open since Dec 18, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 18, 3:00 PM UTC · last started Dec 18, 2:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6107. Opened by th",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053-2.zip",
@@ -8329,7 +8329,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 18, 1:45 PM UTC · last started Dec 18, 12:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6090. Opened by the system; i",
+   "why": "It stays down: open since Dec 18, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 18, 3:00 PM UTC · last started Dec 18, 2:00 PM UTC · held back 2 run(s) by the scheduler call). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/confi",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-1381-2071.zip",
@@ -8366,7 +8366,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 2:46 PM UTC · last started Dec 18, 2:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6066. Opened by th",
+   "why": "It stays down: open since Dec 18, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The batches' look is late (due Dec 18, 3:01 PM UTC · last started Dec 18, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6066. Opened by th",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "batch-look-budget-1488.zip",
@@ -8602,7 +8602,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 2:50 PM UTC · last started Dec 18, 2:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by th",
+   "why": "It stays down: open since Dec 18, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 18, 3:05 PM UTC · last started Dec 18, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6028. Opened by th",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -11269,6 +11269,45 @@
    "shown_stage": "Planning · design",
    "status": "Next up",
    "late": false
+  },
+  {
+   "id": 2259,
+   "at_utc": "2026-12-18T15:15:10Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 15:06 UTC: a new ticket #2258) ended and the same work waits, unchanged: #2258. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://github.com/degraffics/traversence/actions/workflows/pm-run.yml) and resolve it (rework, or \"Escalation done: …\", 0183 §7). ",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2259 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -11674,8 +11713,14 @@
    }
   ],
   "untyped": {
-   "count": 268,
+   "count": 267,
    "last_day": [
+    {
+     "record": 39119,
+     "ticket": 2244,
+     "kind": "incident",
+     "words": "0182: ticket #2244 · task #2244 · 2026-12-18 15:15 UTC · No activity for 2.8 hours at Planning (Priority 1: its stall t…"
+    },
     {
      "record": 39056,
      "ticket": 2253,
@@ -11789,12 +11834,6 @@
      "ticket": 161,
      "kind": "incident",
      "words": "0182: ticket #161 · task #161 · 2026-12-18 13:53 UTC · No activity for 11.9 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 38348,
-     "ticket": 186,
-     "kind": "incident",
-     "words": "R6: PM task call (186-261218015108) · task #186 · 2026-12-18 13:53 UTC · claim held with no sign of work since Dec 18, …"
     }
    ]
   },
@@ -11826,7 +11865,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20001,
+   "agent": 20002,
    "escalation": 241,
    "substitution": 588,
    "person": 3763,
@@ -11940,7 +11979,7 @@
    },
    {
     "day": "2026-12-18",
-    "agent": 2833,
+    "agent": 2834,
     "escalation": 7,
     "substitution": 34,
     "person": 1070,
@@ -12046,7 +12085,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16654,
+    "agent": 16655,
     "escalation": 167,
     "substitution": 381,
     "person": 1288,
@@ -13061,7 +13100,7 @@
    {
     "day": "2026-12-18",
     "role": "Project Manager",
-    "agent": 2283,
+    "agent": 2284,
     "escalation": 7,
     "substitution": 21,
     "person": 262,
@@ -13329,7 +13368,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 153,
+  "planning": 154,
   "briefs_being_completed": 9,
   "building": 5,
   "implementation": 0,
