@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `resource-guides-palette-2188.zip` | 41d7744 Sync: 2026-12-18 09:03 UTC | pending |  | `app/ui/faq/160-guides/0030-why-did-the-staff-resource-guides-page-change-colour.md`, `website/admin/resource-guides.php` | Resource guides admin colours to brand palette; built on Sync: 2026-12-18T09:03:18Z Sent through git (releases/inbox). |
 | `ask-the-pm-741.zip` | 41d7744 Sync: 2026-12-18 09:03 UTC | pending |  | `app/admin/control-console.php`, `app/lib/PmAsk.php`, `app/lib/TaskThread.php`, `app/ui/faq/180-work-queue/0010-can-i-ask-the-pm-what-happened.md`, `website/admin/api.php` … | Ask the PM on the Work queue page and each ticket, answered from the records; built on Sync: 2026-12-18T09:03:18Z Sent through git (releases/inbox). |
 | `ask-chip-sage-2185.zip` | 41d7744 Sync: 2026-12-18 09:03 UTC | pending |  | `app/admin/control-console.php`, `app/ui/faq/140-how-the-site-works/1020-does-the-development-tab-s-ask-chip-use-the-brand-colours.md` | Ask chip sage tint; built on Sync: 2026-12-18T09:03:18Z Sent through git (releases/inbox). |
 | `team-714-gate3.zip` | bcbb65e Sync: 2026-12-18 08:44 UTC | live | Release #778 (byte-checked by the site, sync 41d7744) |  | 1A gate 3 scorecard (LaunchData, launch_guide_score, Guides list filter and column); built on Sync: 2026-12-18T08:44:33Z Sent through git (releases/inbox). |
