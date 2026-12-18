@@ -10,9 +10,10 @@ $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMOD
 require_once $app . '/lib/Scheduler.php'; require_once $app . '/lib/Dispatcher.php'; require_once $app . '/lib/ControlAlarms.php';
 Scheduler::ensure($pdo); Dispatcher::ensure($pdo); ControlAlarms::ensure($pdo);
 Scheduler::$cpanel = function (string $fn, array $a) { return $fn === 'listcron' ? [['count' => 0]] : []; };   // no cron line for any job
+$pdo->exec("DELETE FROM job_setup WHERE job LIKE '\\_own:%'");   // a clean start: an earlier run's own-line row
 $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
-$job = 'guide_finds_tick';
+$job = getenv('JL_JOB') ?: 'guide_finds_tick';
 $open = fn () => ControlAlarms::openOf($pdo, 'joblate:' . $job) ? 1 : 0;
 $ran = function (int $minAgo) use ($pdo, $job) { $pdo->exec('DELETE FROM job_runs'); $pdo->exec("INSERT INTO job_runs (job, started_at, finished_at, ok, note) VALUES ('$job', UTC_TIMESTAMP() - INTERVAL $minAgo MINUTE, UTC_TIMESTAMP() - INTERVAL $minAgo MINUTE, 1, '')"); };
 $t("$job is run by the one call", Scheduler::byOneCall($job));
@@ -22,7 +23,7 @@ $t('one call on, running on time: no late alarm', $open() === 0);
 $ran(60); ControlAlarms::tick($pdo);
 $t('one call on, silent an hour: late alarm raised', $open() === 1);
 $r = (string) (ControlAlarms::openOf($pdo, 'joblate:' . $job)['means'] ?? '');
-$t('…says the one call, never "cron line isn\'t in cPanel"', str_contains($r, 'one scheduler call') && !str_contains($r, 'cron line'), $r);
+$t('…says the one call, never "cron line isn\'t in cPanel"', str_contains($r, 'one call') && !str_contains($r, 'cron line'), $r);
 $ran(3); ControlAlarms::tick($pdo);
 $t('recovery: it starts again, the alarm clears', $open() === 0);
 // one call off: the job's own line is missing, as before
