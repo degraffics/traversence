@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `709-context-guide.zip` | 20ba82e Sync: 2026-12-18 01:05 UTC | pending |  | `app/admin/control-console.php`, `app/lib/QueueDispatch.php`, `app/lib/Thresholds.php`, `app/ui/faq/140-how-the-site-works/0197-how-does-the-site-keep-its-own-helper-sessions-from-running-too-long.md` | R6 200k context check on each record, spend peak vs guide, FAQ 0197; built on Sync: 2026-12-18T01:05:03Z Sent through git (releases/inbox). |
+| `new-work-710.zip` | a3eb689 Sync: 2026-12-18 01:27 UTC | pending |  | `app/admin/control-console.php`, `app/ui/faq/170-team/0020-i-m-on-the-traversence-team-how-do-i-see-work-that-was-just-e.md`, `website/js/admin-control.js` | #710: New badge, entered time, Entered sort, new-ticket notice; built on Sync: 2026-12-18T01:27:18Z Sent through git (releases/inbox). |
+| `709-context-guide.zip` | 20ba82e Sync: 2026-12-18 01:05 UTC | live | Release #742 (byte-checked by the site, sync a3eb689) |  | R6 200k context check on each record, spend peak vs guide, FAQ 0197; built on Sync: 2026-12-18T01:05:03Z Sent through git (releases/inbox). |
 | `rules-699.zip` | 14921e7 Sync: 2026-12-18 00:47 UTC | live | Release #741 (byte-checked by the site, sync 20ba82e) |  | rules.json scoped into Task Briefs; built on Sync: 2026-12-18 00:47 UTC Sent through git (releases/inbox). |
 | `b696.zip` | f44c560 Sync: 2026-12-18 00:07 UTC | live | Release #740 (byte-checked by the site, sync 14921e7) |  | Retired it-manager lane no longer set on new tickets; brief cites 0179; built on Sync: 2026-12-18T00:07:58Z Sent through git (releases/inbox). |
 | `wq2067-r6h.zip` | 38ea6f7 Sync: 2026-12-17 23:29 UTC | live | Release #739 (byte-checked by the site, sync f44c560) |  | #2067 r6h, built on Sync: 2026-12-17 23:29 UTC (38ea6f7) Sent through git (releases/inbox). |
