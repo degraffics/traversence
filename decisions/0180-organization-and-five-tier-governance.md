@@ -106,6 +106,8 @@ Code and accounting work are separated from live money moving.
 
 ### 5. The organization: 4 layers, 32 roles, plus the advocates
 
+> **Superseded by G1 (V12), see the note of 2026-12-03 and the note at the appendix (Jason's Tier 5 ruling of 2026-12-02; #737).** The 32 roles and the seven middle managers below are the Nov 26 count, kept for history: the roster of record is V12's 36 roles with eight middle managers, no IT Manager (its lane is split between the Release & QA Engineering Lead and the Data & Trust Governance Lead). `TeamRoster::LANES` carries the eight.
+
 - **Layer 1:** the Founder.
 - **Layer 2:** the executive suite: CEO, COO, CFO, CTO, CIO, CMO.
 - **Layer 3:** seven middle managers, each with an **exclusive swimlane**: Project Manager, Customer Service Manager, Accounting Manager, IT Manager, Editorial Director, Marketing Director, Sales Director.
@@ -320,6 +322,7 @@ Nothing above raises a stage ceiling or the reach fence. Those stay the Founder'
     and is undone by putting the role back on standby.
   - At R1 the CEO's first picks are active with the working seats: IT Manager (11), Staging & Release Workers (22),
     Schema & Migration Guards (24) and the Cognitive Load & Simplicity Guardian (15).
+  - > **Corrected (#737, G1):** the two standby claims above (the "first picks" with the IT Manager (11), and the standby default they sit under) are superseded: 0180:320's "All roles on at R1" (the bullet just below) replaced the standby set, and the IT Manager (11) is retired by G1 (the note of 2026-12-03, item 1; V12 is the roster of record). Standby and active stay the Founder's switch.
   - The CEO reports on staffing and performance in its updates. Founder rulings stay Tier 5 only.
 - **All roles on at R1** (Jason, 2026-11-26: "All agents should be on and ready to deploy their duties and
   responsibilities"). It replaces the standby set in the note above: R1 seeds all 32 roles active, with the 12 advocates
