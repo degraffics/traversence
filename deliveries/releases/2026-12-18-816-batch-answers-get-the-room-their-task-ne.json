@@ -1,0 +1,34 @@
+{
+    "id": 816,
+    "title": "Batch answers get the room their task needs (ceiling from the expected size)",
+    "why": "Jason, 2026-12-19: \"send the appropriate amount to complete a task or phase\". Cause: #2301's draft (research/ai-results/jobs-2301/cost.json) stopped at max_tokens: its job set a 12000 ceiling against an expected 5000 and the answer needed more. Now BatchRun::build gives each job a ceiling of twice its expected size (expect_tokens), never under its own or its kind's max_tokens and never over the models' 128K (MAX_OUT); the estimate and the month's reserve use the expected size; the answer settles at its real cost as before. A task bigger than one answer is split into phases at Planning (run-profile ticket, move 20564).",
+    "proposals": "",
+    "zip": "batch-ceiling.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BatchRun.php": {
+            "sha": "2eceefeabd754502859edac1fa736ce6c97dd92f8ba7e853e35e0daa21351135",
+            "size": 67971,
+            "live_was": "6aa8681e8ea4dd0cd83877c006ed42d223833ab5d6f97c2970793aed9e266e46"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-19T00:16:26+00:00",
+            "by": 0,
+            "msg": "Uploaded batch-ceiling.zip: 1 files."
+        }
+    ]
+}
