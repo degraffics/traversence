@@ -1,0 +1,38 @@
+            }
+        }
+        return 'applied: ' . implode('; ', $out);
+    }
+
+    /** releases/support-moves.json (written by tools/page-audit/support_move.py) applied on the push's ping. Returns one line per move applied or refused. */
+    public static function fromGit(PDO $pdo, ?string $json = null): array
+    {
+        SupportQueue::ensure($pdo);
+        if ($json === null) { require_once __DIR__ . '/DocsRepo.php'; $json = DocsRepo::now(self::MOVES_FILE); }
+        $d = $json !== null ? json_decode($json, true) : null;
+        if (!is_array($d) || !is_array($d['moves'] ?? null)) return [];
+        $done = array_flip(array_map('intval', $pdo->query('SELECT n FROM support_moves_applied')->fetchAll(PDO::FETCH_COLUMN)));
+        $moves = array_filter($d['moves'], fn ($m) => is_array($m) && (int) ($m['n'] ?? 0) > 0 && !isset($done[(int) $m['n']]));
+        usort($moves, fn ($a, $b) => (int) $a['n'] <=> (int) $b['n']);
+        $out = [];
+        foreach (array_slice($moves, 0, 50) as $m) {
+            $n = (int) $m['n']; $tid = (int) ($m['task'] ?? 0); $who = mb_substr(self::one((string) ($m['session'] ?? '')), 0, 80);
+            try { $pdo->prepare('INSERT INTO support_moves_applied (n, at, task_id) VALUES (?, ?, ?)')->execute([$n, self::now(), $tid ?: null]); } catch (Throwable $x) { continue; }   // claimed first
+            try {
+                $event = (string) ($m['event'] ?? '');
+                if ($who === '') throw new RuntimeException('no session named');
+                if (trim((string) ($m['evidence'] ?? '')) === '') throw new RuntimeException('no evidence: a task is done with its evidence');
+                if ($event === 'release_live' || $event === 'verify') $res = self::onWork($pdo, $event, $m, $who);   // r5t: a release went live, or its Verify gave Go or No-go
+                elseif ($event !== 'task_done') throw new RuntimeException('unknown event "' . $event . '"');
+                else {
+                    $task = self::task($pdo, $tid); if (!$task) throw new RuntimeException('no such task #' . $tid);
+                    SupportQueue::taskDone($pdo, $tid, (string) $m['evidence'], $who, '', (int) ($m['ticket'] ?? 0));
+                    $res = 'applied: task #' . $tid . ' Done';
+                }
+            } catch (Throwable $x) { $res = 'refused: ' . mb_substr($x->getMessage(), 0, 200); }
+            $line = 'Support move ' . $n . ' (' . $who . '): ' . $res;
+            $pdo->prepare('UPDATE support_moves_applied SET result = ? WHERE n = ?')->execute([mb_substr($line, 0, 400), $n]);
+            $out[] = $line;
+        }
+        return $out;
+    }
+}
