@@ -121,6 +121,14 @@ $old = gmdate('Y-m-d H:i:s', time() - 100 * 60);
 $pdo->exec("UPDATE support_tickets SET status_at = '$old' WHERE id = $cl"); $pdo->exec("UPDATE support_thread SET at = '$old' WHERE ticket_id = $cl"); $pdo->exec("UPDATE support_tasks SET done_at = '$old', at = '$old' WHERE ticket_id = $cl");
 $S::tick($pdo);
 $ok('past its 60 minutes in Diagnosing with nothing happening, the clock escalates it', $st($cl) === 'Escalated', $st($cl));
+// 7b. Jason, 2026-12-19: a time-only escalation holds while nothing moves, and lets go once the work has moved since (no task Blocked)
+$ok('a time-only escalation with nothing done since holds', !$S::timeOnly($pdo, $row($cl)) && $S::derive($pdo, $cl) === [] && $st($cl) === 'Escalated', $st($cl));
+$S::addTask($pdo, $cl, 'Look again', 'diagnose', 'Project Manager', 'test');
+$pdo->exec("UPDATE support_tasks SET status = 'Blocked' WHERE ticket_id = $cl AND task = 'Look again'");
+$ok('it still holds while a task is Blocked (a real obstacle)', !$S::timeOnly($pdo, $row($cl)) && $st($cl) === 'Escalated', $st($cl));
+$pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 MINUTE) WHERE ticket_id = $cl AND task = 'Look again'");
+$S::derive($pdo, $cl);
+$ok('once a task is done after it entered Escalated and none is Blocked, the work goes on (back where it was)', $st($cl) !== 'Escalated', $st($cl));
 $bz = $mk('Working', 'Question', ['priority' => 2]); $S::addTask($pdo, $bz, 'Confirm category and area', 'diagnose', 'Project Manager', 'test');
 $pdo->exec("UPDATE support_tickets SET status_at = '$old' WHERE id = $bz"); $pdo->exec("UPDATE support_thread SET at = '$old' WHERE ticket_id = $bz"); $pdo->exec("UPDATE support_tasks SET at = '$old' WHERE ticket_id = $bz"); $pdo->exec("UPDATE support_tasks SET done_at = UTC_TIMESTAMP() WHERE ticket_id = $bz AND status = 'Done' LIMIT 1");
 $S::tick($pdo);
