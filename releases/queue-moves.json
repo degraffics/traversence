@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50294609161)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50294609161 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50294609161",
-    "role": ""
-   },
-   "n": 20195,
-   "at": "2026-12-18T12:25:49Z"
-  },
-  {
    "session": "CEO",
    "id": 2199,
    "level": "critical",
@@ -4401,7 +4390,24 @@
    },
    "n": 20594,
    "at": "2026-12-19T00:34:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "new": {
+    "gauge": "area:costs",
+    "what": "Batch: an errored answer keeps the API's error, and cache TTLs stay in order",
+    "why": "Batch request 11 (#2301's three phases, msgbatch_01MngtuwnSjeLMUCq7wd7Tsg and msgbatch_01CtKDSmywZPcK7KzPG5bWEr) came back errored on all three, $0, and the BLANK.json files kept only 'errored' (BatchRun.php ~732). Probable cause from the code (not yet read from the API's error): BatchRun::build marks the system prompt 5-minute (under MIN_CACHE_CHARS 2048) and the shared files 1-hour (SHARE_1H 3 j",
+    "source": "sync-app/lib/BatchRun.php build() ~186-215, settle ~732; Batch request 11",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "A request with three jobs sharing files succeeds; an errored answer's BLANK.json and ticket record carry the API's error type and message; a test covers both.",
+    "type": "issue",
+    "words": "Batch request 11 (#2301's three phases, msgbatch_01MngtuwnSjeLMUCq7wd7Tsg and msgbatch_01CtKDSmywZPcK7KzPG5bWEr) came back errored on all three, $0, and the BLANK.json files kept only 'errored' (BatchRun.php ~732). Probable cause from the code (not yet read from the API's error): BatchRun::build marks the system prompt 5-minute (under MIN_CACHE_CHARS 2048) and the shared files 1-hour (SHARE_1H 3 jobs), and the API requires a 1-hour cache_control to come before any 5-minute one. It's the first request where three jobs shared files. Fix: (1) the result fetch saves the API's error type and message in BLANK.json and on the ticket; (2) build() never marks an earlier block with a shorter TTL than a later one (give the system the longest TTL used after it, or no mark). Workaround in use: one job per request (requests 12-14).",
+    "refs": []
+   },
+   "n": 20595,
+   "at": "2026-12-19T00:38:03Z"
   }
  ],
- "last_n": 20594
+ "last_n": 20595
 }
