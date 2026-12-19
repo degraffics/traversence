@@ -34,4 +34,6 @@ $line = ReleaseJob::send($pdo, 6, 'rel-b', $good);
 $ok(str_contains($line, 'not sent') && str_contains($line, 'ticket #5') && !$saved && count(SupportIntake::$got) === 1, 'a release naming another ticket is refused, nothing saved, one ticket event');
 $line = ReleaseJob::send($pdo, 5, 'rel-c', 'no blocks here');
 $ok(str_contains($line, 'not sent') && count(SupportIntake::$got) === 2 && SupportIntake::$got[1]['id'] === 'release-job-5-rel-c', 'a malformed answer: a line for the ticket, a ticket event, no throw');
+[, , $r2] = ReleaseJob::parse(str_replace('RELEASE release.json', 'FILE release.json', $good));
+$ok(($r2['ticket'] ?? 0) === 5, "'FILE release.json' is read as the release too");
 echo $fail ? "$fail failed\n" : "all passed\n"; exit($fail ? 1 : 0);

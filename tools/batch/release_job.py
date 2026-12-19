@@ -22,6 +22,9 @@ RISKS: one short paragraph.
 Door rules: a failure is never only error_log/ControlLog: also open a ticket event with
 SupportIntake::receive('system', ['id' => '<stable id>', 'what' => ..., 'detail' => '<what resolves it>', 'component' => '<area>'], $pdo)
 (where no $pdo exists yet, keep the failure and report it once one does). Never log secrets or .env values. No alert/confirm/prompt.
+Head release.json's block with the line RELEASE release.json, and list only site files in scope (the test goes in tests).
+In tests, a fake PDO extends PDO and its statements extend PDOStatement with matching signatures (execute(?array $params = null): bool,
+fetchColumn(int $column = 0): mixed), or use new PDO('sqlite::memory:') where the SQL allows.
 Keep every unrelated line byte-identical."""
 
 

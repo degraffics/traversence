@@ -6,7 +6,9 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `release-job-2263.zip` | 8a6ce80 Sync: 2026-12-19 02:25 UTC | pending |  | `app/lib/BatchRun.php`, `app/lib/DocsRepo.php`, `app/lib/ReleaseJob.php` | ReleaseJob for #2263, built on Sync: 2026-12-19 02:25 UTC Sent through git (releases/inbox). |
+| `release-job-fix-2263.zip` | 619399a Sync: 2026-12-19 02:50 UTC | pending |  | `app/lib/ReleaseJob.php` | ReleaseJob fix for #2263, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
+| `no-stale-sends-2290.zip` | 619399a Sync: 2026-12-19 02:50 UTC | pending |  | `app/lib/FounderMail.php` | #2290 r3 from Batch release job, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
+| `release-job-2263.zip` | 8a6ce80 Sync: 2026-12-19 02:25 UTC | live | Release #818 (byte-checked by the site, sync 619399a) |  | ReleaseJob for #2263, built on Sync: 2026-12-19 02:25 UTC Sent through git (releases/inbox). |
 | `env-guard-2308.zip` | 07b8c0f Sync: 2026-12-19 00:18 UTC | live | Release #817 (byte-checked by the site, sync 8a6ce80) |  | loadEnv guard for #2308, built on Sync: 2026-12-19 00:18 UTC Sent through git (releases/inbox). |
 | `batch-ceiling.zip` | 25f28f2 Sync: 2026-12-18 23:33 UTC | live | Release #816 (byte-checked by the site, sync 07b8c0f) |  | Batch ceiling sized to the task (#2263); built on Sync: 2026-12-18 23:33 UTC Sent through git (releases/inbox). |
 | `batch-old-queue-off.zip` | bbbcaf7 Sync: 2026-12-18 22:46 UTC | live | Release #815 (byte-checked by the site, sync 25f28f2) |  | Old Work-queue agent calls stopped from Batch (#2263); built on Sync: 2026-12-18 22:46 UTC Sent through git (releases/inbox). |
