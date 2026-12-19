@@ -1,0 +1,34 @@
+{
+    "id": 822,
+    "title": "Support moves are applied again (SupportRun loads SupportQueue)",
+    "why": "Move 20598: since 2026-12-18 21:01 UTC no support move was applied (tasks 30, 33-42 still Working with their task_done on main). Release #821's new line showed the cause at 03:47 UTC: 'Support moves: stopped: Class \"SupportQueue\" not found' — queue-pull.php loads only SupportRun.php, and fromGit's first call is SupportQueue::ensure. fromGit now loads SupportQueue.php first.",
+    "proposals": "",
+    "zip": "support-run-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "76eae0226404a58bbd35c4ae1de8a3bdd28b9f5c952cd640ff6a5bad978dd260",
+            "size": 21581,
+            "live_was": "9aa175b5606594e559b58bf4cafa205724a0de94b02124601608762ebc9c12c3"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-19T03:50:02+00:00",
+            "by": 0,
+            "msg": "Uploaded support-run-2263.zip: 1 files."
+        }
+    ]
+}
