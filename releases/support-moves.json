@@ -261,6 +261,14 @@
    "event": "task_done",
    "evidence": "Action plan (PM). Scope: nothing new to build; every item of the ask is already delivered under #2271 (queue-moves n 20437-20442; handoffs/gate-tooling-2271-handoff.md): (1) fixed template + tools/page-audit/map_check.py (--template; Go/No-go per item; checked: runs, handoffs/2271-map.json reports per-item verdicts), check-tools.json registry for done_when tools, send.py refuses a send with no map or a failing one, runtime-read lint in package_gate; tests tools/gate-tooling-tests/test_gate_tooling.py. Only open items: ticket's item 5, smoke-signin-2271 release awaiting Live and independent check, and a server-side signed-in smoke check, which needs a stored staff test login (a Tier 4 security decision, not built; the signed-in read is live-read support). Done-when (from the ticket): send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests: gate-tooling-tests); live-read support shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); live smoke check of an admin page with no sign-in reports couldn't check (test). Integration map: no new code; path = tools/page-audit/{map_check,send,package_gate}.py + check-tools.json + live-read.yml, all existing (reuse); new = none; if the signed-in smoke is later built it needs its own Tier 4 ticket and map. Limit: the live thread was not readable here.",
    "session": "st-61-261219122224"
+  },
+  {
+   "n": 34,
+   "task": 67,
+   "ticket": 14,
+   "event": "task_done",
+   "evidence": "Diagnosed. Ask (Jason 2026-12-19 ~12:30 UTC, Work #2328, releases/queue-moves.json n20616): the tier badge must always match the ticket's real condition; time passing must never raise a ticket to Tier V (Founder). Cause: decisions/0184 \u00a72 ('a ticket past its time allowed escalates one tier', via 0183 \u00a77) plus the clock's time_exceeded case in SupportQueue::apply raised TRV-20261218-00002..00008 to Tier V. Release #824 only lets a time-only escalation go once a task is done. It does not stop the tier rising. Conflict: 0184 \u00a72 vs Jason's stated direction, which governs (R20). Needed: (1) time_exceeded stops changing tier and a late ticket is shown late and handled within its tier; (2) tickets 2-8 get their right tier; (3) every tier change names who set it and why; (4) amend 0184 \u00a72 and 0183 \u00a77. The ticket thread and SupportQueue.php code are not in this repo, so I checked the code path only through the queue records.",
+   "session": "st-67-261219123503"
   }
  ]
 }
