@@ -189,6 +189,14 @@
    "event": "task_done",
    "evidence": "Prior Ruling Check (Tier IV, CTO): ticket asks to gate integration-map checking by code (fixed template handoffs/<ticket>-map.json + map_check.py). Already set, not new: decisions/0184 \u00a73 note (Planning's Go requires an integration map; Design and Build confirm it) and the NEW-NEEDS-SEARCH rule; built and delivered under #2271: tools/page-audit/map_check.py (--template prints the fixed template), check-tools.json, send.py refuses a send with no map, per handoffs/gate-tooling-2271-handoff.md and builder-playbook.md line 131-132. Verified here: map_check.py --template runs; tools/gate-tooling-tests/test_gate_tooling.py runs its map demo and reports per-item Go/No-go. Authorising: implements/enforces ADR 0184 \u00a73 so it stays in Tier 4 (CTO, step tier4-eng); no Tier V ruling. Plan should only close any gap vs the ticket text, not rebuild. Limit: the ticket's full request and thread are on the live site and were not readable here; judged from the title and repo. pytest not installed; ran the test file directly.",
    "session": "st-53-261219121502"
+  },
+  {
+   "n": 25,
+   "task": 51,
+   "ticket": 3,
+   "event": "task_done",
+   "evidence": "Prior Ruling Check (CTO, Tier IV, 0180 \u00a73): YES, stays in Tier 4. Step 5 (queue list + ticket page per design/support-queue-mockup.html v3, approved by Jason 2026-12-18 ~16:06 'Approve both') IMPLEMENTS decisions/0184 \u00a71 (fields), \u00a72 (nine statuses, allowances), \u00a73 (stage checks), \u00a75 (methods) and its Consequences 'Order of work' (mockup, then direct release of the queue, then migration map), plus claude-docs/support-queue-design.md (badge, ticket page); it follows 0109/R14 (Back-Office manifest section) and extends GaugeTasks/TicketIntake/ControlLog in place (R3, nothing dropped; old Work queue tables untouched). Read in handoffs/support-step5-plan.md. Not a new rule or authorisation, so no Tier V brief. Authorising: approval matrix G14 (0180 note 2026-12-03): plan approved by the executive of its area (Tier 4, CTO for the build; PM Tier 1-2 for routine steps); Jason's own mockup approval covers Design. The migration map stays Jason's call after the page exists (not authorised here). Open points that don't block: Suggest a change to 0129 (wireframe layout instead of tv_command_strip), due-day defaults (1/3/7), each decided by its tier.",
+   "session": "st-51-261219121502"
   }
  ]
 }
