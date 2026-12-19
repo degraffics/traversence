@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (711-261218121955)",
-   "id": 711,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 711-261218121955: failed \u00b7 The live decision tree still shows the retired \"daily batch\" in the \"A staging Publish\" row, which reads \"it stays in the daily batch (Brief A)\" (`live-read/dw-admin-config-team-1280.txt:163`). The wording comes from `app/lib/TeamRunner.php:583`, which is outside this ticket's scope. The other tree (cost $0.16) (limit seven_day allowed_warning 78%, resets 2026-12-23T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/50293955750",
-    "role": "PM task call"
-   },
-   "n": 20203,
-   "at": "2026-12-18T12:29:09Z"
-  },
-  {
    "session": "Project Manager (pm-run 50295189824)",
    "id": 2035,
    "record": {
@@ -4413,7 +4402,18 @@
    },
    "n": 20602,
    "at": "2026-12-19T02:27:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Jason 2026-12-19 ('minimize session usage\u2026 kill waste'): Batch writes whole releases, the site ships them, sessions read only failures. Done (PR #2796, on main): tools/batch/release_job.py (a Batch job whose answer is release-ready: whole files, release.json with scope/tests/evidence, a test); rules_check names SupportIntake::receive('system', \u2026) until SupportIntake::failure (r5e) is live \u2014 #2308's build hit three refusals from it. Batch request 15 (max $0.60): ReleaseJob.php + the hook in BatchRun::finish so a 'rel-' answer is zipped and taken in through Releases intake as the system. Caching: already in BatchRun (1h on repeated files); the zero hit rate on #2301 p1-p3 came from one job per batch, so a ticket's jobs go in one jobs file.",
+    "role": "Senior CEO"
+   },
+   "n": 20603,
+   "at": "2026-12-19T02:34:46Z"
   }
  ],
- "last_n": 20602
+ "last_n": 20603
 }
