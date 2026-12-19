@@ -25,9 +25,31 @@ jobs:
         run: |
           git config --global user.name "Support task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - uses: anthropics/claude-code-action@v1
+      # Jason, 2026-12-19: the plan first; the API credit only when the plan is unavailable (its usage limit reached).
+      - id: plan
+        uses: anthropics/claude-code-action@v1
+        continue-on-error: true
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             ${{ github.event.client_payload.brief }}
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }}
+      - id: limit
+        if: steps.plan.outcome == 'failure'
+        env:
+          OUT: ${{ steps.plan.outputs.execution_file }}
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          hit=false
+          if [ -n "$OUT" ] && [ -f "$OUT" ] && grep -qiE 'usage limit|limit reached|rate_limit|out of (extra )?usage|credit balance' "$OUT"; then hit=true; fi
+          echo "hit=$hit" >> "$GITHUB_OUTPUT"; echo "key=$HAS_KEY" >> "$GITHUB_OUTPUT"
+          if [ "$hit" = true ] && [ "$HAS_KEY" != true ]; then echo "::error::The plan is unavailable and no ANTHROPIC_API_KEY secret is set: the task waits for the plan."; fi
+          if [ "$hit" != true ]; then echo "::error::The task call failed for another reason than the plan's limit (see the step above)."; exit 1; fi
+      - id: credit
+        if: steps.limit.outputs.hit == 'true' && steps.limit.outputs.key == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            ${{ github.event.client_payload.brief }}
+          claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --model claude-sonnet-5-5
