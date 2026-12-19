@@ -1,0 +1,82 @@
+// sync-app/lib/Releases.php excerpts (live 2026-12-19 02:25 UTC)
+        [$ok, $why] = Access::can($perm, ['min' => 'founder', 'depts' => []]);
+        return [$ok, $ok ? '' : (($why ?: 'Your role can\'t do this') . '. It\'s given in System Configuration → Permissions.')];
+    }
+
+    private static function need(string $perm): void
+    {
+        [$ok, $why] = self::can($perm);
+        if (!$ok) throw new RuntimeException($why);
+    }
+
+    // ---- settings: the rollout defaults and the release window ---------------------------------------------------------
+
+    public static function settings(PDO $pdo): array
+    /** A path a release may carry: [ok, why not]. */
+    public static function pathOk(string $p): array
+    {
+        if (!preg_match('#^(app|website|trvgo)/[A-Za-z0-9._\-/]+$#', $p) || str_contains($p, '..') || str_contains($p, '//')) return [false, 'not at a real path under app/, website/ or trvgo/'];
+        foreach (explode('/', $p) as $seg) {
+            if ($seg === '' || $seg[0] === '.') return [false, 'a dotfile (.htaccess, .env): those are delivered by hand, never in a release'];
+            if (in_array($seg, self::NEVER_DIRS, true)) return [false, 'a notes folder, never on the server'];
+        }
+        if (in_array(basename($p), self::NEVER, true)) return [false, 'never delivered'];
+        if (str_starts_with($p, 'app/storage/')) return [false, 'app/storage is the site\'s own, never delivered'];
+        return [true, ''];
+    }
+
+    /** A zip uploaded on the Releases page (the release_zip upload target). Returns what the page shows. */
+    public static function fromUpload(PDO $pdo, int $uid, string $zipPath, string $zipName, string $tz = ''): array
+    {
+        self::need('releases.publish');
+        self::ensure($pdo);
+        if (!self::$resumeIntake && ($h = self::held($pdo)) !== '') throw new RuntimeException($h . ' Upload it again once it\'s running.');   // nothing taken in while paused
+        if (!class_exists('ZipArchive')) throw new RuntimeException('The server\'s PHP can\'t open zips (its zip extension is off). Ask Bluehost to turn it on, or send releases by FTP for now.');
+        $z = new ZipArchive();
+        if ($z->open($zipPath) !== true) throw new RuntimeException('That isn\'t a zip the server can open. Make it again and upload it.');
+        $files = []; $refused = []; $plan = [];
+        for ($i = 0; $i < $z->numFiles; $i++) {
+            $n = (string) $z->getNameIndex($i);
+            if ($n === '' || str_ends_with($n, '/') || str_starts_with($n, '__MACOSX/')) continue;
+            if ($n === 'release.json') { $plan = json_decode((string) $z->getFromIndex($i), true) ?: []; continue; }
+            if (!in_array(strtok($n, '/'), self::TOPS, true)) { $refused[] = $n . ' (not under app/, website/ or trvgo/)'; continue; }
+            [$ok, $why] = self::pathOk($n);
+            if (!$ok) { $refused[] = $n . ' (' . $why . ')'; continue; }
+            $files[$n] = $i;
+        }
+        if ($refused) { $z->close(); throw new RuntimeException('Not taken: ' . implode('; ', array_slice($refused, 0, 6)) . (count($refused) > 6 ? ' and ' . (count($refused) - 6) . ' more' : '') . '. Take them out of the zip and upload it again.'); }
+        if (!$files) { $z->close(); throw new RuntimeException('The zip has no files at app/…, website/… or trvgo/….'); }
+        if (count($files) > self::MAX_FILES) { $z->close(); throw new RuntimeException('That\'s ' . count($files) . ' files; a release carries at most ' . self::MAX_FILES . '. Split it into smaller releases.'); }
+        $title = trim((string) ($plan['title'] ?? '')) ?: preg_replace('/\.zip$/i', '', $zipName);
+        $props = $plan['proposals'] ?? '';
+        $props = is_array($props) ? implode(', ', array_map('strval', $props)) : (string) $props;
+        // "none", "off" or "no" in release.json mean no switch (#108, #109, 2026-11-17: stored as a switch, they stranded the
+        // release at Planned); a switch the site doesn't know is checked at its approval, which says why on its card
+        $sw = strtolower(trim((string) ($plan['switch'] ?? '')));
+        $sw = in_array($sw, ['none', 'off', 'no', 'null', '-'], true) || !preg_match('/^[a-z0-9_]{2,64}$/', $sw) ? '' : $sw;
+        $pdo->prepare('INSERT INTO site_releases (title, why, proposals, switch_key, zip_name, tz, state, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, \'planned\', ?, NOW(), NOW())')
+            ->execute([mb_substr($title, 0, 160), mb_substr(trim((string) ($plan['why'] ?? '')), 0, 4000), mb_substr($props, 0, 255), $sw, mb_substr($zipName, 0, 190), $tz, $uid ?: null]);
+        $id = (int) $pdo->lastInsertId();
+        $dir = self::dir($id);
+        if (!is_dir($dir . '/new') && !@mkdir($dir . '/new', 0750, true)) throw new RuntimeException('Couldn\'t make the release\'s folder in app/storage.');
+        @file_put_contents(dirname($dir) . '/.htaccess', "Require all denied\n");
+        $list = [];
+        foreach ($files as $n => $i) {
+            $data = $z->getFromIndex($i);
+            if ($data === false) { $z->close(); throw new RuntimeException('Couldn\'t read ' . $n . ' from the zip.'); }
+            $to = $dir . '/new/' . $n;
+            if (!is_dir(dirname($to))) @mkdir(dirname($to), 0750, true);
+            file_put_contents($to, $data);
+            $list[$n] = ['sha' => hash('sha256', $data), 'size' => strlen($data), 'live_was' => self::liveSha($n)];
+        }
+        $z->close();
+        @copy($zipPath, $dir . '/release.zip');
+        $r = self::get($pdo, $id);
+        $r['files'] = $list;
+        $same = array_filter($list, fn ($f) => $f['live_was'] === $f['sha']);
+        self::note($r, 'Uploaded ' . $zipName . ': ' . count($list) . ' files' . ($same ? ' (' . count($same) . ' already the same as live)' : '') . '.', $uid);
+        self::save($pdo, $r);
+        self::record($pdo, $r);
+        return ['id' => $id, 'message' => 'Release #' . $id . ' is in: ' . count($list) . ' files. Read its plan and approve it to go on.'];
+    }
+

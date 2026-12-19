@@ -283,6 +283,9 @@ def failure_problems(zip_files, mirror=None, docs=DOCS):
     if not cfg or not zip_files:
         return []
     msgs = []
+    si = os.path.join(mirror, 'sync-app', 'lib', 'SupportIntake.php') if mirror else ''
+    has_failure = not si or not os.path.isfile(si) or 'function failure(' in open(si, encoding='utf-8', errors='replace').read() \
+        or 'function failure(' in zip_files.get('app/lib/SupportIntake.php', '')
     for n, t in sorted(zip_files.items()):
         if not n.endswith('.php') or n.startswith('app/migrations/') or n == 'release.json':
             continue
@@ -293,6 +296,10 @@ def failure_problems(zip_files, mirror=None, docs=DOCS):
                     f = os.path.join(mirror, v + n[len(k):])
                     live = open(f, encoding='utf-8', errors='replace').read() if os.path.isfile(f) else None
         for line, call, what, pdo in failure_hits(n, t, live, cfg):
+            if not has_failure:   # SupportIntake::failure arrives with r5e; until it is live, name the door that exists (2026-12-19, #2308 hit this)
+                msgs.append('%s:%d writes only %s and opens no ticket event (a log line alone is a dead end). Replace with: SupportIntake::receive(\'system\', [\'id\' => \'<stable id>\', \'what\' => %s, \'detail\' => \'<what resolves it, its owner, and when>\', \'component\' => \'<area>\'], %s) (SupportIntake::failure is not live yet), or keep the failure for a later self::ticketEvent(); the log line may stay beside it. %s' % (
+                    n, line, call, what, pdo, NEXT_FAILURE))
+                continue
             msgs.append('%s:%d writes only %s and opens no ticket event (a log line alone is a dead end). Replace with: %s(%s, %s, \'<what resolves it, its owner, and when>\'); the log line may stay beside it. %s' % (
                 n, line, call, cfg['replacement'], pdo, what, NEXT_FAILURE))
     return msgs

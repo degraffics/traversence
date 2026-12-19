@@ -1,0 +1,62 @@
+// sync-app/lib/BatchRun.php lines 707-767 (live): finish()
+
+    /** The batch has ended: its answers to main, its cost settled, a result on the ticket. */
+    private static function finish(PDO $pdo, array $r, string $url): string
+    {
+        $ticket = (int) $r['ticket']; $bid = (string) $r['batch_id'];
+        if ($url === '') { self::timeout($pdo, $r, 'ended with no results address'); return '#' . $ticket . ' ' . $bid . ' ended without results.'; }
+        [$code, $body] = self::http('GET', $url, null, 'answers');
+        if ($code < 0) { self::wait($pdo, (int) $r['id'], self::BACKOFF_CAP_MIN); return '#' . $ticket . ' ' . $bid . ' waits: ' . self::errorLine($code, $body); }
+        if ($code !== 200) return self::trouble($pdo, $r, 'the answers could not be fetched: ' . self::errorLine($code, $body));
+        $models = json_decode((string) $r['jobs'], true) ?: [];
+        $dir = 'research/ai-results/' . preg_replace('/[^A-Za-z0-9._-]/', '-', (string) $r['name']) . '/';   // 'site:draft-374' -> 'site-draft-374' (DocsRepo::saveAnswer takes only these)
+        $usd = 0.0; $blank = []; $paths = []; $first = []; $answers = [];
+        foreach (preg_split('/\R/', $body) as $line) {
+            if (trim($line) === '') continue;
+            $a = json_decode($line, true);
+            if (!is_array($a) || !isset($a['custom_id'])) continue;
+            $cid = (string) $a['custom_id']; $msg = $a['result']['message'] ?? null;
+            $text = ''; $in = 0; $outT = 0; $stop = ''; $cr = 0; $cw = 0; $w1 = 0;
+            if (($a['result']['type'] ?? '') === 'succeeded' && is_array($msg)) {
+                foreach ((array) ($msg['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') $text .= (string) ($b['text'] ?? '');
+                $in = (int) ($msg['usage']['input_tokens'] ?? 0); $outT = (int) ($msg['usage']['output_tokens'] ?? 0); $stop = (string) ($msg['stop_reason'] ?? '');
+                $cr = (int) ($msg['usage']['cache_read_input_tokens'] ?? 0); $cw = (int) ($msg['usage']['cache_creation_input_tokens'] ?? 0); $w1 = (int) ($msg['usage']['cache_creation']['ephemeral_1h_input_tokens'] ?? 0);   // #2034: 1-hour cache writes
+            } else $stop = (string) ($a['result']['type'] ?? 'unknown');
+            $c = self::cost((string) ($models[$cid] ?? ''), $in, $outT, $cr, $cw, $w1); $usd += $c;
+            $safe = preg_replace('/[^A-Za-z0-9._-]/', '-', $cid);
+            if (trim($text) === '') { $blank[] = $cid; $paths[$dir . $safe . '.BLANK.json'] = json_encode(['id' => $cid, 'stop_reason' => $stop, 'output_tokens' => $outT, 'result' => $a['result']['type'] ?? null], JSON_PRETTY_PRINT) . "\n"; }
+            else { $paths[$dir . $safe . '.md'] = $text . "\n"; $first[] = '[' . $cid . '] ' . mb_substr(trim($text), 0, self::SNIPPET); }
+            $answers[] = ['id' => $cid, 'model' => $models[$cid] ?? '', 'stop_reason' => $stop, 'in' => $in, 'out' => $outT, 'cache_read_input_tokens' => $cr, 'cache_creation_input_tokens' => $cw, 'cache_1h_input_tokens' => $w1, 'usd' => round($c, 4)];
+        }
+        $share = method_exists(self::class, 'cacheShare') ? self::cacheShare($answers) : null;   // #2034: the cached share of the input
+        $paths[$dir . 'cost.json'] = json_encode(['batch' => $bid, 'usd' => round($usd, 4), 'at' => gmdate('Y-m-d\TH:i\Z'), 'answers' => $answers, 'blank' => $blank] + ($share !== null ? ['cache' => $share] : []), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
+        require_once __DIR__ . '/DocsRepo.php';
+        foreach ($paths as $path => $text) {
+            $save = self::$save !== null && PHP_SAPI === 'cli' && getenv('TV_TEST') ? (self::$save)($path, $text, 'Batch ' . $bid . ': ticket #' . $ticket . ' answers') : DocsRepo::saveAnswer($path, $text, 'Batch ' . $bid . ': ticket #' . $ticket . ' answers');
+            if (empty($save['ok'])) {   // the answers stay at Anthropic for 29 days: look again, and say it if it lasts
+                return self::trouble($pdo, $r, 'the answers could not be saved to main: ' . (string) ($save['error'] ?? 'unknown'), $usd);   // a back-off, then an alarm and a ticket; never an end while Claude holds the results
+            }
+        }
+        $settle = $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'done', cost_micros = ?, error = NULL, done_at = UTC_TIMESTAMP() WHERE id = ? AND status = 'sent'");
+        $settle->execute([(int) round($usd * 1e6), (int) $r['id']]);
+        if ($settle->rowCount() !== 1) return '#' . $ticket . ' ' . $bid . ' was already settled.';   // never recorded twice (item 6)
+        if (is_file(__DIR__ . '/ClaudeCalls.php')) { try { require_once __DIR__ . '/ClaudeCalls.php'; ClaudeCalls::log($pdo, 'batch', 'batch', 'settled', 200, '', ['micros' => (int) round($usd * 1e6), 'note' => 'batch ' . $bid . ' settled for #' . $ticket]); } catch (Throwable $x) {} }   // the cost, once, in the call log
+        if (is_file(__DIR__ . '/ControlAlarms.php')) { try { require_once __DIR__ . '/ControlAlarms.php'; ControlAlarms::clear($pdo, 'batch:late:' . (int) $r['id'], 'Its answers were saved.'); } catch (Throwable $x) {} }
+        // #2032: a task call's batch: its answer is the call's records, applied by the site; never "Batch … ended", which reads as a draft to apply (TaskCall::state)
+        if (str_starts_with((string) $r['name'], self::TASK)) {
+            $call = substr((string) $r['name'], strlen(self::TASK)); $text = '';
+            foreach ($paths as $pp => $tx) if (str_ends_with($pp, '.md')) $text = (string) $tx;
+            self::note($pdo, $ticket, 'result', sprintf('The Batch lane: task call %s\'s answer came back (batch %s, $%.4f, the API credit). Saved: %s.', $call, $bid, $usd, implode(', ', array_keys($paths))));
+            if (is_file(__DIR__ . '/TaskCall.php')) { try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onBatchAnswer($pdo, $ticket, $call, $text); } catch (Throwable $x) { error_log('batch task #' . $ticket . ': ' . $x->getMessage()); } }
+            return '#' . $ticket . ' ' . $bid . ' (task call ' . $call . ') done, $' . number_format($usd, 4) . '.';
+        }
+        self::note($pdo, $ticket, 'result', sprintf("Batch %s ended. Cost for this ticket's jobs: \$%.4f. BLANK: %d%s.\nOutput: %s.\n%s", $bid, $usd, count($blank), $blank ? ' (' . implode(', ', $blank) . ')' : '',
+            implode(', ', array_keys($paths)), implode("\n", $first)) . ($share !== null ? sprintf(' Input %d tokens, %.1f%% read from the cache; $%.4f an answer.', $share['input'], $share['hit_rate'], $share['per_answer_usd']) : ''));
+        // a site draft: check it before anything applies it (collect, check, review first; #604 release 2); $0, no Claude, never stops the settle
+        if (preg_match('/^site:draft-' . $ticket . '(-r\d+)?$/', (string) $r['name']) && is_file(__DIR__ . '/DraftCheck.php')) {
+            foreach ($paths as $pp => $tx) if (str_ends_with($pp, '/draft-' . $ticket . '.md')) { try { require_once __DIR__ . '/DraftCheck.php'; DraftCheck::onAnswer($pdo, $ticket, $tx); } catch (Throwable $x) { error_log('draft check #' . $ticket . ': ' . $x->getMessage()); } }
+        }
+        if ($blank) self::incident($pdo, $ticket, 'batch ' . $bid . ' came back BLANK for ' . implode(', ', $blank) . ' (no text; see the BLANK.json files)');
+        return '#' . $ticket . ' ' . $bid . ' done, $' . number_format($usd, 4) . '.';
+    }
+}
