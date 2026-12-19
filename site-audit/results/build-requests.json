@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T21:48:42.087Z",
+ "at": "2026-12-19T22:21:58.213Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -9027,7 +9027,7 @@
    "build_brief": "",
    "done_when": "",
    "session": "",
-   "returned": "Returned to the queue Dec 18, 22:16 UTC: PM task call (2086-261218101547) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -10696,7 +10696,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 19, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (3,422 ms for 12 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12673,8 +12673,38 @@
    }
   ],
   "untyped": {
-   "count": 83,
+   "count": 79,
    "last_day": [
+    {
+     "record": 40314,
+     "ticket": 2301,
+     "kind": "incident",
+     "words": "0182: ticket #2301 · task #2301 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40312,
+     "ticket": 2298,
+     "kind": "incident",
+     "words": "0182: ticket #2298 · task #2298 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40310,
+     "ticket": 2297,
+     "kind": "incident",
+     "words": "0182: ticket #2297 · task #2297 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40308,
+     "ticket": 2293,
+     "kind": "incident",
+     "words": "0182: ticket #2293 · task #2293 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40306,
+     "ticket": 2269,
+     "kind": "incident",
+     "words": "0182: ticket #2269 · task #2269 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 40299,
      "ticket": 2033,
@@ -12764,36 +12794,6 @@
      "ticket": 628,
      "kind": "incident",
      "words": "0182: ticket #628 · task #628 · 2026-12-19 13:16 UTC · At Confirmation with no release named and no \"Landed on main\" re…"
-    },
-    {
-     "record": 40149,
-     "ticket": 628,
-     "kind": "incident",
-     "words": "0182: ticket #628 · task #628 · 2026-12-19 13:16 UTC · No activity for 27 hours at Confirmation (Priority 3: its stall …"
-    },
-    {
-     "record": 40136,
-     "ticket": 717,
-     "kind": "incident",
-     "words": "0182: ticket #717 · task #717 · 2026-12-19 13:10 UTC · No activity for 38.2 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 40134,
-     "ticket": 715,
-     "kind": "incident",
-     "words": "0182: ticket #715 · task #715 · 2026-12-19 13:10 UTC · No activity for 38 hours at Planning (Priority 3: its stall time…"
-    },
-    {
-     "record": 40132,
-     "ticket": 689,
-     "kind": "incident",
-     "words": "0182: ticket #689 · task #689 · 2026-12-19 13:10 UTC · No activity for 37.9 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 40130,
-     "ticket": 694,
-     "kind": "incident",
-     "words": "0182: ticket #694 · task #694 · 2026-12-19 13:10 UTC · No activity for 14.4 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12825,7 +12825,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20690,
+   "agent": 20696,
    "escalation": 241,
    "substitution": 706,
    "person": 3831,
@@ -12939,7 +12939,7 @@
    },
    {
     "day": "2026-12-19",
-    "agent": 358,
+    "agent": 364,
     "escalation": 0,
     "substitution": 26,
     "person": 31,
@@ -13045,7 +13045,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16869,
+    "agent": 16875,
     "escalation": 167,
     "substitution": 417,
     "person": 1309,
@@ -14195,7 +14195,7 @@
    {
     "day": "2026-12-19",
     "role": "Project Manager",
-    "agent": 104,
+    "agent": 110,
     "escalation": 0,
     "substitution": 10,
     "person": 14,
@@ -14424,6 +14424,6 @@
   "implementation": 0,
   "confirmation": 97,
   "stuck": 44,
-  "done": 835
+  "done": 834
  }
 }
