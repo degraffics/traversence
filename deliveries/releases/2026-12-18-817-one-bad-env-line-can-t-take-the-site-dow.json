@@ -1,0 +1,34 @@
+{
+    "id": 817,
+    "title": "One bad .env line can't take the site down",
+    "why": "Ticket #2308: on 2026-12-18 23:09-23:31 UTC a .env line with no name made putenv() throw in Database::loadEnv, and admin, login, search and health returned 500. loadEnv now skips a line whose name isn't valid (logged by position, never its value), strips a BOM on line 1, and catches a putenv refusal; once the database is open, the skipped lines become one ticket through the intake door's system source (FAILURE-IS-A-TICKET). Reproduced: the live Database.php throws ValueError on \"=orphan\"; this one sets every valid key and skips that line. Drafted by Batch (research/ai-results/jobs-envguard), applied by the senior CEO session.",
+    "proposals": "",
+    "zip": "env-guard-2308.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Database.php": {
+            "sha": "cb364464e857d36431c082f1c37c17c0e2510a8be90ef5b96ca313a317391a0c",
+            "size": 16770,
+            "live_was": "3b76fcf5cbf05eda05bb81d6b2e0c4262ff06a2e102e17a1237a6eeb4a33cbd9"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-19T02:23:21+00:00",
+            "by": 0,
+            "msg": "Uploaded env-guard-2308.zip: 1 files."
+        }
+    ]
+}
