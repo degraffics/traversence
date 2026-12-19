@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 50295105786 group 000 (#7, #9): question (#7 question; #9 question) \u00b7 #7 is at hold, and `checkout.py` refuses claims on a held ticket, so I wrote and claimed nothing. The PM needs to unhold #7 or move it to Building. If the hold is deliberate under R5 (after launch), it should stay. I didn't try a claim for #9 and recorded the question on #7 only.; cost $0.52",
-    "role": "Project Manager"
-   },
-   "n": 20213,
-   "at": "2026-12-18T12:32:26Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50295105786)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50295105786 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50295105786",
     "role": ""
    },
@@ -4421,7 +4410,18 @@
    },
    "n": 20612,
    "at": "2026-12-19T04:08:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-19 ~04:20 UTC: support-task runs use the API credit if the session plan becomes unavailable. Done (PR #2803): support-task.yml runs on the plan first; if that run fails on the usage limit and the ANTHROPIC_API_KEY Actions secret is set, it reruns the same brief on the API key (Sonnet). Needs: that secret (none exists in the workflows today); until it is set, a run that hits the limit says so and waits for the plan.",
+    "role": "Senior CEO"
+   },
+   "n": 20613,
+   "at": "2026-12-19T04:17:16Z"
   }
  ],
- "last_n": 20612
+ "last_n": 20613
 }
