@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T00:43:49.128Z",
+ "at": "2026-12-19T01:48:43.758Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -530,7 +530,7 @@
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "done_when": "Opens from any issue · first failing step offers its fix",
    "session": "",
-   "returned": "Returned to the queue Dec 18, 01:48 UTC: PM task call (4-261217134501) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 4-261211150024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 4-261218044534 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -6372,7 +6372,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6182. Opened b",
+   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6182. Opened b",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6407,7 +6407,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6189. Opened by the",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6189. Opened by the",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
@@ -7104,7 +7104,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6186. Opened by the s",
+   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6186. Opened by the s",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053-2.zip",
@@ -8416,7 +8416,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 11:01 PM UTC · last started Dec 18, 11:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6178. Opened by the sy",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 18, 11:01 PM UTC · last started Dec 18, 11:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6178. Opened by the sy",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "batch-look-budget-1488.zip",
@@ -8652,7 +8652,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner is late (due Dec 18, 11:10 PM UTC · last started Dec 18, 11:05 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6191. Opened by the sy",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner is late (due Dec 18, 11:10 PM UTC · last started Dec 18, 11:05 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6191. Opened by the sy",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "ses-team-late-857-2.zip",
@@ -10232,7 +10232,7 @@
    "shown": "planning",
    "shown_stage": "Resolution · Brief",
    "status": "Brief being written",
-   "late": false
+   "late": true
   },
   {
    "id": 2169,
@@ -11102,7 +11102,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "why": "It stays down: open since Dec 19, 00:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11910,7 +11910,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3307 overlapping job run(s), 10 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3305 overlapping job run(s), 9 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12072,7 +12072,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Delayed",
+   "status": "Queued",
    "late": false
   },
   {
@@ -12188,7 +12188,7 @@
    "item": "Pre-flight: Bluehost is not ready",
    "what": "Pre-flight: Bluehost is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (134 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 1987 overlapping job run(s), 10 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (220 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3306 overlapping job run(s), 10 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
    "source": "The system: a red pre-flight line (pf:svc:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12310,7 +12310,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The cause is fixed, or recorded as a check (0183 §8)\": it names no page, quoted words, test or live-read read the verifier can read; \"closing this ticket lifts the pause\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -12710,8 +12710,14 @@
    }
   ],
   "untyped": {
-   "count": 218,
+   "count": 208,
    "last_day": [
+    {
+     "record": 39835,
+     "ticket": 2244,
+     "kind": "incident",
+     "words": "0182: ticket #2244 · task #2244 · 2026-12-19 01:10 UTC · No activity for 1.7 hours at Building (Priority 1: its stall t…"
+    },
     {
      "record": 39827,
      "ticket": 2301,
@@ -12825,12 +12831,6 @@
      "ticket": 722,
      "kind": "incident",
      "words": "0182: ticket #722 · task #722 · 2026-12-18 22:31 UTC · No activity for 17.8 hours at Confirmation (Priority 3: its stal…"
-    },
-    {
-     "record": 39548,
-     "ticket": 15,
-     "kind": "incident",
-     "words": "0182: ticket #15 · task #15 · 2026-12-18 22:25 UTC · No activity for 12.1 hours at Building (Priority 4: its stall time…"
     }
    ]
   },
@@ -12862,13 +12862,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20374,
+   "agent": 20378,
    "escalation": 241,
-   "substitution": 685,
+   "substitution": 686,
    "person": 3801,
    "governance": 239
   },
-  "agent_share": 0.957,
+  "agent_share": 0.956,
   "days": [
    {
     "day": "2026-12-06",
@@ -12976,9 +12976,9 @@
    },
    {
     "day": "2026-12-19",
-    "agent": 42,
+    "agent": 46,
     "escalation": 0,
-    "substitution": 5,
+    "substitution": 6,
     "person": 1,
     "governance": 0
    }
@@ -13082,7 +13082,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16803,
+    "agent": 16807,
     "escalation": 167,
     "substitution": 410,
     "person": 1295,
@@ -13092,7 +13092,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 138,
+    "substitution": 139,
     "person": 496,
     "governance": 53
    },
@@ -14187,7 +14187,7 @@
    {
     "day": "2026-12-19",
     "role": "Project Manager",
-    "agent": 38,
+    "agent": 42,
     "escalation": 0,
     "substitution": 3,
     "person": 0,
@@ -14198,7 +14198,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 2,
+    "substitution": 3,
     "person": 1,
     "governance": 0
    },
@@ -14213,6 +14213,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-19T00:45:06Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-19T00:42:28Z",
@@ -14377,13 +14384,6 @@
    {
     "ticket": 2300,
     "at_utc": "2026-12-18T21:19:35Z",
-    "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2300,
-    "at_utc": "2026-12-18T21:15:46Z",
     "who": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
     "step": "result",
     "role": "Editorial Director"
