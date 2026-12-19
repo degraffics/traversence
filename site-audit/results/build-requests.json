@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T18:38:05.056Z",
+ "at": "2026-12-19T18:48:32.519Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6421,7 +6421,7 @@
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -7269,7 +7269,7 @@
    "build_brief": "Task #1123: A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\nWhy: Jason, 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" A resend after a self-withdrawal reruns the full cycle (a new before look, every reached page), adding 15-30 minutes to a one-line fix. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:09 UTC · Create new ticket, draft #15)\nGoal: A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)\nIn scope: In scope:\nResend after a self-withdrawal: recheck limited to what withdrew it and what its fix changed; expedited release; skipping the new before look and full every-page rerun for that resend.\n\nNeeds:\nThe ADR check (by the site): open: nothing set covers \"A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\"; anything it adds is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: (1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.\nDecisions: 0071 Adding a business: live in minutes, verified with one tap; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
    "done_when": "(1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.",
    "session": "",
-   "returned": "Returned to the queue Dec 18, 18:45 UTC: PM task call (1123-261218064335) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -11614,7 +11614,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3754 overlapping job run(s), 11 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3828 overlapping job run(s), 11 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11886,7 +11886,7 @@
    "item": "Pre-flight: Bluehost is not ready",
    "what": "Pre-flight: Bluehost is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (436 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3788 overlapping job run(s), 10 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (174 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3754 overlapping job run(s), 11 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
    "source": "The system: a red pre-flight line (pf:svc:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12861,7 +12861,7 @@
    }
   ],
   "untyped": {
-   "count": 91,
+   "count": 87,
    "last_day": [
     {
      "record": 40282,
@@ -13016,7 +13016,7 @@
    "agent": 20688,
    "escalation": 241,
    "substitution": 706,
-   "person": 3826,
+   "person": 3827,
    "governance": 239
   },
   "agent_share": 0.956,
@@ -13130,7 +13130,7 @@
     "agent": 356,
     "escalation": 0,
     "substitution": 26,
-    "person": 26,
+    "person": 27,
     "governance": 0
    }
   ],
@@ -13236,7 +13236,7 @@
     "agent": 16868,
     "escalation": 167,
     "substitution": 417,
-    "person": 1305,
+    "person": 1306,
     "governance": 113
    },
    {
@@ -14386,7 +14386,7 @@
     "agent": 103,
     "escalation": 0,
     "substitution": 10,
-    "person": 10,
+    "person": 11,
     "governance": 0
    },
    {
