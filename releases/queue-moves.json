@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50295105786)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50295105786 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50295105786",
-    "role": ""
-   },
-   "n": 20214,
-   "at": "2026-12-18T12:33:36Z"
-  },
-  {
    "session": "Project Manager (pm-run 50296217191)",
    "id": 2035,
    "record": {
@@ -4421,7 +4410,18 @@
    },
    "n": 20613,
    "at": "2026-12-19T04:17:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "Jason 2026-12-19 ('Yes' to the Batch fallback, no GitHub key): release #823 (support-batch-2263, PR #2804) live and byte-checked 04:33 UTC; read myself: SupportRun.php and BatchRun.php on the mirror are byte-identical. While the plan pool is out (releases/plan-pool.json; support-task.yml now writes it with triage.py plan-out when a call hits the limit), a support task is one Batch job on the API credit; its DONE answer marks the task done with its evidence, CANNOT blocks it until the plan is back. The API-key fallback in support-task.yml is replaced; no ANTHROPIC_API_KEY secret is needed. Test: tools/support-tests/test_support_batch_lane.php 6 pass. Note: send.py's e2e chain test gave 'new' flow-2032 failures once, then passed unchanged (flaky).",
+    "role": "Senior CEO"
+   },
+   "n": 20614,
+   "at": "2026-12-19T04:33:33Z"
   }
  ],
- "last_n": 20613
+ "last_n": 20614
 }
