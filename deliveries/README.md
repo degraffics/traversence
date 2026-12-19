@@ -6,8 +6,10 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `release-job-fix-2263.zip` | 619399a Sync: 2026-12-19 02:50 UTC | pending |  | `app/lib/ReleaseJob.php` | ReleaseJob fix for #2263, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
-| `no-stale-sends-2290.zip` | 619399a Sync: 2026-12-19 02:50 UTC | pending |  | `app/lib/FounderMail.php` | #2290 r3 from Batch release job, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
+| `support-run-2263.zip` | 7757aed Sync: 2026-12-19 03:47 UTC | pending |  | `app/lib/SupportRun.php` | SupportRun fix for #2263, built on Sync: 2026-12-19 03:47 UTC Sent through git (releases/inbox). |
+| `rel-2263-2263-qp-2612190345.zip` | Batch release job rel-2263-qp | live | Release #821 (byte-checked by the site, sync 7757aed) |  | Sent by the site (ReleaseJob) through git (releases/inbox). |
+| `release-job-fix-2263.zip` | 619399a Sync: 2026-12-19 02:50 UTC | live | Release #820 (byte-checked by the site, sync f980fe7) |  | ReleaseJob fix for #2263, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
+| `no-stale-sends-2290.zip` | 619399a Sync: 2026-12-19 02:50 UTC | live | Release #819 (byte-checked by the site, sync f980fe7) |  | #2290 r3 from Batch release job, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
 | `release-job-2263.zip` | 8a6ce80 Sync: 2026-12-19 02:25 UTC | live | Release #818 (byte-checked by the site, sync 619399a) |  | ReleaseJob for #2263, built on Sync: 2026-12-19 02:25 UTC Sent through git (releases/inbox). |
 | `env-guard-2308.zip` | 07b8c0f Sync: 2026-12-19 00:18 UTC | live | Release #817 (byte-checked by the site, sync 8a6ce80) |  | loadEnv guard for #2308, built on Sync: 2026-12-19 00:18 UTC Sent through git (releases/inbox). |
 | `batch-ceiling.zip` | 25f28f2 Sync: 2026-12-18 23:33 UTC | live | Release #816 (byte-checked by the site, sync 07b8c0f) |  | Batch ceiling sized to the task (#2263); built on Sync: 2026-12-18 23:33 UTC Sent through git (releases/inbox). |
