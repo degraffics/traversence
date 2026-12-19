@@ -1,0 +1,34 @@
+{
+    "id": 819,
+    "title": "No stale Founder sends: a message older than 24 hours that never went is marked expired, not sent",
+    "why": "When the Founder's push device became reachable again, FounderMail::messages() sent every message in releases/batch.json that had never gone, however old, so two stale PM triage briefs reached him as if new. Now a message whose own date is more than 24 hours old and that was never sent is recorded in founder_mail_sent with the reason 'expired' (kept, never deleted) and is never sent or re-examined. Fresh messages, and messages with no date, behave as before; decisions, Critical tickets, the batch and token notices are untouched.",
+    "proposals": "",
+    "zip": "no-stale-sends-2290.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/FounderMail.php": {
+            "sha": "d4afcd0a8429c15e57e834eca16db0a90c1a1fbceea5bff1709d79536a39fe14",
+            "size": 20276,
+            "live_was": "803977798651d866887995f0aba30eebc2715505e1bb8ede5c2bda0c77f01e39"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-19T03:34:33+00:00",
+            "by": 0,
+            "msg": "Uploaded no-stale-sends-2290.zip: 1 files."
+        }
+    ]
+}
