@@ -269,6 +269,14 @@
    "event": "task_done",
    "evidence": "Diagnosed. Ask (Jason 2026-12-19 ~12:30 UTC, Work #2328, releases/queue-moves.json n20616): the tier badge must always match the ticket's real condition; time passing must never raise a ticket to Tier V (Founder). Cause: decisions/0184 \u00a72 ('a ticket past its time allowed escalates one tier', via 0183 \u00a77) plus the clock's time_exceeded case in SupportQueue::apply raised TRV-20261218-00002..00008 to Tier V. Release #824 only lets a time-only escalation go once a task is done. It does not stop the tier rising. Conflict: 0184 \u00a72 vs Jason's stated direction, which governs (R20). Needed: (1) time_exceeded stops changing tier and a late ticket is shown late and handled within its tier; (2) tickets 2-8 get their right tier; (3) every tier change names who set it and why; (4) amend 0184 \u00a72 and 0183 \u00a77. The ticket thread and SupportQueue.php code are not in this repo, so I checked the code path only through the queue records.",
    "session": "st-67-261219123503"
+  },
+  {
+   "n": 35,
+   "task": 70,
+   "ticket": 15,
+   "event": "task_done",
+   "evidence": "Diagnosed. Ask (Jason 2026-12-19 12:40 UTC, Work #2330, releases/queue-moves.json n20618, on /admin/dashboard/support at 390): (1) tapping a ticket's title opens /admin/dashboard/support/<id>, today the title only expands the row and Open ticket is at the bottom of a long fold; (2) every ticket gets a short title separate from its subject description (new tickets at intake, the 13 open ones backfilled); (3) the fold shows status, tier, due, owner and one next-step line of at most ~20 words, with the full request and thread behind More; no sideways scroll at 390 and 1280. Governing: R17 (phone), R23 (task view), R15; it is a page change so Design (mockup at 1280 and 390) comes before Build (n20619). Live harm: Founder cannot read the queue at a glance. Needed: a short_title field plus intake and backfill, a title link, a trimmed fold. Limit: the ticket thread and the SupportQueue page code are not in this repo, so I read the ask from the queue records only.",
+   "session": "st-70-261219124503"
   }
  ]
 }
