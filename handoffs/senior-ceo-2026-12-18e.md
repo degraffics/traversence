@@ -18,3 +18,9 @@ All builders checkpointed and archived; nothing lives only in a container.
 
 ## Batch
 Jobs ready: `research/ai-results/cap-drafts-2026-12-18/jobs.jsonl` on branch `claude/cap-batch-drafts-2026-12-18`. Submit refused: the session key's organization blocks this network (403). Dropped tonight; it goes through the site's lane once item 0 is built.
+
+## Batch drafts ready for the builders (2026-12-19 00:08 UTC, total $0.45)
+research/ai-results/: jobs-2263 (r5k diffs; Requests stuck in Diagnosing), jobs-2290 (r3 no stale sends), jobs-2300 (#784 not cleared),
+jobs-2301 (incident register: stopped at max_tokens, redraft the rest), jobs-2303 (run profile), jobs-envguard (#2308 loadEnv guard),
+jobs-2276 (h2). The site was down 23:09-23:31 UTC from a .env comment that lost its '#' (#2308); recovered, live-read run 50413928851 Go.
+On reset, apply first: #2308's guard (Critical), then r5k, r5h2, #2290 r3, #2300, r5e/r5m, h2.
