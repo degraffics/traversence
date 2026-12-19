@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50295105786)",
-   "id": 9,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50295105786 delivers it now, group \"after-launch-ui\", P3, team: builder, design, verifier; with #7, #9. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 20209,
-   "at": "2026-12-18T12:30:41Z"
-  },
-  {
    "session": "Builder (pm-run 50295105786, group 000)",
    "id": 7,
    "record": {
@@ -4421,7 +4410,18 @@
    },
    "n": 20608,
    "at": "2026-12-19T03:38:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2308,
+   "record": {
+    "kind": "result",
+    "body": "Verify on live: Go. Done when met: (1) every probed page answers: signed-in live-read run 50438856261 (03:41 UTC): /admin/config/control, alarms, scheduler, thresholds, switches all HTTP 200 at 1280 and 390, no sideways scroll; probes 03:45 UTC: / 200, /admin/login.php 200, /api/health.php 401, /api/search.php?q=boise 200. (2) loadEnv skips an invalid name with a test: release #817 live and byte-checked, tools/env-tests/test_env_guard.php. (3) the key writer stays the only writer of .env: #817 changes only how .env is read. Ready to close.",
+    "role": "Senior CEO"
+   },
+   "n": 20609,
+   "at": "2026-12-19T03:43:23Z"
   }
  ],
- "last_n": 20608
+ "last_n": 20609
 }
