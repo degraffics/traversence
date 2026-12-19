@@ -25,7 +25,7 @@ jobs:
         run: |
           git config --global user.name "Support task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      # Jason, 2026-12-19: the plan first; the API credit only when the plan is unavailable (its usage limit reached).
+      # Jason, 2026-12-19: the plan first; while it is out, tasks go by the site's Batch lane on the API credit (SupportRun::toBatch), no key here.
       - id: plan
         uses: anthropics/claude-code-action@v1
         continue-on-error: true
@@ -34,22 +34,15 @@ jobs:
           prompt: |
             ${{ github.event.client_payload.brief }}
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }}
-      - id: limit
-        if: steps.plan.outcome == 'failure'
+      - name: The plan pool's state (out sends the site's next tasks by Batch; used clears it)
+        if: always() && steps.plan.outputs.execution_file != ''
         env:
-          OUT: ${{ steps.plan.outputs.execution_file }}
-          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          EXEC_FILE: ${{ steps.plan.outputs.execution_file }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          hit=false
-          if [ -n "$OUT" ] && [ -f "$OUT" ] && grep -qiE 'usage limit|limit reached|rate_limit|out of (extra )?usage|credit balance' "$OUT"; then hit=true; fi
-          echo "hit=$hit" >> "$GITHUB_OUTPUT"; echo "key=$HAS_KEY" >> "$GITHUB_OUTPUT"
-          if [ "$hit" = true ] && [ "$HAS_KEY" != true ]; then echo "::error::The plan is unavailable and no ANTHROPIC_API_KEY secret is set: the task waits for the plan."; fi
-          if [ "$hit" != true ]; then echo "::error::The task call failed for another reason than the plan's limit (see the step above)."; exit 1; fi
-      - id: credit
-        if: steps.limit.outputs.hit == 'true' && steps.limit.outputs.key == 'true'
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          prompt: |
-            ${{ github.event.client_payload.brief }}
-          claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --model claude-sonnet-5-5
+          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step support-task --commit | tee pool.txt
+          if [ "${{ steps.plan.outcome }}" = failure ] && ! grep -q '^out=1' pool.txt; then echo "::error::The task call failed for another reason than the plan's limit."; exit 1; fi
+      - name: A failed call with no execution file is a failure
+        if: steps.plan.outcome == 'failure' && steps.plan.outputs.execution_file == ''
+        run: |
+          echo "::error::The task call failed before it ran (no execution file)."; exit 1
