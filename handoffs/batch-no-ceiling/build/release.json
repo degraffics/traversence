@@ -1,0 +1,12 @@
+{
+ "title": "Batch answers get the room their task needs (ceiling from the expected size)",
+ "ticket": "2263",
+ "why": "Jason, 2026-12-19: \"send the appropriate amount to complete a task or phase\". Cause: #2301's draft (research/ai-results/jobs-2301/cost.json) stopped at max_tokens: its job set a 12000 ceiling against an expected 5000 and the answer needed more. Now BatchRun::build gives each job a ceiling of twice its expected size (expect_tokens), never under its own or its kind's max_tokens and never over the models' 128K (MAX_OUT); the estimate and the month's reserve use the expected size; the answer settles at its real cost as before. A task bigger than one answer is split into phases at Planning (run-profile ticket, move 20564).",
+ "switch": "",
+ "proposals": [],
+ "scope": ["app/lib/BatchRun.php"],
+ "tests": ["tools/batch-tests/test_batch_ceiling.php"],
+ "evidence": "test_batch_ceiling.php 5 pass (2x expected, floor kept, kind default, 128K cap, estimate on expected size); batchrun_test, batchrun_limit_test, batchrun_cache_test, batch_feeder_test pass. php -l clean.",
+ "changes": [{"what": "Batch jobs get a ceiling sized to finish their task", "where": "batch_tick (no page)"}],
+ "done_when_live": "#2301's split redraft returns every answer with stop_reason end_turn (research/ai-results/<jobs>/cost.json)."
+}
