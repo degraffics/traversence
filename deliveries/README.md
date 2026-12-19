@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `intake-2328.zip` | d602171 Sync: 2026-12-19 12:14 UTC | pending |  | `app/data/support-intake-map.json` | Intake #2328, built on Sync: 2026-12-19 12:14 UTC Sent through git (releases/inbox). |
+| `intake-2330.zip` | 3e1d0dd Sync: 2026-12-19 12:33 UTC | pending |  | `app/data/support-intake-map.json` | Intake #2330, built on Sync: 2026-12-19 12:33 UTC Sent through git (releases/inbox). |
+| `intake-2328.zip` | d602171 Sync: 2026-12-19 12:14 UTC | live | Release #825 (byte-checked by the site, sync 3e1d0dd) |  | Intake #2328, built on Sync: 2026-12-19 12:14 UTC Sent through git (releases/inbox). |
 | `time-escalation-2263.zip` | 60b75a5 Sync: 2026-12-19 11:42 UTC | live | Release #824 (byte-checked by the site, sync d602171) |  | Time escalation for #2263, built on Sync: 2026-12-19 11:42 UTC Sent through git (releases/inbox). |
 | `support-batch-2263.zip` | 28aded9 Sync: 2026-12-19 03:51 UTC | live | Release #823 (byte-checked by the site, sync 7260af9) |  | Support Batch lane for #2263, built on Sync: 2026-12-19 03:51 UTC Sent through git (releases/inbox). |
 | `support-run-2263.zip` | 7757aed Sync: 2026-12-19 03:47 UTC | live | Release #822 (byte-checked by the site, sync 28aded9) |  | SupportRun fix for #2263, built on Sync: 2026-12-19 03:47 UTC Sent through git (releases/inbox). |
