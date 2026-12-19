@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T20:30:37.632Z",
+ "at": "2026-12-19T21:48:42.087Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6372,7 +6372,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1011 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 606.3 h (about 3 an hour, done in about 199 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1098 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 612.4 h (about 3 an hour, done in about 201 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -8086,7 +8086,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 19, 12:02 PM UTC · last started Dec 19, 11:02 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6226. Opened by the system;",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 19, 9:03 PM UTC · last started Dec 19, 8:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6236. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8297,7 +8297,7 @@
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -10175,7 +10175,7 @@
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -10696,7 +10696,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 25, accounted for 24 (received 25, counted 24). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-",
+   "why": "It stays down: open since Dec 19, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10975,7 +10975,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -11458,45 +11458,6 @@
    "late": false
   },
   {
-   "id": 2295,
-   "at_utc": "2026-12-18T20:40:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Bluehost stays down",
-   "what": "Alarm: Bluehost stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3905 overlapping job run(s), 12 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
-   "source": "The system: an alarm (limit:bluehost)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 1,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2295 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Delayed",
-   "late": false
-  },
-  {
    "id": 2297,
    "at_utc": "2026-12-18T20:59:06Z",
    "gauge": "area:support",
@@ -11727,45 +11688,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Waiting on its verify",
-   "late": false
-  },
-  {
-   "id": 2309,
-   "at_utc": "2026-12-18T23:32:51Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: Bluehost is not ready",
-   "what": "Pre-flight: Bluehost is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (431 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3905 overlapping job run(s), 12 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
-   "source": "The system: a red pre-flight line (pf:svc:bluehost)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2309 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
    "late": false
   },
   {
@@ -12751,8 +12673,14 @@
    }
   ],
   "untyped": {
-   "count": 84,
+   "count": 83,
    "last_day": [
+    {
+     "record": 40299,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-19 20:35 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
     {
      "record": 40282,
      "ticket": 732,
@@ -12866,12 +12794,6 @@
      "ticket": 694,
      "kind": "incident",
      "words": "0182: ticket #694 · task #694 · 2026-12-19 13:10 UTC · No activity for 14.4 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 40128,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "0182: ticket #704 · task #704 · 2026-12-19 13:10 UTC · No activity for 35.2 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12903,10 +12825,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20689,
+   "agent": 20690,
    "escalation": 241,
    "substitution": 706,
-   "person": 3829,
+   "person": 3831,
    "governance": 239
   },
   "agent_share": 0.956,
@@ -13017,10 +12939,10 @@
    },
    {
     "day": "2026-12-19",
-    "agent": 357,
+    "agent": 358,
     "escalation": 0,
     "substitution": 26,
-    "person": 29,
+    "person": 31,
     "governance": 0
    }
   ],
@@ -13123,10 +13045,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16868,
+    "agent": 16869,
     "escalation": 167,
     "substitution": 417,
-    "person": 1308,
+    "person": 1309,
     "governance": 113
    },
    {
@@ -13134,7 +13056,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 149,
-    "person": 510,
+    "person": 511,
     "governance": 53
    },
    {
@@ -14273,10 +14195,10 @@
    {
     "day": "2026-12-19",
     "role": "Project Manager",
-    "agent": 103,
+    "agent": 104,
     "escalation": 0,
     "substitution": 10,
-    "person": 13,
+    "person": 14,
     "governance": 0
    },
    {
@@ -14285,7 +14207,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 13,
-    "person": 15,
+    "person": 16,
     "governance": 0
    },
    {
@@ -14496,12 +14418,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 185,
+  "planning": 183,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
   "confirmation": 97,
   "stuck": 44,
-  "done": 839
+  "done": 835
  }
 }
