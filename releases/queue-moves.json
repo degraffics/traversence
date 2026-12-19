@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50295105786)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50295105786 routes (#2035), mode deliver: build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now; plan: route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20197,
-   "at": "2026-12-18T12:27:57Z"
-  },
-  {
    "session": "PM task call (711-261218121955)",
    "id": 711,
    "record": {
@@ -4412,7 +4401,18 @@
    },
    "n": 20596,
    "at": "2026-12-19T00:38:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
+   "what": "Batch: an errored answer keeps the API's error, and cache TTLs stay in order",
+   "record": {
+    "kind": "decision",
+    "body": "The cause stays probable: ai_batches.error isn't readable from sessions (the artifact blob host is blocked; rows returns only labels). Test added to the fix: build three jobs that share files, with a short system prompt, and assert no 5-minute mark comes before a 1-hour one. Live confirmation: the answers to requests 12-14 (one job each).",
+    "role": "Senior CEO"
+   },
+   "n": 20597,
+   "at": "2026-12-19T00:38:44Z"
   }
  ],
- "last_n": 20596
+ "last_n": 20597
 }
