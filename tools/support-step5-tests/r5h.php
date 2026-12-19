@@ -33,14 +33,14 @@ $a = $mk('Imported build ticket', 'Request', ['legacy_task_id' => 4242]);
 $ta = $S::addTask($pdo, $a, 'Confirm category and area (needs mapping: area, tier)', 'diagnose', 'Project Manager', 'test');
 $tb = (int) ($tk($a, 'ADR%')['id'] ?? 0);   // the playbook's own first Diagnosing step, pulled when the ticket entered Diagnosing
 $pdo->exec("UPDATE support_tasks SET status = 'Working', call_id = 'st-old', done_at = NULL, evidence = NULL, next_step = '' WHERE id = $ta");
-$ok('the ADR task is Blocked after its first Diagnostic (No-go)', (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tb")->fetchColumn() === 'Blocked');
+$ok('an "ask" no longer blocks: the ADR task is Done after its first Diagnostic, open for Planning (Jason, 2026-12-19)', (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tb")->fetchColumn() === 'Done');
 $S::$adrSeam = fn (array $t) => ['answer' => 'set', 'line' => 'already set: 0184 (The support queue), decisions/0184-the-support-queue.md', 'by' => 'test', 'src' => []];
 $calls = [];
 $moved = SupportRun::reclaim($pdo);
 $t1 = $pdo->query("SELECT * FROM support_tasks WHERE id = $ta")->fetch(PDO::FETCH_ASSOC);
 $ok('the stuck confirm task is done by code, its evidence names the provisional values', $t1['status'] === 'Done' && strpos((string) $t1['evidence'], 'Provisional, kept as mapped by that rule: area, tier') !== false, $t1);
 $t2 = $pdo->query("SELECT * FROM support_tasks WHERE id = $tb")->fetch(PDO::FETCH_ASSOC);
-$ok('the Blocked Diagnostic is run again by code and done, its two run-2 lines on the thread', $t2['status'] === 'Done' && count(array_filter($thread($a), fn ($l) => strpos((string) $l['body'], 'Diagnostic run 2: ADR check (Go)') === 0)) === 1 && count(array_filter($thread($a), fn ($l) => strpos((string) $l['body'], 'Diagnostic run 2: duplicate check') === 0)) === 1, $t2);
+$ok('its Diagnostic ran once and said Go: open, for the ADR manager at Planning', $t2['status'] === 'Done' && count(array_filter($thread($a), fn ($l) => strpos((string) $l['body'], 'Diagnostic run 1: ADR check (Go: open, for the ADR manager at Planning)') === 0)) === 1, $t2);
 $ok('no session was called for the two tasks', array_filter($calls, fn ($p) => in_array((int) $p['task'], [$ta, $tb], true)) === []);
 $ok('a second reclaim finds nothing more for them', (function () use ($pdo, $ta, $tb) { SupportRun::reclaim($pdo); return (string) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE id IN ($ta, $tb) AND status <> 'Done'")->fetchColumn() === '0'; })());
 
@@ -51,7 +51,7 @@ $S::addTask($pdo, $b, 'Confirm category and area', 'diagnose', 'Project Manager'
 $tbb = (int) ($tk($b, 'ADR%')['id'] ?? 0);
 $cnt = fn () => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $b AND body LIKE 'Diagnostic run %: ADR check%'")->fetchColumn();
 $r1 = $cnt(); SupportRun::reclaim($pdo); SupportRun::reclaim($pdo); SupportRun::reclaim($pdo); $r2 = $cnt();
-$ok('read once at creation, once more by reclaim, then it waits', $r1 === 1 && $r2 === 2 && (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tbb")->fetchColumn() === 'Blocked', [$r1, $r2]);
+$ok('read once at creation and done; reclaim reads it no more', $r1 === 1 && $r2 === 1 && (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tbb")->fetchColumn() === 'Done', [$r1, $r2]);
 
 // a new (not imported) ticket with flags still goes to a session
 $calls = [];
