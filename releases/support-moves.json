@@ -205,6 +205,14 @@
    "event": "task_done",
    "evidence": "Prior Ruling Check (Tier IV, CTO): YES, kept in Tier 4. The Direct upload page (ticket number fills itself on choosing the zip; new ticket with reason as request; zip's files reserved on it; claims return when done) implements decisions/0184 \u00a76 and its note of 2026-12-18 ~16:00 UTC (Jason: direct upload started from its ticket, number comes with it, never typed; same refusals; every use opens a linked ticket), and 0184 \u00a71 Request playbook (line 41, TRV-20261218-00002). It amends no ADR and adds no policy; R10/send.py refusals (drops, secrets, bootstrap-super-admin.php) stay; ticket still goes to Verifying. No new outside service (0180 note item 5 not triggered): reuses send.py, checkout.py claims, ticket.py (git grep over tools/ and decisions/). Who may authorise: per 0184 \u00a76, Jason or a session on his recorded direction (the 2026-12-18 ~16:00 UTC ruling; his emailed step-up code removed ~15:45 UTC), only when the normal release path can't carry the fix (staging down/couldn't check, fix is to the release path, staging can't reproduce, restore of known-good file). The reviewing Tier 4 executive records this on the ticket; listed as 'Kept in Tier 4 by the Prior Ruling Check: 0184 \u00a76' (0180 \u00a73). No Tier 5 Decision Brief needed. Go.",
    "session": "st-49-261219121502"
+  },
+  {
+   "n": 27,
+   "task": 55,
+   "ticket": 6,
+   "event": "task_done",
+   "evidence": "Prior Ruling Check (Tier IV, CTO): GO, no Tier V ruling needed. The change repairs existing rulings and adds no rule. (1) decisions/0145 \u00a74 (l.170-173): the delivery log records 'whether every file later matched the live copy'; markDelivery (handoffs/support-step5-r5i/build/app/lib/ReleaseWatch.php l.331-355, task 30 diagnosis, move n=9) returns early on any migration file, so a delivery carrying one never goes live. That is a defect against 0145 \u00a74, not a new behaviour. (2) decisions/0184 Release row (l.84) and 0182 \u00a77 (byte-check as evidence of Live): the byte check must conclude. (3) R10/R11 (CLAUDE.md): migrations run and go and never sync, and mirrorPath() already returns '' for app/migrations/ by design, so skipping them in the loop (continue, not return) matches the standing rule. Fix is in place: no file or behaviour dropped, so no --drops and no Jason OK (R3). Guard to keep: at least one mirrored file must be compared and match by sha256 before status becomes live. Not high-risk territory: release-path code, no money, data or role grant. Who may authorise: Tier IV CTO (step tier4-eng) alone. The PM proceeds to e2 (scope, Done-when, integration map) with test: delivery containing app/migrations/*.sql plus a mirrored file goes live; migration-only delivery stays pending. Sources read: CLAUDE.md R3/R10/R11, claude-docs/support-queue-playbooks.md e1, support-queue-actions.md l.47, releases/support-moves.json n=2 and n=9.",
+   "session": "st-55-261219121503"
   }
  ]
 }
