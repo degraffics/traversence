@@ -6,37 +6,42 @@
     "zip": "release-job-2263.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-19 02:48:11",
     "staged_at": "2026-12-19 02:48:12",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-19 02:48:15",
+    "live_at": "2026-12-19 02:48:15",
     "files": {
         "app/lib/DocsRepo.php": {
             "sha": "b8c44bc69f2ae02bd1dc592af1777a1c476a74eda15f9ac3c85d1528b6786e52",
             "size": 24810,
-            "live_was": "7ed38aea3a8d54b46fadcf656d5bb388779387c8a4bfc9c6a0dcf065bdd3664f"
+            "live_was": "7ed38aea3a8d54b46fadcf656d5bb388779387c8a4bfc9c6a0dcf065bdd3664f",
+            "existed": true,
+            "old_sha": "7ed38aea3a8d54b46fadcf656d5bb388779387c8a4bfc9c6a0dcf065bdd3664f"
         },
         "app/lib/BatchRun.php": {
             "sha": "bbd4091caff675cb25349e07466be36f7c5d709cb163167bf76c6dff1149ca50",
             "size": 68582,
-            "live_was": "2eceefeabd754502859edac1fa736ce6c97dd92f8ba7e853e35e0daa21351135"
+            "live_was": "2eceefeabd754502859edac1fa736ce6c97dd92f8ba7e853e35e0daa21351135",
+            "existed": true,
+            "old_sha": "2eceefeabd754502859edac1fa736ce6c97dd92f8ba7e853e35e0daa21351135"
         },
         "app/lib/ReleaseJob.php": {
             "sha": "bf96401a8b2e29f9fc1f6b3fd23d33af8c5307ce447637bbbcfb59065a83b7d5",
             "size": 6852,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-19T02:48:14+00:00",
+        "where": "live",
+        "at": "2026-12-19T02:48:19+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,27 +51,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "3 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -91,6 +81,21 @@
             "at": "2026-12-19T02:48:14+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-19T02:48:15+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-19T02:48:15+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-19T02:48:18+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
