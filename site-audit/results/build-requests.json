@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T07:48:31.841Z",
+ "at": "2026-12-19T08:48:36.753Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2675,7 +2675,7 @@
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -6372,7 +6372,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6182. Opened b",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6182. Opened b",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6407,7 +6407,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6189. Opened by the",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6189. Opened by the",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
@@ -7104,7 +7104,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 14 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6186. Opened by the s",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 18, 11:17 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6186. Opened by the s",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053-2.zip",
@@ -7176,6 +7176,41 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
+   "late": false
+  },
+  {
+   "id": 1114,
+   "at_utc": "2026-12-11T13:13:01Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A cause named and fixed before it was verified",
+   "what": "Make this a check or rule: A cause named and fixed before it was verified",
+   "was": "task",
+   "why": "Corrected 5 times (on #628, #1014; made by CEO (session_01CXLi5ikaekh9wqHbiZfE3e) 3, CEO review 1, GaugeTasks::advance 1). Points to: R7 in the review and incident steps: a fix names the record that proves its cause. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (it",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): review-unverified-cause",
+   "owner": "system · System Architect",
+   "release": "1114-cause-proof.zip",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
+   "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "2026-12-17T22:00:13Z",
+   "brief_to": "build",
+   "fence": "backend",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Waiting on its verify",
    "late": false
   },
@@ -7912,7 +7947,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 11:12 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6190. Ope",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 18, 11:12 PM UTC · last started Dec 18, 11:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6190. Ope",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8200,7 +8235,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 19, 6:03 AM UTC · last started Dec 19, 5:03 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6205. Opened by the system; i",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 19, 6:03 AM UTC · last started Dec 19, 5:03 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6205. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8303,7 +8338,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:55 PM UTC · last started Dec 18, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6154. Opened by the s",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 18, 5:55 PM UTC · last started Dec 18, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6154. Opened by the s",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11278,7 +11313,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -11422,7 +11457,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -11801,7 +11836,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3424 overlapping job run(s), 9 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3368 overlapping job run(s), 9 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12073,7 +12108,7 @@
    "item": "Pre-flight: Bluehost is not ready",
    "what": "Pre-flight: Bluehost is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (457 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3424 overlapping job run(s), 9 ru… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (572 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3424 overlapping job run(s), 9 ru… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
    "source": "The system: a red pre-flight line (pf:svc:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12207,10 +12242,10 @@
   }
  ],
  "corrections": {
-  "audit_last_run": "2026-12-18 01:00:11",
+  "audit_last_run": "2026-12-19 01:00:49",
   "audit_days": [
-   "2026-12-18",
-   "2026-12-17"
+   "2026-12-19",
+   "2026-12-18"
   ],
   "repeat_opens_ticket": 2,
   "types": [
@@ -12239,8 +12274,8 @@
     "step": "verify",
     "role": "release-qa-lead",
     "total": 52,
-    "new_since_last_audit": 47,
-    "trend": "new",
+    "new_since_last_audit": 5,
+    "trend": "up",
     "by": {
      "Design reviewer / Build / support-live-read": 1,
      "Design reviewer / Build / support-live-read (r5f3)": 1,
@@ -12264,7 +12299,7 @@
     "step": "session",
     "role": "project-manager",
     "total": 12,
-    "new_since_last_audit": 4,
+    "new_since_last_audit": 5,
     "trend": "up",
     "by": {
      "builder session (release #476, #609)": 1,
@@ -12309,7 +12344,7 @@
     "step": "apply",
     "role": "release-qa-lead",
     "total": 10,
-    "new_since_last_audit": 2,
+    "new_since_last_audit": 1,
     "trend": "up",
     "by": {
      "apply call": 1,
@@ -12331,8 +12366,8 @@
     "step": "dispatch",
     "role": "project-manager",
     "total": 9,
-    "new_since_last_audit": 8,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "TaskCall": 9
     },
@@ -12350,8 +12385,8 @@
     "step": "review",
     "role": "project-manager",
     "total": 7,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 2,
+    "trend": "up",
     "by": {
      "Builder #2290 release 2 / senior CEO go": 1,
      "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 3,
@@ -12362,10 +12397,10 @@
     "logic": "R7 in the review and incident steps: a fix names the record that proves its cause",
     "ticket": {
      "id": 1114,
-     "state": "done",
+     "state": "planning",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1114"
     },
-    "reopened": 0
+    "reopened": 1
    },
    {
     "type": "mirror-unreadable",
@@ -12373,8 +12408,8 @@
     "step": "collect",
     "role": "release-qa-lead",
     "total": 6,
-    "new_since_last_audit": 1,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "apply call": 1,
      "collect call": 3,
@@ -12394,8 +12429,8 @@
     "step": "routing",
     "role": "project-manager",
     "total": 5,
-    "new_since_last_audit": 3,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "Builder (r3)": 1,
      "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
@@ -12592,7 +12627,7 @@
    }
   ],
   "untyped": {
-   "count": 190,
+   "count": 179,
    "last_day": [
     {
      "record": 39916,
@@ -12723,7 +12758,7 @@
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (10): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
-   "review-unverified-cause (7): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 done",
+   "review-unverified-cause (7): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 planning",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 done",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -12747,7 +12782,7 @@
    "agent": 20400,
    "escalation": 241,
    "substitution": 700,
-   "person": 3809,
+   "person": 3810,
    "governance": 239
   },
   "agent_share": 0.956,
@@ -12861,7 +12896,7 @@
     "agent": 68,
     "escalation": 0,
     "substitution": 20,
-    "person": 9,
+    "person": 10,
     "governance": 0
    }
   ],
@@ -12967,7 +13002,7 @@
     "agent": 16822,
     "escalation": 167,
     "substitution": 413,
-    "person": 1297,
+    "person": 1298,
     "governance": 113
    },
    {
@@ -14099,7 +14134,7 @@
     "agent": 57,
     "escalation": 0,
     "substitution": 6,
-    "person": 2,
+    "person": 3,
     "governance": 0
    },
    {
@@ -14301,12 +14336,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 177,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
   "confirmation": 100,
   "stuck": 44,
-  "done": 996
+  "done": 995
  }
 }
