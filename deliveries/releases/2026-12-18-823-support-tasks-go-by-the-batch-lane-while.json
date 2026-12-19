@@ -1,0 +1,39 @@
+{
+    "id": 823,
+    "title": "Support tasks go by the Batch lane while the Claude plan is out",
+    "why": "Jason, 2026-12-19: when the session plan is unavailable, the site's ticket runs use the site's Batch path on the API credit, with no key in GitHub. SupportRun::toSession checks UsageMeter::planOut (releases/plan-pool.json, now also written by support-task.yml when a call hits the plan's limit): while out, the task is one Batch job (BatchRun::submitSupportTask, the same lane checks and month cap) carrying the ticket's request and latest thread and asking DONE: <evidence> or CANNOT: <why>. Its answer (BatchRun::finish, site:stask-) is applied by SupportRun::onBatchAnswer: DONE marks the task done with its evidence, anything else blocks it until the plan is back; a failure to apply is a ticket event.",
+    "proposals": "",
+    "zip": "support-batch-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BatchRun.php": {
+            "sha": "2167ad9ea7f0961dc17d2aef1450a02d6b42652913100fcfdf53fd68be841171",
+            "size": 70315,
+            "live_was": "bbd4091caff675cb25349e07466be36f7c5d709cb163167bf76c6dff1149ca50"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "34d0cd0683f4f6d9acfde8b9d57a241baa49fac0f9693ea73989c1f6b2d64054",
+            "size": 27930,
+            "live_was": "76eae0226404a58bbd35c4ae1de8a3bdd28b9f5c952cd640ff6a5bad978dd260"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-19T04:31:35+00:00",
+            "by": 0,
+            "msg": "Uploaded support-batch-2263.zip: 2 files."
+        }
+    ]
+}
