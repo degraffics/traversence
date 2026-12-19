@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `support-batch-2263.zip` | 28aded9 Sync: 2026-12-19 03:51 UTC | pending |  | `app/lib/BatchRun.php`, `app/lib/SupportRun.php` | Support Batch lane for #2263, built on Sync: 2026-12-19 03:51 UTC Sent through git (releases/inbox). |
+| `time-escalation-2263.zip` | 60b75a5 Sync: 2026-12-19 11:42 UTC | pending |  | `app/lib/SupportQueue.php` | Time escalation for #2263, built on Sync: 2026-12-19 11:42 UTC Sent through git (releases/inbox). |
+| `support-batch-2263.zip` | 28aded9 Sync: 2026-12-19 03:51 UTC | live | Release #823 (byte-checked by the site, sync 7260af9) |  | Support Batch lane for #2263, built on Sync: 2026-12-19 03:51 UTC Sent through git (releases/inbox). |
 | `support-run-2263.zip` | 7757aed Sync: 2026-12-19 03:47 UTC | live | Release #822 (byte-checked by the site, sync 28aded9) |  | SupportRun fix for #2263, built on Sync: 2026-12-19 03:47 UTC Sent through git (releases/inbox). |
 | `rel-2263-2263-qp-2612190345.zip` | Batch release job rel-2263-qp | live | Release #821 (byte-checked by the site, sync 7757aed) |  | Sent by the site (ReleaseJob) through git (releases/inbox). |
 | `release-job-fix-2263.zip` | 619399a Sync: 2026-12-19 02:50 UTC | live | Release #820 (byte-checked by the site, sync f980fe7) |  | ReleaseJob fix for #2263, built on Sync: 2026-12-19 02:50 UTC Sent through git (releases/inbox). |
