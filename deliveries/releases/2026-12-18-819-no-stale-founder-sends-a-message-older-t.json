@@ -6,13 +6,13 @@
     "zip": "no-stale-sends-2290.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-19 03:34:35",
-    "staged_at": null,
+    "staged_at": "2026-12-19 03:34:37",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -23,7 +23,44 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-19T03:34:48+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                true,
+                "0 endpoint and admin files keep every guard"
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "1 file read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                true,
+                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-19T03:34:33+00:00",
@@ -39,6 +76,11 @@
             "at": "2026-12-19T03:34:35+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-19T03:34:48+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
         }
     ]
 }
