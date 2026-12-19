@@ -1,0 +1,44 @@
+{
+    "id": 818,
+    "title": "The site sends Batch release jobs itself",
+    "why": "Jason, 2026-12-19: Batch writes the release, the site ships it, sessions read only failures. A Batch answer to a release job (custom id rel-…, tools/batch/release_job.py) is checked like send.py's door (real paths, whole files not patches, scope, tests, evidence, its ticket) by the new ReleaseJob, then sent the way a session sends one: its test to tools/<area>-tests/, its delivery record to deliveries/, its zip to releases/inbox/ on main (DocsRepo::saveReleaseJob, bytes kept). The usual path then runs: fromGit onto staging, its named tests, publish, sync, byte check. A refusal is a ticket event (SupportIntake system source) and a result on the ticket; nothing stops the batch's settle.",
+    "proposals": "",
+    "zip": "release-job-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DocsRepo.php": {
+            "sha": "b8c44bc69f2ae02bd1dc592af1777a1c476a74eda15f9ac3c85d1528b6786e52",
+            "size": 24810,
+            "live_was": "7ed38aea3a8d54b46fadcf656d5bb388779387c8a4bfc9c6a0dcf065bdd3664f"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "bbd4091caff675cb25349e07466be36f7c5d709cb163167bf76c6dff1149ca50",
+            "size": 68582,
+            "live_was": "2eceefeabd754502859edac1fa736ce6c97dd92f8ba7e853e35e0daa21351135"
+        },
+        "app/lib/ReleaseJob.php": {
+            "sha": "bf96401a8b2e29f9fc1f6b3fd23d33af8c5307ce447637bbbcfb59065a83b7d5",
+            "size": 6852,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-19T02:48:10+00:00",
+            "by": 0,
+            "msg": "Uploaded release-job-2263.zip: 3 files."
+        }
+    ]
+}
