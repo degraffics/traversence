@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 50296217191 group 000 (#2185): done (#2185 done) \u00b7 b2185.zip; cost $0.16",
-    "role": "Project Manager"
-   },
-   "n": 20222,
-   "at": "2026-12-18T12:39:25Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50296217191)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50296217191 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50296217191",
     "role": ""
    },
@@ -4448,7 +4437,23 @@
    },
    "n": 20621,
    "at": "2026-12-19T13:06:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "new": {
+    "gauge": "area:support",
+    "what": "Rolling migration: the site moves the old Work queue into the Support queue 10 tickets at a time, the next 10 only when those are done",
+    "why": "Jason, 2026-12-19 ~13:15 UTC: 'prepare a migration tool for move 10 tickets from old queue over to new support queue at a time. once through 10 are moved and completed move the next. the site/tool should not need session support to do this job.' Today SupportIntake::runApproved (the clock's support_tick) takes only a fixed approved id list (app/data/support-intake-map.json first_batch), added by h",
+    "source": "",
+    "goal": "A live harm: 326 open tickets sit on the old queue that no agent works (agents work the Support queue only, move 20567)",
+    "goal_words": "A live harm: 326 open tickets sit on the old queue that no agent works (agents work the Support queue only, move 20567)",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "With the map's rolling batch on, the clock takes 10 open Work tickets in at Incoming; takes none more while any of them is open; takes the next 10 once all are Closed; a second run adds nothing; a test covers each"
+   },
+   "n": 20622,
+   "at": "2026-12-19T13:08:20Z"
   }
  ],
- "last_n": 20621
+ "last_n": 20622
 }
