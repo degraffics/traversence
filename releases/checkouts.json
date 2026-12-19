@@ -2,40 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/BatchRun.php",
-   "functions": [
-    "(top)",
-    "build",
-    "fromGit",
-    "laneOff",
-    "raw",
-    "submit",
-    "submitDraft",
-    "submitTask",
-    "tick"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "why": "#2263 \u00b7 #2263 batch ceiling sized to the task",
-   "since": "2026-12-18T21:45:38Z",
-   "expires": "2026-12-19T04:14:26Z",
-   "release": "batch-ceiling.zip",
-   "callers": {
-    "tick": [
-     "app/scripts/batch_tick.php"
-    ],
-    "submitDraft": [
-     "app/lib/TeamRunner.php"
-    ],
-    "submitTask": [
-     "app/lib/TaskCall.php"
-    ],
-    "submit": [
-     "app/lib/AuditClock.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/Database.php",
    "functions": [
     "loadEnv"
@@ -70,8 +36,8 @@
    "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
    "why": "release release-job-2263.zip",
    "since": "2026-12-19T02:47:15Z",
-   "expires": "2026-12-19T06:47:15Z",
-   "release": "release-job-2263.zip",
+   "expires": "2026-12-19T08:30:44Z",
+   "release": "support-batch-2263.zip",
    "callers": {}
   },
   {
@@ -116,12 +82,47 @@
    "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
    "why": "release support-run-2263.zip",
    "since": "2026-12-19T03:47:45Z",
-   "expires": "2026-12-19T07:47:45Z",
-   "release": "support-run-2263.zip",
+   "expires": "2026-12-19T08:30:44Z",
+   "release": "support-batch-2263.zip",
    "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/BatchRun.php",
+   "functions": [
+    "(top)",
+    "build",
+    "fromGit",
+    "laneOff",
+    "raw",
+    "submit",
+    "submitDraft",
+    "submitTask",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "why": "#2263 \u00b7 #2263 batch ceiling sized to the task",
+   "since": "2026-12-18T21:45:38Z",
+   "expires": "2026-12-19T04:14:26Z",
+   "release": "batch-ceiling.zip",
+   "callers": {
+    "tick": [
+     "app/scripts/batch_tick.php"
+    ],
+    "submitDraft": [
+     "app/lib/TeamRunner.php"
+    ],
+    "submitTask": [
+     "app/lib/TaskCall.php"
+    ],
+    "submit": [
+     "app/lib/AuditClock.php"
+    ]
+   },
+   "lapsed": "2026-12-19T04:30:44Z"
+  },
   {
    "path": "app/lib/BatchRun.php",
    "functions": [],
@@ -808,18 +809,6 @@
     "groups",
     "pay"
    ],
-   "kind": "change",
-   "session": "PM task call (90-261213013027)",
-   "why": "#90 \u00b7 #90: QR plan + Maps add-on buyable",
-   "since": "2026-12-13T01:43:40Z",
-   "expires": "2026-12-13T05:43:40Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-13T07:51:26Z"
-  },
-  {
-   "path": "website/shop/index.php",
-   "functions": [],
    "kind": "change",
    "session": "PM task call (90-261213013027)",
    "why": "#90 \u00b7 #90: QR plan + Maps add-on buyable",
