@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `batch-ceiling.zip` | 25f28f2 Sync: 2026-12-18 23:33 UTC | pending |  | `app/lib/BatchRun.php` | Batch ceiling sized to the task (#2263); built on Sync: 2026-12-18 23:33 UTC Sent through git (releases/inbox). |
+| `env-guard-2308.zip` | 07b8c0f Sync: 2026-12-19 00:18 UTC | pending |  | `app/lib/Database.php` | loadEnv guard for #2308, built on Sync: 2026-12-19 00:18 UTC Sent through git (releases/inbox). |
+| `batch-ceiling.zip` | 25f28f2 Sync: 2026-12-18 23:33 UTC | live | Release #816 (byte-checked by the site, sync 07b8c0f) |  | Batch ceiling sized to the task (#2263); built on Sync: 2026-12-18 23:33 UTC Sent through git (releases/inbox). |
 | `batch-old-queue-off.zip` | bbbcaf7 Sync: 2026-12-18 22:46 UTC | live | Release #815 (byte-checked by the site, sync 25f28f2) |  | Old Work-queue agent calls stopped from Batch (#2263); built on Sync: 2026-12-18 22:46 UTC Sent through git (releases/inbox). |
 | `batch-lane-held.zip` | c03203e Sync: 2026-12-18 21:52 UTC | live | Release #814 (byte-checked by the site, sync bbbcaf7) |  | Batch lane held only by its own causes (#2263); built on Sync: 2026-12-18 21:52 UTC Sent through git (releases/inbox). |
 | `batch-lane-trigger.zip` | 8cf4de8 Sync: 2026-12-18 21:44 UTC | live | Release #813 (byte-checked by the site, sync c03203e) |  | Batch lane trigger (#2263): sessions' requests on main sent by the site's lane; built on Sync: 2026-12-18 21:44 UTC Sent through git (releases/inbox). |
