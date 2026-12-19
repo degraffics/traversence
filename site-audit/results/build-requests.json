@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T18:48:32.519Z",
+ "at": "2026-12-19T19:48:44.951Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6324,7 +6324,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -6362,76 +6362,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Delayed",
-   "late": false
-  },
-  {
-   "id": 848,
-   "at_utc": "2026-12-10T09:30:16Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Find it and guide drafts (job) keeps flapping",
-   "what": "Alarm: Find it and guide drafts (job) keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6217. Opened by",
-   "source": "The system: an alarm (joblate:guide_finds_tick)",
-   "owner": "system · Project Manager",
-   "release": "alarms-841.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "joblate-one-call-test passes (a job the one scheduler call runs, with no cron line of its own, is judged by the scheduler's own cadence and raises no 'joblate:guide_finds_tick' alarm while it runs on time); /admin/config/scheduler shows 'Find it and guide drafts'; live: its alarm clears and is not raised again for a day, and the ticket closes by itself",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
-   ],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "In progress",
-   "late": false
-  },
-  {
-   "id": 857,
-   "at_utc": "2026-12-10T09:30:21Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Email sending setup keeps flapping",
-   "what": "Alarm: Email sending setup keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6223. Opened by the ",
-   "source": "The system: an alarm (joblate:ses_setup_tick)",
-   "owner": "system · System Architect",
-   "release": "ses-team-late-857-2.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Cause: joblate (ControlAlarms::tick) judges every job late at due+5min, but a routine job (ses_setup_tick) starts on a 15min cron with a 720s budget, so it slips, raises, then clears at next start. 1) ControlAlarms.php::tick: both lateness checks (candidate pass and cron-line pass) use Dispatcher::graceFor(job) instead of the fixed 300s when non-null (routine 900+720, fast 60+50 s; heavy/undispatched keep 300); cron-line wording unchanged; a job never starts earlier. 2) Dispatcher.php: new graceFor(job) (class cycle+budget, null for heavy/undispatched) and deferNote(pdo,job) beside now(); tick() records a budget-deferred job (last_result 'deferred', last_note 'deferred by the routine budget') without touching strikes; ControlAlarms adds that note to the joblate 'means' line. ses_setup_tick.php stays unchanged (still routine, calls AWS/cPanel). Draft question (OLD blocks ending mid-line): every OLD block must be whole lines copied verbatim from the live file, including the long 'means' raise line in ControlAlarms (quote full line, not a prefix). Test: apply session adds tools/ test asserting graceFor values, a routine job 20min past due not raised, one 40min past due raised, and the deferred note. Follow-up: none.",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -7094,52 +7024,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Delayed",
-   "late": false
-  },
-  {
-   "id": 1053,
-   "at_utc": "2026-12-11T02:30:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Payment reminders keeps flapping",
-   "what": "Alarm: Payment reminders keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6220. Opened by the sy",
-   "source": "The system: an alarm (joblate:pay_wait_tick)",
-   "owner": "system · Project Manager",
-   "release": "pay-got-1053-2.zip",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "/admin/config/scheduler shows 'Payment reminders'; pay-wait-tick-schedule-test passes; on live, Payment reminders (pay_wait_tick) runs on its 15-minute schedule (Scheduled tasks shows it not late) and the alarm at /admin/config/control#cb-alarm-3862 clears and is not raised again for a day (control_fix_tries, decisions/0171 §7 note 2026-12-09)",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1053-261211025007 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211024747-1280.png design/mockups/1053/1053-261211024747-390.png design/mockups/1053/1053-261211024747.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1053 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211024747-1280.png design/mockups/1053/1053-261211024747-390.png design/mockups/1053/1053-261211024747.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1053 review --role cognitive-load --verdict pass|changes"
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "In progress",
    "late": false
   },
   {
@@ -7937,39 +7821,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Waiting on its verify",
-   "late": false
-  },
-  {
-   "id": 1236,
-   "at_utc": "2026-12-12T19:40:11Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Takedowns and the guide audit keeps flapping",
-   "what": "Alarm: Takedowns and the guide audit keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 19, 10:40 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6224. Open",
-   "source": "The system: an alarm (joblate:takedowns_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "joblate-one-call-test passes (a job the one scheduler call runs, with no cron line of its own, is judged by the scheduler's own cadence and raises no 'joblate:takedowns_tick' alarm while it runs on time); /admin/config/scheduler shows 'Takedowns and the guide audit'; live: its alarm clears and is not raised again for a day, and the ticket closes by itself",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Delayed",
    "late": false
   },
   {
@@ -11614,7 +11465,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3828 overlapping job run(s), 11 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3823 overlapping job run(s), 12 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11886,7 +11737,7 @@
    "item": "Pre-flight: Bluehost is not ready",
    "what": "Pre-flight: Bluehost is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (174 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3754 overlapping job run(s), 11 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (351 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3783 overlapping job run(s), 11 r… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
    "source": "The system: a red pre-flight line (pf:svc:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12861,7 +12712,7 @@
    }
   ],
   "untyped": {
-   "count": 87,
+   "count": 85,
    "last_day": [
     {
      "record": 40282,
@@ -13013,7 +12864,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20688,
+   "agent": 20689,
    "escalation": 241,
    "substitution": 706,
    "person": 3827,
@@ -13127,7 +12978,7 @@
    },
    {
     "day": "2026-12-19",
-    "agent": 356,
+    "agent": 357,
     "escalation": 0,
     "substitution": 26,
     "person": 27,
@@ -13177,7 +13028,7 @@
    },
    {
     "role": "Chief Marketing Officer",
-    "agent": 14,
+    "agent": 15,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14356,7 +14207,7 @@
    {
     "day": "2026-12-19",
     "role": "Chief Marketing Officer",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14606,12 +14457,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 185,
+  "planning": 184,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
-  "confirmation": 100,
+  "confirmation": 97,
   "stuck": 44,
-  "done": 859
+  "done": 855
  }
 }
