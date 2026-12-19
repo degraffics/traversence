@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T12:41:34.685Z",
+ "at": "2026-12-19T13:06:55.900Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10915,7 +10915,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 19, 10:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11684,7 +11684,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3452 overlapping job run(s), 7 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3487 overlapping job run(s), 8 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12164,6 +12164,78 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2330 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2332,
+   "at_utc": "2026-12-19T13:05:46Z",
+   "gauge": "area:support",
+   "build": "",
+   "item": "Queue files on main can't be broken: support-task runs write moves only through support_move.py, and an unparseable releases/*.json is refused",
+   "what": "Queue files on main can't be broken: support-task runs write moves only through support_move.py, and an unparseable releases/*.json is refused",
+   "was": "task",
+   "why": "Verified 2026-12-19: commit 434f083 (12:23:51 UTC, support task 65's run) put git conflict markers into releases/support-moves.json; another run fixed it 6 s later (124e207). support-task.yml's concurrency group is per task, so parallel runs write the same file, and that run merged by hand instead of through support_move.py (which retries a lost push). Nothing stops invalid JSON landing in the que",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "A support-task run records moves only through support_move.py (its brief and allowed tools say so); a push to main whose releases/*.json does not parse is refused or reverted and opens a ticket event (a test with a conflict-marked file)",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2333,
+   "at_utc": "2026-12-19T13:06:20Z",
+   "gauge": "area:support",
+   "build": "",
+   "item": "Support queue: a progress wheel beside a ticket's status while its work is running",
+   "what": "Support queue: a progress wheel beside a ticket's status while its work is running",
+   "was": "task",
+   "why": "Jason, 2026-12-19 ~13:10 UTC (relayed by the previous CEO with his screenshot of the STATUS column: Resolving, Escalated, Evaluating, Diagnosing): 'this needs a progress wheel to indicate status activity.' A spinner shows beside the status only while a task on that ticket is actually Working (support_tasks.status, which the site already keeps), never as decoration; TvAsk.busy's look (R24). A page",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "On /admin/dashboard/support and the ticket page at 1280 and 390: a ticket with a Working task shows the spinner beside its status; one with none shows no spinner; it updates without a reload when a task starts or ends",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2333 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12711,10 +12783,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20567,
+   "agent": 20568,
    "escalation": 241,
-   "substitution": 702,
-   "person": 3817,
+   "substitution": 703,
+   "person": 3818,
    "governance": 239
   },
   "agent_share": 0.956,
@@ -12825,10 +12897,10 @@
    },
    {
     "day": "2026-12-19",
-    "agent": 235,
+    "agent": 236,
     "escalation": 0,
-    "substitution": 22,
-    "person": 17,
+    "substitution": 23,
+    "person": 18,
     "governance": 0
    }
   ],
@@ -12933,7 +13005,7 @@
     "role": "Project Manager",
     "agent": 16827,
     "escalation": 167,
-    "substitution": 414,
+    "substitution": 415,
     "person": 1303,
     "governance": 113
    },
@@ -12942,7 +13014,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 148,
-    "person": 503,
+    "person": 504,
     "governance": 53
    },
    {
@@ -13019,7 +13091,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 928,
+    "agent": 929,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14074,7 +14146,7 @@
     "role": "Project Manager",
     "agent": 62,
     "escalation": 0,
-    "substitution": 7,
+    "substitution": 8,
     "person": 8,
     "governance": 0
    },
@@ -14084,7 +14156,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 8,
+    "person": 9,
     "governance": 0
    },
    {
@@ -14108,7 +14180,7 @@
    {
     "day": "2026-12-19",
     "role": "the deciding PM (#2035)",
-    "agent": 22,
+    "agent": 23,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14116,6 +14188,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2330,
+    "at_utc": "2026-12-19T12:42:53Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2328,
     "at_utc": "2026-12-19T12:34:00Z",
@@ -14283,24 +14362,17 @@
     "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
     "step": "move:building",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-18T23:38:59Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 176,
+  "planning": 178,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 100,
   "stuck": 44,
-  "done": 870
+  "done": 869
  }
 }
