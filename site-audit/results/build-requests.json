@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T13:24:53.716Z",
+ "at": "2026-12-19T13:36:03.167Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -735,7 +735,7 @@
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
    "done_when": "A load batch the site answers 502, 503 or 504 is retried after a pause and resent, never failing the whole task: shown by workers/crawler/tests/test_load_retry.py on main, and Railway's crawler service (traversence) running a deploy of main that holds it",
    "session": "",
-   "returned": "Returned to the queue Dec 18, 13:33 UTC: PM task call (10-261218013255) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 10-261212190637 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
@@ -1957,7 +1957,7 @@
    "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
    "done_when": "paths.mjs holds a path for each 1A town (eat, stay, see, read its guide), the Shop, plan-buy and Marketplace-buy (sandbox only, never real money); they run on the live site and fail honestly until they pass.",
    "session": "",
-   "returned": "Returned to the queue Dec 18, 13:33 UTC: PM task call (89-261218013300) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 89-261217041052 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
@@ -6364,7 +6364,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6217. Opened by",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6217. Opened by",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -6399,7 +6399,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6223. Opened by the ",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6223. Opened by the ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "ses-team-late-857-2.zip",
@@ -7096,7 +7096,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6220. Opened by the sy",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 19, 10:45 AM UTC · last started Dec 19, 10:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6220. Opened by the sy",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "pay-got-1053-2.zip",
@@ -9824,7 +9824,7 @@
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -10915,7 +10915,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/identity: received 6, accounted for 1 (received 6, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11684,7 +11684,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3501 overlapping job run(s), 8 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 18, 20:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 3517 overlapping job run(s), 7 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12309,6 +12309,84 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2336,
+   "at_utc": "2026-12-19T13:35:25Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "Split from task #2301: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it.",
+   "what": "Split from task #2301: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it.",
+   "was": "task",
+   "why": "Trimmed from task #2301 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it.; Someone to have it (Take it) once it is queued.; The launch gate it serves, a live ha",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2301)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2336 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Waiting on approval",
+   "late": false
+  },
+  {
+   "id": 2337,
+   "at_utc": "2026-12-19T13:35:29Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "Split from task #2303: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found 0183 (The operating",
+   "what": "Split from task #2303: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found 0183 (The operating",
+   "was": "task",
+   "why": "Trimmed from task #2303 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found 0183 (The operating model: four code-check; Someone to have it (Take it) once it is queued.; The lau",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2303)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2337 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -12697,8 +12775,26 @@
    }
   ],
   "untyped": {
-   "count": 134,
+   "count": 133,
    "last_day": [
+    {
+     "record": 40170,
+     "ticket": 2106,
+     "kind": "incident",
+     "words": "0182: ticket #2106 · task #2106 · 2026-12-19 13:25 UTC · No activity for 20.9 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40168,
+     "ticket": 2083,
+     "kind": "incident",
+     "words": "0182: ticket #2083 · task #2083 · 2026-12-19 13:25 UTC · No activity for 20.9 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40166,
+     "ticket": 2079,
+     "kind": "incident",
+     "words": "0182: ticket #2079 · task #2079 · 2026-12-19 13:25 UTC · No activity for 20.9 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 40163,
      "ticket": 740,
@@ -12800,24 +12896,6 @@
      "ticket": 759,
      "kind": "incident",
      "words": "0182: ticket #759 · task #759 · 2026-12-19 10:33 UTC · No activity for 24.3 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 39942,
-     "ticket": 2301,
-     "kind": "incident",
-     "words": "0182: ticket #2301 · task #2301 · 2026-12-19 10:10 UTC · A fetched batch answer (Dec 19, 00:49 UTC) not applied: no fil…"
-    },
-    {
-     "record": 39930,
-     "ticket": 1114,
-     "kind": "incident",
-     "words": "0182: ticket #1114 · task #1114 · 2026-12-19 10:10 UTC · At Planning with its release 1114-cause-proof.zip already name…"
-    },
-    {
-     "record": 39916,
-     "ticket": 738,
-     "kind": "incident",
-     "words": "0182: ticket #738 · task #738 · 2026-12-19 07:40 UTC · No activity for 29.7 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12849,10 +12927,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20587,
+   "agent": 20591,
    "escalation": 241,
    "substitution": 704,
-   "person": 3822,
+   "person": 3823,
    "governance": 239
   },
   "agent_share": 0.956,
@@ -12963,10 +13041,10 @@
    },
    {
     "day": "2026-12-19",
-    "agent": 255,
+    "agent": 259,
     "escalation": 0,
     "substitution": 24,
-    "person": 22,
+    "person": 23,
     "governance": 0
    }
   ],
@@ -13069,7 +13147,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16845,
+    "agent": 16849,
     "escalation": 167,
     "substitution": 416,
     "person": 1305,
@@ -13080,7 +13158,7 @@
     "agent": 0,
     "escalation": 25,
     "substitution": 148,
-    "person": 506,
+    "person": 507,
     "governance": 53
    },
    {
@@ -14210,7 +14288,7 @@
    {
     "day": "2026-12-19",
     "role": "Project Manager",
-    "agent": 80,
+    "agent": 84,
     "escalation": 0,
     "substitution": 9,
     "person": 10,
@@ -14222,7 +14300,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 12,
-    "person": 11,
+    "person": 12,
     "governance": 0
    },
    {
@@ -14433,7 +14511,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 180,
+  "planning": 182,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
