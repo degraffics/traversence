@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T11:04:43.030Z",
+ "at": "2026-12-20T10:52:35.914Z",
  "open": [
   {
    "key": "job:staging_night_tick",
@@ -7,7 +7,7 @@
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass (job) failed",
    "reading": "Stopped: ran past its 1800 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (15 in a row); what it does waits until it runs well again.",
+   "means": "Its last run ended with a problem (16 in a row); what it does waits until it runs well again.",
    "since": "2026-12-02T09:15:02+00:00",
    "tripped": "2026-12-04T09:15:02+00:00",
    "stopped": ""
@@ -29,7 +29,7 @@
    "process": "job:queue_drain_tick",
    "title": "The Work queue's drain (job) failed",
    "reading": "Stopped: ran past its 45 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (11 in a row); what it does waits until it runs well again.",
+   "means": "Its last run ended with a problem (15 in a row); what it does waits until it runs well again.",
    "since": "2026-12-17T22:45:47+00:00",
    "tripped": "2026-12-17T23:45:47+00:00",
    "stopped": ""
@@ -40,54 +40,10 @@
    "process": "wk:w0-indexer",
    "title": "W0 Indexer has gone quiet",
    "reading": "last check-in Dec 17 22:41 UTC",
-   "means": "It hasn't checked in for 2178 minutes while it's switched on: no addresses are being logged.",
+   "means": "It hasn't checked in for 3608 minutes while it's switched on: no addresses are being logged.",
    "since": "2026-12-17T23:15:48+00:00",
    "tripped": "2026-12-18T00:30:47+00:00",
    "stopped": "W0 (its tasks wait with it)"
-  },
-  {
-   "key": "limit:bluehost",
-   "level": "trip",
-   "process": "svc:bluehost",
-   "title": "Bluehost: the account hit a resource limit",
-   "reading": "No outside call failed in the last hour; 2398 overlapping job run(s), 8 run(s) never finished.",
-   "means": "The site saw the signs of the host running out of threads or processes: outside calls that couldn't start, or jobs running over each other.",
-   "since": "2026-12-18T20:40:04+00:00",
-   "tripped": "2026-12-18T20:40:04+00:00",
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:bluehost",
-   "level": "trip",
-   "process": "svc:bluehost",
-   "title": "Bluehost: The site's email: Signed in to mail.traversence.com:465 and left without sending (314 ms).",
-   "reading": "The site's email: Signed in to mail.traversence.com:465 and left without sending (314 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 3440 overlapping job run(s), 8 run(s) never finished. From the site's",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-18T23:32:51+00:00",
-   "tripped": "2026-12-18T23:32:51+00:00",
-   "stopped": ""
-  },
-  {
-   "key": "pf:rw:beat",
-   "level": "trip",
-   "process": "wk:w0-indexer",
-   "title": "W0 Indexer is running on Railway and checking in (asleep while W0 is off): Last check-in 36 hours ago (version 1.1.1, batch 125, gap 30 s).",
-   "reading": "Last check-in 36 hours ago (version 1.1.1, batch 125, gap 30 s). Over 5 minutes: is the service running? The frontier: 109,840 addresses, 5,238 sites, 131.2 MB; 0 new today.",
-   "means": "A worker on Railway isn't ready: its work waits.",
-   "since": "2026-12-18T10:00:37+00:00",
-   "tripped": "2026-12-18T11:00:04+00:00",
-   "stopped": "W0 (its tasks wait with it)"
-  },
-  {
-   "key": "pf:nd:pages",
-   "level": "trip",
-   "process": "wf:W0",
-   "title": "Read pages (W0): No source works, so waits; nothing lost.",
-   "reading": "No source works, so waits; nothing lost. No backup yet (planned: the crawler image on the traversence Fly organization). 1. W0 Indexer on Railway: not ready.",
-   "means": "Nothing gives \"Read pages\", so waits; nothing lost.",
-   "since": "2026-12-18T10:00:41+00:00",
-   "tripped": "2026-12-18T11:00:04+00:00",
-   "stopped": ""
   },
   {
    "key": "pf:t:vectors",
@@ -101,6 +57,17 @@
    "stopped": ""
   },
   {
+   "key": "pf:rw:beat",
+   "level": "trip",
+   "process": "wk:w0-indexer",
+   "title": "W0 Indexer is running on Railway and checking in (asleep while W0 is off): Last check-in 3 days ago (version 1.1.1, batch 125, gap 30 s).",
+   "reading": "Last check-in 3 days ago (version 1.1.1, batch 125, gap 30 s). Over 5 minutes: is the service running? The frontier: 109,840 addresses, 5,238 sites, 131.2 MB; 0 new today.",
+   "means": "A worker on Railway isn't ready: its work waits.",
+   "since": "2026-12-18T10:00:37+00:00",
+   "tripped": "2026-12-18T11:00:04+00:00",
+   "stopped": "W0 (its tasks wait with it)"
+  },
+  {
    "key": "pf:site:sched",
    "level": "trip",
    "process": "site:sched",
@@ -109,6 +76,17 @@
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:21+00:00",
    "tripped": "2026-12-13T09:15:21+00:00",
+   "stopped": ""
+  },
+  {
+   "key": "pf:nd:pages",
+   "level": "trip",
+   "process": "wf:W0",
+   "title": "Read pages (W0): No source works, so waits; nothing lost.",
+   "reading": "No source works, so waits; nothing lost. No backup yet (planned: the crawler image on the traversence Fly organization). 1. W0 Indexer on Railway: not ready.",
+   "means": "Nothing gives \"Read pages\", so waits; nothing lost.",
+   "since": "2026-12-18T10:00:41+00:00",
+   "tripped": "2026-12-18T11:00:04+00:00",
    "stopped": ""
   },
   {
@@ -132,17 +110,6 @@
    "since": "2026-11-21T08:31:41+00:00",
    "tripped": "2026-11-21T09:35:01+00:00",
    "stopped": "W1 (its tasks wait with it)"
-  },
-  {
-   "key": "ep:crawl/places:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/places: received 1, accounted for 0",
-   "reading": "received 1, counted 0",
-   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-11-23T00:40:17+00:00",
-   "tripped": null,
-   "stopped": ""
   },
   {
    "key": "joblate:dispatch_fast",
@@ -170,9 +137,9 @@
    "key": "ops:cap:google",
    "level": "warning",
    "process": "svc:google",
-   "title": "Google Cloud at 52%: 527 of 1,000 checks",
-   "reading": "52%",
-   "means": "Google Places check: 527 of 1,000 checks (52%).",
+   "title": "Google Cloud at 55%: 556 of 1,000 checks",
+   "reading": "55%",
+   "means": "Google Places check: 556 of 1,000 checks (55%).",
    "since": "2026-12-18T11:46:14+00:00",
    "tripped": null,
    "stopped": ""
@@ -183,41 +150,8 @@
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass is slow",
    "reading": "1800 s (usual 4)",
-   "means": "Its last run took 1800 s against its usual 4 s (7 slow in a row): what follows it waits.",
+   "means": "Its last run took 1800 s against its usual 4 s (8 slow in a row): what follows it waits.",
    "since": "2026-12-13T09:40:08+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "scheduler_call_pace",
-   "level": "warning",
-   "process": "job:scheduler_call",
-   "title": "The one scheduler call had drifted from every minute",
-   "reading": "",
-   "means": "Its cron line was */19 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
-   "since": "2026-12-18T19:26:42+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "dispatch:queue_drain_tick",
-   "level": "warning",
-   "process": "job:queue_drain_tick",
-   "title": "The Work queue's drain set aside by the scheduler (12 overruns in a row)",
-   "reading": "overrun",
-   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
-   "since": "2026-12-17T23:00:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/refresh:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/refresh: received 2, accounted for 1",
-   "reading": "received 2, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-19T10:15:47+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -233,13 +167,68 @@
    "stopped": ""
   },
   {
-   "key": "pf:rt:wf:W0",
+   "key": "dispatch:queue_drain_tick",
    "level": "warning",
-   "process": "wf:W0",
-   "title": "The route of W0 Indexer: Not complete: W0 Indexer (its check-in line is red) isn't there.",
-   "reading": "Not complete: W0 Indexer (its check-in line is red) isn't there. Worker: W0 Indexer ✗. Endpoints: /api/crawl/index.php ✓. Tables it writes: crawl_frontier ✓, crawl_batches ✓, crawl_junk ✓. What passes along each hop is recorded in the board's Ledger (each",
-   "means": "Its check didn't pass; what depends on it waits.",
-   "since": "2026-12-18T10:00:55+00:00",
+   "process": "job:queue_drain_tick",
+   "title": "The Work queue's drain set aside by the scheduler (16 overruns in a row)",
+   "reading": "overrun",
+   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
+   "since": "2026-12-17T23:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "scheduler_call_pace",
+   "level": "warning",
+   "process": "job:scheduler_call",
+   "title": "The one scheduler call had drifted from every minute",
+   "reading": "",
+   "means": "Its cron line was */24 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
+   "since": "2026-12-18T19:26:42+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/places:count",
+   "level": "warning",
+   "process": "wf:W2",
+   "title": "/api/crawl/places: received 1, accounted for 0",
+   "reading": "received 1, counted 0",
+   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-11-23T00:40:17+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "dispatch:ladder_report",
+   "level": "warning",
+   "process": "job:ladder_report",
+   "title": "Weekly ladder report set aside by the scheduler (2 failures in a row)",
+   "reading": "crash",
+   "means": "The dispatcher tries it again in 10 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code 1.",
+   "since": "2026-12-20T10:13:01+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/refresh:count",
+   "level": "warning",
+   "process": "wf:W2",
+   "title": "/api/crawl/refresh: received 9, accounted for 3",
+   "reading": "received 9, counted 3",
+   "means": "Its numbers can't be trusted until this is fixed: 6 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-20T10:00:44+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "dispatch:staging_night_tick",
+   "level": "warning",
+   "process": "job:staging_night_tick",
+   "title": "Staging: the nightly full pass set aside by the scheduler (8 overruns in a row)",
+   "reading": "overrun",
+   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 1800 s limit, stopped by the dispatcher.",
+   "since": "2026-12-14T09:38:01+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -266,13 +255,13 @@
    "stopped": ""
   },
   {
-   "key": "dispatch:staging_night_tick",
+   "key": "pf:rt:wf:W0",
    "level": "warning",
-   "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass set aside by the scheduler (7 overruns in a row)",
-   "reading": "overrun",
-   "means": "The dispatcher tries it again in 320 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 1800 s limit, stopped by the dispatcher.",
-   "since": "2026-12-14T09:38:01+00:00",
+   "process": "wf:W0",
+   "title": "The route of W0 Indexer: Not complete: W0 Indexer (its check-in line is red) isn't there.",
+   "reading": "Not complete: W0 Indexer (its check-in line is red) isn't there. Worker: W0 Indexer ✗. Endpoints: /api/crawl/index.php ✓. Tables it writes: crawl_frontier ✓, crawl_batches ✓, crawl_junk ✓. What passes along each hop is recorded in the board's Ledger (each",
+   "means": "Its check didn't pass; what depends on it waits.",
+   "since": "2026-12-18T10:00:55+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -280,8 +269,8 @@
    "key": "pf:svc:supabase",
    "level": "warning",
    "process": "svc:supabase",
-   "title": "Supabase: Awake, 957 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 600.3 h (about 3 an hour, done in ",
-   "reading": "Awake, 957 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 600.3 h (about 3 an hour, done in about 197 days). Without our key it refuses (locked down).",
+   "title": "Supabase: Awake, 1029 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 624.3 h (about 3 an hour, done in",
+   "reading": "Awake, 1029 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 624.3 h (about 3 an hour, done in about 205 days). Without our key it refuses (locked down).",
    "means": "What needs this company waits; everything else runs.",
    "since": "2026-12-03T17:30:16+00:00",
    "tripped": null,
@@ -291,8 +280,8 @@
    "key": "pf:site:jobs",
    "level": "warning",
    "process": "site:jobs",
-   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The System Control Board's watch (1), The batches' look (7), The Work queue's drain (4), Staging: the nightly full pass (1), Pre-",
-   "reading": "Stopped in the last day: The System Control Board's watch (1), The batches' look (7), The Work queue's drain (4), Staging: the nightly full pass (1), Pre-flight (5).",
+   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The batches' look (1), The Work queue's drain (4), Pre-flight (3).",
+   "reading": "Stopped in the last day: The batches' look (1), The Work queue's drain (4), Pre-flight (3).",
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:22+00:00",
    "tripped": null,
@@ -302,21 +291,10 @@
    "key": "dispatch:staging_push_tick",
    "level": "warning",
    "process": "job:staging_push_tick",
-   "title": "Staging: live's changes pushed set aside by the scheduler (25 overruns in a row)",
+   "title": "Staging: live's changes pushed set aside by the scheduler (29 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T10:00:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/identity:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/identity: received 6, accounted for 1",
-   "reading": "received 6, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 5 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-19T04:35:41+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -344,20 +322,20 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 91.7%.",
-  "6 trips raised; 58 alarms open now.",
+  "The whole system, the last 24 hours: uptime 91.9%.",
+  "1 trip raised; 55 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
   "Nearest a cap: Claude (AI) at 100%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-19T11:00:03+00:00",
+   "at": "2026-12-20T10:50:04+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-19T04:34:32+00:00",
+   "at": "2026-12-19T21:01:41+00:00",
    "found": 0
   },
   {
