@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T01:14:58.491Z",
+ "at": "2026-12-20T01:48:39.052Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -464,6 +464,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-17T13:15:26Z"
+  },
+  {
+   "id": 2290,
+   "what": "Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T20:16:55Z"
   },
   {
    "id": 2300,
@@ -11400,11 +11408,11 @@
    "tier": 2,
    "build_brief": "Task #2290: Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\nWhy: Jason, 2026-12-18 ~20:00 UTC: 'I have not recieved a push, so what has gone live?' #2283 closed on email-only evidence (move 20514). Map handoffs/2283-push-map.json (PR #2759): the push channel exists; Notify::pushOn needs a live push_subs row, and with none Notify::send writes no push route and no reason. (source: Session (session_01CXLi5jFyjTWkF398hP2WKw), in Create new ticket, 2026-12-18 20:16 UTC · Create new ticket, draft #37)\nGoal: Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\nIn scope: In scope:\nFounder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Traversence team. What does the Founder get a push or email for?\", faq.md#i-m-on-the-traversence-team-what-does-the-founder-get-a-push).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Changing public addresses beyond what this names: its own ticket, with its review (0180 §4).\nDone when: A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
    "done_when": "A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
-   "session": "PM task call (2290-261218202435)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 20, 01:35 UTC: PM task call (2290-261218202435) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -11413,9 +11421,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Ready",
    "late": false
   },
   {
@@ -12706,8 +12714,86 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 65,
+   "count": 78,
    "last_day": [
+    {
+     "record": 40469,
+     "ticket": 2317,
+     "kind": "incident",
+     "words": "0182: ticket #2317 · task #2317 · 2026-12-20 01:40 UTC · No activity for 15.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40467,
+     "ticket": 2306,
+     "kind": "incident",
+     "words": "0182: ticket #2306 · task #2306 · 2026-12-20 01:40 UTC · No activity for 15.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40464,
+     "ticket": 2290,
+     "kind": "incident",
+     "words": "R6: PM task call (2290-261218202435) · task #2290 · 2026-12-20 01:35 UTC · claim held with no sign of work since Dec 19…"
+    },
+    {
+     "record": 40463,
+     "ticket": 2290,
+     "kind": "incident",
+     "words": "0182: ticket #2290 · task #2290 · 2026-12-20 01:35 UTC · No activity for 21.8 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 40460,
+     "ticket": 2230,
+     "kind": "incident",
+     "words": "0182: ticket #2230 · task #2230 · 2026-12-20 01:35 UTC · No activity for 14.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40458,
+     "ticket": 2228,
+     "kind": "incident",
+     "words": "0182: ticket #2228 · task #2228 · 2026-12-20 01:30 UTC · No activity for 15 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40456,
+     "ticket": 2192,
+     "kind": "incident",
+     "words": "0182: ticket #2192 · task #2192 · 2026-12-20 01:30 UTC · No activity for 14.9 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40454,
+     "ticket": 2190,
+     "kind": "incident",
+     "words": "0182: ticket #2190 · task #2190 · 2026-12-20 01:30 UTC · No activity for 27 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40444,
+     "ticket": 2123,
+     "kind": "incident",
+     "words": "0182: ticket #2123 · task #2123 · 2026-12-20 01:25 UTC · No activity for 32.9 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40439,
+     "ticket": 1208,
+     "kind": "incident",
+     "words": "0182: ticket #1208 · task #1208 · 2026-12-20 01:25 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 40436,
+     "ticket": 1206,
+     "kind": "incident",
+     "words": "0182: ticket #1206 · task #1206 · 2026-12-20 01:25 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 40425,
+     "ticket": 603,
+     "kind": "incident",
+     "words": "0182: ticket #603 · task #603 · 2026-12-20 01:20 UTC · At Confirmation with no release named and no \"Landed on main\" re…"
+    },
+    {
+     "record": 40421,
+     "ticket": 311,
+     "kind": "incident",
+     "words": "0182: ticket #311 · task #311 · 2026-12-20 01:20 UTC · No activity for 32.8 hours at Building (Priority 4: its stall ti…"
+    },
     {
      "record": 40408,
      "ticket": 2253,
@@ -12749,84 +12835,6 @@
      "ticket": 2162,
      "kind": "incident",
      "words": "0182: ticket #2162 · task #2162 · 2026-12-19 22:35 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 40319,
-     "ticket": 1136,
-     "kind": "incident",
-     "words": "R6: PM task call (1136-261219103345) · task #1136 · 2026-12-19 22:35 UTC · claim held with no sign of work since Dec 19…"
-    },
-    {
-     "record": 40318,
-     "ticket": 1136,
-     "kind": "incident",
-     "words": "0182: ticket #1136 · task #1136 · 2026-12-19 22:35 UTC · At Planning with its release pipeline-chain-1136-r5.zip alread…"
-    },
-    {
-     "record": 40314,
-     "ticket": 2301,
-     "kind": "incident",
-     "words": "0182: ticket #2301 · task #2301 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40312,
-     "ticket": 2298,
-     "kind": "incident",
-     "words": "0182: ticket #2298 · task #2298 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40310,
-     "ticket": 2297,
-     "kind": "incident",
-     "words": "0182: ticket #2297 · task #2297 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40308,
-     "ticket": 2293,
-     "kind": "incident",
-     "words": "0182: ticket #2293 · task #2293 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40306,
-     "ticket": 2269,
-     "kind": "incident",
-     "words": "0182: ticket #2269 · task #2269 · 2026-12-19 22:15 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40299,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-19 20:35 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 40282,
-     "ticket": 732,
-     "kind": "incident",
-     "words": "0182: ticket #732 · task #732 · 2026-12-19 17:15 UTC · No activity for 4.1 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 40280,
-     "ticket": 2032,
-     "kind": "incident",
-     "words": "0182: ticket #2032 · task #2032 · 2026-12-19 16:34 UTC · No activity for 43.3 hours at Confirmation (Priority 2: its st…"
-    },
-    {
-     "record": 40200,
-     "ticket": 2300,
-     "kind": "incident",
-     "words": "0182: ticket #2300 · task #2300 · 2026-12-19 15:45 UTC · No activity for 15.7 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 40189,
-     "ticket": 841,
-     "kind": "incident",
-     "words": "0182: ticket #841 · task #841 · 2026-12-19 14:50 UTC · At Planning with its release alarms-841.zip already named: it be…"
-    },
-    {
-     "record": 40186,
-     "ticket": 2283,
-     "kind": "incident",
-     "words": "0182: ticket #2283 · task #2283 · 2026-12-19 14:35 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -12858,7 +12866,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20760,
+   "agent": 20800,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -12972,7 +12980,7 @@
    },
    {
     "day": "2026-12-20",
-    "agent": 12,
+    "agent": 52,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13078,7 +13086,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16890,
+    "agent": 16930,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -14255,7 +14263,7 @@
    {
     "day": "2026-12-20",
     "role": "Project Manager",
-    "agent": 12,
+    "agent": 52,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14444,10 +14452,10 @@
   "needs": 0,
   "planning": 184,
   "briefs_being_completed": 10,
-  "building": 1,
+  "building": 0,
   "implementation": 0,
-  "confirmation": 97,
+  "confirmation": 98,
   "stuck": 44,
-  "done": 832
+  "done": 829
  }
 }
