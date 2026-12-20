@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T10:48:46.634Z",
+ "at": "2026-12-20T11:15:45.251Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -5305,7 +5305,7 @@
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "done_when": "A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.",
    "session": "",
-   "returned": "Returned to the queue Dec 19, 11:00 UTC: PM task call (722-261218225939) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -7960,7 +7960,7 @@
    "build_brief": "",
    "done_when": "",
    "session": "",
-   "returned": "Returned to the queue Dec 19, 11:05 UTC: PM task call (1258-261218230048) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12365,6 +12365,45 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2348,
+   "at_utc": "2026-12-20T11:15:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Weekly ladder report stays down",
+   "what": "Alarm: Weekly ladder report stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 20, 10:13 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Weekly ladder report set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6254. Opened by the system; it closes by ",
+   "source": "The system: an alarm (dispatch:ladder_report)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2348 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -12747,7 +12786,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 77,
+   "count": 75,
    "last_day": [
     {
      "record": 40558,
@@ -12899,7 +12938,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20846,
+   "agent": 20847,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13013,7 +13052,7 @@
    },
    {
     "day": "2026-12-20",
-    "agent": 98,
+    "agent": 99,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13151,7 +13190,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 25,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14314,7 +14353,7 @@
    {
     "day": "2026-12-20",
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14501,7 +14540,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 185,
+  "planning": 186,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
