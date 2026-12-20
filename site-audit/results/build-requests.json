@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T09:50:41.333Z",
+ "at": "2026-12-20T10:48:46.634Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6200,7 +6200,7 @@
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
    "session": "",
-   "returned": "Returned to the queue Dec 19, 10:33 UTC: PM task call (759-261218223101) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
     "Help request: task call 759-261217071615 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -8324,7 +8324,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (15 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (16 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10197,7 +10197,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10704,7 +10704,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (3,380 ms for 10 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,943 ms for 9 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-62",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12334,22 +12334,22 @@
    "late": false
   },
   {
-   "id": 2346,
-   "at_utc": "2026-12-20T09:50:04Z",
-   "gauge": "area:alarms",
+   "id": 2347,
+   "at_utc": "2026-12-20T10:13:01Z",
+   "gauge": "area:records",
    "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
+   "item": "Fix the scheduled job ladder_report: Weekly ladder report keeps failing",
+   "what": "Fix the scheduled job ladder_report: Weekly ladder report keeps failing",
    "was": "task",
-   "why": "It stays down: open since Dec 20, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 38 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
+   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: its process ended with code 1",
+   "source": "the scheduler (#608)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "done_when": "",
    "session": "",
    "returned": "",
    "help": [],
@@ -12358,17 +12358,11 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2346 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -12753,8 +12747,74 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 72,
+   "count": 77,
    "last_day": [
+    {
+     "record": 40558,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2026-12-20 10:45 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40557,
+     "ticket": 723,
+     "kind": "incident",
+     "words": "0182: ticket #723 · task #723 · 2026-12-20 10:45 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40553,
+     "ticket": 731,
+     "kind": "incident",
+     "words": "0182: ticket #731 · task #731 · 2026-12-20 10:45 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40551,
+     "ticket": 734,
+     "kind": "incident",
+     "words": "0182: ticket #734 · task #734 · 2026-12-20 10:45 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40549,
+     "ticket": 736,
+     "kind": "incident",
+     "words": "0182: ticket #736 · task #736 · 2026-12-20 10:45 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40546,
+     "ticket": 2077,
+     "kind": "incident",
+     "words": "0182: ticket #2077 · task #2077 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40544,
+     "ticket": 2070,
+     "kind": "incident",
+     "words": "0182: ticket #2070 · task #2070 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40542,
+     "ticket": 2059,
+     "kind": "incident",
+     "words": "0182: ticket #2059 · task #2059 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40540,
+     "ticket": 2040,
+     "kind": "incident",
+     "words": "0182: ticket #2040 · task #2040 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40538,
+     "ticket": 86,
+     "kind": "incident",
+     "words": "0182: ticket #86 · task #86 · 2026-12-20 10:37 UTC · No activity for 12 hours at Confirmation (Priority 3: its stall ti…"
+    },
+    {
+     "record": 40536,
+     "ticket": 138,
+     "kind": "incident",
+     "words": "0182: ticket #138 · task #138 · 2026-12-20 10:13 UTC · No activity for 11.6 hours at Confirmation (Priority 2: its stal…"
+    },
     {
      "record": 40509,
      "ticket": 1114,
@@ -12808,72 +12868,6 @@
      "ticket": 707,
      "kind": "incident",
      "words": "0182: ticket #707 · task #707 · 2026-12-20 04:35 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 40479,
-     "ticket": 1321,
-     "kind": "incident",
-     "words": "0182: ticket #1321 · task #1321 · 2026-12-20 04:35 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 40478,
-     "ticket": 2272,
-     "kind": "incident",
-     "words": "R6: PM task call (2272-261219043245) · task #2272 · 2026-12-20 04:25 UTC · claim held with no sign of work since Dec 19…"
-    },
-    {
-     "record": 40474,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-20 02:40 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 40473,
-     "ticket": 2308,
-     "kind": "incident",
-     "words": "R6: PM task call (2308-261219022523) · task #2308 · 2026-12-20 02:40 UTC · claim held with no sign of work since Dec 19…"
-    },
-    {
-     "record": 40471,
-     "ticket": 2283,
-     "kind": "incident",
-     "words": "R6: PM task call (2283-261219103336) · task #2283 · 2026-12-20 02:35 UTC · claim held with no sign of work since Dec 19…"
-    },
-    {
-     "record": 40469,
-     "ticket": 2317,
-     "kind": "incident",
-     "words": "0182: ticket #2317 · task #2317 · 2026-12-20 01:40 UTC · No activity for 15.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40467,
-     "ticket": 2306,
-     "kind": "incident",
-     "words": "0182: ticket #2306 · task #2306 · 2026-12-20 01:40 UTC · No activity for 15.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40464,
-     "ticket": 2290,
-     "kind": "incident",
-     "words": "R6: PM task call (2290-261218202435) · task #2290 · 2026-12-20 01:35 UTC · claim held with no sign of work since Dec 19…"
-    },
-    {
-     "record": 40463,
-     "ticket": 2290,
-     "kind": "incident",
-     "words": "0182: ticket #2290 · task #2290 · 2026-12-20 01:35 UTC · No activity for 21.8 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 40460,
-     "ticket": 2230,
-     "kind": "incident",
-     "words": "0182: ticket #2230 · task #2230 · 2026-12-20 01:35 UTC · No activity for 14.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40458,
-     "ticket": 2228,
-     "kind": "incident",
-     "words": "0182: ticket #2228 · task #2228 · 2026-12-20 01:30 UTC · No activity for 15 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12905,13 +12899,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20816,
+   "agent": 20846,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
    "governance": 239
   },
-  "agent_share": 0.956,
+  "agent_share": 0.957,
   "days": [
    {
     "day": "2026-12-07",
@@ -13019,7 +13013,7 @@
    },
    {
     "day": "2026-12-20",
-    "agent": 68,
+    "agent": 98,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13101,7 +13095,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1156,
+    "agent": 1177,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13125,7 +13119,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16946,
+    "agent": 16954,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -13157,7 +13151,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 24,
+    "agent": 25,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14301,8 +14295,26 @@
    },
    {
     "day": "2026-12-20",
+    "role": "Guard rails",
+    "agent": 21,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-20",
     "role": "Project Manager",
-    "agent": 68,
+    "agent": 76,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-20",
+    "role": "Ticket guard",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14495,6 +14507,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 44,
-  "done": 798
+  "done": 799
  }
 }
