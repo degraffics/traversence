@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T11:15:45.251Z",
+ "at": "2026-12-20T12:48:39.348Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8094,7 +8094,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 20, 12:03 AM UTC · last started Dec 19, 11:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6238. Opened by the system;",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 20, 12:03 PM UTC · last started Dec 20, 11:03 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6256. Opened by the system;",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11549,7 +11549,7 @@
    "build_brief": "Task #2300: A release's paused live check clears itself on a passing re-check (#784)\nWhy: Jason: 'Paused requiring a button is absurd … it should clear on recheck.' Releases.php (a) checks ~1413 / publish ~1696 set paused=1 on failure, and a passing re-check never clears it; (b) only the button re-runs a live check; (c) a timeout on an unchanged page (/, /faq.php) counted as a failure, against decisions/0184 §3 (couldn't check never blocks). (source: Session (session_01CXLi5iRtWcnwyUVJ9brSka), in Create new ticket, 2026-12-18 21:12 UTC · Create new ticket, draft #38)\nGoal: A release's paused live check clears itself on a passing re-check (#784)\nIn scope: In scope:\nA release's paused live check clears itself on a passing re-check (#784)\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): 0184 is replaced by 0184. The site can't tell which of these sets it: 0145 (The Site Audit and Phased Releases), decisions/0145-site-audit-and-phased-releases.md; \"I'm on the Traversence team. Does the release check test a ticket's \"Done when\" before a release goes live?\", faq.md#i-m-on-the-traversence-team-does-the-release-check-test-a-ti; \"I'm on the Traversence team. What does a ticket's check read before it says whether a live release did its job?\", faq.md#i-m-on-the-traversence-team-what-does-a-ticket-s-check-read-; \"I'm on the Traversence team. Can the whole release pipeline be paused?\",.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: Release #784 clears by itself on live, with evidence; a passing re-check sets paused=0; a couldn't-check re-runs on the next tick within limits; a timeout on an unchanged page never pauses; #2258's 'Jason presses re-check' step dropped.\nDecisions: 0085 Continue with Google; the crawler checks listings against Google, paced and capped; 0158 One way to publish: our site's releases and businesses' storefronts; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0165 Staging is the live site in safe mode; Publish merges it into live; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0184 The support queue: a ticket is the request; development is one kind of task",
    "done_when": "Release #784 clears by itself on live, with evidence; a passing re-check sets paused=0; a couldn't-check re-runs on the next tick within limits; a timeout on an unchanged page never pauses; #2258's 'Jason presses re-check' step dropped.",
    "session": "",
-   "returned": "Returned to the queue Dec 19, 11:55 UTC: PM task call (2300-261218212113) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": true,
@@ -12786,7 +12786,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 75,
+   "count": 73,
    "last_day": [
     {
      "record": 40558,
@@ -12938,7 +12938,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20847,
+   "agent": 20848,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13052,7 +13052,7 @@
    },
    {
     "day": "2026-12-20",
-    "agent": 99,
+    "agent": 100,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13134,7 +13134,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1177,
+    "agent": 1178,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14335,7 +14335,7 @@
    {
     "day": "2026-12-20",
     "role": "Guard rails",
-    "agent": 21,
+    "agent": 22,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
