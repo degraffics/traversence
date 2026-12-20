@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T09:20:40.736Z",
+ "at": "2026-12-20T09:50:41.333Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12334,22 +12334,22 @@
    "late": false
   },
   {
-   "id": 2345,
-   "at_utc": "2026-12-20T09:20:05Z",
-   "gauge": "area:preflight",
+   "id": 2346,
+   "at_utc": "2026-12-20T09:50:04Z",
+   "gauge": "area:alarms",
    "build": "",
-   "item": "Pre-flight: Library of Congress is not ready",
-   "what": "Pre-flight: Library of Congress is not ready",
+   "item": "Alarm: Pre-flight stays down",
+   "what": "Alarm: Pre-flight stays down",
    "was": "task",
-   "why": "The pre-flight line \"Library of Congress\" is not ready: No answer: Operation timed out after 15004 milliseconds with 0 bytes received Its line: https://traversence.com/admin/config/preflight#pf-svc-loc. Opened by the system; it closes by itself when the line passes.",
-   "source": "The system: a red pre-flight line (pf:svc:loc)",
+   "why": "It stays down: open since Dec 20, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 38 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "source": "The system: an alarm (job:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
    "session": "",
    "returned": "",
    "help": [],
@@ -12363,7 +12363,7 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2345 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2346 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -14495,6 +14495,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 44,
-  "done": 797
+  "done": 798
  }
 }
