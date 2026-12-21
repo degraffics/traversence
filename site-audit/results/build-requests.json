@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T11:48:42.096Z",
+ "at": "2026-12-21T12:48:35.312Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -424,14 +424,6 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:30:21Z",
    "at_utc": "2026-12-13T03:35:12Z"
-  },
-  {
-   "id": 1290,
-   "what": "Alarm: Daily report keeps flapping",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "at_utc": "2026-12-13T05:10:03Z"
   },
   {
    "id": 1292,
@@ -8087,41 +8079,6 @@
    "late": false
   },
   {
-   "id": 1290,
-   "at_utc": "2026-12-13T05:10:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Daily report keeps flapping",
-   "what": "Alarm: Daily report keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 20, 6:03 PM UTC · last started Dec 20, 5:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6264. Opened by the system; i",
-   "source": "The system: an alarm (joblate:daily_report)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "ControlAlarms.php: new private lateGrace(PDO,int) beside tick: max(300, period x control_late_grace_pct/100), default 25 if unset; used in both '+ 300' places of tick's job-lateness block (candidate pass, cron-line pass); joblate raised only when the same last start is late on two ticks (SearchIndex state control:late1:<job>), every late job still goes in $late so clearOthers behaves. Thresholds.php: add GATES key control_late_grace_pct after control_fix_tries (same row shape: label, number, 25, 0, 100, 1, '%', reason: the grace for a late job scales with its period). Answers the draft's question: the key is added in this same release. Test: apply session adds tools/control-board-tests/joblate_grace_test.php (hourly job 10 min late not raised; 20 min late raised on the second tick only; 5 min floor for short jobs; clears on next start). Follow-up: none.",
-   "done_when": "Scheduled tasks on live shows daily_report with its cron line present and its last start inside its cadence; joblate:daily_report on https://traversence.com/admin/config/control is clear; the alarm stays cleared for 24 h on live (Control board shows it not raised again that day and its alarm ticket closes by itself)",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on its release",
-   "late": false
-  },
-  {
    "id": 1292,
    "at_utc": "2026-12-13T09:15:21Z",
    "gauge": "area:preflight",
@@ -14615,12 +14572,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 187,
+  "planning": 186,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
   "confirmation": 98,
   "stuck": 44,
-  "done": 770
+  "done": 758
  }
 }
