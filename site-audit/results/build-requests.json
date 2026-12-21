@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T03:48:35.965Z",
+ "at": "2026-12-21T04:48:38.298Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8324,7 +8324,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (18 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (19 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10197,7 +10197,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10704,7 +10704,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 03:41 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (3,509 ms for 19 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-a",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (3,509 ms for 19 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11076,7 +11076,7 @@
    "build_brief": "",
    "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
    "session": "",
-   "returned": "Returned to the queue Dec 20, 04:25 UTC: PM task call (2272-261219043245) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -12786,8 +12786,62 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 26,
+   "count": 25,
    "last_day": [
+    {
+     "record": 40771,
+     "ticket": 738,
+     "kind": "incident",
+     "words": "0182: ticket #738 · task #738 · 2026-12-21 04:45 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40770,
+     "ticket": 751,
+     "kind": "incident",
+     "words": "0182: ticket #751 · task #751 · 2026-12-21 04:45 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40769,
+     "ticket": 707,
+     "kind": "incident",
+     "words": "0182: ticket #707 · task #707 · 2026-12-21 04:45 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40768,
+     "ticket": 1321,
+     "kind": "incident",
+     "words": "0182: ticket #1321 · task #1321 · 2026-12-21 04:45 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 40765,
+     "ticket": 2271,
+     "kind": "incident",
+     "words": "0182: ticket #2271 · task #2271 · 2026-12-21 04:40 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 40762,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2026-12-21 04:40 UTC · No activity for 6 hours at Building (Priority 2: its stall tim…"
+    },
+    {
+     "record": 40759,
+     "ticket": 2185,
+     "kind": "incident",
+     "words": "0182: ticket #2185 · task #2185 · 2026-12-21 04:40 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 40754,
+     "ticket": 2160,
+     "kind": "incident",
+     "words": "0182: ticket #2160 · task #2160 · 2026-12-21 04:40 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 40752,
+     "ticket": 2162,
+     "kind": "incident",
+     "words": "0182: ticket #2162 · task #2162 · 2026-12-21 04:40 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
+    },
     {
      "record": 40748,
      "ticket": 2033,
@@ -12853,60 +12907,6 @@
      "ticket": 2070,
      "kind": "incident",
      "words": "0182: ticket #2070 · task #2070 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 40542,
-     "ticket": 2059,
-     "kind": "incident",
-     "words": "0182: ticket #2059 · task #2059 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 40540,
-     "ticket": 2040,
-     "kind": "incident",
-     "words": "0182: ticket #2040 · task #2040 · 2026-12-20 10:37 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 40538,
-     "ticket": 86,
-     "kind": "incident",
-     "words": "0182: ticket #86 · task #86 · 2026-12-20 10:37 UTC · No activity for 12 hours at Confirmation (Priority 3: its stall ti…"
-    },
-    {
-     "record": 40536,
-     "ticket": 138,
-     "kind": "incident",
-     "words": "0182: ticket #138 · task #138 · 2026-12-20 10:13 UTC · No activity for 11.6 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 40509,
-     "ticket": 1114,
-     "kind": "incident",
-     "words": "0182: ticket #1114 · task #1114 · 2026-12-20 08:05 UTC · No activity for 21.9 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 40494,
-     "ticket": 2274,
-     "kind": "incident",
-     "words": "0182: ticket #2274 · task #2274 · 2026-12-20 04:36 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 40492,
-     "ticket": 2266,
-     "kind": "incident",
-     "words": "0182: ticket #2266 · task #2266 · 2026-12-20 04:36 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 40490,
-     "ticket": 2260,
-     "kind": "incident",
-     "words": "0182: ticket #2260 · task #2260 · 2026-12-20 04:36 UTC · No activity for 13.3 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 40488,
-     "ticket": 2185,
-     "kind": "incident",
-     "words": "0182: ticket #2185 · task #2185 · 2026-12-20 04:36 UTC · No activity for 5.3 hours at Planning (Priority 2: its stall t…"
     }
    ]
   },
@@ -12938,7 +12938,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20985,
+   "agent": 20998,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13052,7 +13052,7 @@
    },
    {
     "day": "2026-12-21",
-    "agent": 13,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13158,7 +13158,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16981,
+    "agent": 16994,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -14371,7 +14371,7 @@
    {
     "day": "2026-12-21",
     "role": "Project Manager",
-    "agent": 13,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
