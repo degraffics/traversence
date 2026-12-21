@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T14:02:42.303Z",
+ "at": "2026-12-21T15:30:39.176Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6372,7 +6372,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 951 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 648.0 h (about 3 an hour, done in about 213 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 993 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 654.2 h (about 3 an hour, done in about 215 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 14:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (1,480 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,646 ms for 6 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-62",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12363,15 +12363,15 @@
    "late": false
   },
   {
-   "id": 2349,
-   "at_utc": "2026-12-21T10:00:06Z",
+   "id": 2350,
+   "at_utc": "2026-12-21T15:30:05Z",
    "gauge": "area:alarms",
    "build": "",
-   "item": "Alarm: W2 Keeping listings current stays down",
-   "what": "Alarm: W2 Keeping listings current stays down",
+   "item": "Alarm: Did it arrive? keeps flapping",
+   "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 08:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/identity: received 5, accounted for 1 (received 5, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
-   "source": "The system: an alarm (ep:crawl/identity:count)",
+   "why": "It stays down: open since Dec 21, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6296. Opened by the s",
+   "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
@@ -12382,7 +12382,7 @@
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "release-qa-lead",
+   "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
@@ -12392,7 +12392,85 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2349 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2350 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2351,
+   "at_utc": "2026-12-21T15:30:09Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Lead scores keeps flapping",
+   "what": "Alarm: Lead scores keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 21, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6297. Opened by the syst",
+   "source": "The system: an alarm (joblate:sales_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2351 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2352,
+   "at_utc": "2026-12-21T15:30:13Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Work order reminders keeps flapping",
+   "what": "Alarm: Work order reminders keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 21, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6298. Opened by",
+   "source": "The system: an alarm (joblate:work_orders_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2352 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12782,8 +12860,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 23,
+   "count": 25,
    "last_day": [
+    {
+     "record": 40864,
+     "ticket": 757,
+     "kind": "incident",
+     "words": "0182: ticket #757 · task #757 · 2026-12-21 14:20 UTC · No activity for 4 hours at Building (Priority 2: its stall time …"
+    },
+    {
+     "record": 40863,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-21 14:20 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
     {
      "record": 40852,
      "ticket": 1014,
@@ -12891,18 +12981,6 @@
      "ticket": 2160,
      "kind": "incident",
      "words": "0182: ticket #2160 · task #2160 · 2026-12-21 04:40 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 40752,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "0182: ticket #2162 · task #2162 · 2026-12-21 04:40 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 40748,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-21 02:40 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -14572,12 +14650,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 186,
+  "planning": 188,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
   "confirmation": 98,
   "stuck": 44,
-  "done": 758
+  "done": 759
  }
 }
