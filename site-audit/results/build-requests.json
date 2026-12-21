@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T00:48:34.237Z",
+ "at": "2026-12-21T01:48:34.226Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10704,7 +10704,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 00:46 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (4,105 ms for 14 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-a",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (4,105 ms for 14 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11409,7 +11409,7 @@
    "build_brief": "Task #2290: Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\nWhy: Jason, 2026-12-18 ~20:00 UTC: 'I have not recieved a push, so what has gone live?' #2283 closed on email-only evidence (move 20514). Map handoffs/2283-push-map.json (PR #2759): the push channel exists; Notify::pushOn needs a live push_subs row, and with none Notify::send writes no push route and no reason. (source: Session (session_01CXLi5jFyjTWkF398hP2WKw), in Create new ticket, 2026-12-18 20:16 UTC · Create new ticket, draft #37)\nGoal: Founder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\nIn scope: In scope:\nFounder messages reach Jason's phone as a push, and the Sent log names the push route or why it was skipped\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Changing public addresses: the ADR manager checks it (the site found \"I'm on the Traversence team. What does the Founder get a push or email for?\", faq.md#i-m-on-the-traversence-team-what-does-the-founder-get-a-push).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Changing public addresses beyond what this names: its own ticket, with its review (0180 §4).\nDone when: A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
    "done_when": "A Founder message shows in the live Sent log with a push route to Jason's device; a send with no device shows 'push skipped: no device, turn it on at /user/dashboard.php' in the Sent log and FounderMail::report",
    "session": "",
-   "returned": "Returned to the queue Dec 20, 01:35 UTC: PM task call (2290-261218202435) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12786,7 +12786,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 41,
+   "count": 28,
    "last_day": [
     {
      "record": 40729,
