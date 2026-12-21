@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T21:21:48.964Z",
+ "at": "2026-12-21T22:05:43.212Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,520 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-63",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (5,395 ms for 9 records (usual 14 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-63",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12487,7 +12487,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (15,112 ms (usual 0.8 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6318. Opened by the syst",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (6,727 ms (usual 0.8 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6324. Opened by the syste",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12504,12 +12504,51 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2353 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2354,
+   "at_utc": "2026-12-21T22:05:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Listings pipeline (job) keeps flapping",
+   "what": "Alarm: Listings pipeline (job) keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 21, 22:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 21, 10:00 PM UTC · last started Dec 21, 9:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6327. Opened by t",
+   "source": "The system: an alarm (joblate:listings_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2354 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12899,8 +12938,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 26,
+   "count": 27,
    "last_day": [
+    {
+     "record": 40963,
+     "ticket": 1047,
+     "kind": "incident",
+     "words": "0182: ticket #1047 · task #1047 · 2026-12-21 21:59 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 40944,
      "ticket": 757,
@@ -13014,12 +13059,6 @@
      "ticket": 2271,
      "kind": "incident",
      "words": "0182: ticket #2271 · task #2271 · 2026-12-21 04:40 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 40762,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2026-12-21 04:40 UTC · No activity for 6 hours at Building (Priority 2: its stall tim…"
     }
    ]
   },
@@ -13051,7 +13090,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21139,
+   "agent": 21141,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13165,7 +13204,7 @@
    },
    {
     "day": "2026-12-21",
-    "agent": 167,
+    "agent": 169,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13247,7 +13286,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1235,
+    "agent": 1236,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13303,7 +13342,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 34,
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14484,7 +14523,7 @@
    {
     "day": "2026-12-21",
     "role": "Guard rails",
-    "agent": 57,
+    "agent": 58,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14502,7 +14541,7 @@
    {
     "day": "2026-12-21",
     "role": "Ticket guard",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14707,7 +14746,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 189,
+  "planning": 190,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
