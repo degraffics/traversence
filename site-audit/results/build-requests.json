@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T22:48:45.810Z",
+ "at": "2026-12-21T00:48:34.237Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8094,7 +8094,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 20, 6:03 PM UTC · last started Dec 20, 5:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6264. Opened by the system; i",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 20, 6:03 PM UTC · last started Dec 20, 5:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6264. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10704,7 +10704,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,186 ms for 4 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-62",
+   "why": "It stays down: open since Dec 21, 00:46 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (4,105 ms for 14 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-a",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12786,8 +12786,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 42,
+   "count": 41,
    "last_day": [
+    {
+     "record": 40729,
+     "ticket": 138,
+     "kind": "incident",
+     "words": "0182: ticket #138 · task #138 · 2026-12-21 00:05 UTC · No activity for 7.4 hours at Confirmation (Priority 2: its stall…"
+    },
     {
      "record": 40719,
      "ticket": 691,
@@ -12901,12 +12907,6 @@
      "ticket": 2182,
      "kind": "incident",
      "words": "0182: ticket #2182 · task #2182 · 2026-12-20 04:36 UTC · No activity for 12 hours at Building (Priority 1: its stall ti…"
-    },
-    {
-     "record": 40482,
-     "ticket": 738,
-     "kind": "incident",
-     "words": "0182: ticket #738 · task #738 · 2026-12-20 04:35 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
     }
    ]
   },
@@ -12928,7 +12928,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-12-07T00:00:00Z",
+   "from_utc": "2026-12-08T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -12938,7 +12938,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 20984,
+   "agent": 20985,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -12946,14 +12946,6 @@
   },
   "agent_share": 0.957,
   "days": [
-   {
-    "day": "2026-12-07",
-    "agent": 12,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-08",
     "agent": 14,
@@ -13057,6 +13049,14 @@
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-21",
+    "agent": 13,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "roles": [
@@ -13110,7 +13110,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 72,
+    "agent": 60,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13158,7 +13158,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16968,
+    "agent": 16981,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -13270,15 +13270,6 @@
    }
   ],
   "day_role": [
-   {
-    "day": "2026-12-07",
-    "role": "Chief Operating Officer",
-    "agent": 12,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-08",
     "role": "Chief Operating Officer",
@@ -14376,6 +14367,15 @@
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-21",
+    "role": "Project Manager",
+    "agent": 13,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "substitutions": [
@@ -14564,6 +14564,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 44,
-  "done": 791
+  "done": 777
  }
 }
