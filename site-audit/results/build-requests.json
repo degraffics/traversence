@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T20:47:38.735Z",
+ "at": "2026-12-21T21:21:48.964Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6372,7 +6372,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 993 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 654.2 h (about 3 an hour, done in about 215 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1042 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 660.3 h (about 3 an hour, done in about 217 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,142 ms for 4 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-63",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,520 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-63",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12478,6 +12478,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2353,
+   "at_utc": "2026-12-21T21:20:55Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: The crawler keeps flapping",
+   "what": "Alarm: The crawler keeps flapping",
+   "was": "task",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (15,112 ms (usual 0.8 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6318. Opened by the syst",
+   "source": "The system: an alarm (ep:crawl/service:slow)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2353 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -13012,7 +13051,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21125,
+   "agent": 21139,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13126,7 +13165,7 @@
    },
    {
     "day": "2026-12-21",
-    "agent": 153,
+    "agent": 167,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13208,7 +13247,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1223,
+    "agent": 1235,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13264,7 +13303,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 32,
+    "agent": 34,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14445,7 +14484,7 @@
    {
     "day": "2026-12-21",
     "role": "Guard rails",
-    "agent": 45,
+    "agent": 57,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14463,7 +14502,7 @@
    {
     "day": "2026-12-21",
     "role": "Ticket guard",
-    "agent": 6,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14668,7 +14707,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 188,
+  "planning": 189,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
