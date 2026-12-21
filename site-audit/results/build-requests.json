@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T15:31:58.839Z",
+ "at": "2026-12-21T16:48:40.051Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8281,7 +8281,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (20 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (21 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10154,7 +10154,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,646 ms for 6 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-62",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 4, counted 5). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12370,7 +12370,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6296. Opened by the s",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6296. Opened by the system;",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12409,7 +12409,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6297. Opened by the syst",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6297. Opened by the system; it",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12448,7 +12448,7 @@
    "item": "Alarm: Work order reminders keeps flapping",
    "what": "Alarm: Work order reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 21, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6298. Opened by",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Work order reminders is late (due Dec 21, 3:18 PM UTC · last started Dec 21, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6298. Opened by the s",
    "source": "The system: an alarm (joblate:work_orders_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13012,7 +13012,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21058,
+   "agent": 21125,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13126,7 +13126,7 @@
    },
    {
     "day": "2026-12-21",
-    "agent": 86,
+    "agent": 153,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13232,7 +13232,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 17003,
+    "agent": 17011,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -13304,7 +13304,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1150,
+    "agent": 1205,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13320,7 +13320,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 948,
+    "agent": 952,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14454,7 +14454,7 @@
    {
     "day": "2026-12-21",
     "role": "Project Manager",
-    "agent": 35,
+    "agent": 43,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14464,6 +14464,24 @@
     "day": "2026-12-21",
     "role": "Ticket guard",
     "agent": 6,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-21",
+    "role": "result vs time (#2067)",
+    "agent": 55,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-21",
+    "role": "the deciding PM (#2035)",
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
