@@ -1,17 +1,6 @@
 {
- "at": "2026-12-21T10:52:52.782Z",
+ "at": "2026-12-22T10:54:28.018Z",
  "open": [
-  {
-   "key": "job:staging_night_tick",
-   "level": "trip",
-   "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass (job) failed",
-   "reading": "Stopped: ran past its 1800 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (17 in a row); what it does waits until it runs well again.",
-   "since": "2026-12-02T09:15:02+00:00",
-   "tripped": "2026-12-04T09:15:02+00:00",
-   "stopped": ""
-  },
   {
    "key": "ops:cap:anthropic",
    "level": "trip",
@@ -24,12 +13,23 @@
    "stopped": "Its automatic calls (out of budget)"
   },
   {
+   "key": "job:staging_night_tick",
+   "level": "trip",
+   "process": "job:staging_night_tick",
+   "title": "Staging: the nightly full pass (job) failed",
+   "reading": "Stopped: ran past its 1800 s limit, stopped by the dispatcher",
+   "means": "Its last run ended with a problem (18 in a row); what it does waits until it runs well again.",
+   "since": "2026-12-02T09:15:02+00:00",
+   "tripped": "2026-12-04T09:15:02+00:00",
+   "stopped": ""
+  },
+  {
    "key": "job:queue_drain_tick",
    "level": "trip",
    "process": "job:queue_drain_tick",
    "title": "The Work queue's drain (job) failed",
    "reading": "Stopped: ran past its 45 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (19 in a row); what it does waits until it runs well again.",
+   "means": "Its last run ended with a problem (20 in a row); what it does waits until it runs well again.",
    "since": "2026-12-17T22:45:47+00:00",
    "tripped": "2026-12-17T23:45:47+00:00",
    "stopped": ""
@@ -40,10 +40,21 @@
    "process": "wk:w0-indexer",
    "title": "W0 Indexer has gone quiet",
    "reading": "last check-in Dec 17 22:41 UTC",
-   "means": "It hasn't checked in for 5048 minutes while it's switched on: no addresses are being logged.",
+   "means": "It hasn't checked in for 6488 minutes while it's switched on: no addresses are being logged.",
    "since": "2026-12-17T23:15:48+00:00",
    "tripped": "2026-12-18T00:30:47+00:00",
    "stopped": "W0 (its tasks wait with it)"
+  },
+  {
+   "key": "pf:t:vectors",
+   "level": "trip",
+   "process": "t:vectors",
+   "title": "The vector index: Supabase: Not ready. Google AI Studio (Gemini): Ready.",
+   "reading": "Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow).",
+   "means": "Its check didn't pass; what depends on it waits.",
+   "since": "2026-12-03T17:30:33+00:00",
+   "tripped": "2026-12-03T18:15:02+00:00",
+   "stopped": ""
   },
   {
    "key": "pf:rw:beat",
@@ -65,17 +76,6 @@
    "means": "Nothing gives \"Read pages\", so waits; nothing lost.",
    "since": "2026-12-18T10:00:41+00:00",
    "tripped": "2026-12-18T11:00:04+00:00",
-   "stopped": ""
-  },
-  {
-   "key": "pf:t:vectors",
-   "level": "trip",
-   "process": "t:vectors",
-   "title": "The vector index: Supabase: Not ready. Google AI Studio (Gemini): Ready.",
-   "reading": "Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow).",
-   "means": "Its check didn't pass; what depends on it waits.",
-   "since": "2026-12-03T17:30:33+00:00",
-   "tripped": "2026-12-03T18:15:02+00:00",
    "stopped": ""
   },
   {
@@ -112,6 +112,17 @@
    "stopped": "W1 (its tasks wait with it)"
   },
   {
+   "key": "ops:cap:google",
+   "level": "warning",
+   "process": "svc:google",
+   "title": "Google Cloud at 61%: 614 of 1,000 checks",
+   "reading": "61%",
+   "means": "Google Places check: 614 of 1,000 checks (61%).",
+   "since": "2026-12-18T11:46:14+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "joblate:dispatch_fast",
    "level": "warning",
    "process": "job:dispatch_fast",
@@ -134,23 +145,12 @@
    "stopped": ""
   },
   {
-   "key": "ops:cap:google",
-   "level": "warning",
-   "process": "svc:google",
-   "title": "Google Cloud at 58%: 585 of 1,000 checks",
-   "reading": "58%",
-   "means": "Google Places check: 585 of 1,000 checks (58%).",
-   "since": "2026-12-18T11:46:14+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "jobslow:staging_night_tick",
    "level": "warning",
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass is slow",
-   "reading": "1800 s (usual 4)",
-   "means": "Its last run took 1800 s against its usual 4 s (9 slow in a row): what follows it waits.",
+   "reading": "1800 s (usual 30)",
+   "means": "Its last run took 1800 s against its usual 30 s (10 slow in a row): what follows it waits.",
    "since": "2026-12-13T09:40:08+00:00",
    "tripped": null,
    "stopped": ""
@@ -159,10 +159,21 @@
    "key": "dispatch:queue_drain_tick",
    "level": "warning",
    "process": "job:queue_drain_tick",
-   "title": "The Work queue's drain set aside by the scheduler (20 overruns in a row)",
+   "title": "The Work queue's drain set aside by the scheduler (24 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-17T23:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "w3:offregion",
+   "level": "warning",
+   "process": "wf:W3",
+   "title": "77 sources are read regularly outside our region (ebi.ac.uk, va.gov, jcis.jp and more)",
+   "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
+   "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
+   "since": "2026-11-18T20:05:05+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -172,7 +183,7 @@
    "process": "job:scheduler_call",
    "title": "The one scheduler call had drifted from every minute",
    "reading": "",
-   "means": "Its cron line was */21 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
+   "means": "Its cron line was */22 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
    "since": "2026-12-18T19:26:42+00:00",
    "tripped": null,
    "stopped": ""
@@ -189,35 +200,13 @@
    "stopped": ""
   },
   {
-   "key": "w3:offregion",
-   "level": "warning",
-   "process": "wf:W3",
-   "title": "77 sources are read regularly outside our region (ebi.ac.uk, va.gov, jcis.jp and more)",
-   "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
-   "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
-   "since": "2026-11-18T20:05:05+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "dispatch:staging_night_tick",
    "level": "warning",
    "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass set aside by the scheduler (9 overruns in a row)",
+   "title": "Staging: the nightly full pass set aside by the scheduler (10 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 1800 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T09:38:01+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/refresh:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/refresh counted more than it received",
-   "reading": "received 1, counted 2",
-   "means": "Its record of what it stored, updated, sent to Review or refused doesn't add up, so its numbers on the board can't be trusted.",
-   "since": "2026-12-21T09:20:25+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -258,8 +247,8 @@
    "key": "pf:svc:supabase",
    "level": "warning",
    "process": "svc:supabase",
-   "title": "Supabase: Awake, 951 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 648.0 h (about 3 an hour, done in ",
-   "reading": "Awake, 951 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 648.0 h (about 3 an hour, done in about 213 days). Without our key it refuses (locked down).",
+   "title": "Supabase: Awake, 998 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 672.3 h (about 3 an hour, done in ",
+   "reading": "Awake, 998 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 672.3 h (about 3 an hour, done in about 220 days). Without our key it refuses (locked down).",
    "means": "What needs this company waits; everything else runs.",
    "since": "2026-12-03T17:30:16+00:00",
    "tripped": null,
@@ -269,8 +258,8 @@
    "key": "pf:site:jobs",
    "level": "warning",
    "process": "site:jobs",
-   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The Work queue's drain (4), The Team's runner (1), Staging: the nightly full pass (1), Pre-flight (3).",
-   "reading": "Stopped in the last day: The Work queue's drain (4), The Team's runner (1), Staging: the nightly full pass (1), Pre-flight (3).",
+   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The Work queue's drain (4), The Team's runner (5), Pre-flight (1).",
+   "reading": "Stopped in the last day: The Work queue's drain (4), The Team's runner (5), Pre-flight (1).",
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:22+00:00",
    "tripped": null,
@@ -280,10 +269,10 @@
    "key": "ep:crawl/identity:count",
    "level": "warning",
    "process": "wf:W2",
-   "title": "/api/crawl/identity: received 5, accounted for 1",
-   "reading": "received 5, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 4 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-21T08:55:46+00:00",
+   "title": "/api/crawl/identity: received 9, accounted for 1",
+   "reading": "received 9, counted 1",
+   "means": "Its numbers can't be trusted until this is fixed: 8 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-22T08:40:37+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -291,7 +280,7 @@
    "key": "dispatch:staging_push_tick",
    "level": "warning",
    "process": "job:staging_push_tick",
-   "title": "Staging: live's changes pushed set aside by the scheduler (33 overruns in a row)",
+   "title": "Staging: live's changes pushed set aside by the scheduler (37 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T10:00:02+00:00",
@@ -333,20 +322,20 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 92.4%.",
-  "0 trips raised; 56 alarms open now.",
+  "The whole system, the last 24 hours: uptime 92.3%.",
+  "1 trip raised; 55 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
   "Nearest a cap: Claude (AI) at 100%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-21T10:50:03+00:00",
+   "at": "2026-12-22T10:50:03+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-20T21:17:48+00:00",
+   "at": "2026-12-22T00:15:08+00:00",
    "found": 0
   },
   {
