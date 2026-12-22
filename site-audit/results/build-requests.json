@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T15:32:22.086Z",
+ "at": "2026-12-22T16:48:27.894Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10154,7 +10154,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (2,302 ms for 8 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-63",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (2,956 ms for 10 records (usual 16 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11032,8 +11032,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
-   "session": "PM task call (2272-261222044545)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 22, 16:47 UTC: PM task call (2272-261222044545) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -11051,7 +11051,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "Queued",
    "late": false
   },
   {
@@ -12478,84 +12478,6 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2358,
-   "at_utc": "2026-12-22T15:30:05Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Lead scores keeps flapping",
-   "what": "Alarm: Lead scores keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 22, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 22, 3:18 PM UTC · last started Dec 22, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6355. Opened by the syst",
-   "source": "The system: an alarm (joblate:sales_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2358 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2359,
-   "at_utc": "2026-12-22T15:30:09Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Work order reminders keeps flapping",
-   "what": "Alarm: Work order reminders keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 22, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 22, 3:18 PM UTC · last started Dec 22, 2:18 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6356. Opened by",
-   "source": "The system: an alarm (joblate:work_orders_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2359 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -12938,8 +12860,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 20,
+   "count": 22,
    "last_day": [
+    {
+     "record": 41111,
+     "ticket": 2272,
+     "kind": "incident",
+     "words": "R6: PM task call (2272-261222044545) · task #2272 · 2026-12-22 16:47 UTC · claim held with no sign of work since Dec 22…"
+    },
+    {
+     "record": 41110,
+     "ticket": 2272,
+     "kind": "incident",
+     "words": "0182: ticket #2272 · task #2272 · 2026-12-22 16:47 UTC · No activity for 6.6 hours at Planning (Priority 2: its stall t…"
+    },
     {
      "record": 41088,
      "ticket": 2283,
@@ -13047,18 +12981,6 @@
      "ticket": 1047,
      "kind": "incident",
      "words": "0182: ticket #1047 · task #1047 · 2026-12-21 21:59 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 40944,
-     "ticket": 757,
-     "kind": "incident",
-     "words": "0182: ticket #757 · task #757 · 2026-12-21 20:45 UTC · No activity for 4 hours at Building (Priority 2: its stall time …"
-    },
-    {
-     "record": 40943,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-21 20:45 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -13090,7 +13012,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21214,
+   "agent": 21263,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13204,7 +13126,7 @@
    },
    {
     "day": "2026-12-22",
-    "agent": 46,
+    "agent": 95,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13310,7 +13232,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 17046,
+    "agent": 17049,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -13382,7 +13304,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1240,
+    "agent": 1282,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13398,7 +13320,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 956,
+    "agent": 960,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14568,7 +14490,7 @@
    {
     "day": "2026-12-22",
     "role": "Project Manager",
-    "agent": 33,
+    "agent": 36,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14578,6 +14500,24 @@
     "day": "2026-12-22",
     "role": "Ticket guard",
     "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-22",
+    "role": "result vs time (#2067)",
+    "agent": 42,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-22",
+    "role": "the deciding PM (#2035)",
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14764,12 +14704,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 188,
+  "planning": 186,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 757
+  "done": 759
  }
 }
