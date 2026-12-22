@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T20:47:44.287Z",
+ "at": "2026-12-22T22:02:43.403Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6372,7 +6372,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1011 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 678.5 h (about 2 an hour, done in about 223 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 979 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 684.6 h (about 2 an hour, done in about 225 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10154,7 +10154,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (6,584 ms for 25 records (usual 19 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (6,584 ms for 25 records (usual 19 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12361,45 +12361,6 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2353,
-   "at_utc": "2026-12-21T21:20:55Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: The crawler keeps flapping",
-   "what": "Alarm: The crawler keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (3,016 ms (usual 0.8 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6330. Opened by the syste",
-   "source": "The system: an alarm (ep:crawl/service:slow)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2353 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -12785,6 +12746,12 @@
    "count": 20,
    "last_day": [
     {
+     "record": 41166,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-22 20:50 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
      "record": 41111,
      "ticket": 2272,
      "kind": "incident",
@@ -12897,12 +12864,6 @@
      "ticket": 2033,
      "kind": "incident",
      "words": "0182: ticket #2033 · task #2033 · 2026-12-22 02:45 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 40963,
-     "ticket": 1047,
-     "kind": "incident",
-     "words": "0182: ticket #1047 · task #1047 · 2026-12-21 21:59 UTC · At Confirmation with no release named and no \"Landed on main\" …"
     }
    ]
   },
@@ -12934,7 +12895,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21263,
+   "agent": 21264,
    "escalation": 241,
    "substitution": 706,
    "person": 3833,
@@ -13048,7 +13009,7 @@
    },
    {
     "day": "2026-12-22",
-    "agent": 95,
+    "agent": 96,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13154,7 +13115,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 17049,
+    "agent": 17050,
     "escalation": 167,
     "substitution": 417,
     "person": 1310,
@@ -14412,7 +14373,7 @@
    {
     "day": "2026-12-22",
     "role": "Project Manager",
-    "agent": 36,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14626,12 +14587,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 184,
+  "planning": 183,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 761
+  "done": 762
  }
 }
