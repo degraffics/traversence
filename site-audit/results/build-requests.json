@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T08:48:54.863Z",
+ "at": "2026-12-23T09:00:47.998Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (5,231 ms for 20 records (usual 16 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12393,6 +12393,45 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2361 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2362,
+   "at_utc": "2026-12-23T09:00:06Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: support queue stays down",
+   "what": "Alarm: support queue stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 23, 07:58 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: A support task is stuck (TRV-20261219-00005). What to do: Open the ticket and decide the task: run it again, change it or replace it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6377. Opened by the system; it closes by itself when the alarm cle",
+   "source": "The system: an alarm (support:task:110)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2362 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -14617,7 +14656,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 184,
+  "planning": 185,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
