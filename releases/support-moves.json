@@ -1894,6 +1894,44 @@
    "event": "task_done",
    "evidence": "Prior Ruling Check (Tier IV, CTO; decisions/0180 \u00a73): YES, kept in Tier 4. Ticket 16 (Work #2332): moves only through support_move.py, and an unparseable releases/*.json refused. (1) support_move.py only: already set, enforces decisions/0184 Package row (line 86) and FAILURE-IS-A-TICKET (line 125); same ruling as support-moves n143/n170. (2) Refusing unparseable releases/*.json: a new check on an existing door, not new policy; repairs/enforces 0184's Package door and R5 (live harm: commit 434f083 stopped the queue). git grep: zipcheck.py/send.py parse only release.json inside zips, rules_check.py only its map file, so no such check exists yet. Build: add the parse check to zipcheck.py or a CI step, with a test. No ADR amendment, no outside service, no money, no --drops, none of 0180 \u00a74's seven territories, reversible via git. Who may authorise: the Tier 4 executive alone (CTO for this code, step tier4-eng), recorded as 'CTO Tier 4 review: pass'; Tier 5 only if the check failed, which it does not. Daily summary: 'Kept in Tier 4 by the Prior Ruling Check: 0180 \u00a73; 0184 Package row, FAILURE-IS-A-TICKET'. Not read: live ticket thread (on the site).",
    "session": "st-171-261223152924"
+  },
+  {
+   "n": 233,
+   "task": 177,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Proof corrections for TRV-20261218-00002 (Jason's approved plan, move 20636): Done-when reset to the approved design, tier back to I, item-9 ruling recorded, this never-run task withdrawn. Verify follows by code.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Approved design (design/direct-upload-r3.html, handoffs/direct-upload-r3-plan.md), items 1-8 and 10:\n1. /admin/config/directupload?ticket=<qualifying> \u00b7 Founder \u00b7 1280, 390 \u00b7 #du-ticket shows the ticket number as text (no input) and #du-pre lists 5 items, each ok or a named missing \u00b7 tests page.php, page.mjs.\n2. Same, ticket at Planning or with no Done-when \u00b7 #du-pre names the missing item with its way forward; both send buttons disabled with that title.\n3. Same, a file held by another ticket \u00b7 #du-claims row shows tag bad, the holder's ticket and who; both buttons disabled; no claim written.\n4. Same, all files held by this ticket \u00b7 package button enabled; one click after TvAsk.gate applies; a deliveries/direct-*.json delivery exists; ticket record written; linked ticket opened with the reason.\n5. Manual: one loose file and one zip each apply; a zip with a migration, bootstrap-super-admin.php or a path outside the three roots is refused \u00b7 gate.php.\n6. /admin/config/directupload with no ticket \u00b7 Founder \u00b7 lists qualifying tickets with Open links.\n7. Non-Founder (Test Executive) \u00b7 1280, 390 \u00b7 every control disabled, title 'Only Jason (the Founder), signed in on the Founder's own staff login'; scrollWidth <= 390; .ak-card margins 3px.\n8. Every [data-tv-status] text begins 'Next:' and never contains 'Success'; no alert(, confirm(, prompt( in the source.\n10. Live: no upload made by the verifier; Test Executive read after Live (check 7).\n(Item 9, 'Undo returns the claims', dropped: Jason 2026-12-23.)",
+     "cite": "Jason, 2026-12-18 ~15:40 UTC: 'Approve both' (design/direct-upload-r3.html, handoffs/direct-upload-r3-plan.md); item 9 dropped by Jason 2026-12-23 (Work #2261 move 20635)",
+     "reason": "The imported Done-when described the superseded design (page opens a ticket and reserves files); release #788 shipped the approved design."
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "Jason's ruling #2328: time raises priority, never tier; intake tier was I (handoffs/2263-intake-map.md row 2261)",
+     "reason": "The clock raised it to V on time alone."
+    },
+    {
+     "type": "ruling",
+     "text": "drop item 9",
+     "by": "Jason (Founder)",
+     "said_at": "2026-12-23",
+     "cite": "Work #2261 move 20635",
+     "reason": "Done-when item 9 (Undo returns the claims) is dropped: the approved design reads claims only; claims lapse by themselves."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 177,
+     "reason": "Its call st-177 never ran: session runs were disabled at 15:33 UTC and #831 paused all task activity at 15:40 UTC; the Done-when it was to resolve is now corrected."
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
