@@ -1603,6 +1603,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE, do not rerun or change #134/#82 (same ruling as n171, #134, #118). #82's answer was a CANNOT with no FILE/RELEASE blocks, so a rerun repeats it; its files don't cover ticket 9's plan (handoffs/2067-r6i-plan-ticket9.md). Replacement: one build task scoped from that plan, after ticket 11's TaskCall release. Nothing built; no Tier 5.",
    "session": "st-154-261223124005"
+  },
+  {
+   "n": 197,
+   "task": 158,
+   "ticket": 18,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE, do not run tasks 100/111 again. Checked releases/support-moves.json: tasks 90, 100, 111 each recorded cannot (ticket 18) for one cause: the ticket's thread lives on the site's support queue, not in this repo. Already ruled by tasks 126 and 139 (replace, ticket 18; commits 407371d17, 6c4d77225) and task 133 (replace task 78). Answer is the standing ruling under R20 / decisions/0184 (no Tier 5 question, nothing to Jason): ticket 18 goes on in its stage; a Project Manager task reads the thread by live read into a handoffs/ file if more is needed. Sessions cannot read the live thread: machinery fault to the session manager. Not checked: the live thread, not in repo.",
+   "session": "st-158-261223124007"
   }
  ]
 }
