@@ -50,7 +50,10 @@ then highest tier first.
 ### 2. Statuses
 
 Only code changes a status, on the event, and each change writes a line to the thread (time, agent, reason). A ticket past its
-time allowed escalates one tier (0183 §7).
+time allowed is shown late and handled within its tier; **time alone never changes a tier** and never makes a ticket Tier V
+(Jason, 2026-12-19, Work #2328; CEO ruling on TRV-20261219-00001, task #97, 2026-12-23). The tier badge always matches the ticket's real
+condition; every tier change names who set it and why. *[Replaces "a ticket past its time allowed escalates one tier (0183 §7)"; 0183 §7's
+time trigger is amended to match; text kept in git.]*
 
 | Status | Leaves when (goes to) | Time allowed C / U / D / R |
 |---|---|---|
