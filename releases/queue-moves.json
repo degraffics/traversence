@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (pm-run 50297317745, group 000)",
-   "id": 1236,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50297317745: failed \u00b7 no claim for #1236: it cites no commit, file:line on the live mirror, passing test or live-read row \u00b7 #1236 already done: the live mirror's `ControlAlarms.php` (late check near line 1290) already judges any job the one call runs through `Dispatcher::graceFor` and never calls it \"missing\". Releases 761 and 763 landed this. I ran `tools/scheduler-tests/joblate-one-call-test.php` against `traverse-3wa\u2026 \u00b7 cost $0.19 (the builder's call, for the group #1236). https://github.com/degraffics/traversence/actions/runs/50297317745",
-    "role": "Builder"
-   },
-   "n": 20229,
-   "at": "2026-12-18T12:45:07Z"
-  },
-  {
    "session": "Project Manager (pm-run 50297317745)",
    "id": 2035,
    "record": {
@@ -4456,7 +4445,18 @@
    },
    "n": 20628,
    "at": "2026-12-19T13:58:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "Jason 2026-12-23 'check where we are': nothing had moved since 19 Dec ~13:00 UTC. Cause: tasks 43-47 and 64 were sent to sessions on 19 Dec, their runs recorded no result, they stayed Working, and nothing retried them (reclaim covered only Diagnosing tasks); with no Open task the sweep sent nothing, so the Batch lane never ran either. Release #829 (lost-calls-2263, PR #2811) live 02:28 UTC, byte-checked: a call with no result in 90 minutes is sent again, twice at most, then to the Project Manager. At 02:30 UTC all six were sent again; by 02:32 tasks 43, 45, 46, 47 recorded their plans (support moves on main), 64 committed its plan, 44 pending. The plan pool reads 'answers again' (run 51228637157).",
+    "role": "Senior CEO"
+   },
+   "n": 20629,
+   "at": "2026-12-23T02:35:58Z"
   }
  ],
- "last_n": 20628
+ "last_n": 20629
 }
