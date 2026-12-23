@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T13:04:42.228Z",
+ "at": "2026-12-23T14:48:41.474Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2670,8 +2670,8 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
-   "session": "PM task call (138-261223010239)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 23, 13:05 UTC: PM task call (138-261223010239) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10154,7 +10154,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -11759,7 +11759,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -12409,7 +12409,7 @@
    "item": "Alarm: support queue stays down",
    "what": "Alarm: support queue stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 23, 07:58 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: A support task is stuck (TRV-20261219-00005). What to do: Open the ticket and decide the task: run it again, change it or replace it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6377. Opened by the system; it closes by itself when the alarm cle",
+   "why": "It stays down: open since Dec 23, 12:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: A support task is stuck (TRV-20261218-00003). What to do: Open the ticket and decide the task: run it again, change it or replace it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6396. Opened by the system; it closes by itself when the alarm cle",
    "source": "The system: an alarm (support:task:110)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12821,8 +12821,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 19,
+   "count": 20,
    "last_day": [
+    {
+     "record": 41372,
+     "ticket": 138,
+     "kind": "incident",
+     "words": "R6: PM task call (138-261223010239) · task #138 · 2026-12-23 13:05 UTC · claim held with no sign of work since Dec 23, …"
+    },
     {
      "record": 41357,
      "ticket": 2032,
