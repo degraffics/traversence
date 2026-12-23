@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T23:15:40.733Z",
+ "at": "2026-12-23T00:02:38.983Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (6,584 ms for 25 records (usual 19 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (5,231 ms for 20 records (usual 16 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12370,7 +12370,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 22, 23:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Daily report is late (due Dec 22, 11:02 PM UTC · last started Dec 22, 10:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6365. Opened by the s",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 22, 11:02 PM UTC · last started Dec 22, 10:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6365. Opened by the system;",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12924,7 +12924,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-12-09T00:00:00Z",
+   "from_utc": "2026-12-10T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -12934,22 +12934,14 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21290,
+   "agent": 21169,
    "escalation": 241,
-   "substitution": 706,
+   "substitution": 699,
    "person": 3833,
    "governance": 239
   },
   "agent_share": 0.957,
   "days": [
-   {
-    "day": "2026-12-09",
-    "agent": 121,
-    "escalation": 0,
-    "substitution": 7,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-10",
     "agent": 2711,
@@ -13053,6 +13045,14 @@
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-23",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "roles": [
@@ -13082,7 +13082,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 41,
+    "agent": 40,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13106,7 +13106,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 46,
+    "agent": 31,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13154,9 +13154,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 17054,
+    "agent": 16949,
     "escalation": 167,
-    "substitution": 417,
+    "substitution": 410,
     "person": 1310,
     "governance": 113
    },
@@ -13266,33 +13266,6 @@
    }
   ],
   "day_role": [
-   {
-    "day": "2026-12-09",
-    "role": "Chief Information Officer",
-    "agent": 1,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-09",
-    "role": "Chief Operating Officer",
-    "agent": 15,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-09",
-    "role": "Project Manager",
-    "agent": 105,
-    "escalation": 0,
-    "substitution": 7,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-10",
     "role": "Accounting Manager",
@@ -14632,6 +14605,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 761
+  "done": 760
  }
 }
