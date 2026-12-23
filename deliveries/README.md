@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `support-pause-2263.zip` | da759e2 Sync: 2026-12-23 13:23 UTC | pending |  | `app/data/support-paused.json`, `app/lib/SupportRun.php` | Pause for #2263, built on Sync: 2026-12-23 13:23 UTC Sent through git (releases/inbox). |
+| `task-contract-a1-2263.zip` | 0f64ab2 Sync: 2026-12-23 15:42 UTC | pending |  | `app/lib/SupportIntake.php`, `app/lib/SupportQueue.php`, `app/lib/SupportRun.php`, `website/api/support.php` | Task contract A1 for #2263, built on Sync: 2026-12-23 15:42 UTC Sent through git (releases/inbox). |
+| `support-pause-2263.zip` | da759e2 Sync: 2026-12-23 13:23 UTC | live | Release #831 (byte-checked by the site, sync 0f64ab2) |  | Pause for #2263, built on Sync: 2026-12-23 13:23 UTC Sent through git (releases/inbox). |
 | `no-dead-ends-2263.zip` | 52ebe73 Sync: 2026-12-23 02:28 UTC | live | Release #830 (byte-checked by the site, sync 2fa4d30) |  | No dead ends for #2263, built on Sync: 2026-12-23 02:28 UTC Sent through git (releases/inbox). |
 | `lost-calls-2263.zip` | f06a204 Sync: 2026-12-22 22:52 UTC | live | Release #829 (byte-checked by the site, sync 52ebe73) |  | Lost calls for #2263, built on Sync: 2026-12-22 22:52 UTC Sent through git (releases/inbox). |
 | `adr-go-2263.zip` | 2af41a4 Sync: 2026-12-19 13:12 UTC | live | Release #828 (byte-checked by the site, sync d463e97) |  | ADR ask goes on for #2263, built on Sync: 2026-12-19 13:12 UTC Sent through git (releases/inbox). |

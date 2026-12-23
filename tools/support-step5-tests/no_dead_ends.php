@@ -21,7 +21,7 @@ $move = function (array $m) use ($pdo) { static $k = 1000; $m['n'] = ++$k; retur
 $stop = function (int $id) use ($pdo, $task, $S) { $t = $task($id); $r = new ReflectionMethod('SupportRun', 'block'); $r->setAccessible(true); return $r->invoke(null, $pdo, $t, $S::ticket($pdo, (int) $t['ticket_id']), 'a test stop', 'its next owner rules on it', ''); };
 
 // 0. every state has an exit (a new status fails this until its exit is named here and built)
-$exits = ['Open' => 'sweep → onTask', 'Working' => 'lostCalls (a call) and the watchdog (a wait)', 'Blocked' => 'handOff, and the watchdog', 'Done' => 'terminal'];
+$exits = ['Open' => 'sweep → onTask', 'Working' => 'lostCalls (a call) and the watchdog (a wait)', 'Blocked' => 'handOff, and the watchdog', 'Done' => 'terminal', 'Withdrawn' => 'terminal (withdrawn with its reason, #2263 Release A)'];
 $ok('every task status has a named exit', array_diff(SupportQueue::TASK_STATUSES, array_keys($exits)) === [], SupportQueue::TASK_STATUSES);
 $tex = ['Incoming' => 'tick', 'Diagnosing' => 'derive/tick', 'Evaluating' => 'derive/tick', 'Resolving' => 'derive/tick', 'Escalated' => 'watchdog: the CEO answers', 'Pending' => 'pending_until/tick', 'Verifying' => 'derive/tick', 'Resolved' => 'three_days', 'Closed' => 'terminal'];
 $ok('every ticket status has a named exit', array_diff(SupportQueue::STATUSES, array_keys($tex)) === [], SupportQueue::STATUSES);

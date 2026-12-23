@@ -3,8 +3,9 @@
 //   php tools/support-tests/test_support_batch_lane.php <root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php test_support_batch_lane.php <root>/app\n"); exit(2); }
-final class SupportQueue { public static array $done = [], $lines = []; public static function ensure($p) {} public static function taskDone($p, int $id, string $ev, string $who, string $tz = '', int $t = 0): string { self::$done[] = [$id, $ev, $who]; return ''; }
-  public static function line($p, int $t, string $k, string $who, string $body, ...$r) { self::$lines[] = $body; } public static function derive(...$a) {} }
+final class SupportQueue { public static array $done = [], $lines = []; public static function ensure($p) {} public static function taskDone($p, int $id, string $ev, string $who, string $tz = '', int $t = 0): string { self::$done[] = [$id, $ev, $who]; $p->prepare("UPDATE support_tasks SET status = 'Done' WHERE id = ?")->execute([$id]); return ''; }
+  public static function line($p, int $t, string $k, string $who, string $body, ...$r) { self::$lines[] = $body; } public static function derive(...$a) {}
+  public static function ticket($p, int $id): ?array { return ['id' => $id, 'ticket_no' => 'TRV-1', 'merged_into' => null, 'status' => 'Evaluating', 'tier' => 1]; } }   // #2263 Release A: the answer goes through SupportRun::applyActions, which reads the ticket
 final class UsageMeter { public static ?array $out = null; public static function planOut($p): ?array { return self::$out; } }
 final class BatchRun { public const STASK = 'site:stask-'; public static array $sent = []; public static function submitSupportTask($p, int $t, string $call, array $job, float $max): string { self::$sent[] = [$t, $call, $job]; return ''; } }
 final class AuditClock { public static array $asked = []; public static function askGitHub(string $k, array $p): string { self::$asked[] = $p; return ''; } }

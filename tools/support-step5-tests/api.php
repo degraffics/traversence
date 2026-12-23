@@ -9,7 +9,8 @@ $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MY
 $user = getenv('MYSQL_TEST_USER') ?: 'root';
 $tmp = sys_get_temp_dir() . '/sq-api-' . bin2hex(random_bytes(3)); mkdir($tmp . '/website/api', 0777, true); mkdir($tmp . '/app/lib', 0777, true); mkdir($tmp . '/app/admin', 0777, true); mkdir($tmp . '/app/migrations', 0777, true);
 copy($web . '/api/support.php', $tmp . '/website/api/support.php');
-foreach (['SupportQueue.php', 'ControlLog.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);
+foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);   // SupportRun: the page's buttons go through its one applier (#2263 Release A)
+@mkdir($tmp . '/app/data', 0777, true); file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"api test: no runner starts"}');   // tasks stay Open: this test reads the endpoint, not the runners
 if (is_file($app . '/migrations/2026-12-18_support_queue.sql')) copy($app . '/migrations/2026-12-18_support_queue.sql', $tmp . '/app/migrations/2026-12-18_support_queue.sql'); copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');
 file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public static function canOpen(string $m): bool { return getenv("T_CAN") === "1"; } }');
@@ -103,6 +104,9 @@ $r = $call(['act' => 'mark_done', 'id' => $d1]); $ok('api: mark_done with an ope
 $r = $call(['act' => 'task_done', 'id' => $id, 'task_id' => $tid, 'evidence' => 'seen']); $ok('api: task_done for a task on another ticket is refused', !($r['ok'] ?? true) && strpos($r['error']['message'], 'isn\'t on this ticket') !== false, $r);
 $r = $call(['act' => 'task_done', 'id' => $d1, 'task_id' => $tid, 'evidence' => '']); $ok('api: task_done with no evidence is refused', !($r['ok'] ?? true));
 $r = $call(['act' => 'task_done', 'id' => $d1, 'task_id' => $tid, 'evidence' => 'read /admin/x']); $ok('api: task_done with evidence marks it Done', ($r['ok'] ?? false) && (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tid")->fetchColumn() === 'Done', $r);
+// #2263 Release A: the page's typed actions go through the one applier, each applied or refused with a thread line
+$r = $call(['act' => 'actions', 'id' => $d1, 'actions' => [['type' => 'ruling', 'text' => 'Go on as asked', 'cite' => '0184'], ['type' => 'set_field', 'field' => 'tier', 'value' => 4]]]);
+$ok('api: actions: each applied or refused, a thread line each', ($r['ok'] ?? false) && strpos((string) ($r['data']['message'] ?? $r['message'] ?? json_encode($r)), '1 of 2 applied') !== false && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d1 AND (body LIKE 'Applied (page, %): ruling:%' OR body LIKE 'Refused (page, %): set_field: a field is set with its cite%')")->fetchColumn() === 2, $r);
 $r = $call(['act' => 'mark_done', 'id' => $d1]); $ok('api: mark_done with every task done moves Resolving → Verifying, by the signed-in name', ($r['ok'] ?? false) && $r['data']['message'] === 'Moved: Resolving → Verifying.' && (string) $pdo->query("SELECT status FROM support_tickets WHERE id = $d1")->fetchColumn() === 'Verifying', $r);
 foreach (['diagnose', 'escalate', 'task_add', 'task_done', 'mark_done'] as $act) { $r = $call(['act' => $act, 'id' => $d1, 'reason' => 'x', 'task' => 'x', 'task_id' => $tid, 'evidence' => 'x'], ['T_CAN' => '0']); if (!(!($r['ok'] ?? true) && ($r['http'] ?? 0) === 403)) { $ok('api: ' . $act . ' without Back-Office is 403', false, $r); } }
 $ok('api: every r4a act is 403 without Back-Office', true);
