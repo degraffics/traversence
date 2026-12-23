@@ -781,6 +781,14 @@
    "event": "task_done",
    "evidence": "Decision: do not rerun task 81 as written; replace it. Its title ('Fix the cause: the crawler assigns only Open hubs') does not match ticket 11 (a verify's judging step on the Batch lane); the build answer (research/ai-results/site-build-rel-st81-261223041004) said CANNOT: no FILE/RELEASE blocks, because app/lib/TaskCall.php and .github/workflows/pm-task.yml were not given, and it asked which change is wanted. The plan is handoffs/2067-r6i-plan-ticket11.md (task 43; Prior Ruling Check passes, task 36). Replacement: two Build tasks, as the plan's split says, each given TaskCall.php, UsageMeter.php, BatchFeeder.php, BatchRun.php and pm-task.yml in full: (1) evidence step plus pm-task.yml workflow and the named test r6i_2067_db.php written first; (2) the judge kind (BATCH_KINDS, KINDS, start split, parseBatchAnswer/applyBatchAnswer, call-lost, session fallback via BatchFeeder::why), FAQ entry, one release with ticket 11. Ticket's event failure ('intake door has no map for system') is a separate machinery problem for the session manager. Not checked: live app/ code.",
    "session": "st-117-261223054502"
+  },
+  {
+   "n": 96,
+   "task": 120,
+   "ticket": 12,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #84, not rerun as is. Proof: research/ai-results/site-build-rel-st84-261223041013/rel-st84-261223041013.md is a CANNOT answer with no FILE/RELEASE blocks. It was not given app/lib/TaskCall.php or app/lib/Corrections.php, nor the failing output of tools/pm-run-tests/verify-repeat-gate-2160-test.py and tools/deciding-pm-tests/r6h_2067_db.php. Its crawler/Open-hubs title is the generic playbook part issue.r0 and does not match handoffs/2160-plan-ticket12.md. Replacement: run the two tests first, and only if one fails, make one build task titled from the plan's Scope with those files and the failing output. The 'no map for system' ticket-event error is a separate intake-map gap.",
+   "session": "st-120-261223054503"
   }
  ]
 }
