@@ -83,7 +83,7 @@ $pdo->exec("UPDATE support_tickets SET status = 'Incoming' WHERE id = $d");
 $before = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d AND (body LIKE 'Applied (agent, the Project Manager)%' OR body LIKE 'Refused (agent, the Project Manager)%')")->fetchColumn();   // the actions' own lines (#2263 A2: a sent task no longer picks the ticket up, so the move here pulls the playbook, whose code-done step says its own line)
 $rg = $R::applyActions($pdo, $d, $good, 'the Project Manager', 'agent');
 $miss = array_values(array_filter($rg, fn ($r) => !$r['ok']));
-$types = array_values(array_unique(array_column($rg, 'type'))); sort($types); $want = array_values(array_diff(SupportRun::ACTION_TYPES, ['undo'])); sort($want);   // undo (#2263 B1) reverses a line: b1_actions.php tests it
+$types = array_values(array_unique(array_column($rg, 'type'))); sort($types); $want = array_values(array_diff(SupportRun::ACTION_TYPES, ['undo', 'verify'])); sort($want);   // undo (#2263 B1) reverses a line: b1_actions.php tests it; verify (#2263 B2) is code's read only: b2_verify.php tests it
 $ok('(b) each of the nine action types is applied (question: #2263 A2)', !$miss && count($rg) === 10 && $types === $want, $miss ?: array_column($rg, 'type'));
 $ok('(b) question: the task is No-go with its one question, and no task is made', $task($t3)['status'] === 'No-go' && strpos((string) $task($t3)['next_step'], 'Question to Project Manager: Which page is meant?') === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE 'Resolve task #$t3:%'")->fetchColumn() === 0, $task($t3));
 $k = $S::ticket($pdo, $d);
