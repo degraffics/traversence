@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T21:48:42.446Z",
+ "at": "2026-12-23T23:01:37.442Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -5721,7 +5721,7 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "PM task call (741-261223105140)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -6191,8 +6191,8 @@
    "tier": 5,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "PM task call (759-261223105142)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 23, 22:53 UTC: PM task call (759-261223105142) was silent on it.",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
     "Help request: task call 759-261217071615 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -8281,7 +8281,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (29 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (30 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 23, 21:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12448,7 +12448,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 23, 9:00 PM UTC · last started Dec 23, 8:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6420. Opened by the syst",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 23, 9:00 PM UTC · last started Dec 23, 8:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6420. Opened by the syst",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12860,8 +12860,50 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 22,
+   "count": 28,
    "last_day": [
+    {
+     "record": 41468,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 41467,
+     "ticket": 723,
+     "kind": "incident",
+     "words": "0182: ticket #723 · task #723 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 41463,
+     "ticket": 731,
+     "kind": "incident",
+     "words": "0182: ticket #731 · task #731 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 41461,
+     "ticket": 734,
+     "kind": "incident",
+     "words": "0182: ticket #734 · task #734 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 41459,
+     "ticket": 736,
+     "kind": "incident",
+     "words": "0182: ticket #736 · task #736 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 41457,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "R6: PM task call (759-261223105142) · task #759 · 2026-12-23 22:53 UTC · claim held with no sign of work since Dec 23, …"
+    },
+    {
+     "record": 41456,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "0182: ticket #759 · task #759 · 2026-12-23 22:53 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall t…"
+    },
     {
      "record": 41448,
      "ticket": 2033,
@@ -12939,48 +12981,6 @@
      "ticket": 751,
      "kind": "incident",
      "words": "0182: ticket #751 · task #751 · 2026-12-23 04:55 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 41272,
-     "ticket": 707,
-     "kind": "incident",
-     "words": "0182: ticket #707 · task #707 · 2026-12-23 04:55 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 41271,
-     "ticket": 1321,
-     "kind": "incident",
-     "words": "0182: ticket #1321 · task #1321 · 2026-12-23 04:55 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 41263,
-     "ticket": 2174,
-     "kind": "incident",
-     "words": "0182: ticket #2174 · task #2174 · 2026-12-23 04:49 UTC · A fetched batch answer (Dec 23, 04:12 UTC) not applied: no fil…"
-    },
-    {
-     "record": 41261,
-     "ticket": 2161,
-     "kind": "incident",
-     "words": "0182: ticket #2161 · task #2161 · 2026-12-23 04:49 UTC · A fetched batch answer (Dec 23, 04:12 UTC) not applied: no fil…"
-    },
-    {
-     "record": 41259,
-     "ticket": 2160,
-     "kind": "incident",
-     "words": "0182: ticket #2160 · task #2160 · 2026-12-23 04:49 UTC · A fetched batch answer (Dec 23, 04:14 UTC) not applied: no fil…"
-    },
-    {
-     "record": 41257,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "0182: ticket #2162 · task #2162 · 2026-12-23 04:49 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 41255,
-     "ticket": 149,
-     "kind": "incident",
-     "words": "0182: ticket #149 · task #149 · 2026-12-23 04:49 UTC · No activity for 36.1 hours at Confirmation (Priority 2: its stal…"
     }
    ]
   },
@@ -13012,10 +13012,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21310,
+   "agent": 21311,
    "escalation": 241,
-   "substitution": 723,
-   "person": 3844,
+   "substitution": 724,
+   "person": 3845,
    "governance": 239
   },
   "agent_share": 0.957,
@@ -13126,10 +13126,10 @@
    },
    {
     "day": "2026-12-23",
-    "agent": 141,
+    "agent": 142,
     "escalation": 0,
-    "substitution": 24,
-    "person": 11,
+    "substitution": 25,
+    "person": 12,
     "governance": 0
    }
   ],
@@ -13232,7 +13232,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 17013,
+    "agent": 17014,
     "escalation": 167,
     "substitution": 413,
     "person": 1310,
@@ -13242,8 +13242,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 170,
-    "person": 523,
+    "substitution": 171,
+    "person": 524,
     "governance": 53
    },
    {
@@ -14508,7 +14508,7 @@
    {
     "day": "2026-12-23",
     "role": "Project Manager",
-    "agent": 64,
+    "agent": 65,
     "escalation": 0,
     "substitution": 3,
     "person": 0,
@@ -14519,8 +14519,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 21,
-    "person": 11,
+    "substitution": 22,
+    "person": 12,
     "governance": 0
    },
    {
@@ -14552,6 +14552,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-23T22:39:07Z",
+    "who": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-23T20:15:04Z",
@@ -14716,13 +14723,6 @@
    {
     "ticket": 2263,
     "at_utc": "2026-12-23T02:36:12Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-19T13:58:37Z",
     "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
