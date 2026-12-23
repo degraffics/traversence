@@ -191,7 +191,7 @@ final class SupportIntake
             SupportQueue::line($pdo, $id, 'action', $who, 'Done-when ' . ($cur === '' ? 'taken' : 'updated') . ' from Work-queue ticket #' . (int) ($payload['id'] ?? 0) . ' (its current Done-when): ' . mb_substr($dw, 0, 600), '', '', $tz);
         } catch (Throwable $x) {
             error_log('support intake done_when: ' . $x->getMessage());
-            try { if (isset((self::map()['sources'] ?? [])['system'])) self::receive('system', ['id' => 'intake-done-when-' . $id, 'what' => 'Intake could not keep a Work ticket\'s current Done-when', 'detail' => mb_substr($x->getMessage(), 0, 300) . ' (support ticket #' . $id . '). Next: the Project Manager sets it with a cited set_field action; the next intake tries again.', 'component' => 'support-queue'], $pdo); } catch (Throwable $y) { self::noGo($pdo, 'Intake could not keep the Done-when of support ticket #' . $id, 'set it with a cited set_field action'); }
+            try { if (isset((self::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'intake-done-when-' . $id, 'what' => 'Intake could not keep a Work ticket\'s current Done-when', 'detail' => mb_substr($x->getMessage(), 0, 300) . ' (support ticket #' . $id . '). Next: the Project Manager sets it with a cited set_field action; the next intake tries again.', 'component' => 'support-queue'], $pdo); } catch (Throwable $y) { self::noGo($pdo, 'Intake could not keep the Done-when of support ticket #' . $id, 'set it with a cited set_field action'); }
         }
     }
 

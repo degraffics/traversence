@@ -8,21 +8,68 @@
  "release": "task-contract-a1",
  "checked_against": "degraffics/traverse-3way-sync main 0f64ab2 (Sync: 2026-12-23 15:42 UTC); live keeps no app/migrations",
  "path": [
-  {"kind": "manifest", "name": "dashboard/support"},
-  {"kind": "endpoint", "name": "website/api/support.php"},
-  {"kind": "library", "name": "app/lib/SupportRun.php:applyActions"},
-  {"kind": "library", "name": "app/lib/SupportRun.php:packet"},
-  {"kind": "library", "name": "app/lib/SupportRun.php:fromGit"},
-  {"kind": "endpoint", "name": "website/api/queue-pull.php"},
-  {"kind": "library", "name": "app/lib/SupportQueue.php:taskDone"},
-  {"kind": "table", "name": "support_tasks"},
-  {"kind": "table", "name": "support_thread"}
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packet"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:taskDone"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
  ],
  "data": [
-  {"kind": "table", "name": "support_tickets", "access": "write", "where": "live-code"},
-  {"kind": "table", "name": "support_tasks", "access": "write", "where": "live-code"},
-  {"kind": "table", "name": "support_thread", "access": "write", "where": "live-code"},
-  {"kind": "table", "name": "support_moves_applied", "access": "write", "where": "live-code"}
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied",
+   "access": "write",
+   "where": "live-code"
+  }
  ],
  "reuse": [
   "app/lib/SupportQueue.php:addTask",
@@ -36,22 +83,152 @@
   "app/lib/SupportIntake.php:receive"
  ],
  "new": [
-  {"ref": "app/lib/SupportRun.php:packet", "kind": "other", "search": {"terms": ["applyActions", "packet(", "support-packet", "set_field", "task_withdraw", "Withdrawn", "done_when", "support_moves_applied", "fromGit"], "over": ["decisions/", "tools/", ".github/", "live mirror"], "found": ["decisions/0184-the-support-queue.md (note 2026-12-23 ~16:50 UTC: the model)", "app/lib/ItManager.php:packet (the IT manager's own brief, not a task packet)", "app/lib/MarketCheckout.php:packet (an order's, unrelated)", "app/lib/SupportRun.php:fromGit", "app/lib/SupportQueue.php:taskDone", "app/lib/SupportIntake.php:fromWorkQueue (done_when read at intake)", "tools/page-audit/support_move.py"]}},
-  {"ref": "app/lib/SupportRun.php:applyActions", "kind": "other", "search": {"terms": ["applyActions", "packet(", "support-packet", "set_field", "task_withdraw", "Withdrawn", "done_when", "support_moves_applied", "fromGit"], "over": ["decisions/", "tools/", ".github/", "live mirror"], "found": ["decisions/0184-the-support-queue.md (note 2026-12-23 ~16:50 UTC: the model)", "app/lib/SupportRun.php:fromGit", "app/lib/SupportQueue.php:taskDone", "tools/page-audit/support_move.py"]}},
-  {"ref": "app/lib/SupportRun.php:applyResult", "kind": "other", "search": {"terms": ["applyActions", "outcome", "support_move.py", "fromGit", "onCannot"], "over": ["decisions/", "tools/", ".github/", "live mirror"], "found": ["decisions/0184-the-support-queue.md (note 2026-12-23 ~16:50 UTC: the model)", "app/lib/SupportRun.php:onCannot", "tools/page-audit/support_move.py"]}},
-  {"ref": "app/lib/SupportIntake.php:takeDoneWhen", "kind": "other", "search": {"terms": ["done_when", "fromWorkQueue", "doneWhen"], "over": ["decisions/", "tools/", ".github/", "live mirror"], "found": ["app/lib/SupportIntake.php:fromWorkQueue", "app/lib/BeforeAfter.php:doneWhen (a release's, read from control_gauge_tasks)"]}}
+  {
+   "ref": "app/lib/SupportRun.php:packet",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "applyActions",
+     "packet(",
+     "support-packet",
+     "set_field",
+     "task_withdraw",
+     "Withdrawn",
+     "done_when",
+     "support_moves_applied",
+     "fromGit"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/ItManager.php:packet",
+     "app/lib/MarketCheckout.php:packet",
+     "app/lib/SupportRun.php:fromGit",
+     "app/lib/SupportQueue.php:taskDone",
+     "app/lib/SupportIntake.php:fromWorkQueue",
+     "tools/page-audit/support_move.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:applyActions",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "applyActions",
+     "packet(",
+     "support-packet",
+     "set_field",
+     "task_withdraw",
+     "Withdrawn",
+     "done_when",
+     "support_moves_applied",
+     "fromGit"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:fromGit",
+     "app/lib/SupportQueue.php:taskDone",
+     "tools/page-audit/support_move.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:applyResult",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "applyActions",
+     "outcome",
+     "support_move.py",
+     "fromGit",
+     "onCannot"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:onCannot",
+     "tools/page-audit/support_move.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:takeDoneWhen",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "done_when",
+     "fromWorkQueue",
+     "doneWhen"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:fromWorkQueue",
+     "app/lib/BeforeAfter.php:doneWhen"
+    ]
+   }
+  }
  ],
  "r3_search": {
-  "searched": ["git grep on the mirror's sync-app/lib and sync-storage/api for applyActions, packet, set_field, Withdrawn, done_when, support_moves_applied", "decisions/0184 §5 and its notes of 2026-12-23", "releases/support-moves.json (a move with no n is in it; each session computed n locally before this)"],
-  "found": ["No applier existed: taskDone was called from five places (the page, fromGit, code, Batch, the release job), each with its own checks.", "toSession sent a brief only; toBatch sent the request and 12 thread lines; neither carried the files or the Done-when.", "fromGit dropped a move with no n, and a claim on an n already used was skipped in silence."],
-  "decision": "Extend in place (Jason's approved model, 0184 §5 note 2026-12-23): SupportRun gains packet, applyActions and applyResult over the existing engine (SupportQueue::apply, taskDone, addTask, reply); no second writer, no new table; two guarded column changes (support_tickets.done_when added; support_tasks.status widened)."
+  "searched": [
+   "git grep on the mirror's sync-app/lib and sync-storage/api for applyActions, packet, set_field, Withdrawn, done_when, support_moves_applied",
+   "decisions/0184 \u00a75 and its notes of 2026-12-23",
+   "releases/support-moves.json (a move with no n is in it; each session computed n locally before this)"
+  ],
+  "found": [
+   "No applier existed: taskDone was called from five places (the page, fromGit, code, Batch, the release job), each with its own checks.",
+   "toSession sent a brief only; toBatch sent the request and 12 thread lines; neither carried the files or the Done-when.",
+   "fromGit dropped a move with no n, and a claim on an n already used was skipped in silence."
+  ],
+  "decision": "Extend in place (Jason's approved model, 0184 \u00a75 note 2026-12-23): SupportRun gains packet, applyActions and applyResult over the existing engine (SupportQueue::apply, taskDone, addTask, reply); no second writer, no new table; two guarded column changes (support_tickets.done_when added; support_tasks.status widened)."
  },
  "gaps": [
-  {"name": "True Queued/Running states, the stop rule, the clock's priority-only rule", "what": "Items 4-6 of Release A are not in A1.", "suggest": "Release A2, its own release (the brief's split)."}
+  {
+   "name": "True Queued/Running states, the stop rule, the clock's priority-only rule",
+   "what": "Items 4-6 of Release A are not in A1.",
+   "suggest": "Release A2, its own release (the brief's split)."
+  }
  ],
  "done_when": [
-  {"page": "/admin/dashboard/support/2", "account": "executive", "width": 1280, "element": "the ticket's thread", "expected": "each task action shows as an Applied or Refused line; no sideways scroll", "stage": "Verify", "tool": "live-read:support"},
-  {"page": "/admin/dashboard/support/2", "account": "executive", "width": 390, "element": "the ticket page's main column", "expected": "at least 95% of the screen width, nothing beside it, no sideways scroll", "stage": "Verify", "tool": "live-read:support"}
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the ticket's thread",
+   "expected": "each task action shows as an Applied or Refused line; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket page's main column",
+   "expected": "at least 95% of the screen width, nothing beside it, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
  ],
  "roles": []
 }

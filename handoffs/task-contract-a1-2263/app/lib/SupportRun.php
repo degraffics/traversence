@@ -685,7 +685,7 @@ final class SupportRun
     {
         $line = ($ok ? 'Applied (' : 'Refused (') . $source . ', ' . $who . '): ' . $type . ($words !== '' ? ': ' . $words : '');
         try { if ($ticket > 0) SupportQueue::line($pdo, $ticket, 'action', $who, mb_substr($line, 0, 2000)); }
-        catch (Throwable $x) { error_log('support applier line: ' . $x->getMessage()); self::failTicket($pdo, 'support-applier-line-' . gmdate('Ymd'), 'The support applier could not write a thread line', $x->getMessage() . ' (ticket #' . $ticket . ': ' . mb_substr($line, 0, 200) . '). Next: the Project Manager reads the server log and records the line by hand; the next action tries again.'); }
+        catch (Throwable $x) { error_log('support applier line: ' . $x->getMessage()); try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-applier-line-' . gmdate('Ymd'), 'The support applier could not write a thread line', $x->getMessage() . ' (ticket #' . $ticket . ': ' . mb_substr($line, 0, 200) . '). Next: the Project Manager reads the server log and records the line by hand; the next action tries again.'), $pdo); } catch (Throwable $y) { self::$lastError = $y->getMessage(); } }
         return ['type' => $type, 'ok' => $ok, 'line' => $line];
     }
 
@@ -793,11 +793,11 @@ final class SupportRun
         return 'task #' . $tid . ' asks ' . $to . ' one question' . ($rid ? ' (task #' . $rid . ')' : '') . '; ' . $words;
     }
 
-    /** A failure is a ticket through the intake door (FAILURE-IS-A-TICKET), when the door has its system source. Never throws. */
-    private static function failTicket(PDO $pdo, string $id, string $what, string $detail): void
+    /** A failure's payload for the intake door (FAILURE-IS-A-TICKET); its callers send it in a try. */
+    private static function failPayload(string $id, string $what, string $detail): array
     {
-        try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => $id, 'what' => $what, 'detail' => mb_substr($detail, 0, 600), 'component' => 'support-queue'], $pdo); }
-        catch (Throwable $x) { self::$lastError = $x->getMessage(); }
+        require_once __DIR__ . '/SupportIntake.php';
+        return ['id' => $id, 'what' => $what, 'detail' => mb_substr($detail, 0, 600), 'component' => 'support-queue'];
     }
 
     /** A move that was not applied is an alert on its ticket (once per move): a thread line and, where the Control board is, its alarm. */
@@ -809,8 +809,7 @@ final class SupportRun
                 if ((int) $q->fetchColumn() > 0) return;
                 SupportQueue::line($pdo, $ticket, 'action', 'the system', mb_substr('Alert: ' . $key . ' was not applied: ' . $what . '. Next: the Project Manager reads it and records the result again with support_move.py result.', 0, 1000));
                 $tk = SupportQueue::ticket($pdo, $ticket);
-                if (is_file(__DIR__ . '/ControlAlarms.php')) { require_once __DIR__ . '/ControlAlarms.php'; ControlAlarms::raise($pdo, 'support:move:' . $key, 'support queue', 'high', 'process', 'A support move was not applied', mb_substr($key . ': ' . $what, 0, 400), 'Open the ticket and record the result again', (string) ($tk['ticket_no'] ?? ''), [], true, true, 'support-queue'); }
-                self::failTicket($pdo, 'support-move-' . substr(md5($key), 0, 12), 'A support move was not applied', $key . ' on ' . ($tk['ticket_no'] ?? '#' . $ticket) . ': ' . mb_substr($what, 0, 200) . '. Next: the Project Manager reads the ticket and records the result again with support_move.py result.');
+                if (is_file(__DIR__ . '/ControlAlarms.php')) { require_once __DIR__ . '/ControlAlarms.php'; ControlAlarms::raise($pdo, 'support:move:' . $key, 'support queue', 'high', 'process', 'A support move was not applied', mb_substr($key . ': ' . $what, 0, 400), 'Open the ticket and record the result again', (string) ($tk['ticket_no'] ?? ''), [], true, true, 'support-queue'); require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-move-' . substr(md5($key), 0, 12), 'A support move was not applied', $key . ' on ' . ($tk['ticket_no'] ?? '#' . $ticket) . ': ' . mb_substr($what, 0, 200) . '. Next: the Project Manager reads the ticket and records the result again with support_move.py result.'), $pdo); }
                 return;
             }
             require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, $key . ' was not applied: ' . mb_substr($what, 0, 200), 'fix the move in releases/support-moves.json (give it a new n) and push');
