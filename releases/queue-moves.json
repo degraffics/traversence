@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50298273292)",
    "id": 1236,
-   "stage": "building",
-   "n": 20236,
-   "at": "2026-12-18T12:49:50Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50298273292)",
-   "id": 1236,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50298273292 delivers it now, group \"scheduler alarms\", P3, team: builder, verifier; with #1236. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -4456,7 +4449,18 @@
    },
    "n": 20635,
    "at": "2026-12-23T16:38:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Planning Go. Jason approved the fix plan, 2026-12-23 ~16:50 UTC (relayed by session_01CXLi5i9BvotZMgLbweXvpN), quoted: \"Yes it matches. So go, push to live asap.\" The model: tasks and agents are site functions with four sub-routines: RECEIVE (an event triggers it, never a timer), PROCESS (one runner, start to finish), DELIVER (typed returned actions), REFLECT (the ticket shows only what is true). The PM owns each ticket to Closed; one runner per task (code, then Batch, then a session) by TeamRunner::route; people, code and agents send the same typed actions through one applier. Release A: the task contract (a packet builder, the return contract with typed actions, one applier, true task states with Withdrawn, the stop rule: one retry then one question, clock raises priority never tier, intake takes the current Done-when). Release B: ticket page actions through the applier with reason, thread line and Undo; Verify by code. Proof with no session: TRV-20261218-00002 fixed through B's functions, then propose unpausing. The queue stays paused until then.",
+    "role": "Senior CEO"
+   },
+   "n": 20636,
+   "at": "2026-12-23T16:48:16Z"
   }
  ],
- "last_n": 20635
+ "last_n": 20636
 }
