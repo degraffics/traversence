@@ -9,6 +9,8 @@ name: Support live read
 # #2263 B2: a support ticket's own Verify by code (the site's "Verify now", or a linked release's Live: SupportRun::verifyNow) is a repository_dispatch
 # support-verify {ticket, no, call, items, by, why}: its Done-when items, each read as the test Executive at 1280 and 390 and its named tests run
 # (support_verify.py ticket); Go, No-go or Unread per item goes back as one move that the site applies through its one applier, and code moves the status.
+# #2263 B3: an item is Go only when every check it names was read and passed (its page read with its query, its selectors checked in the browser);
+# the job's summary says "recorded: move N, verdicts ...": the job ends red when an item is No-go (the ticket goes back), never for a check that didn't run.
 run-name: ${{ github.event_name == 'repository_dispatch' && format('Support verify {0} {1}', github.event.client_payload.no, github.event.client_payload.call) || (inputs.zips != '' && format('Support live read {0}', inputs.zips) || github.event.head_commit.message) }}
 
 on:
