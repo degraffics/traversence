@@ -93,7 +93,7 @@ $rt = $tk($rl, 'Package, release%');
 $ok('a release task waits for the Live event (Working, says so)', $rt['status'] === 'Working' && strpos((string) $rt['next_step'], 'waiting for') === 0, $rt);
 $out = $mv(['n' => 4, 'event' => 'release_live', 'work' => 2265, 'evidence' => 'Delivery r5t is live and byte-checked', 'session' => 'support-live-read (workflow run 4)']);
 $ok('the Live event finishes it', $tk($rl, 'Package, release%')['status'] === 'Done' && strpos($out[0] ?? '', 'applied: ') !== false, $out);
-$ok('the Live event alone does not move it on while the playbook\'s other Resolving steps are open: they were pulled, one running', $st($rl) === 'Resolving' && ($f = $tk($rl, 'Fix the cause%')) !== null && $f['status'] === 'Working', array_map(fn ($k) => [$k['task'], $k['status']], $tasks($rl)));
+$ok('the Live event alone does not move it on while the playbook\'s other Resolving steps are open: they were pulled, the build one running or handed off (no dead end; Jason, 2026-12-23)', $st($rl) === 'Resolving' && ($f = $tk($rl, 'Fix the cause%')) !== null && ($f['status'] === 'Working' || ($f['status'] === 'Blocked' && strpos((string) $f['next_step'], 'waiting on its resolving task') !== false)), array_map(fn ($k) => [$k['task'], $k['status'], $k['next_step']], $tasks($rl)));
 $out = $mv(['n' => 5, 'event' => 'verify', 'work' => 9999, 'go' => true, 'evidence' => 'x', 'session' => 'sv']);
 $ok('a Verify on a Work ticket no support ticket is made from says so and moves nothing', strpos($out[0] ?? '', 'no open support ticket is linked') !== false, $out);
 $out = $mv(['n' => 6, 'event' => 'verify', 'work' => 2265, 'go' => true, 'evidence' => '', 'session' => 'sv']);

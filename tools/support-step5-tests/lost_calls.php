@@ -24,5 +24,5 @@ $r = SupportRun::lostCalls($pdo);
 $ok('a call 4 days old with no result is sent again: a new call, said on the thread', $r === 1 && count($calls) === 1 && $st()['status'] === 'Working' && $st()['call_id'] !== '' , [$r, $st(), count($calls)]);
 $set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400)); SupportRun::lostCalls($pdo);
 $set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400)); $calls = [];
-$ok('after two tries it is handed to the Project Manager, not sent a third time', SupportRun::lostCalls($pdo) === 0 && !$calls && $st()['status'] === 'Blocked' && strpos((string) $st()['next_step'], 'Project Manager') !== false, $st());
+$ok('after two tries it is not sent a third time: it is handed to the Project Manager as a task that runs', SupportRun::lostCalls($pdo) === 0 && $st()['status'] === 'Blocked' && strpos((string) $st()['next_step'], 'waiting on its resolving task (Project Manager)') !== false && count(array_filter($calls, fn ($p) => (int) $p['task'] === $tid)) === 0 && count($calls) === 1, [$st(), $calls]);
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);

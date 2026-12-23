@@ -115,11 +115,12 @@ $ok('the move is by the engine: the line is a status line from Diagnosing to Esc
 $S::tick($pdo);
 $ok('the clock does not escalate it again before another period (status_at moved)', $tierOf($crit) === 2);
 $back($crit, 31); $S::tick($pdo);
-$ok('an Escalated ticket past its time (30 allowed for Critical) rises another tier and stays Escalated', $status($crit) === 'Escalated' && $tierOf($crit) === 3);
+// Jason, 2026-12-23 (no dead ends) and his ruling on #2328 (time raises priority, never tier): an Escalated ticket gets the CEO's task to answer it
+$ans = $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $crit AND task LIKE 'Answer the escalation%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$ok('an Escalated ticket is given the CEO\'s task to answer its question (the watchdog, on the clock)', is_array($ans) && $ans['agent'] === 'CEO' && in_array($ans['status'], ['Working', 'Blocked'], true), $ans);
 $back($crit, 31); $S::tick($pdo); $back($crit, 31); $S::tick($pdo);
-$ok('it stops at Tier V: Jason\'s, nothing above it', $tierOf($crit) === 5 && $status($crit) === 'Escalated');
-$back($crit, 31); $nl = count($lines($crit)); $S::tick($pdo);
-$ok('at Tier V the clock writes nothing more', count($lines($crit)) === $nl && $tierOf($crit) === 5);
+$ok('it stays Escalated while its answer is under way (how time moves tier or priority is #2328\'s, Jason\'s ruling of 2026-12-19)', $status($crit) === 'Escalated', $status($crit));
+$ok('it is asked once, not on every tick', (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $crit AND task LIKE 'Answer the escalation%'")->fetchColumn() === 1);
 $res = $S::tick($pdo);
 $inc = $mk('Incoming Critical', ['priority' => 1]); $back($inc, 2);
 $S::tick($pdo);

@@ -192,3 +192,13 @@ text; the 10-ticket proof for Verify (§5) is also dropped (Jason, 2026-12-18): 
 - The old `pm-run` and `pm-task` workflows were disabled on 2026-12-18; until the queue is built, tooling that names the Work
   queue (`ticket.py`, `queue.py`) keeps working and CLAUDE.md's "ticket" means a queue ticket.
 - Open: Assigned; the intake forms; the migration map; minimising Jason's manual work (design doc §3).
+
+## Note (Jason, 2026-12-23): no dead ends, enforced by code
+
+"Every task requires a response and zero dead-end." Every task and ticket state has an exit that runs by itself, and a test proves it
+(`tools/support-step5-tests/no_dead_ends.php`, named in every release that touches the queue's engine): a stopped task (a No-go, a
+"cannot" recorded with `support_move.py cannot`, a call lost twice) is handed at once to its next owner as a task that runs: the Project
+Manager, then the CEO, then an alarm on the Control board; when the owner's task is done the stopped task runs again with that answer. A
+build task goes to the site's own release job (Batch), never a 20-turn session. The clock's watchdog (`SupportRun::watchdog`) finds any
+task or ticket left with nothing running for it: a Blocked task with no resolver, a wait past 24 hours, an Escalated ticket whose question
+no task is asking (the CEO's task answers it). A byte-checked release finishes its linked support tickets' release tasks at once.
