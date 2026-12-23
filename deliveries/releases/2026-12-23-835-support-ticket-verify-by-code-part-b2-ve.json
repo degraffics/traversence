@@ -1,0 +1,49 @@
+{
+    "id": 835,
+    "title": "Support ticket Verify by code, part B2: Verify now on the ticket page and on a linked release's Live; each Done-when item Go, No-go or Unread with its evidence ",
+    "why": "Jason, 2026-12-23 ~16:50 UTC (decisions/0184 §5's note; Planning Go, #2263 move 20636: \"Yes it matches. So go, push to live asap.\"; A1 #832, A2 #833, B1 #834 live). B2 is Release B's item 2: Verify runs by code. On /admin/dashboard/support/<id>, Verify now (after Mark Done at 1280; under ⋯ at 390; greyed with its reason when the ticket has no Done-when or a verify is under way) and a linked release's Live (ReleaseWatch → SupportRun::onWork release_live) send the ticket's Done-when items, one a line as A1/B1 keep them (doneWhenOf), to support-live-read (repository_dispatch support-verify; a ticket number in an item is that ticket's page). Its new ticket job (tools/page-audit/support_verify.py ticket) reads each item's pages as the Test Executive at 1280 and 390 (live-read.yml read=verify, live-read-dw.mjs: the item's quoted words, no sideways scroll) and runs the tests it names on the live mirror (donewhen.run_tests, a local MariaDB); Go, No-go or Unread per item with its evidence comes back as one move (verify_ticket) that fromGit applies through SupportRun::applyActions' new 'verify' action (code only: a person can't send it). One thread line per item; code moves the status through the engine: every item Go → Resolved (from Resolving through Verifying when every task is done; the engine's guards, a delivered reply and not the builder, hold and are said); any No-go → back to Resolving (verify_fail) with that item a task for the Project Manager; Unread (the machinery's) leaves the status with a Next. It is code, not a support task, so the queue's pause does not hold it, and the ticket says it ran while paused. A ticket with its own Done-when is decided by its own Verify: the release's own read (onWork verify) is kept as evidence on it. FAQ: a new entry for Verify now.",
+    "proposals": "",
+    "zip": "verify-now-b2-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "ee76a818873509899c80d5a4245b6498df20d337e5a08d066380dc6ec3958593",
+            "size": 60033,
+            "live_was": "9979a65a810d443b7ee755dce4a3f60285fdbff1afc92e7319167e66aa069422"
+        },
+        "app/ui/faq/180-work-queue/0060-support-verify-now.md": {
+            "sha": "11760fb0ea176d13a6fd2a0f8a106686dfc067b3e5b68dd4ad4692f07bfb08f7",
+            "size": 1218,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "e61a96b1e36fb53a662ca434763512f9183a141ef1ab9766044134966e91a9dd",
+            "size": 111457,
+            "live_was": "2004ac20f6e396b02e44e9c3f9a4a13130ecb1dbf1fb2478e2e315cb718397f6"
+        },
+        "website/api/support.php": {
+            "sha": "18d2d8ab923c3c8923d90bd3272119f45d2f6c6b7feac62d1862fe6b2b52050f",
+            "size": 10968,
+            "live_was": "54c161552142ec982e4c1b24e4bdb096eae0a03388234d91b891576264ffa381"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-23T22:40:51+00:00",
+            "by": 0,
+            "msg": "Uploaded verify-now-b2-2263.zip: 4 files."
+        }
+    ]
+}
