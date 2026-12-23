@@ -1176,6 +1176,14 @@
    "event": "task_done",
    "evidence": "Decision (Tier 4, nothing for Jason): stop re-running; the thread isn't in the repo, so decide from the request. Checked: decisions/0184 Package row (code check at the door, nothing invalid reaches staging) and FAILURE-IS-A-TICKET (failure on a ticket is a task, never a log line); support_move.py is the only move write path and refuses empty evidence/session but does not parse-check the file it appends to; repo grep for 'unparseable' finds no rule naming a refusal of a broken releases/*.json. Ruling: the first half (moves only through support_move.py) is already set; the second half (refuse an unparseable releases/*.json) is open. It is a live harm (one bad file stops the queue), so R5 allows it: add a json-parse check for releases/*.json to send.py's zip check / a CI step, with a test, as a Resolving build task on this ticket. Prior tasks 88/108/109/115 all pointed at this; work goes on there.",
    "session": "st-101-261223093005"
+  },
+  {
+   "n": 144,
+   "task": 141,
+   "ticket": 10,
+   "event": "task_done",
+   "evidence": "Decision: task 44 already decided in move n93 (task 123, task_done): not rerun, replaced by one Verifying task. It stopped 3 times (cannots n42/n61/n73/n82) waiting for a ticket thread that lives on the site, not the repo. Task 35's Prior Ruling Check (0180 \u00a73) shows the work implements #2162/release #757 (TeamRunner::auditReader, TaskCall::auditRouteLine) and 0184 \u00a73 gap r5h2; nothing dropped, Tier 4, no Jason escalation. No further action.",
+   "session": "st-141-261223093002"
   }
  ]
 }
