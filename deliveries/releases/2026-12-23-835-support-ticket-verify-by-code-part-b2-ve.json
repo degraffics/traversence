@@ -6,42 +6,49 @@
     "zip": "verify-now-b2-2263.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-23 22:40:54",
     "staged_at": "2026-12-23 22:40:55",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-23 22:41:07",
+    "live_at": "2026-12-23 22:41:07",
     "files": {
         "app/admin/support-ticket-console.php": {
             "sha": "ee76a818873509899c80d5a4245b6498df20d337e5a08d066380dc6ec3958593",
             "size": 60033,
-            "live_was": "9979a65a810d443b7ee755dce4a3f60285fdbff1afc92e7319167e66aa069422"
+            "live_was": "9979a65a810d443b7ee755dce4a3f60285fdbff1afc92e7319167e66aa069422",
+            "existed": true,
+            "old_sha": "9979a65a810d443b7ee755dce4a3f60285fdbff1afc92e7319167e66aa069422"
         },
         "app/ui/faq/180-work-queue/0060-support-verify-now.md": {
             "sha": "11760fb0ea176d13a6fd2a0f8a106686dfc067b3e5b68dd4ad4692f07bfb08f7",
             "size": 1218,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/SupportRun.php": {
             "sha": "e61a96b1e36fb53a662ca434763512f9183a141ef1ab9766044134966e91a9dd",
             "size": 111457,
-            "live_was": "2004ac20f6e396b02e44e9c3f9a4a13130ecb1dbf1fb2478e2e315cb718397f6"
+            "live_was": "2004ac20f6e396b02e44e9c3f9a4a13130ecb1dbf1fb2478e2e315cb718397f6",
+            "existed": true,
+            "old_sha": "2004ac20f6e396b02e44e9c3f9a4a13130ecb1dbf1fb2478e2e315cb718397f6"
         },
         "website/api/support.php": {
             "sha": "18d2d8ab923c3c8923d90bd3272119f45d2f6c6b7feac62d1862fe6b2b52050f",
             "size": 10968,
-            "live_was": "54c161552142ec982e4c1b24e4bdb096eae0a03388234d91b891576264ffa381"
+            "live_was": "54c161552142ec982e4c1b24e4bdb096eae0a03388234d91b891576264ffa381",
+            "existed": true,
+            "old_sha": "54c161552142ec982e4c1b24e4bdb096eae0a03388234d91b891576264ffa381"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-23T22:41:06+00:00",
+        "where": "live",
+        "at": "2026-12-23T22:41:11+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +58,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "2 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +88,21 @@
             "at": "2026-12-23T22:41:06+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-23T22:41:07+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-23T22:41:07+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-23T22:41:10+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
