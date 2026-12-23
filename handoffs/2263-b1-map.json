@@ -1,0 +1,226 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "ticket-actions-b1",
+ "checked_against": "degraffics/traverse-3way-sync main 999d8ba (Sync: 2026-12-23 18:33 UTC, A2 live as release #833); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:tierWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packet"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:ensureTaskColumns"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:said",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:packet",
+  "app/lib/SupportQueue.php:ensureTaskColumns",
+  "app/lib/SupportQueue.php:derive",
+  "app/admin/Access.php:can",
+  "app/admin/Access.php:isFounder"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:undo",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undo",
+     "Undo",
+     "done_when",
+     "set_field",
+     "task_withdraw",
+     "ruling",
+     "support.tier",
+     "isFounder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:applyActions",
+     "app/admin/Access.php:can",
+     "app/admin/Access.php:isFounder",
+     "app/lib/SupportQueue.php:unmerge"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:tierWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undo",
+     "Undo",
+     "done_when",
+     "set_field",
+     "task_withdraw",
+     "ruling",
+     "support.tier",
+     "isFounder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:applyActions",
+     "app/admin/Access.php:can",
+     "app/admin/Access.php:isFounder",
+     "app/lib/SupportQueue.php:unmerge"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:undoOf",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undo",
+     "Undo",
+     "done_when",
+     "set_field",
+     "task_withdraw",
+     "ruling",
+     "support.tier",
+     "isFounder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:applyActions",
+     "app/admin/Access.php:can",
+     "app/admin/Access.php:isFounder",
+     "app/lib/SupportQueue.php:unmerge"
+    ]
+   }
+  }
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep on the mirror's sync-app and sync-storage for applyActions, set_field, task_withdraw, ruling, undo, Access::can, isFounder",
+   "decisions/0184 §5's notes of 2026-12-23 (one applier; people, code and agents send the same typed actions)",
+   "handoffs/2263-release-a.md (A1 and A2: the applier, the return contract, task states)"
+  ],
+  "found": [
+   "A1's applier already takes set_field (done_when, tier, with a cite), ruling, task_withdraw; api/support.php's 'actions' act already calls it from the page.",
+   "The page had no control for them; no line held the old value; nothing could be undone (only a merge had Undo, through unmerge).",
+   "Access::can gives Executives everything; the Founder-only rows are ApprovalMatrix's. There is no staff role for the Project Manager (an agent)."
+  ],
+  "decision": "Extend in place: the page's four actions are typed actions of A1's one applier (no second write path); a person's action needs its reason; set_field, ruling and task_withdraw lines keep their old value (support_thread.undo_data, a guarded add-only column) and a new 'undo' action reverses one line, newest first. The tier is gated in the endpoint by SupportRun::tierWhy (the Founder, or a staff login titled Project Manager, then Access::can('support.tier'))."
+ },
+ "gaps": [
+  {
+   "name": "The Project Manager as a person",
+   "what": "No staff login holds the Project Manager role; the PM is an agent that sets the tier through its result (code). tierWhy accepts a staff login whose role or title names the Project Manager.",
+   "suggest": "Suggest a change to 0184 §5: name the staff role that acts as the Project Manager on the page, or say the page's tier control is the Founder's alone."
+  },
+  {
+   "name": "Verify by code (Release B item 2)",
+   "what": "Verify now and the automatic run on a release's Live are B2, its own release.",
+   "suggest": "B2 next: support_verify.py and live-read-dw.mjs read the ticket's Done-when items and record Go/No-go through the applier."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "DETAILS: Tier and Done-when rows",
+   "expected": "Tier with ✎; Done-when one line (items · from) with ▾ and ✎; nothing clipped, no select's value cut; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "DETAILS: Tier and Done-when rows",
+   "expected": "each row one line, the Done-when's text in its fold; nothing clipped; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "owner",
+   "width": 1280,
+   "element": "✎ Done-when, Tier, Withdraw task, Record ruling",
+   "expected": "each needs a reason, writes a thread line holding the old value, and that line offers Undo (in Chromium at 1280 and 390 against the real endpoint; on live, a person does it through the page on TRV-20261218-00002)",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/b1_actions.mjs"
+  }
+ ],
+ "roles": []
+}
