@@ -616,6 +616,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #83 (do not rerun as is). Proof: research/ai-results/site-build-rel-st83-261223041010/rel-st83-261223041010.md is a CANNOT answer (no FILE/RELEASE blocks). Its title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json line 590, ref 'crawler change'), but ticket 1's work is release-path fixes (Releases::pages, retry tick, ReleaseEnv::slots, a Permissions row), so the title sends the builder to the wrong area; it was also given no Releases.php, Permissions migration or release tick entry point. Same pattern as the #82 replace decision in releases/support-moves.json. The 'intake door has no map for system' ticket-event error is a separate intake-map gap (SupportIntake::map has no 'system' source). Replacement: a new build task titled for release-path fixes, carrying app/lib/Releases.php, ReleaseEnv.php, the Permissions seed migration and the release tick entry point, with the crawler/Open-hubs wording dropped; plus a ticket for adding a 'system' source to releases/support-intake-map.json.",
    "session": "st-119-261223041306"
+  },
+  {
+   "n": 76,
+   "task": 120,
+   "ticket": 12,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #84 (do not rerun as is). Proof: research/ai-results/site-build-rel-st84-261223041013/rel-st84-261223041013.md is a CANNOT answer (no FILE/RELEASE blocks): it was not given app/lib/TaskCall.php (start, liveGap, skippedByGate, onAsked) or app/lib/Corrections.php (reverify), nor the failing output of tools/pm-run-tests/verify-repeat-gate-2160-test.py and tools/deciding-pm-tests/r6h_2067_db.php. Its title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json line 590) and does not match ticket 12's plan (handoffs/2160-plan-ticket12.md: run the repeat-gate test, fix only what it shows wrong; no crawler work). Same pattern as the #82 and #83 replace decisions in releases/support-moves.json. The 'intake door has no map for system' ticket-event error is a separate intake-map gap. Replacement: first run the two tests (plan Done-when 1-2); only if one fails, one build task titled from the plan's Scope, carrying TaskCall.php, Corrections.php, the failing test output and the test files, with the crawler wording dropped.",
+   "session": "st-120-261223041405"
   }
  ]
 }
