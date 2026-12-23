@@ -40,7 +40,7 @@ $ok('(a) the call has at most 10 keys (GitHub\'s client_payload limit)', $sent &
 // a missing input refuses the start with its reason, never a blind run
 $b = $mk('Verify with no Done-when'); $calls = [];
 $tb = $S::addTask($pdo, $b, 'Verify it', 'verify', 'Verifier', 'test');
-$ok('(a) a missing input refuses the start with its reason; nothing is sent', !array_filter($calls, fn ($c) => (int) $c['task'] === $tb) && $task($tb)['status'] === 'Blocked' && strpos((string) $task($tb)['next_step'], 'the start was refused: its packet lacks the Done-when') !== false, [$task($tb), $calls]);
+$ok('(a) a missing input refuses the start with its reason; nothing is sent', !array_filter($calls, fn ($c) => (int) $c['task'] === $tb) && $task($tb)['status'] === 'No-go' && strpos((string) $task($tb)['next_step'], 'the start was refused: its packet lacks the Done-when') !== false, [$task($tb), $calls]);
 // the Work ticket's current Done-when (item 7)
 $pdo->exec("INSERT INTO control_gauge_tasks (id, done_when) VALUES (77, 'the current Done-when, edited after intake')");
 $c = $mk('From Work', "Old words\n\nDone when: the original words"); $pdo->exec("UPDATE support_tickets SET legacy_task_id = 77 WHERE id = $c");
@@ -52,8 +52,8 @@ $ok('(7) seen again unchanged: no second line', $lines($c, 'Done-when %from Work
 
 // ---- (b) each action type is applied or refused, with a thread line ----------------------------------------------------------------------
 $d = $mk('Actions'); $SQ = $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d")->fetchColumn();
-$t1 = $S::addTask($pdo, $d, 'One', 'task', 'Support agent', 'test'); $t2 = $S::addTask($pdo, $d, 'Two', 'task', 'Support agent', 'test');
-$pdo->exec("UPDATE support_tasks SET status = 'Open' WHERE ticket_id = $d");   // held at Open: this part reads the applier, not the runners
+$t1 = $S::addTask($pdo, $d, 'One', 'task', 'Support agent', 'test'); $t2 = $S::addTask($pdo, $d, 'Two', 'task', 'Support agent', 'test'); $t3 = $S::addTask($pdo, $d, 'Ask', 'task', 'Support agent', 'test');
+$pdo->exec("UPDATE support_tasks SET status = 'Queued', call_id = '', next_step = '' WHERE ticket_id = $d");   // held at Queued: this part reads the applier, not the runners
 $good = [
     ['type' => 'move', 'event' => 'picked_up', 'reason' => 'the owner took it', 'owner' => 'Project Manager'],
     ['type' => 'set_field', 'field' => 'done_when', 'value' => 'every line shows', 'cite' => 'Jason, 2026-12-23'],
@@ -64,6 +64,7 @@ $good = [
     ['type' => 'task_done', 'task_id' => $t1, 'evidence' => 'read the page: every line shows'],
     ['type' => 'reply', 'body' => 'We fixed the page.'],
     ['type' => 'release', 'zip' => 'fix-x.zip'],
+    ['type' => 'question', 'task_id' => $t3, 'to' => 'Project Manager', 'question' => 'Which page is meant?'],   // #2263 A2
 ];
 $bad = [
     ['type' => 'set_field', 'field' => 'done_when', 'value' => 'no cite'],
@@ -76,20 +77,22 @@ $bad = [
     ['type' => 'reply', 'body' => ''],
     ['type' => 'release', 'zip' => 'not a zip'],
     ['type' => 'delete_ticket'],
+    ['type' => 'question', 'task_id' => $t1, 'question' => 'no owner named'],
 ];
 $pdo->exec("UPDATE support_tickets SET status = 'Incoming' WHERE id = $d");
-$before = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d AND (body LIKE 'Applied (%' OR body LIKE 'Refused (%')")->fetchColumn();
+$before = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d AND (body LIKE 'Applied (agent, the Project Manager)%' OR body LIKE 'Refused (agent, the Project Manager)%')")->fetchColumn();   // the actions' own lines (#2263 A2: a sent task no longer picks the ticket up, so the move here pulls the playbook, whose code-done step says its own line)
 $rg = $R::applyActions($pdo, $d, $good, 'the Project Manager', 'agent');
 $miss = array_values(array_filter($rg, fn ($r) => !$r['ok']));
 $types = array_values(array_unique(array_column($rg, 'type'))); sort($types); $want = SupportRun::ACTION_TYPES; sort($want);
-$ok('(b) each of the eight action types is applied', !$miss && count($rg) === 9 && $types === $want, $miss ?: array_column($rg, 'type'));
+$ok('(b) each of the nine action types is applied (question: #2263 A2)', !$miss && count($rg) === 10 && $types === $want, $miss ?: array_column($rg, 'type'));
+$ok('(b) question: the task is No-go with its one question, and no task is made', $task($t3)['status'] === 'No-go' && strpos((string) $task($t3)['next_step'], 'Question to Project Manager: Which page is meant?') === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE 'Resolve task #$t3:%'")->fetchColumn() === 0, $task($t3));
 $k = $S::ticket($pdo, $d);
 $ok('(b) set_field set the Done-when and the tier, each with its cite', (string) $k['done_when'] === 'every line shows' && (int) $k['tier'] === 3 && $lines($d, 'Applied (agent, the Project Manager): set_field: set done_when: every line shows (cite: Jason, 2026-12-23)') === 1);
 $ok('(b) task_withdraw: Withdrawn with its reason; task_done: Done; task_add: a new task', $task($t2)['status'] === 'Withdrawn' && $task($t1)['status'] === 'Done' && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $d AND task = 'Three'")->fetchColumn() === 1);
 $ok('(b) move went through the engine; reply was delivered; release named its zip', (string) $k['status'] === 'Diagnosing' && $S::hasDeliveredReply($pdo, $d) && $lines($d, 'Applied (%): release: fix-x.zip sent%') === 1, $k['status']);
 $rb = $R::applyActions($pdo, $d, $bad, 'the Project Manager', 'agent');
 $ok('(b) each bad action is refused, none applied', count($rb) === count($bad) && !array_filter($rb, fn ($r) => $r['ok']), array_column($rb, 'line'));
-$after = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d AND (body LIKE 'Applied (%' OR body LIKE 'Refused (%')")->fetchColumn();
+$after = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d AND (body LIKE 'Applied (agent, the Project Manager)%' OR body LIKE 'Refused (agent, the Project Manager)%')")->fetchColumn();   // the actions' own lines (#2263 A2: a sent task no longer picks the ticket up, so the move here pulls the playbook, whose code-done step says its own line)
 $ok('(b) a thread line for every action, applied or refused', $after - $before === count($good) + count($bad), [$before, $after]);
 $ok('(b) a refusal says why', $lines($d, 'Refused (agent, the Project Manager): set_field: a field is set with its cite%') === 1 && $lines($d, 'Refused (%): delete_ticket: not an action this applier takes%') === 1);
 $ok('(b) a Withdrawn task holds nothing: counts leave it out', $S::taskCounts($pdo, $d)[0] === (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $d AND status <> 'Withdrawn' AND task NOT LIKE 'Resolve task #%'")->fetchColumn() && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $d AND status = 'Withdrawn'")->fetchColumn() === 1, $S::taskCounts($pdo, $d));
@@ -104,7 +107,7 @@ $out = $move(['task' => $te, 'ticket' => $e, 'event' => 'result', 'outcome' => '
 $ok('result done: its actions applied, the task Done', $task($te)['status'] === 'Done' && $lines($e, 'Applied (agent, st-e): ruling: the page is right%') === 1 && $lines($e, 'Applied (agent, st-e): task_add: Follow up%') === 1, [$out, $task($te)]);
 $out = $move(['task' => $tf, 'ticket' => $e, 'event' => 'result', 'outcome' => 'question', 'evidence' => 'the request names two pages', 'to' => 'Project Manager', 'question' => 'Which page is meant?', 'session' => 'st-f']);
 $q1 = $pdo->query("SELECT * FROM support_tasks WHERE task LIKE 'Resolve task #$tf:%'")->fetchAll(PDO::FETCH_ASSOC);
-$ok('result question: the task waits on ONE question to its named owner, one task for that owner', $task($tf)['status'] === 'Blocked' && strpos((string) $task($tf)['next_step'], 'Question to Project Manager: Which page is meant?') === 0 && count($q1) === 1 && $q1[0]['agent'] === 'Project Manager', [$out, $task($tf), $q1]);
+$ok('result question: the task stops with ONE question to its named owner, through the applier, and no task is made (#2263 A2)', $task($tf)['status'] === 'No-go' && strpos((string) $task($tf)['next_step'], 'Question to Project Manager: Which page is meant?') === 0 && count($q1) === 0 && $lines($e, 'Applied (agent, st-f): question: task #' . $tf . ' stops: Question to Project Manager: Which page is meant?%') === 1, [$out, $task($tf), $q1]);
 $out = $move(['task' => $tg, 'ticket' => $e, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'x', 'session' => 'st-g']);
 $ok('a malformed result is refused, and an alert is on its ticket', strpos($out[0], 'refused: the outcome is done, nogo or question') !== false && $lines($e, 'Alert: support move % (task #' . $tg . ') was not applied%') === 1, $out);
 $th = $S::addTask($pdo, $e, 'Do four', 'task', 'Support agent', 'test');
@@ -114,7 +117,9 @@ $out = $move(['task' => $th, 'ticket' => $e, 'event' => 'task_done', 'evidence' 
 $ok('a task_done that changes nothing (already done) is refused with an alert, never counted as applied', strpos($out[0], 'refused:') !== false && $lines($e, 'Alert: support move % (task #' . $th . ') was not applied%') === 1, $out);
 $ti = $S::addTask($pdo, $e, 'Do five', 'task', 'Support agent', 'test');
 $out = $move(['task' => $ti, 'ticket' => $e, 'event' => 'cannot', 'why' => 'it needs the live site, which this run cannot read', 'session' => 'st-i']);
-$ok('(f) the old cannot form still stops the task with its why', $task($ti)['status'] === 'Blocked' && strpos($out[0], 'applied:') !== false, $out);
+$ok('(f) the old cannot form is applied: the stop rule runs it once more (#2263 A2)', $task($ti)['status'] === 'Queued' && (int) $task($ti)['tries'] === 1 && strpos($out[0], 'applied:') !== false && $lines($e, 'Retry 1 of 1: task #' . $ti . ' runs once more%') === 1, $out);
+$out = $move(['task' => $ti, 'ticket' => $e, 'event' => 'cannot', 'why' => 'it still needs the live site', 'session' => 'st-i2']);
+$ok('(f) a second cannot stops it with its why and one question', $task($ti)['status'] === 'No-go' && strpos((string) $task($ti)['next_step'], 'No-go: st-i2 could not do it: it still needs the live site') === 0 && strpos((string) $task($ti)['next_step'], ' · Question to Project Manager: ') !== false, [$out, $task($ti)]);
 $tj = $S::addTask($pdo, $e, 'Do six', 'task', 'Support agent', 'test');
 $out = SupportRun::fromGit($pdo, json_encode(['moves' => [['task' => $tj, 'ticket' => $e, 'event' => 'task_done', 'evidence' => 'no n', 'session' => 'st-j']]]));
 $ok('a move with no n is an alert on its ticket (never dropped in silence)', $lines($e, 'Alert: support move (task #' . $tj . ', no n) was not applied%') === 1);

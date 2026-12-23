@@ -1,6 +1,7 @@
 <?php
-// Jason, 2026-12-23: tasks sent to a session whose run never recorded a result stayed Working for 3.5 days. SupportRun::lostCalls sends such a
-// task again after LOST_CALL_MIN, at most LOST_CALL_TRIES times, then hands it to the Project Manager. Real SupportQueue/SupportRun on MariaDB.
+// Jason, 2026-12-23: tasks sent to a session whose run never recorded a result stayed Working for 3.5 days. #2263 A2: SupportRun::lostCalls finds
+// a call older than LOST_CALL_MIN that never confirmed its start (Queued) or never returned (Running): a timeout, the stop rule's. It runs again
+// once at most (a new call), then stops with ONE question to the Project Manager, and no task is made. Real SupportQueue/SupportRun on MariaDB.
 //   MYSQL_TEST_DSN=… php lost_calls.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -15,14 +16,16 @@ SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothin
 $pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
 $id = $S::open($pdo, ['channel' => 'Customer', 'category' => 'Request', 'area' => SupportQueue::areas()[0], 'subject' => 'Lost call', 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 2], 'test');
 $tid = $S::addTask($pdo, $id, 'Write the plan', 'plan', 'Project Manager', 'test');
-$set = function (string $call) use ($pdo, $tid) { $pdo->prepare("UPDATE support_tasks SET status = 'Working', call_id = ? WHERE id = ?")->execute([$call, $tid]); };
-$st = fn () => $pdo->query("SELECT status, call_id, next_step FROM support_tasks WHERE id = $tid")->fetch(PDO::FETCH_ASSOC);
+$set = function (string $call, string $status = 'Running') use ($pdo, $tid) { $pdo->prepare("UPDATE support_tasks SET status = ?, call_id = ? WHERE id = ?")->execute([$status, $call, $tid]); };
+$st = fn () => $pdo->query("SELECT status, call_id, next_step, tries FROM support_tasks WHERE id = $tid")->fetch(PDO::FETCH_ASSOC);
+$tasks = fn () => (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $id")->fetchColumn();
 $set('st-' . $tid . '-' . gmdate('ymdHis', time() - 10 * 60)); $calls = [];
-$ok('a call 10 minutes old is left alone', SupportRun::lostCalls($pdo) === 0 && $st()['status'] === 'Working' && !$calls);
-$set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400)); $calls = [];
+$ok('a call 10 minutes old is left alone', SupportRun::lostCalls($pdo) === 0 && $st()['status'] === 'Running' && !$calls);
+$set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400)); $calls = []; $n0 = $tasks();
 $r = SupportRun::lostCalls($pdo);
-$ok('a call 4 days old with no result is sent again: a new call, said on the thread', $r === 1 && count($calls) === 1 && $st()['status'] === 'Working' && $st()['call_id'] !== '' , [$r, $st(), count($calls)]);
-$set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400)); SupportRun::lostCalls($pdo);
-$set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400)); $calls = [];
-$ok('after two tries it is not sent a third time: it is handed to the Project Manager as a task that runs', SupportRun::lostCalls($pdo) === 0 && $st()['status'] === 'Blocked' && strpos((string) $st()['next_step'], 'waiting on its resolving task (Project Manager)') !== false && count(array_filter($calls, fn ($p) => (int) $p['task'] === $tid)) === 0 && count($calls) === 1, [$st(), $calls]);
+$ok('a call 4 days old with no result is a timeout: it runs once more (a new call, Queued until its start is confirmed), said on the thread', $r === 1 && count($calls) === 1 && $st()['status'] === 'Queued' && (int) $st()['tries'] === 1 && $st()['call_id'] !== '' && strpos((string) $st()['next_step'], 'Queued: sent to its session') === 0, [$r, $st(), count($calls)]);
+$set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400), 'Queued'); $calls = [];
+$r = SupportRun::lostCalls($pdo);
+$ok('the retry\'s run never confirmed its start either: it is not sent a third time; it stops with ONE question to the Project Manager and no task is made', $r === 1 && !$calls && $st()['status'] === 'No-go' && strpos((string) $st()['next_step'], 'No-go: timed out: call st-' . $tid . '-') === 0 && strpos((string) $st()['next_step'], 'its run never confirmed its start') !== false && strpos((string) $st()['next_step'], ' · Question to Project Manager: ') !== false && $tasks() === $n0, [$st(), $calls, $tasks(), $n0]);
+$ok('a stopped task is not timed out again', SupportRun::lostCalls($pdo) === 0 && $st()['status'] === 'No-go');
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);

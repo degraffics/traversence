@@ -91,7 +91,7 @@ $tier0 = $tierOf($c);
 $clock = strtotime($ev['next'] . ' UTC') + 1;
 $res = $S::tick($pdo, gmdate('Y-m-d H:i:s', $clock), $retry);
 $rl = $lines($c, 'reply')[0];
-$ok('after the fifth try it gives up: the reply says Not delivered with the reason, the ticket is Escalated (tier +1), and it is never tried again', $res['gave_up'] === 1 && (int) $rl['delivered'] === 0 && strpos($rl['delivery'], 'after 5 tries') !== false && $status($c) === 'Escalated' && $tierOf($c) === $tier0 + 1 && json_decode($rl['evidence'], true)['done'] === 'gave_up', [$res, $rl, $status($c)]);
+$ok('after the fifth try it gives up: the reply says Not delivered with the reason, the ticket is Escalated (the clock\'s moves never raise its tier: #2328, #2263 A2), and it is never tried again', $res['gave_up'] === 1 && (int) $rl['delivered'] === 0 && strpos($rl['delivery'], 'after 5 tries') !== false && $status($c) === 'Escalated' && $tierOf($c) === $tier0 && json_decode($rl['evidence'], true)['done'] === 'gave_up', [$res, $rl, $status($c)]);
 $n0 = count($calls); $S::tick($pdo, gmdate('Y-m-d H:i:s', $clock + 86400), $retry);
 $ok('a gave-up reply is not tried again', count($calls) === $n0);
 $d = $mk('Seam: held then sent', []); $to($d, 'Diagnosing');
@@ -108,16 +108,16 @@ $crit = $mk('Critical in Diagnosing', ['priority' => 1]); $to($crit, 'Diagnosing
 $rout = $mk('Routine in Diagnosing', ['priority' => 4]); $to($rout, 'Diagnosing');
 $back($crit, 16); $back($rout, 16);
 $res = $S::tick($pdo);
-$ok('a Critical ticket 16 minutes in Diagnosing (15 allowed) is Escalated, tier +1, with the thread line "Time allowed passed"', $status($crit) === 'Escalated' && $tierOf($crit) === 2 && $has($crit, 'Time allowed passed') && $has($crit, '16 minutes in Diagnosing, 15 allowed'), $lines($crit));
+$ok('a Critical ticket 16 minutes in Diagnosing (15 allowed) is Escalated, its tier unchanged (#2328: time never changes a tier), with the thread line "Time allowed passed"', $status($crit) === 'Escalated' && $tierOf($crit) === 1 && (int) $row($crit)['priority'] === 1 && $has($crit, 'Time allowed passed') && $has($crit, '16 minutes in Diagnosing, 15 allowed'), $lines($crit));
 $ok('a Routine ticket 16 minutes in (a day allowed) is untouched', $status($rout) === 'Diagnosing' && $tierOf($rout) === 1);
 $last = array_values(array_filter($lines($crit, 'status'), fn ($l) => $l['to_status'] === 'Escalated'))[0];
 $ok('the move is by the engine: the line is a status line from Diagnosing to Escalated, by "the clock"', $last['from_status'] === 'Diagnosing' && $last['agent'] === 'the clock');
 $S::tick($pdo);
-$ok('the clock does not escalate it again before another period (status_at moved)', $tierOf($crit) === 2);
+$ok('the clock does not escalate it again before another period (status_at moved); the tier never moves', $tierOf($crit) === 1);
 $back($crit, 31); $S::tick($pdo);
 // Jason, 2026-12-23 (no dead ends) and his ruling on #2328 (time raises priority, never tier): an Escalated ticket gets the CEO's task to answer it
 $ans = $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $crit AND task LIKE 'Answer the escalation%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
-$ok('an Escalated ticket is given the CEO\'s task to answer its question (the watchdog, on the clock)', is_array($ans) && $ans['agent'] === 'CEO' && in_array($ans['status'], ['Working', 'Blocked'], true), $ans);
+$ok('an Escalated ticket is given the CEO\'s task to answer its question (the watchdog, on the clock)', is_array($ans) && $ans['agent'] === 'CEO' && in_array($ans['status'], ['Queued', 'Running', 'No-go'], true), $ans);
 $back($crit, 31); $S::tick($pdo); $back($crit, 31); $S::tick($pdo);
 $ok('it stays Escalated while its answer is under way (how time moves tier or priority is #2328\'s, Jason\'s ruling of 2026-12-19)', $status($crit) === 'Escalated', $status($crit));
 $ok('it is asked once, not on every tick', (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $crit AND task LIKE 'Answer the escalation%'")->fetchColumn() === 1);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""#2263 Release A: support_move.py's result form (the return contract) and its refusals; the done and cannot forms keep working.
+"""#2263 Release A (A2: started and question): support_move.py's result form (the return contract) and its refusals; the done and cannot forms keep working.
     python3 tools/support-step5-tests/test_support_move_result.py"""
 import json, os, sys, tempfile
 
@@ -41,5 +41,12 @@ with tempfile.TemporaryDirectory() as t:
     a = sm.add(f, 3, 1, 'the old done form', 'st-3'); b = sm.add_cannot(f, 4, 1, 'needs the live site to read it', 'st-4')
     mm = json.load(open(f))['moves']
     ok('the old done and cannot forms still write their moves', (a, b) == (1, 2) and mm[0]['event'] == 'task_done' and mm[1]['event'] == 'cannot')
+# #2263 A2: the run's start (support-task.yml's first step) and the question action
+d2 = {'moves': [{'n': 7}]}
+n = sm.add_started(d2, 12, 3, 'st-12-261223190000', '987')
+m = d2['moves'][-1]
+ok('started: the next n, the move names its task, ticket, call and run, with evidence', n == 8 and m['event'] == 'started' and m['task'] == 12 and m['ticket'] == 3 and m['call'] == 'st-12-261223190000' and m['run'] == '987' and m['evidence'] and m['session'] == 'st-12-261223190000')
+ok('refused: a start with no call or no run', 'call' in refused(lambda: sm.add_started(d2, 1, 1, '', '1')) and 'run' in refused(lambda: sm.add_started(d2, 1, 1, 'st-1', ' ')))
+ok('a question is an action type the applier takes', 'question' in sm.ACTION_TYPES and refused(lambda: sm.check_actions([{'type': 'question', 'task_id': 1, 'to': 'PM', 'question': 'Which?'}])) == '')
 print('%d failed' % fails)
 sys.exit(1 if fails else 0)

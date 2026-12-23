@@ -26,13 +26,13 @@ $sub = '<?php class GaugeTasks { public static function decisions(): array { ret
 $f = tempnam(sys_get_temp_dir(), 'adr') . '.php'; file_put_contents($f, $sub); $r = json_decode((string) shell_exec('php ' . escapeshellarg($f) . ' 2>&1'), true); unlink($f);
 $ok('AdrCheck reads a decision the register says is replaced by itself as standing (answer set, no conflict)', is_array($r) && ($r['answer'] ?? '') === 'set' && strpos((string) $r['line'], 'replaced') === false, $r);
 
-// an imported ticket (legacy_task_id) with flagged values, in the state the 12 live tickets are in: the Diagnostic gave No-go, the confirm task is Working on a call that never returned
+// an imported ticket (legacy_task_id) with flagged values, in the state the 12 live tickets are in: the Diagnostic gave No-go, the confirm task is Running on a call that never returned (#2263 A2: Working before)
 $ask = fn (array $t) => ['answer' => 'ask', 'line' => 'for the ADR manager: 0184 is replaced by 0184.', 'by' => 'test', 'src' => []];
 $S::$adrSeam = $ask;
 $a = $mk('Imported build ticket', 'Request', ['legacy_task_id' => 4242]);
 $ta = $S::addTask($pdo, $a, 'Confirm category and area (needs mapping: area, tier)', 'diagnose', 'Project Manager', 'test');
 $tb = (int) ($tk($a, 'ADR%')['id'] ?? 0);   // the playbook's own first Diagnosing step, pulled when the ticket entered Diagnosing
-$pdo->exec("UPDATE support_tasks SET status = 'Working', call_id = 'st-old', done_at = NULL, evidence = NULL, next_step = '' WHERE id = $ta");
+$pdo->exec("UPDATE support_tasks SET status = 'Running', call_id = 'st-old', done_at = NULL, evidence = NULL, next_step = '' WHERE id = $ta");
 $ok('an "ask" no longer blocks: the ADR task is Done after its first Diagnostic, open for Planning (Jason, 2026-12-19)', (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tb")->fetchColumn() === 'Done');
 $S::$adrSeam = fn (array $t) => ['answer' => 'set', 'line' => 'already set: 0184 (The support queue), decisions/0184-the-support-queue.md', 'by' => 'test', 'src' => []];
 $calls = [];
@@ -57,6 +57,6 @@ $ok('read once at creation and done; reclaim reads it no more', $r1 === 1 && $r2
 $calls = [];
 $c = $mk('New flagged', 'Request');
 $tc = $S::addTask($pdo, $c, 'Confirm category and area (needs mapping: area)', 'diagnose', 'Project Manager', 'test');
-$ok('a new ticket with flags is still a session call', count(array_filter($calls, fn ($p) => (int) $p['task'] === $tc)) === 1 && (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tc")->fetchColumn() === 'Working', $calls);
+$ok('a new ticket with flags is still a session call', count(array_filter($calls, fn ($p) => (int) $p['task'] === $tc)) === 1 && (string) $pdo->query("SELECT status FROM support_tasks WHERE id = $tc")->fetchColumn() === 'Queued', $calls);
 $ok('SupportRun.php and AdrCheck.php are clean PHP 8.0', (function () use ($app) { foreach (['SupportRun', 'AdrCheck'] as $f) if (strpos((string) shell_exec('php -l ' . escapeshellarg($app . '/lib/' . $f . '.php') . ' 2>&1'), 'No syntax errors') === false) return false; return true; })());
 echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);

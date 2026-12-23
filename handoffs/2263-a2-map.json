@@ -1,0 +1,204 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "task-states-a2",
+ "checked_against": "degraffics/traverse-3way-sync main 0d654e1 (Sync: 2026-12-23 18:06 UTC, A1 live as release #832); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onStarted"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:block"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:handOff"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:lostCalls"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:ensureTaskColumns"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:applyResult",
+  "app/lib/SupportRun.php:fromGit",
+  "app/lib/SupportRun.php:onCannot",
+  "app/lib/SupportRun.php:rerun",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:ensureTaskColumns",
+  "app/lib/SupportQueue.php:tick"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:onStarted",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Working",
+     "Blocked",
+     "handOff",
+     "Resolve task #",
+     "time_exceeded",
+     "tier++",
+     "started",
+     "Running"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:handOff",
+     "app/lib/SupportRun.php:lostCalls",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportQueue.php:tick",
+     "tools/page-audit/support_move.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:questionFor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Working",
+     "Blocked",
+     "handOff",
+     "Resolve task #",
+     "time_exceeded",
+     "tier++",
+     "started",
+     "Running"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportRun.php:handOff",
+     "app/lib/SupportRun.php:lostCalls",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportQueue.php:tick",
+     "tools/page-audit/support_move.py"
+    ]
+   }
+  }
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep on the mirror's sync-app and sync-storage for support_tasks, 'Open', 'Working', 'Blocked', handOff, Resolve task #, time_exceeded",
+   "decisions/0184 §2 (time never changes a tier, #2328) and §5's notes of 2026-12-23",
+   "handoffs/2263-release-a.md (A1's hand-off: what A2 is)"
+  ],
+  "found": [
+   "toSession set Working on GitHub's 204, before any run started (19 Dec: runs that never started sat Working for days).",
+   "block() handed every No-go to a new 'Resolve task #N' task (PM, then CEO, then an alarm); applyResult's question made one too.",
+   "SupportQueue::apply's time_exceeded raised the tier by one (0184 §2 said it must not since 2026-12-19)."
+  ],
+  "decision": "Extend in place (0184 §5's note of 2026-12-23): the states are renamed where they are written (SupportRun, SupportQueue, the ticket page's Run button) and old rows move once in ensureTaskColumns (guarded, safe twice); the stop rule replaces handOff's chain inside handOff and block (names kept); the question is one more typed action of the one applier; time_exceeded raises priority. No new table; one guarded column (support_tasks.tries)."
+ },
+ "gaps": [
+  {
+   "name": "The question's owner answering in one click",
+   "what": "A stopped task's question is answered with Run, a typed action or a withdrawal; the page has no reply box on the question itself.",
+   "suggest": "Suggest a change to 0184 §5: a reply box on the No-go line that sends the answer as the rerun's 'after' text."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the ticket's Resolution tasks",
+   "expected": "each task's state chip is Queued, Running, Done, No-go or Withdrawn; while paused, Queued with the pause's reason; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket page's main column",
+   "expected": "at least 95% of the screen width, nothing beside it, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "roles": []
+}
