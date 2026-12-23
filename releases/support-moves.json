@@ -942,6 +942,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #82, not rerun. Its answer has no FILE/RELEASE blocks (a CANNOT): the files it was given (UsageMeter, BatchFeeder, BatchRun) do not cover ticket 9's plan (handoffs/2067-r6i-plan-ticket9.md), which also changes pm-run.yml, triage.py, DecidingPm.php and TaskCall.php. Replacement: one build task scoped from that plan with all its files, after ticket 11's TaskCall release; the 'system' intake source gap is a separate ticket. Matches records b1ce4a9a5 and 66f865cf3.",
    "session": "st-118-261223071503"
+  },
+  {
+   "n": 116,
+   "task": 120,
+   "ticket": 12,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #84, not rerun. research/ai-results/site-build-rel-st84-261223041013/ is a CANNOT answer (no FILE/RELEASE blocks): it was not given app/lib/TaskCall.php or app/lib/Corrections.php, and had no failing output from verify-repeat-gate-2160-test.py or r6h_2067_db.php. Its title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part (research/ai-results/batch-2026-12-18e/src/support-queue-playbooks.json:590) and does not match ticket 12 (handoffs/2160-plan-ticket12.md: verify repeat gate; TaskCall skippedByGate/liveGap/start, Corrections::reverify). Plan says fix only what the test shows wrong. Replacement: first a task that runs the two tests against the sibling checkout and records output; only if one fails, one build task titled from the plan scope carrying TaskCall.php, Corrections.php and that output, claiming TaskCall first, after ticket 11's release. The 'system' intake-door gap is separate (same as tasks #82/#83 decisions). Nothing built; no Tier 5.",
+   "session": "st-120-261223072004"
   }
  ]
 }
