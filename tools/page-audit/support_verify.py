@@ -18,6 +18,14 @@ mirror (donewhen.run_tests). Go (every page read at both widths with its words, 
 failed, a test failed) or Unread (nothing it names could be read or run: the machinery's, never the ticket's) per item, with its evidence,
 go back as one move (support_move.py event verify_ticket) that the site applies through SupportRun::applyActions' 'verify' action; code
 moves the status. Prints "ITEM <n> <verdict> (<evidence>)" per item; exit 1 when any is No-go or the move was refused.
+
+#2263 B3 (support-moves 236: eight hollow Gos): an item is Go only when every check it names was read and passed. item_plan splits the item
+into its condition (its page with its query, a <qualifying>/<ticket> placeholder filled with the ticket under verification, who reads it,
+its widths; "Same" takes the item before's) and its checks: a selector's words, opening words, words it never holds, item count, disabled,
+enabled or title (read in the browser, live-read-dw.mjs evalChecks), the page's quoted words, a layout width, and its tests (a bare file
+name is found under tools/*-tests/). A check it can't map, a condition it can't set (another ticket's state, the Founder's login) or a
+placeholder it can't fill is Unread, named. The page opening at 1280 and 390 is evidence for the layout only. The run's summary says
+"recorded: move N, verdicts ...", so a red run (a No-go) is not taken for a broken check.
 """
 import json, os, re, subprocess, sys, zipfile
 
@@ -125,7 +133,7 @@ WIDTHS = (1280, 390)
 
 
 def ticket_items(raw):
-    """Pure: the site's items ([{text, pages}] or bare strings) as [{'n', 'text', 'pages'}]; at most 20."""
+    """Pure: the site's items ([{text, pages}] or bare strings) as [{'n', 'text', 'pages'}]; at most 20. A page keeps its query (#2263 B3)."""
     try:
         d = json.loads(raw or '[]')
     except ValueError:
@@ -135,79 +143,306 @@ def ticket_items(raw):
         t = x.get('text') if isinstance(x, dict) else x
         if not isinstance(t, str) or not t.strip():
             continue
-        pg = [p for p in ((x.get('pages') if isinstance(x, dict) else None) or []) if isinstance(p, str) and re.match(r'^/admin/[\w/-]+$', p)]
+        pg = [p for p in ((x.get('pages') if isinstance(x, dict) else None) or []) if isinstance(p, str) and re.match(r'^/admin/[\w/-]+(?:\?[\w=&%.,<>+-]*)?$', p)]
         out.append({'n': len(out) + 1, 'text': t.strip()[:1000], 'pages': pg[:4]})
     return out[:20]
 
 
-def item_plan(item, secs=None, olds=None, known=None):
-    """Pure: what the code reads for one item: (pages [{page, who, sizes, shows, what}], tests [repo path]). The site's pages carry the
-    item's quoted words too; a test is a path the item writes (tools/…-tests/…) or a "<name>-test passes" name found under tools/."""
+# ---- #2263 B3: an item's named checks, each read in the item's own condition, or Unread with what wasn't read --------------------------
+# The rule: an item is Go only when every check it names was read and passed. A page that opens at 1280 and 390 is evidence for the layout
+# only. A check the code can't map (prose, a manual step, the source, a style), a condition it can't set (another ticket's state, the
+# Founder's login), or a placeholder it can't fill makes the item Unread, naming it; never Go.
+
+QUOTED = re.compile(r"(?<![A-Za-z])'((?:[^']|'(?=[A-Za-z]))+?)'(?![A-Za-z])|\"([^\"]+?)\"|\u2018([^\u2019]+?)\u2019|\u201c([^\u201d]+?)\u201d")
+SELECTOR = r"(?<![\w/])(?:[a-z][a-z0-9]*)?(?:#[A-Za-z][\w-]*|\.[a-z][\w-]*|\[[\w-]+(?:[~|^$*]?=[^\]]+)?\])(?:[#.][\w-]+|\[[^\]]+\])*"
+PAGE_AT = re.compile(r"^(?:(?:on|in|at|open)\s+)?(/(?:admin|business|member|account|trvgo|listing)(?:/[\w.-]+)*)(\?[^\s]*)?\s*(.*)$", re.I)
+WHO = re.compile(r"^(?:(?:as|signed in as|read by)\s+)?(?:the\s+|a\s+)?(founder|jason|test executive|executive|non-founder(?:\s*\((?:the\s+)?test executive\))?|signed out|visitor|public)(?:'s login)?$", re.I)
+SIZES = re.compile(r"^(?:at\s+)?\d{3,4}(?:px)?(?:\s*(?:,|and|&)\s*\d{3,4}(?:px)?)*$", re.I)
+FILES = r"[\w.-]+\.(?:php|mjs|py|cjs)"
+TESTS = re.compile(r"^(?:(?:the\s+)?tests?(?:\s+files?)?:?\s+)?(" + FILES + r"(?:\s*(?:,|and)\s*" + FILES + r")*)(?:\s+pass(?:es)?)?$", re.I)
+NOUNS = {'row': 'tr', 'rows': 'tr', 'button': 'button', 'buttons': 'button', 'link': 'a', 'links': 'a', 'item': 'li', 'items': 'li'}
+PRED_START = r"(?:text\s+)?(?:begins|starts|never|not|does not|doesn't|lists|shows?|says|has|contains|disabled|enabled|is|are|title|titled)\b"
+HOLES = {'qualifying', 'ticket', 'id', 'this', 'this ticket', 'n', 'the ticket', 'ticket id'}
+
+
+def _quotes(s):
+    """Pure: (s with each quoted text as \x00<i>\x00, [texts])."""
+    words = []
+
+    def rep(m):
+        words.append(next(g for g in m.groups() if g is not None).strip())
+        return '\x00%d\x00' % (len(words) - 1)
+    return QUOTED.sub(rep, s), words
+
+
+def _back(s, words):
+    return re.sub('\x00(\\d+)\x00', lambda m: "'%s'" % words[int(m.group(1))], s)
+
+
+def _segments(text):
+    """Pure: the item's parts: split on ' · ' and ';' outside quotes."""
+    s, words = _quotes(text)
+    out = []
+    for a in re.split(r'\s+\u00b7\s+|;\s+|;$', s):
+        a = a.strip().rstrip('.').strip()
+        if a:
+            out.append((a, words))
+    return out
+
+
+def _pred(pred, words, no=''):
+    """Pure: one predicate on a selector, as ({op, words|n}, leftover) or (None, the whole text)."""
+    Q = '\x00(\\d+)\x00'
+    w = lambda m, i=1: words[int(m.group(i))]
+    tries = [
+        (r'(?:text\s+)?(?:begins|starts)(?:\s+with)?\s+' + Q, lambda m: {'op': 'begins', 'words': w(m)}),
+        (r"(?:never|not|does not|doesn't|no)\s+(?:contains?|shows?|says|has)\s+" + Q, lambda m: {'op': 'lacks', 'words': w(m)}),
+        (r'(?:lists|shows|has)\s+(\d+)\s+(?:items?|rows?|entries|lines|cards)\b', lambda m: {'op': 'count', 'n': int(m.group(1))}),
+        (r'(?:shows?|says|reads|contains|has|names|displays)\s+' + Q, lambda m: {'op': 'has', 'words': w(m)}),
+        (r"(?:shows?|says|names|displays)\s+(?:the|its)\s+ticket(?:'s)?\s+number\b", (lambda m: {'op': 'has', 'words': no}) if no else None),
+        (r'(?:(?:is|are)\s+)?disabled\b', lambda m: {'op': 'disabled'}),
+        (r'(?:(?:is|are)\s+)?enabled\b', lambda m: {'op': 'enabled'}),
+        (r'(?:with\s+)?(?:the\s+|a\s+|its\s+)?title\s+' + Q + r'|titled\s+' + Q, lambda m: {'op': 'title', 'words': words[int(m.group(1) or m.group(2))]}),
+        (r'(?:(?:is|are)\s+)?(?:shown|visible|present|on the page)\b', lambda m: {'op': 'exists'}),
+    ]
+    for rx, mk in tries:
+        m = re.match(rx, pred, re.I)
+        if m and mk:
+            return mk(m), pred[m.end():].strip(' ,')
+    return None, pred
+
+
+def _check_clause(c, words, no=''):
+    """Pure: one check clause as [check]; a check is {kind: sel|words|layout|unread, ...} with its text."""
+    out = []
+    for sub in re.split(r',?\s+and\s+(?=(?:every\s+|each\s+|all\s+|both\s+|the\s+)?' + SELECTOR + r')', c):
+        sub = sub.strip(' ,')
+        m = re.match(r'^(?:(every|each|all|both|the)\s+)?(' + SELECTOR + r')(?:\s+(rows?|buttons?|links?|items?|text))?\b\s*(.*)$', sub, re.I)
+        if m:
+            sel = m.group(2) + ((' ' + NOUNS[m.group(3).lower()]) if m.group(3) and m.group(3).lower() in NOUNS else '')
+            every = bool(m.group(1)) and m.group(1).lower() in ('every', 'each', 'all', 'both')
+            rest = m.group(4).strip()
+            if not rest:
+                out.append({'kind': 'unread', 'text': _back(sub, words), 'why': 'it says nothing to check on %s' % sel}); continue
+            for pr in re.split(r'(?:,\s*|\s+and\s+)(?=' + PRED_START + ')', rest, flags=re.I):
+                while pr:
+                    ck, left = _pred(pr, words, no)
+                    if ck is None:
+                        out.append({'kind': 'unread', 'text': '%s %s' % (sel, _back(pr, words)), 'why': 'not a check the code can map to %s' % sel}); break
+                    ck.update(kind='sel', sel=sel, all=every, text='%s %s' % (sel, _back(pr[:len(pr) - len(left)].strip(' ,'), words)))
+                    out.append(ck)
+                    pr = left
+            continue
+        m = re.match(r'^(?:the\s+page\s+)?(?:scroll\s*width|scrollWidth)\s*(?:<=|\u2264|<|is at most)\s*(\d{3,4})(?:px)?$', sub, re.I)
+        if m:
+            out.append({'kind': 'layout', 'width': int(m.group(1)), 'text': _back(sub, words)}); continue
+        if re.match(r'^(?:the\s+page\s+(?:has\s+)?)?no sideways scroll(?:\s+at\s+(\d{3,4}))?$', sub, re.I):
+            wm = re.search(r'(\d{3,4})', sub)
+            out.append({'kind': 'layout', 'width': int(wm.group(1)) if wm else 0, 'text': _back(sub, words)}); continue
+        m = re.match(r'^(?:the\s+page\s+)?(?:shows?|says|reads|displays)\s+\x00(\d+)\x00$|^\x00(\d+)\x00\s+(?:shows?|is shown|appears|is on (?:it|the page))$', sub, re.I)
+        if m:
+            out.append({'kind': 'words', 'words': words[int(m.group(1) or m.group(2))], 'text': _back(sub, words)}); continue
+        out.append({'kind': 'unread', 'text': _back(sub, words), 'why': 'no selector, quoted words or test in it for the code to read'})
+    return out
+
+
+def find_test(name, page='', docs=DOCS):
+    """(repo path, '') for a test named in an item, or ('', why). A bare file name answers to one file of that name under tools/*-tests/;
+    several are narrowed to those whose text names the item's page (its last part, spaces and dashes ignored)."""
+    if '/' in name:
+        return (name, '') if os.path.isfile(os.path.join(docs, name)) else ('', 'no such test in the repo')
+    import glob
+    c = sorted(os.path.relpath(f, docs).replace(os.sep, '/') for f in glob.glob(os.path.join(docs, 'tools', '*-tests', '**', name), recursive=True))
+    if not c:
+        return '', 'no test named %s under tools/*-tests/' % name
+    if len(c) > 1 and page:
+        key = re.sub(r'[^a-z0-9]', '', page.split('?')[0].rstrip('/').rsplit('/', 1)[-1].lower())
+        hit = [f for f in c if key and key in re.sub(r'[^a-z0-9]', '', open(os.path.join(docs, f), errors='replace').read().lower())]
+        c = hit or c
+    if len(c) > 1:
+        return '', '%d tests are named %s (%s): name its folder' % (len(c), name, ', '.join(c[:4]))
+    return c[0], ''
+
+
+def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None, docs=DOCS):
+    """Pure but for finding a test's file: what the code reads for one item, as {ctx, pages, tests, checks}.
+    ctx {page, who, sizes, why}: the page and condition the item states ("Same" takes the item before's); why says what condition the
+    code can't set (then its page checks are Unread). checks: every check the item names, each {kind, text, ...}."""
     text = item['text']
-    pages = {p['page']: p for p in donewhen.pages(text, secs or {}, olds or {})}
-    words = []   # the item's quoted words (what its page must show), as donewhen quotes them
-    for m in donewhen.QUOTE.finditer(text):
-        w = next((g for g in m.groups() if g), '').strip()
-        if 2 <= len(w) <= 300 and w not in words:
-            words.append(w)
-    for p in item.get('pages') or []:
-        e = pages.setdefault(p, {'page': p, 'who': 'executive', 'sizes': list(WIDTHS), 'shows': [], 'what': text[:300]})
-        for w in words:
-            if w not in e['shows']:
-                e['shows'].append(w)
+    same = re.match(r'^\s*same\b', text, re.I)
+    ctx = {k: prev[k] for k in ('page', 'who', 'sizes') if same and prev and k in prev}
+    ctx.setdefault('who', 'executive'); ctx.setdefault('sizes', list(WIDTHS)); ctx['why'] = ''
+    sizes_named = []
+    checks, tests = [], []
+    for seg, words in _segments(text):
+        low = seg.lower()
+        m = re.match(r'^same\b,?\s*(.*)$', seg, re.I)
+        if m:
+            if not ctx.get('page'):
+                ctx['why'] = 'it says "Same" and no item before it names a page'
+            seg = m.group(1).strip()
+            if not seg:
+                continue
+            if not re.match(r'^(?:with no|without)\s', seg, re.I) and not PAGE_AT.match(seg):
+                ctx['why'] = 'its condition (%s) is not one the code can set: it reads only the ticket under verification' % _back(seg, words)
+                continue
+        m = re.match(r'^on\s+(TRV-\d{8}-\d+),?\s*(.*)$', seg, re.I)
+        if m:
+            seg = m.group(2).strip()
+            if not seg:
+                continue
+        m = re.match(r'^live\s*:\s*(.*)$', seg, re.I)
+        if m:
+            seg = m.group(1).strip()
+        if re.match(r'^manual\b', seg, re.I):
+            checks.append({'kind': 'unread', 'text': _back(seg, words), 'why': 'a manual check, not read by the code'}); continue
+        m = PAGE_AT.match(seg)
+        if m:
+            ctx['page'] = m.group(1) + (m.group(2) or '')
+            rest = m.group(3).strip(' ,')
+            if re.match(r'^(?:with no|without)\s+[\w -]+$', rest, re.I):
+                if m.group(2):
+                    ctx['why'] = 'its page has a query and says %s' % rest
+                continue
+            seg = rest
+            if not seg:
+                continue
+        if WHO.match(seg):
+            w = WHO.match(seg).group(1).lower()
+            ctx['who'] = 'founder' if w in ('founder', 'jason') else 'public' if w in ('signed out', 'visitor', 'public') else 'executive'
+            continue
+        if SIZES.match(seg):
+            sizes_named = [int(x) for x in re.findall(r'\d{3,4}', seg)]
+            continue
+        m = TESTS.match(seg)
+        if m and (re.match(r'^(?:the\s+)?tests?', seg, re.I) or not re.search(r'\s', seg.replace(', ', ',').replace(' and ', ','))):
+            for t in re.findall(FILES, m.group(1)):
+                tests.append(t)
+            continue
+        for t in donewhen.TEST_PATH.findall(seg):
+            tests.append(t)
+        for t in donewhen.NAMED_TEST.findall(seg):
+            tests.append(t)
+        if donewhen.TEST_PATH.search(seg) or donewhen.NAMED_TEST.search(seg):
+            continue
+        checks.extend(_check_clause(seg, words, no))
+    if sizes_named:
+        ctx['sizes'] = sizes_named
+    if not ctx.get('page') and (item.get('pages') or []):
+        ctx['page'] = item['pages'][0]
+    page = ctx.get('page') or ''
+    hole = re.search(r'<([^>]+)>', page)
+    if hole:
+        if hole.group(1).strip().lower() in HOLES and ticket:
+            page = page.replace(hole.group(0), str(ticket))
+        else:
+            ctx['why'] = ctx['why'] or 'its page holds a placeholder %s the code can\'t fill' % hole.group(0)
+    ctx['page'] = page
+    if ctx['who'] == 'founder':
+        ctx['why'] = ctx['why'] or "it reads as the Founder; the live read signs in only as the test Executive"
+    for c in checks:   # a layout check names its width: read the page at it too
+        if c['kind'] == 'layout' and c['width'] and c['width'] not in ctx['sizes']:
+            ctx['sizes'] = ctx['sizes'] + [c['width']]
     known = known if known is not None else {}
-    tests = []
-    for spec, _ in donewhen.named_tests(text):
-        path = spec if '/' in spec else known.get(spec) or known.get(re.sub(r'[-_]?tests?$', '', spec))
-        if path and path not in tests:
-            tests.append(path)
-    return list(pages.values()), tests
+    paths = []
+    for t in tests:
+        if '/' in t:
+            path, why = t, ''
+        elif re.search(r'\.(?:php|mjs|py|cjs)$', t):
+            path, why = find_test(t, page, docs)
+        else:
+            path = known.get(t) or known.get(re.sub(r'[-_]?tests?$', '', t)) or ''
+            why = '' if path else 'no test named %s under tools/*-tests/' % t
+        if path:
+            if path not in [p for p, _ in paths]:
+                paths.append((path, ''))
+        else:
+            checks.append({'kind': 'unread', 'text': 'test %s' % t, 'why': why})
+    for i, c in enumerate(checks):
+        c['key'] = '%d.%d' % (item['n'], i + 1)
+    pages = []
+    if page and not ctx['why']:   # read in the item's own condition, or not at all
+        pages.append({'page': page, 'who': ctx['who'], 'sizes': list(ctx['sizes']), 'what': text[:300],
+                      'shows': [c['words'] for c in checks if c['kind'] == 'words'],
+                      'checks': [{k: c[k] for k in ('key', 'sel', 'op', 'n', 'words', 'all') if k in c} for c in checks if c['kind'] == 'sel']})
+    return {'ctx': ctx, 'pages': pages, 'tests': [p for p, _ in paths], 'checks': checks}
 
 
 def merged_dw(items, plans):
-    """Pure: the one read for every item: its pages together, each page's words from every item that names it."""
+    """Pure: the one read for every item: each page (query and all) once, with every item's words and selector checks on it."""
     out = {}
-    for (pages, _t) in plans:
-        for p in pages:
-            e = out.setdefault(p['page'], dict(p, shows=[]))
+    for pl in plans:
+        for p in pl['pages']:
+            e = out.setdefault((p['page'], p['who']), dict(p, shows=[], checks=[], sizes=[]))
+            for w in p.get('sizes') or []:
+                if w not in e['sizes']:
+                    e['sizes'].append(w)
             for w in p.get('shows') or []:
                 if w not in e['shows']:
                     e['shows'].append(w)
+            e['checks'].extend(p.get('checks') or [])
     return {'done_when': '\n'.join(i['text'] for i in items)[:2000], 'pages': list(out.values())}
 
 
-def judge_item(item, pages, tests, read_pages, test_results, url=''):
-    """Pure: (verdict, evidence) for one item from the read's donewhen.json pages and its tests' results [{test, ok, why}]."""
-    parts, bad, unread = [], 0, 0
-    for p in pages:
-        mine = set(p.get('shows') or [])
-        for w in WIDTHS:
-            r = next((x for x in read_pages if x.get('page') == p['page'] and int(x.get('width') or 0) == w), None)
+def _said(c, r):
+    if c.get('op') == 'count':
+        return '%s found' % r.get('count', 0)
+    return (r.get('saw') or '')[:60]
+
+
+def judge_item(item, plan, read_pages, test_results, url=''):
+    """Pure: (verdict, evidence) for one item: each check it names, read and passed, read and failed, or not read (and why)."""
+    ctx, parts, bad, unread, good = plan['ctx'], [], 0, 0, 0
+    page = ctx.get('page') or ''
+    reads = {int(x.get('width') or 0): x for x in read_pages if x.get('page') == page}
+    sizes = ctx.get('sizes') or list(WIDTHS)
+    for c in plan['checks']:
+        if c['kind'] == 'unread':
+            unread += 1; parts.append('%s: not read (%s)' % (c['text'], c['why'])); continue
+        if ctx.get('why') or not page:
+            unread += 1; parts.append('%s: not read (%s)' % (c['text'], ctx.get('why') or 'it names no page to read it on')); continue
+        for w in ([c['width']] if c['kind'] == 'layout' and c.get('width') else sizes):
+            r = reads.get(w)
             if r is None or not r.get('read'):
-                unread += 1
-                parts.append('%s at %d: not read (%s)' % (p['page'], w, (r or {}).get('why') or 'no read came back'))
-                continue
-            miss = [s.get('words') for s in (r.get('shows') or []) if s.get('found') is False and (s.get('words') in mine or str(s.get('words', '')).startswith('layout:'))]
-            seen = [s.get('words') for s in (r.get('shows') or []) if s.get('found') and s.get('words') in mine]
-            if miss:
-                bad += 1
-                parts.append('%s at %d: read; missing or failed: "%s"' % (p['page'], w, '", "'.join(map(str, miss))))
+                unread += 1; parts.append('%s at %d: not read (%s)' % (c['text'], w, (r or {}).get('why') or 'no read came back')); continue
+            if c['kind'] == 'layout':
+                ok = bool(r.get('wide')) if 'wide' in r else next((s.get('found') for s in r.get('shows') or [] if s.get('words') == 'layout: no sideways scroll'), None)
+                ok = None if ok is None else bool(ok)
+                why = '%s wide in %s' % (r.get('scrollW', '?'), r.get('viewW', w))
+            elif c['kind'] == 'words':
+                ok = next((s.get('found') for s in r.get('shows') or [] if s.get('words') == c['words']), None)
+                why = 'on the page' if ok else 'not on the page'
             else:
-                parts.append('%s at %d: read%s, no sideways scroll' % (p['page'], w, (', "%s" on it' % '", "'.join(map(str, seen))) if seen else ''))
-    for t in tests:
+                x = next((y for y in r.get('checks') or [] if y.get('key') == c['key']), None)
+                ok = None if x is None else x.get('ok')
+                why = (x or {}).get('why') or (_said(c, x) if x else 'the read did not evaluate it')
+            if ok is None:
+                unread += 1; parts.append('%s at %d: not read (%s)' % (c['text'], w, why))
+            elif ok:
+                good += 1; parts.append('%s at %d: passed (%s)' % (c['text'], w, why))
+            else:
+                bad += 1; parts.append('%s at %d: FAILED (%s)' % (c['text'], w, why))
+    if page and not ctx.get('why'):   # the standing layout (R17): evidence for the layout only, never a Go by itself
+        for w in sizes:
+            r = reads.get(w)
+            if r and r.get('read'):
+                lay = [s.get('words') for s in r.get('shows') or [] if str(s.get('words', '')).startswith('layout:') and s.get('found') is False]
+                if lay:
+                    bad += 1; parts.append('%s at %d: layout FAILED ("%s")' % (page, w, '", "'.join(lay)))
+                else:
+                    parts.append('%s at %d: opened, no sideways scroll (layout only)' % (page, w))
+    for t in plan['tests']:
         r = next((x for x in test_results if x.get('test') == t), None)
         if r is None or r.get('ok') is None:
-            unread += 1
-            parts.append('test %s: not run (%s)' % (t, (r or {}).get('why') or 'no result'))
+            unread += 1; parts.append('test %s: not run (%s)' % (t, (r or {}).get('why') or 'no result'))
         elif r.get('ok'):
-            parts.append('test %s: passed' % t)
+            good += 1; parts.append('test %s: passed' % t)
         else:
-            bad += 1
-            parts.append('test %s: failed (%s)' % (t, str(r.get('why') or '')[:200]))
-    if not pages and not tests:
-        return 'Unread', 'it names no page, ticket number or test the code can read (name one, or read it by hand)'
+            bad += 1; parts.append('test %s: FAILED (%s)' % (t, str(r.get('why') or '')[:200]))
+    if not plan['checks'] and not plan['tests']:
+        return 'Unread', ('it names no check the code can read (a selector, quoted words, a layout or a test)' + ('; ' + '; '.join(parts) if parts else '') + (' · run: %s' % url if url and parts else ''))[:1400]
     ev = '; '.join(parts) + (' · run: %s' % url if url else '')
-    return ('No-go' if bad else 'Unread' if unread else 'Go'), ev[:1400]
+    return ('No-go' if bad else 'Unread' if unread or not good else 'Go'), ev[:1400]
 
 
 def add_verify_move(d, ticket, call, run, items, session):
@@ -241,12 +476,14 @@ def send_verify_move(ticket, call, run, items, session, local=False):
         checkout.REL, checkout.norm = old, old_norm
 
 
-def ticket_run(ticket, no, call, raw, mirror='', gh=None, record=False, out='live-read', runner=None, local=False):
+def ticket_run(ticket, no, call, raw, mirror='', gh=None, record=False, out='live-read', runner=None, local=False, info=None):
     """The whole Verify by code for one support ticket: returns [{n, item, verdict, evidence}] (and records it with --record)."""
     items = ticket_items(raw)
-    secs = donewhen.sections(mirror) if mirror and os.path.isdir(mirror) else {}
-    olds = donewhen.old_pages(mirror) if mirror and os.path.isdir(mirror) else {}
-    plans = [item_plan(i, secs, olds, donewhen.tests_known()) for i in items]
+    known = donewhen.tests_known()
+    plans, prev = [], None
+    for i in items:
+        pl = item_plan(i, known=known, ticket=ticket, no=no, prev=prev)
+        plans.append(pl); prev = pl['ctx']
     dw = merged_dw(items, plans)
     read_pages, url = [], ''
     if dw['pages']:
@@ -258,18 +495,26 @@ def ticket_run(ticket, no, call, raw, mirror='', gh=None, record=False, out='liv
                 read_pages = json.load(open(f)).get('pages') or []
             except ValueError:
                 read_pages = []
-    tests = sorted({t for _, ts in plans for t in ts})
+    tests = sorted({t for pl in plans for t in pl['tests']})
     results = (runner or donewhen.run_tests)([{'test': t, 'what': 'Done-when'} for t in tests], mirror, None) if tests and mirror else \
         [{'test': t, 'ok': None, 'why': 'no live mirror here to run it on'} for t in tests]
     run = os.environ.get('GITHUB_RUN_ID') and 'https://github.com/%s/actions/runs/%s' % (os.environ.get('GITHUB_REPOSITORY') or vr.REPO, os.environ['GITHUB_RUN_ID']) or 'by hand'
     outv = []
-    for i, (pages, ts) in zip(items, plans):
-        v, ev = judge_item(i, pages, ts, read_pages, results, url)
+    for i, pl in zip(items, plans):
+        v, ev = judge_item(i, pl, read_pages, results, url)
         outv.append({'n': i['n'], 'item': i['text'], 'verdict': v, 'evidence': ev})
     if record and outv:
         who = 'support-live-read (workflow run %s)' % (os.environ.get('GITHUB_RUN_ID') or 'by hand')
-        send_verify_move(ticket, call, run, outv, who, local=local)
+        n = send_verify_move(ticket, call, run, outv, who, local=local)
+        if info is not None:
+            info['move'] = n
     return outv
+
+
+def summary_line(no, call, res, move=None):
+    """Pure (#2263 B3): the run's one line: what was recorded, so a red run (a No-go) isn't taken for a broken check."""
+    v = '; '.join('item %d %s' % (r['n'], r['verdict']) for r in res) or 'no items'
+    return 'Verify by code %s (%s): %s, verdicts %s' % (no, call, ('recorded: move %s' % move) if move else 'not recorded', v)
 
 
 def main(argv):
@@ -280,12 +525,19 @@ def main(argv):
         a.add_argument('--items-env', default='ITEMS'); a.add_argument('--mirror', default=''); a.add_argument('--record', action='store_true'); a.add_argument('--local', action='store_true')
         a.add_argument('--out', default='live-read')
         o = a.parse_args(argv[1:])
+        info = {}
         try:
-            res = ticket_run(o.ticket, o.no, o.call, os.environ.get(o.items_env, ''), o.mirror, record=o.record, out=o.out, local=o.local)
+            res = ticket_run(o.ticket, o.no, o.call, os.environ.get(o.items_env, ''), o.mirror, record=o.record, out=o.out, local=o.local, info=info)
         except SystemExit as x:
             print('VERIFY NOT RECORDED for %s (%s): %s' % (o.no or o.ticket, o.call, x)); return 1
         for r in res:
             print('ITEM %d %s (%s)' % (r['n'], r['verdict'], r['evidence'][:300]))
+        line = summary_line(o.no or o.ticket, o.call, res, info.get('move'))
+        print(line)
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+                f.write('### %s\n\n' % line + ''.join('- item %d **%s**: %s\n' % (r['n'], r['verdict'], r['evidence'].replace('\n', ' ')[:600]) for r in res)
+                        + ('\nA red run means an item is No-go (the ticket goes back to Resolving): the check ran and was recorded.\n' if any(r['verdict'] == 'No-go' for r in res) else ''))
         if not res:
             print("COULDN'T CHECK %s: the site sent no Done-when items" % (o.no or o.ticket)); return 1
         return 1 if any(r['verdict'] == 'No-go' for r in res) else 0

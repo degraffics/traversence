@@ -30,7 +30,46 @@ export const look = () => {
     fonts: { body: document.body ? getComputedStyle(document.body).fontSize : '',
       ticketNumber: (() => { const el = [...document.querySelectorAll('h1, h2, h3, a, span, strong, td, dd, div')].find((e) => e.children.length === 0 && /^TRV-\d{8}-\d+$/.test((e.textContent || '').trim())); return el ? getComputedStyle(el).fontSize : ''; })() } };
 };
-export const fileOf = (path, w) => `dw${path.replace(/[?#].*$/, '').replace(/\//g, '-')}-${w}`.replace(/[^A-Za-z0-9._-]+/g, '_');
+// #2263 B3: a page read in its item's condition keeps its query (?ticket=2), so its files are named by it too
+export const fileOf = (path, w) => `dw${path.replace(/#.*$/, '').replace(/\//g, '-')}-${w}`.replace(/[^A-Za-z0-9._-]+/g, '_');
+// #2263 B3: a Done-when item's selector checks, evaluated in the page (support_verify.py item_plan): [{key, sel, op, n, words, all}] ->
+// [{key, ok: true|false|null, count, saw, why}]. ok null: it couldn't be read (no such element, not a selector), never a pass.
+export const evalChecks = (checks) => {
+  const txt = (e) => (e.innerText || e.textContent || '').trim().replace(/\s+/g, ' ');
+  const CTL = 'button, input, select, textarea, [role=button]';
+  const off = (e) => !!e.disabled || e.getAttribute('aria-disabled') === 'true';
+  return (checks || []).map((c) => {
+    let els;
+    try { els = [...document.querySelectorAll(c.sel)]; } catch (e) { return { key: c.key, ok: null, count: 0, why: `${c.sel} is not a selector the browser takes` }; }
+    const n = els.length; const base = { key: c.key, count: n };
+    if (!n) return { ...base, ok: null, why: `no ${c.sel} on the page` };
+    const lw = String(c.words || '').toLowerCase();
+    if (c.op === 'exists') return { ...base, ok: true, saw: `${n} found` };
+    if (c.op === 'count') {
+      const e = els[0]; const li = e.querySelectorAll('li').length; const got = n > 1 ? n : (li || e.children.length);
+      return { ...base, ok: got === c.n, saw: `${got} found`, why: got === c.n ? `${got} found` : `${got} found, not ${c.n}` };
+    }
+    if (c.op === 'has') {
+      const hit = els.filter((e) => txt(e).toLowerCase().includes(lw));
+      const ok = c.all ? hit.length === n : hit.length > 0;
+      return { ...base, ok, saw: txt(hit[0] || els[0]).slice(0, 80), why: ok ? `"${c.words}" in ${c.sel}` : `${c.sel} reads "${txt(els.find((e) => !hit.includes(e)) || els[0]).slice(0, 80)}"` };
+    }
+    if (c.op === 'begins' || c.op === 'lacks') {
+      const shown = els.filter((e) => txt(e));
+      if (!shown.length) return { ...base, ok: null, why: `every ${c.sel} on the page is empty (${n} found): nothing to check in this condition` };
+      const badEl = shown.find((e) => (c.op === 'begins' ? !txt(e).toLowerCase().startsWith(lw) : txt(e).toLowerCase().includes(lw)));
+      return { ...base, count: shown.length, ok: !badEl, saw: txt(badEl || shown[0]).slice(0, 80), why: badEl ? `one reads "${txt(badEl).slice(0, 80)}"` : `${shown.length} with text, each ${c.op === 'begins' ? 'begins' : 'without'} "${c.words}"` };
+    }
+    if (c.op === 'disabled' || c.op === 'enabled' || c.op === 'title') {
+      const ctl = els.flatMap((e) => (e.matches(CTL) ? [e] : [...e.querySelectorAll(CTL)]));
+      if (!ctl.length) return { ...base, ok: null, why: `no control in ${c.sel}` };
+      const badEl = ctl.find((e) => (c.op === 'disabled' ? !off(e) : c.op === 'enabled' ? off(e) : !String(e.getAttribute('title') || e.getAttribute('aria-label') || '').toLowerCase().includes(lw)));
+      const nm = (e) => (txt(e) || e.getAttribute('title') || e.getAttribute('name') || e.tagName.toLowerCase()).slice(0, 40);
+      return { ...base, count: ctl.length, ok: !badEl, why: badEl ? `"${nm(badEl)}" is ${c.op === 'title' ? `titled "${String(badEl.getAttribute('title') || '').slice(0, 60)}"` : (off(badEl) ? 'disabled' : 'enabled')}` : `${ctl.length} control(s), each ${c.op === 'title' ? `titled with "${c.words}"` : c.op}` };
+    }
+    return { ...base, ok: null, why: `the read has no check "${c.op}"` };
+  });
+};
 // one Done-when page at one width: never throws; read false says why (an unread page is never the release's failure)
 export async function readDw(p, d, w, SITE, OUT) {
   await p.setViewportSize({ width: w, height: w > 500 ? 900 : 844 });
@@ -42,6 +81,10 @@ export async function readDw(p, d, w, SITE, OUT) {
   await p.evaluate(() => document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; })).catch(() => {});
   await p.waitForTimeout(300);
   let r; try { r = await p.evaluate(look); } catch (e) { return { read: false, why: 'not read: ' + String(e.message || e).slice(0, 160) }; }
+  let checks = [];
+  if (Array.isArray(d.checks) && d.checks.length) {
+    try { checks = await p.evaluate(evalChecks, d.checks); } catch (e) { checks = d.checks.map((c) => ({ key: c.key, ok: null, count: 0, why: 'not evaluated: ' + String(e.message || e).slice(0, 120) })); }
+  }
   const status = res ? res.status() : 0;
   const name = fileOf(d.page, w);
   writeFileSync(`${OUT}/${name}.json`, JSON.stringify({ path: d.page, who: d.who, width: w, status, ...r }, null, 1));
@@ -60,6 +103,6 @@ export async function readDw(p, d, w, SITE, OUT) {
       lay.push({ words: 'layout: ticket number and subject not cut', found: (r.layout.numCut || []).length === 0 });
     }
   }
-  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, layout: r.layout, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })).concat(lay) };
+  return { read: !why, why, file: `${name}.txt`, status, landed: r.url, wide: r.wide, scrollW: r.scrollW, viewW: r.viewW, sticksOut: r.sticksOut, fonts: r.fonts, layout: r.layout, checks: why ? checks.map((c) => ({ ...c, ok: null, why: 'the page was not read (' + why + ')' })) : checks, shows: (d.shows || []).map((x) => ({ words: x, found: hay.includes(String(x).toLowerCase()) })).concat(lay) };
 }
 

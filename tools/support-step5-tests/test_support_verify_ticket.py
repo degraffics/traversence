@@ -20,50 +20,125 @@ def test_items_from_the_site():
 
 
 def test_item_plan_pages_words_and_tests():
-    item = {'n': 1, 'text': 'On TRV-20261218-00002, "Verify now" records per-item results; tools/support-step5-tests/b2_verify.php passes', 'pages': ['/admin/dashboard/support/2']}
-    pages, tests = sv.item_plan(item)
-    assert [p['page'] for p in pages] == ['/admin/dashboard/support/2']
-    assert pages[0]['who'] == 'executive' and pages[0]['sizes'] == [1280, 390] and 'Verify now' in pages[0]['shows']
-    assert tests == ['tools/support-step5-tests/b2_verify.php']
-    pages, tests = sv.item_plan({'n': 2, 'text': 'Something vague', 'pages': []})
-    assert pages == [] and tests == []
+    item = {'n': 1, 'text': 'On TRV-20261218-00002, "Verify now" shows; tools/support-step5-tests/b2_verify.php passes', 'pages': ['/admin/dashboard/support/2']}
+    pl = sv.item_plan(item)
+    assert [p['page'] for p in pl['pages']] == ['/admin/dashboard/support/2']
+    assert pl['pages'][0]['who'] == 'executive' and pl['pages'][0]['sizes'] == [1280, 390] and pl['pages'][0]['shows'] == ['Verify now']
+    assert pl['tests'] == ['tools/support-step5-tests/b2_verify.php']
+    pl = sv.item_plan({'n': 2, 'text': 'Something vague', 'pages': []})
+    assert pl['pages'] == [] and pl['tests'] == [] and [c['kind'] for c in pl['checks']] == ['unread']
 
 
-def test_merged_read_takes_every_items_words():
+def test_merged_read_takes_every_items_words_and_checks():
     a = {'n': 1, 'text': '/admin/dashboard/support/2 shows "Verify now"', 'pages': []}
-    b = {'n': 2, 'text': '/admin/dashboard/support/2 shows "Done"', 'pages': []}
+    b = {'n': 2, 'text': '/admin/dashboard/support/2 · #st-x lists 3 items', 'pages': []}
     dw = sv.merged_dw([a, b], [sv.item_plan(a), sv.item_plan(b)])
-    assert len(dw['pages']) == 1 and set(dw['pages'][0]['shows']) == {'Verify now', 'Done'}
+    assert len(dw['pages']) == 1 and dw['pages'][0]['shows'] == ['Verify now']
+    assert dw['pages'][0]['checks'] == [{'key': '2.1', 'sel': '#st-x', 'op': 'count', 'n': 3, 'all': False}]
 
 
-READ = [{'page': '/p', 'width': 1280, 'read': True, 'shows': [{'words': 'Verify now', 'found': True}, {'words': 'Other', 'found': False}, {'words': 'layout: no sideways scroll', 'found': True}]},
-        {'page': '/p', 'width': 390, 'read': True, 'shows': [{'words': 'Verify now', 'found': True}, {'words': 'layout: no sideways scroll', 'found': True}]}]
+# #2263 B3 (support-moves 236, run 51458188787): ticket 2's items, as the site sent them
+T2 = ["/admin/config/directupload?ticket=<qualifying> \u00b7 Founder \u00b7 1280, 390 \u00b7 #du-ticket shows the ticket number as text (no input) and #du-pre lists 5 items, each ok or a named missing \u00b7 tests page.php, page.mjs.",
+      "Same, ticket at Planning or with no Done-when \u00b7 #du-pre names the missing item with its way forward; both send buttons disabled with that title.",
+      "Every [data-tv-status] text begins 'Next:' and never contains 'Success'; no alert(, confirm(, prompt( in the source.",
+      "Non-Founder (Test Executive) \u00b7 1280, 390 \u00b7 every control disabled, title 'Only Jason (the Founder), signed in on the Founder's own staff login'; scrollWidth <= 390; .ak-card margins 3px."]
 
 
-def test_judge_go_only_on_its_own_words():
-    pages = [{'page': '/p', 'shows': ['Verify now']}]
-    v, ev = sv.judge_item({}, pages, [], READ, [], 'https://run')
+def plans(texts, ticket=2, no='TRV-20261218-00002'):
+    out, prev = [], None
+    for i, t in enumerate(texts):
+        pl = sv.item_plan({'n': i + 1, 'text': t, 'pages': ['/admin/config/directupload']}, ticket=ticket, no=no, prev=prev)
+        out.append(pl); prev = pl['ctx']
+    return out
+
+
+def test_the_query_is_carried_and_its_placeholder_filled():
+    p1, p2, _, _ = plans(T2)
+    assert p1['ctx']['page'] == '/admin/config/directupload?ticket=2'   # <qualifying> is the ticket under verification
+    assert p2['ctx']['page'] == '/admin/config/directupload?ticket=2'   # "Same" takes the item before's page
+    assert sv.ticket_items(json.dumps([{'text': 'x', 'pages': ['/admin/config/directupload?ticket=2']}]))[0]['pages'] == ['/admin/config/directupload?ticket=2']
+    pl = sv.item_plan({'n': 1, 'text': '/admin/x?y=<other> \u00b7 #a shows "b"', 'pages': []}, ticket=2)
+    assert pl['pages'] == [] and 'placeholder <other>' in pl['ctx']['why']
+    v, ev = sv.judge_item({}, pl, [], [])
+    assert v == 'Unread' and '#a shows \'b\': not read (its page holds a placeholder <other>' in ev
+
+
+def test_a_condition_the_code_cant_set_is_unread_never_read_bare():
+    p1, p2, _, _ = plans(T2)
+    assert p1['pages'] == [] and 'Founder' in p1['ctx']['why']   # the live read is the test Executive's: never read as the Founder's page
+    assert p2['pages'] == [] and 'ticket at Planning or with no Done-when' in p2['ctx']['why']
+    assert sv.item_plan({'n': 1, 'text': '/admin/config/directupload with no ticket \u00b7 #a lists 2 items', 'pages': []})['pages'][0]['page'] == '/admin/config/directupload'
+
+
+def test_selector_checks_and_unmapped_words_are_named():
+    p1, _, p3, p4 = plans(T2)
+    k = {c['text']: c for c in p1['checks']}
+    assert k['#du-ticket shows the ticket number']['words'] == 'TRV-20261218-00002' and k['#du-pre lists 5 items']['n'] == 5
+    assert k['#du-ticket as text (no input)']['kind'] == 'unread' and k['#du-pre each ok or a named missing']['kind'] == 'unread'
+    assert p1['tests'] == ['tools/support-step3-tests/page.php', 'tools/support-step3-tests/page.mjs']   # page.php is in three folders: the one that names directupload
+    c3 = [(c['kind'], c.get('sel'), c.get('op'), c.get('words'), c.get('all')) for c in p3['checks']]
+    assert c3[:2] == [('sel', '[data-tv-status]', 'begins', 'Next:', True), ('sel', '[data-tv-status]', 'lacks', 'Success', True)] and c3[2][0] == 'unread'
+    assert [c['kind'] for c in p4['checks']] == ['unread', 'layout', 'unread'] and p4['ctx']['who'] == 'executive'
+
+
+READ = [{'page': '/admin/p', 'width': 1280, 'read': True, 'wide': True, 'shows': [{'words': 'Verify now', 'found': True}, {'words': 'Other', 'found': False}, {'words': 'layout: no sideways scroll', 'found': True}],
+         'checks': [{'key': '1.1', 'ok': True, 'why': '"Next:" ok'}]},
+        {'page': '/admin/p', 'width': 390, 'read': True, 'wide': True, 'shows': [{'words': 'Verify now', 'found': True}, {'words': 'layout: no sideways scroll', 'found': True}],
+         'checks': [{'key': '1.1', 'ok': True, 'why': '"Next:" ok'}]}]
+
+
+def plan_of(text, page='/admin/p'):
+    return sv.item_plan({'n': 1, 'text': text, 'pages': [page]})
+
+
+def test_hollow_go_is_unread():
+    # the page opened at both widths, no sideways scroll: that is the layout, not the item's checks
+    v, ev = sv.judge_item({}, plan_of('#du-pre lists 5 items'), [dict(r, checks=[]) for r in READ], [])
+    assert v == 'Unread' and '#du-pre lists 5 items at 1280: not read (the read did not evaluate it)' in ev and 'layout only' in ev
+    v, ev = sv.judge_item({}, plan_of('Live: no upload made by the verifier'), READ, [])
+    assert v == 'Unread' and 'no upload made by the verifier: not read' in ev
+    v, ev = sv.judge_item({}, plan_of('#a begins "Next:" · a manual step'), READ, [])   # one check passed, one not read: never Go
+    assert v == 'Unread' and '#a begins \'Next:\' at 1280: passed' in ev and 'a manual step: not read' in ev
+
+
+def test_go_only_when_every_named_check_passed():
+    v, ev = sv.judge_item({}, plan_of('/admin/p shows "Verify now"'), READ, [], 'https://run')
     assert v == 'Go', ev   # another item's missing word ("Other") is not this item's
-    assert '/p at 1280: read, "Verify now" on it' in ev and '/p at 390' in ev and ev.endswith('run: https://run')
+    assert "shows 'Verify now' at 1280: passed" in ev and ev.endswith('run: https://run')
+    v, ev = sv.judge_item({}, plan_of('#a begins "Next:"'), READ, [])
+    assert v == 'Go' and "#a begins 'Next:' at 390: passed" in ev
 
 
-def test_judge_nogo_on_a_missing_word_or_layout_or_failed_test():
-    v, ev = sv.judge_item({}, [{'page': '/p', 'shows': ['Other']}], [], READ, [])
-    assert v == 'No-go' and 'missing or failed: "Other"' in ev
+def test_selector_scoped_words_not_anywhere_on_the_page():
+    # "Next:" is on the page (READ's shows) but [data-tv-status] reads otherwise: the selector's own result decides
+    rd = [dict(r, checks=[{'key': '1.1', 'ok': False, 'why': 'one reads "Saved"'}], shows=r['shows'] + [{'words': 'Next:', 'found': True}]) for r in READ]
+    v, ev = sv.judge_item({}, plan_of("Every [data-tv-status] text begins 'Next:'"), rd, [])
+    assert v == 'No-go' and 'FAILED (one reads "Saved")' in ev
+    rd = [dict(r, checks=[{'key': '1.1', 'ok': None, 'why': 'no [data-tv-status] on the page'}]) for r in READ]
+    v, ev = sv.judge_item({}, plan_of("Every [data-tv-status] text begins 'Next:'"), rd, [])
+    assert v == 'Unread' and 'not read (no [data-tv-status] on the page)' in ev   # no status line in this condition: not a No-go
+
+
+def test_judge_nogo_on_layout_or_failed_test():
     bad = [dict(READ[0]), dict(READ[1], shows=[{'words': 'layout: no sideways scroll', 'found': False}])]
-    v, ev = sv.judge_item({}, [{'page': '/p', 'shows': []}], [], bad, [])
-    assert v == 'No-go' and '/p at 390: read; missing or failed: "layout: no sideways scroll"' in ev
-    v, ev = sv.judge_item({}, [], ['tools/x-tests/a.php'], [], [{'test': 'tools/x-tests/a.php', 'ok': False, 'why': 'exit 1: FAIL x'}])
-    assert v == 'No-go' and 'test tools/x-tests/a.php: failed (exit 1: FAIL x)' in ev
+    v, ev = sv.judge_item({}, plan_of('#a begins "Next:"'), bad, [])
+    assert v == 'No-go' and '/admin/p at 390: layout FAILED' in ev
+    v, ev = sv.judge_item({}, plan_of('tools/x-tests/a.php passes', page=''), [], [{'test': 'tools/x-tests/a.php', 'ok': False, 'why': 'exit 1: FAIL x'}])
+    assert v == 'No-go' and 'test tools/x-tests/a.php: FAILED (exit 1: FAIL x)' in ev
 
 
 def test_judge_unread_is_never_a_nogo():
-    v, ev = sv.judge_item({}, [{'page': '/q', 'shows': ['x']}], [], READ, [])
-    assert v == 'Unread' and '/q at 1280: not read' in ev
-    v, ev = sv.judge_item({}, [], ['tools/x-tests/a.php'], [], [{'test': 'tools/x-tests/a.php', 'ok': None, 'why': 'could not run'}])
+    v, ev = sv.judge_item({}, plan_of('/admin/q shows "x"', page='/admin/q'), READ, [])
+    assert v == 'Unread' and "/admin/q at 1280: not read" not in ev and "shows 'x' at 1280: not read" in ev
+    v, ev = sv.judge_item({}, plan_of('tools/x-tests/a.php passes', page=''), [], [{'test': 'tools/x-tests/a.php', 'ok': None, 'why': 'could not run'}])
     assert v == 'Unread'
-    v, ev = sv.judge_item({}, [], [], [], [])
-    assert v == 'Unread' and 'names no page' in ev
+    v, ev = sv.judge_item({}, sv.item_plan({'n': 1, 'text': 'x', 'pages': []}), [], [])
+    assert v == 'Unread'
+
+
+def test_summary_line():
+    res = [{'n': 1, 'verdict': 'Go'}, {'n': 2, 'verdict': 'No-go'}]
+    assert sv.summary_line('TRV-1', 'sv-1', res, 240) == 'Verify by code TRV-1 (sv-1): recorded: move 240, verdicts item 1 Go; item 2 No-go'
 
 
 def test_the_move():
@@ -107,17 +182,21 @@ def test_whole_run_records_one_move_per_ticket():
     old = support_move.FILE; support_move.FILE = f
     try:
         raw = json.dumps([{'text': 'On TRV-20261218-00002, "Verify now" shows', 'pages': ['/admin/dashboard/support/2']},
-                          {'text': 'tools/support-step5-tests/b2_verify.php passes', 'pages': []}, {'text': 'Something vague', 'pages': []}])
-        gh = FakeGH([{'page': '/admin/dashboard/support/2', 'width': w, 'read': True, 'shows': [{'words': 'Verify now', 'found': True}, {'words': 'layout: no sideways scroll', 'found': True}]} for w in (1280, 390)])
+                          {'text': 'tools/support-step5-tests/b2_verify.php passes', 'pages': []}, {'text': 'Something vague', 'pages': []},
+                          {'text': '/admin/dashboard/support?sq=<qualifying> \u00b7 #sq-list lists 2 items', 'pages': []}])
+        gh = FakeGH([{'page': '/admin/dashboard/support/2', 'width': w, 'read': True, 'wide': True, 'shows': [{'words': 'Verify now', 'found': True}, {'words': 'layout: no sideways scroll', 'found': True}]} for w in (1280, 390)]
+                    + [{'page': '/admin/dashboard/support?sq=9', 'width': w, 'read': True, 'wide': True, 'shows': [], 'checks': [{'key': '4.1', 'ok': True, 'why': '2 found'}]} for w in (1280, 390)])
         ran = []
         runner = lambda tests, mirror, z: ran.extend(tests) or [{'test': t['test'], 'ok': True, 'why': ''} for t in tests]
         import verifier_read
         res = sv.ticket_run(9, 'TRV-1', 'sv-9-261223', raw, mirror=tmp, gh=gh, record=True, out=os.path.join(tmp, 'lr'), runner=runner, local=True) if hasattr(verifier_read, 'run_all') else None
-        assert [r['verdict'] for r in res] == ['Go', 'Go', 'Unread'], res
-        assert gh.inputs['read'] == 'verify' and json.loads(gh.inputs['dw'])['pages'][0]['page'] == '/admin/dashboard/support/2'
+        assert [r['verdict'] for r in res] == ['Go', 'Go', 'Unread', 'Go'], res
+        dwp = json.loads(gh.inputs['dw'])['pages']
+        assert gh.inputs['read'] == 'verify' and [p['page'] for p in dwp] == ['/admin/dashboard/support/2', '/admin/dashboard/support?sq=9']
+        assert dwp[1]['checks'] == [{'key': '4.1', 'sel': '#sq-list', 'op': 'count', 'n': 2, 'all': False}]
         assert [t['test'] for t in ran] == ['tools/support-step5-tests/b2_verify.php']
         m = json.load(open(f))['moves']
-        assert len(m) == 1 and m[0]['event'] == 'verify_ticket' and m[0]['ticket'] == 9 and len(m[0]['items']) == 3 and 'run: https://gh/run/7' in m[0]['items'][0]['evidence']
+        assert len(m) == 1 and m[0]['event'] == 'verify_ticket' and m[0]['ticket'] == 9 and len(m[0]['items']) == 4 and 'run: https://gh/run/7' in m[0]['items'][0]['evidence']
     finally:
         support_move.FILE = old
 
