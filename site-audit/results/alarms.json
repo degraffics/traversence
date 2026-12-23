@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T10:54:28.018Z",
+ "at": "2026-12-23T10:56:49.719Z",
  "open": [
   {
    "key": "ops:cap:anthropic",
@@ -17,8 +17,8 @@
    "level": "trip",
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass (job) failed",
-   "reading": "Stopped: ran past its 1800 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (18 in a row); what it does waits until it runs well again.",
+   "reading": "Stopped: its process ended with code -1",
+   "means": "Its last run ended with a problem (19 in a row); what it does waits until it runs well again.",
    "since": "2026-12-02T09:15:02+00:00",
    "tripped": "2026-12-04T09:15:02+00:00",
    "stopped": ""
@@ -40,7 +40,7 @@
    "process": "wk:w0-indexer",
    "title": "W0 Indexer has gone quiet",
    "reading": "last check-in Dec 17 22:41 UTC",
-   "means": "It hasn't checked in for 6488 minutes while it's switched on: no addresses are being logged.",
+   "means": "It hasn't checked in for 7933 minutes while it's switched on: no addresses are being logged.",
    "since": "2026-12-17T23:15:48+00:00",
    "tripped": "2026-12-18T00:30:47+00:00",
    "stopped": "W0 (its tasks wait with it)"
@@ -60,8 +60,8 @@
    "key": "pf:rw:beat",
    "level": "trip",
    "process": "wk:w0-indexer",
-   "title": "W0 Indexer is running on Railway and checking in (asleep while W0 is off): Last check-in 4 days ago (version 1.1.1, batch 125, gap 30 s).",
-   "reading": "Last check-in 4 days ago (version 1.1.1, batch 125, gap 30 s). Over 5 minutes: is the service running? The frontier: 109,840 addresses, 5,238 sites, 131.2 MB; 0 new today.",
+   "title": "W0 Indexer is running on Railway and checking in (asleep while W0 is off): Last check-in 6 days ago (version 1.1.1, batch 125, gap 30 s).",
+   "reading": "Last check-in 6 days ago (version 1.1.1, batch 125, gap 30 s). Over 5 minutes: is the service running? The frontier: 109,840 addresses, 5,238 sites, 131.2 MB; 0 new today.",
    "means": "A worker on Railway isn't ready: its work waits.",
    "since": "2026-12-18T10:00:37+00:00",
    "tripped": "2026-12-18T11:00:04+00:00",
@@ -115,10 +115,21 @@
    "key": "ops:cap:google",
    "level": "warning",
    "process": "svc:google",
-   "title": "Google Cloud at 61%: 614 of 1,000 checks",
-   "reading": "61%",
-   "means": "Google Places check: 614 of 1,000 checks (61%).",
+   "title": "Google Cloud at 64%: 644 of 1,000 checks",
+   "reading": "64%",
+   "means": "Google Places check: 644 of 1,000 checks (64%).",
    "since": "2026-12-18T11:46:14+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/places:count",
+   "level": "warning",
+   "process": "wf:W2",
+   "title": "/api/crawl/places: received 1, accounted for 0",
+   "reading": "received 1, counted 0",
+   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-11-23T00:40:17+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -145,28 +156,6 @@
    "stopped": ""
   },
   {
-   "key": "jobslow:staging_night_tick",
-   "level": "warning",
-   "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass is slow",
-   "reading": "1800 s (usual 30)",
-   "means": "Its last run took 1800 s against its usual 30 s (10 slow in a row): what follows it waits.",
-   "since": "2026-12-13T09:40:08+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "dispatch:queue_drain_tick",
-   "level": "warning",
-   "process": "job:queue_drain_tick",
-   "title": "The Work queue's drain set aside by the scheduler (24 overruns in a row)",
-   "reading": "overrun",
-   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
-   "since": "2026-12-17T23:00:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "w3:offregion",
    "level": "warning",
    "process": "wf:W3",
@@ -178,24 +167,24 @@
    "stopped": ""
   },
   {
+   "key": "dispatch:queue_drain_tick",
+   "level": "warning",
+   "process": "job:queue_drain_tick",
+   "title": "The Work queue's drain set aside by the scheduler (28 overruns in a row)",
+   "reading": "overrun",
+   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
+   "since": "2026-12-17T23:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "scheduler_call_pace",
    "level": "warning",
    "process": "job:scheduler_call",
    "title": "The one scheduler call had drifted from every minute",
    "reading": "",
-   "means": "Its cron line was */22 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
+   "means": "Its cron line was */17 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
    "since": "2026-12-18T19:26:42+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/places:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/places: received 1, accounted for 0",
-   "reading": "received 1, counted 0",
-   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-11-23T00:40:17+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -203,9 +192,9 @@
    "key": "dispatch:staging_night_tick",
    "level": "warning",
    "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass set aside by the scheduler (10 overruns in a row)",
-   "reading": "overrun",
-   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 1800 s limit, stopped by the dispatcher.",
+   "title": "Staging: the nightly full pass set aside by the scheduler (11 failures in a row)",
+   "reading": "crash",
+   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code -1.",
    "since": "2026-12-14T09:38:01+00:00",
    "tripped": null,
    "stopped": ""
@@ -247,8 +236,8 @@
    "key": "pf:svc:supabase",
    "level": "warning",
    "process": "svc:supabase",
-   "title": "Supabase: Awake, 998 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 672.3 h (about 3 an hour, done in ",
-   "reading": "Awake, 998 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 672.3 h (about 3 an hour, done in about 220 days). Without our key it refuses (locked down).",
+   "title": "Supabase: Awake, 972 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 696.3 h (about 2 an hour, done in ",
+   "reading": "Awake, 972 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 696.3 h (about 2 an hour, done in about 228 days). Without our key it refuses (locked down).",
    "means": "What needs this company waits; everything else runs.",
    "since": "2026-12-03T17:30:16+00:00",
    "tripped": null,
@@ -258,21 +247,21 @@
    "key": "pf:site:jobs",
    "level": "warning",
    "process": "site:jobs",
-   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The Work queue's drain (4), The Team's runner (5), Pre-flight (1).",
-   "reading": "Stopped in the last day: The Work queue's drain (4), The Team's runner (5), Pre-flight (1).",
+   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The batches' look (1), The Work queue's drain (4), Pre-flight (2).",
+   "reading": "Stopped in the last day: The batches' look (1), The Work queue's drain (4), Pre-flight (2).",
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:22+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "ep:crawl/identity:count",
+   "key": "support:task:110",
    "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/identity: received 9, accounted for 1",
-   "reading": "received 9, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 8 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-22T08:40:37+00:00",
+   "process": "support queue",
+   "title": "A support task is stuck",
+   "reading": "TRV-20261219-00005",
+   "means": "Task #110 on TRV-20261219-00005 stopped and neither the Project Manager nor the CEO resolved it: st-110-261223033431 could not do it: Ticket 18's request, thread and task #78's Diagnostic text live on the site, not in this repo (same blocker as #90 and #111); needs site/thread access or the ADR m",
+   "since": "2026-12-23T07:58:37+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -280,10 +269,21 @@
    "key": "dispatch:staging_push_tick",
    "level": "warning",
    "process": "job:staging_push_tick",
-   "title": "Staging: live's changes pushed set aside by the scheduler (37 overruns in a row)",
+   "title": "Staging: live's changes pushed set aside by the scheduler (41 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T10:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/identity:count",
+   "level": "warning",
+   "process": "wf:W2",
+   "title": "/api/crawl/identity: received 4, accounted for 1",
+   "reading": "received 4, counted 1",
+   "means": "Its numbers can't be trusted until this is fixed: 3 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-22T23:46:13+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -330,12 +330,12 @@
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-22T10:50:03+00:00",
+   "at": "2026-12-23T10:51:48+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-22T00:15:08+00:00",
+   "at": "2026-12-23T03:27:23+00:00",
    "found": 0
   },
   {
