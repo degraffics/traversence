@@ -2,28 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/data/support-paused.json",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release support-pause-2263.zip",
-   "since": "2026-12-23T15:39:13Z",
-   "expires": "2026-12-23T19:39:13Z",
-   "release": "support-pause-2263.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release support-pause-2263.zip",
-   "since": "2026-12-23T15:39:13Z",
-   "expires": "2026-12-23T19:39:13Z",
-   "release": "support-pause-2263.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportRun.php",
    "functions": [],
    "kind": "add",
@@ -151,9 +129,49 @@
    "expires": "2026-12-23T22:53:43Z",
    "release": "ticket-actions-b1-2263.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "applyVerify",
+    "verifyItems",
+    "verifyNow",
+    "verifyWhy"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5hxQH92ZBfYy1f9TMw",
+   "why": "#2263 \u00b7 #2263 B2: Verify now",
+   "since": "2026-12-23T19:48:13Z",
+   "expires": "2026-12-23T23:48:13Z",
+   "release": "verify-now-b2-2263.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/data/support-paused.json",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
+   "why": "release support-pause-2263.zip",
+   "since": "2026-12-23T15:39:13Z",
+   "expires": "2026-12-23T19:39:13Z",
+   "release": "support-pause-2263.zip",
+   "callers": {},
+   "lapsed": "2026-12-23T19:48:13Z"
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
+   "why": "release support-pause-2263.zip",
+   "since": "2026-12-23T15:39:13Z",
+   "expires": "2026-12-23T19:39:13Z",
+   "release": "support-pause-2263.zip",
+   "callers": {},
+   "lapsed": "2026-12-23T19:48:13Z"
+  },
   {
    "path": "app/lib/SupportRun.php",
    "functions": [
@@ -825,30 +843,6 @@
    "why": "#748 \u00b7 #748-public-lock",
    "since": "2026-12-16T18:09:24Z",
    "expires": "2026-12-16T22:09:24Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-16T22:26:53Z"
-  },
-  {
-   "path": "website/faq.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gduGmAciR6eszszvV",
-   "why": "release public-lock-748.zip",
-   "since": "2026-12-16T18:09:56Z",
-   "expires": "2026-12-16T22:09:56Z",
-   "release": "public-lock-748.zip",
-   "callers": {},
-   "lapsed": "2026-12-16T22:26:53Z"
-  },
-  {
-   "path": "app/lib/KindCheckout.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49866194075, group 000)",
-   "why": "#252 \u00b7 Seat/date oversell lock, client payment lock and ledger-kept, return once",
-   "since": "2026-12-16T18:19:59Z",
-   "expires": "2026-12-16T22:19:59Z",
    "release": "",
    "callers": {},
    "lapsed": "2026-12-16T22:26:53Z"
