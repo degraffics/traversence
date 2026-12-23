@@ -3,80 +3,6 @@
  "claims": [
   {
    "path": "app/lib/SupportRun.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
-   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
-   "since": "2026-12-23T18:40:14Z",
-   "expires": "2026-12-23T22:53:43Z",
-   "release": "ticket-actions-b1-2263.zip",
-   "callers": {
-    "applyActions": [
-     "website/api/support.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
-   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
-   "since": "2026-12-23T18:40:14Z",
-   "expires": "2026-12-23T22:40:14Z",
-   "release": "ticket-actions-b1-2263.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
-   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
-   "since": "2026-12-23T18:40:14Z",
-   "expires": "2026-12-23T22:53:43Z",
-   "release": "ticket-actions-b1-2263.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   }
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
-   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
-   "since": "2026-12-23T18:40:14Z",
-   "expires": "2026-12-23T22:53:43Z",
-   "release": "ticket-actions-b1-2263.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
-   "why": "release ticket-actions-b1-2263.zip",
-   "since": "2026-12-23T18:53:43Z",
-   "expires": "2026-12-23T22:53:43Z",
-   "release": "ticket-actions-b1-2263.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
-   "why": "release ticket-actions-b1-2263.zip",
-   "since": "2026-12-23T18:53:43Z",
-   "expires": "2026-12-23T22:53:43Z",
-   "release": "ticket-actions-b1-2263.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
    "functions": [
     "applyVerify",
     "verifyItems",
@@ -98,7 +24,61 @@
    "session": "session_01CXLi5hxQH92ZBfYy1f9TMw",
    "why": "#2263 \u00b7 #2263 B2 FAQ",
    "since": "2026-12-23T19:48:17Z",
-   "expires": "2026-12-23T23:48:17Z",
+   "expires": "2026-12-24T02:36:49Z",
+   "release": "verify-now-b2-2263.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "applyActions",
+    "fromGit",
+    "onWork"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hxQH92ZBfYy1f9TMw",
+   "why": "#2263 \u00b7 #2263 B2: Verify by code: the verify action in the applier, its start on a release's Live, its result move",
+   "since": "2026-12-23T19:48:53Z",
+   "expires": "2026-12-24T02:36:49Z",
+   "release": "verify-now-b2-2263.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "applyActions": [
+     "website/api/support.php"
+    ],
+    "onWork": [
+     "app/lib/ReleaseWatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hxQH92ZBfYy1f9TMw",
+   "why": "#2263 \u00b7 #2263 B2: the Verify now button",
+   "since": "2026-12-23T19:48:59Z",
+   "expires": "2026-12-24T02:36:49Z",
+   "release": "verify-now-b2-2263.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   }
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hxQH92ZBfYy1f9TMw",
+   "why": "#2263 \u00b7 #2263 B2: act verify",
+   "since": "2026-12-23T19:49:02Z",
+   "expires": "2026-12-24T02:36:49Z",
    "release": "verify-now-b2-2263.zip",
    "callers": {}
   }

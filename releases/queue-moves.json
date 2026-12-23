@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50300084326)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM delivery run 50300084326 group 000 (#5): done (#5 done) \u00b7 report committed on branch pm-task-5 (research/workflow-shapes-2026-11-23.md), tools-only, no zip \u00b7 not landed on main: the branch pm-task-5 changes research/workflow-shapes-2026-11-23.md, outside tools/, .github/ and workers/: a site file goes through a release (send.py); cost $0.17",
-    "role": "Project Manager"
-   },
-   "n": 20257,
-   "at": "2026-12-18T13:02:20Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50300084326)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50300084326 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50300084326",
-    "role": ""
-   },
-   "n": 20258,
-   "at": "2026-12-18T13:03:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50302907767)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
-    "body": "PM run 50302907767 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20259,
-   "at": "2026-12-18T13:15:46Z"
-  },
-  {
    "session": "Project Manager (pm-run 50302907767)",
    "id": 2035,
    "record": {
@@ -4468,7 +4435,40 @@
    },
    "n": 20656,
    "at": "2026-12-23T19:47:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "Independent verify of Release B1 (#834, ticket-actions-b1-2263): Go on what could be read, pressing nothing. Byte check: all 5 files match the delivery record. Tests on the live code (a copy without the pause file), MariaDB: b1_actions.php 35/35 (the four actions through the applier, each with reason, thread line and Undo; tier refused and greyed for others), task_states 37, task_contract 31, no_dead_ends 22, r5t 58 pass. Live read runs 51422964084 and 51423483554: the support list is HTTP 200 at 1280 and 390, no sideways scroll. Gap: live-read's support read doesn't open a single ticket page (its pages input was not applied), so TRV-20261218-00002's page itself wasn't read live; the proof on that ticket (B2's Verify now) will exercise it.",
+    "role": "Senior CEO"
+   },
+   "n": 20657,
+   "at": "2026-12-23T19:51:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "B2 Verify by code built on mirror 39bd9ec (B1 live #834): Verify now on /admin/dashboard/support/<id> (after Mark Done; \u22ef at 390; greyed with its reason without a Done-when) and on a linked release's Live (onWork release_live) dispatch support-verify; support-live-read.yml's new ticket job (support_verify.py ticket) reads each Done-when item's pages as the Test Executive at 1280 and 390 and runs its named tests; Go/No-go/Unread per item returns as one verify_ticket move applied through applyActions' code-only 'verify' action; status by the engine (all Go \u2192 Resolved; a No-go \u2192 Resolving with that item a PM task); says it ran while paused. Tests on MariaDB: b2_verify.php 27/27, b2_verify.mjs 18/18 (1280, 390), test_support_verify_ticket.py 8/8, task_contract 31/31, no regressions (pre-existing fails same as live). Branch claude/2263-release-b2 (commit 91b02c4); hand-off handoffs/2263-release-b.md B2. NOT YET SENT: send.py was held by this session's permission check (auto mode); the zip is built (handoffs/verify-now-b2-2263.zip). Pause and support-task.yml untouched.",
+    "role": "builder"
+   },
+   "n": 20658,
+   "at": "2026-12-23T20:05:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "B2: the one send.py run allowed stopped at its first check (stale zip: the test had moved to tools/support-step5-tests/; the map needed ReleaseWatch.php:supportLive). Both fixed on claude/2263-release-b2 (commit 2e41b76, https://github.com/degraffics/traversence/tree/claude/2263-release-b2); map_check with the zip gives Go. Needed: one more allowed send.py run in this session, then the PR (not merged) goes to the session manager.",
+    "role": "builder"
+   },
+   "n": 20659,
+   "at": "2026-12-23T20:14:33Z"
   }
  ],
- "last_n": 20656
+ "last_n": 20659
 }

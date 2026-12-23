@@ -1,8 +1,14 @@
 {
- "note": "Today's batch for the Founder's OK (decisions/0179 rule 1; Piece 2, P2-5), written by the session manager once a day (UTC). One line per release waiting: its release (the zip), what it does, why, its decision, the checks it passed on staging, its way back, and the Work queue tickets it closes. Then run python3 tools/page-audit/gauges.py and commit: the site shows it at the top of the Work queue (System Control Board → Development) only on its own date, with the Tier 3 decisions waiting first, and Approve the batch for the Founder. An empty date (as here) shows \"No batch from the session manager today\".",
+ "note": "Today's batch for the Founder's OK (decisions/0179 rule 1; Piece 2, P2-5), written by the session manager once a day (UTC). One line per release waiting: its release (the zip), what it does, why, its decision, the checks it passed on staging, its way back, and the Work queue tickets it closes. Then run python3 tools/page-audit/gauges.py and commit: the site shows it at the top of the Work queue (System Control Board \u2192 Development) only on its own date, with the Tier 3 decisions waiting first, and Approve the batch for the Founder. An empty date (as here) shows \"No batch from the session manager today\".",
  "date": "2026-11-27",
  "lines": [],
  "messages": [
+  {
+   "id": "needs-jason-b2-send-2026-12-23",
+   "at": "2026-12-23T22:37:21Z",
+   "subject": "Needs you: allow send.py in the B2 builder session",
+   "body": "Release B2 (Verify by code, #2263) is built and tested. Its session waits for your OK to run send.py once more (the first run was refused for a stale zip, now fixed). Open https://claude.ai/code/session_01CXLi5hxQH92ZBfYy1f9TMw and allow it. Then the PR comes to you to approve merging."
+  },
   {
    "id": "builder-2290-push-test-3",
    "at": "2026-12-18T21:03:35Z",
@@ -26,7 +32,7 @@
   {
    "id": "ceo-2026-12-18-r5-live",
    "at": "2026-12-18T19:00:00Z",
-   "subject": "Live: support queue r5 proven — your 12 tickets are in",
+   "subject": "Live: support queue r5 proven \u2014 your 12 tickets are in",
    "body": "The proof ticket TRV-20261218-00013 went through every step on live and is Resolved (6:45 PM UTC, 'Verified: every item Go'). Your 12 tickets are in the Support queue under Dashboard; those needing mapping carry a 'Confirm category and area' task. Next: remove the proof code (r5d), then make every failure on this path escalate a ticket instead of only logging (r5e). Nothing needs you. https://traversence.com/admin/dashboard/support?sq_st=all",
    "link": "https://traversence.com/admin/dashboard/support?sq_st=all"
   },
@@ -69,7 +75,7 @@
    "id": "ceo-afix-live-2026-12-03",
    "at": "2026-12-03T02:45:00Z",
    "subject": "CEO: Create new ticket (conversational intake) is live",
-   "body": "The fixed Create new ticket is live on Development → Work queue (release #391, byte-checked). It took 8 minutes from send to live: releases now advance within a minute and each check looks only where the change is (70 views, not 200+).\n\nThe line is stopped. Submit the Bookkeeper Ledger request through Create new ticket when you're ready:\nhttps://traversence.com/admin/config/control?tab=development",
+   "body": "The fixed Create new ticket is live on Development \u2192 Work queue (release #391, byte-checked). It took 8 minutes from send to live: releases now advance within a minute and each check looks only where the change is (70 views, not 200+).\n\nThe line is stopped. Submit the Bookkeeper Ledger request through Create new ticket when you're ready:\nhttps://traversence.com/admin/config/control?tab=development",
    "link": "https://traversence.com/admin/config/control?tab=development"
   },
   {
@@ -139,7 +145,7 @@
    "id": "sm-2026-12-02-live-360",
    "at": "2026-12-02T09:30:00Z",
    "subject": "Live: #360 agent 13, Front-End Content Writers (its content step)",
-   "body": "Release #360 is live. The 12 advocates (agents 14–25) have no runner step, so they get no release here; the Simplicity Guardian is next. https://traversence.com/admin/config/releases",
+   "body": "Release #360 is live. The 12 advocates (agents 14\u201325) have no runner step, so they get no release here; the Simplicity Guardian is next. https://traversence.com/admin/config/releases",
    "link": "https://traversence.com/admin/config/releases"
   },
   {
@@ -159,7 +165,7 @@
   {
    "id": "sm-2026-12-02-live-357",
    "at": "2026-12-02T07:20:00Z",
-   "subject": "Live: #357 waves 2–4 hold their listed permission levels (under your delegation)",
+   "subject": "Live: #357 waves 2\u20134 hold their listed permission levels (under your delegation)",
    "body": "Release #357 is live: every role in waves 2 to 4 now holds the level its approved step asks for (Staff, Manager or Executive, as listed), only where it had none, each logged as given under your ruling of 2026-11-28. Nothing for you to set on the Permissions page. https://traversence.com/admin/config/releases",
    "link": "https://traversence.com/admin/config/releases"
   },
@@ -180,14 +186,14 @@
   {
    "id": "ceo-2026-12-16-pm-live-605",
    "at": "2026-12-16T16:30:00Z",
-   "subject": "Live: the deciding PM (#2035, release #605) — queue triaged",
+   "subject": "Live: the deciding PM (#2035, release #605) \u2014 queue triaged",
    "body": "The deciding PM's first release is live (release #605, 15:49 UTC, byte-checked). The old stage dispatch is off (Undo: queue.py pm 2035 undo) and the proving-set gate is retired. It triaged all 391 open tickets: 279 Do, 35 Merge, 52 Close, 5 Done, 20 Tier 5; executives' spot-check agreed 12 of 14; cost $3.38. Every close has a reason and an Undo. Also live today: #2029 Runs-line fix (#604), #2034 Batch caching (#606); #2032 (#607) is on staging. Next: release 2 (the PM delivers Do tickets to Done, trial measures on Operations), being built now. The 20 Tier 5 tickets are being checked by the ADR manager first; only the truly open ones will reach you, grouped as Decision Briefs. Nothing needs you yet. https://traversence.com/admin/config/releases",
    "link": "https://traversence.com/admin/config/releases"
   },
   {
    "id": "ceo-2026-12-16-tier5-briefs",
    "at": "2026-12-16T16:35:00Z",
-   "subject": "Decision (nothing changes on the site yet): 2 briefs from the PM's triage — 1a needed before Dec 21",
+   "subject": "Decision (nothing changes on the site yet): 2 briefs from the PM's triage \u2014 1a needed before Dec 21",
    "body": "The PM's triage flagged 20 tickets Tier 5; the ADR manager settled 12 from existing decisions and your rulings. 8 remain, in two briefs (full text: https://github.com/degraffics/traversence/blob/main/handoffs/2035-tier5-briefs.md).\n\nBrief 1a, legal texts (#1164), before Dec 21: A publish all before the freeze, attorney review advised only; B publish nothing until an attorney signs all; C (recommended) Terms + Privacy publish before the freeze, Marketplace sellers wait for an attorney's review of the Seller Agreement.\nBrief 1b, search lock (#749): A (recommended) lift when the Dec 31 go/no-go passes, Search Console on the company's Google account; B a later date after launch.\nBrief 2, identity verification of a person (#1169): A (recommended) stage 1 only (QR to phone, ID barcode read, name match, keep only the result, no biometrics, $0); B all three stages incl. on-phone face match and liveness.\n\nReply with e.g. '1a C, 1b A, 2 A'.",
    "link": "https://github.com/degraffics/traversence/blob/main/handoffs/2035-tier5-briefs.md"
   },
