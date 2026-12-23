@@ -991,6 +991,14 @@
    "why": "Replaced per task 109 (PM): the thread is on the site, not in this repo (as task 88 found); needs an ADR-manager task on ticket 16 citing decisions/0184 Package door and FAILURE-IS-A-TICKET, saying whether refusing an unparseable releases/*.json is already set",
    "evidence": "Replaced per task 109 (PM): the thread is on the site, not in this repo (as task 88 found); needs an ADR-manager task on ticket 16 citing decisions/0184 Package door and FAILURE-IS-A-TICKET, saying whether refusing an unparseable releases/*.json is already set",
    "session": "st-101-261223075834"
+  },
+  {
+   "n": 122,
+   "task": 88,
+   "ticket": 16,
+   "event": "task_done",
+   "evidence": "Decision: run #72 again as an ADR-manager task, carrying its question text since the thread lives on the site, not the repo. Question: is refusing an unparseable releases/*.json already set? Checked: decisions/0184-the-support-queue.md line 86 (Package row: code check at the door, 'nothing invalid reaches staging') and line 125 (FAILURE-IS-A-TICKET: failure on an existing ticket is a task or escalation, never a log line alone). tools/page-audit/support_move.py is the only move write path (writes releases/support-moves.json). Repo grep for 'unparse' in 0184 finds no rule naming it, so the ADR manager answers 'already set: Package row' or 'open'. Replacement tasks 109/115 (moves n62, n72, n86) already carry this. Nothing goes to Jason.",
+   "session": "st-88-261223075836"
   }
  ]
 }
