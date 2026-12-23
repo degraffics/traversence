@@ -1273,6 +1273,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #83, not rerun or change (matches prior decisions on #119 and the earlier #135 record, releases/support-moves.json, commit d19f7ee83). #83's answer (research/ai-results/site-build-rel-st83-261223041010/) is a CANNOT with no FILE/RELEASE blocks: its title is generic playbook text, not ticket 1's release-path scope, and it lacked app/lib/Releases.php, the Permissions migration and the release tick entry point. A rerun would give the same CANNOT. Replacement: one build task titled from ticket 1's scope, carrying those files and the failing test output. The 'system' intake-door gap is its own ticket. Nothing built; no Tier 5.",
    "session": "st-135-261223093502"
+  },
+  {
+   "n": 156,
+   "task": 136,
+   "ticket": 12,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #84, do not rerun unchanged. Its result is a CANNOT answer with no FILE/RELEASE blocks, never given app/lib/TaskCall.php or Corrections.php; its title is generic playbook text, not ticket 12's scope (handoffs/2160-plan-ticket12.md). 'No map for system' is SupportIntake::map() lacking a system source, a separate issue. Right task: run tools/pm-run-tests/verify-repeat-gate-2160-test.py (6/6) and tools/deciding-pm-tests/r6h_2067_db.php per the plan; fix only a failure shown; then Verifying. Nothing built; no Tier 5.",
+   "session": "st-136-261223093502"
   }
  ]
 }
