@@ -624,6 +624,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #84 (do not rerun as is). Proof: research/ai-results/site-build-rel-st84-261223041013/rel-st84-261223041013.md is a CANNOT answer (no FILE/RELEASE blocks): it was not given app/lib/TaskCall.php (start, liveGap, skippedByGate, onAsked) or app/lib/Corrections.php (reverify), nor the failing output of tools/pm-run-tests/verify-repeat-gate-2160-test.py and tools/deciding-pm-tests/r6h_2067_db.php. Its title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json line 590) and does not match ticket 12's plan (handoffs/2160-plan-ticket12.md: run the repeat-gate test, fix only what it shows wrong; no crawler work). Same pattern as the #82 and #83 replace decisions in releases/support-moves.json. The 'intake door has no map for system' ticket-event error is a separate intake-map gap. Replacement: first run the two tests (plan Done-when 1-2); only if one fails, one build task titled from the plan's Scope, carrying TaskCall.php, Corrections.php, the failing test output and the test files, with the crawler wording dropped.",
    "session": "st-120-261223041405"
+  },
+  {
+   "n": 77,
+   "task": 121,
+   "ticket": 14,
+   "event": "task_done",
+   "evidence": "Decision: no Decision Brief to Jason; the escalation is answered within existing rulings. The thread is not in this repo, so I read ticket 14's records in releases/support-moves.json: n34 (Diagnose, task 67), n44 (task 86), n58 (task 97: 0184 \u00a72 amended), n70 (task 114: Tier 4 Prior Ruling Check kept it in Tier 4, Tier 5 not needed). Jason's Founder ruling of 2026-12-19 (Work #2328, releases/queue-moves.json n20627) already decides the question: time passing raises priority and never tier. Tier changes only by a person's Escalate with its reason or the ADR manager's ruling. 0184 \u00a72 line 54 carries it (R20). So the badge must match the ticket's real condition: it stays Tier 4, shown late if late, and the build work goes on in Resolving. Not checked: the live thread text. If the open question is about something else, re-ask it in the thread.",
+   "session": "st-121-261223044003"
   }
  ]
 }
