@@ -1265,6 +1265,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #82 with the right task; do not rerun or change it. Checked: task #82's answer is a CANNOT with no FILE/RELEASE blocks, so a rerun with the same inputs gives the same result. The files it was given (UsageMeter, BatchFeeder, BatchRun) don't cover ticket 9's plan (handoffs/2067-r6i-plan-ticket9.md), which also touches pm-run.yml, triage.py, DecidingPm.php and TaskCall.php. This matches task #118's decision (commit 1229bbb96) and the earlier record for task #134 (st-134-261223080106). Replacement: one build task scoped from that plan with all its files, after ticket 11's TaskCall release. The 'system' intake-door gap is a separate ticket. Nothing built; no Tier 5.",
    "session": "st-134-261223093501"
+  },
+  {
+   "n": 155,
+   "task": 135,
+   "ticket": 1,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #83, not rerun or change (matches prior decisions on #119 and the earlier #135 record, releases/support-moves.json, commit d19f7ee83). #83's answer (research/ai-results/site-build-rel-st83-261223041010/) is a CANNOT with no FILE/RELEASE blocks: its title is generic playbook text, not ticket 1's release-path scope, and it lacked app/lib/Releases.php, the Permissions migration and the release tick entry point. A rerun would give the same CANNOT. Replacement: one build task titled from ticket 1's scope, carrying those files and the failing test output. The 'system' intake-door gap is its own ticket. Nothing built; no Tier 5.",
+   "session": "st-135-261223093502"
   }
  ]
 }
