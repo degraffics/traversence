@@ -205,3 +205,14 @@ Manager, then the CEO, then an alarm on the Control board; when the owner's task
 build task goes to the site's own release job (Batch), never a 20-turn session. The clock's watchdog (`SupportRun::watchdog`) finds any
 task or ticket left with nothing running for it: a Blocked task with no resolver, a wait past 24 hours, an Escalated ticket whose question
 no task is asking (the CEO's task answers it). A byte-checked release finishes its linked support tickets' release tasks at once.
+
+## Note (Jason, 2026-12-23 ~16:50 UTC): tasks and agents are site functions
+
+Approved: "Yes it matches. So go, push to live asap." Tasks and agents are site functions with four defined sub-routines:
+**Receive** (an event triggers it, never a timer), **Process** (one runner, start to finish), **Deliver** (typed returned actions) and
+**Reflect** (the ticket shows only what is true). The Project Manager owns each ticket from start to Closed. Each task has one runner
+(code, then Batch, then a session) chosen by `TeamRunner::route`; a session is only a runner. People (page buttons), code and agents send
+the same typed actions (set_field, ruling, task_add, task_withdraw, task_done, move, reply, release) through one applier, each applied or
+refused with a thread line. A No-go or a timeout retries once at most, then stops with one question to a named owner; no re-handing.
+Task states: Queued (with its reason), Running (only once the run's start is confirmed), Done, No-go, Withdrawn. The clock raises
+priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 note above where they differ.
