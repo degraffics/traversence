@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T10:30:20.549Z",
+ "at": "2026-12-23T11:47:43.259Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -5721,7 +5721,7 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "",
+   "session": "PM task call (741-261223105140)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -6191,7 +6191,7 @@
    "tier": 5,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "",
+   "session": "PM task call (759-261223105142)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -8281,7 +8281,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (27 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (28 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8653,7 +8653,7 @@
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
    "session": "",
-   "returned": "Returned to the queue Dec 22, 10:45 UTC: PM task call (2067-261221224446) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
@@ -12821,8 +12821,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 25,
+   "count": 19,
    "last_day": [
+    {
+     "record": 41357,
+     "ticket": 2032,
+     "kind": "incident",
+     "words": "0182: ticket #2032 · task #2032 · 2026-12-23 10:51 UTC · No activity for 36.1 hours at Confirmation (Priority 2: its st…"
+    },
     {
      "record": 41322,
      "ticket": 265,
@@ -12930,18 +12936,6 @@
      "ticket": 2272,
      "kind": "incident",
      "words": "0182: ticket #2272 · task #2272 · 2026-12-22 16:47 UTC · No activity for 6.6 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 41088,
-     "ticket": 2283,
-     "kind": "incident",
-     "words": "0182: ticket #2283 · task #2283 · 2026-12-22 10:46 UTC · No activity for 12 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 41083,
-     "ticket": 1014,
-     "kind": "incident",
-     "words": "0182: ticket #1014 · task #1014 · 2026-12-22 10:45 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12973,13 +12967,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21246,
+   "agent": 21285,
    "escalation": 241,
    "substitution": 703,
    "person": 3835,
    "governance": 239
   },
-  "agent_share": 0.957,
+  "agent_share": 0.958,
   "days": [
    {
     "day": "2026-12-10",
@@ -13087,7 +13081,7 @@
    },
    {
     "day": "2026-12-23",
-    "agent": 77,
+    "agent": 116,
     "escalation": 0,
     "substitution": 4,
     "person": 2,
@@ -13193,7 +13187,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 17002,
+    "agent": 17009,
     "escalation": 167,
     "substitution": 412,
     "person": 1310,
@@ -13225,7 +13219,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 38,
+    "agent": 39,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13265,7 +13259,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1300,
+    "agent": 1325,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13281,7 +13275,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 964,
+    "agent": 970,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14469,7 +14463,7 @@
    {
     "day": "2026-12-23",
     "role": "Project Manager",
-    "agent": 53,
+    "agent": 60,
     "escalation": 0,
     "substitution": 2,
     "person": 0,
@@ -14487,7 +14481,25 @@
    {
     "day": "2026-12-23",
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-23",
+    "role": "result vs time (#2067)",
+    "agent": 25,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-23",
+    "role": "the deciding PM (#2035)",
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14680,6 +14692,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 742
+  "done": 739
  }
 }
