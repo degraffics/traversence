@@ -950,6 +950,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #84, not rerun. research/ai-results/site-build-rel-st84-261223041013/ is a CANNOT answer (no FILE/RELEASE blocks): it was not given app/lib/TaskCall.php or app/lib/Corrections.php, and had no failing output from verify-repeat-gate-2160-test.py or r6h_2067_db.php. Its title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part (research/ai-results/batch-2026-12-18e/src/support-queue-playbooks.json:590) and does not match ticket 12 (handoffs/2160-plan-ticket12.md: verify repeat gate; TaskCall skippedByGate/liveGap/start, Corrections::reverify). Plan says fix only what the test shows wrong. Replacement: first a task that runs the two tests against the sibling checkout and records output; only if one fails, one build task titled from the plan scope carrying TaskCall.php, Corrections.php and that output, claiming TaskCall first, after ticket 11's release. The 'system' intake-door gap is separate (same as tasks #82/#83 decisions). Nothing built; no Tier 5.",
    "session": "st-120-261223072004"
+  },
+  {
+   "n": 117,
+   "task": 119,
+   "ticket": 1,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #83, not rerun. research/ai-results/site-build-rel-st83-261223041010/rel-st83-261223041010.md is a CANNOT answer (no FILE/RELEASE blocks): it says the title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part (research/ai-results/batch-2026-12-18e/src/support-queue-playbooks.json:590), not ticket 1's scope (release-path leftovers: Releases::pages, a retry tick, ReleaseEnv::slots use, a Permissions row), and that it was not given app/lib/Releases.php, the Permissions seed migration or the release tick entry point. Rerunning with the same inputs would give the same CANNOT (cost 0.0476 USD). Replacement: one build task titled from ticket 1's release-path scope, carrying Releases.php, the Permissions migration and the release tick entry point, with failing test output first. The 'system' intake-door gap (no map for 'system') is a separate ticket, same as the decisions on tasks #82/#84. Nothing built; no Tier 5.",
+   "session": "st-119-261223072004"
   }
  ]
 }
