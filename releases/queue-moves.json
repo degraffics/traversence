@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "PM run 50302907767 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20259,
-   "at": "2026-12-18T13:15:46Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50302907767)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
     "body": "PM triage run 50302907767: 4 tickets (3 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
     "role": ""
    },
@@ -4468,7 +4457,18 @@
    },
    "n": 20658,
    "at": "2026-12-23T20:05:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "B2: the one send.py run allowed stopped at its first check (stale zip: the test had moved to tools/support-step5-tests/; the map needed ReleaseWatch.php:supportLive). Both fixed on claude/2263-release-b2 (commit 2e41b76, https://github.com/degraffics/traversence/tree/claude/2263-release-b2); map_check with the zip gives Go. Needed: one more allowed send.py run in this session, then the PR (not merged) goes to the session manager.",
+    "role": "builder"
+   },
+   "n": 20659,
+   "at": "2026-12-23T20:14:33Z"
   }
  ],
- "last_n": 20658
+ "last_n": 20659
 }
