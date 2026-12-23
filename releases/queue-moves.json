@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 50297317745 group 000 (#1236): failed (#1236 failed) \u00b7 #1236 already done: the live mirror's `ControlAlarms.php` (late check near line 1290) already judges any job the one call runs through `Dispatcher::graceFor` and never calls it \"missing\". Releases 761 and 763 landed this. I ran `tools/scheduler-tests/joblate-one-call-test.php` against `traverse-3wa\u2026; cost $0.19",
-    "role": "Project Manager"
-   },
-   "n": 20230,
-   "at": "2026-12-18T12:45:08Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50297317745)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50297317745 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50297317745",
     "role": ""
    },
@@ -4456,7 +4445,18 @@
    },
    "n": 20629,
    "at": "2026-12-23T02:35:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2335,
+   "record": {
+    "kind": "decision",
+    "body": "R3 check before building (Jason 2026-12-23: 'confirm this hasn't already been built'). Already built: NO-DEAD-END's static checks (tools/page-audit/playbook_check.py dead_ends and action_dead_ends: every playbook step and action names a next step, owner and time in its text); FAILURE-IS-A-TICKET (rules_check.failure_problems); next_step.py on refusals; SupportQueue::ALLOWED + tick (a ticket status past its time); QueueDispatch::silent (the old Work queue's 12 h session silence only); SupportRun::lostCalls (#829, a Working task's lost call). Not built: (1) a check that every support ticket status and task status has an automatic exit that runs (an owner's task started by code, with a time), not only a sentence naming one; (2) a live watchdog for the Support queue: a ticket or task past its limit with nothing running for it starts its next owner's task. block() parks a task as Blocked with a named owner but starts nothing; Escalated waits on a question with no task asking it; waiting() has no time limit; lostCalls ends at Blocked. Building (1) and (2) here, extending playbook_check.py, SupportRun::sweep and SupportQueue::tick in place.",
+    "role": "Senior CEO"
+   },
+   "n": 20630,
+   "at": "2026-12-23T02:52:55Z"
   }
  ],
- "last_n": 20629
+ "last_n": 20630
 }
