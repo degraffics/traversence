@@ -765,6 +765,14 @@
    "event": "task_done",
    "evidence": "Decision: do not rerun task 44 as written; replace it. It stopped 3 times because it waits for the ticket thread, which lives on the site and is not in the repo (cannots n42, n61, n73, n82). The ticket's request is in its title, and the repo already shows the work delivered: task 35's Prior Ruling Check (Tier 4, nothing dropped, no Jason escalation) cites #2162/release #757 (TeamRunner::auditReader, TaskCall::auditRouteLine, audit-route-2162-test.py, live 2026-12-18) and 0184 \u00a73 gap fix r5h2. So Plan steps 2-7 are replaced by one task: Verifying, i.e. confirm by the stage check that an unreadable page routes to the audit team member and ticket records read from the thread, then Resolved. Rerunning without the thread would only fail a 4th time.",
    "session": "st-123-261223054003"
+  },
+  {
+   "n": 94,
+   "task": 124,
+   "ticket": 4,
+   "event": "task_done",
+   "evidence": "CEO decision (Tier 5 desk, no Founder ruling needed), same as task 93 (move n51), re-confirmed from repo records: the only open item is a server-side signed-in smoke check needing a stored staff test login. Not built. Already set: TestAccounts shows logins once and never keeps them on the server (release 794 record); R7 live data only via test accounts and live-read.yml. The signed-in read stays live-read.yml's support option, started by the Live event; the server smoke check reports 'couldn't check' on a sign-in redirect (release smoke-signin-2271, Live). Storing a login would be a new Tier 4 security decision needing its own ticket and map; none opened (R5). Everything else was delivered under #2271 (handoffs/gate-tooling-2271-handoff.md; tools/page-audit/map_check.py exists). Limit: live thread not readable here; decided from the repo record.",
+   "session": "st-124-261223054004"
   }
  ]
 }
