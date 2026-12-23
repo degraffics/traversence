@@ -608,6 +608,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #82 (do not rerun as is). Proof: research/ai-results/site-build-rel-st82-261223041007/rel-st82-261223041007.md is a CANNOT answer: it was given only UsageMeter, BatchFeeder, BatchRun, but ticket 9's plan (handoffs/2067-r6i-plan-ticket9.md) puts the change in .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/DecidingPm.php and app/lib/TaskCall.php, so no FILE/RELEASE blocks could exist; and #82's title ('crawler assigns only Open hubs') does not match ticket 9 (pm-run triage/plan on the site Batch lane). The 'system' intake-door error is a separate gap in the door map. Replacement: one build task titled from the plan's Scope, carrying the four missing files plus the three given, the r6h/r6i DB test harness and the Done-when list; TaskCall.php only after ticket 11's release is live (plan Claims).",
    "session": "st-118-261223041214"
+  },
+  {
+   "n": 75,
+   "task": 119,
+   "ticket": 1,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #83 (do not rerun as is). Proof: research/ai-results/site-build-rel-st83-261223041010/rel-st83-261223041010.md is a CANNOT answer (no FILE/RELEASE blocks). Its title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json line 590, ref 'crawler change'), but ticket 1's work is release-path fixes (Releases::pages, retry tick, ReleaseEnv::slots, a Permissions row), so the title sends the builder to the wrong area; it was also given no Releases.php, Permissions migration or release tick entry point. Same pattern as the #82 replace decision in releases/support-moves.json. The 'intake door has no map for system' ticket-event error is a separate intake-map gap (SupportIntake::map has no 'system' source). Replacement: a new build task titled for release-path fixes, carrying app/lib/Releases.php, ReleaseEnv.php, the Permissions seed migration and the release tick entry point, with the crawler/Open-hubs wording dropped; plus a ticket for adding a 'system' source to releases/support-intake-map.json.",
+   "session": "st-119-261223041306"
   }
  ]
 }
