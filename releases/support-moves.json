@@ -773,6 +773,14 @@
    "event": "task_done",
    "evidence": "CEO decision (Tier 5 desk, no Founder ruling needed), same as task 93 (move n51), re-confirmed from repo records: the only open item is a server-side signed-in smoke check needing a stored staff test login. Not built. Already set: TestAccounts shows logins once and never keeps them on the server (release 794 record); R7 live data only via test accounts and live-read.yml. The signed-in read stays live-read.yml's support option, started by the Live event; the server smoke check reports 'couldn't check' on a sign-in redirect (release smoke-signin-2271, Live). Storing a login would be a new Tier 4 security decision needing its own ticket and map; none opened (R5). Everything else was delivered under #2271 (handoffs/gate-tooling-2271-handoff.md; tools/page-audit/map_check.py exists). Limit: live thread not readable here; decided from the repo record.",
    "session": "st-124-261223054004"
+  },
+  {
+   "n": 95,
+   "task": 117,
+   "ticket": 11,
+   "event": "task_done",
+   "evidence": "Decision: do not rerun task 81 as written; replace it. Its title ('Fix the cause: the crawler assigns only Open hubs') does not match ticket 11 (a verify's judging step on the Batch lane); the build answer (research/ai-results/site-build-rel-st81-261223041004) said CANNOT: no FILE/RELEASE blocks, because app/lib/TaskCall.php and .github/workflows/pm-task.yml were not given, and it asked which change is wanted. The plan is handoffs/2067-r6i-plan-ticket11.md (task 43; Prior Ruling Check passes, task 36). Replacement: two Build tasks, as the plan's split says, each given TaskCall.php, UsageMeter.php, BatchFeeder.php, BatchRun.php and pm-task.yml in full: (1) evidence step plus pm-task.yml workflow and the named test r6i_2067_db.php written first; (2) the judge kind (BATCH_KINDS, KINDS, start split, parseBatchAnswer/applyBatchAnswer, call-lost, session fallback via BatchFeeder::why), FAQ entry, one release with ticket 11. Ticket's event failure ('intake door has no map for system') is a separate machinery problem for the session manager. Not checked: live app/ code.",
+   "session": "st-117-261223054502"
   }
  ]
 }
