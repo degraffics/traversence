@@ -1110,6 +1110,14 @@
    "event": "task_done",
    "evidence": "Decision: REPLACE task #83, not rerun (already so decided by task #119, releases/support-moves.json n=117, commit d19f7ee83). research/ai-results/site-build-rel-st83-261223041010/rel-st83-261223041010.md is a CANNOT answer with no FILE/RELEASE blocks: the title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook text (research/ai-results/batch-2026-12-18e/src/support-queue-playbooks.json:590), not ticket 1's scope, and it was not given app/lib/Releases.php, the Permissions migration or the release tick entry point. Rerun would give the same CANNOT. Replacement: one build task titled from ticket 1's release-path scope carrying those files plus failing test output first. The 'system' intake-door gap is a separate ticket (as in decisions on #82/#84). Nothing built; no Tier 5.",
    "session": "st-135-261223080115"
+  },
+  {
+   "n": 136,
+   "task": 136,
+   "ticket": 12,
+   "event": "task_done",
+   "evidence": "Decision: REPLACE task #84, do not rerun as is (same ruling as task 120, moves n76/96/116). Checked: research/ai-results/site-build-rel-st84-261223041013 is a CANNOT answer with no FILE/RELEASE blocks; it was never given app/lib/TaskCall.php or Corrections.php. Its title 'crawler assigns only Open hubs' is the generic playbook part (releases/support-queue-playbooks.json:590) and doesn't match ticket 12 (verify-repeat gate; scope in handoffs/2160-plan-ticket12.md). The 'no map for system' error is SupportIntake::map() lacking a 'system' source, a separate ticket-event issue. Right task: run tools/pm-run-tests/verify-repeat-gate-2160-test.py (6/6) and tools/deciding-pm-tests/r6h_2067_db.php per the plan's Done-when, and fix only a failure shown, then Verifying. Rerunning #84 unchanged would repeat the same unreadable-input run the ticket forbids.",
+   "session": "st-136-261223080205"
   }
  ]
 }
