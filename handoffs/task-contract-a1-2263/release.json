@@ -1,0 +1,24 @@
+{
+  "ticket": 2263,
+  "title": "Support task contract, part A1: the packet, the return contract, one applier",
+  "why": "Jason, 2026-12-23 ~16:50 UTC (decisions/0184 \u00a75's note; Planning Go, #2263 move 20636): tasks are site functions (Receive, Process, Deliver, Reflect). A1 builds items 1-3 and 7 of Release A. RECEIVE: SupportRun::packet gives every runner the ticket's request, current Done-when, tier, priority, full thread, rulings and earlier task results; the step's action, owner, inputs, output form, size, time allowed and completion test; the files it names (the site's own copy, the docs repo) and the tools. support-task.yml and Batch jobs get it; a missing input refuses the start with its reason. DELIVER: the return contract {task, outcome: done|nogo|question, evidence, actions} (support_move.py result) with typed actions set_field (done_when, tier, with a cite), ruling, task_add, task_withdraw, task_done, move, reply, release. ONE applier, SupportRun::applyActions, used by the page's buttons (api/support.php task_add, task_done, actions), code runners, Batch answers, the release job and fromGit: each action applied or refused with a thread line. A move is never lost in silence: one with no n, a reused n, or one refused is an alert on its ticket (move 9's kind of loss: a move with no n is in the file today). Withdrawn is a task status (column widened by a guarded add-only change, R34). Intake keeps the Work ticket's current Done-when (support_tickets.done_when). A2 (true Queued/Running states, the stop rule, the clock's priority-only rule) follows as its own release.",
+  "proposals": "",
+  "switch": "",
+  "scope": [
+    "app/lib/SupportRun.php",
+    "app/lib/SupportQueue.php",
+    "app/lib/SupportIntake.php",
+    "website/api/support.php"
+  ],
+  "tests": [
+    "tools/support-step5-tests/task_contract.php",
+    "tools/support-step5-tests/test_support_move_result.py",
+    "tools/support-step5-tests/no_dead_ends.php",
+    "tools/support-step5-tests/api.php",
+    "tools/support-tests/test_support_batch_lane.php",
+    "tools/support-tests/test_support_pause.php"
+  ],
+  "evidence": "MariaDB 10 (lv_main), on the live mirror 0f64ab2 with this zip over it, the pause file left out of the test copy only: task_contract.php 29/29 (packet holds the thread, rulings and named files; a missing input refuses the start; each of the 8 action types applied and each bad one refused, a thread line for every one; the result move done/question; old task_done and cannot forms; no-n and reused-n moves alert once). test_support_move_result.py 9/9. api.php 50/50 (new: the actions act). no_dead_ends 18/18, lost_calls 3/3, r5 45, r5c 9, r5d 13, r5f 40, r5g 6, r5h 9, r5i 16, r5t 58, page 36, test_support_batch_lane, test_support_pause, test_support_run_loads_queue: all pass. Fail the same on the live copy (not counted): engine 1 (no app/migrations on live), r4a 1, r4b 1, r5a 3, route 1, related 1, ticket 3. php -l clean; PHP 8.0 only.",
+  "done_when_live": "The byte check. The pause (app/data/support-paused.json) stays: no task runs until it is lifted; queue-pull's support moves keep applying (task_done and cannot forms), now through the one applier.",
+  "map": "handoffs/2263-a1-map.json"
+}
