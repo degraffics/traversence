@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T01:02:42.791Z",
+ "at": "2026-12-23T02:38:56.786Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2670,7 +2670,7 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
-   "session": "",
+   "session": "PM task call (138-261223010239)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12370,7 +12370,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 22, 11:02 PM UTC · last started Dec 22, 10:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6365. Opened by the system;",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 23, 2:02 AM UTC · last started Dec 23, 1:02 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6372. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12934,13 +12934,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 21182,
+   "agent": 21183,
    "escalation": 241,
-   "substitution": 699,
-   "person": 3833,
+   "substitution": 700,
+   "person": 3834,
    "governance": 239
   },
-  "agent_share": 0.958,
+  "agent_share": 0.957,
   "days": [
    {
     "day": "2026-12-10",
@@ -13048,10 +13048,10 @@
    },
    {
     "day": "2026-12-23",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
-    "substitution": 0,
-    "person": 0,
+    "substitution": 1,
+    "person": 1,
     "governance": 0
    }
   ],
@@ -13154,7 +13154,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 16962,
+    "agent": 16963,
     "escalation": 167,
     "substitution": 410,
     "person": 1310,
@@ -13164,8 +13164,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 149,
-    "person": 512,
+    "substitution": 150,
+    "person": 513,
     "governance": 53
    },
    {
@@ -14421,14 +14421,30 @@
    {
     "day": "2026-12-23",
     "role": "Project Manager",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-23",
+    "role": "Release & QA Engineering Lead",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 1,
+    "person": 1,
+    "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-23T02:36:12Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-19T13:58:37Z",
@@ -14596,13 +14612,6 @@
     "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2303,
-    "at_utc": "2026-12-19T00:16:45Z",
-    "who": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
@@ -14614,6 +14623,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 760
+  "done": 743
  }
 }
