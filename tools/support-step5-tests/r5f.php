@@ -27,31 +27,31 @@ $ok('the Agent column reads Done · evidence', strpos(SupportRun::agentLine($r),
 $ok('the thread says it was done, with the evidence', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $a AND body LIKE 'Task done: Confirm%' AND evidence <> ''")->fetchColumn() === 1);
 $ok('no session was called for it', count($sent) === 0);
 
-// 2. a task that needs mapping goes to a session: Working with its call, the Agent column says running (call id)
+// 2. a task that needs mapping goes to a session: Queued with its call until the run confirms its start (#2263 A2), the Agent column says so
 $b = $mk('Needs mapping'); $t2 = SupportQueue::addTask($pdo, $b, 'Confirm category and area (needs mapping: area)', 'diagnose', 'Project Manager', 'test');
 $r = $row($t2);
-$ok('a flagged task is Working with a call id', $r['status'] === 'Working' && $r['call_id'] !== '', $r);
+$ok('a flagged task is Queued with a call id (sent; Running only once its start is confirmed)', $r['status'] === 'Queued' && $r['call_id'] !== '', $r);
 $ok('exactly one support-task call went out, carrying the ticket and task', count($sent) === 1 && $sent[0][0] === 'support-task' && $sent[0][1]['task'] === $t2 && $sent[0][1]['ticket'] === $b && strlen($sent[0][1]['brief']) > 40, $sent);
 $ok('the brief says how it is recorded and that evidence is required', strpos($sent[0][1]['brief'], 'support_move.py') !== false && strpos($sent[0][1]['brief'], 'evidence') !== false);
-$ok('the Agent column reads "<Role> · running (call <id>)"', SupportRun::agentLine($r) === 'Project Manager · running (call ' . $r['call_id'] . ')', SupportRun::agentLine($r));
+$ok('the Agent column reads "<Role> · Queued: sent to its session (call <id>)…", never Running before its start', SupportRun::agentLine($r) === 'Project Manager · Queued: sent to its session (call ' . $r['call_id'] . '): Running once the run confirms its start', SupportRun::agentLine($r));
 $ok('the payload has at most 10 properties', count($sent[0][1]) <= 10);
 
 // 3. a call that does not start is a No-go with its next step, never lost
 SupportRun::$sender = fn (string $ev, array $p): string => 'HTTP 502';
 $c = $mk('Call fails'); $t3 = SupportQueue::addTask($pdo, $c, 'Plan the fix', 'plan', 'Chief Information Officer', 'test'); $r = $row($t3);
-$ok('a call that did not start is Blocked: No-go ... Next ...', $r['status'] === 'Blocked' && strpos(SupportRun::agentLine($r), 'No-go: ') === 0 && strpos(SupportRun::agentLine($r), ' · Next: ') !== false, $r);
+$ok('a call that did not start (twice: the stop rule\'s one retry) is No-go: No-go ... · Question to ...', $r['status'] === 'No-go' && (int) $r['tries'] === 1 && strpos(SupportRun::agentLine($r), 'No-go: ') === 0 && strpos(SupportRun::agentLine($r), ' · Question to Project Manager: ') !== false, $r);
 SupportRun::$sender = function (string $ev, array $p) use (&$sent): string { $sent[] = [$ev, $p]; return ''; };
 $msg = SupportRun::rerun($pdo, $t3, $c); $r = $row($t3);
-$ok('Run on a Blocked task runs it again (Working with a call)', $r['status'] === 'Working' && $r['call_id'] !== '' && strpos($msg, 'running') !== false, [$msg, $r]);
-$ok('Run on a task that is not Blocked is refused', (function () use ($pdo, $t3, $c) { try { SupportRun::rerun($pdo, $t3, $c); return false; } catch (RuntimeException $x) { return true; } })());
+$ok('Run on a No-go task runs it again (sent with a new call, its one retry afresh)', $r['status'] === 'Queued' && $r['call_id'] !== '' && (int) $r['tries'] === 0 && strpos($msg, 'sent') !== false, [$msg, $r]);
+$ok('Run on a task that is not No-go is refused', (function () use ($pdo, $t3, $c) { try { SupportRun::rerun($pdo, $t3, $c); return false; } catch (RuntimeException $x) { return true; } })());
 
 // 4. a role with no runner says so (no stand-in, no escalation to the Senior CEO)
 $d = $mk('No runner'); $before = (string) $tk($d)['status']; $t4 = SupportQueue::addTask($pdo, $d, 'Correct the data', 'correct-data', 'Chief Information Officer', 'test'); $r = $row($t4);
-$ok('correct-data is Blocked: No-go: no runner for Chief Information Officer · Next: ...', $r['status'] === 'Blocked' && strpos(SupportRun::agentLine($r), 'No-go: no runner for Chief Information Officer · Next: ') === 0, SupportRun::agentLine($r));
+$ok('correct-data is No-go: no runner for Chief Information Officer … · Question to …', $r['status'] === 'No-go' && strpos(SupportRun::agentLine($r), 'No-go: no runner for Chief Information Officer') === 0 && strpos(SupportRun::agentLine($r), ' · Question to Project Manager: ') !== false, SupportRun::agentLine($r));
 $ok('the ticket was not escalated to anyone', (string) $tk($d)['status'] === $before);
 $ok('noRunnerLine names the runner ticket when there is one', strpos(SupportRun::noRunnerLine('X', 'TRV-1'), 'runner ticket TRV-1') !== false);
 $t5 = SupportQueue::addTask($pdo, $d, 'Reply to the requester', 'reply', 'Customer Support Specialists', 'test'); $r = $row($t5);
-$ok('a reply with no reply text is a No-go, never ticked', $r['status'] === 'Blocked' && strpos(SupportRun::agentLine($r), 'No-go: ') === 0);
+$ok('a reply with no reply text is a No-go, never ticked', $r['status'] === 'No-go' && strpos(SupportRun::agentLine($r), 'No-go: ') === 0);
 
 // 5. support-moves.json: applied with evidence, refused without, never twice, never partly
 $t6 = SupportQueue::addTask($pdo, $b, 'Plan', 'plan', 'Chief Information Officer', 'test');
@@ -87,7 +87,7 @@ $ok('ensureTaskColumns adds call_id and next_step, safe twice', (int) $pdo->quer
 
 // 8. the page: no tick box, the Agent column from agentLine, the number once, the text one step smaller
 $c1 = (string) file_get_contents($app . '/admin/support-ticket-console.php'); $c2 = (string) file_get_contents($app . '/admin/support-console.php');
-$ok('no checkbox ticks a task (Run only on a Blocked one)', strpos($c1, 'input[data-tid]') === false && strpos($c1, 'Tick when done') === false && strpos($c1, 'data-st="trun"') !== false);
+$ok('no checkbox ticks a task (Run only on a No-go one)', strpos($c1, 'input[data-tid]') === false && strpos($c1, 'Tick when done') === false && strpos($c1, 'data-st="trun"') !== false);
 $ok('the Agent cell and detail row use SupportRun::agentLine', substr_count($c1, 'SupportRun::agentLine') === 1 && strpos($c1, '<b>Agent</b> \' . $e($line)') !== false);
 $site = dirname($app) . '/website'; if (!is_file($site . '/admin/support-ticket.php')) $site = dirname($app) . '/sync-storage';
 $pg = is_file($site . '/admin/support-ticket.php') ? (string) file_get_contents($site . '/admin/support-ticket.php') : (string) file_get_contents($root . '/../traverse-3way-sync/sync-storage/admin/support-ticket.php');

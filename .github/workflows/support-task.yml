@@ -34,6 +34,16 @@ jobs:
           printf '%s' "${PACKET:-}" > support-packet.json
           if [ ! -s support-packet.json ]; then echo "::error::The call carries no packet: the site refuses a blind run, so this is an old call; nothing is run."; exit 1; fi
           python3 -c "import json; d=json.load(open('support-packet.json')); print('packet: task', d['step']['task'], '·', len(d['ticket']['thread']), 'thread lines ·', len(d.get('files', {})), 'files')"
+      # #2263 A2: the run itself confirms its start, before the session begins: the site shows the task Running only from this move
+      # (support_move.py started → SupportRun::onStarted; a call whose start never comes is a timeout, the stop rule's: once more, then one question)
+      - name: The run's start (the task shows Running from here)
+        env:
+          TASK: ${{ github.event.client_payload.task }}
+          TICKET: ${{ github.event.client_payload.ticket }}
+          CALL: ${{ github.event.client_payload.call }}
+          RUN: ${{ github.run_id }}
+        run: |
+          python3 tools/page-audit/support_move.py started "$TASK" --ticket "$TICKET" --call "$CALL" --run "$RUN"
       # Jason, 2026-12-19: the plan first; while it is out, tasks go by the site's Batch lane on the API credit (SupportRun::toBatch), no key here.
       - id: plan
         uses: anthropics/claude-code-action@v1

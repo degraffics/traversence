@@ -8,7 +8,10 @@ The return contract (#2263 Release A; decisions/0184 §5's note of 2026-12-23), 
   support_move.py result <task id> --ticket <id> --outcome done|nogo|question --evidence "<proof>" [--actions '<JSON list>']
                   [--to "<owner>" --question "<the one question>"] --session "<call id>" [--local]
 Actions (each applied or refused on the ticket's thread by SupportRun::applyActions): set_field (done_when|tier, with a cite), ruling,
-task_add, task_withdraw, task_done, move, reply, release. The done and cannot forms above keep working.
+task_add, task_withdraw, task_done, move, reply, release, question (#2263 A2: a task stops with one question to a named owner, no task
+made). The done and cannot forms above keep working.
+The run's start (#2263 A2), sent by support-task.yml's first step, committed to main at once: the site shows the task Running only then:
+  support_move.py started <task id> --ticket <id> --call <call id> --run <Actions run id> [--local]
 """
 import argparse, json, os, sys
 
@@ -45,7 +48,7 @@ def add(path, task, ticket, evidence, session):
     return n
 
 
-ACTION_TYPES = ('set_field', 'ruling', 'task_add', 'task_withdraw', 'task_done', 'move', 'reply', 'release')
+ACTION_TYPES = ('set_field', 'ruling', 'task_add', 'task_withdraw', 'task_done', 'move', 'reply', 'release', 'question')
 OUTCOMES = ('done', 'nogo', 'question')
 
 
@@ -98,6 +101,34 @@ def send_result(task, ticket, outcome, evidence, session, actions=None, to='', q
         checkout.REL, checkout.norm = old, old_norm
 
 
+def add_started(d, task, ticket, call, run):
+    """#2263 A2: the run confirmed its start {n, task, ticket, event: started, call, run, evidence, session}. Pure: edits d, returns n."""
+    call, run = str(call).strip(), str(run).strip()
+    if not call or not run:
+        raise SystemExit('refused: a start names its call (--call) and its run (--run)')
+    n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
+    d['moves'].append({'n': n, 'task': int(task), 'ticket': int(ticket), 'event': 'started', 'call': call, 'run': run,
+                       'evidence': 'Actions run %s started (call %s)' % (run, call), 'session': call})
+    return n
+
+
+def send_started(task, ticket, call, run, local=False):
+    """The start, written to releases/support-moves.json on main (one commit, retried when another push wins), or the local file."""
+    if local:
+        d = json.load(open(FILE)) if os.path.exists(FILE) else {'moves': []}
+        n = add_started(d, task, ticket, call, run)
+        with open(FILE, 'w') as f:
+            json.dump(d, f, indent=1); f.write('\n')
+        return n
+    import checkout
+    old, checkout.REL = checkout.REL, REL
+    old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) and isinstance(d.get('moves'), list) else {'moves': []})
+    try:
+        return checkout.commit_to_main(lambda d: add_started(d, task, ticket, call, run), 'Support move: task %s started (%s)' % (task, str(call)[:40]))
+    finally:
+        checkout.REL, checkout.norm = old, old_norm
+
+
 def add_event(d, event, work, evidence, session, go=None):
     """#2263 r5t: a move about a Work-queue ticket's release (event 'release_live', or 'verify' with go true/false). The support tickets made
     from that Work ticket follow it (SupportRun::onWork). Pure: edits d, returns n."""
@@ -142,6 +173,13 @@ if __name__ == '__main__':
         except ValueError as e:
             raise SystemExit('refused: --actions is not JSON (%s)' % e)
         print('move', send_result(x.task, x.ticket, x.outcome, x.evidence, x.session, acts, x.to, x.question, local=x.local))
+        sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == 'started':
+        a = argparse.ArgumentParser(prog='support_move.py started')
+        a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--call', default=''); a.add_argument('--run', default='')
+        a.add_argument('--local', action='store_true')
+        x = a.parse_args(sys.argv[2:])
+        print('move', send_started(x.task, x.ticket, x.call, x.run, local=x.local))
         sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == 'cannot':
         a = argparse.ArgumentParser(prog='support_move.py cannot')

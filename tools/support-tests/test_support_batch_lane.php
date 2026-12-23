@@ -1,5 +1,6 @@
 <?php
 // Jason, 2026-12-19: while the Claude plan is out, a support task goes by the site's Batch lane (no key in GitHub), and its answer is applied.
+// #2263 A2: a session call is Queued until its run confirms its start; the Batch API's accepted job is Running at once.
 //   php tools/support-tests/test_support_batch_lane.php <root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php test_support_batch_lane.php <root>/app\n"); exit(2); }
@@ -19,19 +20,20 @@ $pdo->exec("CREATE TABLE support_tasks (id INTEGER PRIMARY KEY, ticket_id INT, a
 $pdo->exec("CREATE TABLE support_tickets (id INTEGER PRIMARY KEY, ticket_no TEXT, subject TEXT, request TEXT, status TEXT, capacity_wait INT DEFAULT 0)");
 $pdo->exec("CREATE TABLE support_thread (id INTEGER PRIMARY KEY, ticket_id INT, at TEXT, kind TEXT, agent TEXT, body TEXT)");
 $pdo->exec("INSERT INTO support_tickets VALUES (7, 'TRV-1', 'A thing', 'Please do it', 'Evaluating', 0)");
-$pdo->exec("INSERT INTO support_tasks VALUES (30, 7, 'Diagnostician', 'Find the cause', 'diagnose', 'Open', '', '')");
+$pdo->exec("INSERT INTO support_tasks VALUES (30, 7, 'Diagnostician', 'Find the cause', 'diagnose', 'Queued', '', '')");
 $to = new ReflectionMethod('SupportRun', 'toSession'); $to->setAccessible(true);
 $task = $pdo->query('SELECT * FROM support_tasks WHERE id = 30')->fetch(PDO::FETCH_ASSOC); $tk = $pdo->query('SELECT * FROM support_tickets WHERE id = 7')->fetch(PDO::FETCH_ASSOC);
 $r = $to->invoke(null, $pdo, $task, $tk, '');
-$ok(str_starts_with($r, 'running ') && count(AuditClock::$asked) === 1 && !BatchRun::$sent, 'plan in: the task goes to a session (GitHub), not Batch');
+$ok(str_starts_with($r, 'sent ') && count(AuditClock::$asked) === 1 && !BatchRun::$sent, 'plan in: the task goes to a session (GitHub), not Batch');
+$ok(strpos((string) $pdo->query('SELECT status || "|" || next_step FROM support_tasks WHERE id = 30')->fetchColumn(), 'Queued|Queued: sent to its session') === 0, 'a sent session call is Queued (its start not confirmed), never Running');
 UsageMeter::$out = ['until' => time() + 3600, 'why' => 'limit'];
 $r = $to->invoke(null, $pdo, $task, $tk, '');
 $call = BatchRun::$sent[0][1] ?? '';
 $ok(str_starts_with($r, 'by batch ') && count(AuditClock::$asked) === 1 && $call !== '', 'plan out: the task goes by the Batch lane, no GitHub call');
 $ok(str_contains(BatchRun::$sent[0][2]['prompt'] ?? '', 'Please do it') && str_contains(BatchRun::$sent[0][2]['prompt'] ?? '', 'DONE:'), 'the Batch job carries the request and the DONE/CANNOT form');
-$ok($pdo->query("SELECT status || '|' || call_id FROM support_tasks WHERE id = 30")->fetchColumn() === 'Working|' . $call, 'the task is Working under the batch call');
+$ok($pdo->query("SELECT status || '|' || call_id FROM support_tasks WHERE id = 30")->fetchColumn() === 'Running|' . $call, 'the task is Running under the batch call (the Batch API accepted it)');
 $line = SupportRun::onBatchAnswer($pdo, $call, "DONE: read the request and the thread; the cause is the missing require.\n\nDetails…");
 $ok(str_contains($line, 'Done') && (SupportQueue::$done[0][0] ?? 0) === 30 && str_contains(SupportQueue::$done[0][1] ?? '', 'missing require'), 'a DONE answer marks the task done with its evidence');
-$ok(str_contains(SupportRun::onBatchAnswer($pdo, 'st-nope', 'DONE: x y z a b c d'), 'no Working task'), 'an answer for no Working task changes nothing');
+$ok(str_contains(SupportRun::onBatchAnswer($pdo, 'st-nope', 'DONE: x y z a b c d'), 'no Running task'), 'an answer for no Running task changes nothing');
 array_map('unlink', glob($dir . '/*') ?: []); @rmdir($dir);
 echo $fail ? "$fail failed\n" : "all passed\n"; exit($fail ? 1 : 0);
