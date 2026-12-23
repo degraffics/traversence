@@ -1,0 +1,54 @@
+{
+    "id": 834,
+    "title": "Support ticket page actions, part B1: ✎ Done-when, Tier, Withdraw task, Record ruling, each with its reason, thread line and Undo",
+    "why": "Jason, 2026-12-23 ~16:50 UTC (decisions/0184 §5's note; Planning Go, #2263 move 20636: \"Yes it matches. So go, push to live asap.\"; A1 live as #832, A2 as #833). B1 builds Release B's item 1 on A1's one applier (no second write path); Verify by code is B2, its own release. On /admin/dashboard/support/<id>: DETAILS gains Tier (✎, the Project Manager and the Founder only through SupportRun::tierWhy: the Founder or a staff login titled Project Manager, then Access::can('support.tier'); greyed with the reason for anyone else, R14) and Done-when (one line: how many items and where from; ▾ folds out the whole text; ✎ sets it with a required citation, the ruling or approval it carries out). A task's ▾ fold offers Withdraw task. Record ruling (with the buttons under the tasks; ⋯ on the phone) keeps the quoted words, who said them and when (shown in the viewer's zone, R27), where, and why. Each is one typed action through SupportRun::applyActions (api/support.php act 'actions', one: 1); a person's action needs its reason; its thread line holds the old value (support_thread.undo_data, added once, guarded by information_schema, R34) and offers Undo, a new 'undo' action that reverses one line, newest first (a value changed since is refused: undo the later change first), with its own line; an undone ruling leaves the packet. The tier's Undo is gated like the tier. DETAILS: nothing clipped (the label column takes its own width; the selects' values show whole at 390), and a task row shows who and the state (\"Support agent · Queued\"), its full line in the ▾ fold (incidents 20563, 20568). FAQ: a new entry for the four actions and Undo.",
+    "proposals": "",
+    "zip": "ticket-actions-b1-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "9979a65a810d443b7ee755dce4a3f60285fdbff1afc92e7319167e66aa069422",
+            "size": 59267,
+            "live_was": "b6ab4af18c013495e8f8924ff06675ad98bc348081849184ac5672793d1cd9b5"
+        },
+        "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md": {
+            "sha": "15f11500b923f35d1e0cf338a7f950ce8df402c23e8010f060dfbafa6fa93d6f",
+            "size": 1046,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "2004ac20f6e396b02e44e9c3f9a4a13130ecb1dbf1fb2478e2e315cb718397f6",
+            "size": 96689,
+            "live_was": "77c197cf64a42b929896eebe56464b88de4da8b5c98d3b58dbb4a7ea143225b2"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "4c0ac4e31318ab57e3492c0a25cbf4b901191546534baf315e45156400fbab1b",
+            "size": 106703,
+            "live_was": "d75ccb81af962c462062c05ca34c30b309df6bf899e0b32c5e9f00402a8332d1"
+        },
+        "website/api/support.php": {
+            "sha": "54c161552142ec982e4c1b24e4bdb096eae0a03388234d91b891576264ffa381",
+            "size": 10269,
+            "live_was": "ead33c4e50a9a1047400cf0dc7019057da38ec62a08eb3fb4202216971a6570a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-23T19:44:50+00:00",
+            "by": 0,
+            "msg": "Uploaded ticket-actions-b1-2263.zip: 5 files."
+        }
+    ]
+}
