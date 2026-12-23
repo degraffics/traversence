@@ -2,6 +2,25 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "sweep"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
+   "why": "release lost-calls-2263.zip",
+   "since": "2026-12-23T02:25:33Z",
+   "expires": "2026-12-23T06:25:33Z",
+   "release": "lost-calls-2263.zip",
+   "callers": {
+    "sweep": [
+     "app/lib/SupportQueue.php"
+    ]
+   }
+  }
+ ],
+ "lapsed": [
+  {
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "derive",
@@ -21,7 +40,8 @@
      "app/lib/SupportRun.php",
      "website/api/support.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-23T02:25:33Z"
   },
   {
    "path": "app/data/support-intake-map.json",
@@ -34,10 +54,9 @@
    "since": "2026-12-19T12:30:40Z",
    "expires": "2026-12-19T17:10:19Z",
    "release": "intake-2332-2334.zip",
-   "callers": {}
-  }
- ],
- "lapsed": [
+   "callers": {},
+   "lapsed": "2026-12-23T02:25:33Z"
+  },
   {
    "path": "app/lib/Database.php",
    "functions": [
@@ -725,42 +744,6 @@
    "expires": "2026-12-13T05:41:18Z",
    "release": "get-local-10k-86.zip",
    "callers": {},
-   "lapsed": "2026-12-13T07:51:26Z"
-  },
-  {
-   "path": "app/lib/LawSources.php",
-   "functions": [],
-   "kind": "add",
-   "session": "PM task call (691-261213013024)",
-   "why": "release law-sources-691.zip",
-   "since": "2026-12-13T01:42:28Z",
-   "expires": "2026-12-13T05:43:54Z",
-   "release": "law-sources-691.zip",
-   "callers": {},
-   "lapsed": "2026-12-13T07:51:26Z"
-  },
-  {
-   "path": "app/lib/Jurisdictions.php",
-   "functions": [
-    "(top)",
-    "addLaw",
-    "regionOpen"
-   ],
-   "kind": "change",
-   "session": "PM task call (691-261213013024)",
-   "why": "release law-sources-691.zip",
-   "since": "2026-12-13T01:42:28Z",
-   "expires": "2026-12-13T05:43:54Z",
-   "release": "law-sources-691.zip",
-   "callers": {
-    "addLaw": [
-     "app/admin/sections.php"
-    ],
-    "regionOpen": [
-     "app/admin/sections.php",
-     "app/lib/Heritage.php"
-    ]
-   },
    "lapsed": "2026-12-13T07:51:26Z"
   }
  ],
