@@ -1,0 +1,34 @@
+{
+    "id": 829,
+    "title": "A task whose call never returned is sent again",
+    "why": "Jason, 2026-12-23: nothing moved for 3.5 days. On 19 Dec tasks 43, 44, 45, 46, 47 and 64 were sent to sessions (support-task runs, all 'success'), but no result was recorded (releases/support-moves.json has none for them), so they stayed Working; reclaim covers only Diagnosing tasks, and with no Open task the sweep had nothing to send, so not even the Batch lane ran while the plan was out. SupportRun::lostCalls, from the clock's sweep: a task Working on a call older than 90 minutes with no result is sent again (a session, or the Batch lane while the plan is out), at most twice, each said on the thread; then it goes to the Project Manager with why.",
+    "proposals": "",
+    "zip": "lost-calls-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "1ee80e5fea7a5d4602ecc1f3ba8545ec45c86bd04254eaa4bacf76ba095ac269",
+            "size": 30784,
+            "live_was": "34d0cd0683f4f6d9acfde8b9d57a241baa49fac0f9693ea73989c1f6b2d64054"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-23T02:26:49+00:00",
+            "by": 0,
+            "msg": "Uploaded lost-calls-2263.zip: 1 files."
+        }
+    ]
+}
