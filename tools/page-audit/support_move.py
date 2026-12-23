@@ -2,12 +2,28 @@
 """A session's finished support task (#2263 r5f): appends {n, task, ticket, event: task_done, evidence, session} to releases/support-moves.json.
 Refuses empty evidence; n is never reused. The site applies it on the push's ping (SupportRun::fromGit). Usage:
   support_move.py <task id> --ticket <support ticket id> --evidence "<what was checked and the proof>" --session "<call id>"
+  support_move.py cannot <task id> --ticket <support ticket id> --why "<why, and what it needs>" --session "<call id>"
+A "cannot" (Jason, 2026-12-23: every task gets a response, no dead ends) hands the task to its next owner (SupportRun::onCannot).
 """
 import argparse, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'support-moves.json')
 REL = 'releases/support-moves.json'
+
+
+def add_cannot(path, task, ticket, why, session):
+    if len(why.strip()) < 10:
+        raise SystemExit('refused: say why it cannot be done and what it needs (at least a few words)')
+    if not session.strip():
+        raise SystemExit('refused: name the session or call')
+    d = json.load(open(path)) if os.path.exists(path) else {'moves': []}
+    n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
+    d['moves'].append({'n': n, 'task': int(task), 'ticket': int(ticket), 'event': 'cannot', 'why': why.strip(), 'evidence': why.strip(), 'session': session.strip()})
+    with open(path, 'w') as f:
+        json.dump(d, f, indent=1)
+        f.write('\n')
+    return n
 
 
 def add(path, task, ticket, evidence, session):
@@ -57,6 +73,12 @@ def send_event(event, work, evidence, session, go=None, local=False):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'cannot':
+        a = argparse.ArgumentParser(prog='support_move.py cannot')
+        a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--why', default=''); a.add_argument('--session', default='')
+        x = a.parse_args(sys.argv[2:])
+        print('move', add_cannot(FILE, x.task, x.ticket, x.why, x.session))
+        sys.exit(0)
     a = argparse.ArgumentParser()
     a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--evidence', default=''); a.add_argument('--session', default='')
     x = a.parse_args()

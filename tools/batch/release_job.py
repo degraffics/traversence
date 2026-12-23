@@ -25,7 +25,8 @@ SupportIntake::receive('system', ['id' => '<stable id>', 'what' => ..., 'detail'
 Head release.json's block with the line RELEASE release.json, and list only site files in scope (the test goes in tests).
 In tests, a fake PDO extends PDO and its statements extend PDOStatement with matching signatures (execute(?array $params = null): bool,
 fetchColumn(int $column = 0): mixed), or use new PDO('sqlite::memory:') where the SQL allows.
-Keep every unrelated line byte-identical."""
+Keep every unrelated line byte-identical.
+When what you are given is not enough to build it whole and safe, answer only one line: CANNOT: <why and what it needs>."""
 
 
 def job(ticket, jid, prompt, files, model='claude-sonnet-5-5', max_tokens=16000):
