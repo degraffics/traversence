@@ -25,77 +25,12 @@
   },
   {
    "path": "app/lib/SupportRun.php",
-   "functions": [
-    "(top)",
-    "fromGit",
-    "onBatchAnswer",
-    "onBuildAnswer",
-    "onTask",
-    "toBatch",
-    "toSession"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
-   "why": "#2263 \u00b7 #2263 A1: packet, return contract, one applier",
-   "since": "2026-12-23T16:55:53Z",
-   "expires": "2026-12-23T22:02:30Z",
-   "release": "task-contract-a1-2263.zip",
-   "callers": {
-    "fromGit": [
-     "website/api/queue-pull.php"
-    ],
-    "onBatchAnswer": [
-     "app/lib/BatchRun.php"
-    ],
-    "onBuildAnswer": [
-     "app/lib/ReleaseJob.php"
-    ],
-    "onTask": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/SupportRun.php",
    "functions": [],
    "kind": "add",
    "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
    "why": "#2263 \u00b7 #2263 A1: packet, applyActions, applyResult",
    "since": "2026-12-23T16:56:00Z",
    "expires": "2026-12-23T20:56:00Z",
-   "release": "task-contract-a1-2263.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "(top)",
-    "ensureTaskColumns",
-    "finish",
-    "phaseWhy",
-    "taskCounts",
-    "tasksOf"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
-   "why": "#2263 \u00b7 #2263 A1: done_when column, Withdrawn",
-   "since": "2026-12-23T16:56:05Z",
-   "expires": "2026-12-23T22:02:30Z",
-   "release": "task-contract-a1-2263.zip",
-   "callers": {
-    "finish": [
-     "app/lib/SupportRun.php"
-    ]
-   }
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
-   "why": "#2263 \u00b7 #2263 A1: page buttons through the applier",
-   "since": "2026-12-23T16:56:16Z",
-   "expires": "2026-12-23T22:02:30Z",
    "release": "task-contract-a1-2263.zip",
    "callers": {}
   },
@@ -118,6 +53,50 @@
      "website/api/queue-pull.php"
     ]
    }
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:14:42Z",
+   "release": "task-states-a2-2263",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:14:42Z",
+   "release": "task-states-a2-2263",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:14:42Z",
+   "release": "task-states-a2-2263",
+   "callers": {}
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:14:42Z",
+   "release": "task-states-a2-2263",
+   "callers": {}
   }
  ],
  "lapsed": [
@@ -822,6 +801,80 @@
   }
  ],
  "freed": [
+  {
+   "path": "website/api/support.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
+   "why": "#2263 \u00b7 #2263 A1: page buttons through the applier",
+   "since": "2026-12-23T16:56:16Z",
+   "expires": "2026-12-23T22:02:30Z",
+   "release": "task-contract-a1-2263.zip",
+   "callers": {},
+   "freed_why": "its release task-contract-a1-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5mz",
+   "freed_at": "2026-12-23T18:14:42Z"
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "(top)",
+    "ensureTaskColumns",
+    "finish",
+    "phaseWhy",
+    "taskCounts",
+    "tasksOf"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
+   "why": "#2263 \u00b7 #2263 A1: done_when column, Withdrawn",
+   "since": "2026-12-23T16:56:05Z",
+   "expires": "2026-12-23T22:02:30Z",
+   "release": "task-contract-a1-2263.zip",
+   "callers": {
+    "finish": [
+     "app/lib/SupportRun.php"
+    ]
+   },
+   "freed_why": "its release task-contract-a1-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5mz",
+   "freed_at": "2026-12-23T18:14:42Z"
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "fromGit",
+    "onBatchAnswer",
+    "onBuildAnswer",
+    "onTask",
+    "toBatch",
+    "toSession"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5mGCwRe24fGvwRWpx3",
+   "why": "#2263 \u00b7 #2263 A1: packet, return contract, one applier",
+   "since": "2026-12-23T16:55:53Z",
+   "expires": "2026-12-23T22:02:30Z",
+   "release": "task-contract-a1-2263.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "onBatchAnswer": [
+     "app/lib/BatchRun.php"
+    ],
+    "onBuildAnswer": [
+     "app/lib/ReleaseJob.php"
+    ],
+    "onTask": [
+     "app/lib/SupportQueue.php"
+    ]
+   },
+   "freed_why": "its release task-contract-a1-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5mz",
+   "freed_at": "2026-12-23T18:14:42Z"
+  },
   {
    "path": "app/scripts/support_tick.php",
    "functions": [
