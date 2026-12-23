@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `adr-go-2263.zip` | 2af41a4 Sync: 2026-12-19 13:12 UTC | pending |  | `app/lib/SupportQueue.php` | ADR ask goes on for #2263, built on Sync: 2026-12-19 13:12 UTC Sent through git (releases/inbox). |
+| `lost-calls-2263.zip` | f06a204 Sync: 2026-12-22 22:52 UTC | pending |  | `app/lib/SupportRun.php` | Lost calls for #2263, built on Sync: 2026-12-22 22:52 UTC Sent through git (releases/inbox). |
+| `adr-go-2263.zip` | 2af41a4 Sync: 2026-12-19 13:12 UTC | live | Release #828 (byte-checked by the site, sync d463e97) |  | ADR ask goes on for #2263, built on Sync: 2026-12-19 13:12 UTC Sent through git (releases/inbox). |
 | `intake-2332-2334.zip` | 0a7f789 Sync: 2026-12-19 12:44 UTC | live | Release #827 (byte-checked by the site, sync 2af41a4) |  | Intake #2332-2334, built on Sync: 2026-12-19 12:44 UTC Sent through git (releases/inbox). |
 | `intake-2330.zip` | 3e1d0dd Sync: 2026-12-19 12:33 UTC | live | Release #826 (byte-checked by the site, sync 0a7f789) |  | Intake #2330, built on Sync: 2026-12-19 12:33 UTC Sent through git (releases/inbox). |
 | `intake-2328.zip` | d602171 Sync: 2026-12-19 12:14 UTC | live | Release #825 (byte-checked by the site, sync 3e1d0dd) |  | Intake #2328, built on Sync: 2026-12-19 12:14 UTC Sent through git (releases/inbox). |
