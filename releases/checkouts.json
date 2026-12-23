@@ -55,97 +55,6 @@
    }
   },
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mz",
-   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
-   "since": "2026-12-23T18:14:42Z",
-   "expires": "2026-12-23T22:27:27Z",
-   "release": "task-states-a2-2263.zip",
-   "callers": {
-    "fromGit": [
-     "website/api/queue-pull.php"
-    ],
-    "applyActions": [
-     "website/api/support.php"
-    ],
-    "rerun": [
-     "website/api/support.php"
-    ],
-    "agentLine": [
-     "app/admin/support-ticket-console.php"
-    ],
-    "onBatchAnswer": [
-     "app/lib/BatchRun.php"
-    ],
-    "onBuildAnswer": [
-     "app/lib/ReleaseJob.php"
-    ],
-    "onTask": [
-     "app/lib/SupportQueue.php"
-    ],
-    "sweep": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mz",
-   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
-   "since": "2026-12-23T18:14:42Z",
-   "expires": "2026-12-23T22:27:27Z",
-   "release": "task-states-a2-2263.zip",
-   "callers": {
-    "diagnose": [
-     "app/lib/SupportRun.php",
-     "website/api/support.php"
-    ],
-    "tick": [
-     "app/scripts/support_tick.php"
-    ],
-    "addTask": [
-     "app/lib/SupportIntake.php",
-     "app/lib/SupportRun.php"
-    ],
-    "derive": [
-     "app/lib/SupportRun.php"
-    ],
-    "taskDone": [
-     "app/lib/SupportRun.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mz",
-   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
-   "since": "2026-12-23T18:14:42Z",
-   "expires": "2026-12-23T22:27:27Z",
-   "release": "task-states-a2-2263.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   }
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mz",
-   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
-   "since": "2026-12-23T18:14:42Z",
-   "expires": "2026-12-23T22:27:27Z",
-   "release": "task-states-a2-2263.zip",
-   "callers": {}
-  },
-  {
    "path": "app/ui/faq/180-work-queue/0040-support-task-states.md",
    "functions": [],
    "kind": "add",
@@ -167,6 +76,50 @@
    "since": "2026-12-23T18:27:27Z",
    "expires": "2026-12-23T22:27:27Z",
    "release": "task-states-a2-2263.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
+   "since": "2026-12-23T18:40:14Z",
+   "expires": "2026-12-23T22:40:14Z",
+   "release": "ticket-actions-b1-2263.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
+   "since": "2026-12-23T18:40:14Z",
+   "expires": "2026-12-23T22:40:14Z",
+   "release": "ticket-actions-b1-2263.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
+   "since": "2026-12-23T18:40:14Z",
+   "expires": "2026-12-23T22:40:14Z",
+   "release": "ticket-actions-b1-2263.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "why": "#2263 \u00b7 #2263 Release B1: ticket page actions (Done-when, Tier, Withdraw, Record ruling) with reason, thread line and Undo, through SupportRun::applyActions",
+   "since": "2026-12-23T18:40:14Z",
+   "expires": "2026-12-23T22:40:14Z",
+   "release": "ticket-actions-b1-2263.zip",
    "callers": {}
   }
  ],
@@ -872,6 +825,109 @@
   }
  ],
  "freed": [
+  {
+   "path": "website/api/support.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:27:27Z",
+   "release": "task-states-a2-2263.zip",
+   "callers": {},
+   "freed_why": "its release task-states-a2-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "freed_at": "2026-12-23T18:40:14Z"
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:27:27Z",
+   "release": "task-states-a2-2263.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   },
+   "freed_why": "its release task-states-a2-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "freed_at": "2026-12-23T18:40:14Z"
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:27:27Z",
+   "release": "task-states-a2-2263.zip",
+   "callers": {
+    "diagnose": [
+     "app/lib/SupportRun.php",
+     "website/api/support.php"
+    ],
+    "tick": [
+     "app/scripts/support_tick.php"
+    ],
+    "addTask": [
+     "app/lib/SupportIntake.php",
+     "app/lib/SupportRun.php"
+    ],
+    "derive": [
+     "app/lib/SupportRun.php"
+    ],
+    "taskDone": [
+     "app/lib/SupportRun.php"
+    ]
+   },
+   "freed_why": "its release task-states-a2-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "freed_at": "2026-12-23T18:40:14Z"
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mz",
+   "why": "#2263 \u00b7 #2263 A2: true task states (Queued/Running/No-go), the stop rule, the clock raises priority never tier",
+   "since": "2026-12-23T18:14:42Z",
+   "expires": "2026-12-23T22:27:27Z",
+   "release": "task-states-a2-2263.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "applyActions": [
+     "website/api/support.php"
+    ],
+    "rerun": [
+     "website/api/support.php"
+    ],
+    "agentLine": [
+     "app/admin/support-ticket-console.php"
+    ],
+    "onBatchAnswer": [
+     "app/lib/BatchRun.php"
+    ],
+    "onBuildAnswer": [
+     "app/lib/ReleaseJob.php"
+    ],
+    "onTask": [
+     "app/lib/SupportQueue.php"
+    ],
+    "sweep": [
+     "app/lib/SupportQueue.php"
+    ]
+   },
+   "freed_why": "its release task-states-a2-2263.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5ghs8mEtNXpw2bt2R3",
+   "freed_at": "2026-12-23T18:40:14Z"
+  },
   {
    "path": "website/api/support.php",
    "functions": [],
