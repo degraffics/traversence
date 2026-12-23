@@ -1,0 +1,44 @@
+{
+  "ticket": 2263,
+  "title": "Support ticket page actions, part B1: ✎ Done-when, Tier, Withdraw task, Record ruling, each with its reason, thread line and Undo",
+  "why": "Jason, 2026-12-23 ~16:50 UTC (decisions/0184 §5's note; Planning Go, #2263 move 20636: \"Yes it matches. So go, push to live asap.\"; A1 live as #832, A2 as #833). B1 builds Release B's item 1 on A1's one applier (no second write path); Verify by code is B2, its own release. On /admin/dashboard/support/<id>: DETAILS gains Tier (✎, the Project Manager and the Founder only through SupportRun::tierWhy: the Founder or a staff login titled Project Manager, then Access::can('support.tier'); greyed with the reason for anyone else, R14) and Done-when (one line: how many items and where from; ▾ folds out the whole text; ✎ sets it with a required citation, the ruling or approval it carries out). A task's ▾ fold offers Withdraw task. Record ruling (with the buttons under the tasks; ⋯ on the phone) keeps the quoted words, who said them and when (shown in the viewer's zone, R27), where, and why. Each is one typed action through SupportRun::applyActions (api/support.php act 'actions', one: 1); a person's action needs its reason; its thread line holds the old value (support_thread.undo_data, added once, guarded by information_schema, R34) and offers Undo, a new 'undo' action that reverses one line, newest first (a value changed since is refused: undo the later change first), with its own line; an undone ruling leaves the packet. The tier's Undo is gated like the tier. DETAILS: nothing clipped (the label column takes its own width; the selects' values show whole at 390), and a task row shows who and the state (\"Support agent · Queued\"), its full line in the ▾ fold (incidents 20563, 20568). FAQ: a new entry for the four actions and Undo.",
+  "changes": [
+    {
+      "what": "Tier and Done-when in DETAILS, each with ✎",
+      "where": "/admin/dashboard/support/<id>, Details"
+    },
+    {
+      "what": "Withdraw task in a task's ▾ fold",
+      "where": "Resolution tasks"
+    },
+    {
+      "what": "Record ruling: quoted words, who, when, why",
+      "where": "the buttons under the tasks; ⋯ on the phone"
+    },
+    {
+      "what": "Undo on each of those thread lines",
+      "where": "Activity & response thread"
+    }
+  ],
+  "proposals": "",
+  "switch": "",
+  "scope": [
+    "app/lib/SupportRun.php",
+    "app/lib/SupportQueue.php",
+    "app/admin/support-ticket-console.php",
+    "website/api/support.php",
+    "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md"
+  ],
+  "tests": [
+    "tools/support-step5-tests/b1_actions.php",
+    "tools/support-step5-tests/b1_actions.mjs",
+    "tools/support-step5-tests/task_contract.php",
+    "tools/support-step5-tests/task_states.php",
+    "tools/support-step5-tests/no_dead_ends.php",
+    "tools/support-step5-tests/api.php"
+  ],
+  "evidence": "MariaDB 10 (lv_main), on the live mirror 999d8ba with this zip over it, the pause file left out of the test copy only: new b1_actions.php 35/35 (each page action refused with no reason; Done-when needs its citation; each line holds the old value; Undo newest first, a changed value refused, never twice; tier II → IV and back; the PM and the Founder may, staff are refused with the reason, and a saved permission that refuses wins; withdraw and back to Queued with its next step and call; ruling with who and when, in the packet, and out of it once undone; the page's DETAILS rows, fold and greyed ✎). New b1_actions.mjs 70/70 in Chromium at 1280 and 390 through a PHP server running the real endpoint and applier: each of the four actions done from the page as the Founder, its thread line and Undo, the Undo's own line and the Undone chip; DETAILS nothing clipped (no select's value cut), no sideways scroll, ✎ 30px; site box for every reason, no browser dialog, no script error; staff see the tier's ✎ greyed with the reason. Updated to the new lines: task_contract 31/31 (undo is tested in b1), api 50/50. Unchanged and passing: task_states 37, no_dead_ends 22, lost_calls 4, r5 45, r5c 9, r5d 13, r5f 40, r5g 6, r5h 9, r5i 16, r5t 58, ticket.php 27, ticket.mjs 34, related.mjs 20, test_support_batch_lane, test_support_pause, test_support_run_loads_queue, test_queue_pull_lines. Fail the same on the live copy (not counted): ticket.mjs 4 (R27 zone label in headless UTC), r4a 1, r4b 1, related 1, route 1. php -l clean; PHP 8.0 only.",
+  "done_when_live": "The byte check. Then a person, through the page (not this session): on TRV-20261218-00002 the Founder does all four actions at 1280 and 390, each leaving its thread line and Undo. The pause (app/data/support-paused.json) stays.",
+  "map": "handoffs/2263-b1-map.json",
+  "more": "B2: Verify by code (Verify now, and automatic on a release's Live), its own release"
+}

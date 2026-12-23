@@ -83,11 +83,11 @@ $pdo->exec("UPDATE support_tickets SET status = 'Incoming' WHERE id = $d");
 $before = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d AND (body LIKE 'Applied (agent, the Project Manager)%' OR body LIKE 'Refused (agent, the Project Manager)%')")->fetchColumn();   // the actions' own lines (#2263 A2: a sent task no longer picks the ticket up, so the move here pulls the playbook, whose code-done step says its own line)
 $rg = $R::applyActions($pdo, $d, $good, 'the Project Manager', 'agent');
 $miss = array_values(array_filter($rg, fn ($r) => !$r['ok']));
-$types = array_values(array_unique(array_column($rg, 'type'))); sort($types); $want = SupportRun::ACTION_TYPES; sort($want);
+$types = array_values(array_unique(array_column($rg, 'type'))); sort($types); $want = array_values(array_diff(SupportRun::ACTION_TYPES, ['undo'])); sort($want);   // undo (#2263 B1) reverses a line: b1_actions.php tests it
 $ok('(b) each of the nine action types is applied (question: #2263 A2)', !$miss && count($rg) === 10 && $types === $want, $miss ?: array_column($rg, 'type'));
 $ok('(b) question: the task is No-go with its one question, and no task is made', $task($t3)['status'] === 'No-go' && strpos((string) $task($t3)['next_step'], 'Question to Project Manager: Which page is meant?') === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE 'Resolve task #$t3:%'")->fetchColumn() === 0, $task($t3));
 $k = $S::ticket($pdo, $d);
-$ok('(b) set_field set the Done-when and the tier, each with its cite', (string) $k['done_when'] === 'every line shows' && (int) $k['tier'] === 3 && $lines($d, 'Applied (agent, the Project Manager): set_field: set done_when: every line shows (cite: Jason, 2026-12-23)') === 1);
+$ok('(b) set_field set the Done-when and the tier, each with its cite', (string) $k['done_when'] === 'every line shows' && (int) $k['tier'] === 3 && $lines($d, 'Applied (agent, the Project Manager): set_field: set done_when: every line shows (was: none set on the ticket) (cite: Jason, 2026-12-23)') === 1);
 $ok('(b) task_withdraw: Withdrawn with its reason; task_done: Done; task_add: a new task', $task($t2)['status'] === 'Withdrawn' && $task($t1)['status'] === 'Done' && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $d AND task = 'Three'")->fetchColumn() === 1);
 $ok('(b) move went through the engine; reply was delivered; release named its zip', (string) $k['status'] === 'Diagnosing' && $S::hasDeliveredReply($pdo, $d) && $lines($d, 'Applied (%): release: fix-x.zip sent%') === 1, $k['status']);
 $rb = $R::applyActions($pdo, $d, $bad, 'the Project Manager', 'agent');
