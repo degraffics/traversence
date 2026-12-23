@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T20:01:39.210Z",
+ "at": "2026-12-23T21:48:42.446Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6372,7 +6372,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 905 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 702.3 h (about 2 an hour, done in about 230 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1094 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 708.4 h (about 2 an hour, done in about 232 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 9, accounted for 2 (received 9, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "why": "It stays down: open since Dec 23, 21:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11740,8 +11740,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "No ticket's tier changes because time passed (a test); a late ticket is shown late and handled within its tier; TRV-20261218-00002..00008 show their right tier on /admin/dashboard/support at 1280 and 390; every tier change on a thread names who set it and why",
-   "session": "PM task call (2328-261223041246)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 23, 20:15 UTC: PM task call (2328-261223041246) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11759,7 +11759,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "Queued",
    "late": false
   },
   {
@@ -12370,7 +12370,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 23, 6:02 PM UTC · last started Dec 23, 5:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6416. Opened by the system; i",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 23, 6:02 PM UTC · last started Dec 23, 5:02 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6416. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12448,7 +12448,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 23, 6:00 PM UTC · last started Dec 23, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6414. Opened by the syst",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 23, 9:00 PM UTC · last started Dec 23, 8:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6420. Opened by the syst",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12860,8 +12860,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 20,
+   "count": 22,
    "last_day": [
+    {
+     "record": 41448,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-23 20:55 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 41447,
+     "ticket": 2328,
+     "kind": "incident",
+     "words": "R6: PM task call (2328-261223041246) · task #2328 · 2026-12-23 20:15 UTC · claim held with no sign of work since Dec 23…"
+    },
+    {
+     "record": 41446,
+     "ticket": 2328,
+     "kind": "incident",
+     "words": "0182: ticket #2328 · task #2328 · 2026-12-23 20:15 UTC · No activity for 10 hours at Planning (Priority 2: its stall ti…"
+    },
     {
      "record": 41412,
      "ticket": 2283,
@@ -12963,24 +12981,6 @@
      "ticket": 149,
      "kind": "incident",
      "words": "0182: ticket #149 · task #149 · 2026-12-23 04:49 UTC · No activity for 36.1 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 41226,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-23 02:50 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 41170,
-     "ticket": 748,
-     "kind": "incident",
-     "words": "0182: ticket #748 · task #748 · 2026-12-22 22:15 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
-    },
-    {
-     "record": 41166,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-22 20:50 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -13014,7 +13014,7 @@
   "totals": {
    "agent": 21310,
    "escalation": 241,
-   "substitution": 721,
+   "substitution": 723,
    "person": 3844,
    "governance": 239
   },
@@ -13128,7 +13128,7 @@
     "day": "2026-12-23",
     "agent": 141,
     "escalation": 0,
-    "substitution": 22,
+    "substitution": 24,
     "person": 11,
     "governance": 0
    }
@@ -13242,7 +13242,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 25,
-    "substitution": 168,
+    "substitution": 170,
     "person": 523,
     "governance": 53
    },
@@ -14519,7 +14519,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 19,
+    "substitution": 21,
     "person": 11,
     "governance": 0
    },
@@ -14552,6 +14552,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-23T20:15:04Z",
+    "who": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-23T20:06:05Z",
+    "who": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-23T19:52:09Z",
@@ -14712,20 +14726,6 @@
     "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2328,
-    "at_utc": "2026-12-19T13:42:07Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2330,
-    "at_utc": "2026-12-19T13:09:28Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
@@ -14737,6 +14737,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 249
+  "done": 248
  }
 }
