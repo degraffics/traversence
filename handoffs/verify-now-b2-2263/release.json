@@ -1,0 +1,40 @@
+{
+  "ticket": 2263,
+  "title": "Support ticket Verify by code, part B2: Verify now on the ticket page and on a linked release's Live; each Done-when item Go, No-go or Unread with its evidence through the one applier; the status follows by code",
+  "why": "Jason, 2026-12-23 ~16:50 UTC (decisions/0184 §5's note; Planning Go, #2263 move 20636: \"Yes it matches. So go, push to live asap.\"; A1 #832, A2 #833, B1 #834 live). B2 is Release B's item 2: Verify runs by code. On /admin/dashboard/support/<id>, Verify now (after Mark Done at 1280; under ⋯ at 390; greyed with its reason when the ticket has no Done-when or a verify is under way) and a linked release's Live (ReleaseWatch → SupportRun::onWork release_live) send the ticket's Done-when items, one a line as A1/B1 keep them (doneWhenOf), to support-live-read (repository_dispatch support-verify; a ticket number in an item is that ticket's page). Its new ticket job (tools/page-audit/support_verify.py ticket) reads each item's pages as the Test Executive at 1280 and 390 (live-read.yml read=verify, live-read-dw.mjs: the item's quoted words, no sideways scroll) and runs the tests it names on the live mirror (donewhen.run_tests, a local MariaDB); Go, No-go or Unread per item with its evidence comes back as one move (verify_ticket) that fromGit applies through SupportRun::applyActions' new 'verify' action (code only: a person can't send it). One thread line per item; code moves the status through the engine: every item Go → Resolved (from Resolving through Verifying when every task is done; the engine's guards, a delivered reply and not the builder, hold and are said); any No-go → back to Resolving (verify_fail) with that item a task for the Project Manager; Unread (the machinery's) leaves the status with a Next. It is code, not a support task, so the queue's pause does not hold it, and the ticket says it ran while paused. A ticket with its own Done-when is decided by its own Verify: the release's own read (onWork verify) is kept as evidence on it. FAQ: a new entry for Verify now.",
+  "changes": [
+    {
+      "what": "Verify now, greyed with its reason when there is no Done-when",
+      "where": "/admin/dashboard/support/<id>: after Mark Done; ⋯ on the phone"
+    },
+    {
+      "what": "Verify by code on a linked release's Live",
+      "where": "SupportRun::onWork (release_live)"
+    },
+    {
+      "what": "One thread line per Done-when item (Go, No-go or Unread, with its evidence); the status follows",
+      "where": "Activity & response thread; Details › Status; Resolution tasks"
+    }
+  ],
+  "proposals": "",
+  "switch": "",
+  "scope": [
+    "app/lib/SupportRun.php",
+    "app/admin/support-ticket-console.php",
+    "website/api/support.php",
+    "app/ui/faq/180-work-queue/0060-support-verify-now.md"
+  ],
+  "tests": [
+    "tools/support-step5-tests/b2_verify.php",
+    "tools/support-step5-tests/b2_verify.mjs",
+    "tools/support-step5-tests/test_support_verify_ticket.py",
+    "tools/support-step5-tests/task_contract.php",
+    "tools/support-step5-tests/task_states.php",
+    "tools/support-step5-tests/no_dead_ends.php",
+    "tools/support-step5-tests/b1_actions.php"
+  ],
+  "evidence": "MariaDB 10 (lv_main), on the live mirror 39bd9ec (B1 live) with this zip over it. New b2_verify.php 27/27 (with the pause file, as live): items one a line; greyed with no Done-when (page and endpoint, nothing sent); one support-verify dispatch within GitHub's 10 properties, a ticket number in an item becomes its page; the sent line says it runs while paused; greyed while one is under way; the page can't send results; all Go in Verifying → Resolved with the verify task ended; the summary line says it ran while paused; a call's results can't apply twice or for an unsent call; a No-go → Resolving with that one item a Project Manager task (Queued under the pause), the verify task ended No-go; Resolving all Go → Verifying → Resolved; open tasks and an undelivered reply hold it, said; Unread leaves the status with its Next; GitHub's refusal is the page's error, a thread line and an alert; a release's Live sends it for its linked ticket with a Done-when only; the release's own read is evidence only there; the endpoint's act verify. New b2_verify.mjs 18/18 in Chromium at 1280 and 390 through a PHP server running the real endpoint and applier: greyed with its reason; live and whole at both widths (30px+, no sideways scroll); one press, one dispatch; the sent line; greyed naming its call; the result through fromGit; a line per item; Resolving and the item's task; no script error or browser dialog. New test_support_verify_ticket.py 8/8 (items, plan, merged read, Go only on the item's own words, No-go on a missing word, layout or failed test, Unread never a No-go, the move, the whole run with GitHub and the tests stood in). Updated: task_contract 31/31 (verify excluded from its types: b2 tests it). Unchanged and passing on a copy without the pause file: task_states 37, no_dead_ends 22, lost_calls 4, r5 45, r5c 9, r5d 13, r5f 40, r5g 6, r5h 9, r5i 16, r5t 58, page 36, ticket.php 27, b1_actions.php 35, b1_actions.mjs 70, api 50, test_support_move_result, test_r5t_move. Fail the same on the live copy (not counted): r4a 1, r4b 1, r5a 1, related 1, route 1, engine 1, ticket.mjs 4 (R27 zone label in headless UTC). php -l clean; PHP 8.0 only.",
+  "done_when_live": "The byte check. Then (not this session: no one verifies their own release) on TRV-20261218-00002, a person presses Verify now: one line per Done-when item with its evidence, and the status follows; the ticket says it ran while paused. The pause (app/data/support-paused.json) and support-task.yml's disabled state stay.",
+  "map": "handoffs/2263-b2-map.json",
+  "more": "support-live-read.yml's ticket job and support_verify.py ticket are in this PR's docs side (main): they must be on main before a press reaches GitHub."
+}

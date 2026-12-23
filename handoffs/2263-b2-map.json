@@ -1,0 +1,303 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "verify-now-b2-2263",
+ "checked_against": "degraffics/traverse-3way-sync main 39bd9ec (Sync: 2026-12-23 19:47 UTC, B1 live as release #834); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyNow"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onWork"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:alertMove",
+  "app/lib/SupportRun.php:fromGit",
+  "app/lib/SupportRun.php:paused",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/AuditClock.php:askGitHub",
+  "app/lib/ReleaseWatch.php"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:verifyNow",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "verify_pass",
+     "verify_fail",
+     "Verify",
+     "support-live-read",
+     "support_verify",
+     "live-read-dw",
+     "doneWhenOf",
+     "askGitHub"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:onWork",
+     "tools/page-audit/support_verify.py",
+     "tools/page-audit/live-read-dw.mjs",
+     "tools/pm-task/verifier_read.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:verifyWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "verify_pass",
+     "verify_fail",
+     "Verify",
+     "support-live-read",
+     "support_verify",
+     "live-read-dw",
+     "doneWhenOf",
+     "askGitHub"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:onWork",
+     "tools/page-audit/support_verify.py",
+     "tools/page-audit/live-read-dw.mjs",
+     "tools/pm-task/verifier_read.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:verifyItems",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "verify_pass",
+     "verify_fail",
+     "Verify",
+     "support-live-read",
+     "support_verify",
+     "live-read-dw",
+     "doneWhenOf",
+     "askGitHub"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:onWork",
+     "tools/page-audit/support_verify.py",
+     "tools/page-audit/live-read-dw.mjs",
+     "tools/pm-task/verifier_read.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:verifyPages",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "verify_pass",
+     "verify_fail",
+     "Verify",
+     "support-live-read",
+     "support_verify",
+     "live-read-dw",
+     "doneWhenOf",
+     "askGitHub"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:onWork",
+     "tools/page-audit/support_verify.py",
+     "tools/page-audit/live-read-dw.mjs",
+     "tools/pm-task/verifier_read.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:applyVerify",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "verify_pass",
+     "verify_fail",
+     "Verify",
+     "support-live-read",
+     "support_verify",
+     "live-read-dw",
+     "doneWhenOf",
+     "askGitHub"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportRun.php:onWork",
+     "tools/page-audit/support_verify.py",
+     "tools/page-audit/live-read-dw.mjs",
+     "tools/pm-task/verifier_read.py"
+    ]
+   }
+  }
+ ],
+ "r3_search": {
+  "searched": [
+   "git grep on the mirror (39bd9ec) for verify_pass, verify_fail, onWork, askGitHub, doneWhenOf, release_live",
+   "tools/page-audit/support_verify.py, support_live.py, live-read-dw.mjs, tools/pm-task/verifier_read.py, donewhen.py (pages, named_tests, run_tests)",
+   "decisions/0184 §5 notes of 2026-12-23; handoffs/2263-release-a.md and 2263-release-b.md"
+  ],
+  "found": [
+   "The engine already has verify_pass (items, each Go with evidence; a delivered reply; not the builder) and verify_fail.",
+   "support-live-read already reads a RELEASE's Done-when pages (release.json) and sends a Work-ticket verify event; it never read a support ticket's own Done-when.",
+   "live-read.yml read=verify and verifier_read.run_all already read named pages as the test Executive at 1280 and 390 (live-read-dw.mjs, its layout checks); donewhen.run_tests runs named tests on the live mirror.",
+   "ReleaseWatch already sends release_live for every release to SupportRun::onWork."
+  ],
+  "decision": "Extend in place: Verify now and a release's Live dispatch support-verify (AuditClock::askGitHub); support-live-read gains a ticket job (support_verify.py ticket) that reuses verifier_read/live-read-dw.mjs and donewhen.run_tests per item; its result is one move (verify_ticket) applied through the one applier's new code-only 'verify' action; code moves the status through SupportQueue::apply (verify_pass / verify_fail / all_tasks_done), never a second write path."
+ },
+ "gaps": [
+  {
+   "name": "Semantic items",
+   "what": "An item that names no page, ticket number or test (e.g. \"the status follows\") is Unread by code: the code reads pages and runs tests; it cannot judge prose.",
+   "suggest": "Suggest a change to 0184 §3: a Done-when item names the page (or ticket number) and its quoted words, or the test that proves it."
+  },
+  {
+   "name": "Resolved needs a delivered reply",
+   "what": "verify_pass's guard (a reply delivered first) holds an all-Go ticket in Verifying; the line says so.",
+   "suggest": "None: the engine rule stands (0184 §2)."
+  },
+  {
+   "name": "Session verify tasks",
+   "what": "While the queue runs (not paused), a Verifying ticket's playbook verify task still goes to a session beside the code's verify; the code's result ends that task.",
+   "suggest": "Suggest a change to 0184 §5: the playbook's verify step runs by code (TeamRunner::route) once B2 is live."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "Verify now",
+   "expected": "Verify now shown (after Mark Done at 1280, under ⋯ at 390), live with a Done-when, greyed with its reason without one; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "Verify now",
+   "expected": "Verify now shown (after Mark Done at 1280, under ⋯ at 390), live with a Done-when, greyed with its reason without one; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "owner",
+   "width": 1280,
+   "element": "Verify now on TRV-20261218-00002",
+   "expected": "one Verify sent line; then one line per Done-when item (Go, No-go or Unread with evidence) and the status follows (all Go → Resolved; a No-go → Resolving with that item a task); says it ran while paused",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/b2_verify.mjs"
+  }
+ ],
+ "roles": []
+}
