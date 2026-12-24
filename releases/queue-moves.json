@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "result",
-    "body": "The UI/UX designer is re-rendering design/2376-design-gate/held-adr-waiting and early-mockup (PNGs at 1280 and 390, working copy of branch claude/design-gate-adr-2376), after the two wording fixes in move 21037. Needed: that redraw, then round 2 of the six design reviews.",
-    "role": "builder"
-   },
-   "n": 21038,
-   "at": "2026-12-24T16:40:13Z"
-  },
-  {
    "session": "UI/UX designer (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "design": {
@@ -4641,7 +4630,18 @@
    "done_when": "refusal_reasons_test passes: when send.py or the zip check refuses a handover, its ticket record states each reason (its code, its path where one file is the cause, and the other claim or failing test) without a file line; refusal_reasons_test passes: the replayed 2393 in-flight case's record names #2387's claim; refusal_reasons_test passes: a refusal with an unknown reason says reason not classified and opens a ticket for it",
    "n": 21437,
    "at": "2026-12-24T22:43:46Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "result",
+    "body": "Plan r3 (4a52f166f) takes the ADR manager's six fixes (move 21433) and the CTO's N1, N2 (move 21434). The Done when now says 'when send.py or the zip check refuses' (F5): the PM confirms that wording with the Planning Go. Two tickets opened just before this record: the stale-base check refuses any handover after a later sync on a shallow mirror (I reproduced it with a file no sync touched; likely #2387's refusal, move 21431), and release-send leaves no record when its send job dies or its ticket left the list. Both reviewers re-read r3 next. No code is written.",
+    "role": "builder"
+   },
+   "n": 21438,
+   "at": "2026-12-24T22:43:50Z"
   }
  ],
- "last_n": 21437
+ "last_n": 21438
 }
