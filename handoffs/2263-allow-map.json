@@ -1,0 +1,162 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-allow-2263",
+ "checked_against": "degraffics/traverse-3way-sync main cfcf1f0 (Sync: 2026-12-24 13:03 UTC); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:paused"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pause"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pauseSql"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:lostCalls"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:reclaim"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:agentLine"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingOn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:listPage"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:paused",
+  "app/lib/SupportRun.php:sweep",
+  "app/lib/SupportQueue.php:waitingOn",
+  "app/lib/SupportQueue.php:listPage"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:pause",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "support-paused",
+     "allow",
+     "paused()",
+     "pauseSql"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:paused",
+     "app/data/support-paused.json",
+     "releases/queue-moves.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:pauseSql",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "pauseSql",
+     "support-paused",
+     "allow list"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:paused",
+     "app/lib/SupportRun.php:sweep"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "select[name=sq_st]",
+   "expected": "Open (not Resolved or Closed)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "select[name=sq_st]",
+   "expected": "Open (not Resolved or Closed)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
