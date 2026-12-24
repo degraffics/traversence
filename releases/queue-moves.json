@@ -5290,6 +5290,17 @@
    },
    "n": 21585,
    "at": "2026-12-24T23:57:33Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; money, CFO asked to concur) on Suggest (3) to 0108 l.281 (renewals charged by the daily task, option B): APPROVED, with the CFO's 20896 checks made part of it. Text for 0108: \"Note, 2026-12-24 (Tier 4, the CTO; Jason 20768, 20895; CFO 20896): renewals of plans, packs and domains are held (capture:false) for the renewal's total, the amount the reminder showed, as one hold and one charge (0098). The renewal is applied, confirmed by a read-back, then exactly that amount is captured once. If it can't be confirmed within its 2-minute window, the hold is released by the cart_hold_tick job, nothing is charged, the term isn't extended, and Needs attention is raised so it never lapses unannounced. A declined hold follows RETRY_DAYS (3 and 7) and the 'renewal didn't go through' email. The daily task starts each renewal. The Sales Receipt and ledger are written only on capture. A price that would differ from the reminder is never held: the owner is asked first (R26). R29: guardReal on the payer before the hold and the capture, tests in mock and sandbox only.\" Never two live holds on one subscription; a retry reuses its Request-Id until a definite answer.",
+    "role": "cto"
+   },
+   "n": 21586,
+   "at": "2026-12-24T23:57:36Z"
   }
  ],
  "last_n": 21579
