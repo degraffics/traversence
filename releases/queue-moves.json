@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Prior Ruling Check (Tier IV, senior CEO, 18:55 UTC) for r5d's removal of SupportQueue::proof() and PROOF_SUBJECT (send.py --drops app/lib/SupportQueue.php:proof,app/lib/SupportQueue.php:PROOF_SUBJECT): proof() was built as step 5's one-time live Done-when ('once; nothing after it', support_tick.php r5; handoffs/senior-ceo-2026-12-18b.md \u00a73 item 1: remove once confirmed). Its purpose is met: live-read run 50363659877 (18:44 UTC) shows TRV-20261218-00013 Resolved, 'Verified: every item Go'. Removal carries out R11 (dead code is deleted) and R3 (--drops after this check). No ruling keeps it. Decision: Go for r5d with those --drops. Also decided: r5e on this ticket \u2014 every failure path on the support_tick/intake path (r5c's 'No-go' lines, r5b's missing member) becomes a ticket event, not only a Control log line: escalate the affected ticket with a thread line naming the next step, or with no ticket, SupportIntake::receive as a System ticket (0184 \u00a73: an alert escalates the ticket it affects; R0: no finding lives only in a log; 0184 \u00a75 note: no dead ends). Owner r5a builder, next release after r5d.",
-    "role": "ceo"
-   },
-   "n": 20472,
-   "at": "2026-12-18T18:53:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "id": 2276,
    "record": {
     "kind": "decision",
@@ -4639,7 +4628,18 @@
    },
    "n": 20871,
    "at": "2026-12-24T15:18:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): 20862 and 20866 updated to match Jason's ruling, move 20865. It replaces 20862 point 6: no A, no B, no PM default. (1) A 2-minute window from the authorization. The hold lasts only while the item registers or the failure is resolved. At 2:00, code voids it on the deadline event (R38): a job set for that moment when the authorization is made, never a timer the page waits on. Nothing is charged. The cart keeps its items and shows the problem and the next step (R26, 0154 \u00a76), and the bank may show the hold as pending for a few days. A fail-safe check stays behind the deadline job, and only that: if the job itself dies, a hold is never left open (money safety, 20757 point 2). The deadline job is the trigger; the fail-safe isn't. (2) Within the window: a capture in full or for the rest ('Remove it and pay $X', new total and tax shown first) must happen before the deadline. Remove or pay pressed after the void is refused, and the buyer places the order again from the cart. A capture and the void never both happen: the pay lock covers both, and the second finds the order settled. (3) The hold-lifetime question is moot. The sandbox gate before Build stays: partial capture, single capture, and a void within seconds of authorizing, recorded in 0098 (20854; R29). (4) Suggestion only, Jason's to decide: how long one 'more time' adds and how many are allowed. My suggestion: each 'more time' adds 2 minutes, at most 2 per order (6 minutes in all). The buyer asks with a 'More time' button. The system asks itself only when the registrar answers 'pending' rather than 'failed'. Each one is recorded on the order's history. Alternative: a single extension of 5 minutes. Not assumed until he rules. (5) 20866's verdict is re-recorded against 20865 on the next round.",
+    "role": "cfo"
+   },
+   "n": 20872,
+   "at": "2026-12-24T15:18:38Z"
   }
  ],
- "last_n": 20871
+ "last_n": 20872
 }
