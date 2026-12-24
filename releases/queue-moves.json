@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "start",
-    "body": "Build started (fresh builder after handoff 21068): conditions 21004, 21005 (a)(b)(c), 21006 (1)-(4), plan points 1,3,4,5, and the cancelled live read 51625869870. Live code from traverse-3way-sync 5825b27.",
-    "role": "builder"
-   },
-   "n": 21073,
-   "at": "2026-12-24T16:53:37Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
@@ -4635,7 +4624,19 @@
    },
    "n": 21472,
    "at": "2026-12-24T22:57:18Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "Changes. The layout and the real #2393 and #2387 cases read right, and no two codes share a headline. But ten Nexts lead to a second refusal, or to a step their owner can't take (R7, R26; 0184 no dead ends). Checked against main's code.\nMUST CHANGE\n1. All \"push any commit\": say \"merge main into PR #{pr}'s branch and push\". A new head is what the workflow needs; sessions may not push an empty commit, and main always has something to merge. The zip's sha and its records do stand.\n2. in-flight, holder already sent (a delivery record): no words of its own. That record names no session, and a session can't withdraw a sent release (the site's Releases page does). Add a form: \"Held by: {release}, already sent\" / \"It goes first. After its Sync, the builder rebuilds the file on the newest live copy and pushes the new zip\u2026\". Keep \"the other session gives the file up\" for a claim.\n3. ticket, \"If another ticket was named \u2026 needs new Build records\": false. gates() reads every gate by ticket. Say \"needs its own start, Planning, design and Build records on that ticket (and Tier 4 where required)\".\n4. map (no such file), \"add the map to the branch\": only handoffs/{ticket}-map.json is laid over (overlay_tests); any other name is refused again. Say \"add it as handoffs/{ticket}-map.json\"; if release.json names another path, correct \"map\" there (new zip).\n5. missing-tests: say \"add each test file under tools/<area>-tests/\"; elsewhere the PR itself is refused (handover_pair). Add: \"If the ticket's Done when has the wrong name: the Project Manager corrects it there\"; editing release.json can't fix that one.\n6. chain-test: pipeline_check also refuses when the test could not run (no lib folder, or an OS error). \"fails with this zip\" and a count are then untrue. Add a could-not-run form: \"the end-to-end chain test couldn't run\", owner the session manager, then item 1's push; the zip stands.\n7. failure-no-ticket, \"SupportIntake::failure()\": not on the live copy today, so the builder would call a missing method (R01). rules_check.py already falls back; say \"SupportIntake::receive('system', \u2026)\" until failure() is live.\n8. claimed (shared file, nobody holds it): remove it. send.py always names the parts it claims, so a handover can't reach it; if it did, claiming by hand would not change the next run. For unclaimed, quote the argument: claim \"<file>::<part>\". Unquoted, (top) is a shell error and 'crawler' loses its quotes and no longer matches.\n9. team-ticket: one code for three refusals (not on the list, held for the Founder, field missing), all told to push a new zip. Split the after lines: \"If release.json already names it: item 1's push; the zip stands. If not: add \"team_ticket\" and push the new zip\u2026\".\n10. A resend (sent earlier, not merged): no words. Its branch no longer has releases/handover/{stem}.zip or .json, so every command and \"note in releases/handover/{stem}.json\" points at nothing, and adding a new pair beside the old outputs is refused. Add a form: commands use releases/inbox/{stem}.zip; to change anything, \"remove releases/inbox/{stem}.zip and this branch's deliveries/ changes, and add the handover pair again\".\nDraw items 2, 6 and 10 at 1280 and 390.\nSuggestions: a form name in the log and tests (in-flight and holder-not-read share code and headline); drops can't name an FAQ question with a comma (the list splits on commas); removals says Tier 4 is needed, but code doesn't require it; unclassified: say a claim warning isn't the reason; say commands run on the PR's branch; playbooks give the time allowed in minutes, so show them; mark the \"Handed over as PR\" line as an example."
+   },
+   "n": 21473,
+   "at": "2026-12-24T22:57:23Z"
   }
  ],
- "last_n": 21472
+ "last_n": 21473
 }
