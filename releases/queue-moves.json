@@ -4,19 +4,6 @@
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
-    "kind": "incident",
-    "body": "0184: corrects move 20596's cause. TRV-20261218-00006 task 3 (task 30) WAS sent: support-task run 50387304001 at 21:00:12 UTC, 11 turns, finished cleanly. Its result, releases/support-moves.json move n=9 (task_done, ticket 6), reached main at 21:01:28 (fd400f249), but the site never applied it. The task reads Working and the clock escalated the ticket. Open: refused (which guard) or never read (no queue-ping, or a read from before r5t went live at 20:59); see support_moves_applied and SupportRun::fromGit's log lines around 21:01. Fix in r5h2: an applied or refused move always writes its line on the ticket; a move unapplied for more than one ping raises an alert on that ticket.",
-    "role": "Senior CEO",
-    "etype": "review-unverified-cause",
-    "eby": "Senior CEO"
-   },
-   "n": 20598,
-   "at": "2026-12-19T00:41:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2263,
-   "record": {
     "kind": "result",
     "body": "Senior CEO handed off to session_01CXLi5m3MWjBp6DLp44FdJm (context past 200k). State: handoffs/senior-ceo-2026-12-19.md (in main).",
     "role": "Senior CEO"
@@ -4629,7 +4616,18 @@
    },
    "n": 20997,
    "at": "2026-12-24T16:31:47Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "record": {
+    "kind": "decision",
+    "body": "Support move 276 (key ses-ed1061b0e320) was opened by mistake with --work 2376, which made it #2376's own support ticket instead of a new one for the 8 silence.php failures that fail on live. The defect is its own ticket: support move 277, key silence-php-8-live. Move 278 records the reason and asks for 276 to be withdrawn. Planning Go by the PM: move 20997. Design gate next: the designer's mockup, then the named roles.",
+    "role": "builder"
+   },
+   "n": 20998,
+   "at": "2026-12-24T16:32:20Z"
   }
  ],
- "last_n": 20997
+ "last_n": 20998
 }
