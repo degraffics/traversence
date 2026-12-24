@@ -68,6 +68,10 @@ The zip needed no fix; the PM had to choose an order (move 21401).
      command for a named test, `map_check.py` or `rules_check.py` for theirs. For the other door codes it says a session with the mirror reads it from `package_gate.problems`.
    - **Unclassified** (A4, S2): the record says "reason not classified", and `land` opens a ticket for the tool's missing code, never for the refused release: `queue.py new --gauge area:release --type issue`.
      The title is fixed words plus, at most, a function name found in main's send.py or zipcheck.py. It opens only when this refusal isn't recorded yet and no listed or pending ticket, at any stage, has that title.
+   - **One command re-runs a failed test, through the check's own code** (added at Design, moves 21537 and 21546: shell steps copied into the record didn't match the check twice).
+     `python3 tools/page-audit/refusal_reasons.py rerun <zip> --mirror <mirror> --test <path>` calls `donewhen.run_tests` (its layover, environment and 120-second limit) for a named test, and
+     `send.py`'s chain-test comparison for the chain test, printing the output and marking each failing check that is new with the zip. The comparison inside `pipeline_check` moves into a function both
+     call; its result and words stay the same. The command only tests: it claims, records, sends and pushes nothing, and works on scratch copies, never in the mirror. Its test asserts that it gives the check's own answer.
 6. **`release-send.yml`**: the marker's `head -c 600` becomes 20,000. No new permission, step, secret or artifact.
 7. Docs kept true: headers of release_send.py and the workflow, builder-playbook.md, tools/page-audit/README.md, handoffs/2383-build.md.
 
