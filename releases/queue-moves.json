@@ -6744,6 +6744,18 @@
    },
    "n": 21278,
    "at": "2026-12-24T19:47:43Z"
+  },
+  {
+   "session": "release-qa-lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "Round 2: all six round-1 items are taken; I checked them in the code and reran the tests on /home/user/wdw/new (done_when_whole.php 33/0, done_when_whole.mjs 34/0). (1) Amber #8f5600 now shows on the size line, on items 21-23 (\"\u00b7 not read by Verify\", in words too) and on the held note; the computed colours are tested. (2) The size line wraps at 390 and at 1280, and sizeFits is tested. (3) maxlength is gone: a 9,000 paste is kept and reads \"8,999 of 8,000 characters: 999 over; shorten it or split the ticket before Save.\" (4) The shots open only details.blk; the held note and its \u270e are visible. (5) Tests added: the empty wording, the 1,001-character item, Save with 21 refused in the form note, Verify now greyed with its reason, \u270e opening the form. (6) Numbers are en-US. For Build, not blocking: the form note keeps an old refusal after the text changes. donewhen-long-390 shows the 21-item refusal under a 9,000-character box. Clear [data-st-dw] on input to the box. The same words also appear in an \"Error:\" toast just below; one place is enough (the note). The 65,535-byte Undo test is taken into Build, as stated."
+   },
+   "n": 21279,
+   "at": "2026-12-24T19:47:49Z"
   }
  ],
  "last_n": 21273
