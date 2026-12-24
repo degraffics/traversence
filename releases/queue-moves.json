@@ -6709,6 +6709,18 @@
    },
    "n": 21268,
    "at": "2026-12-24T19:43:11Z"
+  },
+  {
+   "session": "release-qa-lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "1) No wait colour on this page: .st-wait is not in support-ticket-console.php CSS (only .st-waitl), so items 21-23, the held note and the over size line render plain (see held-1280, over-*). Add .st-wait{color:var(--st-copper)} scoped to .st-dwnow and #dw-size. 2) Size line clipped at 390 and 1280: .ts is white-space:nowrap; \"...21 items: Verify reads up to 20 items\" is cut (\"up to\"). Add .st-rf .ts{white-space:normal}. 3) A paste over 8,000 is still cut silently by maxlength=8000: the size line then reads \"8,000 of 8,000 characters\" in plain colour and the server refusal is unreachable. Drop maxlength (or set it above 8,000) and add a third tail \": over the 8,000 limit\" in the wait colour. 4) held-390 mockup is hidden under the open More menu: openAll opens details.more; open only details.blk. 5) Tests to add in done_when_whole.mjs: empty-box line reads \"Up to 8,000 characters; Verify reads up to 20 items of up to 1,000 characters each.\"; an item of 1,001 shows \": item 2 is over 1,000 characters\"; Save with 21 items shows the refusal in [data-st-dw] and a \"Refused (\" thread line; computed colour of #dw-size and li:nth-child(21) differs from plain; #dw-size scrollWidth<=clientWidth at 390; a 9,000 paste is not cut; Verify now greyed with its reason on the held ticket. 6) Minor: toLocaleString() follows the browser locale; use toLocaleString(\"en-US\") to match number_format. PHP checks (33) cover the server states well."
+   },
+   "n": 21269,
+   "at": "2026-12-24T19:43:21Z"
   }
  ],
  "last_n": 21253
