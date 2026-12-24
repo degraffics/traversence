@@ -4802,6 +4802,17 @@
    },
    "n": 21078,
    "at": "2026-12-24T17:00:55Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "Live read 51625869870 (PM 21067's scope): cancelled by the job's own 15-minute limit (timeout-minutes: 15 in live-read.yml; GitHub annotation 'The job has exceeded the maximum execution time of 15m0s'), not by its concurrency group (cancel-in-progress: false). Its 'Playwright and Chromium' step (tools/page-audit/pw-install.sh) took 14m20s (16:34:37-16:48:57; usual runs finish the whole job in 1-4 min), leaving 40 s for 'Read the pages', which was cut off. Run 51456176808 (2026-12-23 22:44) ended the same way (15m25s). Suggested fix (offered, not applied: principle 9): a step timeout on the install (e.g. timeout-minutes: 8 on that step) so a slow runner fails as 'install timed out' with its reason instead of cancelling the read, and pw-install.sh's unbounded install-deps and Chromium download given their own timeouts.",
+    "role": "builder"
+   },
+   "n": 21079,
+   "at": "2026-12-24T17:03:21Z"
   }
  ],
  "last_n": 21064
