@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#2397: a refused release says why (mockup r5)</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#2397: a refused release says why (mockup r6)</title>
 <!-- One state: mockup.html?s=01-in-flight. All of them: mockup.html. A look-alike with its own small stylesheet, not the site's source. -->
 <style>*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:14px/1.5 Inter,system-ui,sans-serif}
 .bg{position:relative;min-height:100vh;background:#bcb29c}
@@ -425,7 +425,7 @@ python3 tools/page-audit/zipcheck.py releases/inbox/support-reply-step-2393.zip 
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: stale-copy (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="17-chain-test-fails"><div class="bg"><div class="note"><b>The chain test fails with this zip</b><p>Example. New failing checks by name. The second name isn&#x27;t in the test file on main, so it isn&#x27;t shown: the last two commands help the builder find it.</p><small>Mockup note, not part of the page. The record is 1651 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="17-chain-test-fails"><div class="bg"><div class="note"><b>The chain test fails with this zip</b><p>Example. New failing checks by name. The second name isn&#x27;t in the test file on main, so it isn&#x27;t shown: the last three commands help the builder find it.</p><small>Mockup note, not part of the page. The record is 1882 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -437,15 +437,18 @@ Test: tools/batch-tests/e2e_chain_test.php<br>
 New failing check: [approve] the filled gate is approved: Building (or its approve call starts)<br>
 New failing check: not shown (it is among the failing checks the commands below print)<br>
 <br>
-The test can also print checks that fail on live without this zip. They don&#x27;t stop this release. To find a new one not shown here, run the test without the zip too (last two commands): a check that fails only with the zip is new.<br>
+The test can also print checks that fail on live without this zip. They don&#x27;t stop this release. To find a new one not shown here, run the test without the zip too (last three commands): a check that fails only with the zip is new.<br>
 <br>
 Then the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 <br>
-The test&#x27;s output is private. To read it, a session with the mirror runs these on PR #2886&#x27;s branch. They need the local test database (MariaDB, tools/test-db.json). Give the test the layover folder, never the mirror itself:<br>
-python3 tools/page-audit/layover.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --out &quot;&lt;empty folder&gt;&quot;<br>
+The test&#x27;s output is private. To read it, a session with the mirror runs these on PR #2886&#x27;s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live&#x27;s lib and admin folders and only the zip&#x27;s app/lib/ files. Never give the test the mirror itself:<br>
+mkdir -p &quot;&lt;empty folder&gt;/app&quot;<br>
+cp -r &quot;&lt;mirror folder&gt;/sync-app/lib&quot; &quot;&lt;mirror folder&gt;/sync-app/admin&quot; &quot;&lt;empty folder&gt;/app&quot;<br>
+unzip -oq releases/handover/support-reply-step-2393.zip &quot;app/lib/*&quot; -d &quot;&lt;empty folder&gt;&quot;<br>
 export $(python3 -c &quot;import sys; sys.path.insert(0, &#x27;tools/page-audit&#x27;); import testdb; print(*[k + &#x27;=&#x27; + v for k, v in testdb.load().items()])&quot;)<br>
-php tools/batch-tests/e2e_chain_test.php &quot;&lt;that folder&gt;/app&quot;<br>
-cp -r &quot;&lt;mirror folder&gt;/sync-app&quot; &quot;&lt;second empty folder&gt;/app&quot;<br>
+php tools/batch-tests/e2e_chain_test.php &quot;&lt;empty folder&gt;/app&quot;<br>
+mkdir -p &quot;&lt;second empty folder&gt;/app&quot;<br>
+cp -r &quot;&lt;mirror folder&gt;/sync-app/lib&quot; &quot;&lt;mirror folder&gt;/sync-app/admin&quot; &quot;&lt;second empty folder&gt;/app&quot;<br>
 php tools/batch-tests/e2e_chain_test.php &quot;&lt;second empty folder&gt;/app&quot;<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>

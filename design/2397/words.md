@@ -1,4 +1,4 @@
-# #2397: the words of a refused release (r5)
+# #2397: the words of a refused release (r6)
 
 For the builder to copy. The states are drawn in `mockup.html` and the PNGs beside it. `{…}` is a field. All release, session and line data in the
 drawings is example data, except the #2393 and #2387 names and times. Times are UTC and say so.
@@ -175,13 +175,24 @@ python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<emp
 php tools/page-audit/service-defs.php --write "<that folder>/app"
 ```
 
-**test**
+**named test**
 
 ```
 The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Give the test the layover folder, never the mirror itself:
 python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"
 export $(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])")
 {run} {test} "<that folder>/app"
+```
+
+**chain test**
+
+```
+The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself:
+mkdir -p "<empty folder>/app"
+cp -r "<mirror folder>/sync-app/lib" "<mirror folder>/sync-app/admin" "<empty folder>/app"
+unzip -oq {zip} "app/lib/*" -d "<empty folder>"
+export $(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])")
+php tools/batch-tests/e2e_chain_test.php "<empty folder>/app"
 ```
 
 **map**
@@ -212,17 +223,19 @@ To check, a session with a full, current copy of the mirror runs this. It prints
 git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/main
 ```
 
-**test, when a new failing check has no name in the record:** the block above comes last, with these two lines after it
+**chain test, when a new failing check has no name in the record:** its block comes last, with these three lines after it
 
 ```
-cp -r "<mirror folder>/sync-app" "<second empty folder>/app"
+mkdir -p "<second empty folder>/app"
+cp -r "<mirror folder>/sync-app/lib" "<mirror folder>/sync-app/admin" "<second empty folder>/app"
 php tools/batch-tests/e2e_chain_test.php "<second empty folder>/app"
 ```
 
 `{zip}` is `releases/handover/{stem}.zip`. `{me}` is the builder's session from releases/handover/{stem}.json: without it the builder's own claims would read as blocks. When that file has `drops`,
 `callers_checked` or `allow_pending`, add the same flag to the command, its value quoted by code for the shell (Python's `shlex.quote`): an FAQ question can have spaces, apostrophes and double quotes.
 Example, with a made-up question: `Why doesn't "Open now" show my shop?` becomes `--drops 'Why doesn'"'"'t "Open now" show my shop?'`.
- `{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
+When several named tests are listed, the named test block has one run line (its last line) for each.
+`{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
 Codes marked "none" hold nothing back, so they carry no command.
 
 ## Every code
@@ -457,7 +470,7 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **After lines:**
   - If only the test changed: the builder pushes it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
   - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-- **Command:** test
+- **Command:** named test
 
 ### missing-tests
 
@@ -487,7 +500,7 @@ Codes marked "none" hold nothing back, so they carry no command.
   - [Closing Z]
 - **Several:**
   - The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.
-- **Command:** test
+- **Command:** chain test
 
 ### chain-test/not-run
 
@@ -826,11 +839,12 @@ Notes on the codes:
   - **Safety rule:** a check's name is shown only when that exact text is in the test file on main. Otherwise it reads `not shown (it is among the failing checks the commands below print)`: a name built while the test runs could carry private text.
   - A name is printed as `[step] name`, and the test file holds the step and the name as two PHP strings, with `\'` for an apostrophe. Compare each part, with those escapes undone; the printed line as a whole is never in the file. All 172 checks in the file today pass this.
   - If the test stops before it names any check, there is one line, `New failing check: not shown (the command below shows it)`: no failing check was printed, so the words above would be wrong.
-  - **When a new failing check has no name in the record** (one is held back, the list ends `- and N more like these`, or the test stopped first), alone or with other reasons, two things change:
-    - the line about live reads `The test can also print checks that fail on live without this zip. They don't stop this release. To find a new one not shown here, run the test without the zip too (last two commands): a check that fails only with the zip is new.`;
-    - the test's commands come last, with the two for the live copy alone at the end. If a named test fails too, its run line comes just above the chain test's.
-  - When every new check is named, neither is there.
-  - If the reason is only in the list of those that don't fit, its line ends `To find the new checks, run the test without the zip too (last two commands): a check that fails only with the zip is new.`, and the same commands follow. If the record holds headlines only, that ending and the two lines for the live copy are left out.
+  - **When a new failing check has no name in the record** (one is held back, or the list ends `- and N more like these`), alone or with other reasons, two things change:
+    - the line about live reads `The test can also print checks that fail on live without this zip. They don't stop this release. To find a new one not shown here, run the test without the zip too (last three commands): a check that fails only with the zip is new.`;
+    - the chain test's commands come last, with the three for the live copy alone at the end.
+  - When the test stopped before naming any check, the same three commands are there, and the line about live reads `The test can also print checks that fail on live without this zip. They don't stop this release. To see whether the zip stops it, run the test without the zip too (last three commands).`
+  - When every new check is named, the line about live keeps its usual words and the further commands are left out.
+  - If the reason is only in the list of those that don't fit, its line ends `To find the new checks, run the test without the zip too (last three commands): a check that fails only with the zip is new.` (or, if the test stopped, `To see whether the zip stops it, run the test without the zip too (last three commands).`), and the same commands follow. If the record holds headlines only, that ending and the three lines for the live copy are left out.
   - A blank line stands above `Then the builder pushes the new zip` when this is the only reason.
   - Today `send.py` stops at this test with no other reason, so the forms with other reasons are for a later change.
 - **failure-no-ticket:** `{intake}` is `SupportIntake::receive('system', …)` until `SupportIntake::failure()` is on live, then that. `rules_check.py` already tells which.
@@ -869,7 +883,7 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 - PR numbers, ticket numbers and the run could be links. The first line could be bold, and a command could be in a code box with a copy button.
 - The page's header is in MST and the record in UTC. One zone would read better (R27).
 
-## What r4 and r5 changed, and why
+## What r4, r5 and r6 changed, and why
 
 | Asked (move, number) | Taken? | Codes | States |
 |---|---|---|---|
@@ -889,8 +903,11 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 | **r5.** 21527: a new failing check with no name can be told from those that fail on live | Yes: new line and two commands, only in that case | chain-test/fails | 17 |
 | **r5.** 21523, 21524, 21525: the held-back check says where it is | Yes, this field only | chain-test/fails | 17 |
 | **r5.** 21523: a blank line above "Then the builder pushes the new zip" | Yes | chain-test/fails | 17 |
+| **r6.** 21537: the commands build the folder the release check uses | Yes: its own block in place of `layover.py`, and three commands for the live copy alone in place of r5's two | chain-test/fails | 17 |
+| **r6.** 21530: one run line for each named test listed | Yes, words only | named-test | none drawn |
+| **r6.** 21532: the usual words when every check is named; "To see whether the zip stops it" when the test stopped | Yes, words only | chain-test/fails | none drawn |
 
-r5 changes no other code or state.
+r5 and r6 change no other code or state.
 
 Words the same as r3: states 00, 07, 08, 09, 14 and 21, and every code not named above.
 
