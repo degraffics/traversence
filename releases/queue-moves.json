@@ -5065,6 +5065,19 @@
    },
    "n": 21345,
    "at": "2026-12-24T21:38:10Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: No-go. CTO, Planning, round 4: Changes. Kept: round-3 items 1,2,3,5,6 built (draftReply's whole-ticket failed check SupportRun.php:1215-1219; later copy withdrawn naming the open question :1273-1279; replyEmail/contactEmail/noRequester SupportQueue.php:463-508 as Tier IV 21337 ruled; standing-Go line names call and time). reply_step 50/50, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 (same 2 pre-existing); pause file restored byte-identical (sha1 16c519db); map_check Go. Findings: 1) Resend to a failed address: REPLY_NEXT (SupportRun.php:1245) routes a bounced reply to Pending \u00b7 Requester reply, whose 2-day reminder (SupportQueue::remind, SupportQueue.php:1044-1054) sends through sendReal to the same account's Pulse and email, so the bounced address is written to again, against FAQ 0060's 'that address is never sent to again'. Skip the reminder's email (or the whole reminder, with a line) when the ticket's newest reply is undelivered and not held. 2) False statement: REPLY_NEXT and FAQ 0060 say the 7-day close 'notes the reply could not be delivered'; closed_no_reply's reason (SupportQueue.php:960) is only 'No reply from the requester in 7 days'. Make the close name the undelivered reply line, or say what is true. Add tests for both (reminder after a bounce sends nothing to it; the close's words). Note: /home/user/traverse-3way-sync has untracked sync-app/storage/ (created 21:35, before this round; not the pause file).",
+    "role": "CTO",
+    "gate": "planning",
+    "verdict": "nogo"
+   },
+   "n": 21346,
+   "at": "2026-12-24T21:38:53Z"
   }
  ],
  "last_n": 21345
