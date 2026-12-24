@@ -73,7 +73,7 @@ try {
     $ok('(a) THE SCENARIO: that one all-Go Verify result drafts and delivers the reply and moves the ticket to Resolved', $st($a) === 'Resolved' && count($mail) === 1 && count($replies($a)) === 1 && (int) $replies($a)[0]['delivered'] === 1, [$st($a), $mail, array_slice($S::thread($pdo, $a), -5)]);
     $body = (string) ($mail[0]['body'] ?? '');
     $tn = (string) $S::ticket($pdo, $a)['ticket_no'];
-    $ok('(a) the reply is drafted from the ticket: its request, its number, and the Go\'s count and call', strpos($body, 'Your request is done: Show the ticket number as text (' . $tn . ').') === 0 && strpos($body, 'Verify by code (call ' . $callOf($a) . '): 2 of 2 checks Go.') !== false, $body);
+    $ok('(a) the reply is drafted from the ticket: its request, its number, and the count in a visitor\'s words (the call stays on the thread)', strpos($body, 'Your request is done: Show the ticket number as text (' . $tn . ').') === 0 && strpos($body, 'UTC: all 2 checks passed.') !== false && strpos($body, 'sv-') === false, $body);
     $ok('(a) the Reply task is Done with the delivery as its evidence, by the Customer Support Specialists\' code', ($replyTask($a)['status'] ?? '') === 'Done' && strpos((string) $replyTask($a)['evidence'], 'Checked by code') !== false || strpos((string) $replyTask($a)['evidence'], 'A reply was delivered') === 0, $replyTask($a));
     $ok('(a) one Verify only, and the resolve line names it', $verifies($a) === 1 && $lines($a, 'Verified: every item Go%') === 1, [$verifies($a), $lines($a, 'Verified: every item Go%')]);
 
@@ -82,7 +82,8 @@ try {
     $toVerifying($b); $back($b, $callOf($b), ['Go', 'Go']);
     $rb = $replies($b);
     $ok('(b) no requester account (Founder, as ticket 2): the reply is recorded on the thread, never sent', $mail === [] && count($rb) === 1 && (int) $rb[0]['delivered'] === 1 && strpos((string) $rb[0]['delivery'], $S::NO_REQUESTER . ' (it came in as Founder)') === 0 && strpos((string) $rb[0]['evidence'], '"no_requester":1') !== false, $rb);
-    $ok('(b) the record carries the items and their evidence (the thread is staff-only)', strpos((string) ($rb[0]['body'] ?? ''), '1. /admin/config/directupload') !== false && strpos((string) ($rb[0]['body'] ?? ''), 'Go: PASS read by code (item 2)') !== false, $rb[0]['body'] ?? null);
+    $ok('(b) the record carries the items and their evidence (the thread is staff-only)', strpos((string) ($rb[0]['body'] ?? ''), '1. /admin/config/directupload') !== false && strpos((string) ($rb[0]['body'] ?? ''), 'Go · Evidence: PASS read by code (item 2).') !== false, $rb[0]['body'] ?? null);
+    $ok('(b) every line says recorded, never delivered: the task-done line and the round-pass line (design gate)', $lines($b, 'Task done: Delivered reply to the requester (recorded on the thread, not sent: nobody to write to)') === 1 && $lines($b, '%and the reply is delivered%') === 0 && $S::replyWord($pdo, $b) === 'recorded on the thread (nobody to write to)', array_column($S::thread($pdo, $b), 'body'));
     $ok('(b) and the ticket is Resolved by that one Verify result', $st($b) === 'Resolved' && $verifies($b) === 1, [$st($b), array_slice($S::thread($pdo, $b), -4)]);
     $refused = ''; try { $S::recordReply($pdo, $a, 'x', 'test'); } catch (RuntimeException $x) { $refused = $x->getMessage(); }
     $ok('(b) a ticket with a requester account can\'t have its reply only recorded', strpos($refused, 'It has a requester account') === 0, $refused);
@@ -129,8 +130,8 @@ try {
 
     // ---- (e) privacy: the requester's copy has no admin paths; the thread keeps the items ------------------------------------------------
     $body = (string) ($mail[0]['body'] ?? '');
-    $ok('(e) the requester\'s copy names no admin path (privacy): the count only', strpos($body, '/admin/') === false && strpos($body, '2 of 2 checks Go') !== false, $body);
-    $ok('(e) replyText with its items lists each item and its evidence', strpos($R::replyText(['subject' => 's', 'ticket_no' => 'TRV-1'], ['by' => 'Verify by code (call sv-1)', 'items' => [['item' => 'Item one', 'evidence' => 'PASS one']]]), "\n1. Item one · Go: PASS one") !== false);
+    $ok('(e) the requester\'s copy names no admin path (privacy): the count only', strpos($body, '/admin/') === false && strpos($body, 'all 2 checks passed') !== false, $body);
+    $ok('(e) replyText with its items lists each item and its evidence', strpos($R::replyText(['subject' => 's', 'ticket_no' => 'TRV-1'], ['by' => 'Verify by code (call sv-1)', 'items' => [['item' => 'Item one', 'evidence' => 'PASS one']]]), "\n1. Item one · Go · Evidence: PASS one.") !== false);
 
     // ---- (f) a failed send: No-go and escalated, never Resolved ----------------------------------------------------------------------
     $f = $mk('Mail refused', $DW); $sent = []; $mailAs = 'failed';
@@ -215,7 +216,7 @@ try {
     $m0 = $mailFor($j); $S::tick($pdo, null, null, function ($p, $t, $title, $body, $thing) use (&$mail) { $mail[] = ['ticket' => (int) $t['id'], 'title' => $title, 'body' => $body]; return ['pulse' => 'delivered', 'email' => 'sent', 'detail' => '']; });
     $ok('(j) the 2-day reminder is not sent to an address a reply failed to, and says so (ADR manager, Planning round 4)', $mailFor($j) === $m0 && $lines($j, 'Reminder not sent (2 days with no reply): the reply of line #%') === 1, [$mailFor($j), array_slice($S::thread($pdo, $j), -2)]);
     $ok('(j) replyWhy tells the truth for a ticket with an address but no account', strpos($S::replyWhy(['merged_into' => null, 'status' => 'Verifying', 'sender_uid' => 0, 'channel' => 'Founder', 'sent_by' => 'jo@example.org']), 'the Reply step emails its reply there') !== false);
-    $ok('(c) the standing-Go line names the call and when it was sent (Tier IV 21336)', $lines($c, 'Verify is not sent again: Verify by code (call sv-%), sent 20%UTC, read every Done-when item Go%') === 1);
+    $ok('(c) the standing-Go line names the call and when it was sent (Tier IV 21336)', $lines($c, 'Verify is not sent again: Verify by code (call sv-%), sent 20%UTC, read every item of this Done-when Go%') === 1);
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
 }
