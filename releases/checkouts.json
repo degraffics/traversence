@@ -3,6 +3,69 @@
  "claims": [
   {
    "path": "app/lib/SupportRun.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gY9k5VHhekEzLAhtR",
+   "why": "#2263 \u00b7 #2263 \u00b7 the ticket reads true: a hand-run verify recorded, the current Done-when shown, finished hand-offs folded, Escalated names its role",
+   "since": "2026-12-24T12:38:27Z",
+   "expires": "2026-12-24T16:53:38Z",
+   "release": "ticket-true-2263.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gY9k5VHhekEzLAhtR",
+   "why": "#2263 \u00b7 #2263 \u00b7 the ticket reads true: a hand-run verify recorded, the current Done-when shown, finished hand-offs folded, Escalated names its role",
+   "since": "2026-12-24T12:38:27Z",
+   "expires": "2026-12-24T16:53:38Z",
+   "release": "ticket-true-2263.zip",
+   "callers": {
+    "diagnose": [
+     "app/lib/SupportRun.php",
+     "website/api/support.php"
+    ],
+    "escalate": [
+     "app/lib/FounderMail.php",
+     "website/api/support.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gY9k5VHhekEzLAhtR",
+   "why": "#2263 \u00b7 #2263 \u00b7 the ticket reads true: a hand-run verify recorded, the current Done-when shown, finished hand-offs folded, Escalated names its role",
+   "since": "2026-12-24T12:38:27Z",
+   "expires": "2026-12-24T16:53:38Z",
+   "release": "ticket-true-2263.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5gY9k5VHhekEzLAhtR",
+   "why": "#2263 \u00b7 #2263 \u00b7 the FAQ for Waiting on, Done-when now and finished hand-offs",
+   "since": "2026-12-24T12:52:54Z",
+   "expires": "2026-12-24T16:53:38Z",
+   "release": "ticket-true-2263.zip",
+   "callers": {}
+  }
+ ],
+ "lapsed": [
+  {
+   "path": "app/lib/SupportRun.php",
    "functions": [
     "applyVerify",
     "verifyItems",
@@ -15,7 +78,8 @@
    "since": "2026-12-23T19:48:13Z",
    "expires": "2026-12-23T23:48:13Z",
    "release": "verify-now-b2-2263.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-24T12:38:27Z"
   },
   {
    "path": "app/ui/faq/180-work-queue/0060-support-verify-now.md",
@@ -26,7 +90,8 @@
    "since": "2026-12-23T19:48:17Z",
    "expires": "2026-12-24T02:36:49Z",
    "release": "verify-now-b2-2263.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-24T12:38:27Z"
   },
   {
    "path": "app/lib/SupportRun.php",
@@ -52,7 +117,8 @@
     "onWork": [
      "app/lib/ReleaseWatch.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-24T12:38:27Z"
   },
   {
    "path": "app/admin/support-ticket-console.php",
@@ -69,7 +135,8 @@
     "tv_support_ticket_page": [
      "website/admin/support-ticket.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-24T12:38:27Z"
   },
   {
    "path": "website/api/support.php",
@@ -80,10 +147,9 @@
    "since": "2026-12-23T19:49:02Z",
    "expires": "2026-12-24T02:36:49Z",
    "release": "verify-now-b2-2263.zip",
-   "callers": {}
-  }
- ],
- "lapsed": [
+   "callers": {},
+   "lapsed": "2026-12-24T12:38:27Z"
+  },
   {
    "path": "app/data/support-paused.json",
    "functions": [],
@@ -722,66 +788,6 @@
    "release": "",
    "callers": {},
    "lapsed": "2026-12-17T04:56:15Z"
-  },
-  {
-   "path": "tools/order-tests/m1b-seed.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49941374887, group 000)",
-   "why": "#47 \u00b7 order suites: create the tables the live code now needs",
-   "since": "2026-12-17T00:53:43Z",
-   "expires": "2026-12-17T04:53:43Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-17T04:56:15Z"
-  },
-  {
-   "path": "tools/order-tests/README.md",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49941374887, group 000)",
-   "why": "#47 \u00b7 order suites: create the tables the live code now needs",
-   "since": "2026-12-17T00:53:43Z",
-   "expires": "2026-12-17T04:53:43Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-17T04:56:15Z"
-  },
-  {
-   "path": "app/lib/AuditClock.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jMrSpMt5DHWggtSNt",
-   "why": "#2035 \u00b7 #2035 r3f: the deciding PM always on (events start pm-run), the drain's own slot, queue truth",
-   "since": "2026-12-16T23:40:41Z",
-   "expires": "2026-12-17T03:40:41Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-17T03:43:55Z"
-  },
-  {
-   "path": "app/lib/PmCommand.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49919170511, group 000)",
-   "why": "#735 \u00b7 #735: Working needs a live worker inside its stall time; hold text recomputed; one stall flag per period",
-   "since": "2026-12-16T22:26:55Z",
-   "expires": "2026-12-17T02:26:55Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-17T02:32:47Z"
-  },
-  {
-   "path": "app/lib/OutsideServices.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gduGmAciR6eszszvV",
-   "why": "#748 \u00b7 #748-public-lock",
-   "since": "2026-12-16T18:09:24Z",
-   "expires": "2026-12-16T22:09:24Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-16T22:26:53Z"
   }
  ],
  "freed": [

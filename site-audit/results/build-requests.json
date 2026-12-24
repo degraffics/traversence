@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T11:47:37.818Z",
+ "at": "2026-12-24T12:40:22.342Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -72,6 +72,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T18:24:36Z"
+  },
+  {
+   "id": 2261,
+   "what": "Direct upload page: the ticket number fills itself. Choosing the zip opens a new ticket for the upload (its reason as the request), shows its number in the Ticket field, and reserves the zip's files on it so no other work conflicts; the claims return when the upload is live and byte-checked, or at once on cancel.",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T15:49:10Z"
   },
   {
    "id": 2263,
@@ -10661,7 +10669,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 24, 11:10 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10852,27 +10860,29 @@
    "was": "task",
    "why": "Jason, 2026-12-18 ~15:50 UTC, on the live page: 'the ticket number should be auto-filled so it reserves it and removes conflicts.' Builds on release #785 (decisions/0184 §4 claims, §6 direct upload).",
    "source": "",
-   "owner": "system · Project Manager",
-   "release": "direct-upload-fallback-2261-r2.zip",
+   "owner": "system · System Architect",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #2261: Direct upload page: the ticket number fills itself. Choosing the zip opens a new ticket for the upload (its reason as the request), shows its number in the Ticket field, and reserves the zip's files on it so no other work conflicts; the claims return when the upload is live and byte-checked, or at once on cancel.\nWhy: Jason, 2026-12-18 ~15:50 UTC, on the live page: 'the ticket number should be auto-filled so it reserves it and removes conflicts.' Builds on release #785 (decisions/0184 §4 claims, §6 direct upload).\nGoal: Support queue\nDone when: Founder at 1280 and 390: the ticket number is a link not an input, Before you send folds to one line when every prerequisite passes, a failing one is named with its way forward, the send cards sit side by side at 1280 and stacked at 390, no sideways scroll (tools/support-step3-tests/page.mjs passes); a file held by another ticket names that ticket and who and is refused on the server with no claim written, the package and manual ways apply, the ticket moves to Confirmation and one linked ticket opens citing the reason, the status line says Next and never Success (tools/support-step3-tests/gate.php passes); every state renders with the real classes (tools/support-step3-tests/page.php passes); /admin/config/directupload as the Test Executive says 'Only the Founder, signed in with their own staff login' with every control disabled",
    "done_when": "Founder at 1280 and 390: the ticket number is a link not an input, Before you send folds to one line when every prerequisite passes, a failing one is named with its way forward, the send cards sit side by side at 1280 and stacked at 390, no sideways scroll (tools/support-step3-tests/page.mjs passes); a file held by another ticket names that ticket and who and is refused on the server with no claim written, the package and manual ways apply, the ticket moves to Confirmation and one linked ticket opens citing the reason, the status line says Next and never Success (tools/support-step3-tests/gate.php passes); every state renders with the real classes (tools/support-step3-tests/page.php passes); /admin/config/directupload as the Test Executive says 'Only the Founder, signed in with their own staff login' with every control disabled",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10940,7 +10950,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Delayed",
+   "status": "Queued",
    "late": false
   },
   {
@@ -12370,7 +12380,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 11:04 AM UTC · last started Dec 24, 10:04 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6453. Opened by the system;",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 11:04 AM UTC · last started Dec 24, 10:04 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6453. Opened by the system;",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13131,11 +13141,11 @@
   "totals": {
    "agent": 18663,
    "escalation": 145,
-   "substitution": 479,
+   "substitution": 483,
    "person": 3805,
    "governance": 131
   },
-  "agent_share": 0.968,
+  "agent_share": 0.967,
   "days": [
    {
     "day": "2026-12-11",
@@ -13245,7 +13255,7 @@
     "day": "2026-12-24",
     "agent": 62,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 4,
     "person": 1,
     "governance": 0
    }
@@ -13351,7 +13361,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 241,
+    "substitution": 243,
     "person": 1278,
     "governance": 63
    },
@@ -13359,7 +13369,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 151,
+    "substitution": 153,
     "person": 525,
     "governance": 33
    },
@@ -14538,7 +14548,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 2,
     "person": 0,
     "governance": 0
    },
@@ -14547,7 +14557,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 2,
     "person": 1,
     "governance": 0
    },
@@ -14562,6 +14572,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-24T12:39:33Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2261,
+    "at_utc": "2026-12-24T12:39:32Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-24T12:32:40Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2261,
+    "at_utc": "2026-12-24T12:32:38Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-23T23:01:39Z",
@@ -14708,34 +14746,6 @@
     "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-23T15:33:29Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-23T03:35:13Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2335,
-    "at_utc": "2026-12-23T03:34:24Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2335,
-    "at_utc": "2026-12-23T02:53:24Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
@@ -14747,6 +14757,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 215
+  "done": 212
  }
 }
