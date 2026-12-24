@@ -5,35 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Jason, 2026-12-24 (his direction, the ruling, R20): 'this is machine issue fixes that must be done and we already authorized them'. Machinery fixes that block ticket TRV-20261218-00002 are taken now, not left behind the support pause: the Work tickets of queue moves 20815 (shared test setup; builder session_01CXLi5k1GUx9WJVs2X7D5AR) and 20905 (no silent stalls, dispatch by reference; builder session_01CXLi5jF6eyrjVA5CQAGP1a) started 2026-12-24 ~16:00 UTC. The support pause (allow [2]) is unchanged. Recorded by the session manager.",
-    "role": ""
-   },
-   "n": 20947,
-   "at": "2026-12-24T15:59:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Build on hold (Jason, 2026-12-24 ~16:00 UTC, relayed by the session manager): the cart is ready for build, but ticket 2 hasn't been processed yet, so it waits until the system works. The two machinery fixes blocking ticket 2 are queue moves 20815 and 20905. Round 26 (ce3979e) and every record stay as they are, approved by all nine roles and the CFO (moves 20936-20946). No claims and no release. Build starts when the session manager says ticket 2 has closed on its own; its first step is the CFO's QuickBooks sandbox gate.",
-    "role": ""
-   },
-   "n": 20948,
-   "at": "2026-12-24T16:00:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "take": true,
-   "n": 20949,
-   "at": "2026-12-24T16:01:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Jason, 2026-12-24 (his direction, the ruling, R20): 'cart ticket is development not machine fixes, so we wait for system fixes. All machine issue must be fixed immediately so we can get back on track!' Rule: machinery fixes (the system that runs tickets: queue, dispatch, runners, checks, gates, records) are taken at once, ahead of the queue's order, without asking; development (#2372 cart and the rest) waits until the system works (ticket TRV-20261218-00002 closes on its own). Taken now: session door (#2374 builder), moves 20815, 20905 and 20814 (design gate needs Planning's ADR check). Recorded by the session manager.",
     "role": ""
    },
@@ -4966,7 +4937,18 @@
    },
    "n": 21377,
    "at": "2026-12-24T21:59:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "Tier 4 No-go (CTO 21377) fixed: a reply sent outside (reply, replyEmail) carries the item words only, never their Verify evidence ('The evidence for each check is kept with your request.'); the thread record (no one to write to) keeps items and evidence. Tests: reply_step.php 55/55, with the new check that evidence holding a person's name reaches the thread record but never the sent body, and the emailed reply carries none; no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots 16/16; map_check Go. New zip sha256 ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b on PR #2886 (2301e3d13). Needed on the new sha: Build (CTO, Release & QA) and Tier 4.",
+    "role": "builder"
+   },
+   "n": 21378,
+   "at": "2026-12-24T22:01:09Z"
   }
  ],
- "last_n": 21374
+ "last_n": 21378
 }
