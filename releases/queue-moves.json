@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2263,
-   "record": {
-    "kind": "incident",
-    "body": "R0: DesignGate's system approval (autoApprove) did not land on #2379 after every named role passed round 6; missing() listed only the PM's approval at 16:47 UTC, so the PM approved by hand. Ticket the cause (which autoApprove condition held it: the ADR record, a test result, or the event that should have fired) as machinery, Planning first.",
-    "role": "",
-    "etype": "verify-unread",
-    "eby": "DesignGate::autoApprove"
-   },
-   "n": 21072,
-   "at": "2026-12-24T16:53:00Z"
-  },
-  {
    "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4637,7 +4624,18 @@
    },
    "n": 21471,
    "at": "2026-12-24T22:56:54Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+   "id": 2398,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO): GO on head 9ec1804a1d86eab7214cfe71d3d29d616e209d02 (PR #2890). No conditions; one note for the follow-on ticket below. A review, not a structured gate; it does not stand in for Release & QA's build gate or Tier 4.\n\nMOVE 21458'S CONDITIONS, in plan r2 and in the code\nC1 met: the exit codes of the listing, the shallow question and the --until question are all read; a listing that fails partway keeps what it read and isn't complete.\nC2 met: --no-renames and core.quotePath=false are on the listing, and the plan says so.\nC3 met: the partial listing, the moved file and the non-ASCII path are tested through the real sync_log on real shallow clones; both forms of a copy that doesn't reach the base are asserted; git fails through a stand-in on PATH.\nC4 met: the comment beside the query states the straight line and the commit times in order.\nThe integration map has the callers I asked for, and I found no other caller of sync_log or stale_base.\n\nTHE DIFF is four files: package_gate.py (sync_log and the header's test path only), the new test, its README line, the plan. stale_base(), every message and release-send.yml are unchanged. It merges cleanly with origin/main as fetched for this review. Nothing under app/, website/ or trvgo/.\n\nCAN THE TEST PASS FOR A WRONG REASON? I found no way. I broke the new code in nine ways, one at a time (renames on, quotePath on, each exit code ignored, the answer to --until ignored, --until asking about any commit, always complete, never complete): the test failed each time, on the case meant to catch it. On main's code 4 of 11 fail; with only r1's separate question added, 5 fail. Both match the PR.\n\nSTALE THROUGH, OR CURRENT REFUSED? On the real 300-deep mirror I tried 43 bases across its history: a file no sync touched goes, files changed since are refused by name, files last changed in the base's own sync go. 0 wrong. The bases of the defect (22:30, 20:00) go. The copy's oldest sync and a base before the copy are still refused.\n\nFOUND, NOT BLOCKING\n1. New with quotePath off: a later sync holding a file name that isn't valid UTF-8 makes sync_log raise UnicodeDecodeError, so the door would stop with a traceback instead of a reason. Nothing stale gets through, and the mirror holds no non-ASCII name at all today. For the ticket opened by move 21459: read git's output with errors='surrogateescape' and add a case.\n2. Plan r2's test table says case 9 passes on today's code. The test fails there, because it also checks a full copy, which today lets the partial listing go. The PR's \"four fail\" is right. Words only.\n3. The rest of tools/rules-tests has 6 failures out of 99, the same 6 on the commit this branch started from, so not from this PR: the registry's HANDOFF-NO-PROCEDURE quote check, in test_handoff_procedure, test_rules_drift and test_rules_registry. They belong to that registry's owner.\nThe cases left alone at Planning have their ticket (move 21459), which also answers the ADR manager's C2.\n\nRUN BY ME: stale_base_test 11, test_package_gate 15, test_gate_tooling 23 (1 skipped), test_no_dead_ends 16, test_checkout_hooks 5, release_send_test 27, all pass; the nine broken versions, main's code and r1's; the 43 real bases. NOT RUN: send.py on a real handover, release-send.yml, PHP and page tests (nothing there changed). The PR has no CI check runs, so these results rest on local runs. The first real handover after a later sync is the Verifying step.",
+    "role": "CTO"
+   },
+   "n": 21472,
+   "at": "2026-12-24T22:57:18Z"
   }
  ],
- "last_n": 21471
+ "last_n": 21472
 }
