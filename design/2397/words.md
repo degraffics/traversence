@@ -1,4 +1,4 @@
-# #2397: the words of a refused release (r2)
+# #2397: the words of a refused release (r3)
 
 For the builder to copy. The states are drawn in `mockup.html` and the PNGs beside it. `{…}` is a field. All release, session and line data in the
 drawings is example data, except the #2393 and #2387 names and times. Times are UTC and say so.
@@ -15,7 +15,7 @@ A field the check can't confirm keeps its place and reads:
 - A blank line works as a gap. Links, bold and lists do not work: `- ` stays a hyphen and a URL is not clickable.
 - The panel is 480px wide on a desktop and 384px on a phone, so 1280 and 390 read almost the same.
 - Text wraps at spaces and hyphens only, not at `/`, `_` or `.`. **Measure the longest run in the finished line, not in each field:** a release name with underscores joins
-  onto `releases/handover/`. Limit: **60 characters a run**. Checked against every test and map path in this repo and every file on the live mirror: the longest is 52, so nothing real is hidden.
+  onto `releases/handover/`. Limit: **60 characters a run**; a field with a longer one reads as "not shown". Every test and map path in this repo and every file on the live mirror is 52 or under. Two old research files here are over 60, and neither can be in a zip.
 - At 390 a run of up to about 45 characters fits. Nine paths today are longer (vendored PHP libraries and old research files); one of those makes the panel scroll a little sideways, and it is shown all the same,
   because the file name is what the reader needs. A release name is never hidden, since the command needs it. The cure is the page's (last section).
 - The ticket's History keeps the first 300 characters only. Lines 1 and 2 carry what blocks it and who acts, and fit.
@@ -31,13 +31,10 @@ Next, <owner>: <step>.
 
 <facts, one a line; or a list when places share the code>
 
-Then, <second owner>: <second step>.      (in-flight/unread and removals only)
-<time line for the second owner>
-<closing words: Z, P or none>
-<after lines>
-<Sync line, when the code rebuilds a file>
-
 <resend line, for a release sent before>
+
+<after lines, in the order the code's entry below gives them>
+<time lines for steps that wait>
 
 <command lines, when the code has them>
 
@@ -46,16 +43,21 @@ Reason code: <code> (exit {rc})
 release-send {head12} {hash}
 ```
 
-A part with nothing in it is left out with its blank line. **The last line is never cut:** `cmd_next` finds a refused head by it, and without it the same head is tried again every 15 minutes.
-A refused head is not tried again until there is a new one, so every way on ends in a push.
+A part with nothing in it is left out with its blank line. In an entry's after lines, **[Then]** is the second owner's step with its own time line under it and a blank line on each side,
+**[Sync line]** and **[Closing]** are the lines under "The lines used again and again".
+
+- Every step names who does it, comes in the order it is done, and carries its condition.
+- **The last line is never cut:** `cmd_next` finds a refused head by it, and without it the same head is tried again every 15 minutes.
+- A refused head is tried again when there is a new push, or once more after the 6-hour trim of the queue file. The trim is no step, so the record leaves it out: the same zip would meet the same reason.
 
 ## The record, several reasons
 
 ```
 Not sent, 3 reasons. The first: another release that isn't live yet has the same file.
-Next, the Project Manager: reason 1. Then the builder: reasons 2 and 3, in one push.
-The Project Manager is due by 2026-12-25 00:11 UTC, 2 hours after this record (Urgent).
+Next, the Project Manager: reason 1. Next, the builder: reasons 2 and 3, in one push.
+Time allowed for the Project Manager, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.
 Time allowed for the builder: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).
+A step that waits counts its time from the ticket record of the step before it, or from the Sync it waits for.
 
 1. Another release that isn't live yet has the same file (in-flight/claim)
 Next, the Project Manager: say on this ticket which release goes first.
@@ -76,9 +78,9 @@ Next, the builder: claim each part listed (command below).
 File: app/lib/SupportQueue.php
 Part: replyDraft
 
-When all are done: the builder merges main into PR #2886's branch and pushes.
-If the zip changed, it needs new Build records, and a new Tier 4 record where one is required. If not, its Build and Tier 4 records still count.
-If a file was rebuilt: end "note" in releases/handover/support-reply-step-2393.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync it was rebuilt on.
+If a file is rebuilt: before pushing, the builder ends "note" in releases/handover/support-reply-step-2393.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync it was rebuilt on.
+When all are done: the builder merges main into PR #2886's branch and pushes, with the new zip if it changed.
+A changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.
 
 The full text is private. To read it, a session with the mirror runs this on PR #2886's branch:
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror "<mirror folder>" --session session_01CXLi5i2iF2ayR9akzNhTjQ
@@ -90,55 +92,59 @@ Release: support-reply-step-2393.zip, PR #2886
 release-send b092771a540d 569cee10d6
 ```
 
-- **One reason is one code.** Places that share a code are a list under it, one line each, four at most, then `- and N more like these`.
+- **One reason is one code.** Places that share a code are a list under it, one line each, four at most, then `- and N more like these`. A holder reads `held by {release} ({session}), since {since} UTC`.
 - **Order and numbers:** reasons whose owner is not the builder come first, then the order the check found them.
-- **Line 1:** the count and the first headline. **Line 2:** each owner with their reason numbers. The same form for two reasons or twenty.
-- **Time:** one line for each owner, once, under line 2, naming the owner when there is more than one.
-- **Shorter after lines:** each reason keeps only what is its own ("Several" in the list below). The push, the records and the Sync line are said once, at the end.
-- **Too long:** stop before the reason that would pass 3,000 characters, never inside one, and count the closing lines in. The rest are listed by number, headline, code, and owner.
-  Under them `The full text has the details.` when one of their codes has a command, else `Their details come with the next check.`
+- **Line 1:** the count and the first headline. **Line 2:** `Next, <owner>: <reasons>.` for each owner. They can start together, so it never says "Then".
+- **Time:** one line for each owner, once, under line 2, naming the owner when there is more than one. An owner whose only step waits is there too. When any step waits, one more line under them:
+  `A step that waits counts its time from the ticket record of the step before it, or from the Sync it waits for.`
+- **Shorter after lines:** each reason keeps only what is its own ("Several" in the list below).
+- **The end, in this order:** the resend line when it applies, the Sync line when any code rebuilds a file, `When all are done: ...`, and the sentence about records.
+- **Too long:** stop before the reason that would pass 3,000 characters, never inside one, and count the closing lines in. Then, above a list of the rest:
+  - all for one owner: `{N} more reasons, all for {owner}. The full text has the details.`, and each line is `{n}. <headline> (<code>)`;
+  - owners differ: `{N} more reasons. The full text has the details.`, and each line is `{n}. <headline> (<code>), for {owner}`. State 10 draws this one;
+  - one left: `1 more reason, for {owner}. ...`; when none of their codes has a command, `Their details come with the next check.` in place of the last sentence.
 - **Still too long** (not seen with real combinations): headlines only, as many as fit, `- and N more reasons`, and the first command only.
 - Each kind of command is given once. If `add()` hit its cap of 40, write `40 or more reasons` in line 1.
 
-## The time line
+## The time lines
 
-| Owner | One owner in the record | Several owners |
-|---|---|---|
-| The builder | `Time allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).` | `Time allowed for the builder: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).` |
-| The Tier 4 executive | `Time allowed: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).` | `Time allowed for the Tier 4 executive: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).` |
-| The Project Manager, the session manager | `Due by: {due} UTC, {window} after this record ({priority}).` | `The Project Manager is due by {due} UTC, {window} after this record ({priority}).` |
+| Owner | Text |
+|---|---|
+| The builder | `Time allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).` |
+| The Tier 4 executive | `Time allowed: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).` |
+| The Project Manager, the session manager | `Time allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.` |
 
-Sources: moves 21474 and 21475 (builder, Tier 4 executive); move 21482, the CTO's ruling (Project Manager, session manager).
+- Several owners: `Time allowed for the builder: ...`, `Time allowed for the Project Manager, counted from this record: ...`. An owner whose only step waits: `counted from the step before it`, or no such words for the builder and the Tier 4 executive.
+- A step that waits for another person's step or another release's Sync: `Time allowed, counted from <that record or Sync>: ...`. Each code's entry gives the words.
+- "That Sync" in in-flight/sent is the byte-checked one: the Sync commit on the live mirror's main that carries the release, as its byte-check record on that release's ticket names it.
 
-For the last row the window is the one for the ticket's current status (0184 §2) at its window priority, counted from the refusal's record. Release work is in Resolving:
+Sources: moves 21474 and 21475 (builder, Tier 4 executive); 21482 as amended by 21500 (Project Manager, session manager); 21500 and 21502 (steps that wait).
+
+### Later, once main carries the window priority, due date and status
+
+Not drawn and not built now (move 21500). The Project Manager's and session manager's line then gives the due time:
 
 | Priority | Words |
 |---|---|
-| Critical | `45 minutes after this record (Critical)` |
-| Urgent | `2 hours after this record (Urgent)`, drawn |
+| Critical | `Due by: {due} UTC, 45 minutes after this record (Critical).` |
+| Urgent | `Due by: {due} UTC, 2 hours after this record (Urgent).` |
 | Due, with a due date | `Due by: {due} UTC, the ticket's due date (Due).` |
-| Due, no due date | `1 day after this record (Due, no due date set)` |
-| Routine | `1 day after this record (Routine)` |
+| Due, the date already passed | `Due by: {due} UTC, 1 day after this record (Due; the ticket's due date had passed).` |
+| Due, no due date | `Due by: {due} UTC, 1 day after this record (Due; no due date set).` |
+| Routine | `Due by: {due} UTC, 1 day after this record (Routine).` |
 
-**PROPOSED BY THE BUILDER, NOT PART OF THE RULING: please review.** When the code can't read the priority (or the status has no window), it gives no due time and says (state 02):
+Several owners: `Due from the Project Manager by {due} UTC, ...`. A step that waits keeps its window and what it counts from.
 
-- one owner: `Time allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), by the ticket's due date, or 1 day if none is set (Due), 1 day (Routine).`
-- several owners: `Time allowed for the Project Manager, counted from this record: 45 minutes (Critical), 2 hours (Urgent), by the ticket's due date, or 1 day if none is set (Due), 1 day (Routine).`
-
-The record is written once, so it never says "late". Two cases the ruling doesn't cover: a due date that has already passed (these words would give a time in the past), and
-in-flight/unread and removals, where the second owner's time runs from this record although the first owner acts before them.
-
-## The closing words
+## The lines used again and again
 
 | | Text |
 |---|---|
-| **Z**: the zip changes | Then push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required. |
-| **P**: the zip stays the same | Then push to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count. |
-| **own** | nothing added: the after lines say it |
-| **Sync line** | End "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync it was rebuilt on. |
-| **Resend line** | This release was sent before but not merged, so its handover files are no longer on the branch. To change anything: remove releases/inbox/{stem}.zip and this branch's deliveries/ changes, and add releases/handover/{stem}.zip and {stem}.json again. |
+| **Closing Z**: the zip changes | Then the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required. |
+| **Closing P**: the zip stays the same | Then the builder pushes to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count. |
+| **Sync line**, always above the push | If a file is rebuilt: before pushing, the builder ends "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync it was rebuilt on. |
+| **Resend line** | This release was sent before but not merged, so its handover files are no longer on the branch. Before any push: the builder merges main into the branch and, if deliveries/README.md conflicts, takes main's copy. Before changing the zip or its json: the builder also removes releases/inbox/{stem}.zip and deliveries/{stem}.json, makes deliveries/README.md the same as main's, and adds releases/handover/{stem}.zip and {stem}.json again. The last pair is in git, in the commit before "Release {stem}.zip: sent by release-send.yml". |
 
-The resend line goes in for a release that was sent before and not merged. In that case every command reads `releases/inbox/{stem}.zip`.
+With a resend, every command reads `releases/inbox/{stem}.zip`.
 
 ## The command lines
 
@@ -159,15 +165,17 @@ python3 tools/page-audit/checkout.py claim "<file>::<part>" --change --why "<why
 **write the lists**
 
 ```
-To write them, with the zip laid over the mirror (layover.py), a session with the mirror runs:
+To write them, a session with the mirror runs these on PR #{pr}'s branch:
+python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"
 php tools/page-audit/service-defs.php --write "<that folder>/app"
 ```
 
 **test**
 
 ```
-The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch:
+The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json):
 python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"
+export $(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])")
 {run} {test} "<that folder>/app"
 ```
 
@@ -195,12 +203,12 @@ git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/m
 **compare**
 
 ```
-To check, a session with a full, current copy of the mirror runs this. It prints every file that changed:
+To check, a session with a full, current copy of the mirror runs this. It prints every file that changed; look for the zip's files in the list:
 git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/main
 ```
 
 `{zip}` is `releases/handover/{stem}.zip`. `{me}` is the builder's session from releases/handover/{stem}.json: without it the builder's own claims would read as blocks. When that file has `drops`,
-`callers_checked` or `allow_pending`, add the same flag to the command. `{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
+`callers_checked` or `allow_pending`, add the same flag to the command, its value in double quotes: an FAQ question has spaces. `{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
 Codes marked "none" hold nothing back, so they carry no command.
 
 ## Every code
@@ -214,12 +222,15 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Held by: {release}` / `Session: {session}` / `Held since: {since} UTC`
 - **Next, the Project Manager:** say on this ticket which release goes first
 - **After lines:**
-  - If this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file. Once it is released, the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.
+  - [Sync line]
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Time, counted from:** the builder, from the ticket record that the file is released, or from the other release's Sync
 - **Several:**
   - If this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file.
   - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.
-- **Closing:** own. **Sync line:** yes. **Command:** zip check
+- **Command:** zip check
 
 ### in-flight/sent
 
@@ -227,7 +238,15 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** another release that isn't live yet has the same file and goes first
 - **Facts:** `File: {path}` / `Held by: {release}, already sent`
 - **Next, the builder:** wait for its Sync, then rebuild each file listed on the newest live copy
-- **Closing:** Z. **Sync line:** yes. **Command:** zip check
+- **Its time counts from:** that Sync, as the byte-check record on that release's ticket names it
+- **After lines:**
+  - [Sync line]
+  - [Closing Z]
+  - If it is withdrawn instead: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+- **Several:**
+  - The builder's time for this reason counts from that Sync, as the byte-check record on that release's ticket names it.
+  - If it is withdrawn instead: nothing more to do for this reason.
+- **Command:** zip check
 
 ### in-flight/released
 
@@ -236,11 +255,14 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Was held by: {release}` / `Session: {session}` / `Held since: {since} UTC` / `Released: {released} UTC`
 - **Next, the builder:** check whether each file listed has changed on live since this zip's Sync (command below)
 - **After lines:**
-  - If none has: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If one has: rebuild it on the newest live copy and push the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If none has: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If one has: the builder rebuilds it on the newest live copy.
+  - [Sync line]
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
 - **Several:**
-  - If one has: rebuild it on the newest live copy.
-- **Closing:** own. **Sync line:** yes. **Command:** compare, these files
+  - If none has: nothing more to do for this reason.
+  - If one has: the builder rebuilds it on the newest live copy.
+- **Command:** compare, these files
 
 ### in-flight/unread
 
@@ -248,30 +270,38 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** another release that isn't live yet has the same file
 - **Facts:** `File: {path}` / `Held by: not shown (the command below shows it)`
 - **Next, the builder:** run the command below and write the holder's name on this ticket
-- **Then, the Project Manager:** say on this ticket which release goes first
+- **[Then]:** Then, if there is a holder, the Project Manager: say on this ticket which release goes first. **Its time counts from:** the builder's ticket record naming the holder
 - **After lines:**
-  - If the command finds no holder now: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If this release goes first: the Project Manager asks the holder, on its own ticket, to release the file. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If the command finds no holder now: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - [Then]
+  - If this release goes first: the Project Manager asks the holder, on its own ticket, to release the file. Once it is released, the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.
+  - [Sync line]
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Time, counted from:** the builder, from the ticket record that the file is released, or from the other release's Sync
 - **Several:**
   - If the command finds no holder now: nothing more to do for this reason.
+  - [Then]
   - If this release goes first: the Project Manager asks the holder, on its own ticket, to release the file.
   - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.
-- **Closing:** own. **Sync line:** yes. **Command:** zip check
+- **Command:** zip check
 
 ### claimed
 
 - **From:** zipcheck.py; send.py take_claims
 - **Headline:** another session has claimed this part
 - **Facts:** `File: {path}` / `Part: {name}` / `Claimed by: {session}` / `Claimed since: {since} UTC`
-- **Next, the Project Manager:** say on this ticket which session goes first
+- **Next, the Project Manager:** say on this ticket which release goes first
 - **After lines:**
-  - If this release goes first: the Project Manager asks each session listed, on its own ticket, to release its claim. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If this release goes first: the Project Manager asks each session listed, on its own ticket, to release its claim. Once it is released, the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.
+  - [Sync line]
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Time, counted from:** the builder, from the ticket record that the claim is released, or from the other release's Sync
 - **Several:**
   - If this release goes first: the Project Manager asks each session listed, on its own ticket, to release its claim.
   - If another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.
-- **Closing:** own. **Sync line:** yes. **Command:** zip check
+- **Command:** zip check
 
 ### unclaimed
 
@@ -280,8 +310,8 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Part: {name}`
 - **Next, the builder:** claim each part listed (command below)
 - **After lines:**
-  - Then merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.
-- **Closing:** own. **Sync line:** no. **Command:** claim
+  - Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+- **Command:** claim
 
 ### stale-mirror
 
@@ -294,7 +324,7 @@ Codes marked "none" hold nothing back, so they carry no command.
   - The zip is unchanged, so its Build and Tier 4 records still count.
 - **Several:**
   - The next run reads the newest live copy.
-- **Closing:** own. **Sync line:** no. **Command:** none
+- **Command:** none
 
 ### stale-copy
 
@@ -302,7 +332,10 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the zip would take out lines put live after it was built
 - **Facts:** `File: {path}` / `Live lines it would take out: {count}`
 - **Next, the builder:** rebuild each file listed on the newest live copy, with only this release's changes
-- **Closing:** Z. **Sync line:** yes. **Command:** zip check
+- **After lines:**
+  - [Sync line]
+  - [Closing Z]
+- **Command:** zip check
 
 ### drop/name
 
@@ -311,10 +344,13 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Removed: {name}`
 - **Next, the builder:** put back what is listed
 - **After lines:**
-  - If the removal is meant: the Tier 4 executive records a Prior Ruling Check on this ticket, then the builder names it in "drops" in releases/handover/{stem}.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.
+  - [Closing Z]
+  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.
+- **Time, counted from:** the Tier 4 executive, from the builder's ticket record
+- **Time, counted from:** the builder, from the record of that check
 - **Several:**
-  - If the removal is meant: the Tier 4 executive records a Prior Ruling Check on this ticket, then the builder names it in "drops" in releases/handover/{stem}.json. The zip is unchanged, but the removal needs a Tier 4 record.
-- **Closing:** Z. **Sync line:** no. **Command:** zip check
+  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json. The zip is unchanged, but the removal needs a Tier 4 record.
+- **Command:** zip check
 
 ### drop/faq
 
@@ -323,10 +359,13 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Questions removed: {count}`
 - **Next, the builder:** put each question back
 - **After lines:**
-  - If the removal is meant: the Tier 4 executive records a Prior Ruling Check on this ticket, then the builder names it in "drops" in releases/handover/{stem}.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record. A question with a comma in it can't be named there: put it back in this release.
+  - [Closing Z]
+  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record. A question with a comma in it can't be named there: the builder puts it back in this release.
+- **Time, counted from:** the Tier 4 executive, from the builder's ticket record
+- **Time, counted from:** the builder, from the record of that check
 - **Several:**
-  - If the removal is meant: the Tier 4 executive records a Prior Ruling Check on this ticket, then the builder names it in "drops" in releases/handover/{stem}.json. The zip is unchanged, but the removal needs a Tier 4 record. A question with a comma in it can't be named there: put it back in this release.
-- **Closing:** Z. **Sync line:** no. **Command:** zip check
+  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json. The zip is unchanged, but the removal needs a Tier 4 record. A question with a comma in it can't be named there: the builder puts it back in this release.
+- **Command:** zip check
 
 ### broken-caller
 
@@ -335,10 +374,11 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Function: {name}`
 - **Next, the builder:** keep the old arguments working, or change the callers in this zip
 - **After lines:**
-  - If every call has been checked and fits: name the function in "callers_checked" in releases/handover/{stem}.json and push. The zip is unchanged, so its Build and Tier 4 records still count.
+  - [Closing Z]
+  - If every call has been checked and fits: the builder names the function in "callers_checked" in releases/handover/{stem}.json and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
 - **Several:**
-  - If every call has been checked and fits: name the function in "callers_checked" in releases/handover/{stem}.json.
-- **Closing:** Z. **Sync line:** no. **Command:** zip check
+  - If every call has been checked and fits: the builder names the function in "callers_checked" in releases/handover/{stem}.json.
+- **Command:** zip check
 
 ### new-failure
 
@@ -346,7 +386,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the zip breaks a site rule
 - **Facts:** `File: {path}, line {line}` / `Site check {rule}: {title}`
 - **Next, the builder:** correct each place listed
-- **Closing:** Z. **Sync line:** no. **Command:** zip check
+- **After lines:**
+  - [Closing Z]
+- **Command:** zip check
 
 ### migration
 
@@ -354,15 +396,19 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** a migration changes or removes data without saying so
 - **Facts:** `File: {path}`
 - **Next, the builder:** add the reason to release.json as "data_reason", and name anything it drops under "removes"
-- **Closing:** Z. **Sync line:** no. **Command:** zip check
+- **After lines:**
+  - [Closing Z]
+- **Command:** zip check
 
 ### service-lists
 
 - **From:** zipcheck.py
 - **Headline:** the outside services' lists don't match their source
 - **Facts:** none
-- **Next, the builder:** write the lists again (command below) and put the ones it changes in the zip
-- **Closing:** Z. **Sync line:** no. **Command:** write the lists
+- **Next, the builder:** write the lists again (commands below) and put the ones it changes in the zip
+- **After lines:**
+  - [Closing Z]
+- **Command:** write the lists
 
 ### faq-file
 
@@ -370,20 +416,23 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** new FAQ questions must each have their own file
 - **Facts:** `File: {path}` / `New questions: {count}`
 - **Next, the builder:** move each new question to its own file under app/ui/faq/
-- **Closing:** Z. **Sync line:** no. **Command:** zip check
+- **After lines:**
+  - [Closing Z]
+- **Command:** zip check
 
 ### ticket
 
 - **From:** zipcheck.py; send.py
 - **Headline:** release.json's ticket isn't open
 - **Facts:** none
-- **Next, the Project Manager:** reopen the ticket, or name the open one this release belongs to
+- **Next, the Project Manager:** reopen the ticket, or say on it which open ticket this release belongs to
 - **After lines:**
   - If it was reopened: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If another ticket was named: the builder puts it in release.json and in "ticket" in releases/handover/{stem}.json and pushes. It needs its own start, Planning, design and Build records on that ticket, and a Tier 4 record where one is required.
+  - If another ticket was named: the builder puts it in release.json and in "ticket" in releases/handover/{stem}.json, and pushes the new zip to PR #{pr}. That ticket needs its own start, Planning, design and Build records, and a Tier 4 record where one is required.
+- **Time, counted from:** the builder, from the Project Manager's ticket record
 - **Several:**
-  - If another ticket was named: the builder puts it in release.json and in "ticket" in releases/handover/{stem}.json. It needs its own start, Planning, design and Build records on that ticket, and a Tier 4 record where one is required.
-- **Closing:** own. **Sync line:** no. **Command:** none
+  - If another ticket was named: the builder puts it in release.json and in "ticket" in releases/handover/{stem}.json. That ticket needs its own start, Planning, design and Build records, and a Tier 4 record where one is required.
+- **Command:** none
 
 ### named-test
 
@@ -392,9 +441,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `Test: {test}`
 - **Next, the builder:** run each test listed (commands below) and correct what fails
 - **After lines:**
-  - If only the test changes: push it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If the zip changes: push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-- **Closing:** own. **Sync line:** no. **Command:** test
+  - If only the test changed: the builder pushes it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Command:** test
 
 ### missing-tests
 
@@ -403,13 +452,15 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `Test: {test}`
 - **Next, the builder:** add each test file listed to PR #{pr}'s branch, under tools/<area>-tests/
 - **After lines:**
-  - Then push. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If release.json has the wrong name: correct it there and push the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
-  - If the ticket's Done when has the wrong name: the Project Manager corrects it there. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - [Closing P]
+  - If release.json has the wrong name: the builder corrects it there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If the ticket's Done when has the wrong name: the builder says so on this ticket, and the Project Manager corrects it there. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+- **Time, counted from:** the Project Manager, from the builder's ticket record
+- **Time, counted from:** the builder, from the Project Manager's ticket record
 - **Several:**
-  - If release.json has the wrong name: correct it there.
-  - If the ticket's Done when has the wrong name: the Project Manager corrects it there.
-- **Closing:** own. **Sync line:** no. **Command:** none
+  - If release.json has the wrong name: the builder corrects it there.
+  - If the ticket's Done when has the wrong name: the builder says so on this ticket, and the Project Manager corrects it there.
+- **Command:** none
 
 ### chain-test/fails
 
@@ -417,7 +468,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the end-to-end chain test fails with this zip
 - **Facts:** `Test: {test}` / `New failing checks: {count}`
 - **Next, the builder:** run the test (commands below) and correct what fails in the zip
-- **Closing:** Z. **Sync line:** no. **Command:** test
+- **After lines:**
+  - [Closing Z]
+- **Command:** test
 
 ### chain-test/not-run
 
@@ -427,7 +480,8 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Next, the session manager:** find out why the workflow couldn't run it, and put that right
 - **After lines:**
   - Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
-- **Closing:** own. **Sync line:** no. **Command:** none
+- **Time, counted from:** the builder, from the session manager's ticket record
+- **Command:** none
 
 ### out-of-scope
 
@@ -435,7 +489,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the zip has a file outside this release's scope
 - **Facts:** `File: {path}`
 - **Next, the builder:** take each file listed out, or add it to "scope" in release.json if the ticket covers it
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### runtime-paths
 
@@ -443,7 +499,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the code reads a folder the live site doesn't keep
 - **Facts:** `File: {path}, line {line}`
 - **Next, the builder:** make the code read its data from a file or table that is on live, not from migrations, handoffs, tools or design
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### stale-base
 
@@ -451,7 +509,10 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** a file in the zip has changed on live since it was built
 - **Facts:** `File: {path}`
 - **Next, the builder:** rebuild each file listed on the newest live copy
-- **Closing:** Z. **Sync line:** yes. **Command:** none
+- **After lines:**
+  - [Sync line]
+  - [Closing Z]
+- **Command:** none
 
 ### removals
 
@@ -459,13 +520,15 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the release removes a file with no ruling behind it
 - **Facts:** `File: {path}`
 - **Next, the Tier 4 executive:** record a Prior Ruling Check on this ticket, naming the decision the removal carries out
-- **Then, the builder:** add that decision to release.json as "prior_ruling"
+- **[Then]:** Then, if a decision covers the removal, the builder: add that decision to release.json as "prior_ruling". **Its time counts from:** the Tier 4 executive's ticket record
 - **After lines:**
-  - Then push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-  - If no decision covers it: the builder leaves the file in place and pushes a zip without the removal.
+  - [Then]
+  - If no decision covers it: the Tier 4 executive says so on this ticket, and the builder leaves the file in place.
+  - [Closing Z]
 - **Several:**
-  - If no decision covers it: the builder leaves the file in place.
-- **Closing:** own. **Sync line:** no. **Command:** none
+  - [Then]
+  - If no decision covers it: the Tier 4 executive says so on this ticket, and the builder leaves the file in place.
+- **Command:** none
 
 ### failure-no-ticket
 
@@ -475,7 +538,10 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Next, the builder:** make the code open a ticket at each line listed, with {intake}
 - **After lines:**
   - The log line may stay.
-- **Closing:** Z. **Sync line:** no. **Command:** none
+  - [Closing Z]
+- **Several:**
+  - The log line may stay.
+- **Command:** none
 
 ### not-site-path
 
@@ -483,7 +549,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the zip has a file that isn't part of the site
 - **Facts:** `File: {path}`
 - **Next, the builder:** take each file listed out of the zip; tests and notes go on PR #{pr}'s branch
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### not-add-only
 
@@ -491,7 +559,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** a migration changes a table instead of adding to it
 - **Facts:** `File: {path}`
 - **Next, the builder:** write the change as a new column or table
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### data-reason
 
@@ -500,8 +570,11 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}`
 - **Next, the builder:** add the reason to release.json as "data_reason"
 - **After lines:**
+  - [Closing Z]
   - Changing live data always needs a Tier 4 record.
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **Several:**
+  - Changing live data always needs a Tier 4 record.
+- **Command:** none
 
 ### wrong-database
 
@@ -509,7 +582,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** a migration names a table that lives in another database
 - **Facts:** `File: {path}`
 - **Next, the builder:** take the table out of the migration and add the change in code, in that table's own database
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### map/item
 
@@ -518,9 +593,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `Map: {map}` / `Item: {item}`
 - **Next, the builder:** run the command below and correct each item listed, in the map or in the zip
 - **After lines:**
-  - If only the map changes: push it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If the zip changes: push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-- **Closing:** own. **Sync line:** no. **Command:** map
+  - If only the map changed: the builder pushes it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Command:** map
 
 ### map/no-file
 
@@ -529,11 +604,11 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `Map: {map}`
 - **Next, the builder:** add it to PR #{pr}'s branch as handoffs/{ticket}-map.json
 - **After lines:**
-  - Then push. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If release.json names another path: correct "map" there and push the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - [Closing P]
+  - If release.json names another path: the builder corrects "map" there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
 - **Several:**
-  - If release.json names another path: correct "map" there.
-- **Closing:** own. **Sync line:** no. **Command:** none
+  - If release.json names another path: the builder corrects "map" there.
+- **Command:** none
 
 ### rules
 
@@ -542,9 +617,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `Map: {map}` / `Rule {item}: {title}`
 - **Next, the builder:** run the command below and correct what it names, in the map or in the zip
 - **After lines:**
-  - If only the map changes: push it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If the zip changes: push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-- **Closing:** own. **Sync line:** no. **Command:** rules
+  - If only the map changed: the builder pushes it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Command:** rules
 
 ### base-not-provable
 
@@ -553,20 +628,24 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** none
 - **Next, the builder:** check whether any file in the zip has changed on live since its own Sync (command below)
 - **After lines:**
-  - If none has changed: end "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the newest Sync's time, and push. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If one has changed: rebuild it on the newest live copy and push the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If none has changed: the builder ends "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the newest Sync, and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If one has changed: the builder rebuilds it on the newest live copy.
+  - [Sync line]
+  - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
 - **Several:**
-  - If none has changed: end "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the newest Sync's time.
-  - If one has changed: rebuild it on the newest live copy.
-- **Closing:** own. **Sync line:** yes. **Command:** compare
+  - If none has changed: the builder ends "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the newest Sync.
+  - If one has changed: the builder rebuilds it on the newest live copy.
+- **Command:** compare
 
 ### no-sync-time
 
 - **From:** package_gate.py
 - **Headline:** the handover doesn't say which Sync the zip was built on
 - **Facts:** none
-- **Next, the builder:** end "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC"
-- **Closing:** P. **Sync line:** no. **Command:** none
+- **Next, the builder:** end "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync the zip was built on
+- **After lines:**
+  - [Closing P]
+- **Command:** none
 
 ### no-scope
 
@@ -574,7 +653,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** release.json doesn't say which files the release may change
 - **Facts:** none
 - **Next, the builder:** add "scope" to release.json: the files or folders the ticket covers
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### no-tests
 
@@ -582,7 +663,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** release.json names no test
 - **Facts:** none
 - **Next, the builder:** add "tests" to release.json, or "no_tests_reason" saying why there can be none
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### no-map
 
@@ -590,7 +673,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the release changes a page and names no integration map
 - **Facts:** none
 - **Next, the builder:** add handoffs/{ticket}-map.json to PR #{pr}'s branch and name it as "map" in release.json
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### done-when
 
@@ -598,7 +683,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** release.json has no Done-when check that can run before live
 - **Facts:** none
 - **Next, the builder:** write "done_when" in release.json as a page and the words it shows, or a test; or say in "done_when_live" why only live can show it
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### missing-evidence
 
@@ -606,7 +693,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** release.json has no evidence
 - **Facts:** none
 - **Next, the builder:** add "evidence" to release.json: what was run or read, and what it showed
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### switch
 
@@ -614,7 +703,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** release.json names a switch that doesn't exist
 - **Facts:** none
 - **Next, the builder:** set "switch" in release.json to a switch on live or in the zip, or leave it empty
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### name-used
 
@@ -622,7 +713,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the zip's name can't be used
 - **Facts:** none
 - **Next, the builder:** give the zip and its json a new name that was never sent before (letters, digits, ".", "_" and "-")
-- **Closing:** P. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing P]
+- **Command:** none
 
 ### too-many-files
 
@@ -630,7 +723,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** the zip has more than 400 files
 - **Facts:** none
 - **Next, the builder:** split it into releases that each fit, and name the ones still to come in "more" in release.json
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### release-json
 
@@ -638,7 +733,9 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** release.json is missing or can't be read
 - **Facts:** none
 - **Next, the builder:** put a valid release.json at the top of the zip; "more", if used, is a sentence naming what comes next
-- **Closing:** Z. **Sync line:** no. **Command:** none
+- **After lines:**
+  - [Closing Z]
+- **Command:** none
 
 ### delivery-log
 
@@ -651,54 +748,61 @@ Codes marked "none" hold nothing back, so they carry no command.
   - If it happens twice: the builder tells the session manager, who looks after the release tools.
 - **Several:**
   - If it happens twice: the builder tells the session manager, who looks after the release tools.
-- **Closing:** own. **Sync line:** no. **Command:** none
+- **Command:** none
 
 ### team-ticket
 
 - **From:** send.py fence_check
 - **Headline:** this release isn't matched to an agent's brief that may be built
 - **Facts:** none
-- **Next, the Project Manager:** check that the ticket's brief is on the build list and isn't held for the Founder
+- **Next, the Project Manager:** check that the ticket's brief is on the build list and isn't held for the Founder, and say so on this ticket
 - **After lines:**
-  - If release.json already names it in "team_ticket": the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - Once the brief may be built: if release.json already names the ticket in "team_ticket", the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
   - If release.json has no "team_ticket": the builder adds the ticket's number there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.
+- **Time, counted from:** the builder, from the Project Manager's ticket record
 - **Several:**
   - If release.json has no "team_ticket": the builder adds the ticket's number there.
-- **Closing:** own. **Sync line:** no. **Command:** none
+- **Command:** none
 
-### unclassified/opened
+### unclassified/new-ticket
 
 - **From:** any exit with no code
 - **Headline:** the check stopped it but gave no reason we can show (reason not classified)
 - **Facts:** none
 - **Next, the builder:** run the command below and correct each BLOCK it prints
 - **After lines:**
-  - If it prints a BLOCK and the zip changes: push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below. Once that is done, the builder merges main into PR #{pr}'s branch and pushes.
+  - If it prints a BLOCK and the zip changes: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If it prints a BLOCK and the zip doesn't change: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below. Once that ticket is done, the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
   - A ticket was opened to fix the release tool: "{ticket_title}". Its number shows in the Work queue shortly.
+- **Time, counted from:** the Project Manager, from the builder's ticket record
+- **Time, counted from:** the builder, from the record that closes that ticket
 - **Several:**
-  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below. Once that is done, the builder merges main into PR #{pr}'s branch and pushes.
+  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below.
   - A ticket was opened to fix the release tool: "{ticket_title}". Its number shows in the Work queue shortly.
-- **Closing:** own. **Sync line:** no. **Command:** zip check
+- **Command:** zip check
 
-### unclassified/open
+### unclassified/open-ticket
 
 - **From:** any exit with no code; the ticket is there already
 - **Headline:** the check stopped it but gave no reason we can show (reason not classified)
 - **Facts:** none
 - **Next, the builder:** run the command below and correct each BLOCK it prints
 - **After lines:**
-  - If it prints a BLOCK and the zip changes: push the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
-  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below. Once that is done, the builder merges main into PR #{pr}'s branch and pushes.
+  - If it prints a BLOCK and the zip changes: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
+  - If it prints a BLOCK and the zip doesn't change: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below. Once that ticket is done, the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
   - A ticket to fix the release tool is already open: #{ticket_no} "{ticket_title}".
+- **Time, counted from:** the Project Manager, from the builder's ticket record
+- **Time, counted from:** the builder, from the record that closes that ticket
 - **Several:**
-  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below. Once that is done, the builder merges main into PR #{pr}'s branch and pushes.
+  - If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below.
   - A ticket to fix the release tool is already open: #{ticket_no} "{ticket_title}".
-- **Closing:** own. **Sync line:** no. **Command:** zip check
+- **Command:** zip check
 
 Notes on the codes:
 
-- **in-flight:** a holder with a pending delivery record is `sent`; a claim is `claim`. A sent release always goes first, so when both hold one file both reasons show.
+- **in-flight:** a holder with a pending delivery record is `sent`; a claim is `claim`. A sent release always goes first, so when both hold one file both reasons show. With several sent holders: `wait for the last of their Syncs`, and `If all are withdrawn instead`.
 - **in-flight/released:** used only when main's history shows it. If the holder went live instead, the same Next is right: the file will have changed.
 - **claimed on a shared file with no holder** is gone: `send.py` always names the parts it claims, so a handover can't reach it.
 - **failure-no-ticket:** `{intake}` is `SupportIntake::receive('system', …)` until `SupportIntake::failure()` is on live, then that. `rules_check.py` already tells which.
@@ -729,45 +833,42 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 9. **package_gate.problems is not named to the reader.** It is a function, not a command, and those codes hold nothing back.
 10. **Codes have forms:** in-flight has four; drop, chain-test, map and unclassified have two each. A sent holder, a chain test that couldn't run and a resend are new.
 11. **name-used covers three refusals:** sent before, already in the inbox, and characters the site refuses. The last has no code in the plan. `--door-only` outside the workflow has none either; a handover can't reach it.
-12. **Every Next has a time**, by the rulings above.
+12. **Every Next has a time**, by the rulings above, and so has a step that waits.
 
 ## Suggestions only: they need a page change, out of scope here
 
 - The records in "Sessions on it" don't break long words. The Thread below them does (`overflow-wrap:anywhere`).
 - PR numbers, ticket numbers and the run could be links. The first line could be bold, and a command could be in a code box with a copy button.
-- "Late" belongs on the ticket's card or the queue row, worked out from the due time when the page opens.
 - The page's header is in MST and the record in UTC. One zone would read better (R27).
 
-## The must-changes, and where each went
+## The must-changes from r2, and where each went
 
-| Asked (review, number) | Taken? | Where |
+| Asked (move, number) | Taken? | Where |
 |---|---|---|
-| Simplicity 1, Editorial 6, Staff Views 2, UI/UX 2: line 2 names the owners | Yes | Several reasons; 07, 08, 10, 20 |
-| Simplicity 2, Editorial 5, Staff Views 1, Editor 1: the time phrase | Yes, by the rulings: its own line with real figures. Staff Views' figures now serve the Project Manager and session manager only | The time line; every state |
-| Simplicity 3, Staff Views 2: reasons that don't fit | Yes, a numbered line each | 10 |
-| Simplicity 4: a command to compare the file | Yes | in-flight/released; 04 |
-| Editorial 1: one word per idea | Yes | in-flight, claimed |
-| Editorial 2: one pair of consequence words | Yes | Closing words |
-| Editorial 3: one name for the handover file | Yes. The resend line gives the .json by name only, beside its .zip's full path | Every code |
-| Editorial 4, Editor 2, UI/UX 1, Release & QA 1: "push any commit" | Yes, in Release & QA's words | Every push with the same zip |
-| Staff Views 4: change "note" and push | No. Four reviews chose merging main, and "note" holds the Sync time the check reads. The 6-hour retry stays out of the record: the same zip would meet the same reason, so it is no step | - |
-| Editorial 7: Site check R13 | Yes | new-failure; 08, 09, 17, run log |
-| Editorial 8, Editor 4, 5 and 6: words that don't fit their state | Yes. "correct each BLOCK it prints" over Editor's "what it says is wrong", as settled | 13, 17, 18, 19; drop |
-| Staff Views 3: who asks the other session | Yes, also with several reasons | in-flight, claimed |
-| Staff Views 5: unclassified says what happened, and the ticket lines | Yes, with Editor's headline | 18, 19 |
-| Editor 3: the new Sync time after a rebuild | Yes; said once with several reasons | Sync line |
-| Editor 7, Release & QA 7: failure-no-ticket | Yes | failure-no-ticket |
-| UI/UX 3: two holders, two reasons, more than four places | Yes | 06, 07, 09 |
-| UI/UX 4: closing words in the template | Yes | The record, one reason |
-| UI/UX 5: the run-log link | Yes | 21 |
-| UI/UX 6: measure the finished line, a limit that lets real paths show | Yes: 60. A longer-than-45 run is shown and may scroll, never hidden | How the page shows a record; 20 |
-| Release & QA 2: holder already sent | Yes, as its own form owned by the builder | in-flight/sent; 03 |
-| Release & QA 3: another ticket needs its own records | Yes | ticket |
-| Release & QA 4: the map's file name | Yes | map/no-file |
-| Release & QA 5: tools/<area>-tests/, and the Done when | Yes | missing-tests; 15 |
-| Release & QA 6: the chain test couldn't run | Yes | chain-test/not-run; 12 |
-| Release & QA 8: drop claimed's second form, quote the claim | Yes | claimed, unclaimed; 08 |
-| Release & QA 9: split team-ticket | Yes | team-ticket |
-| Release & QA 10: a resend | Yes | Resend line; 16 |
-| Brief: a name for each form; examples marked | Yes | Every code; every state's note |
-| Move 21482: the Project Manager's and session manager's due time | Yes | 01, 08, 12; the proposed fallback in 02 |
+| 21494.1, 21495.1, 21496.1, 21497.1, 21498a: the Sync line has a condition and comes before the push | Yes, one line everywhere, with the builder named | Every code that rebuilds; 01, 03 to 08, 10, 13, 14, 16 |
+| 21494.2, 21495.3, 21497.4: who acts when no holder is found | Yes, above the Project Manager's step | 05 |
+| 21494.3, 21495.5, 21497.2: the four windows | Yes, now the only form for the Project Manager and session manager (21500) | 01, 05 to 08, 10, 12, 18, 19 |
+| 21494.4: claimed says "which release goes first" | Yes | claimed. Not drawn whole: in 10 it is now one of the listed reasons |
+| 21494.5: words for the reasons that don't fit | Yes, above the list, for one owner and for several | Several reasons; 10 |
+| 21495.2: "Next" for each owner in line 2 | Yes | 07, 08, 10 |
+| 21495.4, 21498b, 21503.2: the resend steps | Yes: Release & QA's steps, above the closing words, in the order they are done | 16 |
+| 21496.2, 21497.3: in-flight/sent counts from the Sync | Yes, the byte-checked one (21502) | 03 |
+| 21496.3, 21503.5: a BLOCK with no new zip | Yes | 18, 19 |
+| 21503.1: the test database line | Yes | named-test, chain-test/fails; 11 |
+| 21503.3: the holder is withdrawn | Yes, one reason and several | 03 |
+| 21503.4: both service-lists commands, and quotes round flag values | Yes | service-lists; The command lines |
+| 21500, 21502: a second owner's window, and what it counts from | Yes, in every code where someone waits, not only the three named | removals (new state 02), 03, 05; also in-flight/claim, claimed, ticket, team-ticket, chain-test/not-run, missing-tests, drop, unclassified |
+| Brief: state 20 uses reasons that can appear together | Yes: a removal and an unclaimed part. The long test path is now in 11, under tools/support-tests/ | 11, 20 |
+
+Found while reading each record as its reader, and corrected in every code: steps with nobody named ("push", "correct it there"); a new zip pushed before its "note" was set; "Then" steps with no condition;
+the Tier 4 executive asked for a check with nobody telling them; removals with no order for the case where no decision covers it.
+
+The reviewers' exact words changed in one way: "merge main ..." reads "the builder merges main ..." wherever it is not itself the Next.
+
+Suggestions taken: `(session)` in lists, the two unclassified names, "look for the zip's files in the list", "Due from ..." (for later), the blank line in 05, where a resend's last pair is.
+Not taken:
+
+- Drop the full-text command from 01 and 06: the CTO's M4 asked for it.
+- One priority's time for the builder: main can't vouch for the priority yet (21478, 21500).
+- "The ticket's priority couldn't be read" and semicolons: the four windows are now the normal form, and Due stands in its own sentence.
+- A blank line between a reason's facts and its "If ..." lines, and "(command below)" after "The full text has the details": state 10 has no room to spare.
