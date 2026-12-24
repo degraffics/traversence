@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "new": {
-    "gauge": "area:queue",
-    "what": "Support queue: the session door and the system door (sessions and the site's own alarms open support tickets through SupportIntake::receive; sessions' records land on the ticket)",
-    "why": "Jason, 2026-12-24: 'I should see a ticket in the support queue and see everything that has been done even though you are bypassing the agents and working as sessions.' Sessions have no door into the support queue (queue.py new makes only a Work ticket; support_move.py acts only on an existing ticket); app/data/support-intake-map.json has only work_queue, so every receive('system', ...) is skipped;",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "asked_by": "Jason",
-    "done_when": "tools/support-step5-tests/session_door.php and tools/support-step5-tests/test_support_move_session.py pass on staging; on live a support_move.py new move opens a support ticket whose thread shows the session's records, and a new Work ticket opens its support ticket",
-    "type": "issue",
-    "words": "Build through the one door (SupportIntake::receive): (a) session and system sources in the conformance map, needs mapping where no rule decides; (b) support_move.py new -> SupportRun::fromGit -> receive('session'), and queue.py new opens or links its support ticket; (c) a session's records (start, decision, action with links, end with cost) on the ticket's thread, the TaskCall shape; (d) tests. Then open the playbook fix's support ticket (Work #2373) and record what was done.",
-    "refs": []
-   },
-   "n": 20739,
-   "at": "2026-12-24T14:21:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -6681,7 +6663,20 @@
    },
    "n": 21318,
    "at": "2026-12-24T20:20:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "end",
+    "body": "Hand-off: handoffs/2383-build.md (What the system learned, End) in main via PR https://github.com/degraffics/traversence/pull/2884 (67f135e). #2383 complete: Done-when 1-3 in main (PR #2874, 8cfebac), Done-when 4 shown live by #2380 (release #847, f73fb9f; no_person.py holds), release_send_only on (PR #2883, 0bce73c). Claims returned (none held). Follow-ups: moves 21226, 21227, 21228, 21237, 21318 (rules check's standing quote refusals).",
+    "role": "builder",
+    "context_k": 486,
+    "cost_usd": 47.74
+   },
+   "n": 21319,
+   "at": "2026-12-24T20:21:29Z"
   }
  ],
- "last_n": 21318
+ "last_n": 21319
 }
