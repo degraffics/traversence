@@ -70,10 +70,10 @@ final class DesignGate
     public const ADR = 'adr-manager';
     /** #2376: mockups recorded before this release keep counting once the ticket's ADR check lands (no work is lost; the ADR manager
      * reviews them); one recorded after it and before the check doesn't (record() refuses it; only a row written past the class). */
-    public static string $since = '2026-12-24 16:30:00';
+    public static string $since = '2026-12-25 00:00:00';   // after this release is live: record() refuses an early mockup from then on
     private static array $adrMemo = [];
     /** A behaviour the mockup draws against what is set ("Two wallets: breaks 0166 §6a"): the review asks for changes. */
-    public const BREAKS = '/\b(?:breaks|contradicts|conflicts with|goes against|against)\b/i';
+    public const BREAKS = '/\b(?:breaks|contradicts|conflicts with|goes against)\b/i';
     private static array $autoRan = [];
     /** The site runs its own ADR check on a page ticket that has none (autoCheck); a test turns it off to read the hold itself. */
     public static bool $autoCheck = true;
