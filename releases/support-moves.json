@@ -3659,6 +3659,40 @@
    "evidence": "item 1 Unread; item 2 Unread; item 3 Unread",
    "session": "support-live-read (workflow run 51681531566)",
    "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 317,
+   "task": 262,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PM: ticket 2's hold on #2387 ends. Work #2387 is live (Sync 22:51 UTC, 5fead11, byte-checked) and its repo tools PR #2889 is merged, so the full 9-item Done-when (support move 243) is re-saved whole. Task 262 (an agent asked to email) is withdrawn, the ticket resumes to Resolving and goes to Verifying for a Verify of all 9 items.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "1. /admin/config/directupload?ticket=<qualifying> \u00b7 Founder \u00b7 1280, 390 \u00b7 #du-ticket shows the ticket number as text (no input) (tools/support-step3-tests/page.php: the ticket number is text with a link to the ticket, never an input) and #du-pre lists 5 items, each ok or a named missing (tools/support-step3-tests/page.php: #du-pre lists 5 items, each ok or a named missing) \u00b7 tests page.php, page.mjs.\n2. Same, ticket at Planning or with no Done-when \u00b7 #du-pre names the missing item with its way forward; both send buttons disabled with that title (tools/support-step3-tests/page.php: #du-pre names the missing item with its way forward; both send buttons disabled with that title).\n3. Same, a file held by another ticket \u00b7 #du-claims row shows tag bad, the holder's ticket and who (tools/support-step3-tests/page.mjs: #du-claims row shows tag bad, the holder's ticket and who); both buttons disabled (tools/support-step3-tests/page.php: both buttons disabled, with the held file as their title, and Upload manually is never woken); no claim written (tools/support-step3-tests/page.php: no claim is written).\n4. Same, all files held by this ticket \u00b7 package button enabled (tools/support-step3-tests/page.mjs: reason and sentence wake both); one click after TvAsk.gate applies (tools/support-step3-tests/page.mjs: the package asks once, then posts act package); a deliveries/direct-*.json delivery exists (tools/support-step3-tests/gate.php: a delivery is logged with each file's hash); ticket record written (tools/support-step3-tests/gate.php: it is said on the named ticket, with its reason and its Undo); linked ticket opened with the reason (tools/support-step3-tests/gate.php: linked ticket opened with the reason).\n5. Manual: one loose file and one zip each apply (tools/support-step3-tests/gate.php: the files are on the live site; tools/support-step3-tests/gate.php: a loose file is wrapped as a zip at its site path); a zip with a migration (tools/support-step3-tests/gate.php: a migration is refused, nothing written), bootstrap-super-admin.php (tools/support-step3-tests/gate.php: the never list is refused, nothing written) or a path outside the three roots (tools/support-step3-tests/gate.php: a path outside app, website and trvgo is refused) is refused \u00b7 gate.php.\n6. /admin/config/directupload with no ticket \u00b7 Founder \u00b7 lists qualifying tickets with Open links (tools/support-step3-tests/page.php: it lists the tickets that qualify, each linking in with its number).\n7. Non-Founder (Test Executive) \u00b7 1280, 390 \u00b7 every control disabled (tools/support-step3-tests/page.mjs: other staff: every button is disabled with the reason as its title), title 'Only Jason (the Founder), signed in on the Founder's own staff login' (tools/support-step3-tests/page.php: title 'Only Jason (the Founder), signed in on the Founder's own staff login'); scrollWidth <= 390; .ak-card margins 3px (tools/support-step3-tests/page.mjs: every card carries tv-bleed).\n8. Every [data-tv-status] text begins 'Next:' and never contains 'Success' (tools/support-step3-tests/page.php: every status line is a next step, never); no alert(, confirm(, prompt( in the source (tools/support-step3-tests/page.php: nothing uses a browser dialog).\n9. Live: no upload made by the verifier (tools/support-step3-tests/no_live_upload.py: no direct upload delivery is logged); Test Executive read after Live (tools/support-step3-tests/no_live_upload.py: release 788 record is live).",
+     "cite": "The full 9-item Done-when of support move 243, re-saved whole now that Work #2387 is live (release, Sync 22:51 UTC 5fead11) and its tools PR #2889 is merged; it was cut to 5 items by the old 2,000-character limit."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 262,
+     "reason": "An agent cannot send the site email; since #849 (Work #2393) the Reply step drafts and records the Founder's reply on the thread by code at the next all-Go Verify."
+    },
+    {
+     "type": "move",
+     "event": "action_done",
+     "reason": "Work #2387 is live and the full Done-when is re-saved: the named action is done.",
+     "cite": "Work #2387; PR #2889; queue moves 21457"
+    },
+    {
+     "type": "move",
+     "event": "all_tasks_done",
+     "reason": "Every resolution task is done or withdrawn; Verify reads the full 9-item Done-when.",
+     "cite": "decisions/0184 \u00a73"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
