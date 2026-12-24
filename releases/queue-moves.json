@@ -4970,6 +4970,22 @@
    },
    "n": 21365,
    "at": "2026-12-24T21:50:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The support ticket page's thread lets a long unbroken run URL overflow its row at 390 (the row clips; R17)",
+    "why": "Found by #2393's design gate (ui-ux-reviewer 21361, cognitive-load 21359, release-qa-lead 21364): on /admin/dashboard/support/<id> at 390, an 'Applied (code, support-live-read \u2026)' thread line with a GitHub run URL is 511px wide and is cut at the card's right edge; reply_shots.mjs's no-sideways-scroll check passes because the card clips it. The Agent column also wraps to four lines at 1280. Existin",
+    "source": "queue moves 21359, 21361, 21364; design/2393/reply-founder-390.png",
+    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "level": "routine",
+    "asked_by": "#2393 builder (design gate finding)",
+    "done_when": "1. A thread line with a long unbroken URL wraps inside its row at 390 (overflow-wrap), with no clipped text and no sideways scroll; a test checks each row's scrollWidth <= clientWidth at 390."
+   },
+   "n": 21366,
+   "at": "2026-12-24T21:51:25Z"
   }
  ],
  "last_n": 21365
