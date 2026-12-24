@@ -5862,6 +5862,22 @@
    },
    "n": 21173,
    "at": "2026-12-24T18:21:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Build simulations: each release runs its anticipated scenarios and a replay of real recent ticket histories against the built code, and every opened task, alarm or state must end closed",
+    "why": "Jason, 2026-12-24: 'during build we can overlook functionality and impacts. Can we have simulations run what the build would function like under various anticipated scenarios?' Today's misses were all lifecycle gaps found late: #2377's stop task never closed (21167), #2379's queue list widened (21137), #2380's waking read only the first 30 (21091).",
+    "source": "#2377 move 21167; #2379 incident 21137; #2380 move 21091; tools/*-tests; handoffs/*-map.json; CLAUDE.md R7, R29",
+    "goal": "Build checked by code before release (decisions/0184 \u00a73 Build, CLAUDE.md R7)",
+    "goal_words": "Build checked by code before release (decisions/0184 \u00a73 Build, CLAUDE.md R7)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "1. Each release's integration map lists its states and exits; a scenario runner walks them on a test database (happy path, failure, stop and restart, retry, timeout, paused queue, missing table, two at once) and reports each outcome.\n2. Replay: the last 7 days of real support and Work ticket events (from releases/support-moves.json and queue-moves.json) are run through the built code on a copy, and the outcome is compared with what live did; any ticket that ends differently is named.\n3. An invariant check after every scenario and replay: every task, alarm and claim opened is closed, and no ticket is left in a state with no next step.\n4. send.py's door refuses a release whose simulations or invariants fail. No real money, mail or outside call in any simulation (R29, mock mode)."
+   },
+   "n": 21174,
+   "at": "2026-12-24T18:23:28Z"
   }
  ],
  "last_n": 21064
