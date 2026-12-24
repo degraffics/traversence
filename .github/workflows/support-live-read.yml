@@ -102,7 +102,7 @@ jobs:
         with:
           node-version: '20'
       - name: Playwright and Chromium (for the .mjs tests an item names)
-        run: bash tools/page-audit/pw-install.sh || echo "::warning::no Chromium: an item's .mjs test is said as not run (Unread), never a pass"
+        run: 'bash tools/page-audit/pw-install.sh || echo "::warning::no Chromium: an item''s .mjs test is said as not run (Unread), never a pass"'
       - name: The test database lets the tests create theirs
         run: docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
       - name: Verify the ticket's Done-when, item by item; the result goes back to the ticket (support_verify.py ticket)
