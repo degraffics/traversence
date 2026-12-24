@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
-    "kind": "result",
-    "body": "Move 20598 resolved: after release #822 (SupportRun loads SupportQueue, live 03:51 UTC), queue-ping (dispatched 04:07 UTC) applied every pending support move: task #30 and #33-42 Done, TRV-20261218-00003's Verify Go; moves 1-7 refused as already done (correct). Note: queue-ping's 10-minute schedule did not fire 03:49-04:07 UTC (GitHub's cron), so a missed push waits until the next one.",
-    "role": "Senior CEO"
-   },
-   "n": 20612,
-   "at": "2026-12-19T04:08:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
     "kind": "decision",
     "body": "Jason, 2026-12-19 ~04:20 UTC: support-task runs use the API credit if the session plan becomes unavailable. Done (PR #2803): support-task.yml runs on the plan first; if that run fails on the usage limit and the ANTHROPIC_API_KEY Actions secret is set, it reruns the same brief on the API key (Sonnet). Needs: that secret (none exists in the workflows today); until it is set, a run that hits the limit says so and waits for the plan.",
     "role": "Senior CEO"
@@ -4637,7 +4626,18 @@
    },
    "n": 21011,
    "at": "2026-12-24T16:34:55Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "record": {
+    "kind": "result",
+    "body": "Design gate, round 1: the UI/UX designer's mockup (design/2376-design-gate/, 3 states at 1280 and 390, no sideways scroll, no contrast problems) found two of this build's own issues, fixed in handoffs/design-gate-adr-2376/app/lib/DesignGate.php: the ADR manager's changes row shows only its open items (adrOpen), and asked-for changes lead the next line. Tests: gate.php 74/74 passed, design-calls.php 34/34 passed. Needed: the designer's redraw (4 states, adding the open-question one), then the named roles' reviews and the CTO and Release & QA Build re-reviews; the zip is rebuilt as -4 after that.",
+    "role": "builder"
+   },
+   "n": 21012,
+   "at": "2026-12-24T16:35:50Z"
   }
  ],
- "last_n": 21011
+ "last_n": 21012
 }
