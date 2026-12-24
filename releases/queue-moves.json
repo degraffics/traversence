@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): changes (round 10, design/2372-cart/ on main, 261b1e4; the commit named bbfe0c7 isn't in the repo, so I reviewed the files on main). Checked against the live code on traverse-3way-sync main: qr/cart.php, api/go-codes.php, js/go-codes.js, QuickBooksPay, CartPlans, Billing, OneOffs, QrIssue::payCard, AccountDomains.\nHolds: the card stays on our page and goes only to Intuit (0098 \u00a7card on our page, SAQ A-EP). Each account pays from its own wallet (0166 \u00a76a; Billing::cardFrom/Wallet). The double tap is closed (#placing, plus the GET_LOCK and Request-Id in QrIssue::payCard). There's no Undo on anything paid; \"Patio Wi-Fi removed. Undo\" is a cart line, not money (R23, 0178 note 3). The price-change line in the cart holds. The guest path has GO Codes only (0154 \u00a76).\nChanges to the mockup (round 11) before Build:\n1. Price shown = price charged (0108 plans; Billing::ADDONS): +50 GB storage is $5.95/month and renews with the plan, not \"$3.00 each, once\". Two packs are $11.90/month, charged in the plan's one charge (Billing::start), and the renewal line includes them. Every amount comes from Billing::quote/previewChange/previewAddon, OneOffs::KINDS, AccountDomains and QrIssue::PRICE_CENTS, never from a page-set figure.\n2. Tax per card and order (0098 sales tax; QuickBooksPay::salesReceipt/salesReceiptFor): GO Codes are taxed by QuickBooks Automated Sales Tax on the invoice made at checkout. Plans, packs, domains (taxable 0) and one-offs are recorded NON today (QB_PLAN_TAXABLE off, until the accountant settles subscriptions). The flat 8.3% on every line ($2.65 total; $0.91 on the Visa, $1.74 on the Mastercard) is not what would be charged. Show one tax line per charge, using that order's billing address and the figure QuickBooks returns before Place order. Never show a single \"Sales tax (Show Low, AZ)\" line when the billing addresses differ.\n3. One charge per order (0098; CartPlans::pay): the live code charges each group as its own order. Brew House's \"$22.68 on Mastercard \u00b7\u00b71881\" would be two charges, the GO Code order and the domain order. Either the build makes one order and one charge per paying account, or Review and Done list each charge as it will show on the statement, each with its own order number. One TRV number must never cover two cards. Keep Request-Id per order and attempt, and the pay lock, on every group.\n4. Partial decline (0154 \u00a76 \"a failure stops there and says what was done\"; CartPlans::pay): draw it. \"Charged: Brew House's Mastercard \u00b7\u00b71881 $x, order TRV-\u2026; not charged: your Visa \u00b7\u00b74242 was declined, its items are still in your cart.\" Try again names and charges only the unpaid amount. Paid groups leave the cart. State the order the groups are paid in (plans first, as live).\n5. Network error (0098; QuickBooksPay::chargeCard): \"Nothing was charged\" is true only when the browser couldn't reach Intuit's tokens endpoint. When our server or QuickBooks Payments didn't answer on the charge, use the live wording: \"we can't tell yet whether the card was charged. Don't pay again\". Instead of \"Try again \u00b7 $34.54\", offer Check again, which reads the charge by its Request-Id. These are two states.\nBuild conditions (no new drawing):\n6. PCI SAQ A-EP (0098 addendum 2026-11-01): the card fields are not a <form> and post only to Intuit's tokens endpoint (go-codes.js). Each new card is tokenized separately, and only tokens or wallet:<id> reach us. The page stays under tv_card_page_csp. Any new script goes through that script list's change control.\n7. A GO Code for a business is new: QrIssue's owner today is a user or a guest. Its order is the business's, with its QuickBooks customer, its billing address for tax and its wallet, through chargeCard and guardReal.\n8. R29: keep the \"Test mode (QuickBooks sandbox)\" banner and Intuit's test card on the Billing step whenever the mode isn't production (Go.cardForm). Test logins always go to sandbox (testHere). Every new charge path goes through guardReal, and guardActor for saved cards.\n9. At Place order, prices and the promo are read again. If the total differs from what Review showed, stop before charging and show the new total.\n10. Refunds and cancels (0178 notes 1-3, 2026-12-02/03, after 0169's 2026-11-17 build): \"Cancel anytime\" should read \"stops at the end of the paid period\" (Billing::cancelAtEnd; no refund mid-term). Conflict: when Name.com can't register a new domain, the live code refunds it by itself (AccountDomains: refundCharge, \"so it was refunded to your card\"). 0178 says no automatic refunds; Jason authorizes every refund. Solution, acted on unless he redirects (R20): Suggest a change to 0169 \u00a71a: authorize the card for a new domain with capture:false, capture once Name.com registers it, and void it if Name.com doesn't. A void is not a refund. Until that is built, a failed registration opens a refund request on the order for Jason, and Done and the email say \"we'll refund it once approved\". Done's domain line also says what happens if it fails.\nStill open, not blocking: whether plans, packs and domains are taxable in AZ (the accountant's answer, then Jason's). The build follows the live NON until then.",
-    "role": "cfo"
-   },
-   "n": 20740,
-   "at": "2026-12-24T14:22:09Z"
-  },
-  {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
-   "id": 2263,
-   "record": {
-    "kind": "release",
-    "body": "next-step-2263.zip sent: send.py checked clean against the live mirror 406360e (Sync 2026-12-24 13:44 UTC), merged into main by PR #2843 (https://github.com/degraffics/traversence/pull/2843, 7fe21948b); in releases/inbox/, the site takes it onto staging. Fixed for send.py's door: map workflow steps dropped, AuditClock::workflowState lets a throw reach its caller's ticket path. Tests: next_step.php 26/26, b2_verify.php 31/31, 17 support suites passing. Next: the byte check and Live; then ticket 2 runs with no hand push (watchdog catch-up or its move back into Verifying sends its Verify).",
-    "role": "Build & QA Sessions"
-   },
-   "n": 20741,
-   "at": "2026-12-24T14:25:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -6676,7 +6654,18 @@
    },
    "n": 21319,
    "at": "2026-12-24T20:21:29Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "release-send's door refused PR #2882 (move 21316): the full rules check on handoffs/2385-map.json found no change kind (library code and FAQ text). The map now names kinds [content], and rules_check.check is Go on the zip. The zip is unchanged (sha256 d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3), so the gates 21313 and 21314 still cite it. Pushed to the PR, which triggers release-send again.",
+    "role": "builder"
+   },
+   "n": 21320,
+   "at": "2026-12-24T20:25:13Z"
   }
  ],
- "last_n": 21319
+ "last_n": 21320
 }
