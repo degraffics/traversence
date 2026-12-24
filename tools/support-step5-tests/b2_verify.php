@@ -109,6 +109,18 @@ $res = $back($id, $call1, [['n' => 1, 'item' => 'x', 'verdict' => 'Go', 'evidenc
 $ok('result: the same call\'s results can\'t be applied twice (an alert says so)', strpos($res[0] ?? '', 'refused: verify ' . $call1 . '\'s results are already applied') !== false, $res);
 $res = $back($id, 'sv-' . $id . '-000000000000', [['n' => 1, 'item' => 'x', 'verdict' => 'Go', 'evidence' => 'y']]);
 $ok('result: a call that was never sent for this ticket is refused', strpos($res[0] ?? '', 'was sent for this ticket') !== false, $res);
+// Jason, 2026-12-24 (#2263 move 20666; move 239 was refused "no verify sv-proof-2263-b4 was sent"): a hand-run verify, dispatched by a session, is recorded
+$hand = function (int $id, string $call, string $runId, string $sess, string $by) use ($pdo, $R, &$moveN) { $moveN++;
+    return $R::fromGit($pdo, json_encode(['moves' => [['n' => $moveN, 'event' => 'verify_ticket', 'ticket' => $id, 'task' => 0, 'call' => $call, 'run' => 'https://github.com/degraffics/traversence/actions/runs/' . $runId, 'items' => [['n' => 1, 'item' => 'The page shows "Verify now"', 'verdict' => 'Unread', 'evidence' => 'not read (the Founder\'s login)']], 'evidence' => 'item 1 Unread', 'session' => $sess] + ($by !== '' ? ['by' => $by] : [])]])); };
+$idH = $withDw("The page shows \"Verify now\"", 'Resolving');
+$res = $hand($idH, 'sv-proof-hand-1', '55', 'support-live-read (workflow run 55)', 'session_x (as Project Manager)');
+$ok('hand-run: a session\'s own support-verify dispatch is applied, its sender and run said first, then its items, and the status follows the code', strpos($res[0] ?? '', 'applied: Verify by code (call sv-proof-hand-1)') !== false && $line($idH, 'Verify sent by hand (call sv-proof-hand-1): dispatched by session_x (as Project Manager), run https://github.com/degraffics/traversence/actions/runs/55; read by code%') === 1 && $line($idH, 'Verify item 1 of 1 (call sv-proof-hand-1): Unread%') === 1 && (string) $tk($idH)['status'] === 'Resolving', [$res, $S::thread($pdo, $idH)]);
+$res = $hand($idH, 'sv-proof-hand-1', '55', 'support-live-read (workflow run 55)', 'session_x');
+$ok('hand-run: applied once only', strpos($res[0] ?? '', 'already applied') !== false, $res);
+$res = $hand($idH, 'sv-proof-hand-2', '56', 'support-live-read (workflow run 99)', '');
+$ok('hand-run: a move that is not its run\'s own (another run named) is refused, as is a run of another repository', strpos($res[0] ?? '', 'not a hand-run one') !== false && $line($idH, 'Verify sent by hand (call sv-proof-hand-2)%') === 0, $res);
+$res = $hand($idH, 'sv-proof-hand-3', '57', 'support-live-read (workflow run 57)', '');
+$ok('hand-run: one that names no sender is still recorded, saying so (move 239 named none)', strpos($res[0] ?? '', 'applied:') !== false && $line($idH, 'Verify sent by hand (call sv-proof-hand-3): dispatched by a session (not named in the move)%') === 1, $res);
 
 // ---- 4. Any No-go → back to Resolving, that one item a task ------------------------------------------------------------------------------
 $id2 = $withDw("The page shows \"Verify now\"\nThe thread shows each item", 'Verifying');

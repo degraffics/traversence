@@ -184,6 +184,17 @@ def test_the_move():
             sv.add_verify_move(d, 9, 'sv-9-1', 'r', bad, 's'); assert False, bad
         except SystemExit:
             pass
+    assert 'by' not in m   # the site's own Verify now: no sender kept unless the payload names one
+
+
+def test_the_move_keeps_who_dispatched_it():
+    """#2263 move 20666: a hand-run verify (a session's own support-verify dispatch) names its sender on the move, so the site records it."""
+    d = {'moves': []}
+    items = [{'n': 1, 'item': 'a', 'verdict': 'Go', 'evidence': 'read'}]
+    sv.add_verify_move(d, 2, 'sv-proof-2261-r4', 'https://github.com/degraffics/traversence/actions/runs/7', items, 'support-live-read (workflow run 7)', 'session_x (as Project Manager)')
+    assert d['moves'][-1]['by'] == 'session_x (as Project Manager)'
+    wf = open(os.path.join(os.path.dirname(__file__), '..', '..', '.github', 'workflows', 'support-live-read.yml')).read()
+    assert 'VERIFY_BY: ${{ github.event.client_payload.by }}' in wf and "os.environ.get('VERIFY_BY'" in open(sv.__file__).read()
 
 
 class FakeGH:

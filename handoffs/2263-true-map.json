@@ -1,0 +1,223 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "ticket-true-2263",
+ "checked_against": "degraffics/traverse-3way-sync main 77116c0 (Sync: 2026-12-23 22:45 UTC); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingOn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:roleAt"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:escalate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:doneWhenOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyItems"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:handVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:verifyItems",
+  "app/lib/SupportRun.php:fromGit",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:questionOpen"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:handVerify",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Verify sent by code",
+     "hand-run",
+     "handVerify",
+     "sv-proof",
+     "verify_ticket",
+     "support-verify"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "tools/page-audit/support_verify.py:add_verify_move",
+     "app/lib/SupportRun.php:applyVerify",
+     "app/lib/SupportRun.php:verifyNow",
+     ".github/workflows/support-live-read.yml",
+     "site-audit/results/alarms.json"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:answerer",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Answer the escalation",
+     "answerer",
+     "answererOf",
+     "Tiers 1-2"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:watchdog",
+     "app/lib/DecidingPm.php:answererOf",
+     "CLAUDE.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:roleAt",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "roleAt",
+     "Tier IV executive",
+     "tier executive",
+     "the Founder, through the CEO",
+     "answererOf"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/SupportQueue.php:apply",
+     "app/lib/SupportQueue.php:escalate",
+     "app/lib/DecidingPm.php:answererOf"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:waitingOn",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Waiting on",
+     "waitingOn",
+     "question\":\"open"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QueueTruth.php:waitingOn",
+     "app/lib/SupportQueue.php:questionOpen",
+     "app/admin/support-ticket-console.php",
+     "decisions/0175-one-lifecycle-for-every-module.md"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-dwnow",
+   "expected": "Done-when now, the ticket's current items",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-dwnow",
+   "expected": "Done-when now",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
