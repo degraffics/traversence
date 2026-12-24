@@ -87,6 +87,12 @@
    "name": "support_thread",
    "access": "write",
    "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_releases",
+   "access": "read",
+   "where": "live-code"
   }
  ],
  "reuse": [
@@ -270,6 +276,93 @@
     ]
    },
    "note": "reply (:776) escalates a bounce itself; block (:332) would retry the same address, so a sent bounce stops with handOff"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:goStillStands",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "CHANGING_ACTIONS",
+     "live_at",
+     "site_releases",
+     "WAIT_HOURS"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:412"
+    ]
+   },
+   "note": "WAIT_HOURS (:412) is the watchdog's day; nothing reads site_releases.live_at against a Verify (Tier IV move 21336)"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyToEscalation",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Withdrawn into",
+     "escalation",
+     "Answer the escalation"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:708",
+     "app/lib/SupportRun.php:436"
+    ]
+   },
+   "note": "escalate (:708) raises the tier and its Answer task; handOff (:436) a task's question: a bounced reply had both, two questions (CTO round 2)"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyGaveUp",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "RETRY_MAX",
+     "gave_up",
+     "stayed held"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:708"
+    ]
+   },
+   "note": "the clock's give-up escalates (:708) or only says so at Tier V; its Reply task kept waiting (CTO round 2)"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:noRequester",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sender_uid",
+     "sent_by",
+     "no requester",
+     "replyWhy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:744"
+    ]
+   },
+   "note": "replyWhy (:744) reads sender_uid only; Tier IV move 21337: no account and no contact email, read from the ticket"
   }
  ],
  "done_when": [

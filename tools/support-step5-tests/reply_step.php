@@ -30,6 +30,7 @@ $pdo->exec("INSERT INTO users (id, email, display_name) VALUES (7, 'm@example.co
 $S = 'SupportQueue'; $R = 'SupportRun';
 $pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null; @unlink($pf);   // put back at the end
 SupportQueue::reset(); $S::ensure($pdo);
+$pdo->exec('DROP TABLE IF EXISTS site_releases'); $pdo->exec('CREATE TABLE site_releases (id INT AUTO_INCREMENT PRIMARY KEY, zip_name VARCHAR(190) NOT NULL DEFAULT \'\', state VARCHAR(20) NOT NULL DEFAULT \'planned\', live_at DATETIME NULL)');   // the deliveries (releases and direct uploads) a standing Go reads
 
 $sent = []; $mail = []; $mailAs = 'sent';
 $R::$sender = function (string $ev, array $p) use (&$sent): string { $sent[] = [$ev, $p]; return ''; };
@@ -134,7 +135,7 @@ try {
     $toVerifying($f); $back($f, $callOf($f), ['Go', 'Go']);
     $rf = $replyTask($f);
     $ok('(f) a send that fails is not delivered: escalated (a bounce escalates, 0184 §5), never Resolved', $st($f) === 'Escalated' && $replies($f) !== [] && (int) $replies($f)[0]['delivered'] === 0, [$st($f), $replies($f)]);
-    $ok('(f) its Reply task takes the stop rule at once: a bounced send is not retried to the same address: No-go at once with one question naming the way on (CTO, Planning 3)', ($rf['status'] ?? '') === 'No-go' && $mailFor($f) === 1 && strpos((string) $rf['next_step'], 'Closed: no reply') !== false && strpos((string) $rf['next_step'], 'Question to') !== false, [$rf, $mailFor($f)]);
+    $ok('(f) its Reply task takes the stop rule at once: a bounced send is not retried to the same address: its task is withdrawn into the escalation it raised (the one question), naming the way on (CTO, Planning 3; round 2)', ($rf['status'] ?? '') === 'Withdrawn' && $mailFor($f) === 1 && strpos((string) $rf['next_step'], 'Withdrawn into the escalation it raised') === 0 && strpos((string) $rf['next_step'], 'Pending · Requester reply') !== false && $lines($f, 'Question to%') === 0, [$rf, $mailFor($f)]);
     $S::deriveAll($pdo, 'the clock'); $S::verifyOnEntry($pdo, $f); $R::nextSteps($pdo); $S::deriveAll($pdo, 'the clock');
     $ok('(f) and nothing is sent again by the clock or the catch-up: no second email, no second Verify', $verifies($f) === 1 && $mailFor($f) === 1, [$verifies($f), $mailFor($f)]);
     $f5 = $mk('Mail refused at Tier V', $DW); $sent = [];
@@ -152,6 +153,49 @@ try {
     $t5 = $S::addTask($pdo, $g, 'Reply: the answer with its source, delivered', 'reply', 'Customer Support Specialists', 'test');
     $r5 = $pdo->query("SELECT * FROM support_tasks WHERE id = " . (int) $t5)->fetch(PDO::FETCH_ASSOC);
     $ok('(g) in Resolving, a reply task with no text is a No-go with its one question (a person writes the answer)', (string) $r5['status'] === 'No-go' && strpos((string) $r5['next_step'], 'No-go: no reply text is written yet') === 0, $r5);
+
+    // ---- (h) the clock gives up on a held email; a bounce, then the answer; a Run while Escalated (CTO, Planning round 2) -------------
+    $due = function (int $id) use ($pdo) { $pdo->exec("UPDATE support_thread SET evidence = REPLACE(evidence, SUBSTRING(evidence, LOCATE('\"next\"', evidence)), '\"next\":\"2000-01-01 00:00:00\"}') WHERE ticket_id = $id AND kind = 'reply' AND evidence LIKE '%\"retry\":1%'"); };
+    foreach ([1, 5] as $tier) {
+        $hg = $mk('Held until it gives up, tier ' . $tier, $DW); $sent = []; $mailAs = 'held';
+        $pdo->exec("UPDATE support_tickets SET tier = $tier WHERE id = $hg");
+        $toVerifying($hg); $back($hg, $callOf($hg), ['Go', 'Go']);
+        for ($i = 0; $i < 8; $i++) { $due($hg); $S::tick($pdo, null, fn ($p, int $mid) => 'held'); }
+        $rh = $replyTask($hg); $tierNow = (int) $S::ticket($pdo, $hg)['tier'];
+        $ok("(h) tier $tier: the clock's retries give up: the Reply task stops (never a false 'waiting'), and nothing is sent again", in_array($rh['status'] ?? '', ['No-go', 'Withdrawn'], true) && strpos((string) $rh['next_step'], 'waiting for') !== 0 && $mailFor($hg) === 1, [$rh, $mailFor($hg), $tierNow]);
+        $ok("(h) tier $tier: " . ($tier < 5 ? 'it is escalated, and that is its one question (the task is withdrawn into it)' : 'with no tier to escalate to, its task asks ONE question'), $tier < 5 ? ($tierNow === $tier + 1 && ($rh['status'] ?? '') === 'Withdrawn' && strpos((string) $rh['next_step'], 'Withdrawn into the escalation it raised') === 0) : (($rh['status'] ?? '') === 'No-go' && strpos((string) $rh['next_step'], 'Question to') !== false), [$tierNow, $rh]);
+        $S::deriveAll($pdo, 'the clock'); $R::nextSteps($pdo); $R::watchdog($pdo);
+        $ok("(h) tier $tier: the catch-up and the watchdog send nothing to that address", $mailFor($hg) === 1, $mailFor($hg));
+    }
+    $bo = $mk('Bounce, then the answer', $DW); $sent = []; $mailAs = 'failed';
+    $toVerifying($bo); $back($bo, $callOf($bo), ['Go', 'Go']);
+    $t0 = (int) $S::ticket($pdo, $bo)['tier'];
+    $ok('(h) a bounce asks one question only: the escalation (its task asks none of its own)', $st($bo) === 'Escalated' && $lines($bo, 'Question to%') === 0 && $mailFor($bo) === 1, [$st($bo), $lines($bo, 'Question to%')]);
+    $rk = $replyTask($bo); $R::onTask($pdo, (int) $rk['id']);   // a Run (or the watchdog) on it while Escalated
+    $ok('(h) a Run while Escalated says what it waits for, never "no reply text is written yet", and sends nothing', $lines($bo, '%no reply text is written yet%') === 0 && $mailFor($bo) === 1, array_slice($S::thread($pdo, $bo), -2));
+    $S::apply($pdo, $bo, 'higher_tier_acted', ['reason' => 'answered (test)'], 'Project Manager');
+    $S::deriveAll($pdo, 'the clock'); $R::nextSteps($pdo);
+    $ok('(h) after the answer: back in Verifying, the address is not written to again, and the tier rises no further', $mailFor($bo) === 1 && (int) $S::ticket($pdo, $bo)['tier'] === $t0, [$mailFor($bo), $S::ticket($pdo, $bo)['tier'], $st($bo)]);
+    $ok('(h) and the new Reply task stops with ONE question naming the way on (Pending · Requester reply)', strpos((string) ($replyTask($bo)['next_step'] ?? ''), 'Question to') !== false && strpos((string) ($replyTask($bo)['next_step'] ?? ''), 'Pending · Requester reply') !== false, $replyTask($bo));
+    $ok('(h) a Done Reply task keeps no stale "waiting for" (test c)', strpos((string) ($replyTask($c)['next_step'] ?? ''), 'waiting for') !== 0, $replyTask($c));
+
+    // ---- (i) Tier IV (CTO, move 21336): a changing task, a delivery Live, or past WAIT_HOURS: the Go no longer stands ---------------------
+    $go = function (string $subj) use ($mk, $toVerifying, $back, $callOf, $DW, &$sent, &$mailAs) { $x = $mk($subj, $DW); $sent = []; $mailAs = 'held'; $toVerifying($x); $back($x, $callOf($x), ['Go', 'Go']); return $x; };
+    $i1 = $go('Changing task since');
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Correct the rows', 'correct-data', 'Chief Information Officer', 'Done', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 MINUTE), 'rows fixed')")->execute([$i1]);
+    $ok('(i) a changing task (correct-data) done since the Verify: the Go no longer stands', $R::standingGo($pdo, $S::ticket($pdo, $i1)) === null);
+    $i2 = $go('Delivery live since');
+    $ok('(i) set up: the Go stands', $R::standingGo($pdo, $S::ticket($pdo, $i2)) !== null);
+    $pdo->exec("INSERT INTO site_releases (zip_name, state, live_at) VALUES ('direct-upload-x.zip', 'live', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 MINUTE))");
+    $ok('(i) a delivery Live on the site since (a release or a direct upload): the Go no longer stands', $R::standingGo($pdo, $S::ticket($pdo, $i2)) === null);
+    $pdo->exec('DELETE FROM site_releases');
+    $i3 = $go('Old Go');
+    $pdo->exec("UPDATE support_thread SET at = DATE_SUB(at, INTERVAL 25 HOUR) WHERE ticket_id = $i3 AND body LIKE 'Verify sent by %'");
+    $ok('(i) a Verify sent more than WAIT_HOURS ago: the Go no longer stands', $R::standingGo($pdo, $S::ticket($pdo, $i3)) === null);
+    $fa = $mk('Founder with an address', $DW, 0, 'Founder'); $pdo->exec("UPDATE support_tickets SET sent_by = 'jo@example.org' WHERE id = $fa"); $sent = [];
+    $toVerifying($fa); $back($fa, $callOf($fa), ['Go', 'Go']);
+    $ok('(i) a Founder ticket with a contact address is not "no requester" (read from the ticket, never the channel): nothing is only recorded, its task stops with its question', !$S::noRequester($S::ticket($pdo, $fa)) && $replies($fa) === [] && ($replyTask($fa)['status'] ?? '') === 'No-go' && $st($fa) !== 'Resolved', [$replies($fa), $replyTask($fa), $st($fa)]);
+    $ok('(i) recordReply refuses it too, naming the address to reach', (function () use ($S, $pdo, $fa) { try { $S::recordReply($pdo, $fa, 'x', 'test'); return false; } catch (RuntimeException $x) { return strpos($x->getMessage(), 'It has a contact address') === 0; } })());
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
 }
