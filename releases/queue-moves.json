@@ -5190,6 +5190,23 @@
    },
    "n": 21576,
    "at": "2026-12-24T23:55:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A Done-when is still cut at 2,000 characters where tickets come in: SupportIntake::takeDoneWhen (a Work ticket's or a session's Done-when) and support_move.py's session door keep the old limit that #2387 lifted in SupportRun",
+    "why": "Found by #2387's builder (handoffs/2387-build.md). Ticket 2's 9-item Done-when was cut this way to 5 items, and a ticket opened through intake can still lose items silently.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "takeDoneWhen and support_move.py new keep a Done-when whole up to SupportRun's limits (8,000 characters, 20 items) and refuse past them naming the limit; a test sends a 3,500-character Done-when through both and reads it back whole",
+    "type": "issue",
+    "words": "Found by #2387's builder (handoffs/2387-build.md). Ticket 2's 9-item Done-when was cut this way to 5 items, and a ticket opened through intake can still lose items silently.",
+    "refs": []
+   },
+   "n": 21577,
+   "at": "2026-12-24T23:55:40Z"
   }
  ],
  "last_n": 21570
