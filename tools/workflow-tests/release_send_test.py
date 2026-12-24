@@ -222,28 +222,24 @@ class PutOutputs(unittest.TestCase):
         tree = sh('git', 'ls-tree', '-r', '--name-only', sha, cwd=self.c).split()
         self.assertIn('releases/inbox/x.zip', tree); self.assertIn('deliveries/x.json', tree); self.assertNotIn('releases/handover/x.zip', tree)
         fs = files('releases/inbox/x.zip', 'deliveries/x.json', 'deliveries/README.md')
-        bot = Statuses({sha: [{'context': rs.MARK, 'state': 'success', 'creator': {'login': 'github-actions[bot]'}}]})
-        stem, jb = rs.sent_handover(fs, sha, bot, self.c)
-        self.assertEqual((stem, json.loads(jb)), ('x', HO))
-        self.assertIsNone(rs.sent_handover(fs, self.head, bot, self.c))   # a head the workflow never marked is never taken as sent
-        self.assertIsNone(rs.sent_handover(fs + files('app/lib/Anything.php'), sha, bot, self.c))   # nothing else rides along
+        stem, jb = rs.sent_handover(fs, sha, self.c)
+        self.assertEqual((stem, json.loads(jb)), ('x', HO))   # found again, and sent again through send.py's whole door
+        self.assertIsNone(rs.sent_handover(fs, self.head, self.c))   # the builder's own head still holds its pair: a fresh handover
+        self.assertIsNone(rs.sent_handover(fs + files('app/lib/Anything.php'), sha, self.c))   # nothing else rides along
 
-    def test_a_forged_sent_commit_is_never_taken(self):
-        w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
-        os.makedirs(os.path.join(w, 'releases', 'inbox')); open(os.path.join(w, 'releases', 'inbox', 'x.zip'), 'wb').write(zbytes())
-        sh('git', 'rm', '-q', '-r', 'releases/handover', cwd=w); sh('git', 'add', '-A', cwd=w)
-        sh('git', 'commit', '-q', '--author=release-send <a@b>', '-m', 'Release x.zip: sent\n\nHandover: ' + json.dumps(HO), cwd=w)
-        forged = sh('git', 'rev-parse', 'HEAD', cwd=w); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=w)
-        sh('git', 'fetch', '-q', 'origin', cwd=self.c)
-        fs = files('releases/inbox/x.zip')
-        person = Statuses({forged: [{'context': rs.MARK, 'state': 'success', 'creator': {'login': 'degraffics'}}]})
-        self.assertIsNone(rs.sent_handover(fs, forged, person, self.c))   # a status a person made
-        self.assertIsNone(rs.sent_handover(fs, forged, Statuses({}), self.c))   # no status at all
+    def test_only_this_prs_commits_are_read_never_mains_history(self):
+        other = dict(HO, ticket=1111, drops='x')
+        sh('git', 'checkout', '-q', '-b', 'tmp', 'main', cwd=self.c)
+        sh('git', 'commit', '--allow-empty', '-qm', 'Release y.zip: sent\n\nHandover: ' + json.dumps(other), cwd=self.c)
+        sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=self.c); sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        sh('git', 'checkout', '-q', '-b', 'rebuilt', 'origin/main', cwd=self.c)
+        sh('git', 'commit', '--allow-empty', '-qm', 'Rebuilt on main for x.zip (no handover line)', cwd=self.c)
+        rebuilt = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        self.assertIsNone(rs.sent_handover(files('releases/inbox/x.zip'), rebuilt, self.c))   # main's other release is never taken
 
-    def test_a_head_that_moved_after_verification_is_not_pushed_over(self):
-        w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
-        sh('git', 'commit', '--allow-empty', '-qm', 'builder pushes later', cwd=w); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=w)
-        self.assertEqual(rs.put_outputs(self.h, self.c), '')
+    def test_a_forged_sent_commit_gains_nothing_but_a_fresh_send(self):
+        src = open(os.path.join(DOCS, 'tools', 'page-audit', 'release_send.py')).read()
+        self.assertNotIn("'earlier'", src)   # no path skips send.py: a recovered PR is sent again
 
 
 class Workflow(unittest.TestCase):

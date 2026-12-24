@@ -124,8 +124,11 @@ def rebuild(branch, zipname, cwd, remote='origin', to_main=False, lease=''):
         subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "tools/page-audit"); import deliveries; deliveries.write_readme()'],
                        cwd=wt, check=True, capture_output=True)
         git('add', '-A', '--', README, *[p for p, st in keep.items() if st != 'D'], cwd=wt)
+        # #2383: a release-send handover's line goes with the rebuild, so a later run finds it in this PR's own commits
+        carry = re.findall(r'^Handover: \{.*\}\s*$', git('log', '-1', '--format=%B', old, cwd=cwd), re.M)
         git('-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
-            'commit', '-q', '-m', 'Rebuilt on main for %s: deliveries/README.md regenerated (tools/pm-task/land.py, #628)' % zipname, cwd=wt)
+            'commit', '-q', '-m', 'Rebuilt on main for %s: deliveries/README.md regenerated (tools/pm-task/land.py, #628)' % zipname
+            + ('\n\n' + carry[0].strip() if carry else ''), cwd=wt)
         if to_main:
             p = subprocess.run(['git', 'push', '-q', remote, 'HEAD:refs/heads/main'], cwd=wt, capture_output=True, text=True)
             if p.returncode != 0:

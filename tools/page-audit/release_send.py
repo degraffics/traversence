@@ -232,13 +232,6 @@ class GH:
         ok, d = self.api('commits/%s/check-runs?per_page=100' % sha)
         return (d or {}).get('check_runs', []) if ok else [{'name': 'check-runs unreadable', 'status': 'queued'}]
 
-    def statuses(self, sha):
-        ok, d = self.api('commits/%s/statuses?per_page=100' % sha)
-        return d if ok and isinstance(d, list) else []
-
-    def mark(self, sha):
-        self.api('statuses/%s' % sha, 'POST', {'state': 'success', 'context': MARK, 'description': 'send.py passed; release-send pushed it'})
-
     def dispatch(self, wf):
         self.api('actions/workflows/%s/dispatches' % wf, 'POST', {'ref': 'main'})
 
@@ -284,7 +277,7 @@ def candidate(pr, gh, cwd=DOCS):
     n, head = pr['number'], pr['head']['sha']
     files = gh.files(n)
     git('fetch', '-q', 'origin', '+refs/pull/%d/head:refs/remotes/origin/pr-%d' % (n, n), cwd=cwd, check=False)
-    sent = sent_handover(files, head, gh, cwd)   # CTO build item 1: sent on an earlier run, not merged: landed, never stranded
+    sent = sent_handover(files, head, cwd)   # CTO build item 1: sent on an earlier run, not merged: landed, never stranded
     if sent:
         stem, jb = sent
         zb, path = show(head, INBOX + stem + '.zip', cwd), INBOX
@@ -329,32 +322,27 @@ SENT_LINE = re.compile(r'^Handover: (\{.*\})\s*$', re.M)
 
 
 PUSHED = 'release-send pushed %s'
-MARK = 'release-send/sent'   # a commit status only the workflow's own token makes (its creator is github-actions[bot])
-BOT = 'github-actions[bot]'
 OUTPUTS = lambda stem: {INBOX + stem + '.zip', 'deliveries/%s.json' % stem, 'deliveries/README.md'}
 
 
-def sent_handover(files, head, gh, cwd=DOCS):
-    """(stem, handover json bytes) when the PR's head is one the workflow itself pushed after send.py passed (its own commit, or land's
-    rebuild of it), else None. Never on a commit's author or message alone, which anyone can write (Release & QA r2 must-fix 1, CTO r2 A
-    and B): the head carries the commit status release-send/sent made by github-actions[bot] (the workflow's token; a session's status
-    names its person), the PR holds exactly one inbox zip and otherwise only send.py's outputs and what a handover may carry, and the
-    handover json is the one in release-send's own commit message on that branch."""
+def sent_handover(files, head, cwd=DOCS):
+    """(stem, handover json bytes) for a PR whose handover was sent on an earlier run but not merged (the pair replaced by send.py's
+    outputs), else None. Nothing here is trusted (Release & QA r3: any workflow's token can make a github-actions[bot] status, and
+    anyone can write a commit's author or message): the zip is simply sent again, through send.py's whole door, from main's tree (its
+    delivery record is on the branch only), and every gate and the PR-files rule apply as to a fresh handover. A forged "sent" commit
+    gains nothing but a fresh send."""
     names = [f.get('filename', '') for f in files]
     zips = [x for x in names if x.startswith(INBOX) and x.endswith('.zip')]
     if len(zips) != 1 or any(x.startswith(HANDOVER) for x in names):
         return None
     stem = zips[0][len(INBOX):-4]
-    if any(n not in OUTPUTS(stem) and not EXTRA_OK.match(n) for n in names):
-        return None
-    if not any(st.get('context') == MARK and st.get('state') == 'success' and (st.get('creator') or {}).get('login') == BOT
-               for st in gh.statuses(head)):
+    if not STEM.fullmatch(stem) or any(n not in OUTPUTS(stem) and not EXTRA_OK.match(n) for n in names):
         return None
     try:
-        msgs = git('log', '-n', '5', '--format=%B%x00', head, cwd=cwd)
+        msgs = git('log', '--format=%B%x00', 'origin/main..' + head, cwd=cwd)   # this PR's own commits only (CTO r3 D: never main's history)
     except RuntimeError:
         return None
-    m = SENT_LINE.search(msgs)   # release-send's commit is the head, or just under land's rebuild of it
+    m = SENT_LINE.search(msgs)   # release-send's commit, or land's rebuild of it (which carries the same line)
     return (stem, m.group(1).encode()) if m else None
 
 
@@ -410,10 +398,6 @@ def overlay_tests(head, ticket, cwd=DOCS):
 def cmd_send(a, cwd=DOCS):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
-    if show('origin/pr-%d' % h['pr'], INBOX + h['stem'] + '.zip', cwd) is not None:   # CTO M6: sent on an earlier run, only to land
-        print('Already sent on the branch: landing only.')
-        open(os.path.join(a.dir, 'sent'), 'w').write('earlier')
-        return 0
     took = overlay_tests(h['head'], h['ticket'], cwd)
     ho = h['ho']
     cmd = [sys.executable, os.path.join(HERE, 'send.py'), os.path.join(a.dir, h['stem'] + '.zip'), '--mirror', a.mirror, '--note', ho['note'],
@@ -489,13 +473,12 @@ def cmd_land(a, gh=None, cwd=DOCS):
             return 1
         expect = put_outputs(h, cwd)   # send.py's outputs on the PR's branch, pushed onto the verified head with a lease
         if expect:
-            gh.mark(expect)
             record(h['ticket'], 'result', (PUSHED % expect) + ' for PR #%d %s (sha256 %s): send.py passed; merging.' % (h['pr'], zipname, h['zsha']), cwd)
         if not expect:
             record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: its head moved after it was verified, or the push was refused. '
                    'The next run checks it again.' % (h['pr'], zipname), cwd)
             return 1
-    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'], on_push=gh.mark)
+    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'])
     if landed:
         gh.dispatch('queue-ping.yml')   # land() dispatched release-ping.yml; a push with the workflow's token starts no workflow
     run = os.environ.get('RUN_URL', '')
@@ -521,7 +504,7 @@ def put_outputs(h, cwd=DOCS):
                 os.makedirs(os.path.dirname(os.path.join(wt, o)), exist_ok=True)
                 shutil.copyfile(src, os.path.join(wt, o))
                 git('add', '--', o, cwd=wt)
-        git('rm', '-q', '--', HANDOVER + h['stem'] + '.zip', HANDOVER + h['stem'] + '.json', cwd=wt)
+        git('rm', '-q', '--ignore-unmatch', '--', HANDOVER + h['stem'] + '.zip', HANDOVER + h['stem'] + '.json', cwd=wt)   # gone already on a resend
         git('-c', 'user.name=release-send', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q',
             '--author=release-send <41898282+github-actions[bot]@users.noreply.github.com>', '-m',
             'Release %s: sent by release-send.yml for #%s (handover sha256 %s)\n\nHandover: %s' % (

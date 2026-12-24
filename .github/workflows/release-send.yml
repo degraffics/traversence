@@ -42,7 +42,6 @@ jobs:
       contents: write        # a refusal's record on the ticket (queue.py pushes to main)
       pull-requests: read
       checks: read
-      statuses: read         # release-send/sent on a head the workflow pushed (release_send.py sent_handover)
     env:
       GH_TOKEN: ${{ github.token }}
     outputs:
@@ -102,7 +101,6 @@ jobs:
       pull-requests: write
       actions: write
       checks: read
-      statuses: write        # marks the head it pushed (release-send/sent), so a later run lands it and nobody else can forge it
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

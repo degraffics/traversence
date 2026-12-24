@@ -32,10 +32,16 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 
 ## r3 (after the Build reviews r2: Release & QA No-go 21189, CTO No-go 21190)
 
-- **The "already sent" state can't be forged.** It is a commit status `release-send/sent` made by github-actions[bot]: only the workflow's token makes one, and a person's status names the person. The land job sets it on the head it pushes and on any rebuild. The PR's other files must still be send.py's outputs or what a handover may carry. A forged-author test covers it.
 - **The land job checks the zip before committing.** It refuses an inbox zip whose sha256 isn't the gated zip's, and re-reads the gates before pushing, so a No-go recorded during the send stops it.
 - **`land.rebuild()` leases on the verified head** (`lease=`). A rebuilt head is marked too, so it is never stranded.
 - **Still untested:** `cmd_send`, `claims_on_main` and a successful `cmd_land` end to end. They need send.py, the mirror and the GitHub seam together.
+
+## r4 (after the r3 reviews: Release & QA No-go 21193, CTO No-go 21195)
+
+- **No "already sent" trust at all.** Any workflow's token makes github-actions[bot] statuses, so r3's mark was forgeable; it is removed. A PR whose pair was already replaced by send.py's outputs is sent again, through send.py's whole door, from main's tree (its delivery record is on the branch only), and every gate and the PR-files rule apply. A forged "sent" commit gains nothing but a fresh send.
+- **The recovery reads only this PR's own commits** (`origin/main..head`), never main's history. `land.rebuild()` carries the Handover line into its rebuild commit.
+- **Dedupe window:** the refused-head skip reads the 6-hour trimmed queue file, so after the trim a refused head is tried and recorded again (one setup every 6 hours, not every run). Stated, not fixed.
+- **Untested end to end:** `cmd_send`, `claims_on_main`, a successful `cmd_land`, the zip-sha refusal, the gate re-read, and the rebuild carrying the Handover line.
 
 ## Known limits (for the Tier 4 session, move 21166)
 
