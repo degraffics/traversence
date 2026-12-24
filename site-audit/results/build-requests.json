@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T16:35:33.316Z",
+ "at": "2026-12-24T16:37:27.196Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12733,24 +12733,39 @@
    "hold": "",
    "design_due": [
     {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: UI/UX reviewer: changes, one item (#2379 round 5, a4ea199). Phoenix reads right: '12/25/26, end of day UTC (4:59 PM MST your time)'. Berlin is untrue: end of day UTC on 12/25 is 12:59 AM GMT+1 on 12/26, but '(12:59 AM GMT+1 your time)' carries no date, so it reads as the early hours of the 25th, a day early. When the viewer's date differs, say it: '(12/26/26 12:59 AM GMT+1 your time)'; simplest is always the full form, as the other 'your time' lines already do (R27; words kept true). The test's dueWant in ticket_tz.mjs line 27 asserts the wrong text, so fix it there too. One panel role only."
+    },
+    {
      "role": "cognitive-load",
      "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at 948a40d9a, round 4)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2379 review --role cognitive-load --verdict pass|changes"
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2379 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)) for the simplicity veto and the brand's voice; record it: queue.py design 2379 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2379 review --role content-editor --verdict pass|changes"
     },
     {
      "role": "advocate-business-owner",
      "name": "Business owner advocate",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at 948a40d9a, round 4)) for the page as a business owner sees it; record it: queue.py design 2379 review --role advocate-business-owner --verdict pass|changes"
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)) for the page as a business owner sees it; record it: queue.py design 2379 review --role advocate-business-owner --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Release & QA Engineering Lead's changes: Round 4: Due's words, newest-first and the shots are done. Build: check the 'your time' line for real wrapping (height or scrollWidth, not rects); the README's timeline to match the fixture. (as its own agent)"
+     "role": "release-qa-lead",
+     "name": "Release & QA Engineering Lead",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2379 review --role release-qa-lead --verdict pass|changes"
     },
     {
      "role": "advocate-staff-views",
      "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at 948a40d9a, round 4)) for the admin page as staff see it; record it: queue.py design 2379 review --role advocate-staff-views --verdict pass|changes"
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)) for the admin page as staff see it; record it: queue.py design 2379 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13337,8 +13352,8 @@
   "totals": {
    "agent": 18671,
    "escalation": 145,
-   "substitution": 775,
-   "person": 3820,
+   "substitution": 779,
+   "person": 3821,
    "governance": 131
   },
   "agent_share": 0.953,
@@ -13451,8 +13466,8 @@
     "day": "2026-12-24",
     "agent": 70,
     "escalation": 0,
-    "substitution": 296,
-    "person": 16,
+    "substitution": 300,
+    "person": 17,
     "governance": 0
    }
   ],
@@ -13525,8 +13540,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 35,
-    "person": 1413,
+    "substitution": 37,
+    "person": 1414,
     "governance": 22
    },
    {
@@ -13557,7 +13572,7 @@
     "role": "Project Manager",
     "agent": 14528,
     "escalation": 121,
-    "substitution": 520,
+    "substitution": 522,
     "person": 1280,
     "governance": 63
    },
@@ -14762,8 +14777,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 4,
-    "person": 6,
+    "substitution": 6,
+    "person": 7,
     "governance": 0
    },
    {
@@ -14780,7 +14795,7 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 279,
+    "substitution": 281,
     "person": 2,
     "governance": 0
    },
@@ -14813,6 +14828,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2376,
+    "at_utc": "2026-12-24T16:37:12Z",
+    "who": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:37:11Z",
+    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:36:35Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2376,
+    "at_utc": "2026-12-24T16:35:55Z",
+    "who": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2379,
     "at_utc": "2026-12-24T16:35:19Z",
@@ -14956,34 +14999,6 @@
    {
     "ticket": 2379,
     "at_utc": "2026-12-24T16:30:17Z",
-    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2379,
-    "at_utc": "2026-12-24T16:30:16Z",
-    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2379,
-    "at_utc": "2026-12-24T16:28:54Z",
-    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2379,
-    "at_utc": "2026-12-24T16:28:54Z",
-    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2379,
-    "at_utc": "2026-12-24T16:28:54Z",
     "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
     "step": "design:review",
     "role": "Project Manager"
