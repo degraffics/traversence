@@ -5506,6 +5506,17 @@
    },
    "n": 21141,
    "at": "2026-12-24T18:00:10Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 4: Go. d8c166264's support-verify-by-code-2377.diff, applied to a fresh copy of the live mirror cff141b: php -l clean. roundAlarm, on a raise, now makes SupportQueue::addTask on the stopped ticket (Project Manager, 'Verify by code stopped: fix the cause and press Verify now, or change the Done-when') before the board's is_file check, so the task is made even where the board isn't. The SupportIntake::receive is gone, so no System ticket is opened (0184 section 5, FAILURE-IS-A-TICKET). It stays once a round, because roundAlarm raises only when the question's roundNote is new. Tests on that copy: no_session_verify 25/25, verify_by_code_paths 17/17, next_step 26/26. The door's checks, run here on a zip of the two files plus release.json: rules_check.failure_problems returns none, and map_check on handoffs/2377-map.json is Go. Ready for send.py.",
+    "role": "CTO"
+   },
+   "n": 21142,
+   "at": "2026-12-24T18:00:26Z"
   }
  ],
  "last_n": 21064
