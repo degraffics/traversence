@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager review, Planning, round 1: Changes. ALREADY SET: (a) dropping the session verify task carries out 0184 \u00a75 ('Verify is a fixed code procedure') and the playbook's own owner (releases/support-queue-playbooks.json *.v1: owner.kind code, 'Verify, a fixed code procedure (0184 \u00a75)'); reader tasks for Unread items stay (SupportRun::unreadTasks, reader()), so 0184 \u00a73's audit-team watch is kept. (b) No shared setup existed before (.github/actions empty on main; pm-task, beforeafter, support-live-read each built their own); the action reuses tools/page-audit/pw-install.sh: no duplicate. CHANGES: 1) R3 drop / 0184 \u00a75 + claude-docs/support-queue-actions.md:203 (Go -> Resolved once a Reply is delivered): every Verifying reply step (issue/request/correction/account/billing/decision/alert .v2) has depends_on its .v1 verify; with .v1 skipped, live SupportQueue::load's dep loop (sync-app/lib/SupportQueue.php ~1172: dep never loaded, no condition, same status -> ready=false) never loads the Reply task, and apply('verify_pass') refuses without a delivered reply (SupportQueue.php:1059): ticket stuck in Verifying, phaseWhy hiding it (a dead end, R26, 0184 \u00a75 note). Fix: in load, a verify step skipped because codeVerifies counts as met for its dependants; no_session_verify.php must not pre-seed the reply in $mk and must assert the Reply task loads and Resolved is reached after it is delivered. 2) verifyOnEntry's stop rule returns '' silently and its runner-off wait is never written (load discards the words): use nextVerify's pattern (noteNext line; after RETRIES the one PM question + alertMove), per support-queue-actions.md:207 (couldn't check -> escalated, an alert escalates) and 0184 \u00a75 note (no-go names next step, owner, time); coordinate with #2379's SupportRun claim or write it from SupportQueue. 3) Done-when 2 miss: workflow_setup.py's regex needs a trailing slash, so rules-registry.yml:20 'pytest -q tools/rules-tests' passes the guard without the setup; make it tools/[\\w-]+-tests\\b and add a case; then either give rules-registry the setup or rewrite item 2 in Planning (0184 \u00a78 defined check) as 'a tools/*-tests file that reads the site', with a reasoned exemption. 4) 0184 \u00a73 Planning: claim load, phaseWhy, codeVerifies, verifyOnEntry in SupportQueue.php with checkout.py (none recorded for #2377; #2380 holds addOnly/ensureTaskColumns) and write the integration map (0184 \u00a73 note). 5) R16: the site release adds/updates a Work-queue FAQ entry (app/ui/faq/180-work-queue/) on how a ticket in Verifying is checked. DEFINED CHECKS: D1, D2, D4 match items 1, 2, 4 and code can check them (D2 add the rules-tests case; D4 stands in for support-task via the same action and inputs: acceptable). D3 add: no session verify task other than 'Read Done-when item' reader tasks; the Reply task is loaded in Verifying; Resolved reached by Verify by code plus a delivered reply; a stopped Verify leaves its question/alert. Verified here: workflow_setup.py 19 workflows 0 miss; test_workflow_setup.py 7 passed.",
-    "role": "ADR manager"
-   },
-   "n": 21084,
-   "at": "2026-12-24T17:04:31Z"
-  },
-  {
    "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4712,7 +4701,18 @@
    },
    "n": 21490,
    "at": "2026-12-24T23:04:31Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "result",
+    "body": "Plan updated at dcf56dd21 on claude/refusal-reasons-2397 (https://github.com/degraffics/traversence/blob/claude/refusal-reasons-2397/handoffs/2397-refusal-reasons-plan.md): refusal_reasons_test must be runnable by the release check (move 21489 has the cause and fix). The session manager is told. Mockup r2 is still being made, uncommitted; the six design reviews follow it. No code written; nothing needed.",
+    "role": "Builder"
+   },
+   "n": 21491,
+   "at": "2026-12-24T23:04:36Z"
   }
  ],
- "last_n": 21490
+ "last_n": 21491
 }
