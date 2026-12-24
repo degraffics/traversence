@@ -55,10 +55,6 @@
   {
    "kind": "table",
    "name": "support_tickets"
-  },
-  {
-   "kind": "file",
-   "name": "app/ui/faq/180-work-queue/0060-support-verify-now.md"
   }
  ],
  "data": [
@@ -85,12 +81,6 @@
    "name": "control_alarms",
    "access": "write",
    "where": "live-code"
-  },
-  {
-   "kind": "file",
-   "name": "app/ui/faq/180-work-queue/0060-support-verify-now.md",
-   "access": "read",
-   "where": "zip"
   }
  ],
  "reuse": [
@@ -98,6 +88,7 @@
   "app/lib/ControlAlarms.php:openOf",
   "app/lib/ControlAlarms.php:raise",
   "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:after",
   "app/lib/SupportQueue.php:apply",
   "app/lib/SupportQueue.php:entry",
   "app/lib/SupportQueue.php:hasDeliveredReply",

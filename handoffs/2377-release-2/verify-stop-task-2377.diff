@@ -1,6 +1,14 @@
 --- a/app/lib/SupportQueue.php (live mirror 3d2420e, Sync 2026-12-24 18:05 UTC, #844 live)
 +++ b/app/lib/SupportQueue.php
-@@ -1157,6 +1157,7 @@
+@@ -1097,6 +1097,7 @@
+     public static function after(PDO $pdo, array $res, string $who, string $tz = ''): void
+     {
+         ControlLog::add($pdo, 'control', '', 'Support ticket ' . $res['no'] . ' moved: ' . $res['from'] . ' → ' . $res['to'] . ' (' . self::EVENT_WORDS[$res['event']] . ')', $who, '', $tz);
++        if (in_array((string) $res['to'], ['Resolved', 'Closed'], true)) self::endStopTasks($pdo, (int) $res['id']);   // #2377 (CTO, after #844): derive stops at Resolved, so a stop's task ends here
+         if ($res['to'] === 'Closed') self::resumeWaiters($pdo, (int) $res['id'], $tz);
+         else self::derive($pdo, (int) $res['id'], $who, $tz);   // r5t: the new status's steps are pulled onto the ticket; a status that is already complete moves on
+         if (self::$follow && in_array((string) $res['to'], ['Resolving', 'Verifying'], true)) {   // #2263 (ticket 2): a Verify a Done-when change queued while the ticket was elsewhere is sent now
+@@ -1157,6 +1158,7 @@
      {
          self::ensure($pdo);
          $t = self::ticket($pdo, $id);
@@ -8,7 +16,7 @@
          if (!$t || $t['merged_into'] !== null || !in_array((string) $t['status'], self::PHASES, true)) return 0;
          require_once __DIR__ . '/SupportIntake.php';
          $steps = SupportIntake::stepsFor((string) $t['category']);
-@@ -1208,7 +1209,7 @@
+@@ -1208,7 +1210,7 @@
              $sentAt = (int) $q->fetchColumn(); $out = $sentAt > $in;
              $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND evidence LIKE '{\"verify_round\":%,\"next\":\"question\"}'"); $q->execute([$id]);
              $asked = (int) $q->fetchColumn();
@@ -17,7 +25,7 @@
              if (SupportRun::verifyWhy($pdo, $t) !== '') return '';   // one under way: its results come to the thread
              if ($out) {
                  $lost = self::lostCall($pdo, $id, $in);   // CTO, Build round 1: a call whose workflow died before any result (past SupportRun::VERIFY_WAIT_MIN)
-@@ -1287,12 +1288,45 @@
+@@ -1287,12 +1289,45 @@
      private static function roundAlarm(PDO $pdo, array $t, string $what): void
      {
          try {
