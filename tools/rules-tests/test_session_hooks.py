@@ -228,6 +228,8 @@ class ReleaseSendOnly(unittest.TestCase):
         code, msg = self.p('python3 tools/page-audit/send.py x.zip --mirror m --note n', self.ON)
         self.assertEqual(code, 2); self.assertIn('send.py run by a session', msg); self.assertIn('releases/handover/', msg)
         self.assertEqual(self.p('python3 tools/page-audit/send.py x.zip --mirror m --note n', self.OFF)[0], 0)
+        for cmd in ('python3 -B -I tools/page-audit/send.py x.zip', './tools/page-audit/send.py x.zip', 'env python3 tools/page-audit/send.py x.zip'):
+            self.assertEqual(self.p(cmd, self.ON)[0], 2, cmd)
 
     def test_merging_a_release_pr_is_refused_and_a_docs_pr_still_merges(self):
         for cmd in ('gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=merge', 'gh pr merge 5 --merge'):
@@ -235,6 +237,11 @@ class ReleaseSendOnly(unittest.TestCase):
             self.assertEqual(code, 2, cmd); self.assertIn('merge of a release PR by a session', msg)
         self.assertEqual(self.p('gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=merge', self.ON, REPO)[0], 0)
         self.assertEqual(self.p('gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=merge', self.OFF, self.REL)[0], 0)
+
+    def test_a_sessions_land_py_is_refused_when_switched_on(self):
+        code, msg = self.p('python3 tools/pm-task/land.py x.zip', self.ON)
+        self.assertEqual(code, 2); self.assertIn('land.py run by a session', msg)
+        self.assertEqual(self.p('python3 tools/pm-task/land.py x.zip', self.OFF)[0], 0)
 
     def test_the_next_steps_point_to_the_handover_when_switched_on(self):
         code, msg = self.p('git push origin HEAD:main', self.ON)

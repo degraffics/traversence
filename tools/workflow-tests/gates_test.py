@@ -31,7 +31,8 @@ def design(n, kind):
 
 
 def r2379():
-    return [g(20964, B, 'adr', 'go', role='adr-manager'), g(20966, B, 'tier4', 'nogo', role='cto'), g(20967, PM, 'planning', 'go'),
+    return [{'n': 20900, 'session': 'Session (%s)' % B, 'id': 2379, 'record': {'kind': 'start', 'body': 'Builder starts #2379'}},
+            g(20964, B, 'adr', 'go', role='adr-manager'), g(20966, B, 'tier4', 'nogo', role='cto'), g(20967, PM, 'planning', 'go'),
             g(21074, T4, 'tier4', 'go', Z, 'cto'), g(21075, B, 'build', 'nogo', Z, 'Release & QA Engineering Lead'),
             g(21101, B, 'build', 'go', Z, 'Release & QA Engineering Lead'), design(21158, 'approve')]
 
@@ -46,9 +47,19 @@ class Gates(unittest.TestCase):
         self.assertFalse(ok); self.assertIn('build: its latest record is No-go (move 21200)', missing)
 
     def test_a_missing_gate_names_the_command_that_records_it(self):
-        moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'adr']
+        moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'planning']
         ok, missing = rs.gates(moves, 2379, B, Z, risky=False)
-        self.assertFalse(ok); self.assertTrue(any(x.startswith('adr: no gate record (queue.py record 2379 decision --gate adr') for x in missing))
+        self.assertFalse(ok); self.assertTrue(any(x.startswith('planning: no gate record (queue.py record 2379 decision --gate planning') for x in missing))
+
+    def test_adr_is_recorded_but_not_required_on_its_own(self):
+        moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'adr']
+        self.assertTrue(rs.gates(moves, 2379, B, Z, risky=True)[0])
+
+    def test_the_builder_is_the_session_that_started_the_build(self):
+        start = {'n': 20900, 'session': 'Session (%s)' % B, 'id': 2379, 'record': {'kind': 'start', 'body': 'x'}}
+        self.assertEqual(rs.builder_problem([start], 2379, B), '')
+        self.assertIn('recorded no start on #2379', rs.builder_problem([start], 2379, PM))
+        self.assertIn('recorded no start', rs.builder_problem([dict(start, id=1)], 2379, B))
 
     def test_a_build_go_on_an_earlier_zip_does_not_approve_this_one(self):
         ok, missing = rs.gates(r2379(), 2379, B, Z_OLD, risky=False)

@@ -8,6 +8,10 @@ name: Release send (a handed-over release, sent and merged by code)
 # names and counts: release_send.py public()). Only main's code runs here; the PR's zip and json are read as data, and its own
 # tools/<area>-tests/ files and handoffs/<ticket>-map.json are laid over main's for send.py's named tests, which run with no secret
 # (donewhen.py test_env) and with the checkout's git credential taken out while they run (as beforeafter.yml does).
+# Three jobs (Release & QA r1 should-fix (c)): pick (main's code, write: reads the gates, records refusals), send (read only: the PR's
+# tests run here, with no write token anywhere in the job), land (main's code, write: claims, the branch, the merge). The artifacts carry only
+# what reaches the public repo anyway (the handover zip, its delivery record), one day.
+# Stop it: gh workflow disable release-send.yml (the hook's release_send_only switch is the sessions' side only).
 # One release at a time (R10): one concurrency group, never cancelled; every run scans every open handover PR, so a dropped event is
 # picked up by the next. Events first (R38): a handover PR's push, a new gate move on main; the 15-minute schedule only recovers a missed one.
 # The way back: a merged release is withdrawn on staging, or reverted by a PR; releases/rules.json session_hooks.release_send_only false
@@ -24,60 +28,104 @@ on:
     - cron: '7,22,37,52 * * * *'
 
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
-  checks: read
+  contents: read
 
 concurrency:
   group: release-send
   cancel-in-progress: false
 
 jobs:
-  send:
+  pick:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
+    permissions:
+      contents: write        # a refusal's record on the ticket (queue.py pushes to main)
+      pull-requests: read
+      checks: read
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    outputs:
+      pr: ${{ steps.next.outputs.pr }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main          # main's code only, whatever the event (pull_request_target's default is main too)
           fetch-depth: 0     # gates come from releases/queue-moves.json's history (the file is trimmed to 6 hours)
-
       - name: Which handover is ready (gates and checks; cheap, before any setup)
+        id: next
         run: |
           git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/page-audit/release_send.py next --out ho
-          if [ -f ho/handover.env ]; then cat ho/handover.env >> "$GITHUB_ENV"; fi
+          if [ -f ho/handover.env ]; then . ho/handover.env; echo "pr=$HANDOVER_PR" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.next.outputs.pr != ''
+        with: { name: handover, path: ho/, retention-days: 1 }
 
+  send:
+    needs: pick
+    if: needs.pick.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read         # the PR's named tests run in this job: no write token exists here
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0, persist-credentials: false }
+      - name: The PR's head, as data (its handover and its tests)
+        run: git fetch -q "https://github.com/${{ github.repository }}" "+refs/pull/${{ needs.pick.outputs.pr }}/head:refs/remotes/origin/pr-${{ needs.pick.outputs.pr }}"
+      - uses: actions/download-artifact@v4
+        with: { name: handover, path: ho }
       - name: The live mirror and the test database (the one setup)
-        if: env.HANDOVER_PR != ''
         uses: ./.github/actions/site-test-setup
         timeout-minutes: 14
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
           mirror-fetch-depth: '300'   # send.py's stale-base check reads the syncs since the zip's base (package_gate.py)
-
       - name: send.py's door (no secrets, no git credential)
-        if: env.HANDOVER_PR != ''
-        env:
-          GH_TOKEN: ''
         run: |
-          k=http.https://github.com/.extraheader; h=$(git config --local --get "$k" || true); git config --local --unset-all "$k" || true
           rc=0; python3 tools/page-audit/release_send.py send --dir ho --mirror traverse-3way-sync || rc=$?
-          [ -n "$h" ] && git config --local "$k" "$h"
           echo "send exit $rc"
+          stem=$(python3 -c "import json;print(json.load(open('ho/handover.json'))['stem'])")
+          mkdir -p ho/out; for f in "releases/inbox/$stem.zip" "deliveries/$stem.json" deliveries/README.md; do
+            [ -f "$f" ] && { mkdir -p "ho/out/$(dirname "$f")"; cp "$f" "ho/out/$f"; }; done; true
+      - uses: actions/upload-artifact@v4
+        with: { name: sent, path: ho/, retention-days: 1 }
 
-      - name: main's code back before anything holds a write credential
-        if: env.HANDOVER_PR != ''
-        run: |
-          # the PR's laid-over tests, and anything a named test wrote, leave the tree; no git hook a test may have planted runs on the push
-          git checkout -q -- tools handoffs .github; git clean -fdq -- tools handoffs .github
-          git config --local core.hooksPath /dev/null
-          git status --short | grep -v -E '^( M|\?\?|A ) (deliveries/|releases/inbox/|releases/checkouts.json|ho/|site/|traverse-3way-sync/)' && { echo "::error::files outside send.py's outputs changed"; exit 1; } || true
-
+  land:
+    needs: [pick, send]
+    if: needs.pick.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - name: The PR's head
+        run: git fetch -q origin "+refs/pull/${{ needs.pick.outputs.pr }}/head:refs/remotes/origin/pr-${{ needs.pick.outputs.pr }}"
+      - uses: actions/download-artifact@v4   # the handover's facts as pick read them (never the send job's copy)
+        with: { name: handover, path: ho }
+      - uses: actions/download-artifact@v4
+        with: { name: sent, path: from-send }
+      - name: The live mirror (for the claims; no tests run in this job)
+        uses: ./.github/actions/site-test-setup
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          db: 'false'
+          chromium: 'false'
+          pytest: 'false'
       - name: Claims, the branch, the merge (main's code only)
-        if: env.HANDOVER_PR != ''
-        run: python3 tools/page-audit/release_send.py land --dir ho --mirror traverse-3way-sync
+        run: |
+          git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local core.hooksPath /dev/null
+          # from the send job only its verdict markers and send.py's three outputs, as files (never code that runs here)
+          for m in sent refused; do [ -f "from-send/$m" ] && head -c 600 "from-send/$m" > "ho/$m"; done
+          if [ -d from-send/out ]; then (cd from-send/out && find . -type f) | while read -r f; do
+            case "$f" in ./releases/inbox/*.zip|./deliveries/*.json|./deliveries/README.md) mkdir -p "$(dirname "$f")"; cp "from-send/out/$f" "$f";; esac; done; fi
+          python3 tools/page-audit/release_send.py land --dir ho --mirror traverse-3way-sync

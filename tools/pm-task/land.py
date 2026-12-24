@@ -316,15 +316,18 @@ def pushed_tip(branch, cwd, remote):
     return git('rev-parse', '-q', '--verify', '%s/%s' % (remote, branch), cwd=cwd, check=False)
 
 
-def land(zipname, gh, cwd='.', remote='origin', note='', expect=''):
+def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0):
     """-> (landed, line). expect (#2383, release-send.yml; CTO M5): the head sha that was verified; the PR is merged only at that sha
-    (or at the rebuild this run pushed on top of it), and refused if anyone else moved its head."""
+    (or at the rebuild this run pushed on top of it), and refused if anyone else moved its head. pr_number: the PR, named (never looked
+    up by its files, which GitHub may list late, CTO build review item 4)."""
     if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip', zipname or ''):
         return False, 'no zip named (%r)' % zipname
     sha = on_main(zipname, cwd, remote)
     if sha:
         return True, '%s is in main (%s)' % (zipname, sha)
-    pr = gh.pr_for(zipname)
+    pr = gh.pr(pr_number) if pr_number else gh.pr_for(zipname)
+    if pr_number and not pr.get('number'):
+        return False, 'PR #%d could not be read' % pr_number
     if pr is None:
         b = branch_with(zipname, cwd)
         if not b:
@@ -361,6 +364,8 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect=''):
         if cur.get('state') == 'closed' and not cur.get('merged'):
             return False, 'PR #%d was closed without merging' % n
         if cur.get('mergeable') is False:
+            if expect and pushed_tip(branch, cwd, remote) != expect:
+                return False, 'PR #%d\'s head moved after it was verified: refused before a rebuild' % n
             why = rebuild(branch, zipname, cwd, remote)
             if why:
                 return False, 'PR #%d does not merge with main: %s' % (n, why)
@@ -380,6 +385,8 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect=''):
         why = str(res.get('message', res))[:200]
         if not re.search(r'not mergeable|head branch was modified|Base branch was modified|merge conflict', why, re.I):
             return False, 'PR #%d was not merged: %s' % (n, why)
+        if expect and pushed_tip(branch, cwd, remote) != expect:
+            return False, 'PR #%d\'s head moved after it was verified: refused before a rebuild' % n
         why = rebuild(branch, zipname, cwd, remote)   # main moved between the check and the merge
         if why:
             return False, 'PR #%d does not merge with main: %s' % (n, why)

@@ -17,7 +17,7 @@ is Go. The repository is public: nothing here prints or records a mirror file's 
 Gates (gates()): read from releases/queue-moves.json's git history on main (the file is trimmed to 6 hours), the latest record per
 gate wins (a later No-go undoes a Go):
 - planning (the PM) and tier4 (when required) come from a session other than the builder's;
-- adr and build: their role's record (role agents may run as the builder's subagents: a known gap, ruled on by the Tier 4 session);
+- build: its role's record (role agents may run as the builder's subagents: a known gap, ruled on by the Tier 4 session);
 - build and tier4 must cite this zip's sha256 (--sha), so a Go on an earlier zip never approves a later one;
 - design: the ticket's latest DesignGate record is approve or notpage;
 - tier4 is required when the release is high-risk: a data_reason, drops, a migration, a pipeline file (send.py PIPELINE), or release.json's
@@ -132,7 +132,8 @@ def gates(moves, ticket, builder, zsha, risky, drops=False):
         d = m.get('design') or {}
         if d.get('kind') in ('approve', 'notpage', 'reopen', 'changes'):
             design = m
-    need = ['planning', 'adr', 'design', 'build'] + (['tier4'] if risky else [])
+    need = ['planning', 'design', 'build'] + (['tier4'] if risky else [])   # plan r3 (7): planning, build, tier4; design from DesignGate.
+    # 'adr' is recorded (the ADR manager's Planning check) but not required on its own: the PM's Planning Go comes after it.
     missing = []
     for g in need:
         if g == 'design':
@@ -148,11 +149,25 @@ def gates(moves, ticket, builder, zsha, risky, drops=False):
             missing.append('%s: its latest record is No-go (move %s)' % (g, m.get('n')))
         elif g in ('planning', 'tier4') and builder and sess_of(m) == builder:
             missing.append('%s: recorded by the builder\'s own session (move %s); it comes from another session' % (g, m.get('n')))
+        elif g == 'build' and not re.search(r'release\s*&?\s*(and\s*)?qa', str(r.get('role') or ''), re.I):
+            missing.append('build: its Go (move %s) is recorded as %r, not the Release & QA Engineering Lead' % (m.get('n'), r.get('role') or 'no role'))
+        elif g == 'tier4' and not str(r.get('role') or '').strip():
+            missing.append('tier4: its Go (move %s) names no executive role (--role cto, cio, …)' % m.get('n'))
         elif g in ('build', 'tier4') and r.get('sha') != zsha:
             missing.append('%s: its Go (move %s) cites %s, not this zip (%s)' % (g, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
     if drops and not any('Prior Ruling Check' in str((m.get('record') or {}).get('body', '')) for m in mine):
         missing.append('drops: no Prior Ruling Check recorded on the ticket (R3)')
     return not missing, missing
+
+
+def builder_problem(moves, ticket, builder):
+    """Pure (CTO M3; Release & QA r1 must-fix 1): the handover's session is the ticket's builder: it recorded the build's start on the
+    ticket (queue.py record <id> start). '' when it did. The rule that Planning and Tier 4 come from another session rests on it."""
+    starts = [m for m in moves if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start']
+    if any(sess_of(m) == builder for m in starts):
+        return ''
+    return ('the handover names %s as its builder, but that session recorded no start on #%s (queue.py record %s start --note …); '
+            'the builder is whoever started the build' % (builder, ticket, ticket))
 
 
 def checks_green(runs):
@@ -261,14 +276,19 @@ def candidate(pr, gh, cwd=DOCS):
     """-> (state, info): state 'ready' with the handover's facts, 'wait' (checks pending, gates not yet Go) or 'refused'."""
     n, head = pr['number'], pr['head']['sha']
     files = gh.files(n)
-    if not any(f.get('filename', '').startswith(HANDOVER) for f in files):
-        return 'skip', {}
-    stem, probs = handover_pair(files)
-    info = {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem}
-    if probs:
-        return 'refused', dict(info, why=probs)
     git('fetch', '-q', 'origin', '+refs/pull/%d/head:refs/remotes/origin/pr-%d' % (n, n), cwd=cwd, check=False)
-    zb, jb = show(head, HANDOVER + stem + '.zip', cwd), show(head, HANDOVER + stem + '.json', cwd)
+    sent = sent_handover(files, head, cwd)   # CTO build item 1: sent on an earlier run, not merged: landed, never stranded
+    if sent:
+        stem, jb = sent
+        zb, path = show(head, INBOX + stem + '.zip', cwd), INBOX
+    elif any(f.get('filename', '').startswith(HANDOVER) for f in files):
+        stem, probs = handover_pair(files)
+        if probs:
+            return 'refused', {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem, 'why': probs}
+        zb, jb, path = show(head, HANDOVER + stem + '.zip', cwd), show(head, HANDOVER + stem + '.json', cwd), HANDOVER
+    else:
+        return 'skip', {}
+    info = {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem, 'sent': bool(sent)}
     try:
         ho = json.loads(jb or b'')
         import io
@@ -282,7 +302,11 @@ def candidate(pr, gh, cwd=DOCS):
         return 'refused', dict(info, why=probs, ticket=ho.get('ticket'))
     zsha = hashlib.sha256(zb).hexdigest()
     risky = high_risk(names, plan, ho)
-    ok, missing = gates(moves_history(ho['ticket'], cwd), ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()))
+    moves = moves_history(ho['ticket'], cwd)
+    why = builder_problem(moves, ho['ticket'], ho['session'])
+    if why:
+        return 'refused', dict(info, why=[why], ticket=ho['ticket'])
+    ok, missing = gates(moves, ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()))
     info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky)
     if not ok:
         return 'wait', dict(info, why=missing)
@@ -294,9 +318,33 @@ def candidate(pr, gh, cwd=DOCS):
     return 'ready', info
 
 
+SENT_LINE = re.compile(r'^Handover: (\{.*\})\s*$', re.M)
+
+
+def sent_handover(files, head, cwd=DOCS):
+    """(stem, handover json bytes) when the PR's head is release-send's own commit (its handover already sent: the inbox zip, its
+    delivery record and the handover json in the message), else None."""
+    names = [f.get('filename', '') for f in files]
+    zips = [x for x in names if x.startswith(INBOX) and x.endswith('.zip')]
+    if len(zips) != 1 or any(x.startswith(HANDOVER) for x in names):
+        return None
+    try:
+        author, msg = git('log', '-1', '--format=%an%x00%B', head, cwd=cwd).split('\x00', 1)
+    except (RuntimeError, ValueError):
+        return None
+    m = SENT_LINE.search(msg)
+    stem = zips[0][len(INBOX):-4]
+    if author.strip() != 'release-send' or not m:
+        return None
+    return stem, m.group(1).encode()
+
+
 def cmd_next(a, gh=None, cwd=DOCS):
     gh = gh or GH()
     for pr in gh.open_prs():   # every run scans every open handover PR (CTO M12: a queued run's event may be dropped)
+        if recorded('release-send %s ' % str(pr['head']['sha'])[:12], cwd):   # CTO build item 2: a refused head waits for a new push
+            print('PR #%d: head %s was refused already; waiting for a new push.' % (pr['number'], str(pr['head']['sha'])[:12]))
+            continue
         state, info = candidate(pr, gh, cwd)
         if state == 'skip':
             continue
@@ -313,9 +361,9 @@ def cmd_next(a, gh=None, cwd=DOCS):
             continue
         os.makedirs(a.out, exist_ok=True)
         with open(os.path.join(a.out, info['stem'] + '.zip'), 'wb') as f:
-            f.write(show(info['head'], HANDOVER + info['stem'] + '.zip', cwd))
+            f.write(show(info['head'], (INBOX if info['sent'] else HANDOVER) + info['stem'] + '.zip', cwd))
         with open(os.path.join(a.out, 'handover.json'), 'w') as f:
-            json.dump({k: info[k] for k in ('pr', 'head', 'branch', 'stem', 'ticket', 'zsha', 'ho', 'risky')}, f)
+            json.dump({k: info[k] for k in ('pr', 'head', 'branch', 'stem', 'ticket', 'zsha', 'ho', 'risky', 'sent')}, f)
         with open(os.path.join(a.out, 'handover.env'), 'w') as f:
             f.write('HANDOVER_PR=%d\nHANDOVER_HEAD=%s\nHANDOVER_STEM=%s\n' % (info['pr'], info['head'], info['stem']))
         print('PR #%d ready: %s.zip (sha256 %s) for ticket #%s' % (info['pr'], info['stem'], info['zsha'], info['ticket']))
@@ -395,14 +443,17 @@ def cmd_land(a, gh=None, cwd=DOCS):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
     if os.path.exists(os.path.join(a.dir, 'refused')):
-        why = open(os.path.join(a.dir, 'refused')).read()
+        why = open(os.path.join(a.dir, 'refused')).read()[:600]
         key = refusal_key(h['head'], why)
         if not recorded(key, cwd):
             record(h['ticket'], 'result', '%s: PR #%d (%s.zip) not sent: %s. Next: the builder fixes the zip and pushes it to the branch.' % (key, h['pr'], h['stem'], why), cwd)
         return 1
     zipname = h['stem'] + '.zip'
     expect = h['head']
-    if open(os.path.join(a.dir, 'sent')).read() == 'now':
+    if not os.path.exists(os.path.join(a.dir, 'sent')):
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the send step left no verdict. Next: the next run sends it again.' % (h['pr'], zipname), cwd)
+        return 1
+    if open(os.path.join(a.dir, 'sent')).read().strip() == 'now':
         why = claims_on_main(h, a.mirror, os.path.join(a.dir, zipname), cwd)
         if why:
             record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s. Next: the session manager frees or waits for the claim.' % (h['pr'], zipname, why), cwd)
@@ -412,7 +463,7 @@ def cmd_land(a, gh=None, cwd=DOCS):
             record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: its head moved after it was verified, or the push was refused. '
                    'The next run checks it again.' % (h['pr'], zipname), cwd)
             return 1
-    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect)
+    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'])
     if landed:
         gh.dispatch('queue-ping.yml')   # land() dispatched release-ping.yml; a push with the workflow's token starts no workflow
     run = os.environ.get('RUN_URL', '')
@@ -439,8 +490,10 @@ def put_outputs(h, cwd=DOCS):
                 shutil.copyfile(src, os.path.join(wt, o))
                 git('add', '--', o, cwd=wt)
         git('rm', '-q', '--', HANDOVER + h['stem'] + '.zip', HANDOVER + h['stem'] + '.json', cwd=wt)
-        git('-c', 'user.name=release-send', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '-m',
-            'Release %s: sent by release-send.yml for #%s (handover sha256 %s)' % (zipname, h['ticket'], h['zsha'][:16]), cwd=wt)
+        git('-c', 'user.name=release-send', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q',
+            '--author=release-send <41898282+github-actions[bot]@users.noreply.github.com>', '-m',
+            'Release %s: sent by release-send.yml for #%s (handover sha256 %s)\n\nHandover: %s' % (
+                zipname, h['ticket'], h['zsha'][:16], json.dumps(h['ho'], sort_keys=True)), cwd=wt)
         sha = git('rev-parse', 'HEAD', cwd=wt).strip()
         p = subprocess.run(['git', 'push', '-q', '--force-with-lease=refs/heads/%s:%s' % (h['branch'], h['head']), 'origin',
                             'HEAD:refs/heads/' + h['branch']], cwd=wt, capture_output=True, text=True)

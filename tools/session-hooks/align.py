@@ -224,8 +224,12 @@ def release_problem(tk, c, where):
     if not c.get('release_send_only') or not tk:
         return ''
     cmd = os.path.basename(tk[0])
-    if cmd.startswith('python') and any(t.endswith('tools/page-audit/send.py') or t == 'send.py' for t in tk[1:3]):
+    runs = lambda name, path: cmd == name or (cmd.startswith(('python', 'env', 'uv', 'exec', 'nohup', 'timeout')) and
+                                              any(t.endswith(path) or t == name for t in tk[1:]))
+    if runs('send.py', 'tools/page-audit/send.py'):
         return 'send.py run by a session (the workflow sends a handed-over release)'
+    if runs('land.py', 'tools/pm-task/land.py'):
+        return 'land.py run by a session (it merges a release PR; release-send.yml runs it once the gates are Go)'
     if cmd == 'gh':
         merge = ('pr' in tk and 'merge' in tk) or any(re.search(r'pulls/\d+/merge$', x.strip('/')) for x in tk)
         if merge and branch_adds_release(where):
@@ -285,7 +289,8 @@ def pre(event, env, root=ROOT):
             nxt = ('hand a change over as a release (releases/handover/ on a claude/ PR)' if c.get('release_send_only') else 'send a change as a release with send.py') + ', move a ticket with queue.py or support_move.py, read the live site with live-read.yml'
         if why:
             return 2, ('Refused by the session-alignment hook (#2276 move 20505): %s, in `%s`. Work reaches main and the live site only through the gated tools '
-                       '(send.py, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (why, seg[:120], nxt))
+                       '(%s, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (
+                           why, seg[:120], 'the release handover' if c.get('release_send_only') else 'send.py', nxt))
     return 0, ''
 
 

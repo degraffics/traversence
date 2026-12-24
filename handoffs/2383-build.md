@@ -15,7 +15,31 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 
 `releases/rules.json` `session_hooks.release_send_only` is **false** in this build. While it is false, sessions still send as before, and the hook's new refusals and handover start text stay off. The session manager flips it to true once the first release through release-send.yml is Live; setting it back to false undoes it. A merged release is withdrawn on staging, or reverted by a PR.
 
+## r2 (after the Build reviews: Release & QA No-go 21181, CTO No-go 21182)
+
+- **The builder is the session that started the build.** The handover's session must have recorded a `start` on the ticket (`builder_problem`).
+- **adr is no longer a required gate.** Plan r3 (7) requires planning, build and tier4; adr is still recorded.
+- **Gate roles are checked.** A build Go must be the Release & QA Engineering Lead's, and a tier4 Go must name an executive role.
+- **The workflow is three jobs.**
+  - `pick` runs main's code with write access: it reads the gates and records refusals.
+  - `send` is read only: the PR's tests run there, and no write token exists in that job.
+  - `land` runs main's code with write access. It takes the handover facts from pick's artifact, and only send's verdict markers and send.py's three outputs, as files.
+- **A sent-but-unmerged PR is found again.** release-send's own commit carries `Handover: {json}` and lands on the next run, so it is never stranded.
+- **A refused head is skipped** until a new push.
+- **`land()` takes the PR number** rather than looking it up, and **refuses before any rebuild if the head moved** after verification.
+- **The hook also refuses a session's `land.py`**, plus `./send.py`, `env python3 …` and `python3 -B -I …`. Its refusal text follows the switch.
+- **New tests:** put_outputs (lease on the verified head) and the sent-PR recovery.
+
 ## Known limits (for the Tier 4 session, move 21166)
+
+- **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.
+- **High-risk detection** comes from code for data_reason, drops, migrations and the send.py PIPELINE. 0180's other territories rely on release.json's own `high_risk` (TeamRunner::TIER3_AREAS is on the mirror, not read here). For Tier 4.
+- **send.py's verdict comes from the send job,** where the PR's named tests run, so a malicious test could forge a "sent" marker or the outputs. Limited to same-repo claude/ authors (repo writers). The write token is never in that job.
+- **Hook gap:** `gh pr merge <n>` from a checkout that isn't the release branch still passes, because the hook reads only the local branch diff (15 s, fails open).
+- **Stopping the workflow** takes `gh workflow disable release-send.yml`. `release_send_only` is the sessions' side only.
+- **Root-only local MariaDB:** send.py's chain test now fills DB_USERNAME/DB_PASSWORD as tv/tv. A session whose local database has only root writes `tools/test-db.local.json`.
+- **Pre-existing:** `tools/support-step5-tests/engine_child.php` connects with an empty password, so engine.php can't pass under tv/tv.
+
 
 - The named tests a PR carries run inside the job that has the private mirror on disk. Mitigations:
   - no secret and no git credential during that step;

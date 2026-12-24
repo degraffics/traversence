@@ -153,14 +153,15 @@ class Next(unittest.TestCase):
         self.run_next(FakeGH([self.pr], self.fs, red)); self.run_next(FakeGH([self.pr], self.fs, red))
         self.assertEqual(len(self.recorded), 1); self.assertIn('checks on', self.recorded[0][2])
 
-    def test_a_gate_still_open_waits_without_a_record(self):
+    def test_a_handover_naming_a_session_that_never_started_the_build_is_refused(self):
         sh('git', 'commit', '--allow-empty', '-qm', 'x', cwd=self.c)
-        bad = dict(HO, ticket=2379, session=gt.PM)   # the PM as builder: its own planning Go no longer counts
+        bad = dict(HO, ticket=2379, session=gt.PM)   # the PM named as builder: it never started the build, so it can't take the role
         open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w').write(json.dumps(bad))
         sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'pm builds', cwd=self.c)
         self.pr['head']['sha'] = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
         out = self.run_next(FakeGH([self.pr], self.fs))
-        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env'))); self.assertEqual(self.recorded, [])
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env')))
+        self.assertEqual(len(self.recorded), 1); self.assertIn('recorded no start on #2379', self.recorded[0][2])
 
     def test_a_pr_without_a_handover_is_left_alone(self):
         out = self.run_next(FakeGH([self.pr], files('handoffs/x.md')))
@@ -183,14 +184,62 @@ class Land(unittest.TestCase):
         self.assertFalse(ok); self.assertIn("head moved after it was verified", line)
 
 
+class PutOutputs(unittest.TestCase):
+    """send.py's outputs on the PR's branch (lease on the verified head), and a sent-but-unmerged PR found again (never stranded)."""
+
+    def setUp(self):
+        self.o = tempfile.mkdtemp(); sh('git', 'init', '-q', '--bare', '-b', 'main', self.o)
+        self.c = os.path.join(tempfile.mkdtemp(), 'c'); sh('git', 'clone', '-q', self.o, self.c)
+        sh('git', 'commit', '--allow-empty', '-qm', 'init', cwd=self.c); sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=self.c)
+        sh('git', 'checkout', '-q', '-b', 'claude/x-2379', cwd=self.c)
+        os.makedirs(os.path.join(self.c, 'releases', 'handover'))
+        open(os.path.join(self.c, 'releases', 'handover', 'x.zip'), 'wb').write(zbytes())
+        json.dump(HO, open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w'))
+        sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'handover', cwd=self.c); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=self.c)
+        self.head = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        sh('git', 'checkout', '-q', 'main', cwd=self.c)   # the workflow's tree is main's, with send.py's outputs written into it
+        os.makedirs(os.path.join(self.c, 'releases', 'inbox')); os.makedirs(os.path.join(self.c, 'deliveries'))
+        open(os.path.join(self.c, 'releases', 'inbox', 'x.zip'), 'wb').write(zbytes())
+        open(os.path.join(self.c, 'deliveries', 'x.json'), 'w').write('{}'); open(os.path.join(self.c, 'deliveries', 'README.md'), 'w').write('log')
+        self.h = {'pr': 7, 'head': self.head, 'branch': 'claude/x-2379', 'stem': 'x', 'ticket': 2379, 'zsha': 'a' * 64, 'ho': HO}
+
+    def test_outputs_replace_the_handover_on_the_branch_and_the_pr_is_found_again(self):
+        sha = rs.put_outputs(self.h, self.c)
+        self.assertTrue(sha)
+        sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        self.assertEqual(sh('git', 'rev-parse', 'origin/claude/x-2379', cwd=self.c), sha)
+        tree = sh('git', 'ls-tree', '-r', '--name-only', sha, cwd=self.c).split()
+        self.assertIn('releases/inbox/x.zip', tree); self.assertIn('deliveries/x.json', tree); self.assertNotIn('releases/handover/x.zip', tree)
+        fs = files('releases/inbox/x.zip', 'deliveries/x.json', 'deliveries/README.md')
+        stem, jb = rs.sent_handover(fs, sha, self.c)
+        self.assertEqual((stem, json.loads(jb)), ('x', HO))
+        self.assertIsNone(rs.sent_handover(fs, self.head, self.c))   # a builder's own commit is never taken as sent
+
+    def test_a_head_that_moved_after_verification_is_not_pushed_over(self):
+        w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
+        sh('git', 'commit', '--allow-empty', '-qm', 'builder pushes later', cwd=w); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=w)
+        self.assertEqual(rs.put_outputs(self.h, self.c), '')
+
+
 class Workflow(unittest.TestCase):
-    def test_the_workflow_runs_mains_code_with_one_group_and_no_secret_in_the_send_step(self):
-        y = open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')).read()
-        self.assertIn('pull_request_target', y); self.assertIn('ref: main', y); self.assertIn('group: release-send', y)
-        self.assertIn('cancel-in-progress: false', y)
-        send = y.split("- name: send.py's door")[1].split('- name:')[0]
-        self.assertNotIn('secrets.', send); self.assertIn('--unset-all', send); self.assertIn("GH_TOKEN: ''", send)
-        self.assertIn('core.hooksPath /dev/null', y)
+    def test_the_pr_code_runs_in_a_job_with_no_write_token_and_land_trusts_only_pick(self):
+        import yaml
+        y = yaml.safe_load(open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')))
+        on = y.get('on', y.get(True))
+        self.assertIn('pull_request_target', on); self.assertEqual(y['concurrency'], {'group': 'release-send', 'cancel-in-progress': False})
+        self.assertEqual(y['permissions'], {'contents': 'read'})
+        send, land, pick = y['jobs']['send'], y['jobs']['land'], y['jobs']['pick']
+        self.assertEqual(send['permissions'], {'contents': 'read'})
+        co = send['steps'][0]
+        self.assertEqual((co['with']['ref'], co['with']['persist-credentials']), ('main', False))
+        for job in (send, land, pick):
+            self.assertEqual(job['steps'][0]['with']['ref'], 'main')
+        sendtext = yaml.safe_dump(send)
+        self.assertNotIn('github.token', sendtext); self.assertNotIn('GH_TOKEN', sendtext)
+        landtext = yaml.safe_dump(land)
+        self.assertIn('name: handover, path: ho', open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')).read())
+        self.assertIn('core.hooksPath /dev/null', landtext)
+        self.assertNotIn('release_send.py send', landtext)
 
 
 if __name__ == '__main__':
