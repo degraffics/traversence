@@ -1,0 +1,49 @@
+{
+    "id": 842,
+    "title": "Design gate: no mockup before Planning's ADR check; the ADR manager reviews each behaviour a mockup shows",
+    "why": "Queue move 20814 (Jason, 2026-12-24: 'Yes we must follow our process always'; machinery, taken at once per his ruling of the same day). #2372's cart reached Design with no Planning ADR check and its mockups invented a two-wallet checkout (move 20810) that nine specialists and the CFO passed, each reviewing only its lens. Fixed at the cause in DesignGate (R3, R3a, decisions/0184 §3's Planning and Design rows): for a page-changing Work ticket at Planning, missing() names \"the ADR manager's check (Planning)\" until the ticket carries an ADR check (the site's own AdrCheck record, or a record by the ADR manager's role) with no ADR question open; until then the ADR manager is the one asked (design_due) and no mockup is asked for. A mockup recorded before the check is refused with that reason. Mockups recorded before this release (#2372's included) keep counting once the check lands: the ADR manager reviews them per behaviour, and one drawn against a decision ('breaks <decision>') or setting what nothing sets ('Suggest a change') is sent back; nothing else is redrawn. Only a row written past the class after the release, before the check, is not counted. The ADR manager is named on every page change's review and answers, for each behaviour the mockup shows, the decision that sets it; one no decision sets is \"Suggest a change to <decision>\", which makes the review 'changes' (even sent as a pass), holds the ticket for a ruling by its tier and asks the Project Manager to route it (R20) before the designer redraws. A later ADR question holds the ticket again without undoing a mockup made after the check. FAQ 0110 and 0760 updated. Review round (ADR manager, CTO planning and code, Release & QA; recorded on #2376): R20's other sources count as set (faq.md#…, Terms/Privacy, OutsideServices.php, a queue ruling); 'breaks <decision>' is a changes for the designer; the site runs its own ADR check on a page ticket with none (autoCheck, R0); an ADR question is answered only by an ADR record after it; a record that completes the check asks the next role at once (QueueDispatch::record → onAdr, R38); the check is read once per request and forgotten on each record; mockups from before this release keep counting (no redraws, no rounds spent); the ADR manager can't be taken off; after an ADR changes the PM is given the ruling command and the designer the redraw command. Design gate (the PM's ruling, move 20997: it changes a page): the UI/UX designer's mockup in three rounds (moves 21014, 21039, 21050; design/2376-design-gate/, 7 views at 1280 and 390), reviewed by the UI/UX reviewer, the Simplicity Guardian, the Editorial Director, the Editor, the Release & QA Lead and the Staff Views advocate, each as its own agent: rows named 'ADR manager · Planning check' and 'ADR manager · mockup review (Design)'; the waiting row names who answers and where; the review row 'Names the decision behind each thing the mockup does; asks for changes where none does'; the ADR manager's changes row shows only its open items and leads the next line; FAQ 0760 says four things. Older page issues found on the way (a changes row's tone, the status lines' ×) are their own ticket (support move 279).",
+    "proposals": "",
+    "zip": "design-gate-adr-2376-4.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/010-getting-started/0110-who-designs-a-change-before-it-s-built.md": {
+            "sha": "4db346b080460552019497d89fae00e9d1baf22c4f5a2d44701ee463938a8c87",
+            "size": 1224,
+            "live_was": "5f6fddc5be8b8d0a5c5f1daeb3be87698907dccc22f0bc83965fe4edbed3307b"
+        },
+        "app/ui/faq/030-the-directory-get-local/0760-i-m-on-the-traversence-team-why-is-a-ticket-that-changes-a-p.md": {
+            "sha": "fd93af13fd025b7d7966a5d359d555abfdf5f122403a4105d5d824588c41a7c2",
+            "size": 2967,
+            "live_was": "448ee0a0aa823f9ed01b9957000a2ac730bbbefca3fabfc4753a6313e976626e"
+        },
+        "app/lib/DesignGate.php": {
+            "sha": "9d9dab68aa6567432538fca7ee00027d4a2b0220e318d82238a162c37f83c43c",
+            "size": 45879,
+            "live_was": "3c708a6144d7ec553b849010456bd4b1107fd6fa59d42d3599b9ec5ebc3cef7a"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "a91cae435a6eb6a049828246c6cd12ee6d7b2e839a01ba1712bd80aef8d8aed9",
+            "size": 70482,
+            "live_was": "4bfca78469b9174a925b1d4b5a025af4b34a3560f9fa203c5bb4665e904ed3e1"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T17:04:13+00:00",
+            "by": 0,
+            "msg": "Uploaded design-gate-adr-2376-4.zip: 4 files."
+        }
+    ]
+}
