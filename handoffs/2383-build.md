@@ -41,13 +41,15 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 - **No "already sent" trust at all.** Any workflow's token makes github-actions[bot] statuses, so r3's mark was forgeable; it is removed. A PR whose pair was already replaced by send.py's outputs is sent again, through send.py's whole door, from main's tree (its delivery record is on the branch only), and every gate and the PR-files rule apply. A forged "sent" commit gains nothing but a fresh send.
 - **The recovery reads only this PR's own commits** (`origin/main..head`), never main's history. `land.rebuild()` carries the Handover line into its rebuild commit.
 - **Dedupe window:** the refused-head skip reads the 6-hour trimmed queue file, so after the trim a refused head is tried and recorded again (one setup every 6 hours, not every run). Stated, not fixed.
-- **Untested end to end:** `cmd_send`, `claims_on_main`, a successful `cmd_land`, the zip-sha refusal, the gate re-read, and the rebuild carrying the Handover line.
+- **An unmerged resend is skipped until someone pushes:** its "sent, not merged" record is keyed `release-send <head12>`, and `cmd_next` skips that head. The resend commit is made with `--allow-empty`, so identical outputs never crash it. Release & QA r4 found this retry loop.
+- **Untested end to end:** `cmd_send`, `claims_on_main`, a successful `cmd_land`, the zip-sha refusal, the gate re-read, the rebuild carrying the Handover line, and the forged-commit case run through `cmd_next` (its test only reads the source).
 
 ## Known limits (for the Tier 4 session, move 21166)
 
 - **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.
 - **High-risk detection** comes from code for data_reason, drops, migrations and the send.py PIPELINE. 0180's other territories rely on release.json's own `high_risk` (TeamRunner::TIER3_AREAS is on the mirror, not read here). For Tier 4.
 - **send.py's verdict comes from the send job,** where the PR's named tests run, so a malicious test could forge a "sent" marker or the outputs. Limited to same-repo claude/ authors (repo writers). The write token is never in that job.
+- **Background processes in the send job:** a process a PR test leaves running could rewrite the send job's verdict files (`sent`/`refused` and the three outputs) before the artifact upload. Land re-checks the zip's sha, the gates and the claims, but not send.py's door itself (zip check, named tests). Options: run the named tests isolated (another user or a container), or accept it as stated. CTO r4.
 - **Hook gap:** `gh pr merge <n>` from a checkout that isn't the release branch still passes, because the hook reads only the local branch diff (15 s, fails open).
 - **Stopping the workflow** takes `gh workflow disable release-send.yml`. `release_send_only` is the sessions' side only.
 - **Root-only local MariaDB:** send.py's chain test now fills DB_USERNAME/DB_PASSWORD as tv/tv. A session whose local database has only root writes `tools/test-db.local.json`.

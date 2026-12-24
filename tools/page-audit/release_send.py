@@ -456,7 +456,10 @@ def cmd_land(a, gh=None, cwd=DOCS):
     if not os.path.exists(os.path.join(a.dir, 'sent')):
         record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the send step left no verdict. Next: the next run sends it again.' % (h['pr'], zipname), cwd)
         return 1
-    if open(os.path.join(a.dir, 'sent')).read().strip() == 'now':
+    if open(os.path.join(a.dir, 'sent')).read().strip() != 'now':   # CTO r4 must-fix 2: no marker skips the checks below
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the send step\'s verdict is unreadable.' % (h['pr'], zipname), cwd)
+        return 1
+    if True:
         why = claims_on_main(h, a.mirror, os.path.join(a.dir, zipname), cwd)
         if why:
             record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s. Next: the session manager frees or waits for the claim.' % (h['pr'], zipname, why), cwd)
@@ -482,8 +485,10 @@ def cmd_land(a, gh=None, cwd=DOCS):
     if landed:
         gh.dispatch('queue-ping.yml')   # land() dispatched release-ping.yml; a push with the workflow's token starts no workflow
     run = os.environ.get('RUN_URL', '')
+    # not merged: keyed on the head it left (Release & QA r4 must-fix 2), so cmd_next skips that head until someone pushes again
+    tip = '' if landed else (landing.pushed_tip(h['branch'], cwd, 'origin') or expect)
     record(h['ticket'], 'release' if landed else 'result', '%s: PR #%d %s.zip (sha256 %s): %s%s.' % (
-        'Sent and merged by code (release-send)' if landed else 'release-send: sent, not merged', h['pr'], h['stem'], h['zsha'],
+        'Sent and merged by code (release-send)' if landed else refusal_key(tip, line) + ': sent, not merged', h['pr'], h['stem'], h['zsha'],
         line, (', run ' + run) if run else ''), cwd)
     print(line)
     return 0 if landed else 1
@@ -505,7 +510,7 @@ def put_outputs(h, cwd=DOCS):
                 shutil.copyfile(src, os.path.join(wt, o))
                 git('add', '--', o, cwd=wt)
         git('rm', '-q', '--ignore-unmatch', '--', HANDOVER + h['stem'] + '.zip', HANDOVER + h['stem'] + '.json', cwd=wt)   # gone already on a resend
-        git('-c', 'user.name=release-send', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q',
+        git('-c', 'user.name=release-send', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '--allow-empty',
             '--author=release-send <41898282+github-actions[bot]@users.noreply.github.com>', '-m',
             'Release %s: sent by release-send.yml for #%s (handover sha256 %s)\n\nHandover: %s' % (
                 zipname, h['ticket'], h['zsha'][:16], json.dumps(h['ho'], sort_keys=True)), cwd=wt)

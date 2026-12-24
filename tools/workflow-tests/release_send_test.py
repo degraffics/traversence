@@ -103,9 +103,6 @@ class FakeGH:
     def dispatch(self, wf):
         self.done.append(wf)
 
-    def statuses(self, sha):
-        return []
-
 
 class Next(unittest.TestCase):
     """cmd_next on a real git history: main holds the ticket's gate moves in releases/queue-moves.json (one per commit, then trimmed),
@@ -187,14 +184,6 @@ class Land(unittest.TestCase):
         self.assertFalse(ok); self.assertIn("head moved after it was verified", line)
 
 
-class Statuses:
-    def __init__(self, by_sha):
-        self.by_sha = by_sha
-
-    def statuses(self, sha):
-        return self.by_sha.get(sha, [])
-
-
 class PutOutputs(unittest.TestCase):
     """send.py's outputs on the PR's branch (lease on the verified head), and a sent-but-unmerged PR found again (never stranded)."""
 
@@ -226,6 +215,25 @@ class PutOutputs(unittest.TestCase):
         self.assertEqual((stem, json.loads(jb)), ('x', HO))   # found again, and sent again through send.py's whole door
         self.assertIsNone(rs.sent_handover(fs, self.head, self.c))   # the builder's own head still holds its pair: a fresh handover
         self.assertIsNone(rs.sent_handover(fs + files('app/lib/Anything.php'), sha, self.c))   # nothing else rides along
+
+    def test_a_head_that_moved_after_verification_is_not_pushed_over(self):
+        w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
+        sh('git', 'commit', '--allow-empty', '-qm', 'builder pushes later', cwd=w); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=w)
+        self.assertEqual(rs.put_outputs(self.h, self.c), '')
+
+    def test_a_resend_with_the_pair_gone_pushes_again_and_an_unmerged_head_is_skipped_next_run(self):
+        sha = rs.put_outputs(self.h, self.c)
+        sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        again = rs.put_outputs(dict(self.h, head=sha), self.c)   # identical outputs, pair already gone: still one new commit, leased
+        self.assertTrue(again); self.assertNotEqual(again, sha)
+        key = rs.refusal_key(again, 'PR #7 was not merged')
+        recorded = [key + ': sent, not merged']
+        rs_recorded = rs.recorded
+        try:
+            rs.recorded = lambda k, cwd=None: any(k in r for r in recorded)
+            self.assertTrue(rs.recorded('release-send %s ' % again[:12]))   # the prefix cmd_next skips on
+        finally:
+            rs.recorded = rs_recorded
 
     def test_only_this_prs_commits_are_read_never_mains_history(self):
         other = dict(HO, ticket=1111, drops='x')
