@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
-    "kind": "result",
-    "body": "Build done on branch claude/dispatch-ref-2379 at 3f66f4fc3; zip dispatch-ref-2379.zip rebuilt on Sync 16:09 UTC. It carries every Planning condition: CTO 1-8 (move 20966), the ADR manager's defects and the one-retry fetch (20964), CIO 1-4 (20969), and the design gate's six passes (round 6, move 21023). New: support_move.py cannot --push; the map is complete (map_check Go). Tests on MariaDB: dispatch_ref 38/38, ticket_tz.mjs 40/40, next_step 26, task_contract 31, no_dead_ends 22, r5f 40, r5t 59, r5h 9, r5i 16, b1 35, pause_allow 12, lost_calls 4, task_states 37, ticket 27, ticket_true 15, all passing. Next: the CTO's and the Release & QA Lead's Build reviews (each its own agent, running), then send.py.",
-    "role": ""
-   },
-   "n": 21058,
-   "at": "2026-12-24T16:45:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
     "kind": "decision",
     "body": "Release & QA Build review (as its own agent): Go. It built a fresh root (the live mirror's HEAD plus the zip) and re-ran every suite one at a time on MariaDB. Done-when: dispatch_ref.php 38/0 (all four negative tests pass), ticket_tz.mjs 40/40, next_step 26/0, task_contract 31/0. Others pass: no_dead_ends 22, r5f 40, r5t 59, lost_calls 4, task_states 37, pause_allow 12, ticket 27, ticket_true 15, test_support_move_result OK. No regression against the unchanged mirror: the only failures there are this ticket's own new checks. php -l clean on 6 files; PHP 8.0 clean; the zip holds only app/ and website/ (R13, R11); the workflow parses; two FAQ entries (R16).",
     "role": "Release & QA Engineering Lead"
@@ -4621,7 +4610,18 @@
    },
    "n": 21457,
    "at": "2026-12-24T22:52:21Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+   "id": 2398,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO): GO WITH CONDITIONS, on plan r1 (handoffs/2398-stale-base-plan.md at 1dbd7744d). C1 to C4 go into the plan before the PM's Planning Go; I check them at Build, with no second Planning read by me. A review, not a structured gate.\n\nPrior Ruling Check: already set, no new rule. 0183 (\"PRE-STAGE re-reads the newest live copy and refuses a stale base\"), R10, and package_gate.py's header (\"or can't be shown not to\"). The depth of 300 is #2383's (CTO M4) and stays. This repairs the code to match them.\n\nTHE DEFECT is as described. Reproduced on the 300-deep live copy: base 22:30 (1 later sync) and base 20:00 (4), a file no sync touched, both refused as too shallow; with the proposed query both go. One nuance: a sync committed in second 00 of the base's minute does make today's check pass, so \"can't be\" is \"almost never\".\n\nDOES THE QUERY PROVE IT? Yes for a straight line with commit times in order, which the mirror is (300 commits: 0 merges, 0 out of order, every subject a Sync, each commit 0 to 59 seconds after its named minute). Timezone and minute rounding hold. When the oldest commit held is the base's own sync it still refuses: the safe side. On histories the mirror doesn't have it can be wrong: a merge whose side branch is cut off, or a misdated commit, goes. Accepted, with the assumption stated in the code (C4).\n\nBUT IT LETS STALE ZIPS THROUGH IN TWO CASES that today's false refusal hides on a shallow copy. Both reproduced in small repos; neither is in the plan:\n(a) The listing fails partway. sync_log ignores git log's exit code. A listing that died after its first commit (exit 128) lost a later sync that changed the zip's file: refused today, goes with the plan. Test 7 covers only the new question.\n(b) A later sync moved or renamed the zip's file. git log --name-only gives only the new name: refused today, goes with the plan. A non-ASCII path does the same, because git quotes it. Neither is in the 300 live commits (no deletion or rename under the site folders, no such path at HEAD), so this is a guard, not a live fault.\n\nCONDITIONS\nC1. sync_log reads the exit codes. If the listing's git log or the shallow question fails, complete is False and the commits read so far are still returned, so a partial listing is refused. The --until question counts only with exit 0 and an answer.\nC2. The listing runs with --no-renames and -c core.quotePath=false. The plan's \"the listing itself is unchanged\" is corrected to say so.\nC3. Tests, all through the real sync_log on a real shallow clone: add a listing that fails partway after at least one commit, a later sync that moved the zip's file, and a non-ASCII path; each refused. Test 3 must use a file that is not in the oldest commit's tree: git lists that commit as adding every file, so a file already there is refused by name, not as too shallow. Assert that case too. Make git fail with a stand-in git on PATH, not a stand-in log. State which tests fail on today's code: of the plan's seven, only test 1; the others guard what must stay.\nC4. A comment beside the query states what it relies on: one straight line, commit times in order.\n\nIntegration map: right, not complete. Add release_send.py (runs send.py in the send and land jobs and reduces its refusal in public()), next_step.py (the Next line), tools/page-audit/test_checkout_hooks.py (runs send.py through the door with the real sync_log) and tools/workflow-tests/release_send_test.py; run those two suites also. Add pm-task.yml and pm-run.yml, whose builders run send.py on a mirror at the action's default depth of 1: they still refuse any base older than that one commit, correctly. No other code calls sync_log or stale_base.\n\nFOUND BESIDE IT, LEFT ALONE\n1. Mirror that isn't a checkout, or a failing git log, passes: right to leave the not-a-checkout case (existing suites pass such a folder, and the workflow always has a real one), but it needs its own ticket. Wrong to leave a failing git log whole: the partial case is C1. A git log that fails with nothing read still passes, and goes in that ticket.\n2. The refusal can name a file no sync changed when the copy doesn't reach the base: right to leave. It is refused either way.\n3. The Next line for too shallow: right to leave, it is #2397's.\nAlso for that separate ticket, not this one; all pass today on a full copy too: a base time later than the mirror's newest sync, or one that names no real sync, is taken as given; a later commit whose subject isn't \"Sync:\" is ignored; a second sync in the base's own minute is ignored.\n\nDone when: donewhen.py reads it and finds tools/support-step3-tests/stale_base_test.py by name. The gates and the way back are right: no zip, a revert PR.\n\nWhat I ran: today's sync_log, the plan's version and one with C2's flags, through stale_base, on 14 cases in small repos and the 2 real bases; the partial-listing case on a blobless shallow clone. The existing suites pass on today's code: test_package_gate 15, test_gate_tooling 23 (1 skipped), test_no_dead_ends 16, test_checkout_hooks 5, release_send_test 27. Not run: C1's exit-code change itself, send.py directly, release-send.yml.",
+    "role": "CTO"
+   },
+   "n": 21458,
+   "at": "2026-12-24T22:52:43Z"
   }
  ],
- "last_n": 21457
+ "last_n": 21458
 }
