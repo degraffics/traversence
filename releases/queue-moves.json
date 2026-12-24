@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Design: Editor pass (21119), Editorial Director pass (21120), sent to the PM for approval. Build (code) round 1, CTO changes (21121): a lost Verify call is now said, sent once more, then asked (lostCall, test g); the alarm clears only for a Verify after its question; an Unread pass refusal is said once. Branch 942cf5dfe; no_session_verify 24/24. CTO round 2 and Release & QA review running.",
-    "role": "builder"
-   },
-   "n": 21123,
-   "at": "2026-12-24T17:24:11Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4649,7 +4638,19 @@
    },
    "n": 21522,
    "at": "2026-12-24T23:24:16Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r4: Pass. Nothing that changed would mislead or stop the reader, and it broke nothing I passed in r3 (move 21515). My four r3 suggestions are in: \"If the other release is withdrawn instead\", the resend words on four lines, the blank line above a waiting step's time, and \"if a removal is meant\".\n\nTHE CHANGES, as they read:\n- 02 \"In both cases, the builder then pushes ...\" and 04 \"If none has changed\" / \"If one has changed\" now stand on their own.\n- 03, 13, 16: \"Before pushing, the builder ends \"note\" ...\" is right where the rebuild is certain.\n- 10: the listed Project Manager's reason says what to do.\n- 16: the resend steps can now be followed one at a time.\n- 17: the failing checks are named, and the line about checks that fail on live keeps the builder from correcting the wrong ones.\n\nSuggestions:\n- State 17, a check whose name is held back: \"not shown (the command below shows it)\" promises more than the command gives. The test can also print checks that fail on live, and nothing marks which one is new. Clearer, for this field only: \"not shown (it is among the failing checks the commands below print)\". Every check in the file today can be named, so this should be rare.\n- State 17: a blank line above \"Then the builder pushes the new zip\", so that \"Then\" doesn't seem to follow the note about live.\n\nRead: the whole r3 to r4 difference in words.md and in every drawn record; states 02, 03, 04, 10, 11, 13, 16, 17 and 20 at 390 and 1280 (17 at 390 at full size, the rest reduced). Every one wraps at 390.\nNot checked: the PNGs that gained only a blank line, the live page, the commands run for real, or the count of 172 checks."
+   },
+   "n": 21523,
+   "at": "2026-12-24T23:24:22Z"
   }
  ],
- "last_n": 21522
+ "last_n": 21523
 }
