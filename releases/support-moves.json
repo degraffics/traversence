@@ -3592,6 +3592,42 @@
    "evidence": "item 1 Unread; item 2 Unread; item 3 Unread",
    "session": "support-live-read (workflow run 51678731720)",
    "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 315,
+   "task": 293,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PM answers task 293's stop (support moves 310, 313). Sending the site email is not an agent's job: since #849 (Work #2393, live 22:30 UTC) the Reply step drafts and records a Founder ticket's reply by code at the next all-Go Verify. The ticket must not resolve on its cut Done-when (5 of 9 items; SupportRun cut it at 2000 characters, fixed by Work #2387, not live yet), so it is held Pending on #2387.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 293,
+     "reason": "An agent cannot send the site email; since #849 the Reply step records the Founder reply by code (Work #2393)."
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager answered task 293: withdrawn, and the reply is handled by #849 code.",
+     "cite": "Work #2393 (release #849); queue move 21412"
+    },
+    {
+     "type": "move",
+     "event": "verify_fail",
+     "reason": "The Done-when is cut: items 6-9 were lost to the 2000-character limit and wait on #2387 (Work #2387), so a 5-item Go cannot resolve the ticket.",
+     "cite": "decisions/0184 \u00a73; queue move 21221"
+    },
+    {
+     "type": "move",
+     "event": "pend",
+     "kind": "ticket",
+     "detail": "#2387",
+     "reason": "Held until Work #2387 (a Done-when is never cut) is live and the PM re-saves the full 9-item Done-when.",
+     "cite": "PM decision, queue moves 21401/21402"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
