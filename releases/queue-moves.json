@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Jason, 2026-12-18 ~19:05 UTC, on the live ticket page at 390 (TRV-20261218-00002): 'Make the font size a little smaller.' His direction is the ruling (R20). Released in r5d or the next small release: ticket page text one step smaller at 390 and 1280 within the brand scale; evidence = renders at both widths against the current live page; Done when: /admin/dashboard/support/2, Test Executive, 390 and 1280, request text renders one step smaller than before.",
-    "role": "ceo"
-   },
-   "n": 20481,
-   "at": "2026-12-18T19:06:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Jason, 2026-12-18 ~19:10 UTC: 'expecting me to manually do [a task] is a complete failure in support. I did say manual in regards to how we are processing start to end tasking, but not manually doing a task\u2026 Deadends! Address false labels and dead-end with accurate solutions.' His direction is the ruling (R20); 0184 \u00a78 'he does tasks by hand at first' is read as orchestration only (docs note to follow). Findings: (1) false label: a task row shows 'Agent Project Manager' while nothing runs it; (2) dead end: a task with no executor. Decision (Tier IV; Prior Ruling Check: R0 agents/sessions mirror roles, R23 see it/do it/confirmed, R38 events, 0184 \u00a75 evidence, existing tools TeamRunner::route() code\u2192batch\u2192session and TaskCall \u2192 pm-task.yml): r5f moves ahead of r5e and becomes: every support task is run by its agent on the event it is created (no Run click needed; Run stays for a retry): TeamRunner::route picks code, batch or a session task; a session task goes through TaskCall's Task Brief and pm-task.yml, re-enabled for support-queue tasks only; the outcome comes back as task_done with its evidence through support-moves.json, refused without evidence. The Agent column states the true executor state, never a bare role: 'Project Manager \u00b7 running (call <id>)', 'Done \u00b7 evidence', or 'No-go: <reason> \u00b7 Next: <step>, <owner>, <time>'. A task whose role has no runner yet says so and escalates to the senior CEO, who runs it as a session mirroring that role. Done when: on /admin/dashboard/support/3 (Test Executive, 390 and 1280) the task 'Confirm category and area' shows a running or done state with evidence without anyone ticking it.",
     "role": "ceo"
    },
@@ -4634,7 +4623,18 @@
    },
    "n": 20880,
    "at": "2026-12-24T15:21:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): money checks for Jason's move 20880 (the hold covers any item whose delivery has a step that can fail), plus the catalog list he asked for. Checks: nothing is captured until every held item's provisioning step has passed its confirm check, all inside the 2-minute window (20865) and any 'more time' Jason sets. The confirm check reads the result (the row, the quota, the registrar's answer), not that the call returned. If any item's check fails and can't be fixed in the window, that item comes off the order (its new total and tax shown first), and the rest is captured once, or the whole hold is voided at the deadline (20854, 20872). Delivery of a held item is undone or never shown if the hold is voided, so nothing is delivered unpaid. All of 20862, 20872 and 20879 apply. Catalog list, from live code (Billing::PLANS/ADDONS/ADDON_SETUP, OneOffs::KINDS, QrIssue, AccountDomains) and decisions. This is the CFO's read; the ADR manager confirms it on the ticket. Qualify, confirmable in seconds: (1) domains, purchase and renewal: Name.com, external (0169 \u00a71a; 20755, 20768). (2) Storage packs storage_25 to storage_5tb: quota raised and read back (Billing; 20880). (3) Plans, Personal Plus/Pro, listing plans and the QR plan: the subscription row and Billing::syncTier (plan_tier, SupportAccess::sync), whose failures today only go to error_log. (4) The AI credits pack ai_50: the monthly credits granted and read back. (5) A month of Pro (OneOffs pro_month, Billing::oneMonth): today a failure after the charge is 'Needs attention \u2026 or refund'. (6) Keep in 4K (OneOffs keep_4k, MemberPosts::keep): today it can fail after the charge. (7) GO Codes: issued, and their trvgo.us address answering. 0098 today: 'nothing can stop the order being marked paid'. Qualify once built: (8) Shop apps and add-ons with a partner's API onboarding (0155 \u00a71 step 2, 0169's lifecycle, 1Password first): onboarding must confirm inside the window, or the app is left out of the hold (Jason's call per app). Don't fit a 2-minute window, so suggest leaving them out of the hold, for Jason: (9) the Maps add-on's $125 setup (maps_location, Billing::ADDON_SETUP), if setup is work by our team; (10) printed and made-to-order products: 0098 already invoices them when the proof is approved; (11) services such as White Glove, design and video (0154 \u00a73): human work over days. Suggestion for these: charge on their own existing terms (invoice on approval, or charged now with 0178's fix, credit, then refund), never held.",
+    "role": "cfo"
+   },
+   "n": 20881,
+   "at": "2026-12-24T15:22:31Z"
   }
  ],
- "last_n": 20880
+ "last_n": 20881
 }
