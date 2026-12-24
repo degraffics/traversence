@@ -10,7 +10,10 @@
 //      round's Verify goes out at once; a second Live event runs nothing again;
 //  (c) a release that doesn't change the engine reads only the ticket whose task names it; another is untouched;
 //  (d) while paused, only the allow list is read; (e) staging reads nothing; (f) Tier V is never touched;
-//  (g) the clock doesn't escalate a Verifying ticket while its Verify by code is under way; it does without one, or past VERIFY_WAIT_MIN.
+//  (g) the clock doesn't escalate a Verifying ticket while its Verify by code is under way; it does without one, or past VERIFY_WAIT_MIN;
+//  (h) a status's time allowed measures waiting, never working: a Running task, a sent one, the pause hold the clock (Jason, 2026-12-24);
+//  (i) the loop: the window is the priority a person or intake set, never shrunk by the clock's own raises (which still show it late);
+//  (j) the byte check's path (a later process) reads the tickets again too; (k) a double withdrawal writes no "Refused" line.
 //   MYSQL_TEST_DSN=… php tools/support-step5-tests/live_rederive.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -144,12 +147,65 @@ try {
     $pdo->exec("UPDATE support_thread SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE) WHERE ticket_id = $gn"); $pdo->exec("UPDATE support_tickets SET status_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE) WHERE id = $gn"); $pdo->exec("UPDATE support_tasks SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE), done_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE) WHERE ticket_id = $gn");
     $ok('(g) a ticket with no Done-when never holds the clock (verifyWhy\'s other reasons)', !$S::verifyRunning($pdo, $S::ticket($pdo, $gn)));
     $rt = $addTask($gn, 'Read Done-when item 1 (Verify Unread, call sv-x): …', 'verify', 'Operations & Reconciliation Manager', 'Running');
+    $pdo->prepare('UPDATE support_tasks SET call_id = ? WHERE id = ?')->execute(['st-' . $rt . '-' . gmdate('ymdHis'), $rt]);
     $ok('(g) a reader task\'s running session holds it', $S::verifyRunning($pdo, $S::ticket($pdo, $gn)));
     $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn' WHERE id = ?")->execute([$rt]);
     $g2 = $mk('Clock as before', $DW); $missed($g2);
     $pdo->exec("UPDATE support_thread SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE) WHERE ticket_id = $g2"); $pdo->exec("UPDATE support_tickets SET status_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE) WHERE id = $g2"); $pdo->exec("UPDATE support_tasks SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE), done_at = IF(done_at IS NULL, NULL, DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE)) WHERE ticket_id = $g2");
     $S::tick($pdo);
     $ok('(g) with no Verify under way the clock escalates as before', $status($g2) === 'Escalated', $status($g2));
+
+    // ---- (h) the clock measures waiting, never working (Jason, 2026-12-24) ----------------------------------------------------------------
+    $back = function (int $id, int $min) use ($pdo) {   // every trace of activity $min minutes ago
+        $pdo->exec("UPDATE support_thread SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL $min MINUTE) WHERE ticket_id = $id");
+        $pdo->exec("UPDATE support_tickets SET status_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL $min MINUTE) WHERE id = $id");
+        $pdo->exec("UPDATE support_tasks SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL $min MINUTE), done_at = IF(done_at IS NULL, NULL, DATE_SUB(UTC_TIMESTAMP(), INTERVAL $min MINUTE)) WHERE ticket_id = $id");
+    };
+    $h1 = $mk('A task runs', null); $missed($h1); $pdo->exec("UPDATE support_tasks SET status = 'Done' WHERE ticket_id = $h1 AND status <> 'Done'");
+    $ht = $addTask($h1, 'Check the page', 'task', 'Project Manager', 'Running'); $back($h1, 30);
+    $pdo->prepare('UPDATE support_tasks SET call_id = ? WHERE id = ?')->execute(['st-' . $ht . '-' . gmdate('ymdHis', time() - 30 * 60), $ht]); $S::tick($pdo);
+    $ok('(h) a Running task holds the clock (Critical Verifying, 30 minutes): not escalated', $status($h1) === 'Verifying' && $S::working($pdo, $S::ticket($pdo, $h1)) === 'a task is running', $status($h1));
+    $pdo->prepare("UPDATE support_tasks SET status = 'Queued' WHERE id = ?")->execute([$ht]); $S::tick($pdo);
+    $ok('(h) a task sent, its start not yet confirmed, holds it too', $status($h1) === 'Verifying');
+    $pdo->prepare('UPDATE support_tasks SET call_id = ? WHERE id = ?')->execute(['st-' . $ht . '-' . gmdate('ymdHis', time() - 95 * 60), $ht]);
+    $ok('(h) but not past its lost-call window (SupportRun::LOST_CALL_MIN; lostCalls takes it)', $S::working($pdo, $S::ticket($pdo, $h1)) === '');
+    $pdo->prepare("UPDATE support_tasks SET status = 'Done', call_id = '', done_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE) WHERE id = ?")->execute([$ht]);
+    file_put_contents($pf, json_encode(['why' => 'test pause', 'allow' => []])); $S::tick($pdo);
+    $ok('(h) the pause holding its tasks holds the clock (a wait the system made)', $status($h1) === 'Verifying');
+    @unlink($pf); $S::tick($pdo);
+    $ok('(h) once nothing works and nothing holds it, the time allowed passes as before', $status($h1) === 'Escalated', $status($h1));
+
+    // ---- (i) the loop: the clock's own raises never shrink the window ------------------------------------------------------------------
+    $i1 = $mk('Routine, raised twice', null); $missed($i1); $pdo->exec("UPDATE support_tasks SET status = 'Done' WHERE ticket_id = $i1 AND status <> 'Done'");
+    $pdo->exec("UPDATE support_tickets SET priority = 4 WHERE id = $i1");
+    foreach (['Due', 'Urgent'] as $k => $pn) { $S::line($pdo, $i1, 'status', 'the clock', 'Time allowed passed: 30 minutes in Diagnosing, 15 allowed (now ' . $pn . '; the tier stays I)', 'Diagnosing', 'Escalated'); }
+    $pdo->exec("UPDATE support_tickets SET priority = 2 WHERE id = $i1");
+    $ok('(i) windowPriority: Urgent now, Routine as set (two raises by the clock)', $S::windowPriority($pdo, $S::ticket($pdo, $i1)) === 4, $S::windowPriority($pdo, $S::ticket($pdo, $i1)));
+    $back($i1, 20); $S::tick($pdo);
+    $ok('(i) 20 minutes in Verifying: Urgent\'s 15 would fire, Routine\'s 240 doesn\'t: not escalated', $status($i1) === 'Verifying', $status($i1));
+    $S::line($pdo, $i1, 'action', 'Project Manager', 'Priority Routine → Urgent: the Founder is waiting'); $back($i1, 20);
+    $ok('(i) a person\'s change sets the window again (Urgent)', $S::windowPriority($pdo, $S::ticket($pdo, $i1)) === 2);
+    $S::tick($pdo);
+    $ok('(i) and then the clock fires on Urgent\'s 15 minutes', $status($i1) === 'Escalated', $status($i1));
+    $ok('(i) the clock still raises it (a late ticket is shown late, #2328)', (int) $S::ticket($pdo, $i1)['priority'] === 1);
+    $ok('(i) its window is still the person\'s Urgent', $S::windowPriority($pdo, $S::ticket($pdo, $i1)) === 2);
+
+    // ---- (j) the byte check (a later process: the release's own classes) reads the tickets again too -----------------------------------
+    $j = $mk('Byte-check path', $DW); $missed($j); $S::verifyOnEntry($pdo, $j);
+    $pdo->exec("UPDATE support_thread SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 70 MINUTE) WHERE ticket_id = $j AND body LIKE 'Verify sent by code%'");
+    $ja = $addTask($j, 'Check the copy', 'task', 'Project Manager', 'No-go', 'Question to Project Manager: (No-go: the call to Project Manager\'s session did not start (GitHub said 422: client_payload is too large..))');
+    $ref = new ReflectionProperty('Database', 'instance'); $ref->setAccessible(true); $ref->setValue(null, $pdo);
+    $sl = new ReflectionMethod('ReleaseWatch', 'supportLive'); $sl->setAccessible(true);
+    $rj = $release($ENGINE); unset($rj['state']); $sent = [];
+    $sl->invoke(null, $rj, 'test-' . $rj['id']);
+    $ok('(j) the byte check (no Work ticket linked) runs the machinery-stopped task once more', $taskCalls($ja) === 1, array_column($sent, 0));
+    $sl->invoke(null, $rj, 'test-' . $rj['id']);
+    $ok('(j) and only once per release', $taskCalls($ja) === 1);
+
+    // ---- (k) two processes withdrawing the same task leave no "Refused" line ----------------------------------------------------------
+    $k1 = $mk('Twice', $DW); $missed($k1); $kv = $addTask($k1, 'Verify: each Done-when as a defined check', 'verify', 'Operations & Reconciliation Manager', 'No-go');
+    $S::supersededVerifyTasks($pdo, $S::ticket($pdo, $k1)); $S::supersededVerifyTasks($pdo, $S::ticket($pdo, $k1));
+    $ok('(k) withdrawn once, no "Refused" line', (string) $task($kv)['status'] === 'Withdrawn' && $lines($k1, 'Refused%') === 0 && $lines($k1, '%task_withdraw: task #' . $kv . ' %') === 1);
 } finally {
     if ($kept !== null) file_put_contents($pf, $kept); else @unlink($pf);
 }

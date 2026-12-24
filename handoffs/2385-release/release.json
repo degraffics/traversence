@@ -1,7 +1,7 @@
 {
  "ticket": 2385,
- "title": "A release's Live event reads again, at once, the support tickets it can unblock; superseded verify tasks never hold a ticket",
- "why": "Queue move 21171 (machinery, move 20950; R38): after #843-#846 went live, ticket TRV-20261218-00002 stayed Escalated (live read run 51646246201, 18:44 UTC): held by session verify tasks #844 no longer makes and an Answer task GitHub refused (422, fixed by #2379); nothing re-read it on the Live event.",
+ "title": "The support clock measures waiting, never working, and its own raises never shrink the window; a release's Live event reads again the tickets it can unblock",
+ "why": "Queue move 21171 (machinery, move 20950; R38): after #843-#846 went live, ticket TRV-20261218-00002 stayed Escalated (live read run 51646246201, 18:44 UTC): held by session verify tasks #844 no longer makes and an Answer task GitHub refused (422, fixed by #2379); nothing re-read it on the Live event. Jason, 2026-12-24 ('What about the 5 minute timer firing stalled states?'): the root cause is the clock, which escalated ticket 2 while its own Verify ran and, by raising its priority, shortened its window to 5 minutes.",
  "scope": [
   "app/lib/SupportQueue.php",
   "app/lib/ReleaseWatch.php",
@@ -9,21 +9,42 @@
   "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md"
  ],
  "changes": [
-  {"what": "A release's Live event (and its byte check, a later process) reads again the open tickets it can unblock: every one when it changes the support engine, else those whose task names it or whose Work ticket is its; inside the pause's allow list; 30-second budget", "where": "ReleaseWatch::onLive, ReleaseWatch::supportLive, SupportQueue::onReleaseLive, touchesEngine, namesRelease"},
-  {"what": "A No-go session verify task, or a reader task of a round that is over, on a ticket whose Done-when code reads is withdrawn by code through the one applier, with its Undo line, its alarm cleared", "where": "SupportQueue::supersededVerifyTasks, derive"},
-  {"what": "An engine release's Live runs once more each No-go task whose call GitHub refused for good, once per task and release", "where": "SupportQueue::rerunMachineStops"},
-  {"what": "Suggest a change to 0184 §2 (note): the clock does not escalate a Verifying ticket while its Verify by code or a reader's session is reading", "where": "SupportQueue::tick, verifyRunning"},
-  {"what": "One process at a time sends a round's Verify by code", "where": "SupportQueue::verifyOnEntry (GET_LOCK)"},
-  {"what": "FAQ: the Live re-read, the withdrawn verify tasks, the time allowed while checked (R16)", "where": "app/ui/faq/180-work-queue/0060, 0020"}
+  {
+   "what": "A release's Live event (and its byte check, a later process) reads again the open tickets it can unblock: every one when it changes the support engine, else those whose task names it or whose Work ticket is its; inside the pause's allow list; 30-second budget",
+   "where": "ReleaseWatch::onLive, ReleaseWatch::supportLive, SupportQueue::onReleaseLive, touchesEngine, namesRelease"
+  },
+  {
+   "what": "A No-go session verify task, or a reader task of a round that is over, on a ticket whose Done-when code reads is withdrawn by code through the one applier, with its Undo line, its alarm cleared",
+   "where": "SupportQueue::supersededVerifyTasks, derive"
+  },
+  {
+   "what": "An engine release's Live runs once more each No-go task whose call GitHub refused for good, once per task and release",
+   "where": "SupportQueue::rerunMachineStops"
+  },
+  {
+   "what": "Suggest a change to 0184 §2 (note): a status's time allowed measures waiting, never working: no time_exceeded while a task runs or its call awaits its start (within LOST_CALL_MIN), while Verify by code or a reader reads, or while the pause holds its tasks; the window is the priority a person or intake set, never shrunk by the clock's own raises",
+   "where": "SupportQueue::tick, working, windowPriority, verifyRunning"
+  },
+  {
+   "what": "One process at a time sends a round's Verify by code",
+   "where": "SupportQueue::verifyOnEntry (GET_LOCK)"
+  },
+  {
+   "what": "FAQ: the Live re-read, the withdrawn verify tasks, the time allowed while checked (R16)",
+   "where": "app/ui/faq/180-work-queue/0060, 0020"
+  }
  ],
  "tests": [
   "tools/support-step5-tests/live_rederive.php",
+  "tools/support-step5-tests/r5t.php",
+  "tools/support-step5-tests/task_states.php",
   "tools/support-step5-tests/no_session_verify.php",
   "tools/support-step5-tests/verify_by_code_paths.php",
   "tools/support-step5-tests/next_step.php",
   "tools/support-step5-tests/no_dead_ends.php",
-  "tools/support-step5-tests/pause_allow.php"
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/lost_calls.php"
  ],
  "map": "handoffs/2385-map.json",
- "evidence": "Live mirror e9109d1 (Sync 2026-12-24 18:34 UTC) with this release laid over it, MariaDB 10.11 local: live_rederive 31/0 (fails on the live code); every other support-step5 test, the guard sweep and the release watch give the same lines before and after (handoffs/2385-plan.md, Round 2)."
+ "evidence": "Live mirror e9109d1 (Sync 2026-12-24 18:34 UTC) with this release laid over it, MariaDB local, each on copies with and without the live pause file: live_rederive 45/0 (fails on the live code); r5t and task_states updated to the rule (pass on both); every other support test's lines identical before and after (handoffs/2385-plan.md, Rounds 2 and 3)."
 }

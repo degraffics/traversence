@@ -110,7 +110,9 @@
   "app/lib/SupportRun.php:lastVerify",
   "app/lib/SupportRun.php:paused",
   "app/lib/ControlAlarms.php:clear",
-  "app/lib/ControlAlarms.php:openOf"
+  "app/lib/ControlAlarms.php:openOf",
+  "app/lib/SupportQueue.php:save",
+  "app/lib/SupportRun.php:lostCalls"
  ],
  "new": [
   {
@@ -239,6 +241,48 @@
     "found": [
      "app/lib/SupportQueue.php:1484 deriveAll (LIMIT 500)",
      "app/lib/ReleaseWatch.php:48 MAX_WAITING"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:working",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "capacity_wait",
+     "lastActivity",
+     "LOST_CALL_MIN"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:875 tick (capacity_wait skip)",
+     "app/lib/SupportRun.php:687 LOST_CALL_MIN"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:windowPriority",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "the tier stays",
+     "Priority ",
+     "ALLOWED"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1084 apply (the clock's raise line)",
+     "app/lib/SupportQueue.php:351 save (a person's Priority A → B line)"
     ]
    }
   }
