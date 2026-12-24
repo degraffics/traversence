@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Planning round 1 changes (ADR manager move 21084, CTO move 21089) fixed on branch claude/site-test-setup-2377 at cc359ede: the Reply step loads in Verifying (load's dependency loop), a stopped Verify asks the PM once with an alarm (roundNote/roundAlarm), guard reads a tests folder + repo-only exemption + literal mirror, cp -a, whole-word 3+ word proofs, setup timeout 14, test_env SITE_* to the layover, FAQ 0060. Claims taken over (SupportQueue.php codeVerifies,load,phaseWhy,roundAlarm,roundNote,verifyOnEntry; FAQ 0060). no_session_verify.php 16/16 (fails on live and round-0), next_step 26, gate 102, page 31, page.mjs 46, no new fails. Planning round 2 reviews running.",
-    "role": "builder"
-   },
-   "n": 21102,
-   "at": "2026-12-24T17:10:51Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4714,7 +4703,20 @@
    },
    "n": 21508,
    "at": "2026-12-24T23:10:46Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+   "id": 2398,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. GO WITH CONDITIONS on head 9991e48117e6c4538ad008a06604c4d0931a03bd (PR #2891, the follow-up to #2890; test file only, no zip).\n\nFILES. GitHub shows this head and one file, tools/support-step3-tests/stale_base_test.py (+4 -1), byte-identical to the copy I tested. Its local merge with origin/main 5fc94e27f is clean; GitHub's mergeable field read 'unknown'. The builder holds the claim on it until 03:09 UTC.\n\nNOTHING WEAKENED. Compared by syntax tree with the head I gated (9ec1804a1): every class, function and constant is identical, 11 tests. The only changes are the GIT_CONFIG clearing at the top and unittest.main(argv=sys.argv[:1]).\n\nTHE RUNNER REPORTS BOTH WAYS. Through the real donewhen.run_tests, with the file found by the ticket's name: ok True, 11 run, with the GIT_CONFIG_* variables set and unset. With the package_gate.py from before #2890: ok False, 11 run, 4 fail, the false refusal among them. With six single breaks of today's package_gate.py (always complete, never complete, listing's exit code ignored, renames on, quotePath on, --until's exit code ignored): ok False each time, on the case meant to catch it.\nRUN DIRECTLY: 11 pass, exit 0, with the variables set and unset. test_package_gate passes.\n\nCLEARING GIT_CONFIG HIDES NO FAULT IN THIS FIX. The version without the clearing passes directly with this session's variables set, and also with quotePath and renames forced on through them. Without the clearing, the runner's half-dropped variables make git refuse every command, so nothing could be tested.\nSEEN BESIDE IT, already ticketed: with git refusing every command, stale_base() on the real mirror gives no refusal (nothing read, no later sync seen). That is the unread-mirror case of the ticket opened by move 21459, not new here and not caused by this PR.\n\nThis meets the part of Q2 (move 21483) that concerns this file; the runner's own fix stays with the ticket opened by move 21484.\n\nCONDITIONS\nR1. Merge only this head, after a Tier 4 Go naming it (move 21487 names #2890's head, not this one), and with no release-send run in progress. A new commit needs this gate again. A blocked merge goes to the session manager.\nR2. Verifying's second half stands unchanged (Q3, move 21483): the first real handover sent after a later sync that changed none of its files is not refused as a stale base. This PR proves nothing about that, and the ticket is not Resolved before it.\n\nWAY BACK: revert this PR; the test then runs only directly, and the fix in main is untouched.\nNOT RUN: send.py on a real handover, release-send.yml, the other suites (no code they read changed), PHP and page tests.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21509,
+   "at": "2026-12-24T23:11:00Z"
   }
  ],
- "last_n": 21508
+ "last_n": 21509
 }
