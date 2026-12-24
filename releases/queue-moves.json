@@ -1,148 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (the hold's catalog list, Jason's 20880; confirming the CFO's 20881 against the decisions and the live catalog code, traverse-3way-sync main 815e33c): by the ADR manager.\nConfirmed, qualify (a delivery step that can fail, with a confirm check that reads the result):\n(1) Domains, purchase and renewal: confirmed. 0169 \u00a71a (Domain Purchase and Domain Renewal products, registered through Name.com); Jason 20755, 20768; AccountDomains.\n(2) Storage packs storage_25, 50, 100, 250, 1tb and 5tb: confirmed. Billing::ADDONS (GB per pack), Billing::addAddon; 0108; Jason 20880 names storage.\n(3) Plans: confirmed. Billing::PLANS: basic, core, strategic, cornerstone, personal_plus, personal_pro, qr_plan. The step that can fail: Billing::syncTier (entities.plan_tier, SupportAccess::sync, which grants White Glove access on Strategic and Cornerstone, 0117) and ShortCodes::paidPlan for the QR plan (Billing.php ~260). Each catches its failure to error_log only (Billing.php ~260, ~611-612), so today the money is taken and the delivery can silently fail.\n(4) AI credits ai_50: confirmed. Billing::ADDONS (50 credits a month).\n(5) A month of Pro: confirmed. OneOffs::KINDS pro_month; Billing::oneMonth; 0154 'Built: one cart'.\n(6) Keep in 4K: confirmed. OneOffs::KINDS keep_4k; MemberPosts::keep/keepMedia; 0154 (keep_hd = 1 after the charge).\n(7) GO Codes: confirmed. QrIssue issue and the trvgo.us address; 0096. Note: 0098 line 334 says 'nothing can stop the order being marked paid (a failure is noted for the team)'. Holding GO Codes changes that rule: Suggest a change to 0098 (Tier 4, CFO), citing 20880.\n(8) Shop apps and partner add-ons, once built: confirmed as the rule. 0155 \u00a71 step 2 (when paid, the site calls the company's API to create or enable it), 0169's lifecycle. Not in the live catalog yet.\nCorrections and additions:\n(a) The Maps add-on is two lines, not one. Billing::ADDONS maps_location is $50 a month per location (qty = locations; ADDON_PLANS basic and up), plus ADDON_SETUP $125 once. commercial.md \u00a72 line 178 makes the setup team work (profile audit, data verification, category engineering, coordinate locking), and 0035 makes it a Service. Both lines are delivered by our team, so both stay out of the hold, as (9)-(11) are. The monthly line is still written to the subscription row at once, like a pack.\n(b) Business email, text and push packs (0154 \u00a76, commercial.md \u00a72) aren't in Billing::ADDONS. They qualify once built, under the pack rule (2).\n(c) Renewals: Jason's 20768 holds domain renewals only. Open: whether plan and pack renewals (Billing::renew, off-session, failures to error_log ~600) are held too. Suggestion: they're charged as today, because a renewal's delivery is the period's row written in the same step; a failed renewal keeps 0108's retries after 3 and 7 days (Terms 'Declined payments').\nOut of the hold: (9) the Maps setup, with (a); (10) printed and made-to-order products: 0098 invoices them when the proof is approved, and the Terms #fix-credit-refund say they're final once approved; (11) services such as White Glove work, design and video: 0154 \u00a73 and \u00a76, 0035 Services, human work over days. Each is charged on its existing terms (0178: fix, credit, then refund), never held. These are confirmed as the CFO's suggestion.\nFor Jason (20880 asks that the list be brought to him, through the Cart/Shop session): items (1)-(8), out (9)-(11) with (a), and open (c). Nothing changes on the site.",
-    "role": "adr-manager"
-   },
-   "n": 20884,
-   "at": "2026-12-24T15:23:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r21: pass; the window and hold reach no guest screen (GO Codes only, charged at once). Build: guest sign-in to the person's own cart, and if it holds a domain, Review says 'Your GO Codes go live once the order is charged'; guest failure states."
-   },
-   "n": 20885,
-   "at": "2026-12-24T15:24:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): approved (round 21, design/2372-cart/ at 8f95c8c, PR #2856, move 20882; replaces 20866, now against Jason's 20854, 20865, 20878 and 20880, and my 20862, 20872, 20879 and 20881). Passes: one order with one $32.25 hold, captured once, in full or for $16.26 ($15.99 released), and the new total shown before capture (0098). A 2-minute timer on #done, #resolving and #regfail. #regfail's choices are Remove it and pay $16.26, or Cancel the order and release the hold, and with no choice at the deadline the hold is released and nothing charged (20865). #timeout: nothing charged, the hold released, may show as pending, everything still in the cart with each problem's next step (R26, 0154 \u00a76). The progress lines never say charged before capture (20879 point 4). Nothing starts or is added before capture, line by line, for the plan, the 50 GB, the GO Code and the domain (20880). 'Held or charged' wording, the renewal measured from the start, and one receipt with the charge. Brew House: $21.35 held on its own wallet. 'More time' is drawn as a placeholder; the +2 minutes, up to twice, is the suggestion in 20883, open for Jason, not assumed. Build conditions: (a) #declined for a held order reads 'nothing was held or charged'. (b) Try again after #timeout or a cancel goes back through Review with the total, and Place order makes a new hold on a new attempt key; the old hold must be confirmed released first (20879 point 1). (c) The sandbox gate before Build: partial capture, single capture, and a void seconds after authorizing, recorded in 0098 (R29). (d) Each held item's confirm check reads the real result before capture (20881). (e) 6-9 of 20740, 20757, 20769, 20872 and 20879 all carry.",
-    "role": "cfo"
-   },
-   "n": 20886,
-   "at": "2026-12-24T15:24:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r21: pass; each account's money on its own card through the window. Build: #bizdone 'we'll email billing@brewhouse.example either way'; Brew House's resolving/regfail/timeout/partial reuse Sam's ('Remove it and pay $5.36')."
-   },
-   "n": 20887,
-   "at": "2026-12-24T15:24:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-member",
-    "verdict": "pass",
-    "note": "r21: pass (text). Build: with the hold capped, Review's renewals go back to 'Jan 24'; #timeout says the name isn't held."
-   },
-   "n": 20888,
-   "at": "2026-12-24T15:24:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r21: pass. Build: #timeout one button (Back to my cart) and one link (Find another name), drop the row's Try again; #done's badge shows the busy spinner; #resolving's mockup note to the end."
-   },
-   "n": 20889,
-   "at": "2026-12-24T15:24:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "r21: pass; nothing new on the page. Build check: when a hold is voided on #timeout, cancel the registration request at Name.com or delete the domain in its grace period, so a private person's details aren't left on an unpaid registration; Access::can() and WHOIS as before. 0066 n/a."
-   },
-   "n": 20890,
-   "at": "2026-12-24T15:24:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "r21: pass. Build: #resolving 'If it isn't sorted before the time runs out, the hold is released'; Review's held line adds the 2-minute release; #regfail's button 'Cancel the order'."
-   },
-   "n": 20891,
-   "at": "2026-12-24T15:24:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "r21: pass; every window state drawn, no sideways scroll at 390. Build: the leave-the-page line made true ('If something needs your choice, it's here for 2 minutes; after that nothing is charged and we email you'); More time's final words wait on Jason (move 20883); Brew House reuses the member's #timeout and #regfail."
-   },
-   "n": 20892,
-   "at": "2026-12-24T15:24:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r21: pass; the window reads plainly. Build: #done's spinner at 3:1 or more; #resolving's time limit in its notice; the button 'Give it 2 more minutes'."
-   },
-   "n": 20893,
-   "at": "2026-12-24T15:24:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@8f95c8c (PR #2856)",
-    "note": "UI/UX reviewer: pass (round 21, 8f95c8c). 27 states at 1280, 390 and 360: no overflow, no script errors. My r20 item is applied: #done and #resolving end with 'See this order'; #resolving adds 'More time \u00b7 2 minutes' (its amount open with Jason, move 20865, shown as a mockup note). #timeout reads true (nothing charged, hold released, everything back in the cart, Back to my cart, Try again, Find another name). Build notes, not blocking: (a) #resolving still has no 'Ask our team' (asked in move 20871); add it under See this order for someone who can't wait (R26). (b) The countdown chip ('0:48 left') needs a polite live region that announces at most each 30 s, not every second, and must not be the only cue: the text already says what happens. One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20894,
-   "at": "2026-12-24T15:24:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (his direction, the ruling, R20; settles move 20884's open point, extends 20768): plan and pack renewals are held the same way as domain renewals: the card is authorized, the renewal is applied and its confirm check passes, then the hold is captured; a failure is resolved silently if it can be, else the hold is released and nothing is charged, with Needs attention raised so the plan or pack never lapses unannounced. Recorded by the session manager.",
-    "role": ""
-   },
-   "n": 20895,
-   "at": "2026-12-24T15:24:52Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -5220,7 +5078,20 @@
    },
    "n": 21337,
    "at": "2026-12-24T21:23:40Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: No-go. CTO, Planning, round 2 (Prior Ruling Check and integration map): Changes. Kept from round 1: held reply sent once (reply_step c), pre-send privacy failure stops (f), finish closes every reply task, diff current, map_check Go; reply_step 29/29, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 with the same 2 failures on the mirror (pre-existing). Probe (MariaDB) found states without a true exit: 1) SupportQueue.php:956-963 RETRY_MAX gave_up escalates but leaves the Reply task Queued 'waiting for the held email's next try' (written at SupportRun.php:1206): untrue. At Tier V (:961 refuses) it sits until the watchdog's 24h timeout (SupportRun.php:517-520), whose block retry (338-341 -> replyStep 1246 -> draftReply 1194, non-auto, passes the retry:0 line) sends a 2nd email to the address that failed 5 tries. Fix: gave_up takes replyStop as a sent failure (one question, no resend); draftReply treats a gave_up or bounced line since the Go as failed on every path but the PM's Run. 2) A bounce asks twice (the task's question plus the escalation) and each escalation answer (afterAnswered SupportRun.php:630 -> higher_tier_acted -> load -> new Reply task) resends automatically and escalates again: probe went Tier II->V with 5 emails to a refusing address. After a bounce, re-entry must not send; only Run (or a changed address) sends once. 3) Run, or the watchdog's timeout, on a Reply task while Escalated hits SupportRun.php:145: 'No-go: no reply text is written yet; the Customer Support Specialists draft it': untrue words, a second question. 4) A Done reply task keeps next_step 'waiting for the held email' (stale). 5) Tests: gave_up at Tier I and V (counted sends, task stopped once); bounce -> answer -> sends and tiers counted; Run while Escalated words.",
+    "role": "CTO",
+    "gate": "planning",
+    "verdict": "nogo"
+   },
+   "n": 21338,
+   "at": "2026-12-24T21:25:01Z"
   }
  ],
- "last_n": 21336
+ "last_n": 21338
 }
