@@ -1,76 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Design round 1: Editor (21114) and Editorial Director (21113) asked for wording changes to FAQ 0060; both applied (branch 788c9b838). Design round 2 reviews running. Build reviews running: CTO (code), Release & QA (fresh root).",
-    "role": "builder"
-   },
-   "n": 21115,
-   "at": "2026-12-24T17:21:30Z"
-  },
-  {
-   "session": "Editor (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "Round 2: pass. All three missing behaviours are now in and true to the code: the pass by itself once the reply is delivered after an all-Go (passAfterReply), the wait while the check's workflow is off with the thread saying so (runnerOff), and the Control board alarm clearing once a check starts again (roundAlarm). The new text drops round and for what the check reads, and reads plainly and consistently with the rest of the entry. A ticket without a Done-when is still verified by a person is true, since it keeps the verify task, and it fits the greyed button line. Optional, not blocking: runs by itself at once and moves the ticket on could read as always forward; its result moves the ticket on would be more exact, since a No-go sends it back to Resolving, which the entry already says. (as its own agent)"
-   },
-   "n": 21116,
-   "at": "2026-12-24T17:21:39Z"
-  },
-  {
-   "session": "Editorial Director (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Round 2, FAQ 0060 (180-work-queue): the three added behaviours are true to the diff (passAfterReply passes once the reply is delivered; runnerOff waits and says so on the thread; roundAlarm clears once a Verify starts since). Each is one short sentence in the brand's plain voice, nothing is said twice, and the entry stays followable, so the simplicity veto does not apply. One fix: in 'the ticket moves on by itself once it is', 'it' can be read as the ticket. Replace that sentence with: 'If every item is Go before that reply is delivered, the ticket moves on by itself once the reply is delivered.' Everything else passes as written. (as its own agent)"
-   },
-   "n": 21117,
-   "at": "2026-12-24T17:21:43Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Design round 2: Editor pass (21116, an optional tweak), Editorial Director changes (21117, one sentence). Both applied (branch 72d520613); round 3 reviews running.",
-    "role": "builder"
-   },
-   "n": 21118,
-   "at": "2026-12-24T17:22:11Z"
-  },
-  {
-   "session": "Editor (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "Round 3: pass. Both edits are in the file. First, this check runs by itself at once, and its result moves the ticket on, which is exact now that a No-go sending it back to Resolving is covered. Second, the ticket moves on by itself once the reply is delivered, which removes the unclear it. The new sentences are true to the code (passAfterReply, runnerOff, roundAlarm), plain, not repeated and consistent with the rest of the entry. Nothing open. (as its own agent)"
-   },
-   "n": 21119,
-   "at": "2026-12-24T17:22:13Z"
-  },
-  {
-   "session": "Editorial Director (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Round 3, FAQ 0060 (180-work-queue): my round 2 sentence is in word for word, and the Editor's tweak ('and its result moves the ticket on') reads clearly and stays true to verifyOnEntry. No ambiguity is left, nothing is said twice, and the voice is plain: pass. (as its own agent)"
-   },
-   "n": 21120,
-   "at": "2026-12-24T17:22:16Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4705,7 +4635,19 @@
    },
    "n": 21519,
    "at": "2026-12-24T23:21:09Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "mockup",
+    "role": "ux-prototyper",
+    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
+    "note": "r4: both 21518 command fixes (flag values quoted with shlex.quote; chain-test/fails names each new failing check, with the safety rule and the line on checks that already fail on live) and the requested suggestions. Changed states: 01 to 06, 10 to 13, 15 to 20. State 17 now draws chain-test/fails, one name held back, in place of 'a field left out'. Unchanged: 00, 07, 08, 09, 14, 21. The table at the end of words.md lists every change by move, code and state. Longest record 2,998 characters; no sideways scroll at 1280 or 390."
+   },
+   "n": 21520,
+   "at": "2026-12-24T23:23:13Z"
   }
  ],
- "last_n": 21519
+ "last_n": 21520
 }
