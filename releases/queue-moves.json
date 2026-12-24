@@ -5179,6 +5179,17 @@
    },
    "n": 21575,
    "at": "2026-12-24T23:55:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "CTO Planning review (#2372, live mirror 5fead11). PRIOR RULING CHECK: 0154 note (l.152-160) consistent but stale: its 'Open: buyer doesn't answer' is settled (20865/20898) and its hold scope must widen to 20880/20884/20895 (Suggest a change, PM). 0098 needs the recorded Suggest a change at l.308 (capture:true), l.334 ('nothing can stop the order being marked paid') and also l.189 (pre-auth 'brings the regulated-payments review we've avoided': moot since Card on our page uses the Payments API, but say so; Intuit app security answers updated). 0169 \u00a71a l.42 'pay first' and l.69 Pulse 'Refund': Suggest a change (20827 item 9). Also found: 0139 l.106-107 (failed registration refunded by refundCharge) and 0108 l.281 (renewals charged by the daily task): Suggest a change, Tier 4 CFO. 0178 (no automatic refunds, l.111-117), 0166 \u00a76a, 0115, 0055, 0096: consistent. Removal: AccountDomains::lineFailed's automatic refund (l.546-554) and mailBuyer's 'refunded to your card' (l.573), authorised by 0178's 14:10 note and Jason 20755; refundCharge stays for staff refunds. Live claims checked: capture true at QuickBooksPay l.948 (chargeCard) and l.1233 (chargeSaved). INTEGRATION: QuickBooksPay authorize (token or cardOnFile, capture:false, guardReal on the order, not only guardActor as chargeSaved has), capture(amount), void, lookupByRequestId, mock forcing decline/timeout/unknown/partial-refused. New CartHold orchestrator over one orders row; migration: order_holds table plus order_lines provision columns and subscription_charges.order_id, guarded by information_schema (R34). States: draft, authorizing, held, provisioning, ready, capturing, captured | voiding, voided | unknown; books only on capture. Request-Ids hold-<oid>, capture-<oid>, void-<oid>, reused until a definite answer; GET_LOCK tv-pay-<oid> around each money call plus a per-holder checkout lock; transitions compare-and-set. cart_hold_tick in Scheduler::JOBS, minute, AUTO, run on staging, woken by Dispatcher at each deadline; sweep voids any hold past deadline. Gaps: four books shapes today (QrIssue invoice+Payment; domains, one-offs, plans Sales Receipt) must become one invoice per order (CFO 20862); one-time token can't fund plans, so members save to wallet first; provisioning can't sit in one PHP request for 10 min. SPLIT (each under 200k): R1 backend money core + domains (purchase, renewal) behind a switch, test_cart_hold (new tools/cart-tests/); R2 plans, packs, one-offs, GO Codes adapters and held plan/pack renewals; R3 cart and checkout UI, emails, FAQ, Terms, done-when 20795. SANDBOX before R1: token and cardOnFile auth capture:false; capture below the auth; second capture refused; void of an uncaptured auth (quick void); lookup by Request-Id after a timeout; auth lifetime; record in 0098. VERDICT: go for Planning, Build gated on the sandbox record and the CFO's sign-off, the Suggest-a-change notes written in R1.",
+    "role": "cto"
+   },
+   "n": 21576,
+   "at": "2026-12-24T23:55:32Z"
   }
  ],
  "last_n": 21570
