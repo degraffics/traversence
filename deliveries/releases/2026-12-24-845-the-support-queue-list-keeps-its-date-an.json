@@ -1,0 +1,34 @@
+{
+    "id": 845,
+    "title": "The support queue list keeps its Date and Due as dates, labelled UTC: no sideways scroll at 1280 (r2 of #2379)",
+    "why": "Incident move 21137: release #843 loaded tv-time.js on the queue list, /admin/dashboard/support, and its date-only Date and Due cells were painted as long clock times, so the list was 1432 wide at 1280 on live (live-read run 51638796297); before #843 it fitted. r2 (PM move 21139): the list shows dates only, as before #843, with the zone on a title ('UTC date'; Due 'Due by the end of this day, UTC', R27). It no longer loads tv-time.js, since it holds no <time> (R11). Gates: CTO Planning delta Go (21154); design pass by ui-ux-reviewer, cognitive-load (21144) and release-qa-lead (21146).",
+    "proposals": "",
+    "zip": "dispatch-ref-2379-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-console.php": {
+            "sha": "badb2929dfe19a66001fcc130a1e5d701b1043325293236e78ef7614be7d8a4e",
+            "size": 25043,
+            "live_was": "ee369b25c6f8ad392f4cfe0ea0854d776a828cf3f85cf803d998a164fb83cd93"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T18:22:29+00:00",
+            "by": 0,
+            "msg": "Uploaded dispatch-ref-2379-r2.zip: 1 files."
+        }
+    ]
+}
