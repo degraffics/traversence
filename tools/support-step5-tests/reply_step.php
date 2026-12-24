@@ -138,6 +138,12 @@ try {
     $sentBody = $R::replyText($pn, $gp); $recBody = $R::replyText($pn, $gp, true, false);
     $ok('(e) Tier 4 (CTO 21377): evidence holding a person\'s name reaches the thread record, never the body sent to the requester', strpos($sentBody, 'Maria Lopez') === false && strpos($sentBody, "\n1. The list shows the member.") !== false && strpos($sentBody, 'The evidence for each check is kept with your request.') !== false && strpos($recBody, 'Maria Lopez') !== false, [$sentBody, $recBody]);
 
+    $many = []; for ($x = 1; $x <= 20; $x++) $many[] = ['item' => 'Check ' . $x . ' ' . str_repeat('words ', 30), 'evidence' => 'PASS'];
+    $ov = $R::replyText($pn, ['by' => 'Verify by code (call sv-9)', 'items' => $many]);
+    $ok('(e) the requester\'s copy, cut for length, says the rest passed and is kept with their request (never "on the ticket", content editor 21380)', preg_match('/\(and \d+ more checks?, all passed: each is kept with your request\)/', $ov) === 1 && strpos($ov, 'on the ticket') === false && mb_strlen($ov) <= 2000, $ov);
+    $dot = $R::replyText($pn, ['by' => 'x', 'items' => [['item' => 'It saves.', 'evidence' => 'e'], ['item' => 'Is it shown?', 'evidence' => 'e'], ['item' => 'It loads', 'evidence' => 'e']]]);
+    $ok('(e) an item that already ends in a stop gets no second one', strpos($dot, "1. It saves.\n") !== false && strpos($dot, "2. Is it shown?\n") !== false && strpos($dot, "3. It loads.\n") !== false && strpos($dot, '..') === false, $dot);
+
     // ---- (f) a failed send: No-go and escalated, never Resolved ----------------------------------------------------------------------
     $f = $mk('Mail refused', $DW); $sent = []; $mailAs = 'failed';
     $toVerifying($f); $back($f, $callOf($f), ['Go', 'Go']);
