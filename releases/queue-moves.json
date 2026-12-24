@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "decision",
-    "body": "Release & QA Build review (as its own agent): Go. It built a fresh root (the live mirror's HEAD plus the zip) and re-ran every suite one at a time on MariaDB. Done-when: dispatch_ref.php 38/0 (all four negative tests pass), ticket_tz.mjs 40/40, next_step 26/0, task_contract 31/0. Others pass: no_dead_ends 22, r5f 40, r5t 59, lost_calls 4, task_states 37, pause_allow 12, ticket 27, ticket_true 15, test_support_move_result OK. No regression against the unchanged mirror: the only failures there are this ticket's own new checks. php -l clean on 6 files; PHP 8.0 clean; the zip holds only app/ and website/ (R13, R11); the workflow parses; two FAQ entries (R16).",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21059,
-   "at": "2026-12-24T16:45:47Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -4621,7 +4610,24 @@
    },
    "n": 21458,
    "at": "2026-12-24T22:52:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+   "new": {
+    "gauge": "area:release",
+    "what": "The stale-base check passes when it can't read the mirror or the note's sync time isn't real",
+    "why": "package_gate.stale_base() returns no reason whenever it sees no later sync, even when that is because nothing could be read. R10 and decisions/0183 \u00a76 want a base that can't be shown current refused.",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "unread_base_test passes: a mirror that can't be read, and a base time that names no real sync, are each refused with the step that fixes it; unread_base_test passes: a depth-1 mirror whose only commit is the base's own sync still goes",
+    "type": "issue",
+    "words": "Found in #2398's Planning reviews (moves 21456 C2, 21458). Each passes the check today, on a full copy too: (1) the mirror folder isn't a git checkout, or git log fails with nothing read; (2) the note's sync time is later than the mirror's newest sync, or names no real sync; (3) a later commit whose subject isn't 'Sync:' changed a carried file; (4) a second sync in the base's own minute. Also: the too-shallow refusal says 'git fetch --depth=200', less than the 300 release-send.yml already has. Care: pm-task.yml, pm-run.yml and sessions use a depth-1 mirror whose only commit is the base's own sync; that must keep passing. #2398 fixes only the false refusal, a listing that fails partway, and renames.",
+    "refs": []
+   },
+   "n": 21459,
+   "at": "2026-12-24T22:53:35Z"
   }
  ],
- "last_n": 21458
+ "last_n": 21459
 }
