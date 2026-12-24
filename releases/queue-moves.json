@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
    "id": 2258,
    "record": {
-    "kind": "decision",
-    "body": "Prior Ruling Check (Senior CEO, Tier 4, 2026-12-18): r2 removes DirectUpload::PURPOSE, DirectUpload::begin and DirectUpload::context, the emailed step-up code that r1 added on the builder's own call. No ADR sets a step-up for direct uploads: 0184 \u00a76 names none, and 0102 \u00a71 leaves step-up for risky actions to the role. The removal carries out the Founder's ruling of 2026-12-18 (~15:45 UTC, Senior CEO chat): 'uneccessary. I am logged in and this gate is not needed.' Result: pass. --drops PURPOSE,begin,context authorized.",
-    "role": "ceo"
-   },
-   "n": 20398,
-   "at": "2026-12-18T15:41:07Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
-   "id": 2258,
-   "record": {
     "kind": "result",
     "body": "Verifying (independent Sonnet verifier, not the builder), 2026-12-18 ~15:50 UTC. r1 = release #784: Go: 11 files byte-match zip/mirror 83f0df7/delivery record; /api/direct-upload.php 401 JSON; BeforeAfter::on() false; autoRollBack wired; package_gate 15 OK. Open: #784 paused by one live 'Pages answer' timeout at 15:20:29 on / or /faq.php (both 200 since); clearing is Jason's call. r2 = release #785: Go: 6 files byte-match zip/mirror c43dd94/delivery record; manifests.php:190 directupload; step-up code removed (no PURPOSE/begin/context/StepUpAuth, no 'code' action); Access::isFounder + can('releases.direct_upload'); no browser dialogs, TvAsk.gate; live /admin/config/directupload 302, API 401; checks ok; page.php 16/16, gate.php 71/72 (the 1 fail is the mirror's sync-storage folder name vs website/, conditions rechecked by hand). Jason's first real upload is his call.",
     "role": "ceo"
@@ -4594,7 +4583,19 @@
    },
    "n": 20797,
    "at": "2026-12-24T14:40:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "advocate-business-owner",
+    "verdict": "pass",
+    "note": "r15: pass; grouping and Brew House's wallet hold. Build: no billing email \u2192 owner's email, said on the page."
+   },
+   "n": 20798,
+   "at": "2026-12-24T14:40:27Z"
   }
  ],
- "last_n": 20797
+ "last_n": 20798
 }
