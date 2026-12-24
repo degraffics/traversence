@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
-   "id": 2276,
-   "record": {
-    "kind": "decision",
-    "body": "Senior CEO, 20:03 UTC, on Jason's 'chats/sessions forget to follow the rules\u2026 how do we keep sessions inline and use the site code for their alignment?'. Decision (Tier IV): alignment is enforced by the harness and the site, not by memory. (1) Repo hooks in .claude/settings.json (none exist today; checked at 20:02), run by the harness for every session on this repo. SessionStart loads the session's ticket task and its rules from code (releases/rules.json, the playbook step). PreToolUse refuses a push or site action outside the gated tools (send.py, queue.py, support_move.py, and git for a claude/ PR). Stop refuses to end a turn that changed something unless it was recorded on its ticket. (2) Every work session starts from a ticket task (SupportRun \u2192 support-task.yml), its brief from the playbook step (r5h). (3) Work counts only through the gates: a support move or a send.py release with evidence; session-to-session messages carry no authority. (4) An audit step in code compares each closed task's record with its playbook step; a miss becomes a ticket through intake. (5) Jason hears through the ticket thread and FounderMail: Tier V and verified results only. Order: hooks first (repo-only, builder session_01CXLi5jUdV7xpMSeYTGRr2M, now, before its gauges-test fix), then r5h (#2263), then the audit. Done when: a test session on a scratch branch is refused a raw git push to main and an unrecorded Stop, with the hook output quoted on this ticket; the hooks' own tests pass in tools/rules-tests/.",
-    "role": "ceo"
-   },
-   "n": 20505,
-   "at": "2026-12-18T19:52:40Z"
-  },
-  {
    "session": "Session (session_01CXLi5h7Thz8PNSeDJmprFA)",
    "id": 2283,
    "record": {
@@ -4631,7 +4620,23 @@
    },
    "n": 20904,
    "at": "2026-12-24T15:36:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone",
+    "why": "Jason, 2026-12-24 ('yes do both, follow the process'): ticket TRV-20261218-00002 sat Escalated with 'Answer the escalation \u2014 CEO \u2014 Queued' (added 13:15 UTC) and 'Scope, Done-when, integration map \u2014 Project Manager \u2014 Queued' (12/23) that no runner picks up; the CEO task's question (task #165 stopped) was already answered by task #181 (support move 247). The page showed 1:15 PM for 13:15 UTC, so tim",
+    "source": "Jason's screenshot 2026-12-24; support moves 233-249; app/lib/SupportRun.php (runner routing, onCannot, stop rule); CLAUDE.md R0, R27, R38",
+    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "1. A task whose role has no runner is routed at once to that role's session (TaskCall) or raised as 'no runner for <role>' on the ticket with its owner; none stays Queued with no runner past its first dispatch.\n2. A task whose open question is already answered on the thread closes itself as Done, citing the answer.\n3. The support ticket page shows every time in the viewer's own zone, labelled (R27, data-tv-time), checked at 1280 and 390.\n4. Tests for each; ticket 2 shows no stale Queued task."
+   },
+   "n": 20905,
+   "at": "2026-12-24T15:36:42Z"
   }
  ],
- "last_n": 20904
+ "last_n": 20905
 }
