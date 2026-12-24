@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T14:42:59.154Z",
+ "at": "2026-12-24T15:00:52.785Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12595,22 +12595,55 @@
    "late": false
   },
   {
-   "id": 2375,
-   "at_utc": "2026-12-24T14:35:02Z",
-   "gauge": "area:alarms",
+   "id": 2376,
+   "at_utc": "2026-12-24T15:00:08Z",
+   "gauge": "area:records",
    "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
+   "item": "Design gate: no mockup before Planning's ADR check is recorded; a behaviour a mockup adds that no decision sets is a Suggest a change for its tier",
+   "what": "Design gate: no mockup before Planning's ADR check is recorded; a behaviour a mockup adds that no decision sets is a Suggest a change for its tier",
    "was": "task",
-   "why": "It stays down: open since Dec 24, 14:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 35 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
+   "why": "Jason, 2026-12-24: 'Yes we must follow our process always'. #2372 reached Design with no Planning ADR check; its mockups invented a two-wallet checkout (move 20810) and nine specialists plus the CFO passed it, each reviewing only its lens.",
+   "source": "app/lib/DesignGate.php; decisions/0184 §3 (Planning, Design rows); CLAUDE.md R3, R3a; #2372 moves 20678, 20810",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "done_when": "1. DesignGate::missing() names 'the ADR manager's check (Planning)' until an adr record exists on the ticket; a mockup record before it is refused with that reason.\n2. The design gate's review asks one role (the ADR manager) whether each behaviour the mockup shows is set by a decision; one that isn't makes the review 'changes' with 'Suggest a change to <decision>'.\n3. Tests for both; #2372's history shows the gate holding it until its ADR check.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2377,
+   "at_utc": "2026-12-24T15:00:13Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read",
+   "what": "One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read",
+   "was": "task",
+   "why": "Jason, 2026-12-24: 'why does it keep coming up as a problem?' Each runner builds its own setup and was fixed one at a time (support-live-read B2/B4); support-task.yml has none of it, so task #191 on ticket TRV-20261218-00002 could not run page.php, page.mjs or gate.php (support move 249), and it duplicated Verify by code.",
+   "source": "support move 249; .github/workflows/support-task.yml, support-live-read.yml, live-read.yml; tools/page-audit/donewhen.py run_tests; CLAUDE.md R0",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "1. One setup (a composite action or reusable workflow) lays out the mirror as <root>/app and <root>/website, starts MariaDB and installs Chromium; support-live-read, support-task, live-read and send.py's CI use it.\n2. A check fails any workflow that runs a tools/*-tests file without that setup.\n3. A ticket whose Done-when items code can read gets no session verify task.\n4. Ticket 2's page.php, page.mjs and gate.php run in support-task.yml's setup.",
    "session": "",
    "returned": "",
    "help": [],
@@ -12624,7 +12657,7 @@
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2375 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2377 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -12691,7 +12724,7 @@
     "label": "A session broke a working rule (its rule code on the incident)",
     "step": "session",
     "role": "project-manager",
-    "total": 12,
+    "total": 13,
     "new_since_last_audit": 0,
     "trend": "same",
     "by": {
@@ -12702,7 +12735,8 @@
      "CEO/PM (session_01CXLi5mM77PWuhiT35XmXdo)": 1,
      "r5f builder": 1,
      "senior CEO": 3,
-     "senior CEO (builder brief)": 1
+     "senior CEO (builder brief)": 1,
+     "session manager (session_01CXLi5i9BvotZMgLbweXvpN)": 1
     },
     "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
     "ticket": {
@@ -13003,6 +13037,7 @@
    "CEO": 1,
    "r5f builder": 1,
    "senior CEO (builder brief)": 1,
+   "session manager (session_01CXLi5i9BvotZMgLbweXvpN)": 1,
    "Design reviewer / Build / support-live-read": 1,
    "Design reviewer / Build / support-live-read (r5f3)": 1,
    "Support runner (SupportRun) / task row label": 1,
@@ -13016,7 +13051,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 28,
+   "count": 27,
    "last_day": [
     {
      "record": 41529,
@@ -13143,7 +13178,7 @@
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
    "verify-unread (52): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
-   "session-rule (12): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
+   "session-rule (13): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (10): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
@@ -13170,11 +13205,11 @@
   "totals": {
    "agent": 18665,
    "escalation": 145,
-   "substitution": 600,
+   "substitution": 603,
    "person": 3813,
    "governance": 131
   },
-  "agent_share": 0.962,
+  "agent_share": 0.961,
   "days": [
    {
     "day": "2026-12-11",
@@ -13284,7 +13319,7 @@
     "day": "2026-12-24",
     "agent": 64,
     "escalation": 0,
-    "substitution": 121,
+    "substitution": 124,
     "person": 9,
     "governance": 0
    }
@@ -13390,7 +13425,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 351,
+    "substitution": 354,
     "person": 1279,
     "governance": 63
    },
@@ -14586,7 +14621,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 110,
+    "substitution": 113,
     "person": 1,
     "governance": 0
    },
@@ -14610,6 +14645,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:58:44Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:55:46Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:48:35Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T14:41:45Z",
@@ -14763,33 +14819,12 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "design:review",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T14:36:58Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2374,
-    "at_utc": "2026-12-24T14:36:56Z",
-    "who": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T14:36:19Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 190,
+  "planning": 191,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
