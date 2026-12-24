@@ -3140,6 +3140,49 @@
     }
    ],
    "session": "st-266-261224202001"
+  },
+  {
+   "n": 296,
+   "event": "verify_ticket",
+   "ticket": 2,
+   "task": 0,
+   "call": "sv-2-261224202528",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51661244590",
+   "items": [
+    {
+     "n": 1,
+     "item": "/admin/config/directupload?ticket=<qualifying> \u00b7 Founder \u00b7 1280, 390 \u00b7 #du-ticket shows the ticket number as text (no input) (tools/support-step3-tests/page.php: the ticket number is text with a link to the ticket, never an input) and #du-pre lists 5 items, each ok or a named missing (tools/support-step3-tests/page.php: #du-pre lists 5 items, each ok or a named missing) \u00b7 tests page.php, page.mjs.",
+     "verdict": "Go",
+     "evidence": "#du-ticket shows the ticket number as text (no input): passed (tools/support-step3-tests/page.php: \"PASS ready: the ticket number is text with a link to the ticket, never an input (it comes with the link)\"); #du-pre lists 5 items, each ok or a named missing: passed (tools/support-step3-tests/page.php: \"PASS ready: #du-pre lists 5 items, each ok or a named missing (open, past planning, Done-when, the reason, the files), folded with \"4 of 5\" until the reason is in (r4, the plan's item 2)\"); /admin/config/directupload?ticket=2 at 1280: opened, no sideways scroll (layout only); /admin/config/directupload?ticket=2 at 390: opened, no sideways scroll (layout only); test tools/support-step3-tests/page.php: passed; test tools/support-step3-tests/page.mjs: passed \u00b7 run: https://github.com/degraffics/traversence/actions/runs/51661391146"
+    },
+    {
+     "n": 2,
+     "item": "Same, ticket at Planning or with no Done-when \u00b7 #du-pre names the missing item with its way forward; both send buttons disabled with that title (tools/support-step3-tests/page.php: #du-pre names the missing item with its way forward; both send buttons disabled with that title).",
+     "verdict": "Go",
+     "evidence": "#du-pre names the missing item with its way forward: passed (tools/support-step3-tests/page.php: \"PASS blocked: #du-pre names the missing item with its way forward; both send buttons disabled with that title\"); both send buttons disabled with that title: passed (tools/support-step3-tests/page.php: \"PASS blocked: #du-pre names the missing item with its way forward; both send buttons disabled with that title\") \u00b7 run: https://github.com/degraffics/traversence/actions/runs/51661391146"
+    },
+    {
+     "n": 3,
+     "item": "Same, a file held by another ticket \u00b7 #du-claims row shows tag bad, the holder's ticket and who (tools/support-step3-tests/page.mjs: #du-claims row shows tag bad, the holder's ticket and who); both buttons disabled (tools/support-step3-tests/page.php: both buttons disabled, with the held file as their title, and Upload manually is never woken); no claim written (tools/support-step3-tests/page.php: no claim is written).",
+     "verdict": "Go",
+     "evidence": "#du-claims row shows tag bad, the holder's ticket and who: passed (tools/support-step3-tests/page.mjs: \"PASS 1280 blocked: #du-pre lists 5 items, each ok or a named missing; #du-claims row shows tag bad, the holder's ticket and who\", 2 lines); both buttons disabled: passed (tools/support-step3-tests/page.php: \"PASS blocked: both buttons disabled, with the held file as their title, and Upload manually is never woken while a file of the ticket's is held by another ticket (r4)\"); no claim written: passed (tools/support-step3-tests/page.php: \"PASS blocked: the package card says to clear it, and no claim is written (the page only reads: no DocsRepo, no checkout write)\") \u00b7 run: https://github.com/degraffics/traversence/actions/runs/51661391146"
+    },
+    {
+     "n": 4,
+     "item": "Same, all files held by this ticket \u00b7 package button enabled (tools/support-step3-tests/page.mjs: reason and sentence wake both); one click after TvAsk.gate applies (tools/support-step3-tests/page.mjs: the package asks once, then posts act package); a deliveries/direct-*.json delivery exists (tools/support-step3-tests/gate.php: a delivery is logged with each file's hash); ticket record written (tools/support-step3-tests/gate.php: it is said on the named ticket, with its reason and its Undo); linked ticket opened with the reason (tools/support-step3-tests/gate.php: linked ticket opened with the reason).",
+     "verdict": "Go",
+     "evidence": "package button enabled: passed (tools/support-step3-tests/page.mjs: \"PASS 1280 ready: reason and sentence wake both\", 2 lines); one click after TvAsk.gate applies: passed (tools/support-step3-tests/page.mjs: \"PASS 1280 ready: the package asks once, then posts act package with the ticket, reason key and reason\", 2 lines); a deliveries/direct-*.json delivery exists: passed (tools/support-step3-tests/gate.php: \"PASS direct: a delivery is logged with each file's hash, live, so the sync keeps them\"); ticket record written: passed (tools/support-step3-tests/gate.php: \"PASS direct: it is said on the named ticket, with its reason and its Undo\"); linked ticket opened with the reason: passed (tools/support-step3-tests/gate.php: \"PASS direct: linked ticket opened with the reason: one, through the intake (TicketIntake::fromSession), citing the reason and the ticket it came from (r4: the plan's item 5)\") \u00b7 run: https://github.com/degraffics/traversence/actions/runs/51661391146"
+    },
+    {
+     "n": 5,
+     "item": "Manual: one loose file and one zip each apply (tools/support-step3-tests/gate.php: the files are on the live site; tools/support-step3-tests/gate.php: a loose file is wrapped as a zip at its site path); a zip with a migration (tools/support-step3-tests/gate.php: a migrati",
+     "verdict": "Go",
+     "evidence": "one loose file and one zip each apply: passed (tools/support-step3-tests/gate.php: \"PASS direct: the files are on the live site\"); one loose file and one zip each apply: passed (tools/support-step3-tests/gate.php: \"PASS manual: a loose file is wrapped as a zip at its site path\"); test tools/support-step3-tests/gate.php: passed \u00b7 run: https://github.com/degraffics/traversence/actions/runs/51661391146"
+    }
+   ],
+   "evidence": "item 1 Go; item 2 Go; item 3 Go; item 4 Go; item 5 Go",
+   "session": "support-live-read (workflow run 51661244590)",
+   "by": "the system"
   }
  ]
 }
