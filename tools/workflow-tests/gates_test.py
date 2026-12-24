@@ -130,6 +130,19 @@ class Gates(unittest.TestCase):
             self.assertIn("'%s'" % f, src)
 
 
+class NoPerson(unittest.TestCase):
+    """#2383 Done-when 4's check (no_person.py): the Live byte-check is read from main's commit, as the sync writes it (#2380's f73fb9f)."""
+    def test_the_live_commit_counts_and_its_absence_is_said(self):
+        import no_person
+        moves = [{'n': 21306, 'record': {'body': 'Sent and merged by code (release-send): PR #2881 support-follow-2380.zip (sha256 e28d…): ok.'}},
+                 {'n': 21308, 'record': {'body': 'no person: 0 permission_response events in session_01CXLi5iArtAUWbgwh2groM2 (read …)'}}]
+        merged = {2881: 'github-actions[bot]'}
+        self.assertTrue(no_person.verdict(moves, merged, 'Delivery support-follow-2380: live (release #847, byte-checked)\nother')[0])
+        ok, missing = no_person.verdict(moves, merged, 'Delivery other-1: live (release #846, byte-checked)')
+        self.assertFalse(ok); self.assertIn('no "Live … byte-checked" record for support-follow-2380.zip', missing[0])
+        self.assertFalse(no_person.verdict(moves, {2881: 'degraffics'}, 'Delivery support-follow-2380: live (release #847, byte-checked)')[0])
+
+
 class QueueGateFlags(unittest.TestCase):
     """queue.py record … --gate/--verdict/--sha: refused unless whole (each refusal before anything is written)."""
     def run_q(self, *a):

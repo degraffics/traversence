@@ -65,6 +65,15 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 
 Follow-ups ticketed (see the ticket's records): the site keeps gate/verdict/sha (QueueDispatch drops them); gate records attested by a workflow; the hook reads the PR's files for `gh pr merge`. Jason's recommended branch ruleset (no force push or deletion on main) is in move 21224.
 
+## Done-when 4 (live)
+
+#2380's release went from handover to live with no person approving a step:
+- PR #2881 was sent and merged by release-send.yml at 20:01:06 and 20:01:15 UTC, merged_by github-actions[bot] (moves 21305, 21306).
+- It went Live as release #847, byte-checked (commit f73fb9f).
+- The session manager's read found 0 permission_response events in the builder session (move 21308).
+
+`no_person.py 2380` now reads the Live byte-check from main's commit "Delivery <stem>: live (release #N, byte-checked)", which is how the sync writes it; it isn't a ticket move. The check holds. `release_send_only` is set to true after that run. The way back is false.
+
 ## Known limits (for the Tier 4 session, move 21166)
 
 - **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.
