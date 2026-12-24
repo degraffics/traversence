@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Build code review: No-go (one change). Tests run: session_door.php 115/115, no_dead_ends.php 35/35. 21004 Go: wakeFollowers runs at SupportRun.php:452, before the timeout query at :454; no_dead_ends.php tests the order and each exit. 21005 (a) Go: one test SupportRun::followed (:612) used by onTask :131 and wakeFollowers :640; open = cleared_at and undone_at NULL, active = stage_at (or at) or MAX(control_ticket_sessions.at) within WAIT_HOURS; table absent is caught (stage alone). 21005 (b) Go: :454 adds NOT LIKE 'waiting for Work #%'; no other waiting reason starts with 'Work #'. 21005 (c) Go: GaugeTasks::pmEvent :1786 calls supportClosed (covers withdraw :226 and the done close :994), plus undo :554 and clearFix :594; supportClosed acts only when cleared or undone, never throws; onWork('closed') is idempotent (the UPDATE ... rowCount guard at :642), no recursion loop; no caller runs these inside a transaction. 21006 (1) Go as above; (2) Go: no_dead_ends.php covers closed (clearFix, no-event close), withdrawn, undone, missing, idle, and active via a session row; (3) Go: the marker needs kind action, agent exactly 'the system', body 'Follows Work #N' and evidence exactly {follow:N}, written only at SupportIntake.php:214-215 when receive creates a work_queue ticket with follow=true (linkWork only); record() lines carry 'role (session)' and a prefixed body, payload fields are ignored, tested; (4) Go: decisions/0184 section 5 note of 2026-12-24 cites move 21006. Point 1 Go: GaugeTasks.php fromGit made flag (:1623, :1641 fromSession 'made task #', :1644 lastInserted), linkWork at :1652 only when made; both No-go texts name #2334's rolling migration. Point 3 Go: support-record-log, support-batch, queue-pull-support, check-accounts-secret are dateless (support-applier-line-Ymd at SupportRun.php:1230 is outside the plan: suggest its own ticket). Point 4 Go: session map tier [1-4], priority [2-4], 'critical' dropped, flagged with the provisional value (tested), system rows keep 5 and 1, map copy identical, support_move.py refuses tier 5 and priority 1 with reasons (tested). Point 5 Go: GET_LOCK('si:'.md5(key),5) at SupportIntake.php:188, released in finally :213 before the addTask loop, 0/NULL goes on to byKey; SupportQueue::addOnly :184 tolerates 1060/1061 from errorInfo[1]. PHP 8.0: no 8.1+ features. Paused queue: wakeFollowers skips paused tickets (pauseSql), the next watchdog after the pause wakes them. NO-GO, must change: SupportRun::wakeFollowers :635 selects ORDER BY t.id LIMIT limit (30) BEFORE the followed() filter at :641, so once 30 or more older tasks follow still-active Work tickets, every newer follower whose Work ticket is idle, missing or closed by a no-event path (QueueReview, FlowGuard, SystemTickets, DecidingPm, SiteHealth) is never reached: a dead end under load (0184 note, no dead ends). Fix: select without the LIMIT (or page through all followers) and cap only the tasks actually woken (break when n reaches limit), and add a no_dead_ends.php check with more than limit active followers ahead of an idle one. Not reviewed here: why live read 51625869870 ended cancelled (PM scope, 21067), and the release naming no_dead_ends.php (Package).",
-    "role": "CTO"
-   },
-   "n": 21091,
-   "at": "2026-12-24T17:07:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "result",
-    "body": "send.py (approved command) was refused at the door, 17:07 UTC. (1) Stale base: the note says built on Sync 16:09, and a later sync is recorded as touching four of the zip's files, though those files are byte-identical at 16:09 and 17:06 (md5 checked). (2) FAILURE-IS-A-TICKET: support-packet.php's catch only logged; it now opens a system ticket through SupportIntake::receive. rules_check: no No-go; dispatch_ref 44/0. Needed: send.py with the note 'built on Sync: 2026-12-24 17:06 UTC', which the approval for the 16:09 note doesn't cover.",
-    "role": ""
-   },
-   "n": 21092,
-   "at": "2026-12-24T17:07:21Z"
-  },
-  {
-   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Build tests/recovery/map review: No-go (2 test defects, 2 recovery gaps; code paths themselves pass). Runs on /home/user/w2380/app: session_door 115/115 (twice), no_dead_ends 35/35, r5a 66/66, test_support_move_session all pass; engine, r4a, r5f3, route fail the same checks on new and on the live copy (sample verified). Against the live copy, every new check fails or fatals except two noted below, so the tests detect the change's absence. 21004 Go: no_dead_ends 'idle past WAIT_HOURS' wakes into the normal route with no 'timed out' line, plus a source check that wakeFollowers runs before the timeout query; it fails on live. 21006(2) Go: exits closed (clearFix), withdrawn (withdraw via pmEvent), undone (undo), closed with no event (watchdog backstop), missing (row deleted), idle (stage_at and control_ticket_sessions both over 24 h) are each tested and woken into a real call; the active-session-row case stays waiting. 21006(3) Go: a payload follow=1 plus a session-authored 'Follows Work #' line gives followed()=0. Point 1 Go: an old ticket found by the open-title check is not linked, a made ticket is linked once, and the No-go texts name #2334. Point 3 Go: a source check covers the four dateless ids (it fails on live); the same-id-twice byKey check also passes on live and adds nothing. Point 4 NO-GO: the check 'critical dropped; tier 4 and priority 2 taken' has an operator-precedence bug (the trailing OR on c4 flags being empty) and PASSES ON LIVE, so it proves nothing. Must change: wrap it as (... && c4 flags === []) and assert the critical word is flagged. The tier-5/priority-1 flag check, the system 5/1 check and the support_move.py refusals with their reasons are Go. Point 5 Go: a held lock is waited about 5 s and then the door goes on with one ticket; the lock is free after receive; 4 forked receives make 1 ticket (fails on live); 1060/1061 are tolerated and 1146 is thrown. 21005(b) partial, must change: a mutation dropping the NOT LIKE 'waiting for Work #%' clause leaves the behavioural 'timeout never blocks a follower' check passing (only the source check fails), because one watchdog run only spends the retry. Run the watchdog twice and assert tries=0 and no No-go. Recovery gaps, must add: (a) a follower on a paused ticket is not woken and is woken once the pause lifts (wakeFollowers' pauseSql is untested); (b) followed() with control_ticket_sessions absent falls back to stage_at (the catch path is untested; session_door's result depends on table leftovers). Recommended, not blocking: a Work ticket reopened after its followers woke; GaugeTasks' advance close is reached only through pmEvent (the withdraw test covers pmEvent). Lock-not-got is covered; a Work ticket being reopened is not. FAQ 0040 (R16) Go: true to the code (event wake on close, withdraw and undo; watchdog for other closes and after 24 idle hours; staff page). 'As soon as' holds for GaugeTasks' close paths, while other close paths wait for the watchdog's clock run. Design gate: not needed (no layout change; a server-written state-line text in the existing Queued line; words checked here). Map: REQUIRED. send.py needs_map matches website/api/queue-pull.php and app/ui/faq/180-work-queue/0040-support-task-states.md (app/ui/). release.json must name handoffs/2380-map.json (it does not exist yet), and map_check must give Go. Its path: endpoint website/api/queue-pull.php; libraries SupportIntake receive and linkWork, SupportRun onTask, followed, wakeFollowers, watchdog and onWork, GaugeTasks fromGit, add, pmEvent, supportClosed, undo and clearFix, SupportQueue ensureTaskColumns and addOnly, TestAccounts; files app/data/support-intake-map.json and the FAQ file; tables support_tickets, support_tasks, support_thread, control_gauge_tasks, control_ticket_sessions (QueueDispatch creates it, live). data: those tables with read or write. new[] with R3 searches: SupportRun followed and wakeFollowers, GaugeTasks supportClosed, SupportQueue addOnly. done_when: the session_door and no_dead_ends tests. release.json must also name no_dead_ends.php and session_door.php (21006(2)).",
-    "role": "Release & QA Lead"
-   },
-   "n": 21093,
-   "at": "2026-12-24T17:07:28Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -4756,7 +4723,20 @@
    },
    "n": 21501,
    "at": "2026-12-24T23:07:12Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session) on the PM's wording for point 2 of my move 21500 (builder 21499; design 21496/21497): APPROVED, with the Sync pinned to one event. Point 2 now reads: \"Where an owner can act only after another person's step or another release's Sync, their time counts from the ticket record of that step, or from that Sync: the Sync commit on the live mirror's main that carries that release, as its byte-check record on the release's ticket names it (ReleaseWatch). The refusal's record gives their window and what it counts from.\" The rest of 21500 stands. Why: a release can be sent but not yet live, or live but not yet synced; only the byte-checked Sync is a point code can read on main, and it is the point the rebuild needs (R10: start every file from the newest live copy).",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 21502,
+   "at": "2026-12-24T23:07:37Z"
   }
  ],
- "last_n": 21493
+ "last_n": 21502
 }
