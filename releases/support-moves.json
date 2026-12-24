@@ -2784,6 +2784,38 @@
    "evidence": "item 1 No-go",
    "session": "support-live-read (workflow run 51630987138)",
    "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 282,
+   "task": 202,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PM answers the escalation: re-run Verify by code. The stale session verify and reader tasks are withdrawn (code reads these checks since #844); the ticket resumes to Verifying.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 191,
+     "reason": "A session verify task for checks code now reads (#2377 item 3, release #844); superseded by Verify by code."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 198,
+     "reason": "Copy of #191 (session verify), superseded by Verify by code (#2377, release #844)."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 196,
+     "reason": "No-go reader task from before #2377/#2379; the page tests now run in the shared setup (release #844) and Verify reads them."
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager answered the escalation (task #202): re-run Verify by code on the current Done-when (move 243). Its blockers are live: #843/#845 dispatch by reference, #844/#846 the shared test setup, #839 the test Founder.",
+     "cite": "support move 247; Jason 2026-12-24 (machinery fixes, move 20950)"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
