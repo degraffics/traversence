@@ -1,7 +1,8 @@
-# #2397: a refused release says why (plan r2)
+# #2397: a refused release says why (plan r3)
 
 Ticket #2397 (move 21408; Jason, 2026-12-24: "Knowing why something fails is instrumental."). Builder: session_01CXLi5kHtrTfNEhexyV75W5.
-Reviews of r1: CTO Go with conditions (move 21420: M1-M7, S1-S8); ADR manager Go with conditions (move 21421: A1-A8). r2 takes them all; each is cited where it lands.
+Reviews of r1: CTO Go with conditions (move 21420: M1-M7, S1-S8); ADR manager Go with conditions (move 21421: A1-A8).
+Reviews of r2: ADR manager No-go, six text fixes (move 21433: F1-F6); CTO Go with conditions (move 21434: N1, N2). r3 takes them all; each is cited where it lands.
 
 This is a **"Suggest a change to #2383's `public()`"**, and it **widens a set rule** (A1). Set today: "logs carry file names and hashes only" (PM, move 21159);
 headline, paths, counts and hashes (CTO's M7, move 21164). Added to the public list: reason code, release stem, session id, claim time,
@@ -18,7 +19,8 @@ The zip needed no fix; the PM had to choose an order (move 21401).
 
 - No file line, test output or diff in a public log, record or artifact.
 - Every gate, check and exit code. The full text still prints where a session runs send.py or zipcheck.py.
-- `cmd_next`'s own refusals (gates, handover pair, checks) already say why in words. They are unchanged and carry no code.
+- release_send.py's own refusals already say why in words, so they are unchanged and carry no code: `cmd_next`'s (handover pair, checks) and `cmd_land`'s (gates, a moved head, a swapped zip). The Done when covers
+  what `send.py` and the zip check refuse, which is what move 21408 names (F5).
 - `others_pending()` keeps its 3-part result (test_zipcheck_inflight.py pins it).
 
 ## Changes (tools only: nothing under app/, website/ or trvgo/, so no zip)
@@ -30,36 +32,42 @@ The zip needed no fix; the PM had to choose an order (move 21401).
    - `add()` appends a JSON line to the file named by env `TV_REFUSALS`; without it, nothing happens. It caps reasons at 40 and counts the rest (M6).
    - `clean()` drops anything that isn't a known code with fields of the right shape. Any parse failure, `RecursionError` included, reads as no valid reason (M6).
    - No field is free text.
-3. **`zipcheck.py`**: an `add()` beside each BLOCK. Codes: in-flight, claimed, unclaimed, stale-mirror, stale-copy, drop, broken-caller, new-failure, migration, service-lists, faq-file, ticket.
+3. **`zipcheck.py`**: an `add()` beside each BLOCK. An in-flight reason carries every release `others_pending()` names, claim or delivery record. Codes: in-flight, claimed, unclaimed, stale-mirror, stale-copy, drop, broken-caller, new-failure, migration, service-lists, faq-file, ticket.
    A finding's msg, a lost line and an FAQ question are never passed. A dropped FAQ question is counted.
 4. **`send.py`**: `refuse(msg, code, **fields)`, and a code for **`take_claims`' own exit** (M1: `claimed`). Fields (S4):
 
    | codes | fields |
    |---|---|
    | named-test, missing-tests, chain-test | test path (chain-test also a count) |
-   | out-of-scope, runtime-paths, stale-base, failure-no-ticket, not-site-path, not-add-only, data-reason, wrong-database | path (and line where known) |
+   | out-of-scope, runtime-paths, stale-base, removals, failure-no-ticket, not-site-path, not-add-only, data-reason, wrong-database | path (and line where known) |
    | map, rules | map path, the failing item's or rule's id, checked against the map or releases/rules.json |
-   | done-when, removals, missing-evidence, switch, name-used, too-many-files, release-json, delivery-log, team-ticket | none: the code's words name the release.json field |
+   | base-not-provable, no-sync-time, no-scope, no-tests, no-map | none: nothing named, or no single file is the cause |
+   | done-when, missing-evidence, switch, name-used, too-many-files, release-json, delivery-log, team-ticket | none: the code's words name the release.json field |
 
-   A `refuse()` with no code, an uncaught exception or any other non-zero exit is `unclassified`.
+   **Each door reason gets its code where it is made** (N1): `package_gate.problems`, `map_problems` and `failure_problems` each `add()` their own, so one refusal at the door with several reasons gives
+   several codes. Their returned text is unchanged. `base-not-provable` is separate from `stale-base`: its Next is to give the check more history, never to rebuild a zip that isn't stale.
+   A `refuse()` with no code and nothing already added, an uncaught exception or any other non-zero exit is `unclassified`.
 5. **`release_send.py`**
-   - `TV_REFUSALS` is a temp file outside `ho/`, never uploaded (S3, A2). It is removed from the named tests' environment (`donewhen.test_env`) and the chain test's (S3, A6).
+   - `TV_REFUSALS` is a temp file outside `ho/`, never uploaded (S3, A2). It is removed from the named tests' environment (`donewhen.test_env`), the chain test's (S3, A6) and
+     `service_defs_check`'s php, which runs the zip's own service-defs.php (F4).
    - `cmd_send` cleans the reasons before writing the `refused` marker, because the `sent` artifact is public (A2). `send.txt` gets the same cleaned words.
    - **The headline leak is fixed** (M5): `HEADLINE` crosses line ends today, so a line starting "Refused" with no colon puts the next lines in the public log. The headline becomes one of a
      fixed list of phrases, or "refused".
    - The bare list of names goes: it named files that weren't the cause.
    - **`land` trusts nothing from the send job** (M7). Code and path only are taken from it, and the rest is looked up by main's code:
      - a path must be in the zip, the PR's head, main or the mirror (M2: the PR's own new test counts);
-     - release, session and time come from main's `checkouts.json` and `deliveries/`, their recent history included (M3). When one is gone the code and path still stand, and the record says the claim has since been released;
+     - release, session and time are looked up where zipcheck looks (N2): main's `checkouts.json` and `deliveries/`, and delivery records on recently pushed branches, as they stood when send ran (its start time is
+       in the marker, bounded by the run's own). The record says "since released" only when main's history shows that release. If nothing is found, it gives the code and path and says the holder could not be read back;
      - an identifier must be defined in the zip's or mirror's copy of that path; a base sha must be a mirror commit; line and count are bounded numbers.
-   - The record stays under 3,000 characters with its Next whole; reasons beyond that read "and N more" (S7). For zip-check codes it adds the `zipcheck.py` command that shows the full text privately (M4).
+   - The record stays under 3,000 characters with its Next whole; reasons beyond that read "and N more" (S7). It adds the command that shows the full text privately (M4): `zipcheck.py` for zip-check codes, the test's own
+     command for a named test, `map_check.py` or `rules_check.py` for theirs. For the other door codes it says a session with the mirror reads it from `package_gate.problems`.
    - **Unclassified** (A4, S2): the record says "reason not classified", and `land` opens a ticket for the tool's missing code, never for the refused release: `queue.py new --gauge area:release --type issue`.
      The title is fixed words plus, at most, a function name found in main's send.py or zipcheck.py. It opens only when this refusal isn't recorded yet and no listed or pending ticket, at any stage, has that title.
 6. **`release-send.yml`**: the marker's `head -c 600` becomes 20,000. No new permission, step, secret or artifact.
 7. Docs kept true: headers of release_send.py and the workflow, builder-playbook.md, tools/page-audit/README.md, handoffs/2383-build.md.
 
 #2393 would read: "PR #2886 (support-reply-step-2393.zip) not sent: The zip check didn't pass (exit 1). in-flight: app/lib/SupportRun.php is held by donewhen-whole-2387
-(session_01CXLi5jkxGNj998PySqXg77, since 2026-12-24 21:59 UTC). Next: the Project Manager says on this ticket which release goes first, at the next check of the queue; the other rebuilds
+(session_01CXLi5jkxGNj998PySqXg77, since 2026-12-24 21:59 UTC). Next: the Project Manager says on this ticket which release goes first, within the step's own time allowed; the other rebuilds
 on the live copy after its Sync. A push to the branch tries it again."
 
 ## The one-day artifact: left out, for the PM to accept
@@ -80,31 +88,39 @@ Accepted by the PM (move 21425).
 | record text | no_person.py ("Sent and merged" only), ticket history | unchanged for a sent release |
 
 Search behind the new file (R3): `next_step.py` (steps from text, no facts), `package_gate.py` (text with fixed prefixes), `map_check`/`rules_check` (item ids), `land.py`. None holds a structured refusal.
+Run on main and the live mirror (F3): "refusal_reason", "reason_code", "refusal code", "TV_REFUSALS", "structured reason", "unclassified", "not classified" over decisions/, tools/, .github/, handoffs/ and
+sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. Elsewhere only handoffs/control-board-plan/step3/03-cards.md ("not classified") and three word lists on the mirror ("unclassified").
 
 ## Tests: `tools/workflow-tests/refusal_reasons_test.py` (run by python3; the Done-when's tool)
 
 - #2393 replayed on a small offline repo and mirror with #2387's real claim, through zipcheck.py, send.py, cmd_send and cmd_land (S6): the record names in-flight, the path, donewhen-whole-2387 and its
-  session. The same with the claim released before land.
-- Every exit in send.py and every BLOCK in zipcheck.py has a code, and every code has words, a step, an owner and a time (read from the source, so a new one without them fails).
+  session. The same with the claim released before land, and with a holder known only
+  from a branch's delivery record.
+- Move 21431 replayed (N1): a shallow mirror and a later sync that changed none of the zip's files gives `base-not-provable` with its own Next, never "not classified".
+- Every exit in send.py, every BLOCK in zipcheck.py and every reason of package_gate, map_problems and failure_problems has a code, and every code has words, a step, an owner and a time (read from the source, so a new one without them fails).
 - Lines planted in a file, a test's output, a rule's msg, an FAQ question, a migration and a colon-less "Refused" line never reach the log, marker, send.txt or record.
 - The headline leak reproduced (PM, move 21425): a line starting "Refused" with no colon, then private lines; it fails on today's `public()`. The PM's scan of the recorded refusals found none that leaked.
 - Forged, oversized, nested and non-JSON markers; a forged session, release, path or identifier.
 - One unclassified refusal opens one ticket; the next of its kind opens none, whatever stage that ticket is at.
 - Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land.
 
-Done when (A7): three clauses, each "refusal_reasons_test passes", keeping move 21408's meaning. Codes with no path, because no single file is the cause: stale-mirror, service-lists, ticket, unclassified and
-the release.json ones. Live check at Verifying: the next refused handover's record, read on its ticket.
+Done when (A7, F5): three clauses, each "refusal_reasons_test passes", keeping move 21408's meaning for refusals by send.py or the zip check. Codes with no path, because no single file is the cause: stale-mirror,
+service-lists, ticket, base-not-provable, no-sync-time, no-scope, no-tests, no-map, unclassified and the release.json ones. Live check at Verifying (F3): the independent verifier reads the next refused handover's record
+in releases/queue-moves.json on main.
 
 ## Gates, merge and way back
 
 - The PM's answers (moves 21424-21430): the goal is set; the artifact is left out; the design gate applies to the record and run-log words, reviewed by content-editor, editorial-director, ui-ux-reviewer,
-  release-qa-lead and advocate-staff-views, on a mockup of a refused handover's ticket record at 1280 and 390. The Planning Go waits for the CTO's and the ADR manager's re-read of r2.
+  release-qa-lead and advocate-staff-views, on a mockup of a refused handover's ticket record at 1280 and 390. The mockup is made by the UI/UX designer, never the builder. The ADR manager notes the playbook also names
+  the Simplicity Guardian: the PM's to confirm. The Planning Go waits for both re-reads.
 - Tier 4 from the CTO session: `--sha` takes 64 characters only, so its record names the PR's 40-character head sha in the note.
-- An ordinary claude/ PR, merged pinned to that head after every gate, while no release-send run is in progress (S8). If the merge is blocked, the builder stops and Jason is asked.
+- An ordinary claude/ PR, merged pinned to that head after every gate, while no release-send run is in progress (S8). If the merge is blocked, the builder stops and tells the session
+  manager, who takes it on (F1; R0, R20); it is never routed around.
 - Way back: a revert PR. Nothing on the live site changes.
 
 ## Known limits
 
 - A PR's named test can still forge a well-formed reason about a real path. That can mislead a record, not publish a line or pass a gate (accepted in move 21224).
-- Two gaps that exist today (S5), not fixed here: a `ticket` refusal can't be recorded on a ticket that has left the list, so its head is tried each run; a send job that dies or times out skips `land`, so nothing is recorded.
+- Two gaps that exist today (S5), ticketed on their own (F6, "release-send leaves a record on the ticket when its send job dies …"): a `ticket` refusal can't be recorded on a ticket that has left the list, so its head is tried each run; a send job that dies or times out skips `land`, so nothing is recorded.
+- The stale-base check itself refuses any handover after a later sync on a shallow mirror. That defect has its own ticket ("A handover is refused as a stale base after any later sync …"); this one only names it.
 - A refused head waits for a push or the 6-hour trim even when the in-flight release lands first.
