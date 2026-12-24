@@ -4,17 +4,6 @@
    "session": "Builder (pm-run 50313771719, group 000)",
    "id": 7,
    "record": {
-    "kind": "question",
-    "body": "Builder (PM delivery #2035, pm-run 50313771719): checkout.py refuses every claim for #7: build-requests.json (exported 2026-12-18 14:00Z) still shows #7 at stage hold, though a prior builder recorded the same refusal at 11:48Z. Nothing built or sent. The PM must move #7 to Building (or unhold it) and re-deliver; design when it does: Find box in System Configuration ('/' opens it, scope=config in find.php: workflows, keys, settings, alarms; fix its services link, which points at a section that no longer exists (register); jump to the exact card by anchor).",
-    "role": "Builder"
-   },
-   "n": 20372,
-   "at": "2026-12-18T14:22:48Z"
-  },
-  {
-   "session": "Builder (pm-run 50313771719, group 000)",
-   "id": 7,
-   "record": {
     "kind": "result",
     "body": "PM delivery run 50313771719: question \u00b7 #7 is at hold in the queue, so checkout.py refuses every claim. The PM needs to move #7 to Building (or unhold it) and re-deliver. \u00b7 cost $0.47 (the builder's call, for the group #7). https://github.com/degraffics/traversence/actions/runs/50313771719",
     "role": "Builder"
@@ -4573,7 +4562,19 @@
    },
    "n": 20771,
    "at": "2026-12-24T14:34:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "advocate-guest",
+    "verdict": "pass",
+    "note": "r13: pass; the hold touches member lines only; guest figures and path unchanged; guest tax hint matches; count clears on #gdone. Build (open since r9): guest declined, network-error and no-answer states keeping entries, never charging twice; Sign in carries the cart (QrIssue::claim) and returns to checkout."
+   },
+   "n": 20772,
+   "at": "2026-12-24T14:34:07Z"
   }
  ],
- "last_n": 20771
+ "last_n": 20772
 }
