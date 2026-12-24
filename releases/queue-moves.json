@@ -4,115 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
-    "kind": "review",
-    "role": "advocate-member",
-    "verdict": "pass",
-    "note": "r14: pass (text). Build: warn before a bank hold lapses if registration runs long, and draw that state."
-   },
-   "n": 20785,
-   "at": "2026-12-24T14:36:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "r14: pass; nothing new exposed. Build: Ask our team opens a ticket with the order number and card label only, never the card number, full address or the payment service's raw reply; Access::can() on Brew House's billing for all its lines (0166 \u00a76a); WHOIS line in the domain FAQ (R16). 0066 n/a."
-   },
-   "n": 20786,
-   "at": "2026-12-24T14:36:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r14: pass; account grouping holds, receipt lines per result right. Build: no billing email \u2192 owner's email, said on the page."
-   },
-   "n": 20787,
-   "at": "2026-12-24T14:37:03Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r14: pass. Build: guest button 'Place order' to match the member's; guest declined/network-error/no-answer states; Sign in carries the cart (QrIssue::claim)."
-   },
-   "n": 20788,
-   "at": "2026-12-24T14:37:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r14: pass. Build: .75rem gap under #regfail's Find another name; #done's domain row 'Registering, usually within minutes. $15.99 held until then; we'll email you.'"
-   },
-   "n": 20789,
-   "at": "2026-12-24T14:37:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "r14: pass. Build: non-refundable once on Review (domain line only, not the renewal paragraph); the line under Place order 'Renews as below. Cancel anytime.' or phone only."
-   },
-   "n": 20790,
-   "at": "2026-12-24T14:37:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r14: pass; hold wording consistent. Build: Review's domain sub-line 'Brew House's card is held while it registers.'; #regfail 'We took it out of your cart.'; #unknown bar 'Step 4 of 4 \u00b7 checking your payment'."
-   },
-   "n": 20791,
-   "at": "2026-12-24T14:37:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "r14: pass; rendered at 390. Build: Ask our team opens the support form filled with the order numbers and sent time; #regdone and #regfail also ship as the email and the Orders view."
-   },
-   "n": 20792,
-   "at": "2026-12-24T14:37:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@e421ff8 (PR #2847)",
-    "note": "UI/UX reviewer: changes, one item (round 14, e421ff8). All 21 states at 1280, 390 and 360: no overflow, no script errors. Passes: #regfail's own heading, alert badge, time with zone and 'Find another name' as its button; the Review column states the money once; the non-refundable line wraps; #unknown's bar '\u00b7 checking'. Change: #unknown's 'Still nothing? Ask our team' shows at 1280 but is hidden at 390 (display none, offsetParent null): the phone, where most buyers are, has no way forward if the answer never comes. Show it at 390 too, e.g. under 'Check now' in the bar or under the notice (R26 never a dead end; R23 the action where it's shown). One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20793,
-   "at": "2026-12-24T14:37:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
     "kind": "mockup",
     "ref": "design/2372-cart/cart-mockup.html r15 (PR 2848): <state>-1280.png, <state>-390.png for 21 states",
     "note": "Round 15: #unknown shows 'Still nothing? Ask our team' inside the notice on the phone too (UI/UX r14, R26); bar 'Step 4 of 4 \u00b7 checking your payment'; Review's domain line 'Brew House's card is held while it registers. / Non-refundable once registered.' (said once; dropped from the renewal paragraph); #regfail 'We took it out of your cart.' and a gap under Find another name; #done's domain row shortened; the guest button 'Place order' like the member's. Money unchanged ($16.26 now + $15.99 held = $32.25)."
@@ -6198,7 +6089,21 @@
    },
    "n": 21323,
    "at": "2026-12-24T20:36:50Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA review, Build, round 5 (after release-send's refusals, moves 21316 and 21321; supersedes the build gate of move 21314): Go. Zip releases/handover/support-live-rederive-2385.zip at 225017a12, sha256 43afd6b4 confirmed. Its five site files are byte for byte those of the round-4 zip (d05aad81, move 21314) and of my round-4 test copies. Only release.json changed: it adds done_when with three checks and nothing else (the scope is still the same 5 files, ticket 2385). The mapping is right against the ticket's Done-when (move 21171): items 1 and 2 to live_rederive.php ((a), (b), (c), (j), (m); item 2 is (a)), and item 3 (Tests) to no_dead_ends.php, with live_rederive (g)-(i) already named. Both tests are committed. Run again on the round-4 copies (mirror f393637 plus this zip, lv_qa): live_rederive 55/0 and no_dead_ends 39/0, each with and without the live pause file. The door replayed: donewhen.problems returns nothing; checks_for lists both tests; missing_tests against send.py's tree_tests finds none; map_check Go; rules_check.failure_problems empty. Every other round-4 result stands (identical before and after lines; php -l clean; PHP 8.0 only).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d"
+   },
+   "n": 21324,
+   "at": "2026-12-24T20:37:39Z"
   }
  ],
- "last_n": 21323
+ "last_n": 21324
 }
