@@ -4723,6 +4723,18 @@
    },
    "n": 21532,
    "at": "2026-12-24T23:29:07Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r5: pass. Mockup r5 at a704288b0. My r4 suggestion on state 17 (21526) is taken: a builder can now tell a new failing check that is not shown from one that already fails on live, by running the test without the zip too, and the blank line above the push makes the last step easy to find.\nLooked at: state 17's two PNGs, and the text of every state against r4: only 17 changed. The record is 1,651 characters.\nMeasured again (Chromium): no sideways scroll in state 17 at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the other 21 states still have none. Lines 1 and 2 did not change.\nOne run line for each named test when several fail: right, and no new drawing is needed. Line 2 already says \"run each test listed (commands below)\", so one line only would fall short of it.\nNot checked: the real signed-in page; browsers other than Chromium; the two added commands (the brief says they were run and work); the forms words.md describes but doesn't draw (the test stopped first, \"and N more like these\", with other reasons), which I only read.\nSuggestions:\n1. The line above the commands says \"Give the test the layover folder, never the mirror itself\", and the last command gives it a copy of the mirror. When the two extra commands are there, it could read \"Give the test the folders made here, never the mirror itself\"."
+   },
+   "n": 21533,
+   "at": "2026-12-24T23:29:10Z"
   }
  ],
  "last_n": 21528
