@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "result",
-    "body": "Jason 2026-12-19 ('Yes' to the Batch fallback, no GitHub key): release #823 (support-batch-2263, PR #2804) live and byte-checked 04:33 UTC; read myself: SupportRun.php and BatchRun.php on the mirror are byte-identical. While the plan pool is out (releases/plan-pool.json; support-task.yml now writes it with triage.py plan-out when a call hits the limit), a support task is one Batch job on the API credit; its DONE answer marks the task done with its evidence, CANNOT blocks it until the plan is back. The API-key fallback in support-task.yml is replaced; no ANTHROPIC_API_KEY secret is needed. Test: tools/support-tests/test_support_batch_lane.php 6 pass. Note: send.py's e2e chain test gave 'new' flow-2032 failures once, then passed unchanged (flaky).",
-    "role": "Senior CEO"
-   },
-   "n": 20614,
-   "at": "2026-12-19T04:33:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
     "body": "Jason 2026-12-19 05:06 MST: seven tickets sat at Escalated (Tier V), all tasks done. Cause: the clock escalated them while support moves weren't applied, and a clock escalation's question is never answered. Release #824 (time-escalation-2263, PR #2805) live 12:12 UTC, byte-checked 12:14; the mirror's SupportQueue.php is byte-identical. A time-only escalation now lets go once a task is done after the ticket entered Escalated and none is Blocked. Within 3 minutes the tickets moved on: Prior Ruling Check tasks started and recorded on tickets 2, 3, 4, 6, 7 and 8 (12:16-12:17 UTC, support moves on main). r5t: 58 pass.",
     "role": "Senior CEO"
    },
@@ -4637,7 +4626,18 @@
    },
    "n": 21013,
    "at": "2026-12-24T16:36:06Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2376-design-gate/held-adr-1280.png design/2376-design-gate/held-adr-390.png design/2376-design-gate/held-adr-waiting-1280.png design/2376-design-gate/held-adr-waiting-390.png design/2376-design-gate/adr-done-1280.png design/2376-design-gate/adr-done-390.png design/2376-design-gate/adr-changes-1280.png design/2376-design-gate/adr-changes-390.png",
+    "note": "Drawn from the real ticket page (tv_cb_wq_page on the bench, build -3 plus adrOpen): held for the ADR check, the check waiting for its answer, the check recorded, the ADR manager's changes. No sideways scroll at 390 or 1280, no contrast problems, no emoji. Pre-existing page issues are listed in design/2376-design-gate/README.md, not part of this change. Branch claude/design-gate-adr-2376 (PR 2866)."
+   },
+   "n": 21014,
+   "at": "2026-12-24T16:36:27Z"
   }
  ],
- "last_n": 21013
+ "last_n": 21014
 }
