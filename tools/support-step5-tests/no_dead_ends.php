@@ -82,4 +82,74 @@ SupportRun::onBuildAnswer($pdo, "rel-st$tg-1", true, 'Release job sent: rel-x.zi
 $ok('a build job that was sent marks its task done with the release named', $task($tg)['status'] === 'Done' && strpos((string) $task($tg)['evidence'], 'rel-x.zip') !== false, $task($tg));
 // 9. the session brief never says to stop silently
 $ok('the session brief asks for a recorded "cannot", never a silent stop', strpos((string) file_get_contents($app . '/lib/SupportRun.php'), 'do not record it') === false && strpos((string) file_get_contents($app . '/lib/SupportRun.php'), 'support_move.py cannot') !== false);
+// 10. #2380 (decisions/0184 §5's note; Tier IV move 21006, conditions 21004 and 21005): a ticket that follows its Work ticket's run has an exit
+// from every state of that Work ticket: closed, withdrawn (undone), missing, idle past WAIT_HOURS; the watchdog's branch runs before the timeout
+foreach (['control_gauge_tasks', 'control_gauge_task_git', 'control_ticket_sessions'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
+foreach (['Database.php', 'ControlLog.php'] as $f) if (is_file($app . '/lib/' . $f)) require_once $app . '/lib/' . $f;
+require_once $app . '/lib/GaugeTasks.php'; GaugeTasks::ensure($pdo);
+$pdo->exec('CREATE TABLE control_ticket_sessions (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, task_id INT UNSIGNED NOT NULL, at DATETIME NOT NULL, session VARCHAR(120) NOT NULL DEFAULT \'\', role VARCHAR(80) NOT NULL DEFAULT \'\', kind VARCHAR(12) NOT NULL DEFAULT \'start\', body TEXT NULL, answered_at DATETIME NULL)');
+$follower = function (int $w) use ($pdo) {
+    $pdo->exec("INSERT INTO control_gauge_tasks (id, at, gauge, item, kind, what, bucket, why, who, ticket, stage, stage_at) VALUES ($w, UTC_TIMESTAMP(), 'area:records', 'Follow $w', 'fix', 'Follow $w', 'task', 'x', 'Session (t)', 'work', 'planning', UTC_TIMESTAMP())");
+    $l = SupportIntake::linkWork($pdo, $w, 'Session (t)');
+    $ids = array_map('intval', $pdo->query('SELECT id FROM support_tasks WHERE ticket_id = ' . (int) $l['id'] . " AND status = 'Queued' AND next_step = 'waiting for Work #$w (its run on the Work queue)'")->fetchAll(PDO::FETCH_COLUMN));
+    return [(int) $l['id'], $ids];
+};
+$woke = function (array $ids) use ($task) { foreach ($ids as $i) { $t = $task($i); if (strpos((string) $t['next_step'], 'waiting for Work #') === 0) return false; } return $ids !== []; };
+[$k1, $w1] = $follower(9101);
+$ok('a follower waits for its Work ticket\'s run: Queued with its reason, never Running, nothing sent', $w1 !== [] && !array_filter($calls, fn ($p) => in_array((int) $p['task'], $w1, true)), $w1);
+SupportRun::sweep($pdo);
+$ok('the sweep leaves a follower of an open, active Work ticket waiting', !$woke($w1));
+$pdo->exec("UPDATE support_tickets SET status_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = $k1"); SupportRun::watchdog($pdo); SupportRun::watchdog($pdo);   // twice: one run alone would only use up the stop rule's one retry (Release & QA move 21093)
+$ok('the timeout (21005 (b)) never blocks a follower of an active Work ticket, even with its ticket quiet past WAIT_HOURS: no retry used, no No-go, no timeout line', !$woke($w1) && !array_filter($w1, fn ($i) => $task($i)['status'] !== 'Queued' || (int) $task($i)['tries'] !== 0) && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $k1 AND body LIKE 'No-go: timed out%'")->fetchColumn() === 0, array_map($task, $w1));
+// closed: GaugeTasks' close paths send onWork('closed') at once (R38)
+$calls = []; GaugeTasks::withdraw($pdo, 9101, 'a test withdrawal', 'test');
+$ok('exit: withdrawn (GaugeTasks::withdraw → pmEvent, 21005 (c)) wakes its followers at once into their normal route', $woke($w1) && array_filter($calls, fn ($p) => in_array((int) $p['task'], $w1, true)), array_map($task, $w1));
+[$k2, $w2] = $follower(9102); $calls = [];
+GaugeTasks::clearFix($pdo, 9102, 'rel-2380.zip');
+$ok('exit: closed (GaugeTasks::clearFix) wakes them at once', $woke($w2), array_map($task, $w2));
+[$k3, $w3] = $follower(9103);
+GaugeTasks::undo($pdo, 9103, 'test');
+$ok('exit: undone (GaugeTasks::undo) wakes them at once', $woke($w3), array_map($task, $w3));
+[$k4, $w4] = $follower(9104);
+$pdo->exec("UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP() WHERE id = 9104");   // a close path that sends no event (QueueReview, FlowGuard, …)
+$ok('a close with no event leaves them waiting until the watchdog', !$woke($w4));
+SupportRun::watchdog($pdo);
+$ok('exit: closed with no event: the watchdog wakes them (its backstop)', $woke($w4), array_map($task, $w4));
+[$k5, $w5] = $follower(9105);
+$pdo->exec("DELETE FROM control_gauge_tasks WHERE id = 9105"); SupportRun::watchdog($pdo);
+$ok('exit: missing (the Work ticket is gone): the watchdog wakes them', $woke($w5), array_map($task, $w5));
+[$k6, $w6] = $follower(9106);
+$pdo->exec("UPDATE control_gauge_tasks SET at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, stage_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = 9106");
+$pdo->exec("INSERT INTO control_ticket_sessions (task_id, at) VALUES (9106, UTC_TIMESTAMP() - INTERVAL 2 HOUR)");
+SupportRun::watchdog($pdo);
+$ok('a session record on the Work ticket within WAIT_HOURS keeps it active (21005 (a): stage_at or its newest session row)', !$woke($w6) && SupportRun::followed($pdo, $S::ticket($pdo, $k6)) === 9106);
+$pdo->exec("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE task_id = 9106");
+$pdo->exec("UPDATE support_tickets SET status_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = $k6"); $calls = [];
+SupportRun::watchdog($pdo);
+$ok('exit: idle past WAIT_HOURS: the watchdog\'s branch (before the timeout, 21004) wakes them into their normal route, not a timeout', $woke($w6) && !array_filter($pdo->query("SELECT body FROM support_thread WHERE ticket_id = $k6 AND body LIKE 'No-go: timed out%'")->fetchAll(PDO::FETCH_COLUMN)) && array_filter($calls, fn ($p) => in_array((int) $p['task'], $w6, true)), array_map($task, $w6));
+$ok('a woken task is not waited again by onTask (the one follow test agrees): it ran once, by its normal route', !array_filter($w6, fn ($i) => strpos((string) $task($i)['next_step'], 'waiting for Work #') === 0) && SupportRun::followed($pdo, $S::ticket($pdo, $k6)) === 0);
+// CTO move 21091: more active followers than the watchdog's limit, ahead of an idle one, never hide it
+$act = []; foreach ([9111, 9112, 9113] as $w) $act[] = $follower($w);
+[$k7, $w7] = $follower(9117);
+$pdo->exec("UPDATE control_gauge_tasks SET at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, stage_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = 9117");
+$nw = SupportRun::wakeFollowers($pdo, 0, count($w7));   // a limit smaller than the active followers ahead of it
+$ok('an idle follower behind more active followers than the limit is still woken (all are read; the limit caps only the woken)', $woke($w7) && $nw === count($w7) && !array_filter($act, fn ($a) => $woke($a[1])), [$nw, array_map($task, $w7)]);
+// Release & QA move 21093: a follower on a paused ticket is left to the pause, and woken once the pause lifts
+[$k8, $w8] = $follower(9118);
+$pdo->exec("UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP() WHERE id = 9118");
+$pf = $app . '/data/support-paused.json'; $keptPause = is_file($pf) ? (string) file_get_contents($pf) : null;
+file_put_contents($pf, json_encode(['why' => 'test: 2380 pause', 'allow' => [999999]]));
+SupportRun::watchdog($pdo); $pausedStill = !$woke($w8);
+if ($keptPause === null) unlink($pf); else file_put_contents($pf, $keptPause);
+SupportRun::watchdog($pdo);
+$ok('a follower on a paused ticket is not woken; once the pause lifts, the watchdog wakes it', $pausedStill && ($keptPause !== null || $woke($w8)), array_map($task, $w8));
+// Release & QA move 21093: with no control_ticket_sessions table, followed() falls back to the Work ticket's stage_at
+[$k9, $w9] = $follower(9119);
+$pdo->exec('DROP TABLE IF EXISTS control_ticket_sessions');
+$fresh = SupportRun::followed($pdo, $S::ticket($pdo, $k9));
+$pdo->exec("UPDATE control_gauge_tasks SET at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, stage_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = 9119");
+$ok('no control_ticket_sessions table: followed() uses stage_at alone (fresh: followed; past WAIT_HOURS: not), and never throws', $fresh === 9119 && SupportRun::followed($pdo, $S::ticket($pdo, $k9)) === 0);
+$src = (string) file_get_contents($app . '/lib/SupportRun.php'); $wd = substr($src, strpos($src, 'public static function watchdog('), 6000);
+$ok('the watchdog\'s follower branch runs before the timeout query, which excludes "waiting for Work #%"', strpos($wd, 'self::wakeFollowers($pdo, 0, $limit)') !== false && strpos($wd, 'self::wakeFollowers($pdo, 0, $limit)') < strpos($wd, "t.next_step NOT LIKE 'waiting for Work #%'") && substr_count($src, 'self::followed($pdo, ') === 2);
+
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);

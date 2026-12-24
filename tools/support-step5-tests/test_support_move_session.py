@@ -40,6 +40,11 @@ sm.add_new(d, 'About Work', 'r', 'process', 'config/workflows', 'R', 'session_W'
 ok('new --work: the Work ticket it is about is sent', d['moves'][-1]['work'] == 2373 and 'work' not in d['moves'][-2])
 d['moves'].pop()
 ok('new: an own key, tier and priority are sent as given', k2 == 'my-key' and d['moves'][-1]['tier'] == 2 and d['moves'][-1]['priority'] == 3)
+ok('#2380: refused for a session: --tier 5 (Tier V only by escalation) and --priority 1 (Critical only on evidence), each with its reason',
+   'Tier V only by escalation' in refused(lambda: sm.add_new(d, 's', 'r', 'Issue', 'a/b', 'R', 's', tier=5))
+   and 'Critical only on evidence' in refused(lambda: sm.add_new(d, 's', 'r', 'Issue', 'a/b', 'R', 's', priority=1))
+   and not refused(lambda: sm.add_new(d, 's4', 'r', 'Issue', 'dashboard/support', 'R', 's', tier=4, priority=2)))
+d['moves'].pop()
 ok('refused: no subject or request', 'subject' in refused(lambda: sm.add_new(d, ' ', 'r', 'Issue', 'a/b', 'R', 's')))
 ok('refused: no role or session', 'role' in refused(lambda: sm.add_new(d, 's', 'r', 'Issue', 'a/b', '', 's')))
 ok('refused: a category word the map has no rule for', 'category' in refused(lambda: sm.add_new(d, 's', 'r', 'misc', 'a/b', 'R', 's')))

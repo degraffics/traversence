@@ -1,0 +1,278 @@
+{
+ "ticket": 2380,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-follow-2380",
+ "checked_against": "degraffics/traverse-3way-sync main 5825b27 (release #841 session-door-2374 in it); rebased onto #2379's live copy of app/lib/SupportRun.php before the send",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:linkWork"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:record"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:followed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:wakeFollowers"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onWork"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:batchFailed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:add"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:pmEvent"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:supportClosed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:clearFix"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:ensureTaskColumns"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addOnly"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TestAccounts.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-intake-map.json"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/180-work-queue/0040-support-task-states.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-intake-map.json",
+   "access": "read",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:waiting",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportIntake.php:byKey",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/GaugeTasks.php:pmEvent"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:followed",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "followed(",
+     "Follows Work",
+     "waiting for Work",
+     "legacy_task_id",
+     "control_ticket_sessions"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:onWork (legacy_task_id, events only)",
+     "app/lib/QueueDispatch.php:354 (control_ticket_sessions)",
+     "decisions/0184-the-support-queue.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:wakeFollowers",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "wakeFollowers",
+     "afterResolved",
+     "waiting for %",
+     "watchdog("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:afterResolved (wakes one stopped task; not a follower)",
+     "app/lib/SupportRun.php:watchdog"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/GaugeTasks.php:supportClosed",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "supportClosed",
+     "onWork(",
+     "pmEvent(",
+     "cleared_at = UTC_TIMESTAMP"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ReleaseWatch.php:343 (onWork release_live only)",
+     "app/lib/GaugeTasks.php:pmEvent"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:addOnly",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "addOnly",
+     "1060",
+     "1061",
+     "Duplicate column"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/DbUpdates.php:172 (migration runner's message match, not callable per ALTER)",
+     "decisions/0162-migrations-at-publish-copied-first-leftovers-tracked.md"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket linked as its Work ticket was made: its task lines",
+   "expected": "Queued: waiting for Work #<id> (its run on the Work queue), never Running, until that Work ticket closes",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/session_door.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket's task lines after its Work ticket closes, is withdrawn, missing or idle 24 h",
+   "expected": "the tasks run by their normal route (no 'timed out' No-go)",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/no_dead_ends.php"
+  }
+ ]
+}
