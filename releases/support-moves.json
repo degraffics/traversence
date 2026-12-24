@@ -3119,6 +3119,27 @@
    "run": "51660458895",
    "evidence": "Actions run 51660458895 started (call st-266-261224202001)",
    "session": "st-266-261224202001"
+  },
+  {
+   "n": 295,
+   "task": 266,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: Verify by code run 51657756301 (call sv-2-261224200136) gave 5 Go, 0 No-go (page.php, page.mjs, gate.php pass). The only open question is task #265 (Delivered reply to the requester (again)), the playbook's re-added copy of #248/#263, stopped for no reply text. The requester is Founder with no account, so a site Reply is refused by code (SupportQueue.php:738; refused again at 20:01:36). Withdrawn as a duplicate, not re-run. The single delivery path is CEO task #262 (site email to Jason), whose reply text is already ruled on the thread (20:01:36). Each cycle re-adds a Delivered-reply task that cannot succeed here, so the CEO must run #262 and record the delivery. That is what lets Resolved pass.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 265,
+     "reason": "Duplicate of #262: Founder with no account, so a site reply is refused; the CEO email task #262 is the one delivery, its text is already on the thread."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #265 is withdrawn. Do not re-add Delivered reply to the requester for this ticket: the requester is Founder with no account, so Reply is refused by code. CEO task #262 runs with the reply text ruled on the thread (verified 5 of 5 Done-when Go, https://github.com/degraffics/traversence/actions/runs/51657910147; page https://traversence.com/admin/config/directupload?ticket=2). The CEO sends it through the site email and records the delivery so Resolved can follow.",
+     "cite": "decisions/0184 section 5 (Reply Go only when delivered); CLAUDE.md R19, R20"
+    }
+   ],
+   "session": "st-266-261224202001"
   }
  ]
 }
