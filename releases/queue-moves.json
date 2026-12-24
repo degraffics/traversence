@@ -4940,6 +4940,17 @@
    },
    "n": 21090,
    "at": "2026-12-24T17:06:00Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build code review: No-go (one change). Tests run: session_door.php 115/115, no_dead_ends.php 35/35. 21004 Go: wakeFollowers runs at SupportRun.php:452, before the timeout query at :454; no_dead_ends.php tests the order and each exit. 21005 (a) Go: one test SupportRun::followed (:612) used by onTask :131 and wakeFollowers :640; open = cleared_at and undone_at NULL, active = stage_at (or at) or MAX(control_ticket_sessions.at) within WAIT_HOURS; table absent is caught (stage alone). 21005 (b) Go: :454 adds NOT LIKE 'waiting for Work #%'; no other waiting reason starts with 'Work #'. 21005 (c) Go: GaugeTasks::pmEvent :1786 calls supportClosed (covers withdraw :226 and the done close :994), plus undo :554 and clearFix :594; supportClosed acts only when cleared or undone, never throws; onWork('closed') is idempotent (the UPDATE ... rowCount guard at :642), no recursion loop; no caller runs these inside a transaction. 21006 (1) Go as above; (2) Go: no_dead_ends.php covers closed (clearFix, no-event close), withdrawn, undone, missing, idle, and active via a session row; (3) Go: the marker needs kind action, agent exactly 'the system', body 'Follows Work #N' and evidence exactly {follow:N}, written only at SupportIntake.php:214-215 when receive creates a work_queue ticket with follow=true (linkWork only); record() lines carry 'role (session)' and a prefixed body, payload fields are ignored, tested; (4) Go: decisions/0184 section 5 note of 2026-12-24 cites move 21006. Point 1 Go: GaugeTasks.php fromGit made flag (:1623, :1641 fromSession 'made task #', :1644 lastInserted), linkWork at :1652 only when made; both No-go texts name #2334's rolling migration. Point 3 Go: support-record-log, support-batch, queue-pull-support, check-accounts-secret are dateless (support-applier-line-Ymd at SupportRun.php:1230 is outside the plan: suggest its own ticket). Point 4 Go: session map tier [1-4], priority [2-4], 'critical' dropped, flagged with the provisional value (tested), system rows keep 5 and 1, map copy identical, support_move.py refuses tier 5 and priority 1 with reasons (tested). Point 5 Go: GET_LOCK('si:'.md5(key),5) at SupportIntake.php:188, released in finally :213 before the addTask loop, 0/NULL goes on to byKey; SupportQueue::addOnly :184 tolerates 1060/1061 from errorInfo[1]. PHP 8.0: no 8.1+ features. Paused queue: wakeFollowers skips paused tickets (pauseSql), the next watchdog after the pause wakes them. NO-GO, must change: SupportRun::wakeFollowers :635 selects ORDER BY t.id LIMIT limit (30) BEFORE the followed() filter at :641, so once 30 or more older tasks follow still-active Work tickets, every newer follower whose Work ticket is idle, missing or closed by a no-event path (QueueReview, FlowGuard, SystemTickets, DecidingPm, SiteHealth) is never reached: a dead end under load (0184 note, no dead ends). Fix: select without the LIMIT (or page through all followers) and cap only the tasks actually woken (break when n reaches limit), and add a no_dead_ends.php check with more than limit active followers ahead of an idle one. Not reviewed here: why live read 51625869870 ended cancelled (PM scope, 21067), and the release naming no_dead_ends.php (Package).",
+    "role": "CTO"
+   },
+   "n": 21091,
+   "at": "2026-12-24T17:07:17Z"
   }
  ],
  "last_n": 21064
