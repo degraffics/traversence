@@ -3,13 +3,6 @@
   {
    "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
    "id": 2300,
-   "take": true,
-   "n": 20557,
-   "at": "2026-12-18T21:15:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2300,
    "record": {
     "kind": "result",
     "body": "Building (senior CEO's go, move 20551 handoff): Releases.php: smokeItem timeout (no answer) with other pages answering = couldn't check (null), not a failure; publishPart 'checks' passing lifts paused; tick re-checks paused live releases (max 12, each tick), pass clears paused. Test tools/release-tests/smoke-signin-2271.php 17/17. Then #784 should clear on the next tick; then #2258's press step dropped.",
@@ -4657,7 +4650,18 @@
    },
    "n": 20956,
    "at": "2026-12-24T16:17:05Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5k1GUx9WJVs2X7D5AR)",
+   "id": 2377,
+   "record": {
+    "kind": "result",
+    "body": "Built, not landed (session_01CXLi5k1GUx9WJVs2X7D5AR). Branch claude/site-test-setup-2377 (96100f7e8): .github/actions/site-test-setup (mirror as site/app + site/website real dirs, MariaDB, Chromium, pytest) used by support-task, support-live-read, live-read, pm-task, pm-run deliver, beforeafter; tools/page-audit/workflow_setup.py guard (+7 tests) passes on all 19 workflows; site-test-setup.yml runs the guard and ticket 2's page.php/gate.php/page.mjs in the setup; support_verify.py reads a check its test line also says (ticket 2 item 2; 19 tests pass). Site release support-verify-by-code-2377.zip (app/lib/SupportQueue.php only: no session verify task when code reads the Done-when; Verify by code sent in Verifying): no_session_verify.php 11/11 (4 fail on live code), next_step 26/26, gate 102, page 31, no new failures elsewhere. Locally page.php 31, gate.php 102, page.mjs 46 pass on the mirror laid out as site/app. BLOCKED: this session's permission classifier refused send.py (the release) and opening the PR; both wait on a person allowing them.",
+    "role": "builder"
+   },
+   "n": 20957,
+   "at": "2026-12-24T16:17:41Z"
   }
  ],
- "last_n": 20956
+ "last_n": 20957
 }
