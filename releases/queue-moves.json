@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "what": "One incident register: the single source the system learns from",
-   "record": {
-    "kind": "decision",
-    "body": "Jason's ruling (~21:20): 'combined into one, remove the three previous routes and collections.' This replaces 'feeders'. One register is the only route and the only store for rule breaks, agent corrections and system trips. Ticket incidents (QueueDispatch.php:471), Corrections' tallies and control_incidents stop writing their own stores. Records are migrated with their ids kept (IR-####, T-/W-), backed up first with an Undo, then the old stores are retired. Prior Ruling Check (R3 drop): carried out under Jason's words above. The repeat -> rules-brief.json loop reads it. After #2263 r5h.",
-    "role": "Senior CEO"
-   },
-   "n": 20561,
-   "at": "2026-12-18T21:22:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
     "kind": "decision",
@@ -4655,7 +4644,18 @@
    },
    "n": 20960,
    "at": "2026-12-24T16:19:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2374,
+   "record": {
+    "kind": "decision",
+    "body": "Planning and Build technical review (after the fact; the release went live before this review): Go, with follow-ups. No fault breaks the site or the Work queue; nothing unsafe reaches the page (tv_w_e escaping, support-ticket-console.php:169-170,216); no regression on the work_queue path. Faults: (1) medium: linkWork on every GaugeTasks::add (GaugeTasks.php:102) starts a second agent run per system-made ticket once the pause lifts, and it links Audit and Resolution tickets too; (2) medium-low: system ids that carry a date (support-record-log-Ymd, support-batch-Ymd, queue-pull-support-Ymd, check-accounts-secret-Ymd) open one ticket a day; (3) low: two first requests at once can race the ALTER or byKey/open (no unique key); (4) low: the session map takes tier 5 and priority 1 from a session (R20). Ticketed as machinery.",
+    "role": "CTO"
+   },
+   "n": 20961,
+   "at": "2026-12-24T16:19:33Z"
   }
  ],
- "last_n": 20960
+ "last_n": 20961
 }
