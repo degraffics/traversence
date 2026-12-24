@@ -1,6 +1,6 @@
---- base2/app/lib/SupportRun.php	2026-12-24 22:00:26.359318111 +0000
-+++ new2/app/lib/SupportRun.php	2026-12-24 22:09:31.637024087 +0000
-@@ -860,15 +860,77 @@
+--- base3/app/lib/SupportRun.php	2026-12-24 22:32:11.637062970 +0000
++++ new3/app/lib/SupportRun.php	2026-12-24 22:32:11.794652595 +0000
+@@ -862,15 +862,77 @@
      public const VERIFY_WAIT_MIN = 60;
      public const VERIFY_VERDICTS = ['Go', 'No-go', 'Unread'];
  
@@ -81,7 +81,7 @@
      }
  
      /** The pages an item means that only the site can name: each support ticket number it writes (TRV-YYYYMMDD-NNNNN) is that ticket's page. */
-@@ -901,6 +963,7 @@
+@@ -903,6 +965,7 @@
          if (!self::verifyItems($dw)) return 'It has no Done-when to verify: set it first (Details, Done-when ✎)';
          $o = self::verifyOpen($pdo, (int) $t['id']);
          if ($o !== null) return 'A verify is under way (call ' . $o['call'] . '): its Go or No-go per item comes to the thread';
@@ -89,7 +89,7 @@
          return '';
      }
  
-@@ -968,6 +1031,12 @@
+@@ -970,6 +1033,12 @@
              if ($hand === '') throw new RuntimeException('no verify ' . $call . ' was sent for this ticket, and it is not a hand-run one (a support-live-read run of ' . self::VERIFY_REPO . ' naming its run and who dispatched it)');
              SupportQueue::line($pdo, $id, 'action', $who, mb_substr('Verify sent by hand (call ' . $call . '): ' . $hand . '; read by code like Verify now (support-live-read), so its results are recorded below and the status follows.', 0, 1000), '', '', $tz);
          }
@@ -102,7 +102,7 @@
          $run = mb_substr(self::one((string) ($a['run'] ?? '')), 0, 200); $N = count($items); $go = []; $nogo = []; $unread = [];
          foreach ($items as $k => $i) {
              $v = (string) $i['verdict']; $w = mb_substr(self::one((string) $i['item']), 0, 600); $ev = mb_substr(trim((string) $i['evidence']), 0, 1400);
-@@ -1415,10 +1484,13 @@
+@@ -1633,10 +1702,13 @@
                          // B1: a Done-when carries its cite (the ruling or approval it carries out); a person's tier change rests on its reason when it names no cite
                          if ($cite === '' && !($f === 'tier' && $source === 'page' && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
                          if ($f === 'done_when') {
@@ -118,7 +118,7 @@
                          } else {
                              $v = (int) $v; if (!isset(SupportQueue::TIERS[$v])) throw new RuntimeException('a tier is 1 to 5');
                              $old = (int) $tk['tier']; if ($old === $v) throw new RuntimeException('the tier is already ' . SupportQueue::TIERS[$v]);
-@@ -1512,7 +1584,7 @@
+@@ -1730,7 +1802,7 @@
          if ($u['type'] === 'set_field' && ($u['field'] ?? '') === 'done_when') {
              if (trim((string) ($tk['done_when'] ?? '')) !== trim((string) ($u['new'] ?? ''))) throw new RuntimeException('the Done-when has changed since: undo the later change first');
              $pdo->prepare('UPDATE support_tickets SET done_when = ? WHERE id = ?')->execute([$u['old'], $ticketId]);
@@ -127,8 +127,8 @@
          } elseif ($u['type'] === 'set_field' && ($u['field'] ?? '') === 'tier') {
              if ((int) $tk['tier'] !== (int) $u['new']) throw new RuntimeException('the tier has changed since: undo the later change first');
              $pdo->prepare('UPDATE support_tickets SET tier = ? WHERE id = ?')->execute([(int) $u['old'], $ticketId]);
---- base2/app/admin/support-ticket-console.php	2026-12-24 22:00:26.410764477 +0000
-+++ new2/app/admin/support-ticket-console.php	2026-12-24 22:09:37.034595512 +0000
+--- base3/app/admin/support-ticket-console.php	2026-12-24 22:32:11.707273823 +0000
++++ new3/app/admin/support-ticket-console.php	2026-12-24 22:32:11.794947342 +0000
 @@ -84,7 +84,7 @@
          . '.st table.sum td.dw,.st table.sum td.tr{display:flex;align-items:center;gap:.3rem;min-width:0}.st table.sum td.dw .dwl,.st table.sum td.tr .tv{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.st table.sum tr.dwf td{background:var(--st-sec);font-size:.86rem;overflow-wrap:anywhere}.st table.sum tr.dwf p{margin:.15rem 0}.st table.sum tr[hidden]{display:none}.st .st-ic[disabled]{opacity:.45;cursor:not-allowed}'
          . '.st-rf textarea{width:100%;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.3rem .5rem;background:var(--st-card);color:var(--st-ink);box-sizing:border-box}.st-rl{margin:0 0 .7rem;border:1px solid var(--st-edge)}'
@@ -175,14 +175,14 @@
          . '$("[data-st=dwapply]").addEventListener("click",function(){var b=this,v=need("#dw-text","Write the Done-when first.","[data-st-dw]");if(v===null)return;var c=need("#dw-cite","Name the ruling or approval it carries out.","[data-st-dw]");if(c===null)return;var w=need("#dw-why","Say why: it is kept on the thread.","[data-st-dw]");if(w===null)return;one(b,{type:"set_field",field:"done_when",value:v,cite:c,reason:w},"Done-when saved.","[data-st-dw]");});'
          . 'var te=$("[data-st=tieredit]");if(te&&!te.disabled&&$("#st-tierform")){te.addEventListener("click",function(){pane("#st-tierform",true);});$("[data-st=tiercancel]").addEventListener("click",function(){pane("#st-tierform",false);});'
          . '$("[data-st=tierapply]").addEventListener("click",function(){var b=this,w=need("#tier-why","Say why: it is kept on the thread.","[data-st-tier]");if(w===null)return;one(b,{type:"set_field",field:"tier",value:parseInt($("#tier-v").value,10),cite:$("#tier-cite").value.trim(),reason:w},"Tier set.","[data-st-tier]");});}'
---- base2/app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md	2026-12-24 22:00:26.409196751 +0000
-+++ new2/app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md	2026-12-24 22:00:30.889367845 +0000
+--- base3/app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md	2026-12-24 22:32:11.698970185 +0000
++++ new3/app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md	2026-12-24 22:32:11.795086465 +0000
 @@ -1,2 +1,2 @@
  ### How do I change a support ticket's Done-when or tier, withdraw a task or record a ruling?
 -If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. In Details, the Done-when is one line (how many items, and where it comes from): ▾ shows the whole text, and ✎ changes it; you name the ruling or approval it carries out and say why. The tier has its own ✎, which only the Project Manager and the Founder can use; for anyone else it is greyed with that reason. To withdraw a task that is no longer needed, open the task's ▾ and choose Withdraw task; it asks why. Record ruling (with the buttons under the tasks, or ⋯ on the phone) keeps someone's decision on the ticket in their exact words, with who said it and when. Each change writes a line on the ticket's thread that holds what it was before, and that line has an Undo button: Undo asks why, puts the old value back and writes its own line. A change that something later changed again is undone from the newest first. Staff only: this is the team's page.
 +If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. In Details, the Done-when is one line (how many items, and where it comes from): ▾ shows the whole text, and ✎ changes it; you name the ruling or approval it carries out and say why. A Done-when holds up to 8,000 characters, and Verify reads up to 20 items of up to 1,000 characters each: the line under the box counts as you type, and Save refuses one over any of these, naming the limit; nothing is cut. The tier has its own ✎, which only the Project Manager and the Founder can use; for anyone else it is greyed with that reason. To withdraw a task that is no longer needed, open the task's ▾ and choose Withdraw task; it asks why. Record ruling (with the buttons under the tasks, or ⋯ on the phone) keeps someone's decision on the ticket in their exact words, with who said it and when. Each change writes a line on the ticket's thread that holds what it was before, and that line has an Undo button: Undo asks why, puts the old value back and writes its own line. A change that something later changed again is undone from the newest first. Staff only: this is the team's page.
---- base2/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-24 22:00:26.409312938 +0000
-+++ new2/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-24 22:00:30.889443609 +0000
+--- base3/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-24 22:32:11.699089019 +0000
++++ new3/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-24 22:32:11.795210412 +0000
 @@ -1,2 +1,2 @@
  ### On a support ticket, who is it waiting on, and where is its Done-when?
 -If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so with the reason, and names the tickets still allowed to run. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.

@@ -41,10 +41,11 @@
   "tools/support-step5-tests/verify_by_code_paths.php",
   "tools/support-step5-tests/no_dead_ends.php",
   "tools/support-step5-tests/live_rederive.php",
-  "tools/support-step5-tests/page.php"
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/reply_step.php"
  ],
  "map": "handoffs/2387-map.json",
- "evidence": "Live mirror 1bb47ae (Sync 2026-12-24 20:47 UTC, #2380 and #2385 live) with this release laid over it, MariaDB local, each test before and after: done_when_whole.php 35/0 (fails on the live code: 2,000 characters and 5 items stored, then a fatal on the missing doneWhenProblem); done_when_whole.mjs (browser, 1280 and 390) 38/0; b1_actions 35/0, b2_verify 31/1, verify_by_code_paths 17/0, no_dead_ends 39/0, next_step 26/0, session_door 114/1, ticket 26/1, page 36/0, r5t 6/2, lost_calls 1/3, live_rederive 55/0, no_session_verify 30/0, pause_allow 13/0, ticket_true 15/0, route 7/1, r5i 10/6: identical lines before and after; b1_actions.mjs 70/0 both. Reviews: ADR manager Go 21240, CTO Go 21242 (Tier IV ruling on 0184 §3's note), PM Planning Go 21253; design: six roles pass (21274-21292), PM approve 21296.",
+ "evidence": "Live mirror a90cecf (Sync 2026-12-24 22:30 UTC: #2380, #2385 and #2393 live) with this release laid over it, MariaDB local, each test before and after: done_when_whole.php 35/0 (fails on the live code: 2,000 characters and 5 items stored, then a fatal on the missing doneWhenProblem); done_when_whole.mjs (browser, 1280 and 390) 38/0; b1_actions 35/0, b2_verify 29/2, verify_by_code_paths 17/0, no_dead_ends 39/0, next_step 26/0, session_door 114/1, ticket 26/1, page 36/0, r5t 6/2, lost_calls 1/3, live_rederive 55/0, no_session_verify 30/0, pause_allow 13/0, ticket_true 15/0, route 7/1, r5i 10/6, reply_step 57/0: identical lines before and after; b1_actions.mjs 70/0 both. Reviews: ADR manager Go 21240, CTO Go 21242 (Tier IV ruling on 0184 §3's note), PM Planning Go 21253; design: six roles pass (21274-21292), PM approve 21296. Build r2: CTO No-go 21398 fixed (a hand-run result counts every Done-when line; the Undo check refuses json_encode false; the page counts code points and \\R lines): done_when_whole.php 35/0.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/done_when_whole.php",
