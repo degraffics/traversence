@@ -52,12 +52,12 @@ jobs:
             [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
             code=000
             for try in 1 2; do
-              code=$(curl -s --max-time 60 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" "https://traversence.com/api/support-packet.php?task=${TASK}&call=${CALL}" -o packet.b64 -w '%{http_code}') || code=000
+              code=$(curl -sS --max-time 60 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" "https://traversence.com/api/support-packet.php?task=${TASK}&call=${CALL}" -o packet.b64 -w '%{http_code}') || code=000
               case "$code" in 200|400|401|404|503) break;; esac
             done
             if [ "$code" = "200" ] && base64 -d packet.b64 > support-packet.json 2>/dev/null && python3 -c "import json; json.load(open('support-packet.json'))" 2>/dev/null; then :; else
               echo "::error::The packet couldn't be fetched (HTTP $code)."; rm -f support-packet.json
-              python3 tools/page-audit/support_move.py cannot "$TASK" --ticket "$TICKET" --why "the run couldn't fetch its packet from /api/support-packet.php (HTTP $code), call $CALL" --session "$CALL" --push || true
+              python3 tools/page-audit/support_move.py cannot "$TASK" --ticket "$TICKET" --why "the run couldn't fetch its packet from /api/support-packet.php (HTTP $code), call $CALL" --session "$CALL" --push || echo "::error::The cannot could not be recorded on main either: the site's lost-call check stops the task in 90 minutes."
             fi
             rm -f packet.b64
           else

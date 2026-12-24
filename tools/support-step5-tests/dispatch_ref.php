@@ -92,8 +92,9 @@ try {
     $ok('(2) no task anywhere is left Queued with no call after its first dispatch', $q === 0, $pdo->query("SELECT id, task, agent, next_step FROM support_tasks WHERE status = 'Queued' AND call_id = ''")->fetchAll(PDO::FETCH_ASSOC));
 
     // ---- the build's fixes (CTO 1, 3, 4, 5; CIO 3), each by name ---------------------------------------------------------------------------------
-    $subj = $pdo->query("SELECT subject FROM support_tickets WHERE subject LIKE 'No runner for%' ORDER BY id DESC LIMIT 1")->fetchColumn();
-    $ok('CTO 1: the cause\'s ticket through the intake door has its subject ("No runner for <role> (<action>)")', is_string($subj) && preg_match('/^No runner for (CEO|Project Manager) \(\w+\)$/', $subj) === 1, $subj);
+    $subj = $pdo->query("SELECT subject FROM support_tickets WHERE subject LIKE 'Support tasks can%' ORDER BY id DESC LIMIT 1")->fetchColumn();
+    $ok('CTO 1: the cause\'s ticket through the intake door has its subject, naming the cause, not the first role it stopped', is_string($subj) && preg_match('/^Support tasks can.t be sent: (support-task\.yml is disabled|the call to its session was refused)/', $subj) === 1, $subj);
+    $ok('CTO (Build): staging (safe mode) sends nothing and raises nothing: the task waits, said', (function () use ($pdo, $S, $R, $mk, &$answer, $task) { $answer = 'Staging doesn\'t ask GitHub: the live site does.'; $k = $mk('On staging'); $id = $S::addTask($pdo, $k, 'A task on staging', 'task', 'Project Manager', 'test'); $answer = ''; $t = $task($id); return $t['status'] === 'Queued' && strpos((string) $t['next_step'], 'Queued: not sent: staging') === 0 && (int) $t['tries'] === 0; })());
     $h = $mk('A run that starts fast'); $sent = []; $fast = null;
     $R::$sender = function (string $ev, array $p) use (&$sent, &$fast, $pdo): string { $sent[] = [$ev, $p]; if ($ev === 'support-task' && $fast === null) { $fast = SupportRun::onStarted($pdo, ['task' => (int) $p['task'], 'ticket' => (int) $p['ticket'], 'call' => (string) $p['call'], 'run' => '9'], 'support-task (run 9)'); } return ''; };
     $th = $S::addTask($pdo, $h, 'A quick task', 'task', 'Project Manager', 'test');
@@ -146,13 +147,30 @@ try {
     $S::apply($pdo, $v, 'escalate', ['reason' => 'the price of the Pro plan'], 'the system');
     $ruling($v, 'A ruling by the CEO', 'CEO', 'Ruled: keep the price.'); $escalated($v);
     $ok('(3) negative: a Tier V question is never closed by a CEO\'s ruling (R20: never in Jason\'s name)', $R::answerOf($pdo, $v) === null);
-    $ruling($v, 'Jason\'s ruling', 'Jason (the Founder)', 'Ruled by Jason: keep the price.'); $escalated($v);
-    $ok('(3) a Tier V question is answered by Jason\'s own recorded ruling', ($a5 = $R::answerOf($pdo, $v)) !== null && $a5['agent'] === 'Jason (the Founder)');
+    $ruling($v, 'Jason\'s ruling', 'Jason (the Founder), as a Decision Brief through the CEO', 'Ruled: keep the price.'); $escalated($v);
+    $ok('(3) negative: no task\'s agent text closes a Tier V question, even one naming Jason: only his Decision Brief answers it (CTO Build review, R20)', $R::answerOf($pdo, $v) === null);
 
     $g = $mk('The escalating task itself', 1); $sent = [];
     $own = $ruling($g, 'Plan the fix', 'Project Manager', 'Planned it; escalated a question to the higher tier.');   // done after it raised the escalation, but made before it
     $S::apply($pdo, $g, 'escalate', ['reason' => 'the plan needs a ruling'], 'the system');
     $ok('(3) negative: the task that raised the escalation is not its answer', $R::answerOf($pdo, $g) === null && (int) $own > 0);
+
+    // CTO (Build review): identical words (the watchdog's template): an older task with the same words made before the question is still not its answer
+    $w = $mk('Two tasks, the same words', 1); $sent = [];
+    $same = 'Answer the escalation: read the ticket\'s open question and decide it';
+    $first = $ruling($w, $same, 'Project Manager', 'Ruled on an earlier question.');
+    $S::apply($pdo, $w, 'escalate', ['reason' => 'a second question'], 'the system');
+    $keep = $sent; $second = $S::addTask($pdo, $w, $same, 'decide', 'Project Manager', 'test'); $sent = $keep;   // the new one, same words, not done
+    $ok('(3) negative: an older ruling with the same words as the new task is not the answer (each task\'s own "Task added" line)', $R::answerOf($pdo, $w, $second) === null && $task($second)['status'] !== 'Done', [$first, $task($second)]);
+    // the stopped-task path (a decide task that is not an escalation's): only a ruling made after that task stopped with its question
+    $x = $mk('A stopped task\'s ruling', 1); $sent = [];
+    $old2 = $ruling($x, 'An old ruling', 'Project Manager', 'Ruled on task #999 long ago.');
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status) VALUES (?, UTC_TIMESTAMP(), 'Verify', 'verify', 'Release & QA Engineering Lead', 'Queued')")->execute([$x]); $ts = (int) $pdo->lastInsertId();
+    $pdo->prepare("UPDATE support_tasks SET next_step = REPLACE(next_step, '#999', '#$ts'), evidence = REPLACE(evidence, '#999', '#$ts') WHERE id = ?")->execute([$old2]);   // the old ruling names it, but came before it stopped
+    $R::handOff($pdo, $task($ts), $tk($x), 'it stopped');
+    $ok('(3) negative (stopped-task path): a ruling that names the stopped task but came before it stopped is not the answer', $R::answerOf($pdo, $x, 0, 'Rule on task #' . $ts, false) === null);
+    $new2 = $ruling($x, 'Rule on task #' . $ts, 'Project Manager', 'Ruled on task #' . $ts . ': run it again.');
+    $ok('(3) the stopped-task path: a ruling made after it stopped, naming it, is the answer', ($ans2 = $R::answerOf($pdo, $x, 0, 'Rule on task #' . $ts, false)) !== null && (int) $ans2['id'] === $new2);
 
     $f = $mk('Escalated, not answered'); $sent = [];
     $S::apply($pdo, $f, 'escalate', ['reason' => 'a question nobody answered'], 'the system');
