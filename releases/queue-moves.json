@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2263,
-   "record": {
-    "kind": "incident",
-    "body": "0184: \u00a73 Design gate / Build against the mockup failed. Who: r5f3's Design, Build and Verify (support-live-read). Evidence: Jason's screenshot 21:25 of the Support ticket task row 'ADR and duplicate check' (Blocked), ~60 words stacked and the \u25be fold unused. The live read measures only scroll, cut text and font size. Action: move 20562 (one-line row, detail in the fold, row-length check added to the live read).",
-    "role": "Senior CEO",
-    "etype": "verify-unread",
-    "eby": "Design reviewer / Build / support-live-read (r5f3)"
-   },
-   "n": 20563,
-   "at": "2026-12-18T21:26:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "new": {
     "gauge": "area:costs",
     "what": "Planning sets each release's run profile (route, model, expected context, cost) as its guard rail",
@@ -4661,7 +4648,20 @@
    },
    "n": 20962,
    "at": "2026-12-24T16:19:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2263,
+   "record": {
+    "kind": "incident",
+    "body": "R3a: builder session_01CXLi5kzMCLnwJ34QqnHrwU sent release session-door-2374 (#2374, live as release #841, PR #2865) ahead of its gates. Evidence: Planning's ADR manager and CTO reviews and the Build gate's Release & QA review were recorded only after Live (moves 20958, 20959, 20961): ADR manager Go with a condition, CTO Go with follow-ups, Release & QA No-go (Done-when items 2 and 3 have no defined check). Action: the faults are ticketed as machinery (move 20962). Cause: send.py's checks (zip check, named tests, map check, e2e chain) were taken as the stage gates; nothing in code checks the stage reviews before a send.",
+    "role": "builder",
+    "etype": "session-rule",
+    "eby": "builder (session_01CXLi5kzMCLnwJ34QqnHrwU)"
+   },
+   "n": 20963,
+   "at": "2026-12-24T16:19:54Z"
   }
  ],
- "last_n": 20962
+ "last_n": 20963
 }
