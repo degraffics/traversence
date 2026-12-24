@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5h7Thz8PNSeDJmprFA)",
-   "id": 2283,
-   "record": {
-    "kind": "decision",
-    "body": "Prior Ruling Check for send.py --drops app/lib/FounderMail.php:statusOnly (and the held: path): the senior CEO, 19:28 UTC, citing the 0184 \u00a77 note (Jason, 18:30 UTC): the digest is no longer his channel, so a message held for it is a dead end; every batch.json message is sent at once. statusOnly existed only to hold messages (#199, 2026-12-03); nothing else calls it (git grep over the live mirror).",
-    "role": ""
-   },
-   "n": 20496,
-   "at": "2026-12-18T19:44:49Z"
-  },
-  {
    "session": "Session (session_01CXLi5jUdV7xpMSeYTGRr2M takeover CEO)",
    "id": 2276,
    "record": {
@@ -4636,7 +4625,18 @@
    },
    "n": 20895,
    "at": "2026-12-24T15:24:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): addendum for Jason's move 20895 (plan and pack renewals are held the same way as domain renewals). Live today: Billing::renew charges the saved card at once (QuickBooksPay::chargeSaved, capture:true, a key per charge, RETRY_DAYS 3 and 7, guardReal on the payer first). Checks for the build: (1) One hold, one capture per renewal (0098): authorize the renewal's total (the plan plus its packs, one renewal date, one charge; 0108) with capture:false and the renewal's Request-Id. Provision (the period extended, the tier synced, the storage and AI credits kept) and read it back. Then capture exactly that amount once. Never two live holds on one subscription; a retry reuses the Request-Id until a definite decline. (2) The window (20865): the hold is released at 2 minutes by its deadline job if provisioning isn't confirmed. Nothing is captured and the subscription isn't extended. A failed provisioning step raises Needs attention on the order, so the account doesn't drop to Free for our own fault. A declined hold follows the live RETRY_DAYS path and the 'renewal didn't go through' email. (3) Price shown = price charged: the hold equals what the renewal reminder said (Billing's price and packs, any change announced first). If it would differ, there's no hold, the owner is emailed and asked to confirm (R26). (4) Books (20757 point 4): the Sales Receipt (salesReceipt / salesReceiptFor, CCTransId) and the ledger charge only on capture; nothing for a hold or a release. (5) Wording: the renewal email and the Plans page use Held, Charged and Released, the same as domains (20769), and money is never Undo (R23). Stopping a plan is still 'at the end of the paid period', with no refund mid-term (0178; Billing::cancelAtEnd). (6) R29: guardReal on the payer before the hold and the capture (kept from renew), guardActor on the void, mock mode for hold, capture and void with a forced decline and timeout, test logins in sandbox. The sandbox gate adds a saved-card hold, then capture and void (cardOnFile with capture:false), recorded in 0098.",
+    "role": "cfo"
+   },
+   "n": 20896,
+   "at": "2026-12-24T15:25:16Z"
   }
  ],
- "last_n": 20895
+ "last_n": 20896
 }
