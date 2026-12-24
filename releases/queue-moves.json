@@ -2,22 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The one scheduler call fires every 15 minutes on live, not every minute: dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01 (live-read runs 50365716696, 50366130955); Scheduled tasks reads 'The one scheduler call: Every 15 minutes' (run 50366661862) while Scheduler::JOBS['scheduler_call'] preset is 'minute'. Also dispatch run 4674 (18:00:01): all 8 fast jobs 'crash' in 0 s. Fi",
-    "why": "Every fast job (support_tick, releases_tick, founder_mail_tick, control_tick, notify_release) runs at 1/15th of its designed cadence; the support clock's time allowed and Jason's notices lag. Jason stated the schedule is 1-minute checks (2026-12-18). Tier IV, senior CEO; Prior Ruling Check: Scheduler::JOBS preset 'minute' (#1200, decisions/0183 \u00a79), R38.",
-    "source": "",
-    "goal": "Support queue: only Tier V reaches Jason",
-    "goal_words": "Support queue: only Tier V reaches Jason",
-    "level": "urgent",
-    "asked_by": "Senior CEO (finding)",
-    "done_when": "/admin/config/scheduler?panel=1, Test Executive: 'The one scheduler call: Every minute'; dispatch_runs shows fast-class rows each minute for 10 minutes; the 18:00 crash explained with evidence"
-   },
-   "n": 20480,
-   "at": "2026-12-18T19:05:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "id": 2263,
    "record": {
     "kind": "decision",
@@ -4639,7 +4623,18 @@
    },
    "n": 20879,
    "at": "2026-12-24T15:21:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-24 (his direction, the ruling, R20; widens 20854/20865/20878): 'this could also be for storage... needing to install and confirm package purchase was activated or is ready for activation... etc.' The hold is not domain-only: any cart item whose delivery needs a step that can fail (registering or renewing a domain, installing a storage pack and confirming it is active or ready to activate, and the like) makes the order held while those steps run, inside the 2-minute window, then captured on success; a failure is resolved silently if it can be, else the buyer removes that item and the rest is captured. Each such item kind names its provisioning step and its confirm check. Open, not assumed: which catalog items qualify beyond domains and storage packs (plans, add-ons 0155, Shop apps 0169), to be listed from the catalog by the ADR manager and CFO and brought to Jason. Recorded by the session manager.",
+    "role": ""
+   },
+   "n": 20880,
+   "at": "2026-12-24T15:21:45Z"
   }
  ],
- "last_n": 20879
+ "last_n": 20880
 }
