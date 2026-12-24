@@ -6956,6 +6956,18 @@
    },
    "n": 21297,
    "at": "2026-12-24T19:51:37Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Mostly true to the code: the Queued reason ('waiting for its work-list item's own run') matches SupportRun::onTask's followed() wait; 'open and being worked on' matches followed() (cleared_at/undone_at NULL and stage_at or a control_ticket_sessions record within WAIT_HOURS=24); 'nothing done for a day' matches; 'work-list item' is the term 0090 already uses; plain words, staff-only line kept, anchor unchanged (question not reworded). One overclaim: 'they start by themselves as soon as the item is closed or withdrawn' \u2014 only GaugeTasks' done/withdraw (pmEvent), undo and clearFix call supportClosed and wake at once; the other close paths (QueueReview merge and retire, FlowGuard, SystemTickets, DecidingPm, SiteHealth) wake only on SupportRun::watchdog via SupportQueue::tick's sweep, the 5-minute support_tick; the idle-a-day wake is also on that check. Replace the sentence from 'so the same work' to the end of it with: 'so the same work is never started twice. They start by themselves once the item is closed or withdrawn (at once when it is finished, withdrawn or undone on the Work queue; within five minutes, on the queue's next check, when it is closed another way, such as a merge or a retirement), or once it has had nothing done for a day (no stage move and no session on it in 24 hours).'"
+   },
+   "n": 21298,
+   "at": "2026-12-24T19:51:45Z"
   }
  ],
  "last_n": 21293
