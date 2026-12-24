@@ -6624,6 +6624,17 @@
    },
    "n": 21261,
    "at": "2026-12-24T19:41:45Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Review of session_door's pause handling (33e7dab67) and the release's named tests: No-go. (1) session_door.php 115/115 with the pause file (withpause copy) and 115/115 without it (w2380); the pause file is put back byte-identical to the live mirror's (cmp), with the shutdown function as backup, as pause_allow.php does: this part is Go. (2) no_dead_ends.php on the live mirror alone: 7 FAILs (each task Queued 'the support queue is paused ... only ticket #2 runs') then a fatal at line 68 (SupportQueue::apply: Incoming can't take escalate), before section 10 (#2380, line 85): a pre-existing pause effect, confirmed; the withpause copy (w2380 plus only the pause file) fatals at the same line. (3) no_dead_ends.php 39/39 on w2380 (stderr notes 'control_gauge_tasks doesn't exist' twice, harmless). (4) Not acceptable as is: send.py and the staging look run only done_when tests (donewhen.checks_for/named_tests); release.json 'tests' is checked only for presence (missing_tests), so the follower's exits that 21006 (2) asks for are run by nothing automated on staging or at pre-stage, and under the live pause they never even reach section 10. Required: give no_dead_ends.php the same set-aside-and-put-back of app/data/support-paused.json as session_door.php (top of the file, shutdown backup), show it passes 39/39 on the withpause copy and the file comes back byte-identical, and name it in done_when beside session_door.php. Also correct release.json 'evidence': it says no_dead_ends.php 38/38 on the live mirror with the release laid over, but under the live pause it fatals there; and 38 vs 39 disagree.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21262,
+   "at": "2026-12-24T19:41:58Z"
   }
  ],
  "last_n": 21253
