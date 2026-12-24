@@ -5968,6 +5968,17 @@
    },
    "n": 21182,
    "at": "2026-12-24T18:29:46Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build tests/recovery/map re-review after fixes and rebase: No-go (one test defect; code, recovery and map pass). Runs on /home/user/w2380/app: session_door 115/115, no_dead_ends 38/38 (0 failed), test_support_move_session all pass; against the live copy the new checks fail or fatal (followed() and lastInserted undefined). Sample of the other suites, same failures new and live: engine 2/2, r5f3 4/4 (same names), route 1/1, r5a 1 new / 2 live (the extra live one is the map byte-equal check), pause_allow and r5t 0/0. Rebase: diffs against the live mirror (Sync f6c9e32) remove only the two lines 2380 replaces (support-batch dated id, the timeout query); #2379/#2377 code kept. Each item by name, each mutated in a scratch copy: (1) 21093 point 4 critical dropped: Go, the stray || is gone; re-adding critical to the session map fails the check. (2) 21005 (b) timeout: Go, watchdog run twice, tries 0 and no No-go asserted; dropping the NOT LIKE clause now fails the behavioural check (and the withdraw exit and the source check). (3) paused ticket: Go, removing pauseSql from wakeFollowers fails it (woken while paused); note: with a support-paused.json present its after-pause half is skipped, so it is real only on a copy without one, as here. (4) control_ticket_sessions missing: Go, removing followed()'s inner catch fails it. (5) integration map: Go, handoffs/2380-map.json map_check Go (every path, data, reuse, 4 new with searches, done_when session_door and no_dead_ends) against the mirror and the zip of the 8 files. CTO 21091 limit test: Go, a LIMIT put back before the followed() filter fails it (0 woken); its clause count(w7) < 3*count(w7) is always true, cosmetic. 21004 Go: wakeFollowers before the timeout, behavioural and source checks. 21006 (2) Go: closed (clearFix), withdrawn (pmEvent), undone, no-event close, missing, idle and active-by-session-row each tested. 21006 (3) NO-GO (test only; the code is right: followed() requires agent the system and evidence exactly follow:N, record() always writes role (session) and a prefixed body): session_door check '2 (21006 (3))' passes even when followed() ignores agent and evidence (mutation: 115/115), because Work #8204 does not exist, so followed() returns 0 for missing, not for the marker. Must change: insert an open, active control_gauge_tasks row 8204 (kind fix, stage_at now) before that check; verified in a scratch copy: it passes on the build and fails the mutation (114/115). FAQ 0040 Go: true to the code (wait while open and worked on; start on close or withdraw, or after a day idle); as before, close paths outside GaugeTasks wake on the watchdog's next run, not at once. Not reviewed: release.json naming the tests (Package).",
+    "role": "Release & QA Lead"
+   },
+   "n": 21183,
+   "at": "2026-12-24T18:30:05Z"
   }
  ],
  "last_n": 21064
