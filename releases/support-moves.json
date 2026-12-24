@@ -2416,6 +2416,16 @@
    "run": "51608422809",
    "evidence": "Actions run 51608422809 started (call st-194-261224145010)",
    "session": "st-194-261224145010"
+  },
+  {
+   "n": 254,
+   "task": 195,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Item 4: GO by reading the three tests. I could not run page.php, page.mjs or gate.php here because app/ is not in this repo. tools/support-step3-tests/test_package_gate.py runs: 15 tests OK. (a) page.mjs lines 33-34 on the 'ready' state, whose files are all held by this ticket (page.php line 40: '3 in the package, all held by this ticket'): a reason alone leaves the buttons asleep. Reason plus sentence wakes both: 'PASS ready: reason and sentence wake both' (package and manual not disabled). (b) page.mjs line 47: one click asks TvAsk.gate once, then posts act=package with ticket, reason_key and reason. It checks gate calls == 1 and posts == 1. (c) gate.php lines 143-145: a deliveries/direct-*.json delivery is logged with each file's sha256 and status live. It is said on the named ticket with its reason and Undo. One linked ticket opens through TicketIntake citing the reason. Caveat: the test files are not shown by this read to have been run in CI; the verdict rests on their assertions matching the Done-when wording.",
+   "actions": [],
+   "session": "st-195-261224145014"
   }
  ]
 }
