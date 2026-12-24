@@ -6660,6 +6660,18 @@
    },
    "n": 21264,
    "at": "2026-12-24T19:42:53Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Words: 1) Too-many-items fix is wrong: splitting adds items. 'join or split them (nothing was cut)' -> 'join some items or split the ticket (nothing was cut)'. 2) Item-length refusal drops its unit: 'Verify reads up to 1,000 an item: split it' -> 'Verify reads up to 1,000 characters an item: split it'. 3) Size line reads its numbers with toLocaleString() (browser locale: 3.884 in de-DE) while the server's refusal uses number_format (3,884): use toLocaleString('en-US') so the line and the refusal match. 4) Live line drops the empty line's period: end each state with '.', e.g. '254 of 8,000 characters, 21 items: Verify reads up to 20 items.' 5) Thread question 'Shorten or split the Done-when with a cited set_field (Details, Done-when \u270e), and Verify reads it whole?' is not a question -> 'Will you shorten or split the Done-when with a cited set_field (Details, Done-when \u270e) so Verify reads it whole?'. Shots: donewhen-over-1280/390 clip the size line ('Verify reads up to 20 it', 'Verify reads up to'): the words must wrap whole at 390 with no sideways scroll (R17, R8); donewhen-held-390 has the \u22ef menu open over the held note, so the note at 390 is unseen: retake closed. Items 21-23 and the size line's wait state don't read as a different colour in the shots; confirm st-wait shows. Held note 1280 text OK as is."
+   },
+   "n": 21265,
+   "at": "2026-12-24T19:42:57Z"
   }
  ],
  "last_n": 21253
