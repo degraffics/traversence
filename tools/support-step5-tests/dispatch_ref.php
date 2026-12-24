@@ -150,6 +150,14 @@ try {
     $ruling($v, 'Jason\'s ruling', 'Jason (the Founder), as a Decision Brief through the CEO', 'Ruled: keep the price.'); $escalated($v);
     $ok('(3) negative: no task\'s agent text closes a Tier V question, even one naming Jason: only his Decision Brief answers it (CTO Build review, R20)', $R::answerOf($pdo, $v) === null);
 
+    // CTO (Build re-review): the CEO's Tier V task sends the Decision Brief; done, it leaves the question open for Jason, and no second task is made
+    $u = $mk('Tier V, the brief sent', 4); $sent = [];
+    $S::apply($pdo, $u, 'escalate', ['reason' => 'a Founder ruling: the plan price'], 'the system');
+    $R::watchdog($pdo); $au = $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $u AND task LIKE 'Answer the escalation%'")->fetchAll(PDO::FETCH_ASSOC);
+    $ok('(3) Tier V: the watchdog gives the CEO one "Answer the escalation" task (a Decision Brief to Jason)', count($au) === 1 && $au[0]['agent'] === 'CEO' && strpos($au[0]['task'], 'Decision Brief') !== false, $au);
+    $S::taskDone($pdo, (int) $au[0]['id'], 'Decision Brief sent to Jason through the CEO.', 'CEO'); $R::watchdog($pdo);
+    $ok('(3) negative (R20): the brief\'s task done leaves the ticket Escalated with its question open, and the watchdog adds no second task', (string) $tk($u)['status'] === 'Escalated' && $S::questionOpen($pdo, $tk($u)) && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $u AND task LIKE 'Answer the escalation%'")->fetchColumn() === 1, [$tk($u)['status'], $pdo->query("SELECT task, status FROM support_tasks WHERE ticket_id = $u")->fetchAll(PDO::FETCH_ASSOC)]);
+
     $g = $mk('The escalating task itself', 1); $sent = [];
     $own = $ruling($g, 'Plan the fix', 'Project Manager', 'Planned it; escalated a question to the higher tier.');   // done after it raised the escalation, but made before it
     $S::apply($pdo, $g, 'escalate', ['reason' => 'the plan needs a ruling'], 'the system');
