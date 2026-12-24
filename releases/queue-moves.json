@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "incident",
-    "body": "R10: send.py for dispatch-ref-2379.zip was refused three times by this session's auto-mode permission check ('Destructive or Unwanted Actions'), after every gate was Go: Planning (PM 20967), Design (PM 21070), Build (CTO 21074, Release & QA 21075). Ready to send: the zip in this session's scratchpad; branch claude/dispatch-ref-2379 at 5546148ed, rebased on main and pushed, not merged. The session manager was told 'GATES GO #2379, send refused' so Jason can approve the send in this session.",
-    "role": "",
-    "etype": "apply-send-blocked",
-    "eby": "auto-mode classifier / send.py"
-   },
-   "n": 21076,
-   "at": "2026-12-24T16:56:06Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4636,7 +4623,18 @@
    },
    "n": 21475,
    "at": "2026-12-24T22:57:35Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+   "id": 2400,
+   "record": {
+    "kind": "files",
+    "body": "One more case for this ticket, from the CTO's Build review of #2398 (move 21472): once #2398 (PR #2890) is merged, sync_log lists non-ASCII paths as written, so a later sync holding a file name that isn't valid UTF-8 raises UnicodeDecodeError and the door stops with a traceback instead of a reason. Nothing stale gets through, and the mirror has no such name today. Suggested: errors='surrogateescape' in sync_log's git reads, with a test case. Start package_gate.py from main after #2398 is merged; #2397 also edits that file (problems() only).",
+    "role": ""
+   },
+   "n": 21476,
+   "at": "2026-12-24T22:57:47Z"
   }
  ],
- "last_n": 21475
+ "last_n": 21476
 }
