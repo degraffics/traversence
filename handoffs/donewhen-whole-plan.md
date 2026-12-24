@@ -173,3 +173,17 @@ Taken, one set of words everywhere:
   with 21 items refused in the form's note, computed colours (amber vs plain), the size line not clipped at 390, a 9,000-character paste not
   cut, Verify now greyed with the reason on the held ticket, the ✎ opening the form. done_when_whole.php 33/0; regression lines unchanged.
 - Not taken: a test of the 65,535-byte Undo refusal (needs 8,000 four-byte characters twice; added in Build).
+
+## Design round 3 (round 2: pass from ui-ux-reviewer 21274, advocate-staff-views 21275, content-editor 21278, release-qa-lead 21279; changes from cognitive-load 21276, editorial-director 21277)
+
+- **The held note is its own sentences** (`SupportRun::doneWhenHeld`, also Verify now's greyed reason and the PM's question):
+  "Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut)." ·
+  "Verify is held: item 3 is 1,204 characters and Verify reads up to 1,000. Split it (nothing was cut)." · "Verify is held: this Done-when
+  is 8,999 characters; the limit is 8,000. Shorten it or split the ticket (nothing was cut)." Verify now's reason adds " Details,
+  Done-when ✎ fixes it." (no double bracket). Refusals (set_field) keep doneWhenProblem's words.
+- **A refusal shows once**, in its form's note when the form has one (else as the notice), as a sentence (capital, full stop); **typing in
+  the box clears it**, so it never contradicts the size line.
+- **FAQ:** 0050 "and Save refuses one over any of these, naming the limit; nothing is cut."; 0080's sentence restored and the new sentence
+  added after it, as the editorial director wrote it.
+- Tests: done_when_whole.php 33/0; done_when_whole.mjs 36/0 (adds: the refusal once, as a sentence, no second notice; typing clears it);
+  b1_actions.mjs 70/0 before and after; regression lines unchanged. Shots retaken in `design/2387/`.

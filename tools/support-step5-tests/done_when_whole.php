@@ -112,11 +112,11 @@ $ok('multibyte: counted in characters, stored whole', ($r[0]['ok'] ?? false) ===
 // ---- 3. Over Verify's read from elsewhere: Verify is greyed, never a partial read ------------------------------------------------------------
 $id3 = $mk(); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
 $why = $R::verifyWhy($pdo, $tk($id3));
-$ok('verifyWhy: names it ("has 23 items; Verify reads up to 20")', strpos($why, 'Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket') === 0, $why);
+$ok('verifyWhy: names it ("has 23 items; Verify reads up to 20")', strpos($why, 'Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut). Details, Done-when ✎ fixes it.') === 0, $why);
 $sent = []; $thrown = '';
 try { $R::verifyNow($pdo, $id3, 'Jason', '', ''); } catch (Throwable $x) { $thrown = $x->getMessage(); }
-$ok('verifyNow: refused with that reason, nothing sent', strpos($thrown, 'Verify is held, because it would read only part of this Done-when') === 0 && !$sent, $thrown);
-$held = fn (int $id) => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id AND body LIKE 'Question to the Project Manager: Verify by code is held, because the Done-when has 23 items; Verify reads up to 20%'")->fetchColumn();
+$ok('verifyNow: refused with that reason, nothing sent', strpos($thrown, 'Verify is held: this Done-when has 23 items') === 0 && !$sent, $thrown);
+$held = fn (int $id) => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id AND body LIKE 'Question to the Project Manager: Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut). Will you shorten or split the Done-when%'")->fetchColumn();
 $ok('held: one question to the Project Manager on the thread, naming the limit (never a silent wait)', $held($id3) === 1, $held($id3));
 $R::verifyWhy($pdo, $tk($id3)); $S::verifyOnEntry($pdo, $id3, '');
 $ok('held: said once for that Done-when (the page, a second look and the Verifying tick add none)', $held($id3) === 1, $held($id3));
@@ -124,14 +124,14 @@ $al = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE subject LIKE
 $ok('held: one system ticket for the Project Manager (failure is a ticket)', $al === 1, $al);
 $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 24)))) . " WHERE id = $id3");
 $R::verifyWhy($pdo, $tk($id3));
-$ok('held: a different over-limit Done-when is said again (once)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id3 AND body LIKE 'Question to the Project Manager: Verify by code is held, because the Done-when has 24 items%'")->fetchColumn() === 1);
+$ok('held: a different over-limit Done-when is said again (once)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id3 AND body LIKE 'Question to the Project Manager: Verify is held: this Done-when has 24 items%'")->fetchColumn() === 1);
 $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
 $h = tv_support_ticket_page($pdo, $tk($id3));
 $ok('page: "Done-when now" lists all 23 lines (no 20-item cap on the page)', preg_match('/<b>Done-when now<\/b> <span class="ts">\(23 items, from the ticket\)<\/span>/', $h) === 1 && substr_count($h, ' <b>· not read by Verify</b></li>') === 3 && strpos($h, '<li class="st-dwov">check 21 <b>· not read by Verify</b></li>') !== false);
 $idR = $mk('Resolved'); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 22)))) . " WHERE id = $idR");
 tv_support_ticket_page($pdo, $tk($idR)); $R::verifyWhy($pdo, $tk($idR));
-$ok('held: a Resolved ticket\'s page view writes no question and opens no ticket (only Resolving and Verifying)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $idR AND body LIKE 'Question to the Project Manager: Verify by code is held%'")->fetchColumn() === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE subject LIKE '%Done-when is over what Verify reads%'")->fetchColumn() === 2);
-$ok('page: "Done-when now" says it is held and why', strpos($h, 'data-st-dwover>Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket (nothing was cut). <button class="st-ic" type="button" data-st="dwfix"') !== false);
+$ok('held: a Resolved ticket\'s page view writes no question and opens no ticket (only Resolving and Verifying)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $idR AND body LIKE 'Question to the Project Manager: Verify is held%'")->fetchColumn() === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE subject LIKE '%Done-when is over what Verify reads%'")->fetchColumn() === 2);
+$ok('page: "Done-when now" says it is held and why', strpos($h, 'data-st-dwover>Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut). <button class="st-ic" type="button" data-st="dwfix"') !== false);
 
 // ---- 4. The page's form takes it whole ------------------------------------------------------------------------------------------------------
 $h = tv_support_ticket_page($pdo, $tk($id));
