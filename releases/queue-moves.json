@@ -5072,6 +5072,17 @@
    },
    "n": 21102,
    "at": "2026-12-24T17:10:51Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 2 (branch cc359ede): Changes. CLOSED from round 1: 1) Reply step: load's dep loop now counts a skipped Verifying verify step as met when codeVerifies (support-verify-by-code-2377.diff hunk 2), so .v2 Reply loads; verify_pass still refuses without a delivered reply (SupportQueue.php:1059). Ran no_session_verify.php on scratchpad/site/app with local MariaDB: 16 checks, 0 failed, (e) included. 2) The stop rule now writes one PM question once a round (roundNote, evidence {verify_round,next}) and raises ControlAlarms 'support:verify:<id>' (ControlAlarms.php is on live); runner off is said once; SupportRun untouched (#2379). 3) workflow_setup.py:24 now uses tools/[\\w-]+-tests\\b; rules-registry.yml:12 is marked repo-only; workflow_setup.py exit 0 (19 read); test_workflow_setup + test_support_verify_ticket: 28 passed. 4) Claims recorded per the brief. 5) FAQ 180-work-queue/0060 extended (anchor kept), R16 met. STILL OPEN: A) The order of reply and Verify leaves a dead end (0184 \u00a75 note; support-queue-actions.md:203, Go -> Resolved once a Reply is delivered). verifyOnEntry sends the round's Verify at entry while the Reply task is still running. If its all-Go result comes back first, passVerify (SupportRun.php:783) fails 'not moved: A reply must be delivered first' and the ticket stays in Verifying. Then, when the reply is delivered, nothing applies verify_pass again: verifyOnEntry returns '' ('this round's Verify is already out'), nextVerify runs only on a Done-when change, and afterRead only on a reader task. Test (e) hides this by calling apply('verify_pass') by hand after the reply. Fix in SupportQueue (load or verifyOnEntry, both already reached on task done and by deriveAll): when the ticket is in Verifying, codeVerifies, hasDeliveredReply, and lastVerify for this round is all Go on the current Done-when (not doneWhenNewer), apply verify_pass with those items and evidence, once. Add test (f): the Go arrives before the reply, the reply is delivered, and Resolved follows by code with no button and no second Verify. B) D2 does not match Done-when item 2 as written (move 20815: 'fails any workflow that runs a tools/*-tests file'), because the repo-only exemption narrows it. Rewrite item 2 on the ticket in Planning (0184 \u00a78: a sentence not in defined-check form is rewritten in Planning), e.g. '2. A check fails any workflow job that runs a tools/*-tests file or folder without that setup, unless the job says # site-tests: repo-only (<why>) and runs nothing else that needs it'. Record it on the ticket with this cite so Verifying reads the new words. With A and B done: Go. D1 and D4 stand. D3 is faithful to item 3 once (f) is in it.",
+    "role": "ADR manager"
+   },
+   "n": 21103,
+   "at": "2026-12-24T17:11:39Z"
   }
  ],
  "last_n": 21064
