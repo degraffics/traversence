@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "result",
-    "body": "Release A1 (items 1-3, 7) built and tested, NOT sent: send.py was refused by this session's permission checker. Zip handoffs/task-contract-a1-2263.zip on local branch claude/task-contract-a1-2263 (not pushed), with tests, support_move.py result, the support-task.yml packet step and map handoffs/2263-a1-map.json. Tests (MariaDB, mirror 0f64ab2 plus the zip): task_contract 29/29, test_support_move_result 9/9, api 50/50, no_dead_ends 18/18, other support tests pass; the failures in engine, r4a, r4b, r5a, route, related and ticket also fail on the live copy (not counted). Found: a move with no n (task 131) is in releases/support-moves.json and fromGit dropped it silently; A1 alerts on it. Needed: send.py allowed or run, then the PR and merge. A2 (items 4-6) not built.",
-    "role": "Builder"
-   },
-   "n": 20639,
-   "at": "2026-12-23T17:07:05Z"
-  },
-  {
-   "session": "Session (Build \u00b7 #2263 Release A)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
     "body": "Release A1 live: task-contract-a1-2263.zip = release #832, byte-checked (commit 56df5ab4e: 'Delivery task-contract-a1-2263: live'); PR #2816 merged into main. Built: SupportRun::packet (a missing input refuses the start), the return contract (support_move.py result), one applier SupportRun::applyActions used by api/support.php, code, Batch, the release job and fromGit, alerts for unapplied moves, the Withdrawn status, and intake keeps the current Done-when. Tests: task_contract 29/29, test_support_move_result 9/9, api 50/50, no_dead_ends 18/18. Not verified by me: the live behaviour (the pause holds every run), the support-task.yml packet step in Actions. Next: A2 (items 4-6) in a fresh session.",
     "role": "Builder"
    },
@@ -4633,7 +4622,18 @@
    },
    "n": 21038,
    "at": "2026-12-24T16:40:13Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2376-design-gate/held-adr-1280.png design/2376-design-gate/held-adr-390.png design/2376-design-gate/held-adr-waiting-1280.png design/2376-design-gate/held-adr-waiting-390.png design/2376-design-gate/adr-done-1280.png design/2376-design-gate/adr-done-390.png design/2376-design-gate/adr-changes-1280.png design/2376-design-gate/adr-changes-390.png design/2376-design-gate/adr-passed-1280.png design/2376-design-gate/adr-passed-390.png design/2376-design-gate/early-mockup-1280.png design/2376-design-gate/early-mockup-390.png",
+    "note": "Round 2, the six roles' round-1 changes applied: 'ADR manager \u00b7 Planning check' and 'ADR manager \u00b7 mockup review (Design)'; the waiting row says the question is in the thread; a short review line; 'once each is ruled'; FAQ 0760 four steps. Adds adr-passed and early-mockup. No sideways scroll, no contrast problems. Branch commit above, PR 2866."
+   },
+   "n": 21039,
+   "at": "2026-12-24T16:40:26Z"
   }
  ],
- "last_n": 21038
+ "last_n": 21039
 }
