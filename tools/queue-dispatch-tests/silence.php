@@ -100,17 +100,24 @@ $pageTicket = function (string $done = '') use ($pdo): int {
     $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'planning', owner = 'system · Project Manager', done_when = ? WHERE id = ?")->execute([$done, $id]);
     return $id;
 };
-$passAll = function (int $id) use ($pdo, $row) {
+// #2376: Planning's ADR check comes before the mockup; the ADR manager's pass names the decision behind each behaviour
+$check = fn (int $id) => QueueDispatch::record($pdo, $id, AdrCheck::BY, 'decision', 'ADR check (the site\'s code index): already set: 0180 §8.', 'ADR manager');
+$review = fn (int $id, string $slug) => DesignGate::record($pdo, $id, 'review', $slug, 'role', 'pass', $slug === 'adr-manager' ? 'The page layout: 0058 §11' : '');
+$passAll = function (int $id, bool $last = true) use ($pdo, $row, $check, $review) {
+    if (!DesignGate::adrCheck($pdo, $id)['done']) $check($id);
     DesignGate::record($pdo, $id, 'mockup', '', 'designer', '', '', 'm-1280.png m-390.png');
-    foreach (array_keys(DesignGate::state($pdo, $row($id))['named']) as $slug) DesignGate::record($pdo, $id, 'review', $slug, 'role', 'pass');
+    $named = array_keys(DesignGate::state($pdo, $row($id))['named']); if (!$last) array_pop($named);
+    foreach ($named as $slug) $review($id, $slug);
 };
 $approved = fn (int $id) => (bool) DesignGate::state($pdo, $row($id))['approved'];
 $p1 = $pageTicket(); $passAll($p1);
 $t('no ADR question, no tests named: approved when the last role passes (#189 as before)', $approved($p1));
-$p2 = $pageTicket(); QueueDispatch::record($pdo, $p2, AdrCheck::BY, 'question', 'For the ADR manager: is it set?'); $passAll($p2);
+$p2 = $pageTicket(); $passAll($p2, false);
+QueueDispatch::record($pdo, $p2, AdrCheck::BY, 'question', 'For the ADR manager: is it set?');
+$named = array_keys(DesignGate::state($pdo, $row($p2))['named']); $review($p2, end($named));
 $t('an open ADR question holds the approval', !$approved($p2));
-$L = DesignGate::lines($pdo, $row($p2)); $pmLine = end($L['steps'])[0];
-$t('its line says it waits for the ADR manager', str_contains($pmLine, 'ADR manager'));
+$L = DesignGate::lines($pdo, $row($p2)); $adrLine = $L['steps'][0][0];
+$t('its line says it waits for the ADR manager', str_contains($adrLine, 'ADR manager') && str_contains($adrLine, 'waits for its answer'));
 QueueDispatch::record($pdo, $p2, 'ADR manager (s)', 'answer', 'already set: 0180 §8');
 $t('the answer approves it at once', $approved($p2));
 $p3 = $pageTicket('the tests pass on the bench'); $passAll($p3);

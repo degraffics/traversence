@@ -1,0 +1,33 @@
+{
+ "ticket": 2376,
+ "title": "Design gate: no mockup before Planning's ADR check; the ADR manager reviews each behaviour a mockup shows",
+ "why": "Queue move 20814 (Jason, 2026-12-24: 'Yes we must follow our process always'; machinery, taken at once per his ruling of the same day). #2372's cart reached Design with no Planning ADR check and its mockups invented a two-wallet checkout (move 20810) that nine specialists and the CFO passed, each reviewing only its lens. Fixed at the cause in DesignGate (R3, R3a, decisions/0184 §3's Planning and Design rows): for a page-changing Work ticket at Planning, missing() names \"the ADR manager's check (Planning)\" until the ticket carries an ADR check (the site's own AdrCheck record, or a record by the ADR manager's role) with no ADR question open; until then the ADR manager is the one asked (design_due) and no mockup is asked for. A mockup recorded before the check is refused with that reason, and one recorded earlier (as #2372's were) doesn't count: a new mockup made after the check is asked for. The ADR manager is named on every page change's review and answers, for each behaviour the mockup shows, the decision that sets it; one no decision sets is \"Suggest a change to <decision>\", which makes the review 'changes' (even sent as a pass), holds the ticket for a ruling by its tier and asks the Project Manager to route it (R20) before the designer redraws. A later ADR question holds the ticket again without undoing a mockup made after the check. FAQ 0110 and 0760 updated.",
+ "changes": [
+  {
+   "what": "A page-changing ticket at Planning is held for \"the ADR manager's check (Planning)\" before any mockup; a mockup before it is refused with that reason, and one made before it doesn't count",
+   "where": "https://traversence.com/admin/config/control#cb-wq (the ticket's Design review); DesignGate::missing, adrCheck, record"
+  },
+  {
+   "what": "The ADR manager is named on every design review and names the decision behind each behaviour; a behaviour no decision sets is \"Suggest a change to <decision>\" and makes the review 'changes'",
+   "where": "https://traversence.com/admin/config/control#cb-wq; DesignGate::adrReview, state, due"
+  },
+  {
+   "what": "FAQ: the design review starts with the ADR manager's check",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": "",
+ "switch": "",
+ "scope": [
+  "app/lib/DesignGate.php",
+  "app/ui/faq/010-getting-started/0110-who-designs-a-change-before-it-s-built.md",
+  "app/ui/faq/030-the-directory-get-local/0760-i-m-on-the-traversence-team-why-is-a-ticket-that-changes-a-p.md"
+ ],
+ "tests": [
+  "tools/design-gate-tests/gate.php",
+  "tools/queue-dispatch-tests/silence.php"
+ ],
+ "evidence": "MariaDB (bench), the live mirror 5825b27 (Sync 2026-12-24 16:09 UTC) with this zip over it. tools/design-gate-tests/gate.php 61/61 (was 36; 2 of its old checks failed on the live code before this release from fixtures: no control_ticket_sessions at the first gate call and a Done when the #2067 r6b gate can't read; fixtures fixed). New: no ADR check: missing()[0] is \"the ADR manager's check (Planning)\", the ADR manager the one asked, the mockup refused with that reason, a person's move and the dispatch held, nothing recorded; the site's check handing it to the ADR manager with an open question: still held, the mockup refused naming the open question, the ADR manager asked to answer; answered: the check done and the designer asked next; a session's record as ADR manager counts, another role's doesn't; the ADR manager named on the review; an empty review, a behaviour naming no decision, a 'changes' with every behaviour set and a 'Suggest a change to' naming no decision are each refused with why; a 'Suggest a change to 0166 §6a' sent as a pass is recorded as changes, holds for a ruling by its tier with the suggestion and asks the PM; #2372's case: a mockup and pass written before any check are not counted, and once the check lands a new mockup made after it is asked for; the page's lines start with the ADR manager's step. tools/queue-dispatch-tests/silence.php section 5 updated (check first; a later ADR question holds the approval and its answer approves at once): 41 passed, 8 failed, the same 8 that fail on the live code without this release (sections 1-4 and 6, untouched here). tools/deciding-pm-tests/deciding_pm_r3e_db.php 28/28. php -l clean; PHP 8.0 only.",
+ "replaces": [],
+ "map": "handoffs/2376-map.json"
+}

@@ -1,0 +1,156 @@
+{
+ "ticket": 2376,
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "Unified technical administration panels covering branding"
+ },
+ "release": "design-gate-adr-2376",
+ "checked_against": "degraffics/traverse-3way-sync main 5825b27 (Sync: 2026-12-24 16:09 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/control"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:gate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:missing"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:state"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:due"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:record"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:adrCheck"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:adrReview"
+  },
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions"
+  },
+  {
+   "kind": "table",
+   "name": "control_design_reviews"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_design_reviews",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/AdrCheck.php:record",
+  "app/lib/AdrCheck.php:waiting",
+  "app/lib/QueueDispatch.php:record",
+  "app/lib/DesignGate.php:autoApprove",
+  "app/lib/TaskCall.php:gateKindOf"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/DesignGate.php:adrCheck",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ADR check",
+     "AdrCheck::BY",
+     "ADR manager",
+     "adrs("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AdrCheck.php:record",
+     "app/lib/AdrCheck.php:waiting",
+     "app/lib/GaugeTasks.php:adrs"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DesignGate.php:adrReview",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Suggest a change to",
+     "behaviour",
+     "adr-manager"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AdrCheck.php:run (the open answer's words)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 1280,
+   "element": "work queue",
+   "expected": "the ADR manager's check (Planning)",
+   "stage": "Verify",
+   "tool": "live-read:queue"
+  },
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 390,
+   "element": "work queue",
+   "expected": "the ADR manager's check (Planning)",
+   "stage": "Verify",
+   "tool": "live-read:queue"
+  },
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 1280,
+   "element": "design gate",
+   "expected": "the ADR manager's check (Planning)",
+   "stage": "Verify",
+   "tool": "tools/design-gate-tests/gate.php"
+  },
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 390,
+   "element": "design gate",
+   "expected": "Suggest a change to <decision> makes the review changes",
+   "stage": "Verify",
+   "tool": "tools/design-gate-tests/gate.php"
+  }
+ ]
+}
