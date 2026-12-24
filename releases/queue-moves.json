@@ -5132,6 +5132,19 @@
    },
    "n": 21396,
    "at": "2026-12-24T22:07:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2393,
+   "record": {
+    "kind": "incident",
+    "body": "R10: release-send.yml refused #2393's handover PR #2886 at 22:05 UTC (run https://github.com/degraffics/traversence/actions/runs/51675171683) because it carried design/2393/*.png and releases/support-queue-playbooks.json, which are outside a handover PR's accepted paths (its pair, handoffs/, tools/<area>-tests/). Who: the builder put the DesignGate mockups on the handover branch; no gate (Planning map, Build review, Release & QA) checked the PR's file list against release_send.py's path rule, so it surfaced only at send. Action: the shots moved to claude/design-2393 (kept), the mockup was re-recorded, and the playbooks copy goes on its own PR after Live. The zip sha 74a68317 is unchanged, so the gates stand. The cause is ticketed as machinery in move 21394 (allow design/<id>/ in a handover PR). Suggest: Release & QA's Build review runs release_send.py's path check on the handover PR before its Go.",
+    "role": "",
+    "etype": "draft-folder-scope",
+    "eby": "builder (handover PR); #2383 handover rules"
+   },
+   "n": 21397,
+   "at": "2026-12-24T22:07:59Z"
   }
  ],
  "last_n": 21395
