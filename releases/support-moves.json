@@ -2697,6 +2697,22 @@
    "links": [],
    "evidence": "Answer from the Project Manager (session manager session_01CXLi5i9BvotZMgLbweXvpN, move 20950): #19 stays off the pause allow list. Jason's test is ticket 2 alone. #19's work is done and recorded; it is verified once the pause lifts. Recorded by the builder (session_01CXLi5kzMCLnwJ34QqnHrwU).",
    "ticket": 19
+  },
+  {
+   "n": 276,
+   "event": "new",
+   "key": "ses-ed1061b0e320",
+   "subject": "silence.php: 8 checks fail on the live code (session silence, spend, incidents, queue.py incident, live-read Pre-flight)",
+   "request": "Found in #2376's build review (Release & QA Lead): tools/queue-dispatch-tests/silence.php run on the live mirror 5825b27 with the live DesignGate fails the same 8 checks with or without #2376's release: 'its line names the session', 'not with a release named', 'spend totals the hand-offs only', 'an incident counts what came before it, per rule and who', 'the history per rule', 'the history per session' (sections 1-4), 'queue.py: an incident', 'live-read reads Pre-flight, read-only' (section 6). Either the live code drifted from #200 r2's behaviour or the test did; find which and fix at the cause. Bench: MariaDB, php silence.php <live sync-app> <build folder>.",
+   "category": "Issue",
+   "area": "config/control",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5iqCTv6KDeipMXMsyT",
+   "links": [],
+   "evidence": "Session session_01CXLi5iqCTv6KDeipMXMsyT (Release & QA Engineering Lead) opens a support ticket: silence.php: 8 checks fail on the live code (session silence, spend, incidents, queue.py incident, live-read Pre-flight)",
+   "work": 2376,
+   "done_when": "tools/queue-dispatch-tests/silence.php passes with 0 failed on the live mirror",
+   "why": "R7: a test that fails on live is a defect, not a waiver (session manager, 2026-12-24)"
   }
  ]
 }
