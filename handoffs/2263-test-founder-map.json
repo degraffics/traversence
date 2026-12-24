@@ -6,7 +6,7 @@
   "quote": "Unified technical administration panels"
  },
  "release": "test-founder-2263",
- "checked_against": "degraffics/traverse-3way-sync main 6fa0dbf (Sync: 2026-12-24 13:13 UTC); live keeps no app/migrations; it writes rows in staff_accounts and users, tables from before the delivery log (no CREATE TABLE in live code or a delivered migration to cite), and adds none",
+ "checked_against": "degraffics/traverse-3way-sync main 6fa0dbf (Sync: 2026-12-24 13:13 UTC); live keeps no app/migrations; it writes rows in staff_accounts and users, tables from before the delivery log (no CREATE TABLE in live code or a delivered migration to cite), and adds none; website/admin/api.php (staging set-up's block, admin API) changes only to show the block as the fallback",
  "path": [
   {
    "kind": "manifest",
@@ -55,10 +55,6 @@
   {
    "kind": "library",
    "name": "app/lib/QuickBooksPay.php:guardReal"
-  },
-  {
-   "kind": "endpoint",
-   "name": "website/admin/api.php"
   },
   {
    "kind": "table",
@@ -335,6 +331,24 @@
   }
  ],
  "done_when": [
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "executive",
+   "width": 1280,
+   "element": "table.ak-tbl",
+   "expected": "a Test Founder row; Replace sign-ins greyed with its reason",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "executive",
+   "width": 390,
+   "element": "table.ak-tbl",
+   "expected": "a Test Founder row, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
   {
    "page": "/admin/config/testaccounts",
    "account": "founder",
