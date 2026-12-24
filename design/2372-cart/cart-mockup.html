@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mockup: the cart (#2372)</title>
 <!-- Mockup for Work-queue #2372. Not site code. Tokens: brand.md §4 / design/css-theme-brand.md. Prices, names and addresses are examples.
-     Round 20: Jason's one-order hold (move 20854) and the CFO's checks (20862): one order; with a domain the whole $32.25 is held, captured once in full or for the rest; nothing starts until then; #resolving (we try again), #regfail now 'Remove it and pay $16.26', #partial now 'held $32.25, charged $16.26, the domain never charged'. Round 19: after Planning's ADR check (move 20827): each kind its own order and charge (the CFO's 20817 (b); 0098): TRV-10482 plan $10.90, TRV-10483 GO Code $5.36, TRV-10484 the domain's hold; the Acting-as band in 0115's listing amber from brand.md's Grounded Amber #8f5600; the panel's r18 wording. Round 18: the switch link on its own line under the cart title; #bizcart's tax line shorter; #bizdone's fallback a dashed mockup note, the domain's receipt line, the email named. Round 17: Brew House's checkout drawn (#bizbilling, #bizreview, #bizdone: its wallet, its address, its receipt), its domain moved into its cart, one switch per screen, the holder in the cart title; the panel's r16 wording. Round 16: Jason's ruling (move 20812, 0154 note): a cart has one holder and its items never mix. Sam's cart holds only Sam's items, paid from his wallet on one card; Brew House's cart is its own (#bizcart, acting as Brew House, 0115). Round 15: Ask our team on the phone in #unknown (UI/UX, R26); the panel's r14 wording. Round 14: the panel's r13 notes (non-refundable wraps at 390; #regfail its own heading, alert, time, notice first, Find another name the button; Brew House's card on the cart line; Personal Plus + storage; one money line by the button; #unknown 'checking' and Ask our team; receipt lines per result). Round 13: Jason's domain ruling (moves 20743, 20755): the domain's card is held while it registers, charged once registered, the hold released if it fails; non-refundable once registered, said before payment; Charged now $16.26 and Held $15.99 shown apart (the CFO's move 20758); #regdone and #regfail drawn; the panel's r12 wording; the cart count after placing. Round 12: the panel's r11 fixes (the result badge drew both icons: SVG has no .hidden, so the attribute is set; one tax label; card names on Billing; Check now; #partial's notice first, the name not held, another Brew House card; renewal on Done). Round 11: the CFO's Tier 4 review (move 20740): storage is a $5.95/month add-on renewing with the plan (Billing::ADDONS); tax only on GO Codes (QuickBooks Automated Sales Tax; plans, packs and domains NON); one line per charge with its own order; the partial decline drawn; no-answer told apart from a network error. Prices are examples from the live code. Round 10: Jason, 2026-12-24: no "Signed in as … · Not you?": a signed-in member is themself, so step 1 shows just their name and receipt email. The UI/UX reviewer's two r9 items (Review keeps a right column with the total, each card's charge and the button; links greyed while placing) and the panel's r9 notes. Round 9: the design gate's specialist reviews of round 8 applied (moves 20707-20715): the cart grouped by the account that pays
+     Round 21: Jason's 2-minute window (move 20865; the CFO's 20872): the hold lasts while registering or resolving, at most 2 minutes unless More time is asked; then it's voided and nothing charged; #timeout drawn; #regfail decides inside the window; the panel's r20 wording. Round 20: Jason's one-order hold (move 20854) and the CFO's checks (20862): one order; with a domain the whole $32.25 is held, captured once in full or for the rest; nothing starts until then; #resolving (we try again), #regfail now 'Remove it and pay $16.26', #partial now 'held $32.25, charged $16.26, the domain never charged'. Round 19: after Planning's ADR check (move 20827): each kind its own order and charge (the CFO's 20817 (b); 0098): TRV-10482 plan $10.90, TRV-10483 GO Code $5.36, TRV-10484 the domain's hold; the Acting-as band in 0115's listing amber from brand.md's Grounded Amber #8f5600; the panel's r18 wording. Round 18: the switch link on its own line under the cart title; #bizcart's tax line shorter; #bizdone's fallback a dashed mockup note, the domain's receipt line, the email named. Round 17: Brew House's checkout drawn (#bizbilling, #bizreview, #bizdone: its wallet, its address, its receipt), its domain moved into its cart, one switch per screen, the holder in the cart title; the panel's r16 wording. Round 16: Jason's ruling (move 20812, 0154 note): a cart has one holder and its items never mix. Sam's cart holds only Sam's items, paid from his wallet on one card; Brew House's cart is its own (#bizcart, acting as Brew House, 0115). Round 15: Ask our team on the phone in #unknown (UI/UX, R26); the panel's r14 wording. Round 14: the panel's r13 notes (non-refundable wraps at 390; #regfail its own heading, alert, time, notice first, Find another name the button; Brew House's card on the cart line; Personal Plus + storage; one money line by the button; #unknown 'checking' and Ask our team; receipt lines per result). Round 13: Jason's domain ruling (moves 20743, 20755): the domain's card is held while it registers, charged once registered, the hold released if it fails; non-refundable once registered, said before payment; Charged now $16.26 and Held $15.99 shown apart (the CFO's move 20758); #regdone and #regfail drawn; the panel's r12 wording; the cart count after placing. Round 12: the panel's r11 fixes (the result badge drew both icons: SVG has no .hidden, so the attribute is set; one tax label; card names on Billing; Check now; #partial's notice first, the name not held, another Brew House card; renewal on Done). Round 11: the CFO's Tier 4 review (move 20740): storage is a $5.95/month add-on renewing with the plan (Billing::ADDONS); tax only on GO Codes (QuickBooks Automated Sales Tax; plans, packs and domains NON); one line per charge with its own order; the partial decline drawn; no-answer told apart from a network error. Prices are examples from the live code. Round 10: Jason, 2026-12-24: no "Signed in as … · Not you?": a signed-in member is themself, so step 1 shows just their name and receipt email. The UI/UX reviewer's two r9 items (Review keeps a right column with the total, each card's charge and the button; links greyed while placing) and the panel's r9 notes. Round 9: the design gate's specialist reviews of round 8 applied (moves 20707-20715): the cart grouped by the account that pays
      (CartPlans groups by account; 0166 §6a: each account's own wallet), a member skips step 1, a guest path of GO Codes only (0154 §6,
      0096), every failure, empty and recovery state drawn (the index strip at the top), one "nothing is charged" sentence, /month and /year,
      autocomplete tokens, Share shares the product only. Round 8: Jason's notes (icon header; interface step buttons; Sign in or guest;
@@ -66,7 +66,7 @@ h1{font:700 1.45rem Merriweather,Georgia,serif;margin:0 0 .2rem}
 :focus-visible{outline:2px solid var(--copper);outline-offset:2px;box-shadow:0 0 0 4px rgba(146,190,165,.45)}
 .acts a,a.tl,.sub a,.gone a,.nm,.sumhd a,.cont,.hd span a{display:inline-flex;align-items:center;min-height:30px}
 .cont{justify-content:center;width:100%}
-.mini .mn{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini span:last-child{white-space:nowrap}
+.mini .mn{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .fin .mini .mn,html body .fin .mini .mn span{font-weight:400;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}.mini span:last-child{white-space:nowrap}
 .rows .due{font-weight:700;border-top:1px solid var(--line);margin-top:.3rem;padding-top:.35rem!important}
 .f select{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid var(--fedge);border-radius:.45rem;background:var(--card)}
 .small{font-size:.78rem;color:var(--mut);margin:.55rem 0 0}
@@ -198,11 +198,13 @@ h1{font:700 1.45rem Merriweather,Georgia,serif;margin:0 0 .2rem}
 .hint{display:block}
 .charges{font-size:.84rem;margin:.4rem 0 .6rem;padding-top:.4rem;border-top:1px solid var(--line)}.charges b{display:block;font-size:.8rem;color:var(--mut);margin-bottom:.15rem}.charges .r{display:flex;justify-content:space-between;gap:.5rem;padding:.12rem 0}.charges small{color:var(--mut);display:block;font-size:.74rem}
 body .charges.phoneonly{display:none!important}
-body.s-resolving .tick,body.s-regfail .tick{background:#F6E6D3;color:#7a3d0c}
+body.s-done .tick{background:var(--sec)}body.s-resolving .tick,body.s-regfail .tick,body.s-timeout .tick{background:#F6E6D3;color:#7a3d0c}
 .charges b.held{margin-top:.35rem}.mini small.sub{display:block;font-size:.74rem;color:var(--mut)}
 .phoneonly-in{display:none}
 @media(max-width:767px){.phoneonly-in{display:inline}}
 .notice.ok2{background:color-mix(in srgb,var(--sage) 22%,var(--card));border:1px solid var(--sage);color:var(--ink)}
+.timer{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border-radius:999px;border:1px solid color-mix(in srgb,#8f5600 45%,var(--card));color:#8f5600;font-weight:600;font-size:.78rem}
+.go.ghost{background:var(--card);color:var(--btn);border:1.5px solid var(--btn)}
 .notice.wait{background:#F6E6D3;border:1px solid #E2C29C;color:#5a2e08}
 .rows .sm{font-size:.76rem;color:var(--mut)}
 .done .wrapln{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
@@ -260,7 +262,7 @@ body .rows .r.phoneonly{display:none!important}
   <g fill="#2A1D14"><rect x="12" y="12" width="8" height="8"/><rect x="64" y="12" width="8" height="8"/><rect x="12" y="64" width="8" height="8"/></g></symbol>
 </svg>
 
-<nav class="mockidx" aria-label="Mockup states">Mockup states. Member: <a href="#cart">cart</a> <a href="#bizcart">as Brew House</a> <a href="#bizbilling">its billing</a> <a href="#bizreview">its review</a> <a href="#bizdone">its done</a> <a href="#issues">cart with problems</a> <a href="#empty">empty</a> <a href="#billing">billing</a> <a href="#declined">declined</a> <a href="#shipping">shipping</a> <a href="#shipaddr">ship elsewhere</a> <a href="#review">review</a> <a href="#placing">placing</a> <a href="#neterr">network error</a> <a href="#unknown">no answer</a> <a href="#done">done (order held)</a> <a href="#resolving">trying again</a> <a href="#regdone">registered, charged</a> <a href="#regfail">remove to finish</a> <a href="#partial">finished without it</a>. Guest: <a href="#gcart">cart</a> <a href="#guest">customer</a> <a href="#guest-err">email missing</a> <a href="#gbilling">billing</a> <a href="#greview">review</a> <a href="#gdone">done</a>.</nav>
+<nav class="mockidx" aria-label="Mockup states">Mockup states. Member: <a href="#cart">cart</a> <a href="#bizcart">as Brew House</a> <a href="#bizbilling">its billing</a> <a href="#bizreview">its review</a> <a href="#bizdone">its done</a> <a href="#issues">cart with problems</a> <a href="#empty">empty</a> <a href="#billing">billing</a> <a href="#declined">declined</a> <a href="#shipping">shipping</a> <a href="#shipaddr">ship elsewhere</a> <a href="#review">review</a> <a href="#placing">placing</a> <a href="#neterr">network error</a> <a href="#unknown">no answer</a> <a href="#done">registering (held)</a> <a href="#resolving">still working</a> <a href="#timeout">over 2 minutes</a> <a href="#regdone">registered, charged</a> <a href="#regfail">remove to finish</a> <a href="#partial">finished without it</a>. Guest: <a href="#gcart">cart</a> <a href="#guest">customer</a> <a href="#guest-err">email missing</a> <a href="#gbilling">billing</a> <a href="#greview">review</a> <a href="#gdone">done</a>.</nav>
 <header class="top">
   <span class="logo">Traversence</span><span class="sp"></span>
   <a class="tb" href="#" aria-label="Notifications"><svg class="i"><use href="#bell"/></svg></a>
@@ -324,7 +326,7 @@ body .rows .r.phoneonly{display:none!important}
               <a class="nm" href="#">brewhouse-shoplow.com</a>
               <div class="kind">Domain · 1 year</div>
               <div class="pm">$15.99/year</div>
-              <div class="when">Renews Dec 24, 2027. The order is held while it registers; non-refundable once registered.</div>
+              <div class="when">Renews Dec 24, 2027 at $15.99/year. With a domain, the order is held while it registers, then charged. Non-refundable once registered.</div>
               <div class="acts"><a class="ib" href="#" title="Delete" aria-label="Delete brewhouse-shoplow.com"><svg class="i"><use href="#trash"/></svg></a><a href="#">Save for later</a></div>
             </div>
             <div class="price">$15.99<small>/year</small></div>
@@ -359,7 +361,7 @@ body .rows .r.phoneonly{display:none!important}
               <a class="nm" href="#">Personal Plus</a>
               <div class="kind">Plan · billed monthly</div>
               <div class="pm">$4.95/month</div>
-              <div class="when">Renews Jan 24 at $4.95/month. Cancel anytime; it stops at the end of the paid period. <a class="tl" href="#">Yearly: 2 months free</a></div>
+              <div class="when">Renews a month after it starts, at $4.95/month. Cancel anytime; it stops at the end of the paid period. <a class="tl" href="#">Yearly: 2 months free</a></div>
               <div class="acts">
                 <a class="ib" href="#" title="Delete" aria-label="Delete Personal Plus"><svg class="i"><use href="#trash"/></svg></a><a href="#">Save for later</a>
               </div>
@@ -472,8 +474,8 @@ body .rows .r.phoneonly{display:none!important}
             <div class="mini"><span class="mn">Lost cat poster</span><span>$4.95</span></div></div>
           <a class="tl" href="#cart" data-editcart>Edit cart</a></details>
 
-        <div class="notice bad" role="alert" data-state="neterr"><svg class="i"><use href="#alert"/></svg><span><b>We couldn't reach the payment service.</b> Your card wasn't sent, so nothing was charged. Check your connection and try again.</span></div>
-        <div class="notice wait" role="status" data-state="unknown"><svg class="i"><use href="#alert"/></svg><span><b>We sent your order, but the payment service hasn't answered yet.</b> We can't tell yet whether you were charged, so don't pay again. We'll keep checking and email you the moment we know. Editing is locked while we check. <a class="tl phoneonly-in" href="#">Still nothing? Ask our team</a></span></div>
+        <div class="notice bad" role="alert" data-state="neterr"><svg class="i"><use href="#alert"/></svg><span><b>We couldn't reach the payment service.</b> Your card wasn't sent, so nothing was held or charged. Check your connection and try again.</span></div>
+        <div class="notice wait" role="status" data-state="unknown"><svg class="i"><use href="#alert"/></svg><span><b>We sent your order, but the payment service hasn't answered yet.</b> We can't tell yet whether your card was held, so don't place the order again. We'll keep checking and email you the moment we know. Editing is locked while we check. <a class="tl phoneonly-in" href="#">Still nothing? Ask our team</a></span></div>
 
         <div class="done" data-state="billing declined shipping shipaddr review placing neterr unknown"><span><b>Customer</b> Sam Rivera · sam@example.com</span></div>
         <div class="done" data-state="gbilling greview"><span><b>Customer</b> Guest · you@example.com</span><a class="tl" href="#guest">Edit</a></div>
@@ -505,7 +507,7 @@ body .rows .r.phoneonly{display:none!important}
             <label class="opt" data-sel="declined"><input type="radio" name="w1" data-pick="declined"><svg class="i"><use href="#plus"/></svg><span><b>A new card</b><small>Kept in your wallet for the renewals</small></span></label>
           </fieldset>
           <div class="addrline"><span><b>Billed to</b> 120 W Deuce of Clubs, Show Low AZ 85901</span><a class="tl" href="#">Edit</a></div>
-          <p class="hint">Sales tax on GO Codes comes from the billing address. Nothing is charged until you place your order.</p>
+          <p class="hint">Sales tax on GO Codes comes from the billing address. Nothing is held or charged until you place your order.</p>
         </section>
 
         <!-- 2 BILLING (a guest: the card fields; the card goes straight to Intuit) -->
@@ -518,7 +520,7 @@ body .rows .r.phoneonly{display:none!important}
             <label for="b-street">Billing street address</label><input id="b-street" autocomplete="billing address-line1">
             <a class="apt" href="#" data-apt="billing">+ Add apartment, suite, etc.</a>
             <div class="addr"><div class="city"><label for="b-city">City</label><input id="b-city" autocomplete="billing address-level2"></div><div><label for="b-state">State</label><select id="b-state" autocomplete="billing address-level1"><option value="">State</option><option>AZ</option></select></div><div><label for="b-zip">ZIP code</label><input id="b-zip" autocomplete="billing postal-code" inputmode="numeric" maxlength="10"></div></div>
-            <p class="hint">Sales tax on GO Codes comes from this address. Nothing is charged until you place your order.</p>
+            <p class="hint">Sales tax on GO Codes comes from this address. Nothing is held or charged until you place your order.</p>
           </div>
         </section>
 
@@ -550,7 +552,7 @@ body .rows .r.phoneonly{display:none!important}
             <label class="opt"><input type="radio" name="w3"><svg class="i"><use href="#plus"/></svg><span><b>A new card</b><small>Kept in Brew House's wallet for the renewals</small></span></label>
           </fieldset>
           <div class="addrline"><span><b>Billed to</b> Brew House, 950 E Deuce of Clubs, Show Low AZ 85901</span><a class="tl" href="#">Edit</a></div>
-          <p class="hint">Sales tax on GO Codes comes from Brew House's billing address. Nothing is charged until you place the order.</p>
+          <p class="hint">Sales tax on GO Codes comes from Brew House's billing address. Nothing is held or charged until you place the order.</p>
         </section>
         <!-- 4 REVIEW (acting as Brew House) -->
         <section class="card" data-state="bizreview">
@@ -572,7 +574,7 @@ body .rows .r.phoneonly{display:none!important}
           <div class="rows"><div class="r"><span>Subtotal</span><span>$31.84</span></div><div class="r"><span>Sales tax on GO Codes (Show Low, AZ)</span><span>$0.41</span></div><div class="r due phoneonly"><span>Order total</span><span>$32.25</span></div></div>
           <div class="charges phoneonly"><b>Held on Visa ··4242 · $32.25</b>
             <div class="r"><span>The whole order is held while samrivera-photos.com registers, then charged at once. Nothing starts until then.</span><span></span></div></div>
-          <p class="small">Personal Plus and its storage renew Jan 24 at $10.90/month on your Visa ··4242. samrivera-photos.com renews Dec 24, 2027 at $15.99/year on your Visa ··4242. Cancel anytime in Plans; a plan stops at the end of its paid period. <a class="tl" href="/terms.php#plans">Terms of purchase</a></p>
+          <p class="small">Personal Plus and its storage renew a month after they start, at $10.90/month on your Visa ··4242. samrivera-photos.com renews Dec 24, 2027 at $15.99/year on your Visa ··4242. Cancel anytime in Plans; a plan stops at the end of its paid period. <a class="tl" href="/terms.php#plans">Terms of purchase</a></p>
         </section>
 
         <!-- 4 REVIEW (a guest) -->
@@ -596,7 +598,7 @@ body .rows .r.phoneonly{display:none!important}
           <a class="go" href="#done" data-state="neterr">Try again</a>
           <a class="go" href="#done" data-state="unknown">Check now</a>
           <a class="tl cont" href="#" data-state="unknown">Still nothing? Ask our team</a>
-          <p class="small" data-state="review placing neterr unknown">Then $10.90/month from Jan 24 and $15.99/year from Dec 24, 2027. Cancel anytime; it stops at the end of the paid period.</p>
+          <p class="small" data-state="review placing neterr unknown">Then $10.90/month from a month after it starts, and $15.99/year from Dec 24, 2027. Cancel anytime; it stops at the end of the paid period.</p>
           <a class="go" href="#gdone" data-state="greview">Place order</a>
         </div>
       </aside>
@@ -605,7 +607,7 @@ body .rows .r.phoneonly{display:none!important}
           <div data-state="bizbilling"><div class="sumhd"><b>Order summary</b><a class="tl" href="#bizcart" data-editcart>Edit cart</a></div>
             <div class="mini"><span class="mn">Spring menu</span><span>$4.95</span></div>
             <div class="mini"><span class="mn">brewhouse-shoplow.com</span><span>$15.99/year</span></div>
-            <div class="rows"><div class="r"><span>Subtotal</span><span>$20.94</span></div><div class="r"><span>Sales tax</span><span>on GO Codes, after billing</span></div></div>
+            <div class="rows"><div class="r"><span>Subtotal</span><span>$20.94</span></div><div class="r"><span>Sales tax</span><span>on GO Codes, from the billing address</span></div></div>
             <a class="go" href="#bizreview">Continue to review</a></div>
           <div data-state="bizreview">
             <div class="rows" style="border:0;margin-top:0;padding-top:0"><div class="r due" style="border:0;margin:0;padding:0!important"><span>Order total</span><span>$21.35</span></div></div>
@@ -634,34 +636,45 @@ body .rows .r.phoneonly{display:none!important}
     </div>
 
 <!-- ================= DONE (#done, #gdone) ================= -->
-    <div class="grid one" data-state="done resolving regdone regfail partial gdone bizdone">
+    <div class="grid one" data-state="done resolving regdone regfail partial timeout gdone bizdone">
       <section class="card fin">
-        <div class="finhd"><span class="tick"><svg class="i" data-state="done regdone gdone bizdone partial"><use href="#check"/></svg><svg class="i" data-state="regfail resolving"><use href="#alert"/></svg></span><div><h1 data-state="done">Thank you, Sam. Order placed.</h1><h1 data-state="resolving">Your order is placed; one item needs another try.</h1><h1 data-state="regdone">Thank you, Sam. Everything's ready.</h1><h1 data-state="bizdone">Brew House's order is placed.</h1><h1 data-state="regfail">One item couldn't be registered.</h1><h1 data-state="partial">Your order is finished, without the domain.</h1><h1 data-state="gdone">Thank you. Your GO Codes are ready.</h1>
-          <p class="small"><span data-state="gdone">Order TRV-10490 · </span><span data-state="done resolving gdone bizdone">Dec 24, 2026, 7:14 AM MST</span><span data-state="regdone">Dec 24, 2026, 7:18 AM MST</span><span data-state="regfail">Dec 24, 2026, 7:31 AM MST</span><span data-state="partial">Dec 24, 2026, 7:33 AM MST</span></p></div></div>
-        <div data-state="done resolving regdone regfail partial">
+        <div class="finhd"><span class="tick"><svg class="i" data-state="regdone gdone bizdone partial"><use href="#check"/></svg><span class="spin" data-state="done"></span><svg class="i" data-state="regfail resolving timeout"><use href="#alert"/></svg></span><div><h1 data-state="done">Registering your domain…</h1><h1 data-state="resolving">Still working on your domain…</h1><h1 data-state="timeout">Nothing was charged.</h1><h1 data-state="regdone">Thank you, Sam. Everything's ready.</h1><h1 data-state="bizdone">Brew House's order is placed.</h1><h1 data-state="regfail">One item couldn't be registered.</h1><h1 data-state="partial">Your order is finished, without the domain.</h1><h1 data-state="gdone">Thank you. Your GO Codes are ready.</h1>
+          <p class="small"><span data-state="gdone">Order TRV-10490 · </span><span data-state="done resolving regfail timeout gdone bizdone">Dec 24, 2026, 7:14 AM MST</span><span data-state="regdone">Dec 24, 2026, 7:15 AM MST</span><span data-state="partial">Dec 24, 2026, 7:16 AM MST</span> <span class="timer" data-state="done">1:52 left</span><span class="timer" data-state="resolving">0:48 left</span><span class="timer" data-state="regfail">0:31 left</span></p></div></div>
+        <div data-state="done resolving regdone regfail partial timeout">
+          <div data-state="done">
+            <p class="small">$32.25 is held on Visa ··4242 while samrivera-photos.com registers. Usually this takes a few seconds; if it isn't done in 2 minutes, the hold is released and nothing is charged.</p></div>
+          <div data-state="timeout">
+            <div class="notice bad" role="alert"><svg class="i"><use href="#alert"/></svg><span><b>samrivera-photos.com couldn't be registered within 2 minutes.</b> The $32.25 hold is released and nothing was charged; your bank may show it as pending for a few days. Everything is still in your cart.</span></div>
+            <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap">samrivera-photos.com: the registrar didn't answer in time.</span><a class="tl" href="#">Try again</a></div>
+            <div class="mini"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span class="mn wrap">Personal Plus, storage and Garage sale: ready to check out.</span></div>
+            <a class="go" href="#cart">Back to my cart</a>
+            <a class="tl cont" href="#">Find another name</a></div>
           <div data-state="regfail">
-            <div class="notice bad" role="alert"><svg class="i"><use href="#alert"/></svg><span><b>We couldn't register samrivera-photos.com.</b> We tried again and it still won't go through. Remove it to finish your order: the rest is charged, and the domain is never charged.</span></div>
+            <div class="notice bad" role="alert"><svg class="i"><use href="#alert"/></svg><span><b>We couldn't register samrivera-photos.com.</b> We tried again and it still won't go through. Remove it to finish your order now: the rest is charged, and the domain is never charged.</span></div>
             <div class="rows"><div class="r"><span>Personal Plus + storage</span><span>$10.90</span></div><div class="r"><span>Garage sale</span><span>$4.95</span></div><div class="r"><span>Sales tax on GO Codes</span><span>$0.41</span></div><div class="r due"><span>New total</span><span>$16.26</span></div></div>
             <a class="go" href="#partial">Remove it and pay $16.26</a>
-            <a class="tl cont" href="#">Ask our team</a>
-            <p class="mnote">Mockup: we remind you in 12 hours. If there's no answer by 24 hours, what happens is open (Jason to choose: A or B, on the ticket).</p></div>
+            <a class="tl cont" href="#timeout">Cancel the order: release the hold</a>
+            <p class="small">If you don't choose before the time runs out, the hold is released and nothing is charged.</p></div>
           <div data-state="resolving">
-            <div class="notice wait" role="status"><svg class="i"><use href="#alert"/></svg><span><b>samrivera-photos.com needs another try.</b> The registrar didn't take it the first time, so we're trying again now. $32.25 stays held on Visa ··4242, and nothing is charged until this is sorted.</span></div></div>
+            <div class="notice wait" role="status"><svg class="i"><use href="#alert"/></svg><span><b>samrivera-photos.com needs another try.</b> The registrar didn't take it the first time, so we're trying again now. $32.25 stays held on Visa ··4242, and nothing is charged until this is sorted.</span></div>
+            <a class="go ghost" href="#regdone">More time · 2 minutes</a>
+            <p class="mnote">Mockup: how much time "More time" adds, and how often, is open (Jason, move 20865); drawn as +2 minutes, up to twice.</p></div>
           <div data-state="partial">
-            <div class="notice ok2" role="status"><svg class="i"><use href="#check"/></svg><span><b>Held $32.25, charged $16.26.</b> samrivera-photos.com was removed and never charged; the other $15.99 is released, and your bank may show it as pending for a few days.</span></div></div>
-          <div class="grp"><span data-state="done resolving regfail">Order TRV-10482 · $32.25 held on Visa ··4242</span><span data-state="regdone">Order TRV-10482 · $32.25 charged to Visa ··4242</span><span data-state="partial">Order TRV-10482 · $16.26 charged to Visa ··4242</span></div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span class="mn wrap"><span data-state="done resolving regfail">Personal Plus starts once the order is charged.</span><span data-state="regdone partial">Personal Plus is on, with its storage. Renews Jan 24: $10.90/month on Visa ··4242.</span></span><a class="tl" href="#" data-state="regdone partial">Plans</a></div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#disk"/></svg></span><span class="mn"><span data-state="done resolving regfail">50 GB is added then too.</span><span data-state="regdone partial">50 GB added to your Gallery</span></span><a class="tl" href="#" data-state="regdone partial">Gallery</a></div>
-          <div class="mini"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span class="mn"><span data-state="done resolving regfail">Garage sale goes live then.</span><span data-state="regdone partial">Garage sale is live</span></span><a class="tl" href="#" data-state="regdone partial">Open</a></div>
-          <div class="mini" data-state="done resolving regdone"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap"><span data-state="done">samrivera-photos.com is registering, usually within minutes. Then the order is charged and everything starts.</span><span data-state="resolving">samrivera-photos.com: trying again.</span><span data-state="regdone">samrivera-photos.com is registered to you. Renews Dec 24, 2027 at $15.99/year on Visa ··4242.</span></span><a class="tl" href="#" data-state="regdone">Domains</a></div>
-          <p class="small" data-state="done resolving">We'll email sam@example.com when it's done; your receipt comes with the charge.</p>
+            <div class="notice ok2" role="status"><svg class="i"><use href="#check"/></svg><span><b>We charged $16.26 of the $32.25 held.</b> samrivera-photos.com was removed and never charged; the remaining $15.99 of the hold is released, and your bank may show it as pending for a few days.</span></div></div>
+          <div class="grp" data-state="done resolving regdone regfail partial"><span data-state="done resolving regfail">Order TRV-10482 · $32.25 held on Visa ··4242</span><span data-state="regdone">Order TRV-10482 · $32.25 charged to Visa ··4242</span><span data-state="partial">Order TRV-10482 · $16.26 charged to Visa ··4242</span></div>
+          <div class="mini" data-state="done resolving regdone regfail partial"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span class="mn wrap"><span data-state="done resolving regfail">Personal Plus starts once the order is charged.</span><span data-state="regdone partial">Personal Plus is on, with its storage. Renews Jan 24: $10.90/month on Visa ··4242.</span></span><a class="tl" href="#" data-state="regdone partial">Plans</a></div>
+          <div class="mini" data-state="done resolving regdone regfail partial"><span class="pic ic"><svg class="i"><use href="#disk"/></svg></span><span class="mn"><span data-state="done resolving regfail">50 GB is added once the order is charged.</span><span data-state="regdone partial">50 GB added to your Gallery</span></span><a class="tl" href="#" data-state="regdone partial">Gallery</a></div>
+          <div class="mini" data-state="done resolving regdone regfail partial"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span class="mn"><span data-state="done resolving regfail">Garage sale goes live once the order is charged.</span><span data-state="regdone partial">Garage sale is live</span></span><a class="tl" href="#" data-state="regdone partial">Open</a></div>
+          <div class="mini" data-state="done resolving regdone"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap"><span data-state="done">samrivera-photos.com is registering. Then the order is charged and everything starts.</span><span data-state="resolving">samrivera-photos.com: trying again.</span><span data-state="regdone">samrivera-photos.com is registered to you. Renews Dec 24, 2027 at $15.99/year on Visa ··4242.</span></span><a class="tl" href="#" data-state="regdone">Domains</a></div>
+          <p class="small" data-state="done resolving">Stay on this page, or leave it: we'll email sam@example.com either way. Your receipt comes with the charge.</p>
+          <a class="tl cont" href="#" data-state="done resolving">See this order</a>
           <p class="small" data-state="regdone partial">Your receipt is on its way to sam@example.com.</p>
           <a class="go" href="#" data-state="regdone partial">Go to my GO Codes</a>
         </div>
         <div data-state="bizdone">
           <div class="grp">Order TRV-10485 · $21.35 held on Mastercard ··1881</div>
           <div class="mini"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span class="mn">Spring menu goes live once the order is charged.</span></div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap">brewhouse-shoplow.com is registering, usually within minutes. Then the order is charged.</span><a class="tl" href="#">Domains</a></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap">brewhouse-shoplow.com is registering. Then the order is charged; if it isn't done in 2 minutes, the hold is released and nothing is charged.</span><a class="tl" href="#">Domains</a></div>
           <p class="small">Brew House's receipt goes to billing@brewhouse.example and its Orders once it's charged.</p>
           <p class="mnote">Mockup: with no billing email set, the line reads "Brew House's receipt goes to sam@example.com. Add a billing email" with a link to its billing settings.</p>
           <a class="go" href="#">Go to Brew House's GO Codes</a>
@@ -686,14 +699,14 @@ body .rows .r.phoneonly{display:none!important}
 var S={bizcart:['b',-1,'Check out','#bizbilling'],bizbilling:['b',1,'Continue to review','#bizreview','$20.94 + tax'],bizreview:['b',3,'Place order','#bizdone'],bizdone:['b',-1,'',''],cart:['m',-1,'Check out','#billing'],issues:['m',-1,'Check out','#billing'],empty:['m',-1,'',''],
  billing:['m',1,'Continue to review','#review','$31.84 + tax'],declined:['m',1,'Continue to review','#review','$31.84 + tax'],
  shipping:['m',2,'Continue to review','#review','$32.25'],shipaddr:['m',2,'Continue to review','#review','$32.25'],
- review:['m',3,'Place order','#placing'],placing:['m',3,'Placing your order…',''],neterr:['m',3,'Try again','#done'],unknown:['m',3,'Check now','#done'],done:['m',-1,'',''],resolving:['m',-1,'',''],regdone:['m',-1,'',''],regfail:['m',-1,'',''],partial:['m',-1,'',''],
+ review:['m',3,'Place order','#placing'],placing:['m',3,'Placing your order…',''],neterr:['m',3,'Try again','#done'],unknown:['m',3,'Check now','#done'],done:['m',-1,'',''],resolving:['m',-1,'',''],timeout:['m',-1,'',''],regdone:['m',-1,'',''],regfail:['m',-1,'',''],partial:['m',-1,'',''],
  gcart:['g',-1,'Check out','#guest'],guest:['g',0,'Continue as guest','#guest-err','$9.90 + tax'],'guest-err':['g',0,'Continue as guest','#gbilling','$9.90 + tax'],
  gbilling:['g',1,'Continue to review','#greview','$9.90 + tax'],greview:['g',3,'Place order','#gdone'],gdone:['g',-1,'','']};
 var SHIPS={shipping:1,shipaddr:1};
 function st(){var s=location.hash.slice(1);if(!S[s])s='cart';var c=S[s],g=c[0]==='g',i=c[1];
  document.body.className='s-'+s+' f-'+c[0]+(i>=0?' k-co':' k-page');
  document.querySelectorAll('[data-state]').forEach(function(el){el.toggleAttribute('hidden',el.getAttribute('data-state').split(' ').indexOf(s)<0);});
- document.querySelectorAll('[data-count]').forEach(function(b){var n={bizcart:'2',bizbilling:'2',bizreview:'2',bizdone:'',empty:'',done:'',resolving:'',regdone:'',regfail:'',gdone:'',partial:''}[s];n=n===undefined?(g?'2':'4'):n;b.textContent=n;b.hidden=n==='';});
+ document.querySelectorAll('[data-count]').forEach(function(b){var n={bizcart:'2',bizbilling:'2',bizreview:'2',bizdone:'',empty:'',done:'',resolving:'',timeout:'4',regdone:'',regfail:'',gdone:'',partial:''}[s];n=n===undefined?(g?'2':'4'):n;b.textContent=n;b.hidden=n==='';});
  document.querySelectorAll('[data-cartlink]').forEach(function(a){a.href=g?'#gcart':'#cart';a.setAttribute('aria-label',g?'Cart, 2 items':'Cart, 4 items');});
  document.querySelectorAll('[data-close],[data-editcart]').forEach(function(a){a.href=g?'#gcart':c[0]==='b'?'#bizcart':'#cart';});
  var acct=document.querySelector('[data-acct]');acct.setAttribute('aria-label',g?'Sign in':'Your account, Sam Rivera');
@@ -705,14 +718,14 @@ function st(){var s=location.hash.slice(1);if(!S[s])s='cart';var c=S[s],g=c[0]==
    if(k===2&&na)li.title='Not needed: nothing in this order ships';else li.removeAttribute('title');});
  var tax=i>=2, sub=g?'$9.90':'$31.84';
  var q=function(sel,t){var e=document.querySelector(sel);if(e)e.textContent=t;};
- q('[data-sub]',sub);q('[data-tax]',tax?(g?'$0.82':'$0.41'):(g?'from your billing address':'on GO Codes, after billing'));q('[data-tot]',c[4]||'');q('[data-phtot]',c[4]||'');
+ q('[data-sub]',sub);q('[data-tax]',tax?(g?'$0.82':'$0.41'):(g?'from your billing address':'on GO Codes, from the billing address'));q('[data-tot]',c[4]||'');q('[data-phtot]',c[4]||'');
  var b=document.querySelector('[data-barbtn]'),nx=document.querySelector('[data-next]'),tm=document.querySelector('[data-terms]'),bar=document.querySelector('[data-bar]');
  bar.hidden=!c[2];b.textContent=c[2];b.href=c[3]||'#';b.classList.toggle('busy',s==='placing');if(s==='placing'){b.setAttribute('aria-disabled','true');b.innerHTML='<span class="spin"></span>Placing your order…';}else b.removeAttribute('aria-disabled');
  nx.textContent=c[2];nx.href=c[3]||'#';tm.textContent=i>=0?'Step '+(i+1)+' of 4'+(s==='unknown'?' · checking your payment':['review','placing','neterr'].indexOf(s)>=0?' · $32.25 held':s==='bizreview'?' · $21.35 held':''):'';
  if(s==='guest-err'){var e=document.querySelector('[data-email]');e.setAttribute('aria-invalid','true');e.setAttribute('aria-describedby','g-email-err');}else{var e2=document.querySelector('[data-email]');e2.removeAttribute('aria-invalid');e2.removeAttribute('aria-describedby');}
  document.querySelectorAll('[data-pick]').forEach(function(r){r.checked=r.getAttribute('data-pick')===s;r.closest('.opt').classList.toggle('on',r.checked);});
  var sm=document.querySelector('[data-same]');if(sm)sm.checked=s!=='shipaddr';
- document.querySelectorAll('.done a,[data-editcart],.card .hd a,.x').forEach(function(a){var off=s==='placing'||s==='unknown';a.classList.toggle('off',off);if(off){a.setAttribute('aria-disabled','true');a.dataset.t=a.title||'';a.title=s==='unknown'?'Wait: we\'re checking whether you were charged':'Wait: your order is being placed';}else if(a.getAttribute('aria-disabled')){a.removeAttribute('aria-disabled');a.title=a.dataset.t||'';}});}
+ document.querySelectorAll('.done a,[data-editcart],.card .hd a,.x').forEach(function(a){var off=s==='placing'||s==='unknown';a.classList.toggle('off',off);if(off){a.setAttribute('aria-disabled','true');a.dataset.t=a.title||'';a.title=s==='unknown'?'Wait: we\'re checking your card':'Wait: your order is being placed';}else if(a.getAttribute('aria-disabled')){a.removeAttribute('aria-disabled');a.title=a.dataset.t||'';}});}
 document.addEventListener('focusin',function(e){if(e.target.matches('input,select'))document.body.classList.add('typing');});
 document.addEventListener('focusout',function(){document.body.classList.remove('typing');});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-apt]');if(!a)return;e.preventDefault();var w=a.getAttribute('data-apt'),id=w[0]+'-apt';var l=document.createElement('label');l.htmlFor=id;l.textContent='Apartment, suite, etc. (optional)';var i=document.createElement('input');i.id=id;i.autocomplete=w+' address-line2';a.replaceWith(l,i);i.focus();});
