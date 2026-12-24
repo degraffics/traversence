@@ -13,7 +13,9 @@ foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thr
 $pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
 $pdo->exec("CREATE TABLE control_gauge_tasks (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, done_when TEXT NULL)");
 SupportQueue::reset(); $S = 'SupportQueue'; $R = 'SupportRun';
-if ($R::paused() !== '') { echo "SKIP the site's copy is paused (app/data/support-paused.json): run on a copy without it\n"; exit(2); }
+// #2379: the live site is paused (ticket 2 only runs), and send.py runs this on a copy of it: the copy's pause is set aside for the test and put back after
+$pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null; @unlink($pf);
+register_shutdown_function(function () use ($pf, $kept) { if ($kept !== null) file_put_contents($pf, $kept); });
 $calls = []; $R::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] = $p; return ''; };
 $R::$docsReader = fn (string $p) => $p === 'handoffs/plan-x.md' ? "# Plan X\nChange app/lib/Nothing.php" : null;
 $R::$replySender = fn (PDO $p, array $t, string $title, string $body, string $thing) => ['pulse' => 'delivered', 'email' => 'sent', 'detail' => 'System email (test)'];
