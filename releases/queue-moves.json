@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2374,
-   "record": {
-    "kind": "release",
-    "body": "Sent session-door-2374.zip (send.py: zip check clean, no new e2e chain failures, named tests pass); PR #2865 merged into main (31c8cac). Waiting for staging and Live; then the playbook fix's support ticket opens through the new door.",
-    "role": "builder"
-   },
-   "n": 20953,
-   "at": "2026-12-24T16:07:01Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -5117,7 +5106,21 @@
    },
    "n": 21394,
    "at": "2026-12-24T22:06:38Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Zip sha256 verified; its 4 files equal new2, base2 equals Sync 1bb47ae. Tests base2 -> new2, one at a time: done_when_whole.php 2/2 then fatal (doneWhenProblem missing) -> 34/0; done_when_whole.mjs 38/0 (1280 and 390: no maxlength, size line, refusal once, held note, no sideways scroll, no dialog; screenshots read); b1_actions 35/0, b2_verify 30/1, verify_by_code_paths 17/0, no_dead_ends 39/0, live_rederive 55/0, page 36/0, PASS/FAIL lines identical (b2_verify's one FAIL is the stand-in Database lacking envPath, the same on both). test_donewhen_whole.py 10/0 with TV_MIRROR on the release copy. Mutations: the old 2,000 cut back -> 14 FAIL; applyVerify's padding loop removed -> 1 FAIL (the Unread-of-9 check). Way back: Undo restores the 9-item value whole; 8,005 chars, 21 items, a 1,001-char item and the 65,535-byte Undo pair are refused naming the limit, Done-when unchanged. Notes, not blocking: (a) 'short result: not Resolved' passes even without padding (no reply/paused queue holds it), so only the Unread check guards that; (b) Done-when item 3's 'PM reset on live' is a Verifying step, not done by done_when_whole.php. Handover not ready as the branch stands: claude/donewhen-whole also carries design/2387/*.png and the repo tools; split it: the handover PR only releases/handover/<stem>.zip+.json (not yet made), handoffs/, tools/*-tests/; the tools PR (support_move.py, support_verify.py, verifier_read.py, test_donewhen_whole.py) after Live. That order is safe: the site refuses or holds, never cuts, and the old tools cut no more than today; but run no live Verify of a Done-when over 2,000 characters (ticket 2's) until the tools PR is merged, as the old merged_dw/dw_input still cut at 2,000.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "756b2ca6260ce8ced91c0b69c18f3f7d79468122844e9d90dcaa7b26b4819900"
+   },
+   "n": 21395,
+   "at": "2026-12-24T22:07:15Z"
   }
  ],
- "last_n": 21393
+ "last_n": 21395
 }
