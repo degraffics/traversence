@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Added the note 'Note, 2026-12-24 (Tier IV ruling, the CTO, #2380 move 21006 ...)' to decisions/0184 \u00a75 (follower support tickets wait for their Work ticket's run, with the code-run exits), source Tier IV move 21006, so condition 21006 (4) is met; it lands on main with the build's PR.",
-    "role": "ADR manager"
-   },
-   "n": 21080,
-   "at": "2026-12-24T17:03:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
@@ -4711,7 +4700,20 @@
    "goal": "The stale-base check never passes when it can't read the mirror or the note's sync time isn't real, so a stale release can't slip through.",
    "n": 21486,
    "at": "2026-12-24T23:03:22Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2398,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2890, head 9ec1804a1d86eab7214cfe71d3d29d616e209d02 (claude/2398-stale-base): repo tooling, no zip. I read the diff to origin/main: package_gate.sync_log, a new test, one README line and the plan. The cause is confirmed. The old completeness test looked for a commit at or before the base inside a --since listing that by construction holds none, so every shallow mirror (release-send's depth 300) read as incomplete and every handover was refused. Now completeness is asked separately (git log -1 --until=<base>) and needs every git call to succeed: a failed call or a shallow copy that doesn't reach the base still reads as incomplete, so the check fails closed. --no-renames lists a moved file under its old name too, which is stricter. core.quotePath=false keeps non-ASCII paths as written. The stated assumption is a linear mirror history with times in order, which the sync writes. Ran at the head: stale_base_test.py 11 OK; test_package_gate.py 15 passed. Not run, as the builder says: send.py on a real handover, and release-send.yml; the first handover after merge is that test. The PR changes no .github/ or pipeline file. Go.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 21487,
+   "at": "2026-12-24T23:03:32Z"
   }
  ],
- "last_n": 21486
+ "last_n": 21487
 }
