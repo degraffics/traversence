@@ -5392,6 +5392,22 @@
    },
    "n": 21131,
    "at": "2026-12-24T17:48:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Gated releases go out without a person: builders' sessions read the repo's allow rules, commands match them, and the merge of a gated PR is done by code",
+    "why": "Jason, 2026-12-24: 'How do we fix these stops?' Auto mode refused send.py, queue.py record and PR merges in builder sessions all day (#2374, #2377, #2379, #2376) even after PR #2842's allow rules, so Jason approved each by hand. Causes found: (1) builders add traverse-3way-sync as a second repo, and multi-repo cloud sessions don't read a repo's permission rules (code.claude.com/docs/en/settings.md",
+    "source": "Claude Code docs: permission-modes.md, permissions.md (Bash rule limits), settings.md (cloud sessions); .claude/settings.json; PR #2842; today's blocked calls on #2374, #2376, #2377, #2379",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "1. A builder reads the live mirror without attaching a second repository (a read-only fetch path), so its session reads .claude/settings.json; checked by a builder session's /status or a refused-rule test.\n2. send.py and the tests take the test database from a repo config file, not an env prefix, so the plain command matches its allow rule.\n3. The merge of a release PR whose gates are all Go on its ticket is done by code (a workflow that reads the ticket's gate moves), never by the builder's session.\n4. One full release goes from send to live with no person approving a step."
+   },
+   "n": 21132,
+   "at": "2026-12-24T17:53:41Z"
   }
  ],
  "last_n": 21064
