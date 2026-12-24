@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Live: release #818 (release-job-2263, PR #2797) Live 02:48:19 UTC, byte-checked 02:50:24; read myself: ReleaseJob.php, DocsRepo.php and BatchRun.php on the mirror are byte-identical to the zip. A Batch answer with id rel-\u2026 is now checked (paths, whole files, scope, tests, evidence, its ticket) and sent through releases/inbox by the site; a refusal is a ticket event. Test: tools/release-tests/test_release_job.php 13 pass; the e2e chain test passed at send (MariaDB in the session). Next: the first real rel- job end to end.",
-    "role": "Senior CEO"
-   },
-   "n": 20604,
-   "at": "2026-12-19T02:51:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2290,
    "record": {
     "kind": "result",
@@ -4632,7 +4621,18 @@
    },
    "n": 21003,
    "at": "2026-12-24T16:32:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Planning ADR re-check of the revised plan (handoffs/2380-plan.md, PR #2867; after move 20980): Go on points 1, 3, 4 and 5; point 2 Go once its Tier IV ruling is recorded (0184 \u00a73 Planning: nothing enters Design with a ruling pending). Per point: 1 already set (#2334's rolling migration, senior-ceo-2026-12-23.md 'Jason's orders'; linkWork only when the move made the ticket). 2 conflict cleared: the tasks stay in a 0184 task state (Queued with its reason, note 2026-12-23 ~16:50), onTask still goes through TeamRunner::route first and the Work queue's run is the one runner; the sweep already skips 'waiting for %' (live SupportRun::sweep :336); the new watchdog branch wakes the task into its normal route when the Work ticket is cleared, undone, missing or idle past WAIT_HOURS (24 h, live :356), and onWork('closed') wakes it at once (R38), so every state has an exit (0184 note 2026-12-23, no_dead_ends.php). It is still open: 0184 \u00a75 sets no 'follows a Work ticket's run' rule, so it is 'Suggest a change to 0184 \u00a75' (R3). The new branch must run before the generic 'waiting for %' timeout at :447, and no_dead_ends.php must cover it. 3 already set (byKey, FAILURE-IS-A-TICKET, 0184 \u00a75 note). 4 fixed: tier 1-4 and priority 2-4 for sessions, 'critical' dropped, flagged with the map's provisional value, the PM settles it, Tier V only by escalation (0184 \u00a71-\u00a72, R20), Critical on evidence (0183 \u00a71), System rows keep 5 and 1. 5 already set (one ticket per record, byKey). Tier IV ruling needed for point 2: yes (the CTO, as the platform's Tier IV executive).",
+    "role": "ADR manager"
+   },
+   "n": 21004,
+   "at": "2026-12-24T16:32:45Z"
   }
  ],
- "last_n": 21003
+ "last_n": 21004
 }
