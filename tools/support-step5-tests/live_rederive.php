@@ -163,7 +163,8 @@ try {
     };
     $h1 = $mk('A task runs', null); $missed($h1); $pdo->exec("UPDATE support_tasks SET status = 'Done' WHERE ticket_id = $h1 AND status <> 'Done'");
     $ht = $addTask($h1, 'Check the page', 'task', 'Project Manager', 'Running'); $back($h1, 30);
-    $pdo->prepare('UPDATE support_tasks SET call_id = ? WHERE id = ?')->execute(['st-' . $ht . '-' . gmdate('ymdHis', time() - 30 * 60), $ht]); $S::tick($pdo);
+    $pdo->prepare('UPDATE support_tasks SET call_id = ? WHERE id = ?')->execute(['st-' . $ht . '-' . gmdate('ymdHis', time() - 30 * 60), $ht]); $tk = $S::tick($pdo);
+    $ok('(h) the clock\'s run names each ticket it held and why (CTO 21248)', in_array((string) $S::ticket($pdo, $h1)['ticket_no'] . ': a task is running', $tk['held'] ?? [], true), $tk['held'] ?? null);
     $ok('(h) a Running task holds the clock (Critical Verifying, 30 minutes): not escalated', $status($h1) === 'Verifying' && $S::working($pdo, $S::ticket($pdo, $h1)) === 'a task is running', $status($h1));
     $pdo->prepare("UPDATE support_tasks SET status = 'Queued' WHERE id = ?")->execute([$ht]); $S::tick($pdo);
     $ok('(h) a task sent, its start not yet confirmed, holds it too', $status($h1) === 'Verifying');
