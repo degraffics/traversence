@@ -4709,6 +4709,18 @@
    },
    "n": 21497,
    "at": "2026-12-24T23:06:39Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "note": "r2: Changes, one must-change with two lines to reword. My six r1 points (move 21471) are met, point 6 in its new form.\nMUST CHANGE: two lines tell the builder what to do before a push, but come after the push and don't say so (R23, one step after another).\n(a) The Sync line: states 01 to 06, 13, 14, 16, and \"The closing words\" in words.md. Now: End \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on. Want, in every record: If a file is rebuilt: before pushing, end \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on. Use the same line with several reasons (07, 08, 10), where it already has the \"If\" but still follows the push. Why: in 01, 02, 04, 05, 06 and 14 it has no \"If\", so it also reads as an order when nothing is rebuilt. State 14 is the worst: it gives two different times for the same \"note\" a few lines apart. And a builder who follows 03 or 13 line by line pushes with the old time, which the stale-base check reads and can refuse.\n(b) The resend line: state 16. Now: \"To change anything: remove releases/inbox/{stem}.zip ...\" Want: \"Before pushing any change: remove releases/inbox/{stem}.zip ...\", the rest as it is.\nPoint 6, measured: agreed. In the panel's own CSS at 390, all the site's files with long names fit, the vendored libraries included; of the test and map paths in this repo, only one old research test goes over, by 1px. At 360 the worst site file is 10px over and that research test 31px. Showing the name is better than hiding it, and the cure is the page's. No state scrolls sideways at 1280, 390 or 360. Lines 1 and 2 fit History's 300 characters for all 47 forms (longest 223), and for a made-up record with four owners (295).\nState 02's form (the four windows when the priority can't be read): agreed.\nSuggestions: state 02 could say why, and separate the windows better: \"The ticket's priority couldn't be read. Time allowed from this record: 45 minutes (Critical); 2 hours (Urgent); by its due date, or 1 day if none is set (Due); 1 day (Routine).\" State 05: a blank line after the Project Manager's due time, as after the first time line. words.md: say outright that a field with a run over 60 reads as \"not shown\", and that two old research paths in this repo are longer than 60."
+   },
+   "n": 21498,
+   "at": "2026-12-24T23:06:43Z"
   }
  ],
  "last_n": 21493
