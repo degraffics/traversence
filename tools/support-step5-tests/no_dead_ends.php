@@ -149,6 +149,11 @@ $pdo->exec('DROP TABLE IF EXISTS control_ticket_sessions');
 $fresh = SupportRun::followed($pdo, $S::ticket($pdo, $k9));
 $pdo->exec("UPDATE control_gauge_tasks SET at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, stage_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = 9119");
 $ok('no control_ticket_sessions table: followed() uses stage_at alone (fresh: followed; past WAIT_HOURS: not), and never throws', $fresh === 9119 && SupportRun::followed($pdo, $S::ticket($pdo, $k9)) === 0);
+// rules_check FAILURE-IS-A-TICKET: a follow test that cannot read the Work queue is not followed (its tasks run) and the failure is one ticket
+$pdo->exec('RENAME TABLE control_gauge_tasks TO control_gauge_tasks_away');
+$fb = SupportRun::followed($pdo, $S::ticket($pdo, $k9)); SupportRun::followed($pdo, $S::ticket($pdo, $k9));
+$pdo->exec('RENAME TABLE control_gauge_tasks_away TO control_gauge_tasks');
+$ok('a follow test that cannot read the Work queue gives 0 (no dead end) and opens one System ticket, never a stream', $fb === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_key = 'system:support-follow-test'")->fetchColumn() === 1);
 $src = (string) file_get_contents($app . '/lib/SupportRun.php'); $wd = substr($src, strpos($src, 'public static function watchdog('), 6000);
 $ok('the watchdog\'s follower branch runs before the timeout query, which excludes "waiting for Work #%"', strpos($wd, 'self::wakeFollowers($pdo, 0, $limit)') !== false && strpos($wd, 'self::wakeFollowers($pdo, 0, $limit)') < strpos($wd, "t.next_step NOT LIKE 'waiting for Work #%'") && substr_count($src, 'self::followed($pdo, ') === 2);
 
