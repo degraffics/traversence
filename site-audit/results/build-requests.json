@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T16:02:44.541Z",
+ "at": "2026-12-24T16:26:55.817Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12574,11 +12574,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 1,
    "build_brief": "",
    "done_when": "tools/support-step5-tests/session_door.php and tools/support-step5-tests/test_support_move_session.py pass on staging; on live a support_move.py new move opens a support ticket whose thread shows the session's records, and a new Work ticket opens its support ticket",
-   "session": "",
+   "session": "PM task call (2374-261224160929)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12589,9 +12589,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -12721,7 +12721,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "1. A task whose role has no runner is routed at once to that role's session (TaskCall) or raised as 'no runner for <role>' on the ticket with its owner; none stays Queued with no runner past its first dispatch.\n2. A task whose open question is already answered on the thread closes itself as Done, citing the answer.\n3. The support ticket page shows every time in the viewer's own zone, labelled (R27, data-tv-time), checked at 1280 and 390.\n4. Tests for each; ticket 2 shows no stale Queued task.",
+   "done_when": "dispatch_ref-test passes: a task whose role has no runner is raised at once as 'No-go: no runner for <role>' with its owner (the session manager for the machinery), never left Queued; dispatch_ref-test passes: a task whose open question is already answered on the thread closes itself as Done citing the answer (negative tests: Tier V not closed, an older ruling not counted, the escalating task not counted); ticket_tz-test passes: the support ticket page shows every time in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled, at 1280 and 390 with no sideways scroll; next_step-test and task_contract-test pass on the zip",
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "returned": "",
    "help": [],
@@ -12733,15 +12733,73 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2379 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2379 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2379 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)) for the simplicity veto and the brand's voice; record it: queue.py design 2379 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2379 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-business-owner",
+     "name": "Business owner advocate",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)) for the page as a business owner sees it; record it: queue.py design 2379 review --role advocate-business-owner --verdict pass|changes"
+    },
+    {
+     "role": "release-qa-lead",
+     "name": "Release & QA Engineering Lead",
+     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2379 review --role release-qa-lead --verdict pass|changes"
     }
    ],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "In progress",
+   "late": false
+  },
+  {
+   "id": 2380,
+   "at_utc": "2026-12-24T16:19:49Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Support intake follow-ups from #2374's reviews: no old Work ticket linked ahead of #2334, no second agent run per system ticket, dateless system ids, session tier and priority capped",
+   "what": "Support intake follow-ups from #2374's reviews: no old Work ticket linked ahead of #2334, no second agent run per system ticket, dateless system ids, session tier and priority capped",
+   "was": "task",
+   "why": "Machinery. (1) linkWork only for tickets made in that call (not a duplicate-check hit), or a Tier 4 ruling allowing it; (2) decide with the PM whether a system-made Work ticket's support ticket runs its own tasks or waits for the Work ticket's run; (3) drop the date from support-record-log, support-batch, queue-pull-support and check-accounts-secret ids; (4) cap the session source at tier 4 and pr",
+   "source": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU), in Create new ticket, 2026-12-24 16:19 UTC · Create new ticket, draft #46",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "tools/support-step5-tests/session_door.php passes with checks for each of (1)-(5) on staging",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -12802,10 +12860,11 @@
     "label": "A session broke a working rule (its rule code on the incident)",
     "step": "session",
     "role": "project-manager",
-    "total": 13,
+    "total": 15,
     "new_since_last_audit": 0,
     "trend": "same",
     "by": {
+     "builder (session_01CXLi5kzMCLnwJ34QqnHrwU)": 1,
      "builder session (release #476, #609)": 1,
      "CEO": 1,
      "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
@@ -12814,6 +12873,7 @@
      "r5f builder": 1,
      "senior CEO": 3,
      "senior CEO (builder brief)": 1,
+     "session manager": 1,
      "session manager (session_01CXLi5i9BvotZMgLbweXvpN)": 1
     },
     "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
@@ -13113,10 +13173,12 @@
    "Design reviewer and the builder's prep reviewer": 1,
    "GaugeTasks::advance": 1,
    "Senior CEO": 1,
+   "builder (session_01CXLi5kzMCLnwJ34QqnHrwU)": 1,
    "builder session (release #476, #609)": 1,
    "CEO": 1,
    "r5f builder": 1,
    "senior CEO (builder brief)": 1,
+   "session manager": 1,
    "session manager (session_01CXLi5i9BvotZMgLbweXvpN)": 1,
    "Design reviewer / Build / support-live-read": 1,
    "Design reviewer / Build / support-live-read (r5f3)": 1,
@@ -13131,8 +13193,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 27,
+   "count": 28,
    "last_day": [
+    {
+     "record": 41688,
+     "ticket": 2374,
+     "kind": "incident",
+     "words": "0182: ticket #2374 · task #2374 · 2026-12-24 16:09 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 41529,
      "ticket": 2362,
@@ -13246,19 +13314,13 @@
      "ticket": 731,
      "kind": "incident",
      "words": "0182: ticket #731 · task #731 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 41461,
-     "ticket": 734,
-     "kind": "incident",
-     "words": "0182: ticket #734 · task #734 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
    "verify-unread (52): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
-   "session-rule (13): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
+   "session-rule (15): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "apply-send-blocked (11): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
@@ -13283,10 +13345,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18667,
+   "agent": 18671,
    "escalation": 145,
-   "substitution": 732,
-   "person": 3813,
+   "substitution": 745,
+   "person": 3814,
    "governance": 131
   },
   "agent_share": 0.955,
@@ -13397,17 +13459,17 @@
    },
    {
     "day": "2026-12-24",
-    "agent": 66,
+    "agent": 70,
     "escalation": 0,
-    "substitution": 253,
-    "person": 9,
+    "substitution": 266,
+    "person": 10,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 35,
+    "agent": 36,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13473,7 +13535,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 31,
+    "substitution": 32,
     "person": 1407,
     "governance": 22
    },
@@ -13503,10 +13565,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14527,
+    "agent": 14528,
     "escalation": 121,
-    "substitution": 481,
-    "person": 1279,
+    "substitution": 493,
+    "person": 1280,
     "governance": 63
    },
    {
@@ -13583,7 +13645,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 974,
+    "agent": 976,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14681,7 +14743,7 @@
    {
     "day": "2026-12-24",
     "role": "ADR check",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14707,6 +14769,15 @@
    },
    {
     "day": "2026-12-24",
+    "role": "Editorial Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 1,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-24",
     "role": "Guard rails",
     "agent": 27,
     "escalation": 0,
@@ -14717,10 +14788,10 @@
    {
     "day": "2026-12-24",
     "role": "Project Manager",
-    "agent": 33,
+    "agent": 34,
     "escalation": 0,
-    "substitution": 240,
-    "person": 1,
+    "substitution": 252,
+    "person": 2,
     "governance": 0
    },
    {
@@ -14740,9 +14811,109 @@
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-24",
+    "role": "the deciding PM (#2035)",
+    "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:26:21Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:25:00Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:23:21Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:22:42Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:20:51Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2374,
+    "at_utc": "2026-12-24T16:19:44Z",
+    "who": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2377,
+    "at_utc": "2026-12-24T16:19:42Z",
+    "who": "Builder (session_01CXLi5k1GUx9WJVs2X7D5AR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2374,
+    "at_utc": "2026-12-24T16:19:40Z",
+    "who": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2374,
+    "at_utc": "2026-12-24T16:18:59Z",
+    "who": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2377,
+    "at_utc": "2026-12-24T16:17:50Z",
+    "who": "Builder (session_01CXLi5k1GUx9WJVs2X7D5AR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:17:11Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2376,
+    "at_utc": "2026-12-24T16:15:54Z",
+    "who": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2374,
+    "at_utc": "2026-12-24T16:07:15Z",
+    "who": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2263,
     "at_utc": "2026-12-24T16:02:33Z",
@@ -14826,97 +14997,6 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "design:review",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:00Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:53:58Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:53:20Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:53:18Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:56Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:19Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:19Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:18Z",
-    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:18Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:18Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:17Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:17Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:50:17Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
    }
   ]
  },
@@ -14926,7 +15006,7 @@
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
-  "confirmation": 98,
+  "confirmation": 99,
   "stuck": 46,
   "done": 199
  }
