@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "what": "Site down: admin, login, search and health return 500 (a .env line with no name)",
    "record": {
-    "kind": "decision",
-    "body": "Fix scope: loadEnv skips a line with an empty or invalid name and raises it as a ticket event through SupportIntake::failure (failure is a ticket), not only a log line. Recovery evidence: /admin/login.php and /api/search.php return 200, plus a support live-read run.",
-    "role": "Senior CEO"
-   },
-   "n": 20584,
-   "at": "2026-12-18T23:19:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "what": "Site down: admin, login, search and health return 500 (a .env line with no name)",
-   "record": {
     "kind": "result",
     "body": "Recovered at 23:31 UTC. Confirmed cause (Jason): a comment line in .env had lost its leading '#'. A comment containing '=' parsed as a setting with an invalid name, putenv threw, and every page that loads .env failed (Database::loadEnv). Probed 200 again: /admin/login.php, /api/search.php, /. Still open: the hardening (skip a bad line, raise it through SupportIntake::failure) and a signed-in support live-read before close.",
     "role": "Senior CEO"
@@ -4632,7 +4621,18 @@
    },
    "n": 20983,
    "at": "2026-12-24T16:28:29Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (Planning), round 1: changes. Already set: a, c, d: 0184:83 (Planning row: nothing enters Design with a ruling pending), 0180:491; b: AdrCheck.php:15, 77, 95, 124-125, TicketIntake.php:258; e: builder-playbook.md:215 and move 20814 (Jason); g: R20, 0180:492; h: 0184:83. Open, f: the citation rule must count R20's other sources (faq.md#, the Terms and Privacy pages, OutsideServices.php, a queue ruling). Tier 1-3 machinery, no high-risk area. Fixed in build -2 (DesignGate::SET_BY); re-check asked.",
+    "role": "ADR manager"
+   },
+   "n": 20984,
+   "at": "2026-12-24T16:28:32Z"
   }
  ],
- "last_n": 20983
+ "last_n": 20984
 }
