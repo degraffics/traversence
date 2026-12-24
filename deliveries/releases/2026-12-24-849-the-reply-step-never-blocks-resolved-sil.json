@@ -1,0 +1,49 @@
+{
+    "id": 849,
+    "title": "The Reply step never blocks Resolved silently: its runner drafts the reply from the ticket, and a ticket whose Verify is all Go is not verified again while only",
+    "why": "Queue move 21328 (machinery, move 20950): ticket TRV-20261218-00002 sat in Verifying with every Verify 5 of 5 Go (support moves 283-300) while its Reply task stopped No-go each round ('no reply text is written yet'); nothing wrote it, its question escalated the ticket and a fresh Verify ran about every 20 minutes. Jason, 2026-12-24 (move 20669): done is Resolved once Verify confirms every Done-when item, with no requester confirmation.",
+    "proposals": "",
+    "zip": "support-reply-step-2393.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "fa6c76598b89659204abb7c9ca00b2576b286723a278f43bb61a8caf7ced666d",
+            "size": 182428,
+            "live_was": "c9f057cae330f71e26572c32a2de72b5297a11aac3a0306425493082af943b12"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "9f2cacae57d62b219b06bc64d1e77500d90acfe692c0337eba1e9e76c955bd75",
+            "size": 154451,
+            "live_was": "331768094d5a570ddd5b95bd53f0cea5b7c1ebb96f3131ba845230ae3570f625"
+        },
+        "app/data/support-queue-playbooks.json": {
+            "sha": "4e8eacc812ac0daf01ab3f6b4ef415e828ae76a594e8fcb3eddb09d5b853ff53",
+            "size": 203722,
+            "live_was": "c2eae03a53ff518b76ead873160d6bf5cc15656ccd0e6194360d6b4370d4673a"
+        },
+        "app/ui/faq/180-work-queue/0060-support-verify-now.md": {
+            "sha": "d5f08b16f09b23af4e10ffa1a3fd837805e4e3f80ee8ccc18dcd9b92d9f29c3d",
+            "size": 3824,
+            "live_was": "c55f161d833ae5d7be18e5d999b0ba6268fa7b8da2b161cd56b7ee3441e2a5c0"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T22:28:33+00:00",
+            "by": 0,
+            "msg": "Uploaded support-reply-step-2393.zip: 4 files."
+        }
+    ]
+}
