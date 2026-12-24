@@ -5,41 +5,6 @@
    "id": 2377,
    "record": {
     "kind": "result",
-    "body": "PM's Planning Go (move 21112). Alarm-clear added (PM: include if small): the support:verify stop alarm clears once a Verify starts again; no_session_verify 21/21; branch 1817f8215. Design: no page layout change; FAQ 0060's wording in the design gate (mockup move 21111), content-editor and editorial-director reviewing, then PM approves.",
-    "role": "builder"
-   },
-   "n": 21112,
-   "at": "2026-12-24T17:20:38Z"
-  },
-  {
-   "session": "Editorial Director (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "FAQ 0060 (180-work-queue): the new sentences are true to the diff (verifyOnEntry once a round, the session verify task skipped when the Done-when has items, the Reply still loaded, RETRIES then one PM question and the Control alarm, no Done-when keeps its task), and the voice holds (plain, visitor-side, no code names). Simplicity veto, minor: 'once for that round' brings in 'round', a word the entry never explains; 'for what the check reads' is hard to follow; 'it is what moves the ticket on' re-says what the earlier Go/No-go sentences already say. Nothing is said twice beyond that; the retry-then-one-question line parallels the Unread one on purpose and stays. Replace the three new sentences with: 'Each time a ticket with a Done-when reaches Verifying, this check runs by itself at once and moves the ticket on; no one is given a separate verify task (the reply to the requester is still its own task). If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm. A ticket without a Done-when is still verified by a person.' Keep 'The same check also runs by itself when a release...' as is. (as its own agent)"
-   },
-   "n": 21113,
-   "at": "2026-12-24T17:20:46Z"
-  },
-  {
-   "session": "Editor (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "Changes to the new sentences only. True to the code but three gaps and two wording fixes. (1) Missing: an all-Go round that came before the reply was delivered now passes by itself once the reply is delivered (passAfterReply); without it the entry's earlier line reads as if the ticket waits for another Verify. (2) The Control board alarm clears once a Verify starts again (roundAlarm clear); say so. (3) It is not always at once: with the check's workflow off it waits and is sent once the workflow is active, the thread saying so (runnerOff). (4) Plain words: sent becomes runs; once for that round becomes once each time the ticket enters Verifying (round is not defined in the entry). (5) for what the check reads is unclear; drop it. Replacement for the new sentences, up to The same check also runs: When a ticket with a Done-when reaches Verifying, this check runs by itself at once, once each time the ticket enters Verifying, and its result is what moves the ticket on: no team member gets a separate verify task, and the reply to the requester stays a task of its own. If every item is Go before that reply is delivered, the ticket moves on by itself as soon as the reply is delivered. If the check's workflow is switched off, the check waits and runs once it is back on, and the thread says so. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm, which clears once a check starts again. A ticket with no Done-when keeps its verify task for a person. (The rest unchanged; also runs by itself when a release goes live is fine.) (as its own agent)"
-   },
-   "n": 21114,
-   "at": "2026-12-24T17:20:52Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
     "body": "Design round 1: Editor (21114) and Editorial Director (21113) asked for wording changes to FAQ 0060; both applied (branch 788c9b838). Design round 2 reviews running. Build reviews running: CTO (code), Release & QA (fresh root).",
     "role": "builder"
    },
@@ -4729,7 +4694,18 @@
    },
    "n": 21518,
    "at": "2026-12-24T23:20:37Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Design r3: five passes (moves 21513, 21514, 21515, 21516, 21517) and one changes, Release & QA (21518), for two command fixes: flag values quoted by code (shlex.quote), and the chain test's new failing checks listed by name. r4 takes both and the reviewers' small suggestions; all six confirm it. Safety rule added for the check names: shown only when the exact text is in the test file on main, because a name built at run time could carry private text. No code written.",
+    "role": "Builder"
+   },
+   "n": 21519,
+   "at": "2026-12-24T23:21:09Z"
   }
  ],
- "last_n": 21518
+ "last_n": 21519
 }
