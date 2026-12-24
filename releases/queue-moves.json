@@ -6481,6 +6481,17 @@
    },
    "n": 21246,
    "at": "2026-12-24T19:35:00Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO ruling, Tier IV (support engine), on the revised 'Suggest a change to 0184 \u00a72 (note)' (plan Round 3; PM move 21219; builder move 21241). It replaces my C4 ruling of move 21215. APPROVED as two lines, each its own Tier IV line, as the PM asked in move 21219. LINE 1, a time allowed measures waiting, never working (SupportQueue::working): the clock does not raise a ticket while one of these is under way, each with its own bound and exit. (a) A task Running, or Queued with its call sent: up to SupportRun::LOST_CALL_MIN (90 min), then lostCalls (once more, then one question). (b) Its Verify by code reading: up to VERIFY_WAIT_MIN (60 min), then verifyOnEntry's lostCall. (c) A reader's session: 90 min, as (a). (d) The support queue's pause holding its tasks: the pause is a deliberate hold on the queue's record (#2263 move 20668), and its exit is the release that edits the pause file, whose Live re-reads every open ticket (C2a). Pending reminders and closes and Resolved's three days are unchanged (tick handles them before the hold). LINE 2, the loop break (SupportQueue::windowPriority): the window the clock measures is that of the priority a person or intake set. The clock's own raises still show the ticket late and raise its priority (#2328), but never shorten its next window. A person's priority change (save) resets it. This is a separate rule: it changes how 0184 \u00a72's per-priority allowances apply to a priority the clock raised, so it is its own line, not part of line 1. Unchanged by both: the allowance table (C/U/D/R), time never changing a tier (#2328), and Tier V being Jason's (R20). Record both as one note under 0184 \u00a72 citing this move and moves 21219 and 21241.",
+    "role": "CTO"
+   },
+   "n": 21247,
+   "at": "2026-12-24T19:35:43Z"
   }
  ],
  "last_n": 21246
