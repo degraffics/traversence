@@ -4900,6 +4900,19 @@
    },
    "n": 21087,
    "at": "2026-12-24T17:05:31Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "new": {
+    "gauge": "dev:live-read",
+    "what": "Live read: the Playwright install can eat the job's 15-minute limit (run 51625869870 cancelled after 14m20s of install)",
+    "why": "Run 51625869870 (2026-12-24, #2380) and 51456176808 (2026-12-23) were cancelled by live-read.yml's timeout-minutes 15: tools/page-audit/pw-install.sh took 14m20s, leaving 40 s for the reads. Under #2377's shared setup (Chromium cached); suggested: a step timeout on the install and timeouts on install-deps and the Chromium download, so a slow runner fails with its reason.",
+    "source": "#2380 move 21079; session manager's order 2026-12-24 17:03 UTC",
+    "goal": "Machinery: every live read finishes its page reads (the stage gates' evidence)",
+    "goal_words": "Machinery: every live read finishes its page reads (the stage gates' evidence)"
+   },
+   "n": 21088,
+   "at": "2026-12-24T17:05:39Z"
   }
  ],
  "last_n": 21064
