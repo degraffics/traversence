@@ -110,7 +110,8 @@ A support ticket reads its Work ticket's Done-when only through `doneWhenOf` →
 - **Suggest a change to decisions/0184 §3 (Verifying, line 168):** "A Done-when is at most 20 items of at most 1,000 characters, 8,000 in
   all; over it a set_field is refused, never cut, and a Done-when from elsewhere over it holds Verify with one question to the Project
   Manager." For the Tier IV executive's (CTO's) ruling, recorded on this ticket before Design.
-- **D (takeDoneWhen) is its own release** after #2380 is live (ADR change 2): this release does not wait for it.
+- **D (takeDoneWhen) is its own release** after #2380 is live (ADR change 2): this release does not wait for it. D's release also lifts
+  support_move.py's `SESSION_DONE_WHEN_MAX` (2,000) to `DONE_WHEN_MAX` (ADR manager, round 2, move 21240).
 - Not taken, named: the "Verify item k of N" line keeps 600 characters of the item and a No-go task 300 (both are lines about the item,
   the item itself is whole on the ticket and in the read); `support_tickets.request` worst case (4-byte text) is #2380's intake.
 
