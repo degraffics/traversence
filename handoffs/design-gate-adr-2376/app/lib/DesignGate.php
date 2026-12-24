@@ -180,7 +180,7 @@ final class DesignGate
             foreach ($named as $slug => $why) {
                 $v = $out['reviews'][$slug] ?? null;
                 if (!$v) $m[] = 'a design review from the ' . self::ROLES[$slug][0];
-                elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for (each "Suggest a change" ruled by its tier first, R20): ' . mb_strimwidth(trim((string) $v['note']), 0, 160, '…');
+                elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for (each "Suggest a change" ruled by its tier first, R20): ' . mb_strimwidth(self::adrOpen(trim((string) $v['note'])), 0, 160, '…');
                 elseif ($v['verdict'] !== 'pass') $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for: ' . mb_strimwidth(trim((string) $v['note']), 0, 120, '…');
             }
         }
@@ -188,6 +188,8 @@ final class DesignGate
         $last = 0; foreach (array_merge([$out['mockup']], array_values($out['reviews'])) as $x) if ($x) $last = max($last, (int) $x['id']);
         if ($out['approved'] && ((int) $out['approved']['id'] < $last || !$out['mockup'])) $out['approved'] = null;
         if (!$out['approved']) $m[] = 'design approval from the ' . self::ROLES[self::PM][0];
+        // what to do next comes first: asked-for changes before the reviews still to come (lines()'s next line reads $m[0]; #2376)
+        usort($m, fn ($a, $b) => (int) !str_starts_with($a, 'a new mockup with the changes') <=> (int) !str_starts_with($b, 'a new mockup with the changes'));
         $out['missing'] = $m;
         return $out;
     }
@@ -462,6 +464,13 @@ final class DesignGate
         return ['pass', ''];
     }
 
+    /** #2376: the ADR manager's open items, in its note's own words ("Suggest a change to …", "breaks …"), the set ones left out. */
+    public static function adrOpen(string $note): string
+    {
+        $open = array_filter(array_map('trim', preg_split('/\R+|;\s+/u', $note) ?: []), fn ($p) => $p !== '' && (preg_match('/\bsuggest a change to\b/i', $p) || preg_match(self::BREAKS, $p)));
+        return $open ? implode('; ', $open) : $note;
+    }
+
     /** A session's "design" move (queue.py design; GaugeTasks::fromGit): {"kind", "role", "verdict", "note", "ref"}. */
     public static function fromMove(PDO $pdo, int $id, array $d, string $who): string
     {
@@ -477,7 +486,7 @@ final class DesignGate
         $L[] = [self::ROLES[self::ADR][0] . ': ' . ($s['adr']['done'] ? 'check recorded (Planning)' : ($s['adr']['waiting'] !== '' ? 'check waits for its answer (Planning)' : 'check to come (Planning)')), $s['adr']['done'] ? 'ok' : 'wait', '', 'Cites what is set before Design (R3a); no mockup until it is recorded'];
         $L[] = [self::ROLES[self::DESIGNER][0] . ': ' . ($s['mockup'] ? 'mockup recorded' : 'mockup to come'), $s['mockup'] ? 'ok' : 'wait', (string) ($s['mockup']['ref'] ?? ''), 'At 1280 and 390, in the brand\'s CSS and the site\'s components, from Done when'];
         foreach ($s['named'] as $slug => $why) { $v = $s['reviews'][$slug] ?? null;
-            $L[] = [self::ROLES[$slug][0] . ': ' . (!$v ? 'review to come' : ($v['verdict'] === 'pass' ? 'passed' : 'asked for changes: ' . (string) $v['note'])), !$v ? 'wait' : ($v['verdict'] === 'pass' ? 'ok' : 'held'), '', 'Checks ' . self::ROLES[$slug][1] . ' · named: ' . $why];
+            $L[] = [self::ROLES[$slug][0] . ': ' . (!$v ? 'review to come' : ($v['verdict'] === 'pass' ? 'passed' : 'asked for changes: ' . ($slug === self::ADR ? self::adrOpen((string) $v['note']) : (string) $v['note']))), !$v ? 'wait' : ($v['verdict'] === 'pass' ? 'ok' : 'held'), '', 'Checks ' . self::ROLES[$slug][1] . ' · named: ' . $why];
         }
         // what the site's approval still waits for once every role has passed (#200 move 171): the ADR check, then the tests
         $wait = '';
