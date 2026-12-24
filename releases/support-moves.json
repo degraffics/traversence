@@ -3303,6 +3303,27 @@
    "run": "51668252147",
    "evidence": "Actions run 51668252147 started (call st-282-261224211502)",
    "session": "st-282-261224211502"
+  },
+  {
+   "n": 302,
+   "task": 282,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread (327 lines). Verify by code (call sv-2-261224204515, run 51664057076) gave 5 Go, 0 No-go (page.php, page.mjs, gate.php pass). The only open question is task #272 (Delivered reply to the requester (again)) stopped for no reply text. Same as withdrawn #248, #263, #265, #270: requester is Founder with no account, so Reply is refused by code. CEO task #262 carries the one delivery and its text is already ruled on the thread.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 272,
+     "reason": "Duplicate of #262 (and of withdrawn #248, #263, #265, #270): Founder has no account, so a site reply is refused; the CEO email task #262 is the one delivery, its text is on the thread."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #272 is withdrawn. Do not re-add Delivered reply to the requester for this ticket: the requester is Founder with no account, so Reply is refused by code. CEO task #262 sends the ruled reply text by the site email (verified 5 of 5 Done-when Go, https://github.com/degraffics/traversence/actions/runs/51664057076; page https://traversence.com/admin/config/directupload?ticket=2) and records the delivery so Resolved can follow. The playbook re-adding this task after each withdrawal is a machinery loop for the session manager.",
+     "cite": "decisions/0184 section 5 (Reply Go only when delivered); CLAUDE.md R19, R20"
+    }
+   ],
+   "session": "st-282-261224211502"
   }
  ]
 }
