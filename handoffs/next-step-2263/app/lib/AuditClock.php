@@ -146,18 +146,17 @@ final class AuditClock
     /**
      * #2263 (ticket 2's stall, 2026-12-24): a workflow's state on GitHub ('active', 'disabled_manually', …), so a repository_dispatch is not sent to a
      * workflow that would start no run (GitHub answers 204 either way: call st-181 was taken 33 seconds before support-task.yml was enabled and
-     * no run ever started). null when GitHub couldn't be read (no token, staging, an error): the caller sends as before. Never throws.
+     * no run ever started). null when GitHub couldn't be read (no token, staging, a non-200 answer): the caller sends as before. A throw goes to
+     * the caller, whose own failure path makes it a ticket event (SupportRun::onTask's stop rule, nextVerify's words on the thread).
      */
     public static function workflowState(string $file): ?string
     {
-        try {
-            if (!preg_match('/^[a-z0-9._-]{1,60}\.ya?ml$/', $file)) return null;
-            if (self::staging() || self::token() === '') return null;
-            [$code, $body] = self::http('GET', 'https://api.github.com/repos/' . self::REPO . '/actions/workflows/' . $file);
-            if ($code !== 200) return null;
-            $s = (string) (json_decode((string) $body, true)['state'] ?? '');
-            return $s !== '' ? $s : null;
-        } catch (Throwable $x) { error_log('audit clock workflow state ' . $file . ': ' . $x->getMessage()); return null; }
+        if (!preg_match('/^[a-z0-9._-]{1,60}\.ya?ml$/', $file)) return null;
+        if (self::staging() || self::token() === '') return null;
+        [$code, $body] = self::http('GET', 'https://api.github.com/repos/' . self::REPO . '/actions/workflows/' . $file);
+        if ($code !== 200) return null;
+        $s = (string) (json_decode((string) $body, true)['state'] ?? '');
+        return $s !== '' ? $s : null;
     }
 
     /** Tests stand in for GitHub's run list (active()): fn(string $file): ?array of runs (each ['id', 'status']); and for askGitHub: fn($event, $payload): '' or why not. */
