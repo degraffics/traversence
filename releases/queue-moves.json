@@ -4978,6 +4978,18 @@
    },
    "n": 21558,
    "at": "2026-12-24T23:50:02Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "r8: pass. No word or picture must change. The plan's proofs aren't enough yet: five additions below, for the plan before the Build gate.\n\nThe words: one command that runs the check's own code is the right fix for r5's and r6's gaps. It covers all three differences I found in r6 (the 120 seconds, TV_APP, migrations) and the chain test's folders. States 11 and 17 are shorter and clear at both sizes, and also right are \"the command marks the new ones\", \"none named (the test stopped first)\", the owner when it stops without the zip too, and \"with main merged in\".\n\nChange 5 (R1 to R5) and its test bullet cover the main cases. Add to the Tests list, in these words:\n1. \"The suite takes the command from a rendered record and runs that exact line, for a named test, two named tests and the chain test.\" This is what failed twice: the words and the check drifted apart.\n2. \"The chain test named as a release's own test: the command gives the named-test answer as well as the chain check's, each labelled.\" The two records print the same command for that file, but the check runs it two ways: as a named test, on the whole zip, with a 120-second limit and no comparison with live; as the chain test, on lib and admin, compared with live. A Done when of \"tools/batch-tests/e2e_chain_test.php passes\" is read as a named test today. If the command ran only the chain check, it could say nothing is new for a release refused as named-test. Change 5 needs the same sentence.\n3. \"Every new failing check is printed and marked, and the marked list is the record's list, also when a failure is printed far above the end of the output.\" pipeline_check prints only the last 2,500 characters, so output moved as it is could cut a failing check off.\n4. \"The test stops with the zip only, and with and without it: the command says which. It also says each thing R5 promises: a tool that differs from main, the mirror's Sync, could not run here, no pipeline file, no output after a timeout.\"\n5. \"Before the Build gate, one real run of the command and of pipeline_check on the same zips, with the test database: no real change, a real break, and lib that needs a new app/data file. Both results go on the ticket.\" The CTO's review didn't run the real chain test, and made-up cases alone would have missed r5's gap.\n\nAt the Build gate I would check these five and the plan's own list by running them, not by reading.\n\nViewed: 11 and 17 at both sizes; 01, 05, 10, 16 and 18 at 390. Not viewed: 03, 06 to 09, 13, 19 and 20, and the 1280 pictures of the added-phrase states, whose only change is that phrase.\nNot checked: the command itself (not built), the refusal code (not built), send.py and the workflow (not run), and whether any release has been refused for the chain test as its own named test.\n\nSuggestion: print the marked new checks again as the last lines, so they are found without scrolling."
+   },
+   "n": 21559,
+   "at": "2026-12-24T23:50:15Z"
   }
  ],
  "last_n": 21553
