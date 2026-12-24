@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "result",
-    "body": "B2 Verify by code built on mirror 39bd9ec (B1 live #834): Verify now on /admin/dashboard/support/<id> (after Mark Done; \u22ef at 390; greyed with its reason without a Done-when) and on a linked release's Live (onWork release_live) dispatch support-verify; support-live-read.yml's new ticket job (support_verify.py ticket) reads each Done-when item's pages as the Test Executive at 1280 and 390 and runs its named tests; Go/No-go/Unread per item returns as one verify_ticket move applied through applyActions' code-only 'verify' action; status by the engine (all Go \u2192 Resolved; a No-go \u2192 Resolving with that item a PM task); says it ran while paused. Tests on MariaDB: b2_verify.php 27/27, b2_verify.mjs 18/18 (1280, 390), test_support_verify_ticket.py 8/8, task_contract 31/31, no regressions (pre-existing fails same as live). Branch claude/2263-release-b2 (commit 91b02c4); hand-off handoffs/2263-release-b.md B2. NOT YET SENT: send.py was held by this session's permission check (auto mode); the zip is built (handoffs/verify-now-b2-2263.zip). Pause and support-task.yml untouched.",
-    "role": "builder"
-   },
-   "n": 20658,
-   "at": "2026-12-23T20:05:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
     "body": "B2: the one send.py run allowed stopped at its first check (stale zip: the test had moved to tools/support-step5-tests/; the map needed ReleaseWatch.php:supportLive). Both fixed on claude/2263-release-b2 (commit 2e41b76, https://github.com/degraffics/traversence/tree/claude/2263-release-b2); map_check with the zip gives Go. Needed: one more allowed send.py run in this session, then the PR (not merged) goes to the session manager.",
     "role": "builder"
    },
@@ -4647,7 +4636,18 @@
    },
    "n": 21057,
    "at": "2026-12-24T16:44:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "record": {
+    "kind": "result",
+    "body": "Build done on branch claude/dispatch-ref-2379 at 3f66f4fc3; zip dispatch-ref-2379.zip rebuilt on Sync 16:09 UTC. It carries every Planning condition: CTO 1-8 (move 20966), the ADR manager's defects and the one-retry fetch (20964), CIO 1-4 (20969), and the design gate's six passes (round 6, move 21023). New: support_move.py cannot --push; the map is complete (map_check Go). Tests on MariaDB: dispatch_ref 38/38, ticket_tz.mjs 40/40, next_step 26, task_contract 31, no_dead_ends 22, r5f 40, r5t 59, r5h 9, r5i 16, b1 35, pause_allow 12, lost_calls 4, task_states 37, ticket 27, ticket_true 15, all passing. Next: the CTO's and the Release & QA Lead's Build reviews (each its own agent, running), then send.py.",
+    "role": ""
+   },
+   "n": 21058,
+   "at": "2026-12-24T16:45:16Z"
   }
  ],
- "last_n": 21057
+ "last_n": 21058
 }
