@@ -14,7 +14,7 @@
 //  (h) a status's time allowed measures waiting, never working: a Running task, a sent one, the pause hold the clock (Jason, 2026-12-24);
 //  (i) the loop: the window is the priority a person or intake set, never shrunk by the clock's own raises (which still show it late);
 //  (j) the byte check's path (a later process) reads the tickets again too; (k) a double withdrawal writes no "Refused" line;
-//  (l) a person's Undo of a code withdrawal stands.
+//  (l) a person's Undo of a code withdrawal stands; (m) the Live event asks for the sync and records it before the support re-read.
 //   MYSQL_TEST_DSN=… php tools/support-step5-tests/live_rederive.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -58,7 +58,7 @@ $addTask = function (int $id, string $words, string $action, string $agent, stri
     return (int) $pdo->lastInsertId();
 };
 $relN = 900;
-$release = function (array $files, string $zip = '') use (&$relN) { $relN++; return ['id' => $relN, 'state' => 'live', 'zip_name' => ($zip !== '' ? $zip : 'test-' . $relN) . '.zip', 'live_at' => gmdate('Y-m-d H:i:s'), 'files' => array_fill_keys($files, 'x')]; };
+$release = function (array $files, string $zip = '') use (&$relN) { $relN++; return ['id' => $relN, 'title' => 'test release ' . $relN, 'state' => 'live', 'zip_name' => ($zip !== '' ? $zip : 'test-' . $relN) . '.zip', 'live_at' => gmdate('Y-m-d H:i:s'), 'files' => array_fill_keys($files, 'x')]; };
 $live = function (array $r) use ($pdo) { $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['sw:' . (int) $r['id'], '{"state":"checked"}']); return ReleaseWatch::onLive($pdo, $r); };   // its sync already handled: the call returns at once-per-release, after the support read
 $ENGINE = ['app/lib/SupportQueue.php'];
 
@@ -224,6 +224,20 @@ try {
     $S::derive($pdo, $l); $S::deriveAll($pdo);
     $ok('(l) and stands: the task is back to No-go after the derive the Undo runs and the clock\'s catch-up', (string) $task($lv)['status'] === 'No-go', $task($lv));
     $ok('(l) one withdrawal line only', $lines($l, '%task_withdraw: task #' . $lv . ' %') === 1);
+
+    // ---- (m) the sync is asked for and recorded before the support re-read (R10; CTO Tier 4 move 21310) --------------------------------
+    $mt = $mk('After the sync ask', $DW); $missed($mt); $sent = [];
+    $rm = $release($ENGINE); $order = [];
+    ReleaseWatch::$fake = function (string $m, string $u, ?array $j = null) use (&$order, $pdo, $mt): array {
+        $order[] = 'github ' . $m . ' (support line: ' . (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $mt AND body LIKE 'Release #%'")->fetchColumn() . ')';
+        return [500, 'not in this test'];
+    };
+    ReleaseWatch::onLive($pdo, $rm);
+    $state = ReleaseWatch::get($pdo, (string) $rm['id']);
+    $ok('(m) the release\'s sync state is recorded (asked, refused or a ticket) on the Live event', is_array($state) && isset($state['state']), $state);
+    $ok('(m) and the support ticket is read again after it (its Verify sent)', $verifies($mt) === 1 && $lines($mt, 'Release #' . $rm['id'] . '%') === 1);
+    $ok('(m) no request to GitHub came after the support re-read began', !array_filter($order, fn ($o) => strpos($o, '(support line: 1)') !== false), $order);
+    ReleaseWatch::$fake = fn (string $m, string $u, ?array $j = null): array => [500, 'not in this test'];
 } finally {
     if ($kept !== null) file_put_contents($pf, $kept); else @unlink($pf);
 }

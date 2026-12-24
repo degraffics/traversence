@@ -253,18 +253,37 @@
      private static function stopped(PDO $pdo, string $what, string $next): void
      {
 --- site-base/app/lib/ReleaseWatch.php	2026-12-24 18:38:46.422996200 +0000
-+++ site-new/app/lib/ReleaseWatch.php	2026-12-24 20:04:29.201042147 +0000
-@@ -222,6 +222,9 @@
++++ site-new/app/lib/ReleaseWatch.php	2026-12-24 20:09:42.461848020 +0000
+@@ -222,7 +222,27 @@
          try { require_once __DIR__ . '/FlowGuard.php'; FlowGuard::sweep($pdo, false); } catch (Throwable $x) { error_log('flow guard on live #' . $id . ': ' . $x->getMessage()); }
          // #822: tickets whose apply waits on this release's zip start again now (R38); before the once-per-release return, as a sync state can already exist
          try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onReleaseLive($pdo, (string) ($r['zip_name'] ?? '')); } catch (Throwable $x) { error_log('release live apply #' . $id . ': ' . $x->getMessage()); }
-+        // #2385 (R38): the support tickets this release can unblock are read again now (derive, then their next Verify), not at the clock's catch-up;
-+        // an older SupportQueue already loaded in this request has no onReleaseLive (CTO 21207): the byte check, a later process, reads them again
-+        try { require_once __DIR__ . '/SupportQueue.php'; if (method_exists('SupportQueue', 'onReleaseLive')) SupportQueue::onReleaseLive($pdo, $r, self::ticketsOf($pdo, $r)); } catch (Throwable $x) { try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, 'Release #' . $id . '\'s Live event could not read the support tickets again: ' . mb_substr($x->getMessage(), 0, 160), 'the clock\'s catch-up (support_tick) reads them within 5 minutes'); } catch (Throwable $y) { } }
-         if (self::get($pdo, (string) $id)) return '';   // once per release
+-        if (self::get($pdo, (string) $id)) return '';   // once per release
++        if (self::get($pdo, (string) $id)) { self::supportOnLive($pdo, $r); return ''; }   // once per release (a re-fired Live still re-reads the support tickets: idempotent)
++        $line = self::liveSync($pdo, $r, $id);   // R10 first: the sync is asked for and its state recorded on every path before anything slower runs (CTO Tier 4 move 21310)
++        self::supportOnLive($pdo, $r);
++        return $line;
++    }
++
++    /**
++     * #2385 (R38): the support tickets this release can unblock are read again now (derive, then their next Verify), not at the clock's catch-up;
++     * run after the sync is asked for and recorded (liveSync), so it never delays it. An older SupportQueue already loaded in this request has no
++     * onReleaseLive (CTO 21207): the byte check, a later process, reads them again. Never throws: a failure is said (SupportIntake::noGo).
++     */
++    private static function supportOnLive(PDO $pdo, array $r): void
++    {
++        $id = (int) ($r['id'] ?? 0);
++        try { require_once __DIR__ . '/SupportQueue.php'; if (method_exists('SupportQueue', 'onReleaseLive')) SupportQueue::onReleaseLive($pdo, $r, self::ticketsOf($pdo, $r)); }
++        catch (Throwable $x) { try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, 'Release #' . $id . '\'s Live event could not read the support tickets again: ' . mb_substr($x->getMessage(), 0, 160), 'the clock\'s catch-up (support_tick) reads them within 5 minutes'); } catch (Throwable $y) { } }
++    }
++
++    /** The Live event's sync ask (R10), once per release: its line for the release's record. Moved out of onLive unchanged (#2385, CTO move 21310). */
++    private static function liveSync(PDO $pdo, array $r, int $id): string
++    {
          self::syncScheduler($pdo, $r);   // #2263 (R38): a release that adds or changes a job gets its cron line now, not up to an hour later
          $since = (int) strtotime((string) ($r['live_at'] ?: gmdate('Y-m-d H:i:s', self::now())) . ' UTC');
-@@ -338,8 +341,10 @@
+         $p = self::probe($pdo);
+@@ -338,8 +358,10 @@
              if (!is_file(__DIR__ . '/SupportRun.php')) return;
              require_once __DIR__ . '/Database.php'; $pdo = Database::connection();
              $q = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $q->execute(['wqticket:' . (int) $r['id']]); $w = (int) $q->fetchColumn();
