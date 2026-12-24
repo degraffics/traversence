@@ -334,6 +334,42 @@ class CmdLand(unittest.TestCase):
         self.assertIn(('land', 'b' * 40, 7), self.calls)
 
 
+class DoorOnly(unittest.TestCase):
+    """send.py --door-only: what land runs with main's code (Release & QA r9 must-fix 2)."""
+
+    def test_door_runs_send_py_door_only_with_the_handovers_flags(self):
+        seen = []
+        real = rs.subprocess.run
+        rs.subprocess.run = lambda cmd, **k: seen.append(cmd) or type('P', (), {'returncode': 0, 'stdout': 'In the inbox', 'stderr': ''})()
+        try:
+            h = {'ho': dict(HO, drops='a', team_ticket=5)}
+            self.assertEqual(rs.door(h, 'z.zip', 'm', DOCS), '')
+        finally:
+            rs.subprocess.run = real
+        cmd = seen[0]
+        self.assertTrue(cmd[1].endswith('tools/page-audit/send.py')); self.assertIn('--door-only', cmd)
+        for f in ('--session', B, '--drops', 'a', '--team-ticket', '5', '--mirror', 'm'):
+            self.assertIn(f, cmd)
+
+    def test_door_only_skips_the_named_tests_chain_test_and_service_defs_and_only_in_actions(self):
+        import ast
+        src = open(os.path.join(DOCS, 'tools', 'page-audit', 'send.py')).read()
+        tree = ast.parse(src)
+        guard = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'guard')
+        # the run_tests call sits only under the branch after the door_only one
+        ifs = [n for n in ast.walk(guard) if isinstance(n, ast.If) and 'door_only' in ast.unparse(n.test)]
+        self.assertTrue(ifs, 'guard has a door_only branch')
+        self.assertNotIn('run_tests', ast.unparse(ifs[0].body)); self.assertIn('run_tests', ast.unparse(ifs[0].orelse))
+        self.assertIn("'' if a.door_only else pipeline_check(", src)
+        self.assertIn("(['--no-service-defs'] if a.door_only else [])", src)
+        zc = open(os.path.join(DOCS, 'tools', 'page-audit', 'zipcheck.py')).read()
+        self.assertIn("'' if a.no_service_defs else service_defs_check(", zc)
+        env = {k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}
+        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'send.py'), 'x.zip', '--mirror', 'm', '--note', 'n', '--door-only'],
+                           capture_output=True, text=True, env=env, cwd=DOCS)
+        self.assertNotEqual(p.returncode, 0); self.assertIn("only in release-send.yml's land job", p.stdout + p.stderr)
+
+
 class Workflow(unittest.TestCase):
     def test_the_pr_code_runs_in_a_job_with_no_write_token_and_land_trusts_only_pick(self):
         import yaml

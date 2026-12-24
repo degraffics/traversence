@@ -397,6 +397,10 @@ def main():
     ap.add_argument('--door-only', action='store_true', help='#2383: the data-only door (no named tests, no chain test, no service-defs php): '
                     'release-send.yml\'s land job, with main\'s code, after its send job ran the tests')
     a = ap.parse_args()
+    if a.door_only and os.environ.get('GITHUB_ACTIONS') != 'true':   # #2383: only release-send.yml's land job, after its send job ran the tests
+        refuse('Refused: --door-only skips the named tests and the chain test, so it runs only in release-send.yml\'s land job.')
+    if a.door_only:
+        a.note = 'Door-only in release-send.yml (its named tests ran in the send job): ' + a.note   # the note still ends "built on Sync: …"
     name = os.path.basename(a.zip)
     if not name.endswith('.zip') or not all(c.isalnum() or c in '._-' for c in name):
         refuse('The zip\'s name may hold letters, digits, ".", "_" and "-" only (the site refuses others).')

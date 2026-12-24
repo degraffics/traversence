@@ -68,8 +68,8 @@ Follow-ups ticketed (see the ticket's records): the site keeps gate/verdict/sha 
 ## Known limits (for the Tier 4 session, move 21166)
 
 - **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.
-- **High-risk detection** comes from code for data_reason, drops, migrations and the send.py PIPELINE. 0180's other territories rely on release.json's own `high_risk` (TeamRunner::TIER3_AREAS is on the mirror, not read here). For Tier 4.
-- **send.py's verdict comes from the send job,** where the PR's named tests run, so a malicious test could forge a "sent" marker or the outputs. Limited to same-repo claude/ authors (repo writers). The write token is never in that job.
+- **High-risk detection** (since r9–r10) is read from code: data_reason, drops, migrations, the send.py PIPELINE, the SERVICE_DEFS files, and TeamRunner::TERRITORIES from the mirror (fails closed when unreadable). Only the mission and deadlock territories stay declared in release.json.
+- **The send job's named tests can be forged** by a PR's own test code. Since r9 everything else in send.py's door runs again in land with main's code (`--door-only`, allowed only in GitHub Actions); the staging look re-runs the named tests (Tier 4 accepted this, move 21224).
 - **Background processes in the send job:** a process a PR test leaves running could rewrite the send job's verdict files (`sent`/`refused` and the three outputs) before the artifact upload. Land re-checks the zip's sha, the gates and the claims, but not send.py's door itself (zip check, named tests). Options: run the named tests isolated (another user or a container), or accept it as stated. CTO r4.
 - **Hook gap:** `gh pr merge <n>` from a checkout that isn't the release branch still passes, because the hook reads only the local branch diff (15 s, fails open).
 - **Stopping the workflow** takes `gh workflow disable release-send.yml`. `release_send_only` is the sessions' side only.
