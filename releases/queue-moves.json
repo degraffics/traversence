@@ -3,166 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r15 (PR 2848): <state>-1280.png, <state>-390.png for 21 states",
-    "note": "Round 15: #unknown shows 'Still nothing? Ask our team' inside the notice on the phone too (UI/UX r14, R26); bar 'Step 4 of 4 \u00b7 checking your payment'; Review's domain line 'Brew House's card is held while it registers. / Non-refundable once registered.' (said once; dropped from the renewal paragraph); #regfail 'We took it out of your cart.' and a gap under Find another name; #done's domain row shortened; the guest button 'Place order' like the member's. Money unchanged ($16.26 now + $15.99 held = $32.25)."
-   },
-   "n": 20794,
-   "at": "2026-12-24T14:39:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "done_when": "/qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.",
-   "n": 20795,
-   "at": "2026-12-24T14:39:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Build scope after Jason's rulings 20743, 20755 and 20768 and the session manager's scope check: the live code captures at once (QuickBooksPay capture true, ~933 and ~1233) and AccountDomains refunds a failed purchase automatically (~536-553). The build therefore includes: QuickBooksPay authorize (capture false), capture and void; AccountDomains hold, register, capture or void, with no automatic refund (0178 note 2); renewals held the same way (Renew now and auto-renew on the saved card), a failed one releasing the hold and opening Needs attention; the CFO's checks in moves 20740 (6-10), 20757 and 20769 (an hour sweep for stale holds, books on capture only, guardReal and guardActor, mock mode); Intuit's hold, capture and void tried in the sandbox and recorded in 0098 (R29). test_cart_hold (tools/cart-tests/) covers it in mock mode. If it won't fit one release, the backend goes first.",
-    "role": ""
-   },
-   "n": 20796,
-   "at": "2026-12-24T14:39:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): approved (round 15, design/2372-cart/ at e41f16c, PR #2848, move 20794; replaces my round 14 approval, 20784). The money is unchanged: charged now $16.26 + held $15.99 = $32.25. The guest pays $10.72 with $0.82 tax. Review's domain line says 'Non-refundable once registered' once, before payment (20743). Place order shows no sum, but the order total, what's charged now and what's held sit right above it, so the price shown = the price charged (0098). Ask our team in #unknown is a way forward that takes no new payment (R26, 0154 \u00a76). The build scope (move 20796) and Done-when (move 20795) match my checks. One correction to 20796: in move 20740 point 10, authorize-then-capture was replaced by moves 20757 and 20769 (Jason's 20755 and 20768). The automatic refund of 0169 \u00a71a is removed with no refund path, and 0178 note 2 stands. Build conditions 6-9 of 20740 and all of 20757 and 20769 are checked at the build's own Tier 4 review, test_cart_hold included.",
-    "role": "cfo"
-   },
-   "n": 20797,
-   "at": "2026-12-24T14:40:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r15: pass; grouping and Brew House's wallet hold. Build: no billing email \u2192 owner's email, said on the page."
-   },
-   "n": 20798,
-   "at": "2026-12-24T14:40:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r15: pass; guest button and money once. Build: guest declined/network-error/no-answer states; Sign in carries the cart (QrIssue::claim)."
-   },
-   "n": 20799,
-   "at": "2026-12-24T14:40:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "r15: pass; nothing new exposed. Build: Ask our team ticket with order number and card label only; Access::can() on Brew House's billing (0166 \u00a76a); WHOIS in the domain FAQ (R16). 0066 n/a."
-   },
-   "n": 20800,
-   "at": "2026-12-24T14:40:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-member",
-    "verdict": "pass",
-    "note": "r15: pass (text). Build: warn before a bank hold lapses if registration outlasts it, and draw that state."
-   },
-   "n": 20801,
-   "at": "2026-12-24T14:40:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r15: pass. Build: check the gap under #regfail's Find another name (.75rem, as #partial); #regdone domain row 'Registered to Brew House. $15.99 charged; renews Dec 24, 2027.'"
-   },
-   "n": 20802,
-   "at": "2026-12-24T14:40:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "r15: pass. Build: #regfail 'We took the name out of your cart.'; #done domain row '$15.99 is held and charged once it's registered'; the line under Place order still repeats the renewals (small)."
-   },
-   "n": 20803,
-   "at": "2026-12-24T14:40:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@e41f16c (PR #2848)",
-    "note": "UI/UX reviewer: pass (round 15, e41f16c). All 21 states at 1280, 390 and 360: no overflow, no script errors. My r14 item applied: #unknown's 'Still nothing? Ask our team' sits in the notice at 390 and 360 (30px). The panel's r14 wording reads right. Build note, not blocking: at 1280 #unknown shows that link twice (in the notice, y=277, and in the right column, y=492); keep one (one fact once). One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20804,
-   "at": "2026-12-24T14:40:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r15: pass. Build: #done domain row keeps the name ('brewhouse-shoplow.com is registering\u2026'); #regfail 'We took the name out of your cart.'; 'The rest of your order is placed.' on its own line under #regfail's heading."
-   },
-   "n": 20805,
-   "at": "2026-12-24T14:40:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "r15: pass; rendered at 390. Build: guest bar 'Step 4 of 4 \u00b7 $10.72'; guest declined/network-error/no-answer reuse the member's states with guest wording (card fields, receipts to the email given); Ask our team to the support form filled with the order numbers."
-   },
-   "n": 20806,
-   "at": "2026-12-24T14:40:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Design gate: round 15 (e41f16c, move 20794) has every named role's pass (ui-ux-reviewer, cognitive-load, editorial-director, content-editor, release-qa-lead, advocate-guest, advocate-member, advocate-business-owner, privacy-guards: moves 20798-20806 and the reviewer session's) and the CFO's Tier 4 approval (move 20797; it checks the build against 20740 6-9, 20757 and 20769 incl. test_cart_hold). The PM's system approval follows. Build notes are collected on each pass. Waiting on Jason's answer in the Cart/Shop session: build at once, or show him the screens first.",
-    "role": ""
-   },
-   "n": 20807,
-   "at": "2026-12-24T14:41:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "record": {
     "kind": "incident",
     "body": "R20: conflicting direction on whether Jason sees a design before Build. In the Cart/Shop session, Jason asked for mockups and design review, then a build once he agrees. At 14:34 UTC the session manager told this session that Jason has asked not to be made a gate: 'don't wait for him: per the design gate, he sees it once it's live.' Evidence: the session manager's message to session_01CXLi5heu59kLvKgXXmErQ8, 2026-12-24 14:34:40 UTC. Jason's answer in this session at 14:41 UTC: 'show me screens\u2026 have the conflict noted as an incident. I will address' the session manager's statement. Action: Build is held. Jason has the round-15 screens, and he will rule on the session manager's statement. Until he does, this ticket follows his word in this session.",
@@ -6103,7 +5943,18 @@
    },
    "n": 21324,
    "at": "2026-12-24T20:37:39Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 4abec7b6c7d6fc9159e13c302406dbbe9e592d0c for PR #2882 support-live-rederive-2385.zip (sha256 43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21325,
+   "at": "2026-12-24T20:44:49Z"
   }
  ],
- "last_n": 21324
+ "last_n": 21325
 }
