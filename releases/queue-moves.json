@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Release support-allow-2263.zip sent (PR #2829): pause allow list [2] (SupportRun::pause/pauseSql: events, sweep, watchdog, lost calls, reclaim kept to allowed tickets); Waiting on only on Escalated and Pending; the Open list leaves Resolved out. pause_allow.php 13/13; regressions unchanged. After Live + byte check: support-task.yml enabled.",
-    "role": "Builder"
-   },
-   "n": 20674,
-   "at": "2026-12-24T13:11:46Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "new": {
     "gauge": "area:cart",
@@ -6279,7 +6268,18 @@
    },
    "n": 21219,
    "at": "2026-12-24T19:11:45Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build code review of the #2377 r2 rebase delta (Sync e9109d1): Go. Recomputed diff live e9109d1 sync-app/lib/SupportQueue.php vs w2380 is byte-identical to sq-delta.diff: only private addOnly() (tolerates 1060/1061 by errorInfo[1], rethrows others) and the five ADD COLUMN/ADD KEY execs in ensureTaskColumns routed through it; the MODIFY COLUMN status stays a plain exec; r2's after()/derive()/verify endStopTasks lines, roundAlarm split and STOP_TASK/endStopTasks are kept intact. SupportRun.php vs live differs only by #2380's hunks (onTask follow test, batchFailed id support-batch, watchdog wakeFollowers before the timeout and NOT LIKE 'waiting for Work #%', FOLLOW_WAIT/followed/wakeFollowers, onWork 'closed'). Interaction: r2 neither sets nor reads next_step 'waiting for %'; endStopTasks touches only tasks LIKE 'Verify by code stopped:%' and ends them Done/Withdrawn with next_step '' (a stop task parked as a follower via addTask->onTask is ended, not stuck; wakeFollowers only selects Queued, so it never re-runs one); derive's added endStopTasks precedes and does not change its 'under way' test (Queued waiting-for counts, unchanged); resumeWaiters/derive paths otherwise as before, so no follower is left stuck. Tests: no_dead_ends 38/38; session_door 115/115 (a first concurrent run showed 114/115 with table-race noise, clean on re-run).",
+    "role": "CTO"
+   },
+   "n": 21220,
+   "at": "2026-12-24T19:13:20Z"
   }
  ],
- "last_n": 21219
+ "last_n": 21220
 }
