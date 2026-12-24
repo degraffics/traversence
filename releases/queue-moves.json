@@ -4,30 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
-    "kind": "result",
-    "body": "Round 6 mockups in main (PR #2836, design/2372-cart/): the Design reviewer's move 20689 applied (qty row, 30px names, promo behind a link at 48px/16px, CVC 3 or 4 digits, bar hides while typing, apt/suite link). No overflow at 360/390, measured. Sent to the Design reviewer; needed: its verdict, then Jason's go to build. Express wallets: not in OutsideServices.php, left open.",
-    "role": ""
-   },
-   "n": 20691,
-   "at": "2026-12-24T13:46:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@baa15b4 (PR #2836)",
-    "note": "Design: approved (Design reviewer, round 6, baa15b4). Re-rendered at 1280, at 390 (first screen 390x844 and full page) and at 360: no overflow in any action row or page, every target at least 30px, every field 48px with 16px text (promo included, behind 'Have a promo code?'), CVC '3 or 4 digits', the sticky bar hides while a field has focus (checked on a fresh load of #checkout and #guest), no trailing dot; the optional apartment/suite link is fine. All six items of move 20689 are applied. Still open with their tiers, not decided here: actions as words (move 20684); express wallets (open, not in OutsideServices.php). This is the Design review only, not Jason's OK."
-   },
-   "n": 20692,
-   "at": "2026-12-24T13:47:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
     "kind": "decision",
     "body": "Jason, 2026-12-24 ~13:48 UTC (his direction, recorded as the ruling, R20): step the checkout: 1 Customer, 2 Billing, 3 Shipping, 4 Confirmation/checkout, to keep only what's needed on screen. And his alternative for cart line actions: Edit and Delete as round icons, Save for later and Share as words. This settles move 20684 (0058 \u00a711): icons stay for Edit/Delete; words for Save for later/Share. Round 7 built to it: PR 2837, design/2372-cart/ (steps-390-strip.png). Shipping shows only when the cart has something printed or made, else it's skipped as Not needed. Sent to the Design reviewer.",
     "role": ""
@@ -6696,7 +6672,18 @@
    },
    "n": 21272,
    "at": "2026-12-24T19:46:47Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "send.py passed every check: rules Go, map Go, named tests session_door and no_dead_ends pass on the live mirror with the zip laid over it, e2e chain clean (its 7 failures are the live copy's own), claims taken. Then the zip check blocked it: support-live-rederive-2385.zip (#2385, session_01CXLi5jiNEZApTTG4JmCo5Y) is sent, not yet live, and has app/lib/SupportQueue.php. Nothing was sent. Next: #2385 live and synced, rebase SupportQueue.php onto it, re-check, send. Docs PRs #2878, #2879 and #2880 are merged (main ee074be1b).",
+    "role": "builder"
+   },
+   "n": 21273,
+   "at": "2026-12-24T19:47:22Z"
   }
  ],
- "last_n": 21272
+ "last_n": 21273
 }
