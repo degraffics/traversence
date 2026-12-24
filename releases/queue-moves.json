@@ -3,17 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Mockup round 2 (Jason's rejection 13:2x UTC: 'Who's paying' wording, no x close / edit cart in checkout): fixed. Design review round 1 by an independent reviewer: changes (one-page checkout ending Place order, renewals disclosed, qty minus, unit count, standard wording, contrast, guest state) all applied in design/2372-cart/cart-mockup.html (working copy on branch claude/2372-cart-mockups-r2, not yet in main). Round 2 review pending. Process gap: the standing Design reviewer session (session_01CXLi5iFFo2GAJHGaCpbpQK) has been archived since 2026-12-03 and nothing replaced it; the first mockup reached Jason unreviewed.",
-    "role": ""
-   },
-   "n": 20680,
-   "at": "2026-12-24T13:31:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "design": {
     "kind": "review",
     "role": "public-ui-ux",
@@ -6392,7 +6381,18 @@
    },
    "n": 21234,
    "at": "2026-12-24T19:29:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r10 (CTO): Go. Commit b5bc6f8. All 5 named suites pass (27+19+7 unittest, 71 pytest). M1 closed: parse_territories (release_send.py:107) strips comments, reads libs/paths per territory; both real TeamRunner.php copies (team-wave-4/build, team-pm-8) parse all five territories; missing constant/territory -> None -> high_risk fails closed (:187). M2 closed: site routes map to website/, trvgo/, app/admin/, app/api/ (:159); a superset of the site's own ReleaseKind::territory. M3 closed: pick reads the mirror's TeamRunner.php (sparse, persist-credentials false, read token; queue.py commits by commit-tree so the subdir is never added) and waits for Tier 4 (:392); land's gate refusal is keyed on head and recorded once (:549). Should-fix closed: queue.py:141 refuses pm-run ids in a session. --door-only: tested (DoorOnly), refused without GITHUB_ACTIONS=true (send.py:400), note prefixed, still ends 'built on Sync: ...'. No must-fix. Should-fix, own tickets: S1 an admin module route (/admin/config/dbupdates, /admin/config/testaccounts, /admin/backoffice/orders) maps to app/admin/config/dbupdates..., which doesn't exist; the code is tv_admin_mod_dbupdates/testaccounts in app/admin/sections.php, so an edit there escapes the territory (as it does on the site's ReleaseKind). The test at gates_test.py:105 proves a made-up path. Suggest a change to TeamRunner::TERRITORIES/ReleaseKind: name the section functions or sections.php. S2 both env checks can be spoofed by a prefix: 'GITHUB_ACTIONS=true python3 tools/page-audit/send.py ... --door-only' and 'CLAUDE_CODE_REMOTE_SESSION_ID= python3 tools/page-audit/queue.py ... --as \"x (pm-run 1234567)\"' both pass align.pre (exit 0, checked). Add a hook refusal of --door-only and of those env prefixes in session commands. Nit: high_risk has two docstrings (:171-172).",
+    "role": "cto"
+   },
+   "n": 21235,
+   "at": "2026-12-24T19:31:43Z"
   }
  ],
- "last_n": 21230
+ "last_n": 21235
 }
