@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T18:16:57.536Z",
+ "at": "2026-12-24T18:21:10.324Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10620,7 +10620,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 24, 14:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 3, accounted for 1 (received 3, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It stays down: open since Dec 24, 14:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12549,12 +12549,12 @@
    "was": "task",
    "why": "Jason, 2026-12-24: 'why does it keep coming up as a problem?' Each runner builds its own setup and was fixed one at a time (support-live-read B2/B4); support-task.yml has none of it, so task #191 on ticket TRV-20261218-00002 could not run page.php, page.mjs or gate.php (support move 249), and it duplicated Verify by code.",
    "source": "support move 249; .github/workflows/support-task.yml, support-live-read.yml, live-read.yml; tools/page-audit/donewhen.py run_tests; CLAUDE.md R0",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #2377: One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read\nWhy: Jason, 2026-12-24: 'why does it keep coming up as a problem?' Each runner builds its own setup and was fixed one at a time (support-live-read B2/B4); support-task.yml has none of it, so task #191 on ticket TRV-20261218-00002 could not run page.php, page.mjs or gate.php (support move 249), and it duplicated Verify by code. (source: support move 249; .github/workflows/support-task.yml, support-live-read.yml, live-read.yml; tools/page-audit/donewhen.py run_tests; CLAUDE.md R0)\nGoal: Verify by code reads every ticket's checks (decisions/0184 §3 Verifying)\nDone when: 1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)",
    "session": "PM task call (2377-261224180545)",
    "returned": "",
@@ -12567,6 +12567,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
    "status": "In progress",
@@ -12785,6 +12787,78 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2384,
+   "at_utc": "2026-12-24T18:20:25Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2380: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Deleting or reshaping major data: the ADR manager checks it (the site found 0184 (The su",
+   "what": "Split from task #2380: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Deleting or reshaping major data: the ADR manager checks it (the site found 0184 (The su",
+   "was": "task",
+   "why": "Trimmed from task #2380 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Deleting or reshaping major data: the ADR manager checks it (the site found 0184 (The support queue: a ticket i; development is one kind of task), decisions/0184-the-sup",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2380)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2384 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2385,
+   "at_utc": "2026-12-24T18:20:42Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "A release going Live re-derives the support tickets waiting on it at once, so their next step (Verify) starts on the event, not at the clock's next deriveAll",
+   "what": "A release going Live re-derives the support tickets waiting on it at once, so their next step (Verify) starts on the event, not at the clock's next deriveAll",
+   "was": "task",
+   "why": "2026-12-24: after #843 and #844 went live (17:52, 18:04 UTC), ticket TRV-20261218-00002's Verify did not start; it starts only at its next load, a task event, or the clock's deriveAll (R38: events, not timers).",
+   "source": "#2377 builder's report 18:18 UTC; app/lib/SupportRun.php nextSteps, AuditClock::deriveAll; ReleaseWatch Live event; CLAUDE.md R38",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "1. A release's Live event re-derives every open support ticket whose blocker or next step names that release or its Work ticket, at once.\n2. Ticket 2's Verify dispatch follows a test release's Live within one ping.\n3. Tests.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -13337,10 +13411,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18799,
+   "agent": 18800,
    "escalation": 145,
-   "substitution": 874,
-   "person": 3844,
+   "substitution": 875,
+   "person": 3845,
    "governance": 131
   },
   "agent_share": 0.949,
@@ -13451,17 +13525,17 @@
    },
    {
     "day": "2026-12-24",
-    "agent": 198,
+    "agent": 199,
     "escalation": 0,
-    "substitution": 395,
-    "person": 40,
+    "substitution": 396,
+    "person": 41,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 115,
+    "agent": 116,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13559,8 +13633,8 @@
     "role": "Project Manager",
     "agent": 14537,
     "escalation": 121,
-    "substitution": 603,
-    "person": 1300,
+    "substitution": 604,
+    "person": 1301,
     "governance": 63
    },
    {
@@ -14735,7 +14809,7 @@
    {
     "day": "2026-12-24",
     "role": "ADR check",
-    "agent": 82,
+    "agent": 83,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14782,8 +14856,8 @@
     "role": "Project Manager",
     "agent": 43,
     "escalation": 0,
-    "substitution": 362,
-    "person": 22,
+    "substitution": 363,
+    "person": 23,
     "governance": 0
    },
    {
@@ -14824,6 +14898,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2377,
+    "at_utc": "2026-12-24T18:18:18Z",
+    "who": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2377,
     "at_utc": "2026-12-24T18:16:17Z",
@@ -14991,19 +15072,12 @@
     "who": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2383,
-    "at_utc": "2026-12-24T18:00:10Z",
-    "who": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 192,
+  "planning": 194,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
