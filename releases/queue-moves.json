@@ -1,57 +1,6 @@
 {
  "moves": [
   {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Released the SupportRun.php claim (check-in a15c92d) on the session manager's order: #2379 (dispatch-ref-2379.zip) goes first. Nothing of #2380 is zipped; after #2379 is Live and byte-checked, SupportRun.php is claimed again and the build is redone on that live copy, then re-tested and re-reviewed.",
-    "role": "builder"
-   },
-   "n": 21087,
-   "at": "2026-12-24T17:05:31Z"
-  },
-  {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "new": {
-    "gauge": "dev:live-read",
-    "what": "Live read: the Playwright install can eat the job's 15-minute limit (run 51625869870 cancelled after 14m20s of install)",
-    "why": "Run 51625869870 (2026-12-24, #2380) and 51456176808 (2026-12-23) were cancelled by live-read.yml's timeout-minutes 15: tools/page-audit/pw-install.sh took 14m20s, leaving 40 s for the reads. Under #2377's shared setup (Chromium cached); suggested: a step timeout on the install and timeouts on install-deps and the Chromium download, so a slow runner fails with its reason.",
-    "source": "#2380 move 21079; session manager's order 2026-12-24 17:03 UTC",
-    "goal": "Machinery: every live read finishes its page reads (the stage gates' evidence)",
-    "goal_words": "Machinery: every live read finishes its page reads (the stage gates' evidence)"
-   },
-   "n": 21088,
-   "at": "2026-12-24T17:05:39Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Planning, round 1: Changes. Prior Ruling Check: the workflow removals carry out or keep their rulings (ECR image #2035 r3c, DB only on the after look #2067 r2h, DB+pytest for verify/apply #1136 r6, persist-credentials false #2067 r2h now on every mirror checkout, Chromium-fail is Unread #2263 B4, fail-fast download #428 kept as a 14-min step timeout). Skipping the playbook's verify task carries out 0184 section 5 (Verify is a fixed code procedure; the playbook step is owner kind code) and R0. But it breaks 0184 section 5's reply rule and its no-dead-ends note. (1) BLOCKER handoffs/2377-release/SupportQueue.diff (load, the skip at live SupportQueue.php:1166): every vN reply step depends on its vN verify step (support-queue-playbooks.json: issue.v2, request.v2, correction.v2, account.v2, billing.v2, decision.v2 and alert.v2 depend on .v1). Once .v1 is skipped it is never loaded, so the dep loop (live :1175) holds the reply forever. verify_pass then throws 'A reply must be delivered first' (live :1058), and the ticket stays in Verifying with no task to unblock it. tools/support-step5-tests/no_session_verify.php:37 seeds a delivered reply, which hides this. Fix: in the dep loop, count a verify dep as met when byCode is set. Add a no_session_verify case with no seeded reply: the reply task loads in Verifying, and verify_pass succeeds once the reply is delivered. (2) .github/actions/site-test-setup/action.yml:76 'cp -al' hard-links site/ to the mirror checkout. An in-place write to either one changes the other, so the live mirror stops being the live copy (R10; send.py:43 mirror_in_place, #1136 r12). Use 'cp -a' (about 41 MB). (3) tools/page-audit/workflow_setup.py:22: the regex needs a trailing slash, so it misses rules-registry.yml:20 'pytest tools/rules-tests' (Done-when 2 says any workflow). Make it tools/[\\w-]+-tests\\b and add a repo-only exemption (# site-tests: repo-only (why)) for tests that read only this repo. Line 67 treats 'mirror: ${{ false }}' (or any expression) as mirror on; require a literal or flag it. Add tests for both. (4) tools/page-audit/support_verify.py:398: the substring match has no word boundaries and no minimum length, so a short unread check (e.g. 'go', 'the status follows') can become bytest from another check's proof. Match on word boundaries and require at least 3 words. (5) .github/workflows/support-task.yml:26: the setup step has no timeout-minutes, inside a job whose default is 20 minutes (:16). Add 'timeout-minutes: 14' as beforeafter.yml has (#428, R38). (6) Minor: tools/page-audit/donewhen.py:431 test_env should also set SITE_APP and SITE_ROOT to the layover root. Today the action's values (the live tree, without the zip) leak into send.py's and beforeafter's named tests. Ran here: workflow_setup.py exit 0 (19 workflows); test_workflow_setup.py 7 passed; test_support_verify_ticket.py 19 passed. The smoke job (D1/D4) has not run: the PR is not open.",
-    "role": "CTO"
-   },
-   "n": 21089,
-   "at": "2026-12-24T17:05:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "checkout.py: a function-level claim must not let a builder edit other functions in the same file another ticket holds; overlapping edits are refused, not noted",
-    "why": "2026-12-24: #2380's builder got function claims on SupportRun.php while #2379 held onTask/watchdog, and edited those too; checkout.py only printed a 'Note: build against the live version', and the zip check (whole file) then blocked #2379's send until #2380 released (move 21087).",
-    "source": "tools/page-audit/checkout.py; #2380 moves 21087; #2379 send block 2026-12-24 ~17:00 UTC; CLAUDE.md R10",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "session manager (machinery, Jason's rule move 20950)",
-    "done_when": "1. checkout.py refuses a claim (whole-file or function) whose zip would change a function another open ticket holds, naming the holder.\n2. The zip check and checkout.py judge the same unit (function or file), so a claim checkout.py accepts never blocks another ticket's zip.\n3. Tests for both."
-   },
-   "n": 21090,
-   "at": "2026-12-24T17:06:00Z"
-  },
-  {
    "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4701,7 +4650,18 @@
    },
    "n": 21492,
    "at": "2026-12-24T23:05:08Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "answer",
+    "body": "ADR answers on three points of the time allowed (ruling 21482; words.md at 97360e76f). Each open part has a Suggest a change for the CTO, Tier IV; none is decided here, and the wording is only my proposal.\n1. DUE TICKET WHOSE DATE HAS PASSED. Partly set.\nAlready set: how it reads. 0184 \u00a72: 'A ticket past its time allowed is shown late and handled within its tier; time alone never changes a tier'; move 21482 says the same of a Next; faq.md: Due is worked 'overdue first'. Read literally, 21482 makes the due time the passed date, so the Next is late from the start.\nOpen: whether that is meant. 21482's reason is that counting from the refusal 'gives each Next its full window', and a passed date gives none. No source gives another window. 0183's note of 2026-12-12 says a near due date raises a ticket to Urgent, but the clock's own raises never shorten a window (0184 \u00a72 note, 21247; 21482), so Urgent's 2 hours can't be borrowed from there.\nSUGGEST A CHANGE to 0184 \u00a72's note (move 21482): 'When the ticket's due date has already passed at the refusal's record, the Next is due 1 day after the record, as when no due date is set, and the record says the due date has passed. The ticket itself still shows late.' (It reuses the ruling's own fallback, so it adds no new number.)\n2. A SECOND OWNER WHO ACTS AFTER THE FIRST. Split.\nin-flight/unread (builder, then Project Manager): already set by 21482's letter. A Next the Project Manager owns is 'counted from the refusal's record', with no exception for coming second.\nremovals (Tier 4 executive, then builder): open. The builder's figure is set (21474: the Build limit), its start is not. 21482 covers only the Project Manager and the session manager.\nIn both forms, counting from the record lets the first owner use up the second's time. That sits badly with 21482's 'full window' and with 0184 \u00a72's note that the time allowed 'measures waiting, never working'. The playbooks also start each step after the one before it (their trigger field, 'after'). These point one way but settle nothing.\nSUGGEST A CHANGE to 0184 \u00a72's note (move 21482), for every owner of a refused release's steps: 'Where a second owner can act only after the first, the second's time counts from the ticket record that says the first step is done. The refusal's record then gives the second owner's window and what it counts from, not a due time.'\n3. ALL FOUR WINDOWS WHEN THE PRIORITY CAN'T BE READ. Set under 0184 \u00a75, open under 21482.\nAlready set: it meets 0184 \u00a75's owner and time, because the figures are real and sourced (21474 point 2). The four figures are 21482's own Resolving row.\nOpen: 21482 also says 'The record states the due time', and this form states none. It also uses Resolving's row when the status has no window (Pending, Resolved, Closed), where 21482 says the ticket's current status. So it needs the CTO's word.\nSUGGEST A CHANGE to 0184 \u00a72's note (move 21482): 'When code can't read the window priority, the due date or the status, or the status has no time allowed, the record gives Resolving's four windows, counted from the record, in place of a due time.'\nWHAT THE CTO SHOULD KNOW FOR 3. This may be the usual form, not the exception. build-requests.json, the file the ticket named, has no due date, support status or window priority, and I found no other file in site-audit/results/ on main that has them. Its 'priority' is unreliable: at 22:55 UTC #2397 still showed 4 (before move 21480 set it to urgent), and the cause is ticketed in move 21478. A wrong 4 reads like a true Routine, so the code would state a wrong due time instead of using this form. words.md doesn't say which source the code reads; the plan should name it before the Build gate.",
+    "role": "ADR manager"
+   },
+   "n": 21493,
+   "at": "2026-12-24T23:06:13Z"
   }
  ],
- "last_n": 21492
+ "last_n": 21493
 }
