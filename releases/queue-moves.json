@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM delivery run 50305732080 group 000 (#2252): already (#2252 already) \u00b7 already done: #2252 the staged build has no badge change to fix, and live's badges (`sync-app/ui/app-shell.php:149`, `:254`, `sync-app/ui/header.php:313`) use #92400E on #E4DCC5 at 5.18:1, computed by me; `admin-hub.php:57` (white on #D97706) is out of scope.; cost $0.25",
-    "role": "Project Manager"
-   },
-   "n": 20295,
-   "at": "2026-12-18T13:36:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50305732080)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50305732080 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50305732080",
     "role": ""
    },
@@ -4475,7 +4464,18 @@
    },
    "n": 20694,
    "at": "2026-12-24T13:51:52Z"
+  },
+  {
+   "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Ticket 2's stall found at the cause (live read run 51596704797): (1) Verify's Unread branch made no task and no owner (move 240); (2) a Done-when set_field queued no Verify (move 243); (3) the watchdog's call st-181 went to support-task.yml 33 s before it was enabled (GitHub 204, no run). Built next-step-2263.zip: nextVerify (a Done-when change past Building queues its Verify; sent on the event that ends the wait), unreadTasks/afterRead (one task per Unread item to the reader, its Go finishes the round), the stop rule throughout, runnerOff/AuditClock::workflowState (no dispatch to a workflow that would start no run), nextSteps catch-up for allowed tickets. Tests: next_step.php 26/26 new, b2_verify 31/31 updated, 17 support suites unchanged and passing. Handoff handoffs/2263-next-step.md. send.py was refused by this session's permission check; the release waits for it.",
+    "role": "Build & QA Sessions"
+   },
+   "n": 20695,
+   "at": "2026-12-24T13:54:45Z"
   }
  ],
- "last_n": 20694
+ "last_n": 20695
 }
