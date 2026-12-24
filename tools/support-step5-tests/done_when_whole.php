@@ -133,6 +133,11 @@ $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n",
 $R::verifyWhy($pdo, $tk($id3));
 $ok('held: a different over-limit Done-when is said again (once)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id3 AND body LIKE 'Question to the Project Manager: Verify is held: this Done-when has 24 items%'")->fetchColumn() === 1);
 $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
+// CTO Build must-fix: a hand-run result of 20 Go on a held 23-item Done-when never resolves it: items 21 to 23 are Unread
+$g20 = []; for ($i = 1; $i <= 20; $i++) $g20[] = ['n' => $i, 'item' => 'check ' . $i, 'verdict' => 'Go', 'evidence' => 'read'];
+$R::applyActions($pdo, $id3, [['type' => 'verify', 'call' => 'sv-hand-2387-1', 'run' => 'https://github.com/' . $R::VERIFY_REPO . '/actions/runs/77', 'by' => 'session_x', 'items' => $g20]], 'support-live-read (workflow run 77)', 'code');
+$u3 = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id3 AND body LIKE 'Verify item % of 23 (call sv-hand-2387-1): Unread: item % (not in the result)%'")->fetchColumn();
+$ok('hand-run on a held Done-when: 20 Go of 23 lines: items 21-23 Unread "of 23", not Resolved', $u3 === 3 && (string) $tk($id3)['status'] !== 'Resolved', [$u3, $tk($id3)['status']]);
 $h = tv_support_ticket_page($pdo, $tk($id3));
 $ok('page: "Done-when now" lists all 23 lines (no 20-item cap on the page)', preg_match('/<b>Done-when now<\/b> <span class="ts">\(23 items, from the ticket\)<\/span>/', $h) === 1 && substr_count($h, ' <b>· not read by Verify</b></li>') === 3 && strpos($h, '<li class="st-dwov">check 21 <b>· not read by Verify</b></li>') !== false);
 $idR = $mk('Resolved'); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 22)))) . " WHERE id = $idR");
