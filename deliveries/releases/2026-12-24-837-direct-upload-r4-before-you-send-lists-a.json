@@ -6,37 +6,42 @@
     "zip": "direct-upload-r4-2261.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-24 13:02:00",
     "staged_at": "2026-12-24 13:02:02",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-24 13:02:06",
+    "live_at": "2026-12-24 13:02:06",
     "files": {
         "app/admin/direct-upload-console.php": {
             "sha": "f72b7d4df391acc3d78839fe007e9192359dea46d21290a2d60ba504fda8c70d",
             "size": 20677,
-            "live_was": "62248f7dc6d2a3d56a255e571f1ff90f545a3133d9d96b578f4fb43319147440"
+            "live_was": "62248f7dc6d2a3d56a255e571f1ff90f545a3133d9d96b578f4fb43319147440",
+            "existed": true,
+            "old_sha": "62248f7dc6d2a3d56a255e571f1ff90f545a3133d9d96b578f4fb43319147440"
         },
         "app/ui/faq/180-work-queue/0070-direct-upload-before-you-send.md": {
             "sha": "cde114a72df5a9ceac87ed1426a11ee0c1be0df7ea6bfc87a54ca52213fa8f36",
             "size": 1035,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/DirectUpload.php": {
             "sha": "dc70572c44fdffa3b0caf55fb9a4f6cf82d774439752d8568001c9fa48600e30",
             "size": 30977,
-            "live_was": "21a12e29960815ebffd42cc311461410f2483c0cfe6713bacc46665954b93b33"
+            "live_was": "21a12e29960815ebffd42cc311461410f2483c0cfe6713bacc46665954b93b33",
+            "existed": true,
+            "old_sha": "21a12e29960815ebffd42cc311461410f2483c0cfe6713bacc46665954b93b33"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-24T13:02:04+00:00",
+        "where": "live",
+        "at": "2026-12-24T13:02:11+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -52,21 +57,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "3 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -91,6 +81,21 @@
             "at": "2026-12-24T13:02:04+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-24T13:02:06+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-24T13:02:06+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-24T13:02:09+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
