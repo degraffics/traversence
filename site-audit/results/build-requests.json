@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T15:35:10.143Z",
+ "at": "2026-12-24T15:37:32.901Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12744,6 +12744,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2379,
+   "at_utc": "2026-12-24T15:36:47Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone",
+   "what": "Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone",
+   "was": "task",
+   "why": "Jason, 2026-12-24 ('yes do both, follow the process'): ticket TRV-20261218-00002 sat Escalated with 'Answer the escalation — CEO — Queued' (added 13:15 UTC) and 'Scope, Done-when, integration map — Project Manager — Queued' (12/23) that no runner picks up; the CEO task's question (task #165 stopped) was already answered by task #181 (support move 247). The page showed 1:15 PM for 13:15 UTC, so tim",
+   "source": "Jason's screenshot 2026-12-24; support moves 233-249; app/lib/SupportRun.php (runner routing, onCannot, stop rule); CLAUDE.md R0, R27, R38",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "1. A task whose role has no runner is routed at once to that role's session (TaskCall) or raised as 'no runner for <role>' on the ticket with its owner; none stays Queued with no runner past its first dispatch.\n2. A task whose open question is already answered on the thread closes itself as Done, citing the answer.\n3. The support ticket page shows every time in the viewer's own zone, labelled (R27, data-tv-time), checked at 1280 and 390.\n4. Tests for each; ticket 2 shows no stale Queued task.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2379 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -13284,7 +13323,7 @@
   "totals": {
    "agent": 18665,
    "escalation": 145,
-   "substitution": 688,
+   "substitution": 689,
    "person": 3813,
    "governance": 131
   },
@@ -13398,7 +13437,7 @@
     "day": "2026-12-24",
     "agent": 64,
     "escalation": 0,
-    "substitution": 209,
+    "substitution": 210,
     "person": 9,
     "governance": 0
    }
@@ -13504,7 +13543,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 439,
+    "substitution": 440,
     "person": 1279,
     "governance": 63
    },
@@ -14700,7 +14739,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 198,
+    "substitution": 199,
     "person": 1,
     "governance": 0
    },
@@ -14724,6 +14763,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:36:45Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T15:33:18Z",
@@ -14891,19 +14937,12 @@
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:19:20Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 192,
+  "planning": 193,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
