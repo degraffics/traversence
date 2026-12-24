@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50305732080, plan 000)",
    "id": 912,
-   "withdraw": "its work goes on the Work ticket it opened, \"Fix the two failing text/background pairs on /admin/config/thresholds: #a62b2b on #3e2b1f (1.91:1) and #8a7355 on #fffbf2 (4.36:1), using the palette's passing tokens (css-theme-brand.md)\" (#2067 r2g; replaced by it)",
-   "n": 20289,
-   "at": "2026-12-18T13:34:54Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50305732080, plan 000)",
-   "id": 912,
    "record": {
     "kind": "decision",
     "body": "PM plan (#2035): planned \u2014 opened its Work ticket with goal, Done when and scope (app/admin/sections.php, /admin/config/thresholds); contrast pairs per css-theme-brand.md; builder locates the two pairs",
@@ -4461,7 +4454,20 @@
    },
    "n": 20688,
    "at": "2026-12-24T13:44:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "design-reviewer",
+    "verdict": "changes",
+    "ref": "design/2372-cart/cart-mockup.html@d3ea08c (PR #2835)",
+    "note": "Design: changes (Design reviewer, round 5, d3ea08c; rendered at 1280 and at 390 both first-screen 390x844 and full page, #cart #checkout #guest). Jason's 390 notes are met: one full-width thumb-reach button with the total inside, no subtotal beside it; email first; 48px/16px fields with autocomplete and inputmode; State+ZIP one row; Place order never greyed, jumps to the first missing field (Baymard); card fields open; order summary collapsible at top (Shopify mobile). Remaining:\n1. 390 cart, Storage pack: the action row overflows its box (qty + Delete + Save for later + Share = 379px into a 375px content box; scrollWidth > clientWidth); on a 360px phone Share clips. Wrap the qty stepper onto its own row as in r4, or put Share in \u22ef (R17: no sideways scroll at 390; 0058 \u00a711).\n2. Item names at 390 are 22px tall, a regression from r4's 30px (R23 30px targets).\n3. Promo code field at 390 is 35px tall with 13.76px text: iOS zooms under 16px and it breaks r5's own 48px/16px field rule. Match the other fields; and per Baymard put it behind a \"Have a promo code?\" link so an empty field doesn't send buyers off hunting for codes.\n4. Security code placeholder \"3 digits\" is untrue for Amex (4): use \"CVC\" or \"3 or 4 digits\" (words kept true, playbook).\n5. Checkout at 390: the sticky Place order bar sits over the form; with the keyboard open it covers the field being typed. Hide the bar while a field has focus and show it again on blur (common mobile checkout practice; R7 \"the UI tells the truth\" and never hides the input).\n6. Personal Plus at 390: \"Renews Jan 24 \u00b7 Cancel anytime \u00b7\" ends on a dangling \"\u00b7\" with the link wrapped below. Drop the trailing separator or keep the link on its own line without it.\nOpen, not a change (Suggest, not decided here): express wallets (Apple Pay / Google Pay) above Contact are current Shopify/Amazon mobile practice; whether QuickBooks Payments offers them is open, check OutsideServices.php and 0178 before any ticket. Address line 2 (\"Add apt, suite\") as a collapsed link is Baymard practice for billing addresses; optional.\nItem 5 of move 20683 (actions as words, now 40px pills) stays open with its tier (move 20684). The reviewer's checklist adds mobile checkout practice and a first-screen 390x844 shot from this round (noted for handoffs/design-reviewer.md)."
+   },
+   "n": 20689,
+   "at": "2026-12-24T13:44:55Z"
   }
  ],
- "last_n": 20688
+ "last_n": 20689
 }
