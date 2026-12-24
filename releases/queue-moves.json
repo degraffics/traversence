@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Planning gate (PM, session manager): Go. ADR manager re-check Go (21004) with its build conditions (the watchdog branch before the timeout at SupportRun.php:447; no_dead_ends.php tests it); CTO re-review Go (21005) with conditions (a) one shared follow test, (b) the :447 timeout query excludes 'waiting for Work #%', (c) onWork('closed') also from GaugeTasks::pmEvent; Tier IV ruling (21006) on point 2 with its conditions (each exit tested, only code writes the marker, the ADR manager records the change in 0184 \u00a75). All conditions are Build scope and the Build gate's CTO and Release & QA reviews check each by name. Also in scope: why live read 51625869870 ended cancelled. No page change named: if one appears, the design gate runs.",
-    "role": ""
-   },
-   "n": 21067,
-   "at": "2026-12-24T16:50:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
    "id": 2380,
    "record": {
@@ -4629,7 +4618,19 @@
    },
    "n": 21466,
    "at": "2026-12-24T22:55:36Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "CHANGES. The voice is right for staff: plain, reason first, owner named, code last. Eight wording changes; none needs a page change.\n1. One word per idea (all states, words.md). A claim is now \"claimed\", \"checked out\", \"held\" and \"given up\"; the page itself says \"claimed files\". Use claim / claimed by / release its claim. claimed: \"another session has this part checked out\" -> \"another session has claimed this part\"; \"Checked out by:\" -> \"Claimed by:\"; \"the other session gives the part up\" -> \"the other session releases its claim on the part\". in-flight keeps \"Held by\" (a sent release holds a file without a claim), but \"gives the file up\" -> \"releases the file\"; state 02 \"has given it up since\" -> \"has released it since\", \"Given up:\" -> \"Released:\".\n2. The same consequence is said three ways: \"The zip and its gate records stand\", \"needs new Build records (and Tier 4 where required)\", \"an unchanged zip keeps its records\". Use one pair everywhere: \"The zip is unchanged, so its Build and Tier 4 records still count.\" / \"The new zip needs new Build records, and a new Tier 4 record where one is required.\" \"Stand\" is an idiom and \"gate records\" is never explained.\n3. The handover file has three names: \"the handover json\", \"releases/handover/{stem}.json\", \"the handover note\" (stale-base). Use the path every time, and \"note\" in quotes for its field.\n4. \"push any commit\" (in-flight, claimed, stale-mirror, ticket, delivery-log, unclassified) -> \"bring PR #{pr}'s branch up to date with main and push\". That is what the builder did in the real case (move 21405), and it needs no empty commit. Take the \"may be an empty one\" note out of words.md.\n5. \"within the step's own time allowed\" (every Next) sends the reader to look for a number the record doesn't give. Take it out of the sentence and put it on its own line under Next: \"Time allowed: {time}\", the actual figure from the source the playbooks use (0184 \u00a72). If the code can't know the figure, the PM and ADR manager settle the words (move 21433 F2); it is said once, not in each Next.\n6. States 04 and 05, the opening. Now: \"Not sent, 3 reasons: ...; and more below. Next: each reason below names who does what ... One push can carry them all.\" It names nobody, against words.md's own rule that the first two lines say who acts, and \"When all are done\" repeats the push. Want: \"Not sent, 3 reasons. The first: another release that isn't live yet has the same file.\" / \"Next: the Project Manager (reason 1), then the builder (reasons 2 and 3).\"\n7. Rule numbers (states 04, 10, 13's kind; the run log). \"Rule: R13 A new outside call...\" reads as CLAUDE.md's R13, which is Folders. Want \"Site check R13: A new outside call goes through staging's gate\" (colon after the number) for new-failure, in the record and the log.\n8. Words that don't fit their state. State 10: \"correct each line listed\" when no line is shown -> \"correct each place listed\". States 11 and 12: \"correct what it blocks\" / \"If it blocks nothing\" -> \"correct each BLOCK it prints\" / \"If it prints no BLOCK\" (the command blocks the release; the builder doesn't correct what is blocked). State 07: \"Lines: 3\" -> \"Live lines it would take out: 3\". drop: \"That way the zip stays the same, and it needs a Tier 4 record\" and the short \"It then needs a Tier 4 record\" -> \"The zip is unchanged, but the removal needs a Tier 4 record.\"\nAgreed: the key on the last line; package_gate.problems not named; \"reason not classified\" stays (the Done when's words, move 21408).\nSuggestions: one phrase for a missing field (\"couldn't be checked\" and \"couldn't be read back\" both appear); \"Its session: session_...\" -> \"Session: ...\"; the log's \"Next steps:\" -> \"Next:\"; mark the \"Builder claimed files\" line as an example in every state's mockup note."
+   },
+   "n": 21467,
+   "at": "2026-12-24T22:55:42Z"
   }
  ],
- "last_n": 21466
+ "last_n": 21467
 }
