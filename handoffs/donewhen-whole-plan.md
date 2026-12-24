@@ -84,3 +84,49 @@ A support ticket reads its Work ticket's Done-when only through `doneWhenOf` →
   0 failed, test_support_move_session all pass, pytest tools/pm-task 92 passed. (The base failures are the same lines before and
   after: environment, not this change.)
 - map_check (map + draft zip vs mirror e9109d1): Go. rules_check: Go (32 gaps, no refusal).
+
+## Round 2 (ADR manager move 21232 Changes, CTO move 21234 Changes): what changed
+
+- **K (new in the map, CTO must-fix 1): `SupportRun::applyVerify`** never compared a result's items with what its call sent, so 5 of 9 Go
+  read "every Done-when item Go (5 of 5)" and resolved. Now the count comes from the call's "Verify sent by code (call …): N Done-when
+  items" line (hand-run: the ticket's current `verifyItems`); items the result lacks are added as **Unread** "not in this result: the read
+  returned 5 of the 9 items it was sent", so the ticket never resolves on part.
+- **L (new in the map, ADR must-fix 1): the silent waits.** `SupportQueue::verifyOnEntry` (SupportQueue.php:1214) returns '' on any
+  `verifyWhy` reason, and `onWork` release_live (SupportRun.php:764) skips quietly. Both call `verifyWhy`, so the fix is in `verifyWhy`
+  (no change to the other tickets' claimed functions): an over-read Done-when calls the new private `SupportRun::heldOver`, which, once
+  for each such Done-when (evidence `{"done_when_held":"<md5>"}`), writes "Question to the Project Manager: Verify by code is held,
+  because … Shorten or split the Done-when with a cited set_field …" and opens one system ticket through `SupportIntake::receive`
+  (rules_check FAILURE-IS-A-TICKET: Go). The page, a second look and the Verifying tick add nothing more.
+- **CTO should-fix 3:** the over-read check now comes after `verifyOpen`, so #2385's `verifyRunning` ("A verify is under way") still
+  matches while a call is out.
+- **CTO should-fix 4:** the Undo line ("Done-when back to …") uses `doneWhenPreview` too. **5:** the Undo byte check keeps 512 bytes for
+  `undo()`'s own `undone`/`undone_at` (65,535 − 512).
+- **CTO must-fix 2 (H ahead of D):** support_move.py's session door refuses a Done-when over 2,000 characters (naming it, "set it with a
+  cited set_field") until D (takeDoneWhen) is live; set_field actions keep the 8,000 check. The repo PR (H, I, J) merges only after the
+  site release is live, so no move reaches the old 2,000 cut with more.
+- **ADR suggestions taken:** `test_limits_match_the_site_constants` (support_move's limits = SupportRun's constants, read from the
+  mirror; `TV_MIRROR=<copy>` before it is live). FAQ: 0060 (Verify reads every item; the limits; held, with the question) and 0050
+  (the limits beside Done-when ✎), both after #2385 returns its claim on 0060 (0050 is unclaimed).
+- **Suggest a change to decisions/0184 §3 (Verifying, line 168):** "A Done-when is at most 20 items of at most 1,000 characters, 8,000 in
+  all; over it a set_field is refused, never cut, and a Done-when from elsewhere over it holds Verify with one question to the Project
+  Manager." For the Tier IV executive's (CTO's) ruling, recorded on this ticket before Design.
+- **D (takeDoneWhen) is its own release** after #2380 is live (ADR change 2): this release does not wait for it.
+- Not taken, named: the "Verify item k of N" line keeps 600 characters of the item and a No-go task 300 (both are lines about the item,
+  the item itself is whole on the ticket and in the read); `support_tickets.request` worst case (4-byte text) is #2380's intake.
+
+## Done-when for this release (supersedes the list above): each item a defined check with its expected value
+
+1. `php tools/support-step5-tests/done_when_whole.php <copy>/app <copy>/website` on the release's copy: **31 checks, 0 failed**
+   (scenario: 9 items, 3,000–4,000 characters, set through set_field from the page and from code, stored byte-equal, verifyItems 9 whole,
+   verifyNow sends 9 and says "9 Done-when items", the packet whole at a 6,000-byte packetJson, the set and Undo lines say "9 items in
+   all", Undo brings it back whole; 5 of 9 results → 4 Unread "of 9", not Resolved; 8,005 characters / 21 items / a 1,001-character
+   item refused naming 8,000 / 20 / 1,000; a 23-item Done-when from elsewhere greys Verify, sends nothing, asks the PM once, opens one
+   system ticket; the page's box maxlength 8000 with its limits line). On the live mirror before the release it fails (2,000, 5 items).
+2. `python3 tools/support-step5-tests/test_donewhen_whole.py`: **10 passed, 0 failed** (with `TV_MIRROR` = the release's copy).
+3. Regression, the live copy vs the release's copy, the same PASS/FAIL lines: b1_actions 35/0, b2_verify 30/1, verify_by_code_paths
+   17/0, next_step 26/0, ticket 26/1, page 36/0, session_door 96/2, no_dead_ends 7/7 (pause file) / 25/6 (none), r5t 6/2, lost_calls
+   1/3; test_support_verify_ticket 19 passed, test_support_move_result 0 failed, test_support_move_session all pass, pytest
+   tools/pm-task 92 passed.
+4. Live (stage Verify, after the PM's reset, live-read:support, test Executive): TRV-20261218-00002's page at 1280 and 390 shows
+   `#dw-text` with `maxlength="8000"` and "Done-when now (9 items, from the ticket)"; no sideways scroll at 390.
+5. Live (stage Verify): the next "Verify sent by code" line on TRV-20261218-00002 says "9 Done-when items".

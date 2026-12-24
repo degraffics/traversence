@@ -1,6 +1,6 @@
 --- base/app/lib/SupportRun.php	2026-12-24 19:21:36.389212126 +0000
-+++ new/app/lib/SupportRun.php	2026-12-24 19:22:06.589514050 +0000
-@@ -798,15 +798,48 @@
++++ new/app/lib/SupportRun.php	2026-12-24 19:31:26.432541034 +0000
+@@ -798,15 +798,64 @@
      public const VERIFY_WAIT_MIN = 60;
      public const VERIFY_VERDICTS = ['Go', 'No-go', 'Unread'];
  
@@ -43,6 +43,22 @@
 +        return '';
 +    }
 +
++    /** #21221 (ADR manager, Planning): a Done-when over Verify's read that came from elsewhere (its Work ticket's, the request's words) holds
++     * Verify, so whichever path meets it (the page, the Verifying tick, a release's Live) says so: one thread line asking the Project Manager to
++     * shorten or split it (a cited set_field), and one alarm, once for each such Done-when (R26: never a silent wait). Never throws. */
++    private static function heldOver(PDO $pdo, array $t, string $dw, string $problem): void
++    {
++        try {
++            $id = (int) ($t['id'] ?? 0); if ($id <= 0) return;
++            $key = '{"done_when_held":"' . md5(trim($dw)) . '"}';
++            $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $q->execute([$id, $key]);
++            if ((int) $q->fetchColumn() > 0) return;
++            SupportQueue::line($pdo, $id, 'action', 'the system', mb_substr('Question to the Project Manager: Verify by code is held, because ' . $problem . '. Shorten or split the Done-when with a cited set_field (Details, Done-when ✎), and Verify reads it whole?', 0, 1000), '', '', '', null, '', $key);
++            require_once __DIR__ . '/SupportIntake.php';
++            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-donewhen-held-' . $id . '-' . substr(md5(trim($dw)), 0, 8), 'A support ticket\'s Done-when is over what Verify reads', 'Support ticket ' . (string) ($t['ticket_no'] ?? ('#' . $id)) . ': ' . $problem . '. Next: the Project Manager shortens or splits it with a cited set_field (Details, Done-when ✎), now; Verify then reads it whole.'), $pdo);
++        } catch (Throwable $x) { try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, 'A held Done-when could not be said on support ticket #' . (int) ($t['id'] ?? 0) . ': ' . mb_substr($x->getMessage(), 0, 200), 'shorten or split its Done-when with a cited set_field; the next look says it again'); } catch (Throwable $y) {} }
++    }
++
 +    /** #21221: a thread line's preview of a Done-when: whole up to $max, else its start and what the whole holds (never a silent cut). */
 +    public static function doneWhenPreview(string $dw, int $max = 600): string
 +    {
@@ -52,15 +68,28 @@
      }
  
      /** The pages an item means that only the site can name: each support ticket number it writes (TRV-YYYYMMDD-NNNNN) is that ticket's page. */
-@@ -837,6 +870,7 @@
-         if ((string) ($t['status'] ?? '') === 'Closed') return 'A Closed ticket is not verified: it is reopened first';
-         [$dw] = self::doneWhenOf($pdo, $t);
+@@ -839,6 +888,7 @@
          if (!self::verifyItems($dw)) return 'It has no Done-when to verify: set it first (Details, Done-when ✎)';
-+        if (($dp = self::doneWhenProblem($dw)) !== '') return 'Verify would read only part of it: ' . $dp . ' (Details, Done-when ✎)';   // #21221: never a partial read
          $o = self::verifyOpen($pdo, (int) $t['id']);
          if ($o !== null) return 'A verify is under way (call ' . $o['call'] . '): its Go or No-go per item comes to the thread';
++        if (($dp = self::doneWhenProblem($dw)) !== '') { self::heldOver($pdo, $t, $dw, $dp); return 'Verify would read only part of it: ' . $dp . ' (Details, Done-when ✎)'; }   // #21221: never a partial read, never a silent wait
          return '';
-@@ -1353,10 +1387,13 @@
+     }
+ 
+@@ -906,6 +956,12 @@
+             if ($hand === '') throw new RuntimeException('no verify ' . $call . ' was sent for this ticket, and it is not a hand-run one (a support-live-read run of ' . self::VERIFY_REPO . ' naming its run and who dispatched it)');
+             SupportQueue::line($pdo, $id, 'action', $who, mb_substr('Verify sent by hand (call ' . $call . '): ' . $hand . '; read by code like Verify now (support-live-read), so its results are recorded below and the status follows.', 0, 1000), '', '', $tz);
+         }
++        // #21221 (CTO, Planning): every item sent is counted. A result with fewer items than its call sent (or, hand-run, than the ticket's
++        // Done-when holds) has the missing ones as Unread, so a part of the Done-when never resolves the ticket.
++        $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND body LIKE ? ORDER BY id DESC LIMIT 1"); $q->execute([$id, 'Verify sent by code (call ' . $call . '): %']);
++        [$dwNow] = self::doneWhenOf($pdo, (array) SupportQueue::ticket($pdo, $id)); $want = self::verifyItems((string) $dwNow);
++        $sentN = preg_match('/^Verify sent by code \(call [\w-]+\): (\d+) Done-when item/', (string) $q->fetchColumn(), $sm) ? (int) $sm[1] : count($want);
++        for ($k = count($items); $k < $sentN; $k++) $items[] = ['verdict' => 'Unread', 'item' => (string) ($want[$k] ?? ('item ' . ($k + 1))), 'evidence' => 'not in this result: the read returned ' . count(array_filter((array) ($a['items'] ?? []), 'is_array')) . ' of the ' . $sentN . ' items it was sent (never resolved on part of the Done-when)'];
+         $run = mb_substr(self::one((string) ($a['run'] ?? '')), 0, 200); $N = count($items); $go = []; $nogo = []; $unread = [];
+         foreach ($items as $k => $i) {
+             $v = (string) $i['verdict']; $w = mb_substr(self::one((string) $i['item']), 0, 600); $ev = mb_substr(trim((string) $i['evidence']), 0, 1400);
+@@ -1353,10 +1409,13 @@
                          // B1: a Done-when carries its cite (the ruling or approval it carries out); a person's tier change rests on its reason when it names no cite
                          if ($cite === '' && !($f === 'tier' && $source === 'page' && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
                          if ($f === 'done_when') {
@@ -69,13 +98,22 @@
 +                            if (($dp = self::doneWhenProblem($v)) !== '') throw new RuntimeException($dp);   // #21221: refused with its limit, never cut
                              $old = $tk['done_when'] ?? null; if ($old !== null && trim((string) $old) === $v) throw new RuntimeException('the Done-when is already that');
 +                            $u = ['type' => 'set_field', 'field' => 'done_when', 'old' => $old, 'new' => $v];
-+                            if (strlen((string) json_encode($u, JSON_UNESCAPED_UNICODE)) > 65535) throw new RuntimeException('the old and new Done-when together are over the 65,535 bytes its Undo keeps: shorten it (nothing was cut)');
++                            if (strlen((string) json_encode($u, JSON_UNESCAPED_UNICODE)) > 65535 - 512) throw new RuntimeException('the old and new Done-when together are over the 65,535 bytes its Undo keeps: shorten it (nothing was cut)');
                              $pdo->prepare('UPDATE support_tickets SET done_when = ? WHERE id = ?')->execute([$v, $ticketId]);
 -                            $w = 'set done_when: ' . mb_substr($v, 0, 600) . ' (was: ' . (trim((string) $old) !== '' ? mb_substr((string) $old, 0, 600) : 'none set on the ticket') . ')'; $u = ['type' => 'set_field', 'field' => 'done_when', 'old' => $old, 'new' => $v];
 +                            $w = 'set done_when: ' . self::doneWhenPreview($v, 500) . ' (was: ' . (trim((string) $old) !== '' ? self::doneWhenPreview((string) $old, 500) : 'none set on the ticket') . ')';
                          } else {
                              $v = (int) $v; if (!isset(SupportQueue::TIERS[$v])) throw new RuntimeException('a tier is 1 to 5');
                              $old = (int) $tk['tier']; if ($old === $v) throw new RuntimeException('the tier is already ' . SupportQueue::TIERS[$v]);
+@@ -1450,7 +1509,7 @@
+         if ($u['type'] === 'set_field' && ($u['field'] ?? '') === 'done_when') {
+             if (trim((string) ($tk['done_when'] ?? '')) !== trim((string) ($u['new'] ?? ''))) throw new RuntimeException('the Done-when has changed since: undo the later change first');
+             $pdo->prepare('UPDATE support_tickets SET done_when = ? WHERE id = ?')->execute([$u['old'], $ticketId]);
+-            $w = 'Done-when back to ' . (trim((string) $u['old']) !== '' ? mb_substr((string) $u['old'], 0, 600) : 'none set on the ticket');
++            $w = 'Done-when back to ' . (trim((string) $u['old']) !== '' ? self::doneWhenPreview((string) $u['old']) : 'none set on the ticket');   // #21221: a preview says it is one
+         } elseif ($u['type'] === 'set_field' && ($u['field'] ?? '') === 'tier') {
+             if ((int) $tk['tier'] !== (int) $u['new']) throw new RuntimeException('the tier has changed since: undo the later change first');
+             $pdo->prepare('UPDATE support_tickets SET tier = ? WHERE id = ?')->execute([(int) $u['old'], $ticketId]);
 --- base/app/admin/support-ticket-console.php	2026-12-24 19:21:36.399023440 +0000
 +++ new/app/admin/support-ticket-console.php	2026-12-24 19:22:18.433520614 +0000
 @@ -140,7 +140,8 @@

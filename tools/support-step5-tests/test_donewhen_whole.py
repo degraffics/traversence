@@ -32,10 +32,24 @@ def test_the_scenario_is_over_the_old_cut():
     assert sm.done_when_problem(DW9) == ''
 
 
-def test_session_door_keeps_it_whole():
+def test_session_door_keeps_it_whole_up_to_its_limit_and_refuses_past_it():
     d = {'moves': []}
-    sm.add_new(d, 'Subject', 'Request', 'Issue', 'dashboard/support', 'builder', 'session_x', done_when=DW9)
-    assert d['moves'][-1]['done_when'] == DW9
+    dw = DW9[:1990].strip()
+    sm.add_new(d, 'Subject', 'Request', 'Issue', 'dashboard/support', 'builder', 'session_x', done_when=dw)
+    assert d['moves'][-1]['done_when'] == dw
+    why = refused(lambda: sm.add_new({'moves': []}, 'S', 'R', 'Issue', 'dashboard/support', 'builder', 'session_x', done_when=DW9))
+    assert 'up to 2,000 characters' in why and 'set it with a cited set_field' in why, why
+
+
+def test_limits_match_the_site_constants():
+    mirror = os.environ.get('TV_MIRROR', '/home/user/traverse-3way-sync')
+    f = os.path.join(mirror, 'sync-app', 'lib', 'SupportRun.php')
+    if not os.path.isfile(f) or 'DONE_WHEN_MAX' not in open(f, encoding='utf-8').read():
+        return   # before the release is live the mirror has no constants; then the check is the draft's own (TV_MIRROR=<copy>)
+    import re
+    src = open(f, encoding='utf-8').read()
+    got = {k: int(re.search(r'const %s = (\d+);' % k, src).group(1)) for k in ('DONE_WHEN_MAX', 'VERIFY_ITEMS_MAX', 'VERIFY_ITEM_MAX')}
+    assert got == {'DONE_WHEN_MAX': sm.DONE_WHEN_MAX, 'VERIFY_ITEMS_MAX': sm.VERIFY_ITEMS_MAX, 'VERIFY_ITEM_MAX': sm.VERIFY_ITEM_MAX}, got
 
 
 def test_session_door_refuses_over_a_limit_and_names_it():

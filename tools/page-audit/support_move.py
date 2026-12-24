@@ -62,6 +62,9 @@ def add(path, task, ticket, evidence, session):
 # #21221: the site's Done-when limits (SupportRun::DONE_WHEN_MAX, VERIFY_ITEMS_MAX, VERIFY_ITEM_MAX): over them a move is refused here, with
 # the limit named, as the site refuses it; nothing is cut.
 DONE_WHEN_MAX, VERIFY_ITEMS_MAX, VERIFY_ITEM_MAX = 8000, 20, 1000
+# The session door's Done-when goes through SupportIntake::takeDoneWhen, which keeps 2,000 until #21221's intake change (D, after #2380) is
+# live: until then the door refuses past 2,000 rather than let the site cut it (CTO, Planning, move 21234).
+SESSION_DONE_WHEN_MAX = 2000
 
 
 def done_when_problem(dw):
@@ -253,6 +256,9 @@ def add_new(d, subject, request, category, area, role, session, tier=None, prior
         m['work'] = int(work)
     if done_when_problem(done_when):   # #21221: refused with its limit, never cut
         raise SystemExit('refused: ' + done_when_problem(done_when))
+    if len(str(done_when or '').strip()) > SESSION_DONE_WHEN_MAX:
+        raise SystemExit('refused: the session door keeps a Done-when of up to {:,} characters (this one is {:,}) until the site\'s intake keeps it whole: '
+                         'open the ticket without it and set it with a cited set_field (nothing was cut)'.format(SESSION_DONE_WHEN_MAX, len(str(done_when).strip())))
     for k, v, mx in (('done_when', done_when, DONE_WHEN_MAX), ('asked_by', asked_by, 2000), ('why', why, 2000)):
         if str(v or '').strip():
             m[k] = str(v).strip()[:mx]
