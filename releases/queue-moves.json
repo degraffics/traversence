@@ -4,19 +4,6 @@
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2290,
    "record": {
-    "kind": "incident",
-    "body": "R20: only Tier V briefs and his requested notices reach Jason. Who: release #810's filter-then-cap with no freshness rule. Evidence: Jason's phone at ~21:04 UTC received the stale PM triage brief, the '#605 live' notice and a 7-message Gmail thread alongside Test 2. Action: release 3 (move below).",
-    "role": "Senior CEO",
-    "etype": "review-unverified-cause",
-    "eby": "Builder #2290 release 2 / senior CEO go"
-   },
-   "n": 20569,
-   "at": "2026-12-18T21:36:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2290,
-   "record": {
     "kind": "decision",
     "body": "Tier IV, release 3 (builder hjbb, next): a message is sent only if it was created after the device last worked or within 24h; older ones are marked expired and never resent. The old-pipeline items (PM triage, Live notices) are expired now, backed up first with an Undo. Only Tier V Decision Briefs and his requested notices reach him (R20); operational 'Live:' notices don't. The email path is checked for the same resend. Done when a test shows only a fresh message arrives. Evidence: push_subs last_ok_at and the Sent list.",
     "role": "Senior CEO"
@@ -4646,7 +4633,18 @@
    "terms_why": "PM Planning Go with conditions, move 20967: R27 as written (stored zone, else the viewer's); the CTO's defined checks (move 20966)",
    "n": 20968,
    "at": "2026-12-24T16:23:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "record": {
+    "kind": "decision",
+    "body": "CIO Tier 4 review (Privacy and identity), as its own agent: changes. (1) The fetch step masks a token taken from CHECK_ACCOUNTS (::add-mask::), uses curl --fail, and never prints the body or the decoded JSON; on failure it prints only the HTTP status and code. (2) support-packet.json is kept out of commits (.gitignore, or deleted in an always() step). (3) Data minimisation: readNamed refuses app/storage/ and website/uploads/. (4) GitHub's purpose in OutsideServices.php:72 adds 'support-task runs (ticket packets)'. Found: the packet carries no sent_by, sender_uid or email (SupportRun::packet); its intake sources are internal only; the token and call binding are enough; no spend (R36); the Privacy page needs no change. All four are taken into Build.",
+    "role": "CIO"
+   },
+   "n": 20969,
+   "at": "2026-12-24T16:24:47Z"
   }
  ],
- "last_n": 20968
+ "last_n": 20969
 }
