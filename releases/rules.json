@@ -183,7 +183,7 @@
    "traversence.com",
    "trvgo.us"
   ],
-  "release_send_only": false,
+  "release_send_only": true,
   "_release_send_only": "#2383 (moves 21159, 21165): when true, a session never runs send.py and never merges a PR that adds releases/inbox/ or releases/handover/; it hands the zip over on a claude/ PR (releases/handover/<stem>.zip and .json) and .github/workflows/release-send.yml sends and merges it by code once every gate on its ticket is Go. Flipped to true only after the first release through the workflow is Live (the way back: false).",
   "start_text_handover": "releases are handed over on a claude/ PR as releases/handover/<stem>.zip and <stem>.json (ticket, note, session); release-send.yml runs send.py and merges it by code once every gate on its ticket is Go (queue.py record <id> decision --gate planning|adr|build|tier4 --verdict go|nogo [--sha <zip sha256>]); a ticket is moved or recorded with queue.py or support_move.py; main changes only through a claude/ branch and its PR (R2); the live site is read with live-read.yml. A session's send.py, its merge of a release PR, a raw push to main, a write to main through the GitHub API, a mutating request to the live site, or ending a turn that changed something with no record on the ticket (queue.py record) is refused by the hook.",
   "start_text": "releases go through send.py (zip check, claim, delivery log); a ticket is moved or recorded with queue.py or support_move.py; main changes only through a claude/ branch and its PR (R2); the live site is read with live-read.yml. A raw push to main, a write to main through the GitHub API, a mutating request to the live site, or ending a turn that changed something with no record on the ticket (queue.py record) is refused by the hook."

@@ -20,8 +20,9 @@ SENT = re.compile(r'Sent and merged by code \(release-send\): PR #(\d+) ([\w.-]+
 NOPERSON = re.compile(r'no person: 0 permission_response events in (session_\w+)')
 
 
-def verdict(moves, merged_by):
-    """Pure: (ok, missing). moves: the ticket's moves in order; merged_by: {pr number: login}."""
+def verdict(moves, merged_by, live_log=''):
+    """Pure: (ok, missing). moves: the ticket's moves in order; merged_by: {pr number: login}; live_log: main's commit subjects (the
+    site's sync writes "Delivery <stem>: live (release #N, byte-checked)" as a commit, not a ticket move: #2380's proof run, f73fb9f)."""
     bodies = [(int(m.get('n') or 0), str((m.get('record') or {}).get('body', ''))) for m in moves]
     sent = [(n, SENT.search(b)) for n, b in bodies if SENT.search(b)]
     if not sent:
@@ -32,6 +33,8 @@ def verdict(moves, merged_by):
     if merged_by.get(pr) != 'github-actions[bot]':
         missing.append('PR #%d was merged by %s, not the workflow' % (pr, merged_by.get(pr) or 'nobody yet'))
     live = [n for n, b in bodies if n > n0 and stem in b and re.search(r'\bLive\b', b) and 'byte-checked' in b]
+    if not live and re.search(r'^Delivery %s: live \(release #\d+, byte-checked\)' % re.escape(stem), live_log or '', re.M):
+        live = ['commit']
     if not live:
         missing.append('no "Live … byte-checked" record for %s.zip after move %d' % (stem, n0))
     if not any(NOPERSON.search(b) for n, b in bodies if n > n0):
@@ -52,7 +55,8 @@ def main(argv=None):
         if s:
             ok, pr = gh.api('pulls/%s' % s.group(1))
             merged[int(s.group(1))] = ((pr or {}).get('merged_by') or {}).get('login', '') if ok else ''
-    ok, missing = verdict(moves, merged)
+    log = release_send.git('log', '--format=%s', '-n', '2000', 'origin/main', check=False)
+    ok, missing = verdict(moves, merged, log)
     print('Done-when 4 holds: no person approved a step.' if ok else 'Not yet: ' + '; '.join(missing))
     return 0 if ok else 1
 

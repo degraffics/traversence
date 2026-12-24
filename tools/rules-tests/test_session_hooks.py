@@ -63,8 +63,7 @@ class PreToolUse(unittest.TestCase):
             self.assertEqual(pre(cmd)[0], 0, cmd)
 
     def test_the_gated_tools_and_words_that_only_mention_a_push_pass(self):
-        for cmd in ('python3 tools/page-audit/queue.py record 2276 result --note "git push origin main is refused"', 'python3 tools/page-audit/send.py x.zip --mirror m',
-                    'python3 tools/page-audit/support_move.py list', "python3 - <<'E'\nimport subprocess\nsubprocess.run(['git','push','origin','main'])\nE", 'git commit -m "push to main"', 'echo git push origin main'):
+        for cmd in ('python3 tools/page-audit/queue.py record 2276 result --note "git push origin main is refused"', 'python3 tools/page-audit/support_move.py list', "python3 - <<'E'\nimport subprocess\nsubprocess.run(['git','push','origin','main'])\nE", 'git commit -m "push to main"', 'echo git push origin main'):
             self.assertEqual(pre(cmd)[0], 0, cmd)
 
     def test_github_api_writes_to_main_are_refused_and_the_pr_flow_passes(self):
