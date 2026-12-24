@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
-    "kind": "decision",
-    "body": "Jason ~21:35: 'let's shift to the session using the support queue, block them going to the old queue. Import yes. and since the agents are active make sure they are focused only on the support queue as well.' Tier IV, replaces move 20565's order: r5k is built now by a fresh builder in parallel with r5h, with claims split by function. r5k: (a) a git intake through which sessions open TRV tickets; (b) import of today's Work tickets and every open Work ticket not yet a TRV ticket, history kept; (c) align.py pre and queue.py refuse new/expedite/take on Work tickets once (a) is live, and a record on an imported ticket is redirected to its TRV ticket. Done when a session's request shows on /admin/dashboard/support within one ping and a new Work ticket is refused with its Next. r5m follows: every agent routine (team_tick, queue_drain_tick, team_audit_tick, GaugeTasks, QueueDispatch) works support_tickets only; one with no support job yet is paused with its reason and listed on #2263.",
-    "role": "Senior CEO"
-   },
-   "n": 20567,
-   "at": "2026-12-18T21:35:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2263,
-   "record": {
     "kind": "incident",
     "body": "0184: \u00a73 Design gate (same gap as move 20563). Who: Support ticket DETAILS panel's Design, Build and Verify. Evidence: Jason's screenshot of TRV-20261218-00010. SENT BY shows a raw session id, not the role name. The AREA select's text is cut. The value column runs into the right edge, clipping the selects. Action: fixed in r5h2 with the row/fold fix, checked at 390 and 1280; support-live-read adds 'no clipped control or truncated value in DETAILS'.",
     "role": "Senior CEO",
@@ -4651,7 +4640,18 @@
    },
    "n": 20966,
    "at": "2026-12-24T16:22:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2379,
+   "record": {
+    "kind": "decision",
+    "body": "Planning gate (PM, session manager): Go, on condition. The ADR manager's Go (move 20964) and the CTO's No-go on the draft (move 20966) are taken: all 8 CTO fixes and both ADR defects plus the fetch-retry suggestion are in scope for Build, and the Build gate's CTO and Release & QA reviews check each one by name. R27 item: already set by R27 (show a time in the zone where it happened, labelled, when stored; else the viewer's zone): the builder's proposal is R27 as written and is adopted; Done-when 3 reads 'in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled'. Tier 4 (privacy and identity): its Tier 4 executive's review is recorded before Build (0184 \u00a73 Design row). Next: Design for the ticket page's times (designer's mockup at 1280 and 390, named specialists, PM system approval), then Build.",
+    "role": ""
+   },
+   "n": 20967,
+   "at": "2026-12-24T16:22:57Z"
   }
  ],
- "last_n": 20966
+ "last_n": 20967
 }
