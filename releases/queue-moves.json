@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "result",
-    "body": "Review No-gos fixed locally (not sent). CTO 21091: wakeFollowers reads every follower and caps only the woken (an idle follower behind more active ones than the limit is woken; no_dead_ends tests it, and fails on the old query). Release & QA 21093: (1) the point-4 check's || removed; (2) the 21005 (b) check runs the watchdog twice and asserts tries 0, no No-go, no timeout line (fails with the exclusion removed); (3) paused follower test; (4) no control_ticket_sessions test; integration map handoffs/2380-map.json, map_check Go against a trial zip. session_door 115/115, no_dead_ends 38/38. Commit on claude/support-follow-2380. Next: #2379 live, re-claim SupportRun.php, rebase, re-test, re-review.",
-    "role": "builder"
-   },
-   "n": 21099,
-   "at": "2026-12-24T17:09:37Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
@@ -4715,7 +4704,15 @@
    },
    "n": 21505,
    "at": "2026-12-24T23:09:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2398,
+   "stage": "confirmation",
+   "note": "PM: merged at the reviewed head (PR #2890, a704a2fdb). Verifying: the verifier is the Release & QA Engineering Lead, run as an agent separate from the builder. Pass when the first real handover sent after a later sync that changed none of its files is not refused as a stale base (read in releases/queue-moves.json). Not to resolve before that.",
+   "n": 21506,
+   "at": "2026-12-24T23:09:39Z"
   }
  ],
- "last_n": 21505
+ "last_n": 21506
 }
