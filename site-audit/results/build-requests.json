@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T16:28:37.518Z",
+ "at": "2026-12-24T16:30:28.920Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12733,24 +12733,19 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2379 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Round 1: a time in another zone than the viewer's looks the same as the others, and on a phone there's no hover. Build: a small marker on such a time, and a tap shows 'Your time: …' (TvAsk.say), within R27 as written. (as its own agent)"
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2379 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Round 2 (78e8e0b): the page's time words are true and in the house voice. The FAQ sentence is false: a line stored with a zone shows in that zone, not yours. Build: its own FAQ entry, reworded. Asked for ' UTC' on the no-script text. (as its own agent)"
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for the simplicity veto and the brand's voice; record it: queue.py design 2379 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2379 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Round 1 (45f3d0d): two time forms on one page (fixed in round 2); Due now shows a clock time from due_at's 23:59:59 UTC, a different day in Berlin. Build: Due shown as a date only. 'GMT+1' and 'Your time:' are right. (as its own agent)"
     },
     {
      "role": "advocate-business-owner",
@@ -12758,14 +12753,14 @@
      "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for the page as a business owner sees it; record it: queue.py design 2379 review --role advocate-business-owner --verdict pass|changes"
     },
     {
-     "role": "release-qa-lead",
-     "name": "Release & QA Engineering Lead",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2379 review --role release-qa-lead --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Release & QA Engineering Lead's changes: Round 1: no sideways scroll, but the checks are thin. Build: ticket_tz.mjs opens the 390 task detail and the thread's Show all, asserts one-line time cells, checks Due's text, matches the zone label exactly, waits for folds before shots, drops the duplicate 1280 open shots. (as its own agent)"
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)) for the admin page as staff see it; record it: queue.py design 2379 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Round 2: in another zone the thread mixes zones, and 'Your time' is a hover title a phone never shows. Build: show the viewer's time on screen beside a time in another zone, at 1280 and 390. Due at 23:59 UTC read as the next day. (as its own agent)"
     }
    ],
    "offered_utc": "",
@@ -13352,8 +13347,8 @@
   "totals": {
    "agent": 18671,
    "escalation": 145,
-   "substitution": 748,
-   "person": 3814,
+   "substitution": 755,
+   "person": 3816,
    "governance": 131
   },
   "agent_share": 0.954,
@@ -13466,8 +13461,8 @@
     "day": "2026-12-24",
     "agent": 70,
     "escalation": 0,
-    "substitution": 269,
-    "person": 10,
+    "substitution": 276,
+    "person": 12,
     "governance": 0
    }
   ],
@@ -13541,7 +13536,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 32,
-    "person": 1407,
+    "person": 1409,
     "governance": 22
    },
    {
@@ -13572,7 +13567,7 @@
     "role": "Project Manager",
     "agent": 14528,
     "escalation": 121,
-    "substitution": 496,
+    "substitution": 503,
     "person": 1280,
     "governance": 63
    },
@@ -14778,7 +14773,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 1,
-    "person": 0,
+    "person": 2,
     "governance": 0
    },
    {
@@ -14795,7 +14790,7 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 255,
+    "substitution": 262,
     "person": 2,
     "governance": 0
    },
@@ -14828,6 +14823,55 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:30:17Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:30:16Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:28:54Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:28:54Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:28:54Z",
+    "who": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2380,
+    "at_utc": "2026-12-24T16:28:52Z",
+    "who": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2379,
+    "at_utc": "2026-12-24T16:28:51Z",
+    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2379,
     "at_utc": "2026-12-24T16:28:15Z",
@@ -14952,55 +14996,6 @@
     "at_utc": "2026-12-24T16:01:10Z",
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-24T15:59:59Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:41Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:40Z",
-    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:40Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:39Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:39Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:54:39Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
     "role": "Project Manager"
    }
   ]
