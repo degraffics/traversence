@@ -115,15 +115,16 @@ $ok('(d) timed out twice: one question, nothing sent, no task', $task($tb)['stat
 // ---- (e) the clock never changes tier ------------------------------------------------------------------------------------------------------
 $back = function (int $id, int $min) use ($pdo) { $at = gmdate('Y-m-d H:i:s', time() - $min * 60); $pdo->exec("UPDATE support_tickets SET status_at = '$at' WHERE id = $id"); $pdo->exec("UPDATE support_thread SET at = '$at' WHERE ticket_id = $id"); $pdo->exec("UPDATE support_tasks SET at = '$at', done_at = IF(done_at IS NULL, NULL, '$at') WHERE ticket_id = $id"); };
 $to = function (int $id, string $st) use ($S, $pdo) { $S::apply($pdo, $id, 'picked_up', ['owner' => 'Walker', 'reason' => 'step'], 'Walker'); };
-$e = $mk('Urgent, late', 2, 2); $to($e, 'Diagnosing'); $back($e, 61);
+$idle = function (int $id) use ($pdo) { $pdo->exec("UPDATE support_tasks SET status = 'No-go', call_id = '', next_step = 'Question to Project Manager: test (it waits for its answer)' WHERE ticket_id = $id AND status IN ('Queued', 'Running')"); };   // #2385: waiting on a person, no call under way (a sent call is work: SupportQueue::working)
+$e = $mk('Urgent, late', 2, 2); $to($e, 'Diagnosing'); $back($e, 61); $idle($e);
 $S::tick($pdo); $k = $S::ticket($pdo, $e);
 $ok('(e) past its time allowed: Escalated, priority Urgent → Critical, the tier stays II', (string) $k['status'] === 'Escalated' && (int) $k['priority'] === 1 && (int) $k['tier'] === 2, $k);
 $ok('(e) the thread says the tier stays', $lines($e, 'Time allowed passed: %(now Critical; the tier stays II)%') === 1);
-for ($i = 0; $i < 4; $i++) { $back($e, 2000); $S::tick($pdo); }
+for ($i = 0; $i < 4; $i++) { $back($e, 2000); $idle($e); $S::tick($pdo); }
 $k = $S::ticket($pdo, $e);
 $ok('(e) time passing again and again never changes the tier (it stops at Critical)', (int) $k['tier'] === 2 && (int) $k['priority'] === 1, $k);
 $ok('(e) the clock never wrote a tier change', $lines($e, '%now tier%') === 0);
-$f = $mk('Routine at Tier V', 4, 5); $to($f, 'Diagnosing'); $back($f, 1500);
+$f = $mk('Routine at Tier V', 4, 5); $to($f, 'Diagnosing'); $back($f, 1500); $idle($f);
 $S::tick($pdo); $k = $S::ticket($pdo, $f);
 $ok('(e) a Tier V ticket: the clock raises its priority, the tier stays V', (int) $k['tier'] === 5 && (int) $k['priority'] === 3, $k);
 $g = $mk('A person escalates', 3, 2); $to($g, 'Diagnosing');

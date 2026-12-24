@@ -1,0 +1,116 @@
+{
+    "id": 848,
+    "title": "The support clock measures waiting, never working, and its own raises never shrink the window; a release's Live event reads again the tickets it can unblock",
+    "why": "Queue move 21171 (machinery, move 20950; R38): after #843-#846 went live, ticket TRV-20261218-00002 stayed Escalated (live read run 51646246201, 18:44 UTC): held by session verify tasks #844 no longer makes and an Answer task GitHub refused (422, fixed by #2379); nothing re-read it on the Live event. Jason, 2026-12-24 ('What about the 5 minute timer firing stalled states?'): the root cause is the clock, which escalated ticket 2 while its own Verify ran and, by raising its priority, shortened its window to 5 minutes.",
+    "proposals": "",
+    "zip": "support-live-rederive-2385.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-24 20:45:14",
+    "staged_at": "2026-12-24 20:45:16",
+    "vetted_at": "2026-12-24 20:45:19",
+    "live_at": "2026-12-24 20:45:19",
+    "files": {
+        "app/lib/SupportQueue.php": {
+            "sha": "331768094d5a570ddd5b95bd53f0cea5b7c1ebb96f3131ba845230ae3570f625",
+            "size": 144665,
+            "live_was": "c620c323571b7fdec0a2d460845d4c7fb75437eb1f8b5276929dfd7e33f7c46d",
+            "existed": true,
+            "old_sha": "c620c323571b7fdec0a2d460845d4c7fb75437eb1f8b5276929dfd7e33f7c46d"
+        },
+        "app/lib/ReleaseWatch.php": {
+            "sha": "973b2abb73fb5a649fc732a0d9ed8c88b2a271e8b791756f15574fc58d7e6264",
+            "size": 46385,
+            "live_was": "0ef44b7097c9fd14cd8f75faa8e901dcb81bd5dbdcfb07aa4cc50f4aa20c39fc",
+            "existed": true,
+            "old_sha": "0ef44b7097c9fd14cd8f75faa8e901dcb81bd5dbdcfb07aa4cc50f4aa20c39fc"
+        },
+        "app/scripts/support_tick.php": {
+            "sha": "c5c26c9cef8ecbe3a8d724943998933728232117ad294a9d0ff509c3be94dde5",
+            "size": 3885,
+            "live_was": "fd6dea937c2f32f0ee820a32fc25d18d01ed45fa37add0947578d52f1e94bf82",
+            "existed": true,
+            "old_sha": "fd6dea937c2f32f0ee820a32fc25d18d01ed45fa37add0947578d52f1e94bf82"
+        },
+        "app/ui/faq/180-work-queue/0060-support-verify-now.md": {
+            "sha": "c55f161d833ae5d7be18e5d999b0ba6268fa7b8da2b161cd56b7ee3441e2a5c0",
+            "size": 2747,
+            "live_was": "7b0b2ca6632e8a2bd095f9e58a344cd51e6a950d22c5c91046d800a9966e078d",
+            "existed": true,
+            "old_sha": "7b0b2ca6632e8a2bd095f9e58a344cd51e6a950d22c5c91046d800a9966e078d"
+        },
+        "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md": {
+            "sha": "cfdfd9873ed2494de71736af871f91b05aba8be20b03380670831503fec797d3",
+            "size": 2961,
+            "live_was": "c41160c82d39c021a658d68da4083b31311f5a877afffe22f9b559ca965b1d3d",
+            "existed": true,
+            "old_sha": "c41160c82d39c021a658d68da4083b31311f5a877afffe22f9b559ca965b1d3d"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-24T20:45:27+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "3 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-24T20:45:12+00:00",
+            "by": 0,
+            "msg": "Uploaded support-live-rederive-2385.zip: 5 files."
+        },
+        {
+            "at": "2026-12-24T20:45:14+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-live-rederive-2385.zip (git e0eced79ba)."
+        },
+        {
+            "at": "2026-12-24T20:45:14+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-24T20:45:17+00:00",
+            "by": 0,
+            "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-24T20:45:19+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-24T20:45:19+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-24T20:45:26+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

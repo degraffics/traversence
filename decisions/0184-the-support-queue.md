@@ -73,6 +73,18 @@ reply when expected); *Scheduled date* (resumes by itself). 0183's condition **D
 and maps to Pending: *Other ticket* for a claim, *Scheduled date* or *Outside service* for a named event; a capacity wait stays
 Delayed within the status it was in, counted as no failure (0183 §4.5).
 
+**Note, 2026-12-24 (Tier IV, the CTO, queue move 21247, on #2385's suggested change; its trigger is move 21219, the builder's
+record move 21241; the table above is kept):** the time allowed measures waiting, never working, and the clock's own raises never
+shorten it.
+1. *Working holds the clock* (`SupportQueue::working`). No "Time allowed passed" while a task on the ticket runs or its call waits
+   for its start (up to `SupportRun::LOST_CALL_MIN`, 90 minutes, then the lost-call rule), while Verify by code reads (up to
+   `VERIFY_WAIT_MIN`, 60 minutes, then the lost-call rule) or a reader's session does (90 minutes), or while the queue's pause holds
+   one of the ticket's tasks (Queued, not sent; Release & QA move 21271) (ended by the release that edits the pause file, whose Live re-reads every open ticket). Each hold ends by its
+   own rule; Pending's reminders and closes and Resolved's three days are unchanged.
+2. *The window is the priority a person or intake set* (`SupportQueue::windowPriority`). The clock still raises a late ticket's
+   priority and shows it late (#2328), but the next window is measured at the priority a person or intake set; a person's change
+   resets it. Neither line changes the table, the rule that time alone never changes a tier, or Tier V being Jason's (R20).
+
 ### 3. Stage checks (replaces 0183 §2's table; its tiers and gates' principle kept)
 
 Each check runs as early as it can; a release receives valid files and only applies them. Each item below is a go/no-go with
