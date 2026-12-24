@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "Release & QA, Build, round 1: Go. Fresh root (cp -a of the mirror 5825b27) with handoffs/2377-release/support-verify-by-code-2377.diff at c601c6a94 applied by patch -p1 (2 files, clean); php -l SupportQueue.php clean. no_session_verify.php: 25 PASS, 0 FAIL (24 checks plus the item line) on the release root; on the unpatched mirror 3 FAIL then a fatal (no verifyOnEntry), exit 255. Every tools/support-step5-tests php and mjs file run on a live copy and on the release root: FAIL lines identical (sorted, paths normalised); the only difference is no_session_verify. api 50, b1_actions 35, next_step 26, page 36, pause_allow 13, r5 45, r5a 66, session_door 97, related 34/51, ticket.mjs 38; task_contract 31 and task_states 37 on unpaused copies (they SKIP on a paused root); the failures before and after are the same and come from this local setup (b2 envPath, r4a addTaskAll, r4b root socket, ticket fix 2, route missing its migration arg, engine/lost_calls/no_dead_ends/r5c/r5f/r5h/r5t, b3_checks missing playwright from the repo path). Step 3: page.php 31, gate.php 102, page.mjs 46 on both roots. site_setup_test.py: with SITE_APP 18 checks, 0 failed (item 4 PASS); without it 15 checks, 0 failed, item 4 NOT RUN, exit 0. workflow_setup.py exit 0 (19 read). pytest: test_workflow_setup 9, test_support_verify_ticket 19, test_named_tests_2067 7, test_send_runs_tests_2067 4, test_verifier_gate_2067 15 plus 1 skipped (16 with TV_APP). Failure and recovery: (d) covers GitHub down (sender 500), the retry and stop (1+RETRIES), the alarm and its clearing after Verify now; (g) covers the lost call (said, sent once more, then stop and alarm); (e) and (f) cover reply ordering; (c) covers the clock's catch-up. Untested in the suite: the runner off, a No-go round followed by round 2, the Done-when changed after a Go (and while a call is under way), the paused queue (live is paused; the test deletes the pause file), and the lost-call alarm clearing. A scratch test (qa/scratch/untested.php, cases h, i, j, k, l, m) checks all of these on the release root: 17 PASS, 0 FAIL; on live, 11 FAIL. No-Done-when in Verifying is case (b); set_field refuses an empty Done-when. Suggestions, not blocking: add (h) the runner off, (i) No-go then round 2 and (l) the paused queue to no_session_verify.php; no_session_verify.php deletes and restores <app>/data/support-paused.json, so run it only on a copy, never the server's app. Repo git status is clean after the runs.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21127,
-   "at": "2026-12-24T17:37:42Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Build: Release & QA Go (move 21127) on a fresh root at c601c6a94: no_session_verify 24 checks (fatal on live), step5 FAIL lines identical live vs release apart from it, step3 page 31 / gate 102 / page.mjs 46, site_setup_test 18/18, pytest all pass. Its scratch paths test (runner off, No-go, Done-when change, paused queue, lost-call alarm) is committed as tools/support-step5-tests/verify_by_code_paths.php (17/17) and named in release.json. Every gate is Go. The send waits for #2380 (it also changes SupportQueue.php) to go live, then the release is rebuilt on the newest live copy.",
-    "role": "builder"
-   },
-   "n": 21128,
-   "at": "2026-12-24T17:38:46Z"
-  },
-  {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Released the SupportQueue.php claim (ensureTaskColumns, addOnly) on the PM's release order: #2379, then #2377 (shared test setup, also changes SupportQueue.php), then #2380. After both are Live and byte-checked: re-claim SupportRun.php and SupportQueue.php, rebase onto their live copies, re-test, re-run the CTO and Release & QA reviews, then send.",
-    "role": "builder"
-   },
-   "n": 21129,
-   "at": "2026-12-24T17:39:30Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4776,7 +4743,19 @@
    },
    "n": 21536,
    "at": "2026-12-24T23:31:03Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "r5: changes. One, in the chain-test/fails commands. The two added lines are right; the mismatch is in the \"with the zip\" run above them, which I passed in r4 and should have caught.\n\nWhat is wrong: pipeline_check copies only live's app/lib and app/admin, then lays over only the zip's app/lib/ files. layover.py lays the whole zip on the whole site. So the record's commands can pass where the release check fails, and the builder finds nothing to correct.\n\nTried in scratch, against a local MariaDB, with pipeline_check itself called on four zips:\n- Lib only, no real change: 7 failures with the zip, the same 7 on live, both ways.\n- Lib only, a real break: 26 with the zip and 7 on live, the same 19 new ones both ways.\n- Lib only, a PHP error: both ways stop before any check is named.\n- Lib that needs a new app/data file in the same zip: pipeline_check refuses it, because the test stops. The record's commands print the same 7 with and without the zip, so nothing looks new.\nOf the 296 delivered releases that touched a pipeline file, 103 also carried app/ files outside app/lib, the FAQ and migrations.\n\nMust change: chain-test/fails gets its own command block, which builds the folder the way pipeline_check does. The named-test block keeps layover.py, which is right there.\n\n\"The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself:\nmkdir -p \"<empty folder>/app\"\ncp -r \"<mirror folder>/sync-app/lib\" \"<mirror folder>/sync-app/admin\" \"<empty folder>/app\"\nunzip -oq {zip} \"app/lib/*\" -d \"<empty folder>\"\nexport $(... the same line as now ...)\nphp tools/batch-tests/e2e_chain_test.php \"<empty folder>/app\"\"\n\nWhen a new check has no name in the record, these come after it, and \"(last two commands)\" becomes \"(last three commands)\", here and in the line for a reason that doesn't fit:\n\"mkdir -p \"<second empty folder>/app\"\ncp -r \"<mirror folder>/sync-app/lib\" \"<mirror folder>/sync-app/admin\" \"<second empty folder>/app\"\nphp tools/batch-tests/e2e_chain_test.php \"<second empty folder>/app\"\"\n\nI ran this block (with mkdir, not mkdir -p) on two of the zips. The app/data one now stops with the same error pipeline_check hits. The real break gives 26, 7 and the same 19 new.\n\nRight as they are: the cp and php lines run as written; the live-alone failures match pipeline_check's; \"a check that fails only with the zip is new\" is its rule; the held-back words and the blank line read well at both sizes. One run line for each named test: yes, that is right for the build.\n\nNot checked: the refusal code (not built), send.py's own run and the workflow (not run), the forms with other reasons (not drawn), and how many of the 103 releases would really have met this.\n\nSuggestion, on another ticket: have pipeline_check lay the whole zip, as layover.py does. A release whose lib needs its own new data or admin file is refused today though it would work live."
+   },
+   "n": 21537,
+   "at": "2026-12-24T23:41:15Z"
   }
  ],
- "last_n": 21528
+ "last_n": 21537
 }
