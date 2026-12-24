@@ -205,7 +205,7 @@ place, never drops it. Going against an earlier decision needs Jason's OK first,
 check blocks a zip that removes a live function, constant or FAQ question; `--drops` names one only after the Tier 4 executive's Prior Ruling Check (decisions/0180 §3) is recorded on the ticket, citing the ADR the removal carries out; only a removal that fails that check (it would weaken an ADR or a Founder decision) needs Jason's OK (Jason, 2026-12-10: "Yes, Tier 4 Prior Ruling Check for drops").
 **Never invent what's already set** (Jason, 2026-11-24, repeated): before proposing any list, name, state, method or
 value, `git grep` `decisions/` and the live code and use what's there, citing the decision. Where none
-exists, flag the gap and offer possible solutions as suggestions (Jason). The session manager and the Design reviewer reject a proposal that doesn't cite its source. Suggesting an
+exists, flag the gap and offer possible solutions as suggestions (Jason). The session manager and the design gate's reviewers reject a proposal that doesn't cite its source. Suggesting an
 improvement to what's set is welcome (Jason: "suggestions are accepted, inventing new randomly is not"): labelled
 "Suggest a change to <decision>: …", citing it and why, for Jason via the session manager, never applied as decided.
 
@@ -283,10 +283,7 @@ No piecemeal patches and no unverified recovery flows. Before code is done:
 
 Live-site actions only on Jason's explicit call.
 
-**Design review before Jason sees it** (Jason, 2026-11-23): every release or mockup that changes what people see goes
-to the standing Design reviewer session first (screens at 1280 and 390 against brand.md, `design/css-theme-brand.md`,
-`design/table-standard.md`, 0058 §11 and any approved mockup). Only with its "Design: approved" does it go to the
-session manager and Jason.
+**Design review before Jason sees it** (Jason, 2026-11-23; replaced by the design gate, Jason 2026-12-03, decisions/0180's note, `app/lib/DesignGate.php`): every release or mockup that changes what people see passes the design gate before Build. The UI/UX designer (27) makes the mockup at 1280 and 390, every state, never the builder; every specialist the gate names passes that mockup (`DesignGate::ROLES`: the UI/UX reviewer, the Simplicity Guardian, the Editorial Director and the Editor on every page change; the Release & QA Lead; the advocates of the account types the pages serve; the Privacy & 0066 Guards where privacy or nations' land is touched), each recorded with `queue.py design <id> review --role <slug>`, a new mockup asking each again; the Project Manager's approval lands by itself once all pass; a high-risk territory (decisions/0180 §4) also needs its Tier 4 executive's sign-off. Sessions run each role as that agent (R0). No single reviewer clears a mockup. Jason sees it only after the gate, or for a Tier V ruling.
 
 ### R8. Build sessions follow the playbook (Jason, 2026-11-18): every build
 
