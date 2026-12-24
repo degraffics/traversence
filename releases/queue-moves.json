@@ -4,17 +4,6 @@
    "session": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
    "id": 2263,
    "record": {
-    "kind": "release",
-    "body": "r5t sent (support-step5-r5t.zip, PR #2771 merged; map handoffs/2263-r5t-map.json): playbook steps for each status are pulled onto the ticket on entering it (SupportQueue::load, idempotent by task text, by dependency; conditional steps only via the new \u22ef Add a task); SupportQueue::derive moves the status by the one engine on every task start/done, delivered reply, release Live and Verify Go/No-go (new support-moves events release_live and verify, written by support_verify.py); Escalated lasts only while its named question is open; the clock counts last activity; the clock script runs a catch-up (deriveAll). The nine playbooks ship as app/data/support-queue-playbooks.json. Also: only 'Confirm category and area' is settled by the category check (before, every diagnose task got that evidence); the ADR and duplicate check runs by code through the Diagnostic. Tests: r5t.php 55 checks on MariaDB; r5, r5a, r5d, r5f, r5g, r5i, r4b, page, ticket, api pass; r4a and related.php keep the one failure they had before. Not verified: the builder never verifies; effect on the imported tickets shows at the clock's next run after Live.",
-    "role": "builder"
-   },
-   "n": 20541,
-   "at": "2026-12-18T20:57:45Z"
-  },
-  {
-   "session": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
-   "id": 2263,
-   "record": {
     "kind": "result",
     "body": "Hand-off merged (handoffs/support-step5-r5t-handoff.md, PR after #2771). r5t is in the inbox, awaiting Live and its automatic Verify; r5h then r5e are next, one at a time.",
     "role": "builder"
@@ -4663,7 +4652,19 @@
    },
    "n": 20940,
    "at": "2026-12-24T15:53:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "advocate-business-owner",
+    "verdict": "pass",
+    "note": "r26: pass. Build: Brew House's #emailok goes to billing@brewhouse.example, names it and Mastercard \u00b7\u00b71881, links into its own pages, and See your order opens its Orders."
+   },
+   "n": 20941,
+   "at": "2026-12-24T15:53:58Z"
   }
  ],
- "last_n": 20940
+ "last_n": 20941
 }
