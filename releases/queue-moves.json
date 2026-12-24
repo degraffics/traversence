@@ -1,61 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (on r7, his direction): the cart header wastes space and uses too much text where icons can do it; the step buttons waste space and fell off brand: no rounded bottom edge, they should be interface buttons with moderately visible vertical dividers and a thickened bottom edge when active or done. Step 1: Sign in or guest. Step 2: signed in fills in what we know. Look at the wallet options. Shipping same as billing. Round 8 (PR 2838): header 'Cart (5)' with Saved for later and Shop as 44px icons; segmented stepper (1px dividers, 3px bottom edge: copper on, sage done); step 1 Sign in button first, then 'or check out as a guest' with email; step 2 for a member is the wallet (saved cards, default first, per 0166 and faq 'Wallet', plus A new card) and the billing address from the account; step 3 'Same as billing address' tick, untick opens the shipping address (#shipaddr). Wallets: 0095 says Apple Pay only if the QuickBooks account offers it, on QuickBooks' own payment page; our page takes cards only (0098); Apple Pay or Google Pay on our page is open: Suggest a change to 0098 once QuickBooks Payments' support is confirmed. Sent to the Design reviewer.",
-    "role": ""
-   },
-   "n": 20697,
-   "at": "2026-12-24T14:01:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@0da5ee1 (PR #2837)",
-    "note": "UI/UX reviewer: pass on round 7 (0da5ee1), re-recorded under the panel's role slug (session manager's correction, 2026-12-24; DesignGate ROLES). Same verdict as move 20694 (recorded as design-reviewer): 1280/390/360 checked, all five states; build fixes (a) item-named aria-labels on the Edit/Delete icons, (b) one copy of the lines and totals on the 1280 Review step. This is one panel role's pass only: it does not clear the mockup for Build or for Jason; the other panel roles and the PM decide."
-   },
-   "n": 20698,
-   "at": "2026-12-24T14:01:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r8 (b064b60): design/2372-cart/{cart,guest,billing,shipping,shipaddr,review}-1280.png and -390.png, -390-screen.png; steps-390-strip.png",
-    "note": "Round 8, recorded as the UI/UX designer (27)'s mockup (the session manager's correction, 2026-12-24: the builder session drew it in that role, R0 sessions mirror the agents). A newer mockup asks each named role again."
-   },
-   "n": 20699,
-   "at": "2026-12-24T14:02:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "ask": "To the Project Manager: please name the Release & QA Engineering Lead (release-qa-lead) on #2372's design review (failure, empty and recovery states of the cart and checkout), and confirm advocate-guest, advocate-member, advocate-business-owner and privacy-guards are named (guest checkout; members' wallet; 'for you or your business'; email, billing address and card). The session manager asked for all of them (2026-12-24). Each role's review of r8 is being run now.",
-   "n": 20700,
-   "at": "2026-12-24T14:02:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@b064b60 (PR #2838)",
-    "note": "UI/UX reviewer: changes, one item (round 8, b064b60). Rendered #cart #guest #billing #shipping #shipaddr #review at 1280, 390 and 360: no overflow, targets at least 30px (stepper 42px), phone fields 48px/16px, icon aria-labels name the item, Review at 1280 shows the lines once, segmented stepper labels fit at 360. Change: at 1280 the new #shipaddr state shows the phone-only 'Show order summary' disclosure as an unstyled line above the Customer row ('\u25b6 Show order summary4.54 >'), beside the real Order summary column. Hide .phsum above 767px in that state as in the others (one copy of the summary; R7 'every state drawn' right). Everything else passes. One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20701,
-   "at": "2026-12-24T14:02:27Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2372,
    "design": {
@@ -7028,7 +6973,18 @@
    },
    "n": 21306,
    "at": "2026-12-24T20:01:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "Done-when 4 proof run #2380: release-send.yml sent PR https://github.com/degraffics/traversence/pull/2881 at 20:01:06 UTC and merged it at 20:01:15 (merged_by github-actions[bot], checked by no_person.py); Live as release #847 at 20:01:38 UTC per the session manager. no_person.py 2380 still waits for the Live byte-checked record and the session manager's list_events record ('no person: 0 permission_response events in session_01CXLi5iArtAUWbgwh2groM2'). release_send_only stays false until both are in.",
+    "role": "builder"
+   },
+   "n": 21307,
+   "at": "2026-12-24T20:02:29Z"
   }
  ],
- "last_n": 21305
+ "last_n": 21307
 }
