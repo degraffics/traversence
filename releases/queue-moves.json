@@ -5979,6 +5979,17 @@
    },
    "n": 21183,
    "at": "2026-12-24T18:30:05Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build code re-review after rebase on #2379/#2377: Go. Tests on /home/user/w2380/app: session_door.php 115/115, no_dead_ends.php 38/38 (each re-run once after a concurrent run's table drops). Rebase: diff of new app/lib/SupportRun.php against live Sync f6c9e32 has only #2380's hunks (onTask follow test :138-140, batchFailed dateless id :315, watchdog wakeFollowers + NOT LIKE :512-516, FOLLOW_WAIT/followed/wakeFollowers :754-802, onWork closed :812); #2379's answeredBy (:124), RUNNER_WAIT no-runner wake (:503-511), noRunner, refusedForGood and Escalated/answerOf branches are byte-identical to live; SupportQueue.php differs from live (post-#2377) only by addOnly :180-189 and its five callers. onTask order Go: answeredBy at :124 sets evidence, route becomes code and the task is closed by code at :130-135 before the follow test at :140, so a follower whose question is already answered is still closed by code; runCode and the Diagnostic also stay ahead of it. #2379 no-runner wake and followers Go: the wake (:503-511) re-enters onTask, which, if the ticket is still followed, waits it as 'waiting for Work #N' (Queued, no try spent) and wakeFollowers owns its exit; a follower woken at :514 that then hits noRunner gets #2379's RUNNER_WAIT and is woken by that branch later; no double run (the wake's UPDATE is status-guarded, wakeFollowers' UPDATE rowCount-guarded :796). 21004 Go: wakeFollowers :514 before the timeout :516, tested (source and behaviour). 21005 (a) Go: one test SupportRun::followed (:765) used by onTask :140 and wakeFollowers :793. (b) Go: :516 NOT LIKE 'waiting for Work #%'; sweep :392 still skips 'waiting for %'. (c) Go: GaugeTasks::pmEvent :1786, undo :554, clearFix :594 call supportClosed :1794 (acts only when cleared or undone, never throws) -> onWork('closed') :812. 21006 (1) Go as (a)-(c); (2) Go: no_dead_ends covers closed, withdrawn, undone, no-event close, missing, idle, active-session, paused, many-active-ahead; (3) Go: marker only at SupportIntake.php:214-215 (follow=true from linkWork :267 only, evidence {follow:N}, agent 'the system'), followed() requires all three; (4) Go: decisions/0184 \u00a75 note of 2026-12-24 cites move 21006. Plan 1 Go: GaugeTasks fromGit made flag (:1623, :1641, :1644 lastInserted), linkWork only when made (:1652). Plan 3 Go: four dateless ids (SupportIntake :301, SupportRun :315, TestAccounts :206, queue-pull.php :45). Plan 4 Go: session map tier [1-4], priority [2-4], critical dropped; repo map copy identical to app/data; support_move.py refuses tier 5 / priority 1 with reasons. Plan 5 Go: GET_LOCK SupportIntake :186-188 released in finally :213 before tasks; addOnly tolerates 1060/1061 only. 21091 fix Go: wakeFollowers :788 reads every follower (no LIMIT in SQL), breaks only when n reaches limit :791; tested at no_dead_ends.php:131-136. PHP 8.0: str_starts_with is 8.0, nothing 8.1+. Not blocking: app/data/support-paused.json is in the live mirror but not in /home/user/w2380/app (not a release file; make sure the zip does not touch it).",
+    "role": "CTO"
+   },
+   "n": 21184,
+   "at": "2026-12-24T18:30:33Z"
   }
  ],
  "last_n": 21064
