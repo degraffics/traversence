@@ -4,20 +4,6 @@
    "session": "Session (session_01CXLi5hc1SnCnVugFufyHkS)",
    "new": {
     "gauge": "area:support",
-    "what": "Test r4a.php 'addTaskAll: a merged and a Closed ticket are skipped\u2026' fails",
-    "why": "Failing since r5f, before r5t (live code too): FAIL addTaskAll \u2026 {added:2, skipped:{\u2026merged\u2026, \u2026closed: reopen it first}}; addTask now runs the task's agent, which adds thread lines the test's count does not expect. Run: MYSQL_TEST_DSN=\u2026 php tools/support-step5-tests/r4a.php <app>. Fix the test's expected count or what it counts.",
-    "source": "builder, #2263 r5t",
-    "goal": "Support queue step 5 (#2263): its test suite passes",
-    "goal_words": "Support queue step 5 (#2263): its test suite passes",
-    "level": "routine"
-   },
-   "n": 20543,
-   "at": "2026-12-18T20:58:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hc1SnCnVugFufyHkS)",
-   "new": {
-    "gauge": "area:support",
     "what": "Test related.php 'add the same task: three ticked = three support_tasks rows, one thread line each' fails",
     "why": "Failing since r5f, before r5t (live code too): the check expects +3 thread lines for 3 added tasks; the task's runner now writes more lines ('Task done', 'Running'). Run: MYSQL_TEST_DSN=\u2026 php tools/support-step5-tests/related.php <app> <out dir>. Fix the expected count.",
     "source": "builder, #2263 r5t",
@@ -4665,7 +4651,19 @@
    },
    "n": 20942,
    "at": "2026-12-24T15:54:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "r26: pass at 390 and 1280. Build: #regdone uses the same four links as the email; the links survive an expired session by signing in and going on to the exact place (R26); count taps (data-out)."
+   },
+   "n": 20943,
+   "at": "2026-12-24T15:54:05Z"
   }
  ],
- "last_n": 20942
+ "last_n": 20943
 }
