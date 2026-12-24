@@ -6492,6 +6492,17 @@
    },
    "n": 21247,
    "at": "2026-12-24T19:35:43Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning (Prior Ruling Check and integration map), round 3: Go. Read plan Round 3, the updated diff, release.json, the map, live_rederive.php (45 checks) and the r5t \u00a77 and task_states (e) edits (8421b6503; PM move 21219, builder move 21241). site-base equals the live mirror e9109d1, and the site-new minus site-base lines equal the diff's code lines (same md5). EVERY NEW HOLD HAS ITS EXIT, each bounded: working() is called in tick after the Pending and Resolved branches, so reminders, closes and three-days still run. (a) task call: st- call younger than LOST_CALL_MIN 90, the same parse as lostCalls, which then blocks it (once more, then one question). (b) Verify: verifyOpen's 60 min, then lostCall in verifyOnEntry by the clock's deriveAll. (c) reader: an st- call within 90 min, as (a). (d) pause: exit is the release editing the pause file (C2a re-reads all); ruled in move 21247. A Queued task with no call, a No-go, or a call past its window holds nothing, so the clock fires as before. LOOP BROKEN: working() stops the raise while the system works, and windowPriority stops a raise from shrinking the next window. The parse reads only the clock's 'Time allowed passed \u2026 (now P; the tier stays X)' lines back to save()'s 'Priority A \u2192 B' line, capped 1-4; a raise at Critical writes no '(now' and adds nothing. Ticket 2 (intake Critical) is held by working(), not by the window. TEST EDITS CHANGE THE FIXTURE TO THE NEW RULE, NOT WEAKEN IT: r5t \u00a77 and task_states (e) keep every assertion. They only turn the fixture's freshly dispatched session task, which is now work, into a real wait: waiting for the requester, or a No-go that asked its question. Both pass on the live code and the new. Not covered by them: (h) in live_rederive covers the holds and (i) the window. MY RUN, lv_cto, copies with and without the live pause file. live_rederive 45/0 new both ways; base 7 pass, 10 fail, then a fatal (fails on live as it should). Without the pause file, new and base identical: r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0, r5 45/0, r5d 13/0, r5g 6/0, r5h 9/0, r5i 16/0, session_door 97/97. r5f 38/2, r5f3 0/4 and task_contract 29/2 fail with identical output md5 before and after (pre-existing). With the pause file: next_step 26/0, no_session_verify 29/0, verify_by_code_paths 17/0, pause_allow 13/0 both; r5t, no_dead_ends and lost_calls fail identically; task_states skips. MY BUILD ITEM 2 (move 21215, verifyNow lock): I accept the reasoning in plan Round 3 (SupportRun kept reuse-only for #2380, move 21207 change 9; applyVerify refuses a second result per call, so a race costs one extra read). BUILD-GATE ITEMS (not blockers): (i) tick's counts say nothing about the holds; add a held count, and the reason working() returns, to its output so support_tick shows what the clock skipped and why (R0: the system's knowledge, not a silent skip). (ii) r5a needs its repo-root argument in the regression run (it printed usage only here). (iii) The 0184 \u00a72 note of move 21247 goes into decisions/ with this release (R3: the ruling is cited where the code is).",
+    "role": "CTO"
+   },
+   "n": 21248,
+   "at": "2026-12-24T19:36:02Z"
   }
  ],
  "last_n": 21246
