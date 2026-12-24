@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T08:48:56.322Z",
+ "at": "2026-12-24T09:47:37.962Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6372,7 +6372,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1154 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 714.5 h (about 2 an hour, done in about 234 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1167 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 720.3 h (about 2 an hour, done in about 236 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10154,7 +10154,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 24, 07:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 7, accounted for 1 (received 7, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 7, accounted for 1 (received 7, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12977,8 +12977,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 33,
+   "count": 34,
    "last_day": [
+    {
+     "record": 41529,
+     "ticket": 2362,
+     "kind": "incident",
+     "words": "0182: ticket #2362 · task #2362 · 2026-12-24 09:10 UTC · No activity for 24.2 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 41521,
      "ticket": 738,
@@ -13092,12 +13098,6 @@
      "ticket": 734,
      "kind": "incident",
      "words": "0182: ticket #734 · task #734 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 41459,
-     "ticket": 736,
-     "kind": "incident",
-     "words": "0182: ticket #736 · task #736 · 2026-12-23 23:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -13129,7 +13129,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18626,
+   "agent": 18627,
    "escalation": 145,
    "substitution": 479,
    "person": 3805,
@@ -13243,7 +13243,7 @@
    },
    {
     "day": "2026-12-24",
-    "agent": 25,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -13349,7 +13349,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14519,
+    "agent": 14520,
     "escalation": 121,
     "substitution": 241,
     "person": 1278,
@@ -14527,7 +14527,7 @@
    {
     "day": "2026-12-24",
     "role": "Project Manager",
-    "agent": 25,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14729,6 +14729,6 @@
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 225
+  "done": 222
  }
 }
