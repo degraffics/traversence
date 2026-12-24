@@ -9,6 +9,9 @@ HERE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sys.path.insert(0, HERE)
 import package_gate as pg  # noqa: E402
 
+# donewhen.run_tests keeps GIT_CONFIG_COUNT but drops the keys it counts (their names read as secrets), and git then refuses every command: move 21484
+for k in [k for k in os.environ if k.startswith('GIT_CONFIG')]:
+    del os.environ[k]
 GIT = shutil.which('git')
 ENV = {**os.environ, 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_SYSTEM': os.devnull,
        'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.com', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.com'}
@@ -131,4 +134,4 @@ class StaleBase(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    unittest.main(argv=sys.argv[:1])   # donewhen.run_tests passes the app folder, which unittest would read as a test's name
