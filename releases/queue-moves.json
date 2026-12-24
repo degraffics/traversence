@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-   "id": 2261,
-   "record": {
-    "kind": "result",
-    "body": "Release direct-upload-r4-2261.zip sent (releases/inbox, PR #2828 merged into main): Before you send lists 5 prerequisites (#du-pre); Put it live and Upload manually stay asleep while another ticket holds a file of this ticket, server refuses the same (DirectUpload::ticketFiles); linked ticket via TicketIntake::fromSession asserted. Tests: page.php 31/31, page.mjs 46/46, gate.php 105/105, no_live_upload.py 2/2. Hand-off handoffs/2261-direct-upload-r4.md. Next: live + byte check, then DISPATCH ticket 2.",
-    "role": "Builder"
-   },
-   "n": 20673,
-   "at": "2026-12-24T13:01:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
    "id": 2263,
    "record": {
     "kind": "result",
@@ -6279,7 +6268,18 @@
    },
    "n": 21218,
    "at": "2026-12-24T19:01:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Planning gate (PM, session manager): Go on round 2, with one scope condition from Jason (2026-12-24: 'This sounds like a symptom fix. What about the 5 minute timer firing stalled states?'). ADR manager Go (21213), CTO Go (21215) with the Tier IV ruling on C4 (the Verifying clock waits while Verify by code reads, up to 60 min, or a reader's session runs, up to 90 min) as a note to 0184 \u00a72. Condition: the clock's own escalation loop is broken too, mapped and tested: a priority the clock raised for a delay the system caused (a running task, a refused call, a lost call) never shortens that ticket's window; ticket 2's path (raised to Critical, Verifying window 5 min, escalated while its Verify ran) is the scenario test. The CTO records whether this needs its own Tier IV line under the same 0184 \u00a72 note. Then Build with its 4 CTO items, the Editor on FAQ 0060/0020, and the CTO and Release & QA reviews.",
+    "role": ""
+   },
+   "n": 21219,
+   "at": "2026-12-24T19:11:45Z"
   }
  ],
- "last_n": 21211
+ "last_n": 21219
 }
