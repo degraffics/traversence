@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "decision",
-    "body": "Release & QA review of the declared service-defs.php change, as its own agent: Go. One line each against live; the zip equals the build; php -l clean; service-defs.php --check says the lists match; rules_check Go (no No-go). Since its earlier review only support-packet.php (reviewed Go) and release.json's metadata changed. Every gate after the Build gate is Go: CTO 21096, 21100; Release & QA 21101.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21101,
-   "at": "2026-12-24T17:10:05Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4712,7 +4701,20 @@
    },
    "n": 21507,
    "at": "2026-12-24T23:10:02Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2398,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on follow-up PR #2891, head 9991e48117e6c4538ad008a06604c4d0931a03bd (claude/2398-stale-base-runner): it changes only tools/support-step3-tests/stale_base_test.py, by 4 lines. It drops the GIT_CONFIG* variables before the test builds its own git environment, and unittest.main reads argv[:1] only, so the app folder run_tests passes is never read as a test name. No case, assertion or tool code changes. I ran it at the head with an extra path argument: 11 OK. Follow-up, not blocking: the cause is donewhen.test_env keeping GIT_CONFIG_COUNT while dropping the GIT_CONFIG_KEY_n/VALUE_n it counts, which makes git refuse in any named test that runs git (move 21484). It belongs in test_env (drop the count with its keys), on its own ticket, not in each test.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 21508,
+   "at": "2026-12-24T23:10:46Z"
   }
  ],
- "last_n": 21507
+ "last_n": 21508
 }
