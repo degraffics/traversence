@@ -4913,6 +4913,17 @@
    },
    "n": 21088,
    "at": "2026-12-24T17:05:39Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning, round 1: Changes. Prior Ruling Check: the workflow removals carry out or keep their rulings (ECR image #2035 r3c, DB only on the after look #2067 r2h, DB+pytest for verify/apply #1136 r6, persist-credentials false #2067 r2h now on every mirror checkout, Chromium-fail is Unread #2263 B4, fail-fast download #428 kept as a 14-min step timeout). Skipping the playbook's verify task carries out 0184 section 5 (Verify is a fixed code procedure; the playbook step is owner kind code) and R0. But it breaks 0184 section 5's reply rule and its no-dead-ends note. (1) BLOCKER handoffs/2377-release/SupportQueue.diff (load, the skip at live SupportQueue.php:1166): every vN reply step depends on its vN verify step (support-queue-playbooks.json: issue.v2, request.v2, correction.v2, account.v2, billing.v2, decision.v2 and alert.v2 depend on .v1). Once .v1 is skipped it is never loaded, so the dep loop (live :1175) holds the reply forever. verify_pass then throws 'A reply must be delivered first' (live :1058), and the ticket stays in Verifying with no task to unblock it. tools/support-step5-tests/no_session_verify.php:37 seeds a delivered reply, which hides this. Fix: in the dep loop, count a verify dep as met when byCode is set. Add a no_session_verify case with no seeded reply: the reply task loads in Verifying, and verify_pass succeeds once the reply is delivered. (2) .github/actions/site-test-setup/action.yml:76 'cp -al' hard-links site/ to the mirror checkout. An in-place write to either one changes the other, so the live mirror stops being the live copy (R10; send.py:43 mirror_in_place, #1136 r12). Use 'cp -a' (about 41 MB). (3) tools/page-audit/workflow_setup.py:22: the regex needs a trailing slash, so it misses rules-registry.yml:20 'pytest tools/rules-tests' (Done-when 2 says any workflow). Make it tools/[\\w-]+-tests\\b and add a repo-only exemption (# site-tests: repo-only (why)) for tests that read only this repo. Line 67 treats 'mirror: ${{ false }}' (or any expression) as mirror on; require a literal or flag it. Add tests for both. (4) tools/page-audit/support_verify.py:398: the substring match has no word boundaries and no minimum length, so a short unread check (e.g. 'go', 'the status follows') can become bytest from another check's proof. Match on word boundaries and require at least 3 words. (5) .github/workflows/support-task.yml:26: the setup step has no timeout-minutes, inside a job whose default is 20 minutes (:16). Add 'timeout-minutes: 14' as beforeafter.yml has (#428, R38). (6) Minor: tools/page-audit/donewhen.py:431 test_env should also set SITE_APP and SITE_ROOT to the layover root. Today the action's values (the live tree, without the zip) leak into send.py's and beforeafter's named tests. Ran here: workflow_setup.py exit 0 (19 workflows); test_workflow_setup.py 7 passed; test_support_verify_ticket.py 19 passed. The smoke job (D1/D4) has not run: the PR is not open.",
+    "role": "CTO"
+   },
+   "n": 21089,
+   "at": "2026-12-24T17:05:55Z"
   }
  ],
  "last_n": 21064
