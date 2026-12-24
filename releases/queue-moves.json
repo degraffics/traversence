@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kVDk453XcvFHPAehQ)",
-   "id": 2263,
-   "record": {
-    "kind": "start",
-    "body": "r5a session: Tier 4 approvals (move 20461) set; fixing badge icons, strings, Live-event sync, live-read support paths, placement field, then send.",
-    "role": ""
-   },
-   "n": 20462,
-   "at": "2026-12-18T18:23:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
    "id": 2263,
    "record": {
@@ -4638,7 +4627,18 @@
    },
    "n": 20861,
    "at": "2026-12-24T15:13:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): money checks for Jason's one-order hold, move 20854, which replaces 20850-20852. My round 19 approval (20852) no longer covers the design. I'll give the verdict on the next round. (1) One order, one hold, one capture (0098): when the order has an item that needs registering, the whole order total is authorized once (capture:false), with its own Request-Id. It is captured once, in full or for the remainder, with its own Request-Id. Never two captures, and never a second authorization while the first is live. A smaller total is a partial capture of the same authorization, never a new charge. The unused part is released by Intuit or voided by us. Unverified until the sandbox: whether QuickBooks Payments' capture takes an amount below the authorization, and whether one capture closes the authorization. If Intuit doesn't allow partial capture, the fallback is to void the whole hold and authorize the remainder once, with the buyer's confirmation, recorded as the same order's second attempt. Record the result in 0098 before Build (20854; R29). (2) Price shown = price charged: removing the failed item shows the new total, with its tax figured again by QuickBooks, before capture ('Remove it and pay $X'). The capture equals that figure exactly. (3) Books (0098 ledger; 20757 point 4): one invoice for the order, with Automated Sales Tax taxing only the taxable lines (GO Codes; plans, packs and domains NON). On an unresolved failure, the failed line comes off the invoice before capture, with its tax worked out again, and the invoice total = the capture. One QuickBooks Payment against the invoice, with CCTransId = the charge. No entry for the hold or the release; the order's history records each. The removed line goes back to the cart or is dropped, and is never charged. A plan's renewals still go on the wallet card as their own charges (Billing::renew). (4) Delivery: nothing is delivered before capture. The plan doesn't start and GO Codes aren't issued until the hold is captured, so the buyer waits minutes for the domain. Done says so ('Your GO Codes are ready once brewhouse-shoplow.com registers, usually within minutes'). (5) Partial (0154 \u00a76): the page says held $X, then charged $Y, with the failed item never charged. A declined authorization means nothing was charged or held. (6) How long a hold can stay open, and the no-answer case (suggestions, not decided): Intuit's authorization lifetime is unverified (card networks often allow about 7 days for card-not-present). Confirm it in the sandbox and Intuit's docs and record it in 0098. Suggestion A (recommended): prompt at once by page and email; remind at 12 h. If there's no answer in 24 h, the code removes the failed item, captures the rest (what the buyer already approved, less the part that failed, which is never charged) and emails what was charged. No money is taken that wasn't shown, and a domain renewal still raises Needs attention so the name doesn't lapse. Suggestion B: after 24 h, void the whole hold, deliver nothing, and email the buyer to check out again. That's safer on consent but loses the sale and delays the plan. Either way, a hold is never left to lapse (20757 point 2), and the sweep releases any hold past its limit. (7) R29: guardReal before the authorization and the capture, guardActor on the void, mock mode for all three, test logins in sandbox (testHere). (8) Refunds: none in this flow. A captured order follows 0178 (Jason authorizes refunds and credits; no Undo). Still carried: 6-9 of 20740, 20769 (renewals, under this one-order hold), and 20852's partial-screen condition, now for one order's lines.",
+    "role": "cfo"
+   },
+   "n": 20862,
+   "at": "2026-12-24T15:14:04Z"
   }
  ],
- "last_n": 20861
+ "last_n": 20862
 }
