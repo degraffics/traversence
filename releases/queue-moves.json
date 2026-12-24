@@ -4645,6 +4645,23 @@
    },
    "n": 21477,
    "at": "2026-12-24T22:59:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "A new Work ticket's urgent level is lost: queue.py new sends level 'urgent' (moves 21394, 21408, 21435), but build-requests.json shows priority 4 (routine) for #2396, #2397 and #2398, so runnable work sorted by that number puts urgent machinery behind routine work",
+    "why": "Found by #2397's builder; checked against site-audit/results/build-requests.json and the moves' level field. Suspected cause, not confirmed: QueueTruth::onNew sets Routine on a new ticket without reading the move's level. Jason, 2026-12-24: machinery issues must be fixed immediately, so their urgency must hold.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "A ticket opened by queue.py new with --priority urgent shows priority urgent in build-requests.json and sorts ahead of routine work; a test covers each level; tickets already opened keep a level set by hand",
+    "type": "issue",
+    "words": "Found by #2397's builder; checked against site-audit/results/build-requests.json and the moves' level field. Suspected cause, not confirmed: QueueTruth::onNew sets Routine on a new ticket without reading the move's level. Jason, 2026-12-24: machinery issues must be fixed immediately, so their urgency must hold.",
+    "refs": []
+   },
+   "n": 21478,
+   "at": "2026-12-24T22:59:36Z"
   }
  ],
  "last_n": 21476
