@@ -1,0 +1,122 @@
+# The one setup for every job that runs the site's tests (ticket #2377, queue move 20815; Jason, 2026-12-24: "why does it keep coming up
+# as a problem?"). Before it, each runner built its own (support-live-read B2/B4, pm-task, beforeafter) and support-task.yml had none, so
+# ticket 2's task #191 couldn't run page.php, page.mjs or gate.php (support move 249).
+# What it gives the job:
+#   - the live mirror (degraffics/traverse-3way-sync, its main = what's live) checked out at <mirror-path>, and laid out as a site root at
+#     <root>: <root>/app (sync-app), <root>/website (sync-storage), <root>/trvgo (sync-trvgo), each a REAL directory (a plain copy, never hard links,
+#     never symlinks), because the tests resolve $app/../website; SITE_ROOT, SITE_APP and TV_APP name them for the steps after;
+#   - MariaDB 10.11 (from ECR Public: Docker Hub's pull limit failed run 49900417000) at 127.0.0.1:3306, user tv / tv, database lv_main,
+#     tv granted all (the tests make their own databases); DB_*, BENCH_DB_*, MYSQL_TEST_DSN/USER set; TV_DB_CONTAINER names it for a
+#     step that loads a schema (docker exec "$TV_DB_CONTAINER" mariadb …). A test database, never a live one;
+#   - Node 20, Playwright and Chromium (tools/page-audit/pw-install.sh), installed in the workspace so a test anywhere under it finds them;
+#   - pytest.
+# Each part can be turned off (a read-only job takes Chromium alone). The check tools/page-audit/workflow_setup.py fails any workflow
+# whose job runs a tools/*-tests file (or a runner of them, or a session that may) without this action.
+# Staging (Jason's question, not decided, not built): a page check before Publish would lay the staged files over <root> the same way
+# (donewhen.py run_tests' zip layover); nothing here assumes the tree is the live one beyond the mirror it checks out.
+name: Site test setup
+description: The live mirror as <root>/app and <root>/website, MariaDB and Chromium, for the site's tests
+inputs:
+  mirror:
+    description: Check out the live mirror and lay it out as a site root
+    default: 'true'
+  mirror-token:
+    description: The mirror's read token (secrets.MIRROR_READ_TOKEN)
+    default: ''
+  mirror-path:
+    description: Where the mirror is checked out (its sync-app, sync-storage, sync-trvgo)
+    default: traverse-3way-sync
+  mirror-sparse:
+    description: Optional sparse-checkout paths for the mirror (one a line, non-cone); empty = the whole mirror
+    default: ''
+  root:
+    description: The site root the mirror is laid out as (<root>/app, <root>/website, <root>/trvgo)
+    default: site
+  db:
+    description: Start the test MariaDB
+    default: 'true'
+  chromium:
+    description: Install Node 20, Playwright and Chromium
+    default: 'true'
+  pytest:
+    description: Install pytest when it is missing
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: The live mirror (sparse)
+      if: inputs.mirror == 'true' && inputs.mirror-sparse != ''
+      uses: actions/checkout@v4
+      with:
+        repository: degraffics/traverse-3way-sync
+        token: ${{ inputs.mirror-token }}
+        path: ${{ inputs.mirror-path }}
+        persist-credentials: false   # read once; never left in its .git for a named test to find (#2067 r2h)
+        sparse-checkout-cone-mode: false
+        sparse-checkout: ${{ inputs.mirror-sparse }}
+    - name: The live mirror
+      if: inputs.mirror == 'true' && inputs.mirror-sparse == ''
+      uses: actions/checkout@v4
+      with:
+        repository: degraffics/traverse-3way-sync
+        token: ${{ inputs.mirror-token }}
+        path: ${{ inputs.mirror-path }}
+        persist-credentials: false
+    - name: The mirror laid out as a site root (real directories)
+      if: inputs.mirror == 'true'
+      shell: bash
+      env:
+        MIRROR: ${{ inputs.mirror-path }}
+        ROOT: ${{ inputs.root }}
+      run: |
+        set -eu
+        rm -rf "$ROOT"; mkdir -p "$ROOT"
+        for p in sync-app:app sync-storage:website sync-trvgo:trvgo; do
+          src="$MIRROR/${p%%:*}"; dst="$ROOT/${p##*:}"
+          if [ -d "$src" ]; then cp -a "$src" "$dst"; fi   # a copy, never hard links: a test that writes in place must not change the mirror (R10; send.py mirror_in_place, #1136 r12)
+        done
+        [ -f "$ROOT/app/lib/Database.php" ] || echo "::warning::$ROOT/app has no lib/Database.php: the mirror's sync-app wasn't checked out whole"
+        abs=$(cd "$ROOT" && pwd)
+        { echo "SITE_ROOT=$abs"; echo "SITE_APP=$abs/app"; echo "TV_APP=$abs/app"; echo "TV_MIRROR=$(cd "$MIRROR" && pwd)"; } >> "$GITHUB_ENV"
+        echo "site root: $abs ($(ls "$abs" | tr '\n' ' '))"
+    - name: The test database (MariaDB 10.11)
+      if: inputs.db == 'true'
+      shell: bash
+      run: |
+        set -u
+        docker rm -f tv-mariadb >/dev/null 2>&1 || true
+        ok=0
+        for i in 1 2 3; do
+          docker run -d --name tv-mariadb -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=lv_main -e MARIADB_USER=tv -e MARIADB_PASSWORD=tv \
+            --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=3s --health-timeout=5s --health-retries=40 \
+            public.ecr.aws/docker/library/mariadb:10.11 >/dev/null && { ok=1; break; }
+          echo "the database image didn't start (try $i); trying again"; docker rm -f tv-mariadb >/dev/null 2>&1 || true; sleep 5
+        done
+        [ "$ok" = 1 ] || { echo "::error::the test database couldn't start"; exit 1; }
+        for i in $(seq 1 60); do
+          [ "$(docker inspect -f '{{.State.Health.Status}}' tv-mariadb 2>/dev/null)" = healthy ] && break; sleep 2
+        done
+        [ "$(docker inspect -f '{{.State.Health.Status}}' tv-mariadb)" = healthy ] || { echo "::error::the test database never became healthy"; docker logs tv-mariadb | tail -20; exit 1; }
+        docker exec tv-mariadb mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
+        {
+          echo "TV_DB_CONTAINER=tv-mariadb"
+          echo "DB_HOST=127.0.0.1"; echo "DB_USERNAME=tv"; echo "DB_PASSWORD=tv"; echo "DB_DATABASE=lv_main"
+          echo "BENCH_DB_HOST=127.0.0.1"; echo "BENCH_DB_NAME=lv_main"; echo "BENCH_DB_USER=tv"; echo "BENCH_DB_PASS=tv"
+          echo "MYSQL_TEST_DSN=mysql:host=127.0.0.1;dbname=lv_main"; echo "MYSQL_TEST_USER=tv"; echo "MYSQL_TEST_PASS=tv"
+        } >> "$GITHUB_ENV"
+        echo "test database: up (tv-mariadb, lv_main)"
+    - name: Node 20
+      if: inputs.chromium == 'true'
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Playwright and Chromium
+      if: inputs.chromium == 'true'
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      run: |
+        bash "$GITHUB_WORKSPACE/tools/page-audit/pw-install.sh" || { echo "::warning::no Chromium: a .mjs test is said as not run (Unread), never a pass"; echo "TV_NO_CHROMIUM=1" >> "$GITHUB_ENV"; }
+    - name: pytest
+      if: inputs.pytest == 'true'
+      shell: bash
+      run: python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || echo "::warning::pytest couldn't be installed"

@@ -75,37 +75,14 @@ jobs:
       CALL: ${{ github.event.client_payload.call }}
       ITEMS: ${{ github.event.client_payload.items }}   # through the environment, never pasted into the script
       VERIFY_BY: ${{ github.event.client_payload.by }}   # who dispatched it: the site's Verify now names its person, a session's hand-run dispatch the session (kept on the move)
-      MYSQL_TEST_DSN: 'mysql:host=127.0.0.1;dbname=lv_main'
-      MYSQL_TEST_USER: tv
-      DB_HOST: 127.0.0.1
-      DB_USERNAME: tv
-      DB_PASSWORD: tv
-      DB_DATABASE: lv_main
-    services:
-      mariadb:
-        image: public.ecr.aws/docker/library/mariadb:10.11
-        env:
-          MARIADB_ROOT_PASSWORD: root
-          MARIADB_DATABASE: lv_main
-          MARIADB_USER: tv
-          MARIADB_PASSWORD: tv
-        ports: ['3306:3306']
-        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      # #2263 B4: an item's named tests run here (a check the item proves by a test is read through that test's own PASS line).
+      # #2377 (move 20815): the one test setup: the live mirror (traverse-3way-sync, laid out as site/app and site/website), the test
+      # MariaDB (lv_main, tv/tv; MYSQL_TEST_DSN and DB_* set) and Chromium for a .mjs test (none: said as not run, Unread, never a pass)
+      - uses: ./.github/actions/site-test-setup
         with:
-          repository: degraffics/traverse-3way-sync
-          token: ${{ secrets.MIRROR_READ_TOKEN }}
-          path: traverse-3way-sync
-      # #2263 B4: an item's named tests run here (a check the item proves by a test is read through that test's own PASS line); a .mjs test needs Chromium
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Playwright and Chromium (for the .mjs tests an item names)
-        run: 'bash tools/page-audit/pw-install.sh || echo "::warning::no Chromium: an item''s .mjs test is said as not run (Unread), never a pass"'
-      - name: The test database lets the tests create theirs
-        run: docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
       - name: Verify the ticket's Done-when, item by item; the result goes back to the ticket (support_verify.py ticket)
         env:
           GH_TOKEN: ${{ github.token }}

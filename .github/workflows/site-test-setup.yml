@@ -1,0 +1,55 @@
+# The one test setup's own check (ticket #2377, queue move 20815).
+#   guard: every workflow job that runs the site's tests uses .github/actions/site-test-setup (tools/page-audit/workflow_setup.py); a job
+#          that doesn't fails it, on the push or pull request that adds it.
+#   smoke: the setup itself, as support-task.yml takes it, runs ticket 2's tests (tools/support-step3-tests/page.php, page.mjs, gate.php:
+#          the three task #191 couldn't, support move 249) against the live mirror laid out as site/app and site/website, with the test
+#          MariaDB answering. Reads only: nothing on the site or in the repo changes.
+name: Site test setup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh']
+  pull_request:
+    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-test-setup-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every job that runs the site's tests uses the one setup
+        run: python3 tools/page-audit/workflow_setup.py
+      - name: The check's own tests
+        run: python3 -m pytest -q tools/page-audit/test_workflow_setup.py || python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import test_workflow_setup as t; [getattr(t, n)() for n in dir(t) if n.startswith('test_')]; print('ok')"
+  smoke:
+    # a pull request from a fork has no mirror token: the guard still runs
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/site-test-setup
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+      - name: The layout, the database and the browser
+        run: |
+          test -d "$SITE_APP" && test ! -L "$SITE_APP" && test -d "$SITE_ROOT/website" && test ! -L "$SITE_ROOT/website" || { echo "::error::site/app and site/website must be real directories"; exit 1; }
+          test -f "$SITE_APP/../website/index.php" || test -d "$SITE_APP/../website/api" || { echo "::error::\$app/../website doesn't resolve to the mirror's sync-storage"; exit 1; }
+          php -r '$p = new PDO(getenv("MYSQL_TEST_DSN"), getenv("MYSQL_TEST_USER"), "tv"); $p->exec("CREATE DATABASE IF NOT EXISTS tv_smoke"); echo "MariaDB ", $p->query("SELECT VERSION()")->fetchColumn(), "\n";'
+          node -e "require('playwright'); console.log('playwright: found')"
+      - name: Ticket 2's tests (page.php, gate.php, page.mjs), as support-task.yml's session runs them
+        run: |
+          set -o pipefail
+          fails=0
+          for t in "php tools/support-step3-tests/page.php" "php tools/support-step3-tests/gate.php" "node tools/support-step3-tests/page.mjs"; do
+            echo "== $t \$SITE_APP"
+            $t "$SITE_APP" 2>&1 | tail -4 || { echo "::error::$t failed"; fails=$((fails+1)); }
+          done
+          [ "$fails" = 0 ] && echo "::notice title=Ticket 2's tests::page.php, gate.php and page.mjs ran and passed in the one setup (#2377)"
+          exit "$fails"

@@ -1,0 +1,54 @@
+{
+ "ticket": 2377,
+ "title": "Verify by code is a ticket's verify: no session verify task when code reads its Done-when",
+ "why": "Queue move 20815 item 3 (Jason, 2026-12-24: 'why does it keep coming up as a problem?'): ticket TRV-20261218-00002's task #191, the playbook's Verifying step sent to a session, duplicated Verify by code and could not run the tests (support move 249).",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/ui/faq/180-work-queue/0060-support-verify-now.md"
+ ],
+ "changes": [
+  {
+   "what": "A ticket in Verifying with Done-when items gets no playbook verify task; its round of Verify by code is sent at once (and by the clock's catch-up if missed), once",
+   "where": "SupportQueue::load, SupportQueue::verifyOnEntry"
+  },
+  {
+   "what": "In Verifying, Verify by code is the gate: a task's done never passes a round the code reads",
+   "where": "SupportQueue::phaseWhy"
+  },
+  {
+   "what": "A Verify that can't start runs once more, then stops (its alert stands); a ticket with no Done-when keeps the playbook's verify task",
+   "where": "SupportQueue::verifyOnEntry, SupportQueue::codeVerifies"
+  },
+  {
+   "what": "The playbook's Reply step, which waits on the skipped verify step, still loads in Verifying; Resolved needs Verify by code's Go and a delivered reply (ADR manager and CTO, Planning round 1)",
+   "where": "SupportQueue::load (the dependency loop)"
+  },
+  {
+   "what": "A Verify by code that stops (could not start twice) asks the Project Manager one question and raises a Control board alarm, said once a round; a Verify waiting on its workflow says so once",
+   "where": "SupportQueue::verifyOnEntry, roundNote, roundAlarm"
+  },
+  {
+   "what": "FAQ: how a ticket in Verifying is checked now (R16)",
+   "where": "app/ui/faq/180-work-queue/0060-support-verify-now.md (its question and anchor unchanged)"
+  },
+  {
+   "what": "The round's Go came before the reply (by code, or its readers): once the reply is delivered (the reply task's done event, or the clock's catch-up), the round passes by code, with no button and no second Verify; a pass that is still refused is said once for the Project Manager (ADR manager and CTO, Planning round 2)",
+   "where": "SupportQueue::verifyOnEntry, passAfterReply"
+  },
+  {
+   "what": "The stop alarm (support:verify:<id>) clears once a Verify by code starts again for the ticket (Verify now, or the next round)",
+   "where": "SupportQueue::verifyOnEntry, roundAlarm"
+  },
+  {
+   "what": "A Verify whose run never reports (past its wait) is said on the thread and sent once more, then counts with 'could not start' toward the one question and alarm; the stop alarm clears only for a Verify started after its question; an Unread round refused after the reply is said once (CTO, Build round 1)",
+   "where": "SupportQueue::verifyOnEntry, lostCall, passAfterReply"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/no_session_verify.php",
+  "tools/support-step5-tests/next_step.php",
+  "tools/workflow-tests/site_setup_test.py",
+  "tools/support-step5-tests/verify_by_code_paths.php"
+ ],
+ "evidence": "On the live mirror (Sync 2026-12-24 16:09 UTC, 5825b27) with this release laid over it and a local MariaDB 10.11: tools/support-step5-tests/no_session_verify.php 24 checks, 0 failed (3 fail and it stops on the live code; its (f) cases fail on the round-1 build); next_step.php 26/26; support-step3-tests gate.php 102, page.php 31, page.mjs 46 passed; every other support-step5 test fails the same count before and after (engine 1, lost_calls 3, no_dead_ends 7, r4a 1, r4b 1, r5f 4, r5f3 4, r5h 5, r5t 2, route 1: environment-only), none new; php -l clean."
+}

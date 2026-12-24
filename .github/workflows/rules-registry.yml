@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   rules:
+    # site-tests: repo-only (tools/rules-tests read this repo and temp-dir fixtures, never the site, its mirror or a database; #2377)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

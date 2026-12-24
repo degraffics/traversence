@@ -262,6 +262,7 @@ jobs:
           if [ "${{ job.status }}" = "failure" ]; then what="its read failed before any ticket was taken (see the run's log)"; else what="nothing ready to take ($( [ "$MODE" = deliver ] && echo "no Do group is ready to deliver or plan: $SKIPPED$( [ -n "$LOCK_SKIPPED" ] && [ "${LOCK_SKIPPED%%:*}" != 0 ] && echo "; held by the other runs' locks (#752): $LOCK_SKIPPED")" || echo "every open ticket has its verdict"))"; fi
           python3 tools/page-audit/queue.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
   triage:
+    # site-tests: none (it sorts tickets into lanes; a test runs in deliver, through the one setup; #2377)
     needs: read
     if: needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane != 'batch'
     runs-on: ubuntu-latest
@@ -382,6 +383,7 @@ jobs:
           path: verdicts/
           retention-days: 3
   review:
+    # site-tests: none (it reviews ticket plans against the decisions; it runs no test; #2377)
     needs: [read, triage, triage-batch]
     if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != ''
     runs-on: ubuntu-latest
@@ -543,25 +545,15 @@ jobs:
       DB_HOST: 127.0.0.1
       DB_USERNAME: tv
       DB_PASSWORD: tv
-    services:
-      mariadb:
-        image: public.ecr.aws/docker/library/mariadb:10.11   # #2035 r3c: Docker Hub's pull limit (429) failed run 49900417000 twice; the same official image from ECR Public
-        env:
-          MARIADB_ROOT_PASSWORD: root
-          MARIADB_DATABASE: lv_main
-          MARIADB_USER: tv
-          MARIADB_PASSWORD: tv
-        ports: ['3306:3306']
-        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/checkout@v6
+      # #2377 (move 20815): the one test setup for send.py's checks and the builder's tests: the live mirror (traverse-3way-sync, laid
+      # out as site/app and site/website), the test MariaDB, Chromium and pytest
+      - uses: ./.github/actions/site-test-setup
         with:
-          repository: degraffics/traverse-3way-sync
-          token: ${{ secrets.MIRROR_READ_TOKEN }}
-          path: traverse-3way-sync
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
       - uses: actions/download-artifact@v4
         with:
           name: groups
@@ -569,8 +561,6 @@ jobs:
       - run: |
           git config --global user.name "PM run"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
-          python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || true
       # #2067 (the CEO, 14:40 UTC; #47's case: m1/m1b/collect-balance/complete-owed couldn't run on an empty database): the live tables'
       # structure (no rows; config/verify_schema, as a verify's read, r2j) in the test databases a builder's tests use, lv_main and tvh.
       # Never fatal: without it, tests make their own tables as before.
@@ -583,13 +573,12 @@ jobs:
           OUT: live-read
         run: |
           mkdir -p live-read
-          bash tools/page-audit/pw-install.sh >/dev/null 2>&1 || true
           node tools/page-audit/live-read.mjs || echo "::warning::the live schema wasn't read"
           if [ ! -s live-read/schema.sql ]; then echo "::warning::no live schema (live-read/schema.json says why); tests that need tables make their own"; exit 0; fi
           for db in lv_main tvh; do
-            docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
-              && docker exec -i ${{ job.services.mariadb.id }} mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
-              && echo "$db: $(docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
+            docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
+              && docker exec -i "$TV_DB_CONTAINER" mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
+              && echo "$db: $(docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
             [ -s "schema-$db.err" ] && head -5 "schema-$db.err"
           done
       # capacity again just before the call (a group after the first may meet a hold the read didn't)
@@ -712,6 +701,7 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
   plan:
+    # site-tests: none (it writes a ticket's scope and Done-when; it runs no test; #2377)
     # #2035 r3 (the CEO's order 2): the Do tickets whose scope or Done when is missing, one PM call per group, by the plan step's route now
     needs: read
     if: needs.read.outputs.pn != '' && needs.read.outputs.pn != '0'

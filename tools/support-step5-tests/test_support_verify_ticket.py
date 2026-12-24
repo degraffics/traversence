@@ -172,6 +172,23 @@ def test_a_check_proved_by_its_named_test():
     assert sv.judge_item({}, pl2, [], [{'test': 'tools/support-step3-tests/page.php', 'ok': True, 'output': out}])[0] == 'Go'
 
 
+def test_a_shared_proof_reads_the_check_before_it_too():
+    # #2377 (move 20815 item 3): "A; B (test: A; B)": the proof sits after B, but its PASS line says A too, so code reads A (ticket 2's item 2)
+    t = ('Same, ticket at Planning or with no Done-when · #du-pre names the missing item with its way forward; both send buttons disabled with that title '
+         '(tools/support-step3-tests/page.php: #du-pre names the missing item with its way forward; both send buttons disabled with that title).')
+    pl = sv.item_plan({'n': 2, 'text': t, 'pages': []}, ticket=2)
+    assert [c['kind'] for c in pl['checks']] == ['bytest', 'bytest'], pl['checks']
+    out = 'PASS blocked: #du-pre names the missing item with its way forward; both send buttons disabled with that title\n'
+    v, ev = sv.judge_item({}, pl, [], [{'test': 'tools/support-step3-tests/page.php', 'ok': True, 'output': out}])
+    assert v == 'Go', ev
+    pl2 = sv.item_plan({'n': 2, 'text': t.replace('(tools/support-step3-tests/page.php: #du-pre names the missing item with its way forward; ', '(tools/support-step3-tests/page.php: '), 'pages': []}, ticket=2)
+    assert pl2['checks'][0]['kind'] == 'unread'   # a proof that doesn't say it never reads it
+    short = sv.item_plan({'n': 3, 'text': 'Same · go; the tag shows good (tools/support-step3-tests/page.php: the tag shows good, go)', 'pages': []}, ticket=2)
+    assert short['checks'][0]['kind'] == 'unread', short['checks']   # under three words: never read off another check's line
+    part = sv.item_plan({'n': 4, 'text': 'Same · the tag shows; the badge shows good (tools/support-step3-tests/page.php: the tag showstopper; the badge shows good)', 'pages': []}, ticket=2)
+    assert part['checks'][0]['kind'] == 'unread', part['checks']   # whole words only: "the tag shows" is not in "the tag showstopper"
+
+
 def test_a_proved_check_fails_on_its_fail_line_and_is_unread_without_its_line():
     pl = sv.item_plan({'n': 1, 'text': B4b, 'pages': []})
     k = [(c['kind'], c['text'], len(c.get('proofs') or [])) for c in pl['checks']]
