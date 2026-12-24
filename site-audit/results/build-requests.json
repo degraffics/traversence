@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T10:05:38.882Z",
+ "at": "2026-12-24T11:45:05.954Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8281,7 +8281,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (31 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (32 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10154,7 +10154,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10661,7 +10661,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 7, accounted for 1 (received 7, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "why": "It stays down: open since Dec 24, 11:10 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11032,7 +11032,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
-   "session": "",
+   "session": "PM task call (2272-261224105545)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -11051,7 +11051,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12370,7 +12370,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 1:02 AM UTC · last started Dec 24, 12:02 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6432. Opened by the system; ",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 11:04 AM UTC · last started Dec 24, 10:04 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6453. Opened by the system;",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12448,7 +12448,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 24, 12:00 AM UTC · last started Dec 23, 11:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6428. Opened by the sy",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 24, 12:00 AM UTC · last started Dec 23, 11:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6428. Opened by the sy",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12588,84 +12588,6 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2368 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2370,
-   "at_utc": "2026-12-24T09:50:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 24, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 38 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2370 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2371,
-   "at_utc": "2026-12-24T10:05:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: stage:preflight stays down",
-   "what": "Alarm: stage:preflight stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 24, 09:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6439. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
-   "source": "The system: an alarm (ops:pf:stopped)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2371 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -13055,7 +12977,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 34,
+   "count": 29,
    "last_day": [
     {
      "record": 41529,
@@ -13207,7 +13129,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18628,
+   "agent": 18663,
    "escalation": 145,
    "substitution": 479,
    "person": 3805,
@@ -13321,7 +13243,7 @@
    },
    {
     "day": "2026-12-24",
-    "agent": 27,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -13403,7 +13325,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1270,
+    "agent": 1297,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13427,7 +13349,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14520,
+    "agent": 14527,
     "escalation": 121,
     "substitution": 241,
     "person": 1278,
@@ -13459,7 +13381,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 40,
+    "agent": 41,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14604,8 +14526,17 @@
    },
    {
     "day": "2026-12-24",
+    "role": "Guard rails",
+    "agent": 27,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-24",
     "role": "Project Manager",
-    "agent": 26,
+    "agent": 33,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14623,7 +14554,7 @@
    {
     "day": "2026-12-24",
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14810,12 +14741,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 191,
+  "planning": 189,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
   "confirmation": 98,
   "stuck": 46,
-  "done": 222
+  "done": 216
  }
 }
