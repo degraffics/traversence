@@ -4924,6 +4924,22 @@
    },
    "n": 21089,
    "at": "2026-12-24T17:05:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "checkout.py: a function-level claim must not let a builder edit other functions in the same file another ticket holds; overlapping edits are refused, not noted",
+    "why": "2026-12-24: #2380's builder got function claims on SupportRun.php while #2379 held onTask/watchdog, and edited those too; checkout.py only printed a 'Note: build against the live version', and the zip check (whole file) then blocked #2379's send until #2380 released (move 21087).",
+    "source": "tools/page-audit/checkout.py; #2380 moves 21087; #2379 send block 2026-12-24 ~17:00 UTC; CLAUDE.md R10",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "session manager (machinery, Jason's rule move 20950)",
+    "done_when": "1. checkout.py refuses a claim (whole-file or function) whose zip would change a function another open ticket holds, naming the holder.\n2. The zip check and checkout.py judge the same unit (function or file), so a claim checkout.py accepts never blocks another ticket's zip.\n3. Tests for both."
+   },
+   "n": 21090,
+   "at": "2026-12-24T17:06:00Z"
   }
  ],
  "last_n": 21064
