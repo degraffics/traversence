@@ -9,6 +9,9 @@ $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $i = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . ($c || $i === null ? '' : ' — ' . mb_substr(json_encode($i, JSON_UNESCAPED_UNICODE), 0, 500)) . "\n"; if (!$c) $fails++; };
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php';
+// the live mirror carries the queue's pause (app/data/support-paused.json): this test runs with no pause, as pause_allow.php does, the file put back after (#2380; Release & QA move 21262)
+$pfNde = $app . '/data/support-paused.json'; $keptNde = is_file($pfNde) ? (string) file_get_contents($pfNde) : null;
+if ($keptNde !== null) { unlink($pfNde); register_shutdown_function(function () use ($pfNde, $keptNde) { if (!is_file($pfNde)) file_put_contents($pfNde, $keptNde); }); }
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied', 'users', 'control_log', 'control_alarms'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
 $pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
@@ -157,4 +160,5 @@ $ok('a follow test that cannot read the Work queue gives 0 (no dead end) and ope
 $src = (string) file_get_contents($app . '/lib/SupportRun.php'); $wd = substr($src, strpos($src, 'public static function watchdog('), 6000);
 $ok('the watchdog\'s follower branch runs before the timeout query, which excludes "waiting for Work #%"', strpos($wd, 'self::wakeFollowers($pdo, 0, $limit)') !== false && strpos($wd, 'self::wakeFollowers($pdo, 0, $limit)') < strpos($wd, "t.next_step NOT LIKE 'waiting for Work #%'") && substr_count($src, 'self::followed($pdo, ') === 2);
 
+if ($keptNde !== null) file_put_contents($pfNde, $keptNde);
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);
