@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2300,
-   "record": {
-    "kind": "result",
-    "body": "Building (senior CEO's go, move 20551 handoff): Releases.php: smokeItem timeout (no answer) with other pages answering = couldn't check (null), not a failure; publishPart 'checks' passing lifts paused; tick re-checks paused live releases (max 12, each tick), pass clears paused. Test tools/release-tests/smoke-signin-2271.php 17/17. Then #784 should clear on the next tick; then #2258's press step dropped.",
-    "role": ""
-   },
-   "n": 20558,
-   "at": "2026-12-18T21:15:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "new": {
     "gauge": "area:issues",
@@ -4661,7 +4650,18 @@
    },
    "n": 20957,
    "at": "2026-12-24T16:17:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2374,
+   "record": {
+    "kind": "decision",
+    "body": "Build gate (after the fact; the release went live before this review): No-go on checks, not on code. Tests run on the live mirror: session_door.php 97/97, test_support_move_session.py 23/23, r5a.php 66/66, test_support_move_result.py 12/12, test_r5t_move.py 3/3, pause_allow.php 13/13 (on a copy). deliveries/session-door-2374.json live, all 6 files re-hashed equal; the shipped map is byte-equal to releases/; FAQ 0090 present. Gaps: Done-when item 2 (the ticket's thread shows the session's records) and item 3 (a new Work ticket opens its support ticket) have no defined check in handoffs/2374-map.json (its two live reads look only for the list row). Go once checks for items 2 and 3 are defined and run on live.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 20958,
+   "at": "2026-12-24T16:18:50Z"
   }
  ],
- "last_n": 20957
+ "last_n": 20958
 }
