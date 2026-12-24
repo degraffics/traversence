@@ -272,7 +272,7 @@ class CmdLand(unittest.TestCase):
                 def __init__(self, repo):
                     pass
             @staticmethod
-            def pushed_tip(*a, **k):   # a tip someone else pushed: never to be keyed (CTO r6 should-fix)
+            def pushed_tip(*a, **k):   # a tip someone else pushed: catches cmd_land keying through landing.pushed_tip again (it doesn't call it today)
                 return 'c' * 40
 
             @staticmethod

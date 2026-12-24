@@ -44,6 +44,11 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 - **An unmerged resend is skipped until someone pushes, or until the 6-hour trim** of the queue file (then it is tried once more). Its "sent, not merged" record is keyed `release-send <head12>` on the last head this run pushed itself (its outputs, or land's rebuild), never a head someone else pushed meanwhile (CTO r5). `cmd_land` is tested with its seams stood in for these cases: the key, the skip, a marker other than "now", a swapped zip, and landed. The resend commit is made with `--allow-empty`, so identical outputs never crash it. Release & QA r4 found this retry loop.
 - **Untested end to end** (Done-when 4's first live release is the proof): `cmd_send`, `claims_on_main`, `cmd_land` against real git and GitHub, the gate re-read, the rebuild carrying the Handover line, and the forged-commit case run through `cmd_next` (its test only reads the source).
 
+## r7–r8
+
+- **`land()` merges and keys only the sha its own rebuild pushed** (`rebuild(pushed=)`), never a tip fetched afterwards (CTO r6). `test_land`'s `test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed` pushes inside that window. It fails when `expect` comes from `pushed_tip()` again, so it is mutation-checked (Release & QA r7).
+- **An unmerged PR's next step:** a new push that touches `releases/handover/` is tried at once; any other is tried at the next 15-minute run.
+
 ## Known limits (for the Tier 4 session, move 21166)
 
 - **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.

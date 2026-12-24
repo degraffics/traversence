@@ -120,15 +120,16 @@ class Land(unittest.TestCase):
         self.main_moves({'deliveries/other.json': REC % ('other.zip', '2026-12-10 16:40 UTC')})
         tmp, origin = self.tmp, self.origin
 
-        class Intruder(FakeGH):
-            calls = 0
-            def pr(self, n):
-                Intruder.calls += 1
-                if Intruder.calls == 2:   # just after the rebuild: someone pushes to the branch
-                    w = os.path.join(tmp, 'intruder'); sh(tmp, 'git', 'clone', '-q', '-b', 'claude/task-21', origin, w)
-                    write(w, 'notes2.md', 'later\n'); commit(w, 'a later push'); sh(w, 'git', 'push', '-q', 'origin', 'claude/task-21')
-                return FakeGH.pr(self, n)
-        gh = Intruder(self.origin, 'claude/task-21'); seen = []
+        real = land.rebuild
+
+        def rebuild_then_intrude(*a, **k):   # someone pushes in the window right after the rebuild's own push
+            why = real(*a, **k)
+            w = os.path.join(tmp, 'intruder'); sh(tmp, 'git', 'clone', '-q', '-b', 'claude/task-21', origin, w)
+            write(w, 'notes2.md', 'later\n'); commit(w, 'a later push'); sh(w, 'git', 'push', '-q', 'origin', 'claude/task-21')
+            return why
+        land.rebuild = rebuild_then_intrude
+        self.addCleanup(setattr, land, 'rebuild', real)
+        gh = FakeGH(self.origin, 'claude/task-21'); seen = []
         ok, line = land.land('v21.zip', gh, self.job, expect=verified, pr_number=0, on_push=seen.append)
         self.assertFalse(ok, line); self.assertIn('head moved', line); self.assertFalse(gh.merged)
         intruder = sh(self.tmp, 'git', '--git-dir=' + self.origin, 'rev-parse', 'refs/heads/claude/task-21')
