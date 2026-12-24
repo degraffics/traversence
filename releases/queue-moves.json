@@ -5452,6 +5452,19 @@
    },
    "n": 21136,
    "at": "2026-12-24T17:58:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "record": {
+    "kind": "incident",
+    "body": "R7 / R17 regression from release #843, found by the code's live read (support-live-read run 51638796297): /admin/dashboard/support?sq_st=all at 1280 now scrolls sideways (page 1432 wide; table.sq-t right edge at 1432). The 16:13 UTC read before #843 had no sideways scroll at 1280; 390 still passes, and the ticket page /admin/dashboard/support/25 passes at both widths. Cause: support-console.php now loads tv-time.js, and the list's Date and Due cells are date-only <time data-tv-time> ('n/j/y'), which tv-time paints in its long form with a clock ('Dec 24, 4:05 PM MST'), so the columns widen. Fix (r2): the list's Date and Due stay date-only, as the ticket page's Due does; its other times keep their zone.",
+    "role": "",
+    "etype": "verify-unread",
+    "eby": "Builder #2379 / release #843"
+   },
+   "n": 21137,
+   "at": "2026-12-24T17:58:48Z"
   }
  ],
  "last_n": 21064
