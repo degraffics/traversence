@@ -12,6 +12,17 @@ task_add, task_withdraw, task_done, move, reply, release, question (#2263 A2: a 
 made). The done and cannot forms above keep working.
 The run's start (#2263 A2), sent by support-task.yml's first step, committed to main at once: the site shows the task Running only then:
   support_move.py started <task id> --ticket <id> --call <call id> --run <Actions run id> [--local]
+The session door (Jason, 2026-12-24: "I should see a ticket in the support queue and see everything that has been done even though you are
+bypassing the agents and working as sessions"). A session's request is a support ticket first, opened through the one door
+(SupportIntake::receive('session', ...), its fields conformed by app/data/support-intake-map.json's session map; a field no rule decides is
+flagged "needs mapping"), and the session's records land on that ticket's thread with its role, session and cost (the TaskCall shape):
+  support_move.py new --subject "<what>" --request "<the request as received>" --category <Issue|Request|...|machinery|process>
+                  --area <module/section> [--tier 1-5] [--priority 1-4] [--done-when "<checks>"] [--asked-by Jason] [--why "..."]
+                  --role "<the role it acts as>" --session <session id> [--key <its own key>] [--link <url>]... [--work <Work id>] [--local]
+  support_move.py record (--ticket <id> | --key <key>) <start|decision|question|answer|action|files|release|result|end> --note "..."
+                  --role "<role>" --session <session id> [--link <PR, commit or queue move>]... [--context <k>] [--cost <usd>] [--local]
+new's key (default: made from the session and the subject) finds the ticket again, so a record can name it before its number is known.
+--work names the Work-queue ticket it is about: that Work ticket's support ticket is the one (linked, never a second).
 """
 import argparse, json, os, sys
 
@@ -161,6 +172,120 @@ def send_event(event, work, evidence, session, go=None, local=False):
         checkout.REL, checkout.norm = old, old_norm
 
 
+CATEGORY_WORDS = ('Issue', 'Request', 'Question', 'Correction', 'Account', 'Billing', 'Report', 'Decision', 'Alert',
+                  'machinery', 'process', 'bug', 'fix', 'change', 'build', 'alarm', 'alert')   # the session map's allowed and table words
+RECORD_KINDS = ('start', 'decision', 'question', 'answer', 'action', 'files', 'release', 'result', 'end')   # SupportIntake::RECORD_KINDS
+
+
+def session_key(session, subject):
+    """A new request's default key: the same session and subject give the same key, so a move sent twice is one ticket."""
+    import hashlib
+    return 'ses-' + hashlib.sha1(('%s|%s' % (str(session).strip(), ' '.join(str(subject).split()).lower())).encode('utf-8')).hexdigest()[:12]
+
+
+def add_new(d, subject, request, category, area, role, session, tier=None, priority=None, done_when='', asked_by='', why='', key='', links=None, work=0):
+    """The session door: {n, event: new, key, subject, request, category, area, [tier, priority, done_when, asked_by, why], role, session, links,
+    evidence}. Refused here before it is sent: no subject, request, role or session, a category word the map has no rule for, an area that is not
+    module/section, a tier or priority out of range. Pure: edits d, returns (n, key)."""
+    subject, request, role, session = ' '.join(str(subject).split()), str(request).strip(), str(role).strip(), str(session).strip()
+    if not subject or not request:
+        raise SystemExit('refused: a new ticket says what it is (--subject) and the request as received (--request)')
+    if not role or not session:
+        raise SystemExit('refused: name the role the session acts as (--role) and the session (--session)')
+    if category not in CATEGORY_WORDS and category.capitalize() not in CATEGORY_WORDS:
+        raise SystemExit('refused: --category is one of ' + ', '.join(CATEGORY_WORDS))
+    import re as _re
+    if not _re.fullmatch(r'[a-z0-9_]+/[a-z0-9_]+', str(area or '')):
+        raise SystemExit('refused: --area is an admin module/section, like config/workflows (app/admin/manifests.php)')
+    if tier is not None and int(tier) not in (1, 2, 3, 4, 5):
+        raise SystemExit('refused: --tier is 1 to 5')
+    if priority is not None and int(priority) not in (1, 2, 3, 4):
+        raise SystemExit('refused: --priority is 1 (Critical) to 4 (Routine)')
+    key = str(key).strip() or session_key(session, subject)
+    n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
+    m = {'n': n, 'event': 'new', 'key': key[:120], 'subject': subject[:255], 'request': request[:8000], 'category': category, 'area': area,
+         'role': role[:40], 'session': session[:80], 'links': [str(x).strip()[:300] for x in (links or []) if str(x).strip()],
+         'evidence': 'Session %s (%s) opens a support ticket: %s' % (session[:80], role[:40], subject[:200])}
+    for k, v in (('tier', tier), ('priority', priority)):
+        if v is not None:
+            m[k] = int(v)
+    if int(work or 0) > 0:   # about a Work-queue ticket: its support ticket is the one (linked, never a second)
+        m['work'] = int(work)
+    for k, v in (('done_when', done_when), ('asked_by', asked_by), ('why', why)):
+        if str(v or '').strip():
+            m[k] = str(v).strip()[:2000]
+    d['moves'].append(m)
+    return n, m['key']
+
+
+def add_record(d, kind, note, role, session, ticket=0, key='', links=None, context=None, cost=None):
+    """A session's record on its support ticket {n, event: record, ticket|key, kind, note, role, session, links, context_k, cost_usd, evidence}.
+    Pure: edits d, returns n."""
+    if kind not in RECORD_KINDS:
+        raise SystemExit('refused: a record is one of ' + ', '.join(RECORD_KINDS))
+    if not str(note).strip():
+        raise SystemExit('refused: a record says what happened (--note)')
+    if not str(role).strip() or not str(session).strip():
+        raise SystemExit('refused: name the role the session acts as (--role) and the session (--session)')
+    if not int(ticket or 0) and not str(key or '').strip():
+        raise SystemExit('refused: a record names its ticket (--ticket <id>) or its key (--key)')
+    n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
+    m = {'n': n, 'event': 'record', 'kind': kind, 'note': str(note).strip()[:8000], 'role': str(role).strip()[:40], 'session': str(session).strip()[:80],
+         'links': [str(x).strip()[:300] for x in (links or []) if str(x).strip()], 'evidence': str(note).strip()[:2000]}
+    if int(ticket or 0):
+        m['ticket'] = int(ticket)
+    if str(key or '').strip():
+        m['key'] = str(key).strip()[:120]
+    if context is not None:
+        m['context_k'] = max(0, min(int(context), 100000))
+    if cost is not None:
+        m['cost_usd'] = round(max(0.0, min(float(cost), 100000.0)), 2)
+    d['moves'].append(m)
+    return n
+
+
+def send(apply, msg, local=False):
+    """A move written to releases/support-moves.json on main (one commit, retried when another push wins), or the local file."""
+    if local:
+        d = json.load(open(FILE)) if os.path.exists(FILE) else {'moves': []}
+        res = apply(d)
+        with open(FILE, 'w') as f:
+            json.dump(d, f, indent=1); f.write('\n')
+        return res
+    import checkout
+    old, checkout.REL = checkout.REL, REL
+    old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) and isinstance(d.get('moves'), list) else {'moves': []})
+    try:
+        return checkout.commit_to_main(apply, msg)
+    finally:
+        checkout.REL, checkout.norm = old, old_norm
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'new':
+        a = argparse.ArgumentParser(prog='support_move.py new')
+        for f in ('--subject', '--request', '--category', '--area', '--role', '--session', '--done-when', '--asked-by', '--why', '--key'):
+            a.add_argument(f, default='')
+        a.add_argument('--tier', type=int); a.add_argument('--priority', type=int); a.add_argument('--link', action='append', default=[])
+        a.add_argument('--work', type=int, default=0, help='the Work-queue ticket it is about: its support ticket is the one, linked')
+        a.add_argument('--local', action='store_true')
+        x = a.parse_args(sys.argv[2:])
+        ses = x.session or (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
+        n, k = send(lambda d: add_new(d, x.subject, x.request, x.category, x.area, x.role, ses, x.tier, x.priority, x.done_when, x.asked_by, x.why, x.key, x.link, x.work),
+                    'Support move: new ticket (%s)' % ses[:40], x.local)
+        print('move', n, 'key', k)
+        sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == 'record':
+        a = argparse.ArgumentParser(prog='support_move.py record')
+        a.add_argument('kind', choices=RECORD_KINDS); a.add_argument('--ticket', type=int, default=0); a.add_argument('--key', default='')
+        a.add_argument('--note', default=''); a.add_argument('--role', default=''); a.add_argument('--session', default='')
+        a.add_argument('--link', action='append', default=[]); a.add_argument('--context', type=int); a.add_argument('--cost', type=float)
+        a.add_argument('--local', action='store_true')
+        x = a.parse_args(sys.argv[2:])
+        ses = x.session or (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
+        print('move', send(lambda d: add_record(d, x.kind, x.note, x.role, ses, x.ticket, x.key, x.link, x.context, x.cost),
+                           'Support move: %s record (%s)' % (x.kind, ses[:40]), x.local))
+        sys.exit(0)
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'result':
         a = argparse.ArgumentParser(prog='support_move.py result')

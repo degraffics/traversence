@@ -1,7 +1,7 @@
 {
  "title": "Support queue: intake conformance maps",
  "version": 1,
- "decision": "decisions/0184 §1 (fields and their allowed values), §7 (intake), §8 (playbooks); ticket #2263 r5a",
+ "decision": "decisions/0184 §1 (fields and their allowed values), §7 (intake), §8 (playbooks); ticket #2263 r5a; the session and system sources: Jason, 2026-12-24 (the session door)",
  "_about": "SupportIntake::receive(source, payload) is the one door every ticket enters by. Each source below says, as data, how its own record becomes a ticket's fields. A mapped value comes from a rule applied to the source's own data (first rule that matches wins; the rule that decided is written on the ticket). Where no rule decides, the field is flagged 'needs mapping: <field>' on the ticket, its provisional value is stored (the ticket can't exist without one) and the first task, Diagnose's 'confirm category and area', settles it; a flag is never silently a default. The app/data copy of this file is byte-equal to this one (a test keeps them equal).",
  "rule_ops": {
   "eq": "the source field, trimmed, equals value (case-insensitive)",
@@ -10,7 +10,8 @@
   "nonempty": "the source field has something in it",
   "table": "the source field is a key of table; the answer is that key's value",
   "path_in_text": "the fields in 'fields' name exactly one /admin/<module>/<section> that is in app/admin/manifests.php",
-  "int_in": "the source field is a whole number in the list value; the answer is that number"
+  "int_in": "the source field is a whole number in the list value; the answer is that number",
+  "allowed": "the source field is itself one of the values 0184 §1 allows for the field (a session names it: --category, --area); the answer is that value"
  },
  "allowed": {
   "channel": ["Founder", "Staff", "Customer", "Business", "Audit", "System", "Agent"],
@@ -71,12 +72,93 @@
     "request": {"join": [["what", ""], ["why", "Why: "], ["done_when", "Done when: "]]},
     "sent_by": {"first_of": ["asked_by", "who"]}
    }
+  },
+  "session": {
+   "about": "A Claude session's request as tools/page-audit/support_move.py new writes it (releases/support-moves.json; SupportRun::fromGit). Jason, 2026-12-24: \"I should see a ticket in the support queue and see everything that has been done even though you are bypassing the agents and working as sessions.\" The session names its fields; each is taken only where it is a value 0184 §1 allows, else flagged. Its key (the session's own id for the request) finds the open ticket again, so its records land there. A request about a Work-queue ticket names it (work): that Work ticket's support ticket is the one, linked, never a second (its legacy_task_id).",
+   "id_field": "key",
+   "legacy_column": "support_tickets.intake_key (session:<key>)",
+   "info_fields": ["key", "session", "role", "asked_by", "work", "links"],
+   "provisional": {"channel": "Agent", "category": "Request", "area": "config/workflows", "priority": 4, "tier": 1},
+   "fields": {
+    "channel": {
+     "rules": [
+      {"op": "eq", "field": "asked_by", "value": "Jason", "then": "Founder", "why": "the request is the Founder's (asked_by Jason)"},
+      {"op": "nonempty", "field": "session", "then": "Agent", "why": "opened by a session acting as a role"}
+     ]
+    },
+    "category": {
+     "rules": [
+      {"op": "allowed", "field": "category", "why": "the session named an allowed category"},
+      {"op": "table", "field": "category", "table": {"machinery": "Issue", "process": "Request", "bug": "Issue", "fix": "Issue", "change": "Request", "build": "Request", "alarm": "Alert", "alert": "Alert"}, "why": "the session's word for it: machinery or a bug is an Issue in the machine; a process change or a build is a Request"}
+     ]
+    },
+    "area": {
+     "rules": [
+      {"op": "allowed", "field": "area", "why": "the session named an admin module/section in app/admin/manifests.php"},
+      {"op": "path_in_text", "fields": ["subject", "request", "done_when"], "why": "the request's own words name one admin page"}
+     ]
+    },
+    "priority": {
+     "rules": [
+      {"op": "int_in", "field": "priority", "value": [1, 2, 3, 4], "why": "the session's priority number (1 Critical to 4 Routine)"},
+      {"op": "table", "field": "priority", "table": {"critical": 1, "urgent": 2, "due": 3, "routine": 4}, "why": "the session's priority word"}
+     ]
+    },
+    "tier": {
+     "rules": [
+      {"op": "int_in", "field": "tier", "value": [1, 2, 3, 4, 5], "why": "the session's tier"}
+     ]
+    },
+    "subject": {"copy": "subject", "max": 255},
+    "request": {"join": [["request", ""], ["why", "Why: "], ["done_when", "Done when: "]]},
+    "sent_by": {"first_of": ["asked_by", "session"]}
+   }
+  },
+  "system": {
+   "about": "What the site's own code finds wrong (FAILURE-IS-A-TICKET; app/data/release-job-system.txt's door rule): SupportIntake::receive('system', ['id' => '<stable id>', 'what', 'detail', 'component'], $pdo) from the stuck-task watchdog, a refused support move, an unapplied Batch answer, a missing runner, the queue pull, an .env line skipped, a Batch release job not sent, staff logins and the test accounts. Before this map had it, every such call was skipped (each is guarded by isset(sources['system'])) and no ticket was made. Its stable id finds the open ticket again: one ticket per finding, never a stream.",
+   "id_field": "id",
+   "legacy_column": "support_tickets.intake_key (system:<id>)",
+   "info_fields": ["id", "component", "type", "line_id", "ok"],
+   "provisional": {"channel": "System", "category": "Alert", "area": "config/alarms", "priority": 3, "tier": 1},
+   "fields": {
+    "channel": {
+     "rules": [
+      {"op": "nonempty", "field": "id", "then": "System", "why": "raised by the site's own code (a stable finding id)"}
+     ]
+    },
+    "category": {
+     "rules": [
+      {"op": "nonempty", "field": "what", "then": "Alert", "why": "a failure the site found in itself is an Alert (0184 §1)"}
+     ]
+    },
+    "area": {
+     "rules": [
+      {"op": "table", "field": "component", "table": {"support-queue": "dashboard/support", "support-run": "dashboard/support", "releases": "config/releases", "staff-logins": "backoffice/logins", "test-accounts": "config/testaccounts", "scheduler": "config/scheduler", "alarms": "config/alarms", "queue": "config/control", "control": "config/control"}, "why": "the component that raised it is one admin section"},
+      {"op": "allowed", "field": "component", "why": "the component is itself an admin module/section"},
+      {"op": "path_in_text", "fields": ["what", "detail"], "why": "the finding's own words name one admin page"}
+     ]
+    },
+    "priority": {
+     "rules": [
+      {"op": "int_in", "field": "priority", "value": [1, 2, 3, 4], "why": "the finding's own priority number"},
+      {"op": "table", "field": "level", "table": {"critical": 1, "urgent": 2, "due": 3, "routine": 4}, "why": "the finding's own level"}
+     ]
+    },
+    "tier": {
+     "rules": [
+      {"op": "int_in", "field": "tier", "value": [1, 2, 3, 4, 5], "why": "the finding's own tier"}
+     ]
+    },
+    "subject": {"copy": "what", "max": 255},
+    "request": {"join": [["what", ""], ["detail", "Detail: "], ["line", "Line: "]]},
+    "sent_by": {"first_of": ["by", "component"]}
+   }
   }
  },
  "first_batch": {
   "source": "work_queue",
   "_about": "The 12 tickets Jason asked for (2026-12-18: 'put todays work tickets and 5 of the previous founder tickets into the support queue so I can test it'). Nothing is read or written until 'approved' names who approved this map and when (the Senior CEO session, for Jason); the clock's script (support_tick.php) then takes each once, by its legacy id, so a second run adds nothing.",
   "approved": "Senior CEO (Tier 4), Prior Ruling Check on #2263, move 20461",
-  "ids": [2258, 2261, 2263, 2271, 2272, 2266, 2274, 2260, 2174, 2162, 2161, 2160]
+  "ids": [2258, 2261, 2263, 2271, 2272, 2266, 2274, 2260, 2174, 2162, 2161, 2160, 2328, 2330, 2332, 2333, 2334]
  }
 }

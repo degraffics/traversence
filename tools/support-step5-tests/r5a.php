@@ -32,11 +32,11 @@ $validate = function (array $m) use ($I): array {
             $rules = (array) ($src['fields'][$f]['rules'] ?? []);
             if (!$rules) $bad[] = "$name: $f has no rule";
             foreach ($rules as $i => $r) {
-                if (!in_array($r['op'] ?? '', ['eq', 'in', 'prefix', 'nonempty', 'table', 'path_in_text', 'int_in'], true)) $bad[] = "$name.$f rule $i: unknown op";
+                if (!in_array($r['op'] ?? '', ['eq', 'in', 'prefix', 'nonempty', 'table', 'path_in_text', 'int_in', 'allowed'], true)) $bad[] = "$name.$f rule $i: unknown op";
                 if (trim((string) ($r['why'] ?? '')) === '') $bad[] = "$name.$f rule $i: no why (the rule is written on the ticket)";
                 if (isset($r['then']) && !$I::allowed($f, $r['then'])) $bad[] = "$name.$f rule $i: '" . $r['then'] . "' isn't allowed";
                 foreach ((array) ($r['table'] ?? []) as $k => $v) if (!$I::allowed($f, $v)) $bad[] = "$name.$f rule $i: table $k → $v isn't allowed";
-                if (!in_array($r['op'] ?? '', ['table', 'path_in_text', 'int_in'], true) && !isset($r['then'])) $bad[] = "$name.$f rule $i: no 'then'";
+                if (!in_array($r['op'] ?? '', ['table', 'path_in_text', 'int_in', 'allowed'], true) && !isset($r['then'])) $bad[] = "$name.$f rule $i: no 'then'";
             }
         }
         foreach (['subject', 'request', 'sent_by'] as $f) if (!isset($src['fields'][$f])) $bad[] = "$name: $f isn't mapped";

@@ -1,0 +1,268 @@
+{
+ "ticket": 2374,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "session-door-2374",
+ "checked_against": "degraffics/traverse-3way-sync main 815e33c (Sync: 2026-12-24 14:27 UTC); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onSessionNew"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onSessionRecord"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:record"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:linkWork"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:add"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:ensureTaskColumns"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-intake-map.json"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-intake-map.json",
+   "access": "read",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:conform",
+  "app/lib/SupportIntake.php:fromWorkQueue",
+  "app/lib/SupportIntake.php:takeDoneWhen",
+  "app/lib/SupportIntake.php:noGo",
+  "app/lib/SupportQueue.php:open",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportRun.php:fromGit"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportIntake.php:record",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "record(",
+     "RECORD_KINDS",
+     "cost_usd",
+     "support_thread",
+     "session record"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QueueDispatch.php:457",
+     "app/lib/QueueDispatch.php:347",
+     "app/lib/SupportQueue.php:358",
+     "tools/page-audit/queue.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:linkWork",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "receive('work_queue'",
+     "fromWorkQueue",
+     "runApproved",
+     "legacy_task_id"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:runApproved",
+     "app/lib/SupportIntake.php:fromWorkQueue",
+     "tools/support-step5-tests/r5a.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:byKey",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "intake_key",
+     "legacy_task_id = ?",
+     "system_tickets"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:receive",
+     "app/lib/SystemTickets.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:allowedValues",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "allowed(",
+     "CHANNELS",
+     "CATEGORIES",
+     "areas()"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:allowed",
+     "app/lib/SupportQueue.php:CHANNELS,"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:onSessionNew",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "support_move.py new",
+     "event' => 'new",
+     "fromSession",
+     "session door"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TicketIntake.php:fromSession",
+     "app/lib/GaugeTasks.php:fromGit"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:onSessionRecord",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "event' => 'record",
+     "support_move.py record",
+     "QueueDispatch::record"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QueueDispatch.php:457",
+     "app/lib/GaugeTasks.php:fromGit"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the queue list's subject column",
+   "expected": "a row 'Ticket the playbook fix' (channel Founder, Request, config/workflows)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the queue list's subject column",
+   "expected": "a row 'Ticket the playbook fix'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
