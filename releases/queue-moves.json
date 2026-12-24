@@ -6147,6 +6147,17 @@
    },
    "n": 21204,
    "at": "2026-12-24T18:52:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r6 (Release & QA): Go. Commit b2cc8a3 (PR #2874), diff b7b3cf0..b2cc8a3: release_send.py, release_send_test.py, handoffs/2383-build.md only. QA counts: release_send_test 23 OK (r5 18; +5 CmdLand, none dropped); gates_test 15 OK; test_db_config_test 7 OK; pytest session_hooks+test_land+send_runs_tests_2067+send_ticket+send_prestage 70 passed. No regression since r5. Switch-off unchanged: no workflow, rules.json or hook change; release_send_only stays false. r5 should-fixes: (a) the self-stub assert removed; CmdLand now keys through cmd_land and proves cmd_next skips that head (no handover, no record). (b) the key is mine[-1], only heads this run pushed (put_outputs, or land's rebuild via the existing on_push); cmd_land no longer calls pushed_tip; meets CTO r5 must-fix 1. (c) record and refusal text say a refused head is tried again after the 6-hour trim. if True: removed, flat flow, same checks in order. cmd_land tests: key, skip, marker not now (no claims, no land), swapped zip (no land), landed. Record truthful: lists cmd_land against real git/GitHub as untested, Done-when 4's live release as the proof. Done-whens 1-3 name tests; 4 names no_person.py on the first live release. Must-fix: none. Should-fix: (1) test_a_head_someone_else_pushed_is_never_keyed's first assert is vacuous: no seam yields 'c'*40. Give the fake landing a pushed_tip that returns 'c'*40 so a regression to pushed_tip fails it. (2) Residual race in land.py: after rebuild(lease=expect), expect = pushed_tip() re-fetches the remote, so a push landing between the rebuild's push and that fetch is passed to on_push and keyed. The window is narrow, and merge stays guarded by expect. Have rebuild return the sha it pushed, or state the limit in the record.'",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21205,
+   "at": "2026-12-24T18:53:33Z"
   }
  ],
  "last_n": 21203
