@@ -5,18 +5,6 @@
    "id": 2379,
    "design": {
     "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "Round 5: in Berlin '(12:59 AM GMT+1 your time)' points to the 25th; the deadline is the 26th. Build: Due's own time carries its date; the FAQ quotes the page. (as its own agent)"
-   },
-   "n": 21021,
-   "at": "2026-12-24T16:37:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
     "role": "editorial-director",
     "verdict": "changes",
     "note": "Round 5: the voice holds, but a time with no date breaks the one form, and the FAQ must quote the page's words exactly. (as its own agent)"
@@ -4651,7 +4639,20 @@
    },
    "n": 21420,
    "at": "2026-12-24T22:38:30Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check at Planning on plan r1 (handoffs/2397-refusal-reasons-plan.md, 5be9611cf): Go, once conditions 1-8 are written into the plan before the PM's Planning Go. No ruling forbids changing #2383's public(); it is a real Suggest a change.\nALREADY SET. Code gives the reason at the refusal: 0184 \u00a73 Package ('Refusal with the reason'), R0, R3a. Every refusal names its next step, owner and time: 0184 \u00a75 note of 2026-12-18. Nothing private in public output: move 21159 (PM: 'must never print or export mirror contents (the repo is public): logs carry file names and hashes only'), 21150 condition 1 (CTO), 21164 M7 (CTO), 21165 (6).\nFULL OUTPUT AS A ONE-DAY ARTIFACT: No, already set (21159 'print or export'; 21150: 'artifacts, logs, refs are public'). Checked now: traversence is public, the mirror is private. The full output can hold live lines and test tails. Precedents the other way do not cover it: live-read.yml (Jason, 2026-11-23; playbook R7) and support-live-read keep rendered pages, beforeafter.yml keeps looks at staging, release-send.yml keeps the handover pair and markers; none is meant to carry mirror source. Move 21408 asks for the artifact outright; it does not say 'if the ADR check allows it' as the plan states. So the PM's Planning Go must accept leaving it out, by name.\nPUBLIC FIELDS: paths, counts, hashes: set (21159, 21164, 21165). Other claim's release, path, test name, code: asked by the PM (21408), who also wrote 21159. Function names, session ids, claim times, release stems, callers: already public by design in releases/checkouts.json (0161) and deliveries/. Mirror short sha: deliveries/ built_on. Rule ids and titles: tools/page-audit/audit.py RULES, in this repo. A line number is not a file line (0184 \u00a75 FAILURE-IS-A-TICKET names file and line). These still widen M7's allowlist, so the CTO confirms them at Tier 4.\nCONDITIONS.\n(1) Correct the sources: M7 is move 21164, the PM's rule is 21159, 21155 is the builder's question and not a ruling. Say plainly that the allowlist is widened, and by which fields.\n(2) Artifact stays out, and the 'refused' marker is cleaned in cmd_send before it is written to ho/, because the 'sent' artifact is itself public; the raw TV_REFUSALS file never goes in ho/.\n(3) One home for Next steps: the plan calls next_step.py the one table, yet codes it lacks get theirs in CODES. Put those in next_step.py too (R3). Each Next names its owner and time (0184 \u00a75 note); the in-flight one names no time.\n(4) The unclassified ticket: queue.py new --type issue (queue.py's header: the site opens or links its support ticket through the one door, SupportIntake::linkWork; support_move.py new is for a session's request with no Work ticket). It is about the tool's missing code, never about the refused release, whose refusal stays on its own ticket (0184 \u00a75 FAILURE-IS-A-TICKET; faq.md, 'Why doesn't a late or stuck ticket get its own follow-up ticket?'). Its title uses only fixed words and a send.py function name found in main's source, since the marker can be forged. The duplicate check reads the open list and the pending titles (ticket.py resolve/pending).\n(5) Integration map with the R3 search behind the new file (0184 \u00a73 note of 2026-12-18; NEW-NEEDS-SEARCH), and the tool that runs each Done-when. The plan has neither.\n(6) Item 6 is incomplete: send.py pipeline_check passes the whole environment to a PHP test that runs the zip's own app/lib code, so TV_REFUSALS reaches it too. Drop it there as well, or state it as a limit.\n(7) Done when: the meaning is kept if it says 'opens a ticket for it', and names the codes that carry no path (stale-mirror, service-lists, ticket) and why. Recorded with queue.py done-when before Planning closes; the next refused handover's record stays the live check.\n(8) The ticket has no goal (21408 goal is empty): the PM names it (R5).\nTIER: the site lists #2397 at tier 2. Its review is Tier 4, the CTO, in a session other than the builder's. It is not one of 0180 \u00a74's seven territories (21163 condition 5); it rests on 21159 and 21166 (Tier 4 for the release-authority workflow) and on amending the CTO's M7. Not Tier 5: no ADR or Founder decision is amended (0180 \u00a73). The PM gives the Planning Go.\nDESIGN GATE: no page, screen or FAQ entry changes, so notpage with its reason is recorded (precedents 21155, 21165, 21166, 21261). Open: no ruling says whether ticket-record or run-log words need the gate; 0184 \u00a73 Design lists wording. The PM settles it with the notpage record.\nNot settled here: whether the live-read and before-after artifacts should stay publicly downloadable. That is outside this ticket.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21421,
+   "at": "2026-12-24T22:38:36Z"
   }
  ],
- "last_n": 21420
+ "last_n": 21421
 }
