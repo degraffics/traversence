@@ -6967,6 +6967,18 @@
    },
    "n": 21299,
    "at": "2026-12-24T19:52:25Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "Round 2: pass. Read the whole paragraph again against the code. 'Work ticket' is used throughout and the Queued-list words are as asked. The timing is true: finished (done or clear), withdrawn and undone wake at once (GaugeTasks::supportClosed -> SupportRun::onWork 'closed' -> wakeFollowers). Other closes and the 24-hour idle rule wake on SupportRun::watchdog, which runs from support_tick every 5 minutes on live (Scheduler::JOBS; SupportQueue::tick -> SupportRun::sweep -> watchdog). '(a stage move or a session on it)' matches followed()'s stage_at and control_ticket_sessions test. The voice fits the neighbouring 180-work-queue files and 0057/R16. One edge case, not a blocker: wakeFollowers wakes at most 30 a run, so a larger backlog takes another 5-minute run. Optional follow-up outside this gate: change 0090's 'work-list item' to 'Work ticket'."
+   },
+   "n": 21300,
+   "at": "2026-12-24T19:52:34Z"
   }
  ],
  "last_n": 21299
