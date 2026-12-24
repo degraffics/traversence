@@ -1,0 +1,154 @@
+<?php
+// The session and system doors (Jason, 2026-12-24: "I should see a ticket in the support queue and see everything that has been done even though you are
+// bypassing the agents and working as sessions"; CLAUDE.md's banner and R0). (a) the conformance map's session and system sources, each field by rule or
+// flagged "needs mapping"; (b) the git door: support_move.py new → SupportRun::fromGit → SupportIntake::receive('session', …), keyed so a second move
+// finds the open ticket; every new Work-queue ticket opens or links its support ticket (SupportIntake::linkWork from GaugeTasks::add and from a
+// queue.py new); the site's own alarms (receive('system', …)) now make one ticket per finding, never a stream; (c) a session's records (start, decision,
+// action with its links, end with its cost) on its ticket's thread, by role and session, the TaskCall shape as evidence. Real classes on MariaDB.
+//   MYSQL_TEST_DSN=… php session_door.php <site root>/app [<repo root>]
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/'); $repo = rtrim($argv[2] ?? dirname(__DIR__, 2), '/');
+if (!is_file($app . '/lib/SupportIntake.php')) { fwrite(STDERR, "usage: php session_door.php <site root>/app [<repo root>]\n"); exit(2); }
+$dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
+putenv('TV_TEST=1');
+require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php'; SupportQueue::$follow = false;
+$pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied', 'control_log', 'control_gauge_tasks'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+SupportQueue::reset(); SupportQueue::ensure($pdo);
+$sent = []; SupportRun::$sender = function (string $ev, array $p) use (&$sent): string { $sent[] = [$ev, $p]; return ''; };   // no real call leaves the test
+$fails = 0; $n = 0;
+$ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 400) : '') . "\n"; if (!$c) $fails++; };
+$S = 'SupportQueue'; $I = 'SupportIntake'; $R = 'SupportRun';
+$count = fn () => (int) $pdo->query('SELECT COUNT(*) FROM support_tickets')->fetchColumn();
+
+// ---- (a) the map ---------------------------------------------------------------------------------------------------------------------------
+$mapApp = (string) file_get_contents($app . '/data/support-intake-map.json'); $mapRepo = (string) @file_get_contents($repo . '/releases/support-intake-map.json');
+$ok('the shipped map is byte-equal to releases/support-intake-map.json', $mapApp === $mapRepo && $mapApp !== '');
+$map = json_decode($mapApp, true);
+$ok('the map has the session and system sources beside work_queue', isset($map['sources']['session'], $map['sources']['system'], $map['sources']['work_queue']));
+$ok('the allowed op is described in rule_ops', isset($map['rule_ops']['allowed']));
+foreach (['session', 'system'] as $src) {
+    $m = $map['sources'][$src];
+    foreach ($I::FIELDS as $f) {
+        $ok("$src: $f has rules, each with its why, and an allowed provisional value", !empty($m['fields'][$f]['rules']) && !array_filter($m['fields'][$f]['rules'], fn ($r) => trim((string) ($r['why'] ?? '')) === '') && $I::allowed($f, $m['provisional'][$f] ?? null));
+        foreach ($m['fields'][$f]['rules'] as $i => $r) {
+            if (isset($r['then'])) $ok("$src.$f rule $i: its value is allowed", $I::allowed($f, $r['then']));
+            foreach ((array) ($r['table'] ?? []) as $k => $v) $ok("$src.$f rule $i: table $k → $v is allowed", $I::allowed($f, $v));
+        }
+    }
+    foreach (['subject', 'request', 'sent_by'] as $f) $ok("$src: $f is mapped", isset($m['fields'][$f]));
+}
+
+// session: the fields as a session names them
+$ses = ['key' => 'k-1', 'subject' => 'Ticket the playbook fix', 'request' => 'Ticket the playbook fix', 'category' => 'process', 'area' => 'config/workflows', 'tier' => 2, 'priority' => 3, 'asked_by' => 'Jason', 'session' => 'session_X', 'role' => 'Session manager', 'done_when' => 'The three items on move 20716 hold'];
+$c = $I::conform('session', $ses);
+$ok('session: asked by Jason is the Founder channel, by rule', $c['values']['channel'] === 'Founder' && isset($c['rules']['channel']));
+$ok('session: "process" is a Request, "machinery" an Issue, an allowed name is itself', $c['values']['category'] === 'Request' && $I::conform('session', ['category' => 'machinery'] + $ses)['values']['category'] === 'Issue' && $I::conform('session', ['category' => 'correction'] + $ses)['values']['category'] === 'Correction');
+$ok('session: a named area in manifests.php is taken as named', $c['values']['area'] === 'config/workflows' && $c['rules']['area'] !== '');
+$ok('session: tier and priority as given, no flag', $c['values']['tier'] === 2 && $c['values']['priority'] === 3 && $c['flags'] === [], $c);
+$c = $I::conform('session', ['area' => 'nowhere/page', 'category' => 'whatever', 'tier' => '', 'priority' => '', 'asked_by' => ''] + $ses);
+$ok('session: an unknown area, a category word with no rule and no tier or priority are flagged, their provisional values stored', $c['flags'] === ['category', 'area', 'priority', 'tier'] && $c['values']['area'] === 'config/workflows' && $c['values']['channel'] === 'Agent', $c);
+$ok('session: the request joins the request and its Done when; sent by the asker', strpos($c['values']['request'], 'Done when: The three items') !== false && $I::conform('session', $ses)['values']['sent_by'] === 'Jason');
+
+// system: each component the site's own callers send maps to its admin section; one with no section is flagged
+$comp = ['support-queue' => 'dashboard/support', 'support-run' => 'dashboard/support', 'releases' => 'config/releases', 'staff-logins' => 'backoffice/logins', 'test-accounts' => 'config/testaccounts'];
+foreach ($comp as $k => $want) { $c = $I::conform('system', ['id' => 'x-' . $k, 'what' => 'W', 'detail' => 'D', 'component' => $k]); $ok("system: component $k is $want, System channel, an Alert", $c['values']['area'] === $want && $c['values']['channel'] === 'System' && $c['values']['category'] === 'Alert' && !in_array('area', $c['flags'], true), $c); }
+$c = $I::conform('system', ['id' => 'env-skip-1', 'what' => 'The .env file has a line the site skipped', 'detail' => 'd', 'component' => 'database']);
+$ok('system: a component with no section (database) is flagged needs mapping: area, never guessed', in_array('area', $c['flags'], true) && $c['values']['area'] === 'config/alarms', $c);
+$c = $I::conform('system', ['id' => 'x', 'what' => 'Seen on /admin/config/scheduler', 'detail' => '', 'component' => 'nothing']);
+$ok('system: the finding\'s own words naming one admin page decide its area', $c['values']['area'] === 'config/scheduler');
+// every receive('system') call in the live code names a component the map knows, or is one flagged on purpose
+$calls = []; foreach (glob($app . '/lib/*.php') as $f) { if (preg_match_all("~receive\('system',.{0,900}?'component' => '([a-z-]+)'~s", (string) file_get_contents($f), $mm)) foreach ($mm[1] as $x) $calls[basename($f) . ':' . $x] = $x; }
+$known = array_keys((array) $map['sources']['system']['fields']['area']['rules'][0]['table']);
+$ok('the site\'s receive(\'system\') callers were found (at least six)', count($calls) >= 6, $calls);
+$ok('every caller\'s component maps to an area, except database (flagged, the .env skip)', !array_filter($calls, fn ($x) => !in_array($x, $known, true) && $x !== 'database'), $calls);
+
+// ---- (b) the system door: the site's own alarms make tickets now, one per finding ----------------------------------------------------------
+$before = $count();
+$r1 = $I::receive('system', ['id' => 'queue-pull-support-20261224', 'what' => 'The site could not apply support moves', 'detail' => 'boom', 'component' => 'support-queue'], $pdo);
+$t1 = $S::ticket($pdo, $r1['id']);
+$ok('a system alarm makes a ticket now (it used to be skipped)', $r1['created'] && $count() === $before + 1 && $t1['channel'] === 'System' && $t1['category'] === 'Alert' && $t1['area'] === 'dashboard/support', $t1);
+$ok('its key is kept on the ticket (system:<id>)', $t1['intake_key'] === 'system:queue-pull-support-20261224');
+$r1b = $I::receive('system', ['id' => 'queue-pull-support-20261224', 'what' => 'The site could not apply support moves', 'detail' => 'boom again', 'component' => 'support-queue'], $pdo);
+$ok('the same finding again is the same open ticket: one ticket, never a stream', !$r1b['created'] && $r1b['id'] === $r1['id'] && $count() === $before + 1);
+$pdo->exec("UPDATE support_tickets SET status = 'Closed' WHERE id = " . (int) $r1['id']);
+$r1c = $I::receive('system', ['id' => 'queue-pull-support-20261224', 'what' => 'The site could not apply support moves', 'detail' => 'back', 'component' => 'support-queue'], $pdo);
+$ok('once its ticket is Closed, the finding seen again is a new ticket', $r1c['created'] && $r1c['id'] !== $r1['id']);
+$th = $S::thread($pdo, $r1c['id']);
+$ok('its first line names the record and how each field was mapped', $th[0]['kind'] === 'import' && strpos($th[0]['body'], 'the system record queue-pull-support-20261224') !== false && strpos($th[0]['body'], 'area dashboard/support') !== false, $th[0]);
+$r2 = $I::receive('system', ['id' => 'runner-X-build', 'what' => 'No runner for X (build)', 'detail' => 'Build one.', 'component' => 'support-run'], $pdo);
+$ok('a different finding is its own ticket', $r2['created'] && $r2['id'] !== $r1c['id']);
+$src = (string) file_get_contents($app . '/lib/SupportRun.php') . (string) file_get_contents($app . '/lib/SupportIntake.php');
+$ok('the guarded callers (isset(sources[\'system\'])) now reach the door: the map has the source', isset($I::map()['sources']['system']) && substr_count($src, "isset((SupportIntake::map()['sources'] ?? [])['system'])") >= 3);
+
+// ---- (b) the git door: support_move.py new, then its records ---------------------------------------------------------------------------------
+$before = $count();
+$moves = ['moves' => [
+    ['n' => 1, 'event' => 'new', 'key' => 'ses-abc', 'subject' => 'Ticket the playbook fix', 'request' => 'Ticket the playbook fix (Jason, 2026-12-24).', 'category' => 'process', 'area' => 'config/workflows',
+     'asked_by' => 'Jason', 'done_when' => 'Move 20716\'s three items hold', 'role' => 'Session manager', 'session' => 'session_SM', 'links' => ['https://github.com/degraffics/traversence/pull/2839'], 'evidence' => 'opens'],
+    ['n' => 2, 'event' => 'record', 'key' => 'ses-abc', 'kind' => 'action', 'role' => 'Session manager', 'session' => 'session_SM', 'note' => 'Queue move 20716; PR #2839 merged into main', 'links' => ['https://github.com/degraffics/traversence/pull/2839', 'queue move 20716'], 'evidence' => 'x'],
+    ['n' => 3, 'event' => 'record', 'key' => 'ses-abc', 'kind' => 'end', 'role' => 'Session manager', 'session' => 'session_SM', 'note' => 'Handed off', 'context_k' => 120, 'cost_usd' => 4.5, 'evidence' => 'x'],
+    ['n' => 4, 'event' => 'record', 'key' => 'ses-nope', 'kind' => 'action', 'role' => 'Builder', 'session' => 'session_B', 'note' => 'x', 'evidence' => 'x'],
+    ['n' => 5, 'event' => 'record', 'key' => 'ses-abc', 'kind' => 'gossip', 'role' => 'Builder', 'session' => 'session_B', 'note' => 'x', 'evidence' => 'x'],
+    ['n' => 6, 'event' => 'new', 'key' => 'ses-abc', 'subject' => 'Ticket the playbook fix', 'request' => 'again', 'category' => 'process', 'area' => 'config/workflows', 'role' => 'Session manager', 'session' => 'session_SM', 'evidence' => 'again'],
+    ['n' => 7, 'event' => 'new', 'subject' => 'No key', 'request' => 'r', 'category' => 'process', 'area' => 'config/workflows', 'role' => 'R', 'session' => 'session_SM', 'evidence' => 'x'],
+]];
+$out = $R::fromGit($pdo, json_encode($moves));
+$ok('the new move opens one ticket through the door', strpos($out[0], 'applied: support ticket TRV-') !== false && $count() === $before + 1, $out);
+$o = $I::byKey($pdo, 'session:ses-abc'); $t = $S::ticket($pdo, (int) $o['id']); $th = $S::thread($pdo, (int) $o['id']);
+$ok('the ticket: Founder channel, Request, config/workflows, its Done when taken from the session\'s record', $t['channel'] === 'Founder' && $t['category'] === 'Request' && $t['area'] === 'config/workflows' && $t['done_when'] === 'Move 20716\'s three items hold', $t);
+$ok('its first line is the session\'s record as received, mapped by rule, the move as evidence', $th[0]['kind'] === 'import' && strpos($th[0]['body'], 'the session record ses-abc') !== false && strpos((string) $th[0]['evidence'], 'Ticket the playbook fix') !== false);
+$ok('the tier and priority not given are flagged needs mapping on the ticket', strpos($th[0]['body'], 'needs mapping: priority, tier') !== false && count(array_filter($th, fn ($l) => strpos((string) $l['body'], 'needs mapping: priority, tier.') === 0)) === 1);
+$rec = array_values(array_filter($th, fn ($l) => strpos((string) $l['agent'], 'Session manager (session_SM)') === 0 && isset(json_decode((string) $l['evidence'], true)['record'])));
+$ok('the start, the action and the end are on the thread by "<role> (<session>)"', count($rec) === 3 && strpos($rec[0]['body'], 'Started (Session manager, session session_SM): Opened this ticket') === 0 && strpos($rec[1]['body'], 'Done (Session manager, session session_SM): Queue move 20716') === 0 && strpos($rec[2]['body'], 'Finished') === 0, array_column($rec, 'body'));
+$ok('the action\'s links are on its line (the PR, the queue move)', strpos($rec[1]['body'], 'Links: https://github.com/degraffics/traversence/pull/2839 · queue move 20716.') !== false, $rec[1]['body']);
+$ev = json_decode((string) $rec[2]['evidence'], true);
+$ok('the end carries its context and cost, on the line and as the TaskCall-shaped evidence', strpos($rec[2]['body'], '120k context, $4.50.') !== false && $ev['record'] === 'end' && $ev['role'] === 'Session manager' && $ev['session'] === 'session_SM' && (float) $ev['cost_usd'] === 4.5 && (int) $ev['context_k'] === 120, $ev);
+$ok('a record naming no open ticket is refused, said, never lost', strpos($out[3], 'refused: no open support ticket has key ses-nope') !== false, $out[3]);
+$ok('a record of an unknown kind is refused', strpos($out[4], 'refused: a record is one of') !== false, $out[4]);
+$ok('the same key again is the same ticket, nothing added', strpos($out[5], 'already support ticket') !== false && $count() === $before + 1, $out[5]);
+$ok('a new move without its key is refused', strpos($out[6], 'refused: a new support ticket names its key') !== false, $out[6]);
+$ok('applied once: the same file again changes nothing', $R::fromGit($pdo, json_encode($moves)) === [] && $count() === $before + 1);
+$id = (int) $o['id'];
+$ok('record() by id refuses no role, no session, no note', (function () use ($I, $pdo, $id) { $bad = 0; foreach ([['role' => ''], ['session' => ''], ['note' => ' ']] as $x) { try { $I::record($pdo, $id, $x + ['kind' => 'decision', 'role' => 'R', 'session' => 's', 'note' => 'n']); } catch (RuntimeException $e) { $bad++; } } return $bad === 3; })());
+$lid = $I::record($pdo, $id, ['kind' => 'decision', 'role' => 'Project Manager', 'session' => 'session_PM', 'note' => 'Add it to the pause allow list: no']);
+$ok('record() by id writes one line and a Control log line', $lid > 0 && (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE '%Project Manager (session_PM) decided%'")->fetchColumn() === 1);
+$ok('the session\'s move never moved the status (R0: records only)', $S::ticket($pdo, $id)['status'] === 'Incoming');
+
+// ---- (b) every new Work-queue ticket is its support ticket too ----------------------------------------------------------------------------------
+$pdo->exec("CREATE TABLE control_gauge_tasks (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, at DATETIME NOT NULL, tz VARCHAR(64) NOT NULL DEFAULT '', gauge VARCHAR(80) NOT NULL, item VARCHAR(255) NOT NULL DEFAULT '', kind VARCHAR(10) NOT NULL, what VARCHAR(400) NOT NULL DEFAULT '', bucket VARCHAR(10) NOT NULL DEFAULT '', value VARCHAR(255) NOT NULL DEFAULT '', who VARCHAR(80) NOT NULL DEFAULT '', uid INT NOT NULL DEFAULT 0, undone_at DATETIME NULL, cleared_at DATETIME NULL, why VARCHAR(400) NOT NULL DEFAULT '', source VARCHAR(255) NOT NULL DEFAULT '', owner VARCHAR(80) NOT NULL DEFAULT '', owner_at DATETIME NULL, rel VARCHAR(120) NOT NULL DEFAULT '', done_how VARCHAR(255) NOT NULL DEFAULT '', goal TEXT NULL, in_scope TEXT NULL, out_scope TEXT NULL, done_when TEXT NULL, priority TINYINT NULL, ticket VARCHAR(12) NOT NULL DEFAULT 'work', stage VARCHAR(16) NULL, stage_at DATETIME NULL, tier TINYINT NULL, audit_key VARCHAR(120) NOT NULL DEFAULT '', parent_id INT UNSIGNED NULL, flag VARCHAR(20) NOT NULL DEFAULT '', hold VARCHAR(400) NOT NULL DEFAULT '', asked_by VARCHAR(120) NOT NULL DEFAULT '', level VARCHAR(10) NOT NULL DEFAULT '')");
+$pdo->exec("INSERT INTO control_gauge_tasks (id, at, gauge, kind, what, why, who, ticket, stage, tier, priority, asked_by) VALUES (8101, UTC_TIMESTAMP(), 'area:issues', 'fix', 'A new Work ticket', 'Seen on /admin/dashboard/support', 'Session (q)', 'work', 'planning', 2, 2, 'Jason')");
+$before = $count();
+$l1 = $I::linkWork($pdo, 8101, 'Session (q)');
+$ok('linkWork opens the Work ticket\'s support ticket through the door (work_queue, legacy id)', $l1 && $l1['created'] && $count() === $before + 1 && (int) $S::ticket($pdo, $l1['id'])['legacy_task_id'] === 8101, $l1);
+$pdo->exec("UPDATE control_gauge_tasks SET done_when = 'The page answers' WHERE id = 8101");
+$l2 = $I::linkWork($pdo, 8101, 'Session (q)');
+$ok('linked again (queue.py new after its Done when is set): the same ticket, its Done when taken', $l2 && !$l2['created'] && $l2['id'] === $l1['id'] && $S::ticket($pdo, $l1['id'])['done_when'] === 'The page answers' && $count() === $before + 1);
+$ok('a Work ticket that does not exist links nothing and throws nothing', $I::linkWork($pdo, 99999) === null);
+$pdo->beginTransaction(); $l3 = $I::linkWork($pdo, 8101); $pdo->rollBack();
+$ok('inside a caller\'s transaction the door is not opened (its tables would commit it): null, and the No-go is said', $l3 === null);
+// a session's request about a Work ticket is that Work ticket's support ticket: linked, never a second; and the Work ticket linked later finds it
+$pdo->exec("INSERT INTO control_gauge_tasks (id, at, gauge, kind, what, why, who, ticket, stage, asked_by) VALUES (8102, UTC_TIMESTAMP(), 'area:records', 'fix', 'Playbook fix', 'x', 'Session (sm)', 'work', 'planning', 'Jason'), (8103, UTC_TIMESTAMP(), 'area:records', 'fix', 'Has one', 'x', 'Session (sm)', 'work', 'planning', 'Jason')");
+$before = $count();
+$o1 = $R::fromGit($pdo, json_encode(['moves' => [['n' => 20, 'event' => 'new', 'key' => 'ses-w1', 'work' => 8102, 'subject' => 'Ticket the playbook fix', 'request' => 'r', 'category' => 'process', 'area' => 'config/workflows', 'role' => 'Session manager', 'session' => 'session_SM', 'evidence' => 'x']]]));
+$w1 = $I::byKey($pdo, 'session:ses-w1');
+$ok('new --work: the ticket carries the Work ticket as its legacy id', $w1 && (int) $S::ticket($pdo, (int) $w1['id'])['legacy_task_id'] === 8102 && $count() === $before + 1, $o1);
+$lw = $I::linkWork($pdo, 8102);
+$ok('the Work ticket linked afterwards finds that same ticket (one ticket, never two)', $lw && !$lw['created'] && $lw['id'] === (int) $w1['id'] && $count() === $before + 1);
+$l8103 = $I::linkWork($pdo, 8103); $before = $count();
+$o2 = $R::fromGit($pdo, json_encode(['moves' => [['n' => 21, 'event' => 'new', 'key' => 'ses-w2', 'work' => 8103, 'subject' => 'About it', 'request' => 'r', 'category' => 'process', 'area' => 'config/workflows', 'role' => 'Builder', 'session' => 'session_B', 'evidence' => 'x']]]));
+$ok('new --work on a Work ticket that already has its support ticket: linked to it, nothing added, its key now finds it', strpos($o2[0], 'already support ticket ' . $l8103['ticket_no']) !== false && $count() === $before && (int) ($I::byKey($pdo, 'session:ses-w2')['id'] ?? 0) === $l8103['id'], $o2);
+$ok('the link is said on that ticket\'s thread', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = " . (int) $l8103['id'] . " AND body LIKE 'Linked: the session record ses-w2 is about Work-queue ticket #8103%'")->fetchColumn() === 1);
+$g = (string) file_get_contents($app . '/lib/GaugeTasks.php');
+$addFn = substr($g, strpos($g, 'public static function add('), 6000); $addFn = substr($addFn, 0, strpos($addFn, 'private static function regate('));
+$ok('GaugeTasks::add links every new Work ticket to its support ticket', strpos($addFn, 'SupportIntake::linkWork($pdo, $id, $who)') !== false);
+$newBranch = substr($g, strpos($g, "if (is_array(\$m['new'] ?? null)) {   // new work is a ticket first"), 6000);
+$ok('GaugeTasks::fromGit\'s new branch (queue.py new) links it again with its Done when, and says so on the move', strpos($newBranch, 'SupportIntake::linkWork($pdo, (int) $id, $who)') !== false && strpos($newBranch, "'support ticket '") !== false);
+$ok('nothing else opens a support ticket but the door: no INSERT INTO support_tickets outside SupportQueue::open', (function () use ($app) { foreach (glob($app . '/lib/*.php') as $f) if (basename($f) !== 'SupportQueue.php' && stripos((string) file_get_contents($f), 'INSERT INTO support_tickets') !== false) return false; return true; })());
+
+// ---- the schema: the key column is added once, safe twice --------------------------------------------------------------------------------------
+SupportQueue::reset(); SupportQueue::ensure($pdo); SupportQueue::reset(); SupportQueue::ensure($pdo);
+$ok('intake_key is one column with one index, added safe twice', (int) $pdo->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'intake_key'")->fetchColumn() === 1
+    && (int) $pdo->query("SELECT COUNT(DISTINCT INDEX_NAME) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND INDEX_NAME = 'intake_key'")->fetchColumn() === 1);
+
+echo "\n" . ($n - $fails) . " of $n pass\n"; exit($fails ? 1 : 0);

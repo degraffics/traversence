@@ -9,6 +9,9 @@ No release per move. New work is a ticket first.
 
     python3 tools/page-audit/queue.py new  --gauge area:records --goal "<goal's title>" --what "…" --why "…" [--source …]
                                           [--priority routine] [--asked-by NAME] [--due 2026-12-05] [--done-when "…"] [--take]
+                                          # the site opens or links its support ticket through the one door as it makes the Work
+                                          # ticket (SupportIntake::linkWork, with its Done when; Jason, 2026-12-24), so the two never
+                                          # diverge; a session's own request with no Work ticket uses support_move.py new
     python3 tools/page-audit/queue.py take    <id>                      # it's yours (who has it: your role and session)
     python3 tools/page-audit/queue.py release <id> <zip>                # being fixed in <zip>; done by itself once live
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
