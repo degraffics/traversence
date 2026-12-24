@@ -13,7 +13,9 @@ foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thr
 $pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
 $pdo->exec("CREATE TABLE control_gauge_tasks (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, done_when TEXT NULL)");
 SupportQueue::reset(); $S = 'SupportQueue'; $R = 'SupportRun';
-if ($R::paused() !== '') { echo "SKIP the site's copy is paused (app/data/support-paused.json): run on a copy without it\n"; exit(2); }
+// #2379: the live site is paused (ticket 2 only runs), and send.py runs this on a copy of it: the copy's pause is set aside for the test and put back after
+$pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null; @unlink($pf);
+register_shutdown_function(function () use ($pf, $kept) { if ($kept !== null) file_put_contents($pf, $kept); });
 $calls = []; $R::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] = $p; return ''; };
 $R::$docsReader = fn (string $p) => $p === 'handoffs/plan-x.md' ? "# Plan X\nChange app/lib/Nothing.php" : null;
 $R::$replySender = fn (PDO $p, array $t, string $title, string $body, string $thing) => ['pulse' => 'delivered', 'email' => 'sent', 'detail' => 'System email (test)'];
@@ -34,8 +36,9 @@ $ok('(a) the packet holds the full thread (every line) and the ruling', count($p
 $ok('(a) the packet holds the files it names: the site\'s from the site, the docs repo\'s from the repo', isset($p['files']['app/lib/SupportRun.php'], $p['files']['handoffs/plan-x.md']) && strpos($p['files']['app/lib/SupportRun.php'], 'final class SupportRun') !== false, array_keys($p['files']));
 $ok('(a) the step: action, owner, inputs, output form, size, time allowed, completion test', $p['step']['action'] === 'plan' && $p['step']['owner'] === 'Project Manager' && $p['step']['inputs'] && $p['step']['output'] !== '' && $p['step']['size'] === '20 turns' && $p['step']['minutes'] === 20 && $p['step']['test'] !== '', $p['step']);
 $sent = array_values(array_filter($calls, fn ($c) => (int) $c['task'] === $ta));
-$pj = $sent ? json_decode((string) $sent[0]['packet'], true) : null;
-$ok('(a) the session call carries the packet (support-task.yml writes it to support-packet.json) and the brief names the return contract', $pj && isset($pj['files']['app/lib/SupportRun.php']) && count($pj['ticket']['thread']) >= 3 && strpos($sent[0]['brief'], 'support_move.py result ' . $ta) !== false && strlen($sent[0]['packet']) <= SupportRun::PACKET_MAX, $sent ? array_keys($sent[0]) : $calls);
+// #2379 (queue move 20906): the packet goes by reference (GitHub refused task #200's inline packet, 422 too large): the run fetches it by its call
+$pj = $sent ? json_decode((string) (SupportRun::packetFor($pdo, $ta, (string) $sent[0]['call'])[0] ?? ''), true) : null;
+$ok('(a) the session call names its packet by reference (support-task.yml fetches it into support-packet.json) and the brief names the return contract', $pj && ($sent[0]['packet'] ?? '') === SupportRun::PACKET_REF && isset($pj['files']['app/lib/SupportRun.php']) && count($pj['ticket']['thread']) >= 3 && strpos($sent[0]['brief'], 'support_move.py result ' . $ta) !== false && AuditClock::payloadWhy($sent[0]) === '', $sent ? array_keys($sent[0]) : $calls);
 $ok('(a) the call has at most 10 keys (GitHub\'s client_payload limit)', $sent && count($sent[0]) <= 10, $sent ? array_keys($sent[0]) : null);
 // a missing input refuses the start with its reason, never a blind run
 $b = $mk('Verify with no Done-when'); $calls = [];
@@ -132,5 +135,5 @@ $ok('two moves with one n: the second is an alert on its ticket (move 9\'s kind 
 // ---- support-task.yml writes the packet for the session; support_move.py writes the result -----------------------------------------------
 $repo = dirname(__DIR__, 2);
 $yml = (string) @file_get_contents($repo . '/.github/workflows/support-task.yml');
-$ok('support-task.yml writes the call\'s packet to support-packet.json before the session runs', strpos($yml, 'support-packet.json') !== false && strpos($yml, 'client_payload.packet') !== false && strpos($yml, 'support-packet.json') < strpos($yml, 'claude-code-action'));
+$ok('support-task.yml writes the call\'s packet to support-packet.json before the session runs', strpos($yml, 'support-packet.json') !== false && strpos($yml, 'client_payload.packet') !== false && strpos($yml, 'api/support-packet.php') !== false && strpos($yml, 'support-packet.json') < strpos($yml, 'claude-code-action'));
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);

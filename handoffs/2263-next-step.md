@@ -26,6 +26,7 @@ Ticket 2 was Escalated (the clock's time escalation), its playbook verify task N
   can't start runs once more, then ONE question and an alert (`alertMove`); never a third start.
 - **Never a call no run takes:** `toSession` and `verifyNow` read the workflow's state first (`AuditClock::workflowState`, `runnerOff`); a task
   stays Queued with no call and the reason (no try spent), and the sweep sends it once the workflow is active.
+  *Replaced in part by #2379 (Done-when 1, PM move 20967): a task whose workflow is off is raised at once as No-go, "no runner for <role>", owner the session manager; the watchdog runs it again (its tries kept) once GitHub says the workflow is active.*
 - **The catch-up** (`nextSteps`, in the watchdog, allowed tickets only): a Done-when changed after the last Verify and an Unread round with no
   reader task are found and acted on. This is what moves ticket 2, whose events came before this release, with no hand push.
 - A second Verify in the same second gets its own call; a call's item lines count as its answer (`verifyOpen`). FAQ 0060 updated.

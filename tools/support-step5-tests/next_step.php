@@ -141,11 +141,12 @@ try {
     $g = $mk('Runner off', 'Resolving', 'Item'); $state = 'disabled_manually'; $sent = [];
     $tg = $S::addTask($pdo, $g, 'Answer the escalation: read the ticket\'s open question', 'task', 'Project Manager', 'the system');
     $t = $R::task($pdo, $tg);
-    $ok('(d) support-task.yml disabled: no dispatch; the task stays Queued with no call and says why', $tasksSent() === [] && $t['status'] === 'Queued' && (string) $t['call_id'] === '' && strpos((string) $t['next_step'], 'Queued: not sent: support-task.yml is disabled manually on GitHub') === 0 && (int) $t['tries'] === 0, $t);
+    // #2379 (Done-when 1: never Queued with no runner): a workflow off is raised at once, "no runner for <role>" with its owner; it runs once the workflow is on
+    $ok('(d) support-task.yml disabled: no dispatch; the task is raised at once (No-go: no runner for its role, owner the session manager), never left Queued', $tasksSent() === [] && $t['status'] === 'No-go' && (string) $t['call_id'] === '' && strpos((string) $t['next_step'], 'support-task.yml is disabled manually on GitHub') !== false && strpos((string) $t['next_step'], 'no runner for Project Manager') !== false && strpos((string) $t['next_step'], 'Question to session manager') !== false && (int) $t['tries'] === 0, $t);
     $R::sweep($pdo); $R::sweep($pdo);
-    $ok('(d) the sweep while it is off sends nothing and says it once', $tasksSent() === [] && $lines($g, '%is not sent to Project Manager\'s session: support-task.yml is disabled manually%') === 1);
+    $ok('(d) the sweep while it is off sends nothing and says it once', $tasksSent() === [] && $lines($g, 'No-go: no runner for Project Manager: (it runs once its workflow is active: support-task.yml) support-task.yml is disabled manually%') === 1);
     $state = 'active'; $R::sweep($pdo);
-    $ok('(d) once the workflow is active the sweep sends it (no try spent)', count($tasksSent()) === 1 && (string) $R::task($pdo, $tg)['call_id'] !== '' && (int) $R::task($pdo, $tg)['tries'] === 0, $R::task($pdo, $tg));
+    $ok('(d) once the workflow is active the sweep sends it (no try spent)', count(array_filter($tasksSent(), fn ($x) => (int) $x[1]['task'] === $tg)) === 1 && (string) $R::task($pdo, $tg)['call_id'] !== '' && (int) $R::task($pdo, $tg)['tries'] === 0, $R::task($pdo, $tg));
     $state = 'disabled_manually'; $sent = [];
     $err = ''; try { $R::verifyNow($pdo, $g, 'test'); } catch (RuntimeException $x) { $err = $x->getMessage(); }
     $ok('(d) Verify now refuses while support-live-read.yml is off, in plain words, and sends nothing', $verifies() === [] && strpos($err, 'Verify could not start: support-live-read.yml is disabled manually on GitHub') === 0, $err);

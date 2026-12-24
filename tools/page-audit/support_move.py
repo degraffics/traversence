@@ -140,6 +140,23 @@ def send_started(task, ticket, call, run, local=False):
         checkout.REL, checkout.norm = old, old_norm
 
 
+def send_cannot(task, ticket, why, session):
+    """#2379: a "cannot" committed to releases/support-moves.json on main (one commit, retried when another push wins), as send_started writes a start."""
+    import tempfile
+    t = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); t.write('{"moves": []}'); t.close()
+    add_cannot(t.name, task, ticket, why, session)   # its checks (a reason, a session), refused before anything is written
+    m = json.load(open(t.name))['moves'][0]; os.unlink(t.name)
+    import checkout
+    old, checkout.REL = checkout.REL, REL
+    old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) and isinstance(d.get('moves'), list) else {'moves': []})
+    def apply(d):
+        m['n'] = max([int(x.get('n', 0)) for x in d['moves']] + [0]) + 1; d['moves'].append(dict(m)); return m['n']
+    try:
+        return checkout.commit_to_main(apply, 'Support move: task %s cannot (%s)' % (task, str(session)[:40]))
+    finally:
+        checkout.REL, checkout.norm = old, old_norm
+
+
 def add_event(d, event, work, evidence, session, go=None):
     """#2263 r5t: a move about a Work-queue ticket's release (event 'release_live', or 'verify' with go true/false). The support tickets made
     from that Work ticket follow it (SupportRun::onWork). Pure: edits d, returns n."""
@@ -309,8 +326,9 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'cannot':
         a = argparse.ArgumentParser(prog='support_move.py cannot')
         a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--why', default=''); a.add_argument('--session', default='')
+        a.add_argument('--push', action='store_true', help='#2379: commit it to main at once (a run that stops before its session, e.g. no packet)')
         x = a.parse_args(sys.argv[2:])
-        print('move', add_cannot(FILE, x.task, x.ticket, x.why, x.session))
+        print('move', send_cannot(x.task, x.ticket, x.why, x.session) if x.push else add_cannot(FILE, x.task, x.ticket, x.why, x.session))
         sys.exit(0)
     a = argparse.ArgumentParser()
     a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--evidence', default=''); a.add_argument('--session', default='')

@@ -36,9 +36,34 @@ jobs:
       - name: The task's packet
         env:
           PACKET: ${{ github.event.client_payload.packet }}
+          TASK: ${{ github.event.client_payload.task }}
+          TICKET: ${{ github.event.client_payload.ticket }}
+          CALL: ${{ github.event.client_payload.call }}
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
-          printf '%s' "${PACKET:-}" > support-packet.json
-          if [ ! -s support-packet.json ]; then echo "::error::The call carries no packet: the site refuses a blind run, so this is an old call; nothing is run."; exit 1; fi
+          # #2379 (queue move 20906: GitHub refused task #200's call, 422 "client_payload is too large"): the packet goes by reference. The call
+          # carries "packet": "fetch"; the packet is read from the site by the task and its call (SupportRun::packetFor), built fresh. An older
+          # call that still carries its packet inline is written as before.
+          if [ "${PACKET:-}" = "fetch" ]; then
+            # #2379 (CIO, CTO 6, ADR manager): the token masked; the answer is base64 of the packet's JSON (past ModSecurity, R32), decoded here and never
+            # printed; one try and at most one retry, no timer (R38, 0182 §2.4), none on 400, 401, 404 or 503; a failure reports support_move.py cannot at once
+            [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true)
+            [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
+            code=000
+            for try in 1 2; do
+              code=$(curl -sS --max-time 60 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" "https://traversence.com/api/support-packet.php?task=${TASK}&call=${CALL}" -o packet.b64 -w '%{http_code}') || code=000
+              case "$code" in 200|400|401|404|503) break;; esac
+            done
+            if [ "$code" = "200" ] && base64 -d packet.b64 > support-packet.json 2>/dev/null && python3 -c "import json; json.load(open('support-packet.json'))" 2>/dev/null; then :; else
+              echo "::error::The packet couldn't be fetched (HTTP $code)."; rm -f support-packet.json
+              python3 tools/page-audit/support_move.py cannot "$TASK" --ticket "$TICKET" --why "the run couldn't fetch its packet from /api/support-packet.php (HTTP $code), call $CALL" --session "$CALL" --push || echo "::error::The cannot could not be recorded on main either: the site's lost-call check stops the task in 90 minutes."
+            fi
+            rm -f packet.b64
+          else
+            printf '%s' "${PACKET:-}" > support-packet.json
+          fi
+          if [ ! -s support-packet.json ]; then echo "::error::The call has no packet: the site refuses a blind run, so nothing is run (the site's lost-call check runs it again once, then asks its one question)."; exit 1; fi
           python3 -c "import json; d=json.load(open('support-packet.json')); print('packet: task', d['step']['task'], '·', len(d['ticket']['thread']), 'thread lines ·', len(d.get('files', {})), 'files')"
       # #2263 A2: the run itself confirms its start, before the session begins: the site shows the task Running only from this move
       # (support_move.py started → SupportRun::onStarted; a call whose start never comes is a timeout, the stop rule's: once more, then one question)
@@ -72,3 +97,6 @@ jobs:
         if: steps.plan.outcome == 'failure' && steps.plan.outputs.execution_file == ''
         run: |
           echo "::error::The task call failed before it ran (no execution file)."; exit 1
+      - name: The packet leaves with the run (CIO, #2379)
+        if: always()
+        run: rm -f support-packet.json packet.b64
