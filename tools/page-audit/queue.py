@@ -138,6 +138,8 @@ def who(a):
     mine = (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
     # #2383 (Tier 4, move 21224 (4)): a session may act as another role, never as another session: the gates read who made a move
     named = re.findall(r'session_[A-Za-z0-9]{8,64}', w.replace('cse_', 'session_'))
+    if mine and re.search(r'\bpm-run \d{6,}\b|\bpm-\d{6,}', w):   # a session is never a pm-run (CTO r9 should-fix)
+        raise SystemExit('Refused: --as/QUEUE_AS names a pm-run id, but this is a session (%s). Act as a role with your own id.' % mine)
     if mine and any(n != mine for n in named):
         raise SystemExit('Refused: --as/QUEUE_AS names %s, but this session is %s. Act as a role with your own id: --as "<role> (%s)".'
                          % (', '.join(sorted(set(n for n in named if n != mine))), mine, mine))

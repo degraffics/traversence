@@ -259,7 +259,7 @@ class CmdLand(unittest.TestCase):
         rs.record = lambda t, k, note, cwd=None: self.recs.append(note)
         rs.door = lambda *a, **k: self.calls.append('door') or ''
         rs.overlay_tests = lambda *a, **k: []
-        rs.territories = lambda mirror: []
+        rs.territories = lambda mirror: {}
         rs.put_outputs = lambda h, cwd=None: 'b' * 40
         rs.moves_history = lambda t, cwd=None: []
         rs.gates = lambda *a, **k: (True, [])
@@ -318,7 +318,7 @@ class CmdLand(unittest.TestCase):
 
     def test_a_territory_touched_needs_its_tier4_gate_recomputed_here(self):
         seen = []
-        rs.territories = lambda mirror: ['website/x.php']
+        rs.territories = lambda mirror: {'money': ['/x.php']}
         rs.gates = lambda moves, t, b, z, risky, drops=False: seen.append(risky) or (not risky, ['tier4: no gate record'])
         self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
         self.assertEqual(seen, [True]); self.assertIn('high-risk', self.recs[-1]); self.assertNotIn('door', self.calls)

@@ -51,11 +51,20 @@ jobs:
         with:
           ref: main          # main's code only, whatever the event (pull_request_target's default is main too)
           fetch-depth: 0     # gates come from releases/queue-moves.json's history (the file is trimmed to 6 hours)
+      - name: The mirror's TeamRunner.php only (the territories, so a high-risk handover waits for its Tier 4 here)
+        uses: actions/checkout@v4
+        with:
+          repository: degraffics/traverse-3way-sync
+          token: ${{ secrets.MIRROR_READ_TOKEN }}
+          path: traverse-3way-sync
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: sync-app/lib/TeamRunner.php
       - name: Which handover is ready (gates and checks; cheap, before any setup)
         id: next
         run: |
           git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/page-audit/release_send.py next --out ho
+          python3 tools/page-audit/release_send.py next --out ho --mirror traverse-3way-sync
           if [ -f ho/handover.env ]; then . ho/handover.env; echo "pr=$HANDOVER_PR" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/upload-artifact@v4
         if: steps.next.outputs.pr != ''

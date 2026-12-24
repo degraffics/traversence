@@ -101,43 +101,74 @@ def handover_problems(pr, ho, plan):
 SERVICE_DEFS = ('service-defs.php', 'OutsideServices.php', 'Operations.php', 'StagingGate.php', 'ServiceStages.php')   # zipcheck.py's
 
 
-def territories(mirror):
-    """The paths and libs of TeamRunner::TERRITORIES on the live mirror (Tier 4, move 21224 (2)): every quoted string in the constant
-    that names a path (has a '/' or ends .php) or a lib (a CapitalisedName, matched as app/lib/<Name>.php). [] when it can't be read
-    (then the release-declared and code-detected risks still apply)."""
-    p = os.path.join(mirror, 'sync-app', 'lib', 'TeamRunner.php')
-    try:
-        src = open(p, encoding='utf-8', errors='replace').read()
-    except OSError:
-        return []
-    m = re.search(r'const\s+TERRITORIES\s*=\s*\[', src)
+TERRITORY_NAMES = ('money', 'data', 'address', 'nations', 'privacy')   # 0180's code-detectable ones (mission and deadlock are declared)
+
+
+def parse_territories(src):
+    """Pure: {territory: [entries]} from TeamRunner.php's source, its libs and paths per territory, PHP comments stripped first (an
+    apostrophe in a comment must never flip the quotes: CTO r9 M1); None when the constant or any of TERRITORY_NAMES can't be read."""
+    m = re.search(r'const\s+TERRITORIES\s*=\s*\[', src or '')
     if not m:
-        return []
+        return None
     depth, i = 1, m.end()
     while i < len(src) and depth:
         depth += {'[': 1, ']': -1}.get(src[i], 0)
         i += 1
-    out = []
-    for q in re.findall(r"'([^'\\]{2,200})'", src[m.end():i]):
-        if '/' in q or q.endswith('.php') or re.fullmatch(r'[A-Z][A-Za-z0-9]+', q):
-            out.append(q)
-    return list(dict.fromkeys(out))
+    body = re.sub(r'/\*.*?\*/', '', src[m.end():i], flags=re.S)
+    body = '\n'.join(re.sub(r'(^|[\s,\[])//.*$', r'\1', ln) for ln in body.split('\n'))
+    out = {}
+    for t in re.finditer(r"'([a-z]+)'\s*=>\s*\[", body):
+        start, d, j = t.end(), 1, t.end()
+        while j < len(body) and d:
+            d += {'[': 1, ']': -1}.get(body[j], 0)
+            j += 1
+        block = body[start:j]
+        ent = []
+        for key in ('libs', 'paths'):
+            k = re.search(r"'%s'\s*=>\s*\[([^\]]*)\]" % key, block)
+            if k:
+                ent += [('lib:' if key == 'libs' else '') + q for q in re.findall(r"'([^']+)'", k.group(1))]
+        if t.group(1) not in out and t.group(1) not in ('libs', 'tables', 'paths', 'jobs', 'services', 'sql'):
+            out[t.group(1)] = ent
+    if any(n not in out for n in TERRITORY_NAMES):
+        return None
+    return out
+
+
+def territories(mirror):
+    """TeamRunner::TERRITORIES from the live mirror (Tier 4, move 21224 (2)), or None when it can't be read (high_risk then fails
+    closed: CTO r9 M1)."""
+    try:
+        return parse_territories(open(os.path.join(mirror, 'sync-app', 'lib', 'TeamRunner.php'), encoding='utf-8', errors='replace').read())
+    except OSError:
+        return None
 
 
 def in_territory(name, terr):
-    """Pure: the TERRITORIES entry this zip path falls under, or ''."""
-    for t in terr:
-        if '/' in t or t.endswith('.php'):
-            t2 = t.lstrip('/')
-            if name == t2 or name.startswith(t2.rstrip('/') + '/') or (t2.endswith('.php') and '/' not in t2 and os.path.basename(name) == t2) \
-                    or name.endswith('/' + t2):
-                return t
-        elif name.startswith('app/lib/') and os.path.basename(name) == t + '.php':
-            return t
+    """Pure: '<territory>: <entry>' this zip path falls under, or ''. A path entry is a site route ('/user/domains/' is
+    website/user/domains/…, '/admin/config/dbupdates' is app/admin/config/dbupdates… and website/admin/…) or a repo path
+    ('trvgo/index.php'); one without an extension matches as a prefix, one ending '/' as a folder (over-matching is safe)."""
+    for terr_name, entries in (terr or {}).items():
+        for e in entries:
+            if e.startswith('lib:'):
+                if name == 'app/lib/%s.php' % e[4:]:
+                    return '%s: %s' % (terr_name, e[4:])
+                continue
+            if e.startswith('/'):
+                rest = e[1:]
+                bases = ['website/' + rest, 'trvgo/' + rest] + (['app/admin/' + rest[len('admin/'):], 'app/' + rest] if rest.startswith('admin/') else []) \
+                    + (['app/' + rest] if rest.startswith('api/') else [])
+            else:
+                bases = [e]
+            for c in bases:
+                ext = os.path.splitext(c.rstrip('/'))[1]
+                if name == c or name.startswith(c.rstrip('/') + '/') or (not ext and name.startswith(c)):
+                    return '%s: %s' % (terr_name, e)
     return ''
 
 
 def high_risk(names, plan, ho, terr=()):
+    """terr: parse_territories()'s dict; () when not read here (pick without a mirror), None when unreadable (fails closed)."""
     """Pure: why the release needs its Tier 4 record ('' when it doesn't)."""
     if plan.get('data_reason'):
         return 'it changes live data (data_reason: territory 2, 0180)'
@@ -152,9 +183,11 @@ def high_risk(names, plan, ho, terr=()):
             return 'it changes the release pipeline (%s)' % n
         if n.startswith('app/lib/') and n.count('/') == 2 and os.path.basename(n) in SERVICE_DEFS:
             return 'it changes the outside services\' lists (%s): their php check is not run on a handover' % n
-        t = in_territory(n, terr)
+        t = in_territory(n, terr) if terr else ''
         if t:
             return 'it touches a high-risk territory (%s: TeamRunner::TERRITORIES %s)' % (n, t)
+    if terr is None:
+        return 'TeamRunner::TERRITORIES could not be read from the mirror, so it is treated as high-risk (fails closed)'
     return ''
 
 
@@ -327,7 +360,7 @@ def show(sha, path, cwd=DOCS):
 
 # ------------------------------------------------------------------ commands
 
-def candidate(pr, gh, cwd=DOCS):
+def candidate(pr, gh, cwd=DOCS, mirror=''):
     """-> (state, info): state 'ready' with the handover's facts, 'wait' (checks pending, gates not yet Go) or 'refused'."""
     n, head = pr['number'], pr['head']['sha']
     files = gh.files(n)
@@ -356,7 +389,7 @@ def candidate(pr, gh, cwd=DOCS):
     if probs:
         return 'refused', dict(info, why=probs, ticket=ho.get('ticket'))
     zsha = hashlib.sha256(zb).hexdigest()
-    risky = high_risk(names, plan, ho)
+    risky = high_risk(names, plan, ho, territories(mirror) if mirror else ())   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
     moves = moves_history(ho['ticket'], cwd)
     why = builder_problem(moves, ho['ticket'], ho['session'])
     if why:
@@ -407,7 +440,7 @@ def cmd_next(a, gh=None, cwd=DOCS):
         if recorded('release-send %s ' % str(pr['head']['sha'])[:12], cwd):   # CTO build item 2: a refused head waits for a new push
             print('PR #%d: head %s was refused already; waiting for a new push.' % (pr['number'], str(pr['head']['sha'])[:12]))
             continue
-        state, info = candidate(pr, gh, cwd)
+        state, info = candidate(pr, gh, cwd, getattr(a, 'mirror', '') or '')
         if state == 'skip':
             continue
         if state in ('refused', 'wait') and info.get('ticket'):
@@ -513,8 +546,10 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     moves = moves_history(h['ticket'], cwd)   # CTO r2 S2: a No-go recorded while send.py ran stops it here
     ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(risky), bool((h['ho'].get('drops') or '').strip()))
     if not ok:
-        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s%s.' % (
-            h['pr'], zipname, ('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600]), cwd)
+        why = '%s%s' % (('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600])
+        key = refusal_key(h['head'], why)   # keyed on the head (CTO r9 M3): skipped until a new push, never re-sent every run
+        if not recorded(key, cwd):
+            record(h['ticket'], 'result', '%s: PR #%d (%s) not merged: %s. Next: record the missing gate, then push to the branch.' % (key, h['pr'], zipname, why), cwd)
         return 1
     # Tier 4 (1): send.py's data-only door again, here, with main's code and no PR code: the package gate, map and failure checks,
     # guard's static checks, the zip check (no service-defs php), the claims (main's checkout.py) and main's own delivery record
@@ -592,7 +627,7 @@ def put_outputs(h, cwd=DOCS):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest='cmd', required=True)
-    n = sp.add_parser('next'); n.add_argument('--out', required=True)
+    n = sp.add_parser('next'); n.add_argument('--out', required=True); n.add_argument('--mirror', default='')
     s = sp.add_parser('send'); s.add_argument('--dir', required=True); s.add_argument('--mirror', required=True)
     l = sp.add_parser('land'); l.add_argument('--dir', required=True); l.add_argument('--mirror', required=True)
     a = ap.parse_args(argv)

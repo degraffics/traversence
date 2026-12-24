@@ -55,6 +55,14 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 2. **`high_risk()` reads `TeamRunner::TERRITORIES` from the mirror** (`territories()`), matching its paths and libs against the zip's paths. It also counts a zip touching the SERVICE_DEFS files (their php check isn't run on a handover). Land recomputes it and refuses when the Tier 4 gate is missing. Only mission and deadlock stay self-declared.
 3. **Gates come only from identified makers.** Planning, build and Tier 4 count only from a move whose session names a `session_` id or a pm-run run id. queue.py refuses an `--as`/`QUEUE_AS` that names a `session_` id other than `CLAUDE_CODE_REMOTE_SESSION_ID`: a session may act as another role, never as another session.
 
+**r10 (CTO r9 No-go, move 21230):**
+- `parse_territories()` reads each territory's libs and paths with PHP comments stripped, so an apostrophe in a comment can't flip the quotes. It is tested on the shipped constant, from the copy in `handoffs/team-wave-4/build`.
+- `in_territory()` maps site routes to `website/` and `trvgo/`, admin routes to `app/admin/`, and `/api/` to website and app.
+- An unreadable constant, or one missing any of the five territories, fails closed and counts as high-risk.
+- pick reads the mirror's TeamRunner.php (sparse checkout), so a high-risk handover waits there for its Tier 4.
+- land's gate refusal is keyed on the head.
+- queue.py also refuses a session naming a pm-run id.
+
 Follow-ups ticketed (see the ticket's records): the site keeps gate/verdict/sha (QueueDispatch drops them); gate records attested by a workflow; the hook reads the PR's files for `gh pr merge`. Jason's recommended branch ruleset (no force push or deletion on main) is in move 21224.
 
 ## Known limits (for the Tier 4 session, move 21166)

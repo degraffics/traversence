@@ -95,19 +95,26 @@ class Gates(unittest.TestCase):
         self.assertTrue(rs.high_risk(['website/a.php'], {'data_reason': 'fix'}, {}))
         self.assertEqual(rs.high_risk(['website/a.php'], {}, {}), '')
 
-    def test_territories_and_service_defs_from_code(self):
-        m = tempfile.mkdtemp(); os.makedirs(os.path.join(m, 'sync-app', 'lib'))
-        open(os.path.join(m, 'sync-app', 'lib', 'TeamRunner.php'), 'w').write(
-            "<?php class TeamRunner { const TERRITORIES = ['money' => ['libs' => ['QuickBooksPay', 'Refunds'], 'paths' => ['website/pay/', 'app/admin/billing.php']], "
-            "'nations' => ['libs' => ['Landmarks']]]; const OTHER = ['Nope']; }")
-        terr = rs.territories(m)
-        self.assertEqual(terr, ['QuickBooksPay', 'Refunds', 'website/pay/', 'app/admin/billing.php', 'Landmarks'])
-        self.assertTrue(rs.high_risk(['app/lib/QuickBooksPay.php'], {}, {}, terr))
-        self.assertTrue(rs.high_risk(['website/pay/index.php'], {}, {}, terr))
-        self.assertTrue(rs.high_risk(['app/admin/billing.php'], {}, {}, terr))
-        self.assertEqual(rs.high_risk(['app/lib/Nope.php', 'website/about.php'], {}, {}, terr), '')
-        self.assertTrue(rs.high_risk(['app/lib/OutsideServices.php'], {}, {}))
-        self.assertEqual(rs.territories(tempfile.mkdtemp()), [])
+    def test_territories_from_the_real_constant_comments_stripped(self):
+        # TeamRunner.php as shipped (handoffs/team-wave-4/build): its comments hold apostrophes ("0179's", "0066's") that must not flip
+        # the quotes (CTO r9 M1); its site routes and admin routes match the zip's paths (M2)
+        src = open(os.path.join(DOCS, 'handoffs', 'team-wave-4', 'build', 'app', 'lib', 'TeamRunner.php')).read()
+        terr = rs.parse_territories(src)
+        self.assertEqual(sorted(terr), sorted(rs.TERRITORY_NAMES))
+        for path, t in (('app/lib/Landmarks.php', 'nations'), ('app/lib/StepUpAuth.php', 'privacy'), ('website/api/auth/login.php', 'privacy'),
+                        ('website/privacy.php', 'privacy'), ('website/user/domains/x.php', 'money'), ('app/admin/config/dbupdates.php', 'data'),
+                        ('app/lib/QuickBooksPay.php', 'money'), ('trvgo/index.php', 'address')):
+            self.assertTrue(rs.in_territory(path, terr).startswith(t + ':'), path)
+            self.assertTrue(rs.high_risk([path], {}, {}, terr), path)
+        self.assertEqual(rs.high_risk(['website/about.php', 'app/lib/Nope.php'], {}, {}, terr), '')
+        self.assertTrue(rs.high_risk(['app/lib/OutsideServices.php'], {}, {}, terr))
+
+    def test_unreadable_territories_fail_closed(self):
+        self.assertIsNone(rs.parse_territories('<?php class TeamRunner {}'))
+        self.assertIsNone(rs.parse_territories("<?php const TERRITORIES = ['money' => ['libs' => ['X']]];"))   # nations, privacy… missing
+        self.assertIsNone(rs.territories(tempfile.mkdtemp()))
+        self.assertIn('fails closed', rs.high_risk(['website/about.php'], {}, {}, None))
+        self.assertEqual(rs.high_risk(['website/about.php'], {}, {}, ()), '')   # pick without a mirror: land decides
 
     def test_a_gate_from_free_text_names_no_maker_and_never_counts(self):
         moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'planning'] + [
@@ -146,6 +153,9 @@ class QueueGateFlags(unittest.TestCase):
         p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
                             '--verdict', 'go', '--note', 'x', '--local', '--as', 'cto (session_01MINEaaaaaaaaaaaa)'], capture_output=True, text=True, cwd=DOCS, env=env)
         self.assertNotIn('names session_', p.stderr + p.stdout)   # its own id passes (then the bogus gate is refused)
+        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
+                            '--verdict', 'go', '--note', 'x', '--local', '--as', 'Project Manager (pm-run 49945618118)'], capture_output=True, text=True, cwd=DOCS, env=env)
+        self.assertIn('names a pm-run id', p.stderr + p.stdout)   # a session is never a pm-run
 
     def test_a_sha_is_the_zips_sha256(self):
         p = self.run_q('decision', '--gate', 'build', '--verdict', 'go', '--sha', 'abc', '--note', 'x')
