@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2374,
-   "record": {
-    "kind": "decision",
-    "body": "Final gate (PM, session manager): Go. Release #841 live and byte-checked; Release & QA Lead's re-run Go (move 21064) on defined checks 1-3 (session_door 97/97; live reads 51625481272 and 51625869870). The gates ran after the release (incident 20963 stands); the CTO's follow-ups go to Work #2380. Open: why live read 51625869870 ended cancelled after its reads; checked under #2380.",
-    "role": ""
-   },
-   "n": 21066,
-   "at": "2026-12-24T16:50:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2380,
    "record": {
     "kind": "decision",
@@ -4628,7 +4617,19 @@
    },
    "n": 21465,
    "at": "2026-12-24T22:55:18Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "CHANGES. With one reason, the order is right: the first line says what blocks it and the second says who does what, a clear gain on today's record (state 00). Four things must change.\n\nMUST CHANGE\n1. States 04 and 05 (several reasons, more than fit), second line. Now: \"Next: each reason below names who does what, within the step's own time allowed. One push can carry them all.\" It names nobody, so each reader must read the whole record to learn whether it is theirs, and History (first 300 characters) shows no owner. Want, built from the reasons' owners: 04 \"Next, the Project Manager: reason 1. Next, the builder: reasons 2 and 3, then one push.\" 05 \"Next, the Project Manager: reasons 1 and 2. Next, the builder: the other 7, then one push.\" Why: one clear next action for each reader (0180 section 8), and words.md's own rule that the first two lines carry who acts.\n2. Every state, the Next line. Now: \"..., within the step's own time allowed.\" Want: end the sentence at the action (\"Next, the Project Manager: say on this ticket which release goes first.\"). If a time is kept, give the real one on its own line under the facts (\"Time allowed: {n} minutes\"), only where the code can read it; never the phrase. Why: it takes up to a line of the most-read sentence in every record and tells nobody how long. It came from the ADR manager's F2 (move 21433), so the ADR manager confirms which of the two satisfies F2.\n3. State 05, the reasons that don't fit. Now: \"And 3 more reasons: new-failure, unclaimed, faq-file. The full text has the details.\" Want each headline with its code: \"And 3 more reasons, all for the builder: the zip breaks a site rule (new-failure); the zip changes a part nobody claimed for it (unclaimed); new FAQ questions must each have their own file (faq-file). The full text has the details.\" Name each owner if they differ. If it doesn't fit in 3,000 characters, show one full reason fewer. Why: words.md's own point 2 says staff don't know the codes, and here the code is all they get.\n4. State 02 (in-flight, released since). Now: \"Next, the builder: see whether the file has changed on live since this zip's Sync\", and the only command below is headed \"The full text is private\". Nothing says how to see it. Want: \"Next, the builder: check whether the file has changed on live since this zip's Sync (command below)\", with the compare command words.md already has for base-not-provable, limited to this file, in place of the zip-check command. Why: the one next step must be doable from the record.\n\nSUGGESTIONS (not conditions)\n- in-flight with a named holder, claimed and unclaimed: the record already says everything, so the full-text command (up to 6 lines at 390) could go. The CTO's M4 asked for it, so that is the CTO's to agree.\n- \"push any commit\": name one concrete change to commit, so it isn't a puzzle. Whether a builder may push an empty commit is for Release & QA.\n- unclassified: \"correct what it blocks\" can be read backwards. \"correct what it reports\".\n- unclassified, already open: cut \"No second ticket was opened.\"\n- 04 and 05: drop \"(exit 1)\" from the Release line; at 390 it wraps to a line of its own.\n- 04 and 05: leave a blank line before each reason's Next, or start the reason with it, so owners can be found by scanning.\n- Agree with the designer: the key on the last line, and package_gate.problems not named.\n- The run log is short enough as it is.\n\nLOOKED AT: words.md, plan r3, all 15 states at 1280 and 390, moves 21400, 21401, 21431, 21433. NOT CHECKED: the commands (not run), the mockup in a browser, the 3,000-character fit of the new words in 05, or codes that have words but no drawing beyond reading them."
+   },
+   "n": 21466,
+   "at": "2026-12-24T22:55:36Z"
   }
  ],
- "last_n": 21465
+ "last_n": 21466
 }
