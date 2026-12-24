@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50313771719, plan 000)",
-   "id": 905,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50313771719 plans its scope and Done when (with #905); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 20369,
-   "at": "2026-12-18T14:20:09Z"
-  },
-  {
    "session": "Project Manager (pm-run 50313771719)",
    "id": 7,
    "stage": "building",
@@ -4569,7 +4558,18 @@
    },
    "n": 20768,
    "at": "2026-12-24T14:31:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): addendum to move 20757 for Jason's ruling, move 20768 (renewals are held the same way). Every check in 20757 now covers domain renewals too: Renew now from the cart, and auto-renew on the wallet's saved card (live: AccountDomains auto-renew two weeks ahead, through QuickBooksPay::chargeSaved). (1) One hold per renewal: each renewal is its own order. The card-on-file call takes a hold first (capture:false) and captures exactly that amount once Name.com confirms. Each step has its own Request-Id, there is never a second live hold on the same domain, and a retry makes a new hold only after the last one is released. (2) Released by code: a failed renewal releases the hold at once and raises Needs attention on the order, with a Pulse case (Try again, Email the owner), so the name never lapses (20768). Auto-renew's retries fall inside the two weeks before expiry. The one-hour sweep from 20757 covers renewal holds too. (3) Price shown = price charged: auto-renew holds only the price the owner was told in the renewal reminder. renewPrice reads Name.com's cost again. If that cost makes our price differ from what was told, no hold is placed, the owner is emailed the new price, and Renew now is offered (0098; R26). The renewal reminder and the Domains tab say 'non-refundable once renewed' (20743 (b)). (4) Wording (0154 \u00a76): renewals use the same Held, Charged and Released lines as purchases, and the email says which one happened. (5) R29: chargeSaved has only guardActor today. The renewal's hold and capture call guardReal on the renewal's order first, as Billing::renew does. Mock mode covers hold, capture and release, and test accounts stay sandbox (testHere). (6) The sandbox run in 20757 point 6 includes a hold and capture on a saved card (cardOnFile with capture:false).",
+    "role": "cfo"
+   },
+   "n": 20769,
+   "at": "2026-12-24T14:32:16Z"
   }
  ],
- "last_n": 20768
+ "last_n": 20769
 }
