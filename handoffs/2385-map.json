@@ -1,0 +1,100 @@
+{
+ "ticket": 2385,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-live-rederive-2385",
+ "checked_against": "degraffics/traverse-3way-sync main e9109d1 (Sync: 2026-12-24 18:34 UTC, #843-#846 live)",
+ "path": [
+  {"kind": "library", "name": "app/lib/Releases.php:goLive"},
+  {"kind": "library", "name": "app/lib/ReleaseWatch.php:onLive"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:onReleaseLive"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:derive"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:apply"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:load"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:verifyOnEntry"},
+  {"kind": "library", "name": "app/lib/SupportRun.php:verifyNow"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:tick"},
+  {"kind": "table", "name": "support_tickets"}
+ ],
+ "data": [
+  {"kind": "table", "name": "support_tickets", "access": "write", "where": "live-code"},
+  {"kind": "table", "name": "support_tasks", "access": "write", "where": "live-code"},
+  {"kind": "table", "name": "support_thread", "access": "write", "where": "live-code"},
+  {"kind": "table", "name": "site_release_settings", "access": "read", "where": "live-code"},
+  {"kind": "table", "name": "control_gauge_tasks", "access": "read", "where": "live-code"}
+ ],
+ "reuse": [
+  "app/lib/ReleaseWatch.php:ticketsOf",
+  "app/lib/TaskCall.php:onReleaseLive",
+  "app/lib/FlowGuard.php:sweep",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:load",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:questionOpen",
+  "app/lib/SupportQueue.php:timeOnly",
+  "app/lib/SupportQueue.php:codeVerifies",
+  "app/lib/SupportQueue.php:verifyOnEntry",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportRun.php:nextVerify",
+  "app/lib/SupportRun.php:unreadTasks",
+  "app/lib/SupportRun.php:verifyWhy",
+  "app/lib/SupportRun.php:pauseSql"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:onReleaseLive",
+   "kind": "other",
+   "search": {
+    "terms": ["onReleaseLive", "release live", "Live event", "support_tickets", "deriveAll", "nextSteps"],
+    "over": ["decisions/", "tools/", ".github/", "live mirror"],
+    "found": [
+     "app/lib/TaskCall.php:2550 onReleaseLive (Work tickets waiting on a release's zip; not support tickets)",
+     "app/lib/ReleaseWatch.php:214 onLive (FlowGuard::sweep, TaskCall::onReleaseLive, syncScheduler; nothing for support tickets)",
+     "app/lib/SupportQueue.php:1481 deriveAll (the clock's 5-minute catch-up)",
+     "app/lib/SupportRun.php:1131 nextSteps (the watchdog's catch-up for nextVerify and unreadTasks)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:supersededEscalation",
+   "kind": "other",
+   "search": {
+    "terms": ["timeOnly", "higher_tier_acted", "Answer the escalation", "superseded", "codeVerifies"],
+    "over": ["decisions/", "tools/", ".github/", "live mirror"],
+    "found": [
+     "app/lib/SupportQueue.php:1399 timeOnly (needs no No-go task and a task done since entry)",
+     "app/lib/SupportRun.php:617 afterAnswered (a done Answer task moves it)",
+     "app/lib/SupportQueue.php:1157 load (#844 skips the session verify step when codeVerifies; never withdraws one made before)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "ticket 2's status, tasks and thread",
+   "expected": "Verifying (or past it); 'Verify sent by code (call sv-2-…)' after the release line; #191, its (again) copies, #198 and #202 Withdrawn with their reasons",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the same thread",
+   "expected": "the same lines, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "outside_the_site": [
+  "GitHub Actions: support-live-read.yml runs Verify by code (unchanged)"
+ ]
+}
