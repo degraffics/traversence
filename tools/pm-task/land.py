@@ -93,7 +93,7 @@ def on_main(zipname, cwd, remote='origin'):
     return git('log', '-1', '--format=%h', remote + '/main', '--', INBOX + zipname, cwd=cwd, check=False)
 
 
-def rebuild(branch, zipname, cwd, remote='origin', to_main=False):
+def rebuild(branch, zipname, cwd, remote='origin', to_main=False, lease=''):
     """Rebuilds <branch> on main (see the docstring) and force-pushes it. Returns '' or why not.
 
     to_main (#1136 r5): the same commit pushed to main itself (a fast-forward, never forced), for when no PR can be opened:
@@ -110,6 +110,8 @@ def rebuild(branch, zipname, cwd, remote='origin', to_main=False):
     if INBOX + zipname not in keep:
         return 'the branch %s does not add %s' % (branch, INBOX + zipname)
     old = git('rev-parse', head, cwd=cwd)
+    if lease and old != lease:   # #2383 (CTO r2 S1): only the verified head is rebuilt, and the push leases on it
+        return 'its head moved after it was verified (%s, verified %s)' % (old[:12], lease[:12])
     wt = tempfile.mkdtemp(prefix='land-')
     git('worktree', 'add', '-q', '--detach', wt, main, cwd=cwd)
     try:
@@ -316,7 +318,7 @@ def pushed_tip(branch, cwd, remote):
     return git('rev-parse', '-q', '--verify', '%s/%s' % (remote, branch), cwd=cwd, check=False)
 
 
-def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0):
+def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0, on_push=None):
     """-> (landed, line). expect (#2383, release-send.yml; CTO M5): the head sha that was verified; the PR is merged only at that sha
     (or at the rebuild this run pushed on top of it), and refused if anyone else moved its head. pr_number: the PR, named (never looked
     up by its files, which GitHub may list late, CTO build review item 4)."""
@@ -366,11 +368,13 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0)
         if cur.get('mergeable') is False:
             if expect and pushed_tip(branch, cwd, remote) != expect:
                 return False, 'PR #%d\'s head moved after it was verified: refused before a rebuild' % n
-            why = rebuild(branch, zipname, cwd, remote)
+            why = rebuild(branch, zipname, cwd, remote, lease=expect)
             if why:
                 return False, 'PR #%d does not merge with main: %s' % (n, why)
             if expect:
                 expect = pushed_tip(branch, cwd, remote)   # this run's own rebuild is the verified content on main's tip
+                if on_push:
+                    on_push(expect)
             cur = gh.pr(n)
         if expect and cur.get('head', {}).get('sha', '') != expect:
             return False, 'PR #%d\'s head moved after it was verified (%s, verified %s): refused, never merged unverified' % (
@@ -387,11 +391,13 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0)
             return False, 'PR #%d was not merged: %s' % (n, why)
         if expect and pushed_tip(branch, cwd, remote) != expect:
             return False, 'PR #%d\'s head moved after it was verified: refused before a rebuild' % n
-        why = rebuild(branch, zipname, cwd, remote)   # main moved between the check and the merge
+        why = rebuild(branch, zipname, cwd, remote, lease=expect)   # main moved between the check and the merge
         if why:
             return False, 'PR #%d does not merge with main: %s' % (n, why)
         if expect:
             expect = pushed_tip(branch, cwd, remote)
+            if on_push:
+                on_push(expect)
     return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
 
 

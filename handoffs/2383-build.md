@@ -30,6 +30,13 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 - **The hook also refuses a session's `land.py`**, plus `./send.py`, `env python3 …` and `python3 -B -I …`. Its refusal text follows the switch.
 - **New tests:** put_outputs (lease on the verified head) and the sent-PR recovery.
 
+## r3 (after the Build reviews r2: Release & QA No-go 21189, CTO No-go 21190)
+
+- **The "already sent" state can't be forged.** It is a commit status `release-send/sent` made by github-actions[bot]: only the workflow's token makes one, and a person's status names the person. The land job sets it on the head it pushes and on any rebuild. The PR's other files must still be send.py's outputs or what a handover may carry. A forged-author test covers it.
+- **The land job checks the zip before committing.** It refuses an inbox zip whose sha256 isn't the gated zip's, and re-reads the gates before pushing, so a No-go recorded during the send stops it.
+- **`land.rebuild()` leases on the verified head** (`lease=`). A rebuilt head is marked too, so it is never stranded.
+- **Still untested:** `cmd_send`, `claims_on_main` and a successful `cmd_land` end to end. They need send.py, the mirror and the GitHub seam together.
+
 ## Known limits (for the Tier 4 session, move 21166)
 
 - **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.
@@ -41,17 +48,12 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 - **Pre-existing:** `tools/support-step5-tests/engine_child.php` connects with an empty password, so engine.php can't pass under tv/tv.
 
 
-- The named tests a PR carries run inside the job that has the private mirror on disk. Mitigations:
-  - no secret and no git credential during that step;
-  - main's tools are restored afterwards, and `core.hooksPath` is set to /dev/null;
-  - the job fails if any file outside send.py's outputs changed.
-
-  A malicious test could still print mirror files into the public log. This is the same exposure as beforeafter.yml today, limited to same-repo claude/ branches.
-- `queue.py --as` / `QUEUE_AS` lets any session record under any role, so the adr and build gates' independence is a convention.
+- **The PR's named tests run in the send job, which has the private mirror on disk** and is read only, with no write token. That job is thrown away afterwards; its `sent` artifact (path `ho/`, one day, public) and its logs are writable by those tests. A malicious test could therefore print mirror files into them, or forge send.py's verdict. The land job refuses an inbox zip whose sha256 isn't the gated zip's. This is the same exposure as beforeafter.yml today, limited to same-repo claude/ authors.
+- **Conventions until Tier 4 rules:** `queue.py --as` / `QUEUE_AS` lets any session record under any session id and role. The builder check, the rule that Planning and Tier 4 come from another session, and the build-role check all rest on those self-written fields.
 - main has no branch protection, so the session hook is the only fence.
 - This ticket's own PR changes `.github/`, so the workflow token can't merge it. It is merged once, the old way.
 - The gate check doesn't cross-check that the site applied a gate move rather than refused it.
-- Not run here: the support-step5 tests against MariaDB with no environment set (no MariaDB in this session); they run in CI under site-test-setup.
+- **Not run:** the support-step5 tests with no environment set. There is no site mirror in these sessions; MariaDB itself ran in the Release & QA r1 review, and `test-db.php` connected with no env set. They run in CI under site-test-setup.
 
 ## What the system learned
 

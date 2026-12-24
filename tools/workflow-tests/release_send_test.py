@@ -103,6 +103,9 @@ class FakeGH:
     def dispatch(self, wf):
         self.done.append(wf)
 
+    def statuses(self, sha):
+        return []
+
 
 class Next(unittest.TestCase):
     """cmd_next on a real git history: main holds the ticket's gate moves in releases/queue-moves.json (one per commit, then trimmed),
@@ -184,6 +187,14 @@ class Land(unittest.TestCase):
         self.assertFalse(ok); self.assertIn("head moved after it was verified", line)
 
 
+class Statuses:
+    def __init__(self, by_sha):
+        self.by_sha = by_sha
+
+    def statuses(self, sha):
+        return self.by_sha.get(sha, [])
+
+
 class PutOutputs(unittest.TestCase):
     """send.py's outputs on the PR's branch (lease on the verified head), and a sent-but-unmerged PR found again (never stranded)."""
 
@@ -211,9 +222,23 @@ class PutOutputs(unittest.TestCase):
         tree = sh('git', 'ls-tree', '-r', '--name-only', sha, cwd=self.c).split()
         self.assertIn('releases/inbox/x.zip', tree); self.assertIn('deliveries/x.json', tree); self.assertNotIn('releases/handover/x.zip', tree)
         fs = files('releases/inbox/x.zip', 'deliveries/x.json', 'deliveries/README.md')
-        stem, jb = rs.sent_handover(fs, sha, self.c)
+        bot = Statuses({sha: [{'context': rs.MARK, 'state': 'success', 'creator': {'login': 'github-actions[bot]'}}]})
+        stem, jb = rs.sent_handover(fs, sha, bot, self.c)
         self.assertEqual((stem, json.loads(jb)), ('x', HO))
-        self.assertIsNone(rs.sent_handover(fs, self.head, self.c))   # a builder's own commit is never taken as sent
+        self.assertIsNone(rs.sent_handover(fs, self.head, bot, self.c))   # a head the workflow never marked is never taken as sent
+        self.assertIsNone(rs.sent_handover(fs + files('app/lib/Anything.php'), sha, bot, self.c))   # nothing else rides along
+
+    def test_a_forged_sent_commit_is_never_taken(self):
+        w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
+        os.makedirs(os.path.join(w, 'releases', 'inbox')); open(os.path.join(w, 'releases', 'inbox', 'x.zip'), 'wb').write(zbytes())
+        sh('git', 'rm', '-q', '-r', 'releases/handover', cwd=w); sh('git', 'add', '-A', cwd=w)
+        sh('git', 'commit', '-q', '--author=release-send <a@b>', '-m', 'Release x.zip: sent\n\nHandover: ' + json.dumps(HO), cwd=w)
+        forged = sh('git', 'rev-parse', 'HEAD', cwd=w); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=w)
+        sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        fs = files('releases/inbox/x.zip')
+        person = Statuses({forged: [{'context': rs.MARK, 'state': 'success', 'creator': {'login': 'degraffics'}}]})
+        self.assertIsNone(rs.sent_handover(fs, forged, person, self.c))   # a status a person made
+        self.assertIsNone(rs.sent_handover(fs, forged, Statuses({}), self.c))   # no status at all
 
     def test_a_head_that_moved_after_verification_is_not_pushed_over(self):
         w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
