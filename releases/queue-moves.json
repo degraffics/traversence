@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png",
-    "note": "Round 9 (PR 2840), the UI/UX designer's mockup, applying every role's r8 review: cart grouped For you / For Brew House (live CartPlans groups by account; 0166 \u00a76a each account's own wallet), Billing shows each account's wallet and billing address; a member skips step 1; a guest path of GO Codes only (0154 \u00a76, 0096) with its own card fields and no wallet wording; states drawn: empty, price change and domain taken, declined card, expired saved card, email missing, placing (busy), network error, done and guest done with receipts; one 'nothing is charged' sentence on Billing; /month and /year; Check out; 'Your order'; Edit; renewal dates per item and card; Share shares the product only; shipping/billing autocomplete tokens; neutral sample name; phone stepper .8rem labels. Not drawn (by rule): a guest with a plan in the cart: 0154 \u00a76 lets a guest's cart hold GO Codes only, so the Shop asks them to sign in before adding one."
-   },
-   "n": 20717,
-   "at": "2026-12-24T14:10:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
     "kind": "review",
     "role": "advocate-member",
     "verdict": "pass",
@@ -6855,7 +6844,18 @@
    },
    "n": 21311,
    "at": "2026-12-24T20:10:31Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "CTO Tier 4 No-go (21310) fixed on PR #2882: ReleaseWatch::onLive asks for the sync and records its state first (liveSync, the unchanged block), then reads the support tickets again (supportOnLive). New zip sha256 d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3, which supersedes the build gate 21311's zip. live_rederive 55/0 with (m); the release-watch, returns-checks, lost-call and chain tests are the same before and after. Needed: Release & QA's build gate and the CTO's tier4 on this sha.",
+    "role": "builder"
+   },
+   "n": 21312,
+   "at": "2026-12-24T20:11:25Z"
   }
  ],
- "last_n": 21309
+ "last_n": 21312
 }
