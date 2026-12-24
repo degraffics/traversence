@@ -1,113 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "r24: pass; nothing new exposed; 'Keep trying and email me' is a service email, never a news signup. Build: on void or cancel, cancel any pending Name.com registration or delete it in the grace period (likelier with retries up to 10 minutes); resend the same WHOIS privacy on every retry; Access::can() and the FAQ line as before. 0066 n/a."
-   },
-   "n": 20909,
-   "at": "2026-12-24T15:41:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r24: pass; Sam's slow step works for the buyer. Build: #bizdone drops the 2-minute sentence ('Usually done in seconds.'); Brew House's #resolving offers the same three choices with its names ($5.36, billing@brewhouse.example, Mastercard \u00b7\u00b71881)."
-   },
-   "n": 20910,
-   "at": "2026-12-24T15:41:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r24: pass. Fix: gap under Keep trying; the hold said three times on #done/#resolving; #timeout's notice to four lines."
-   },
-   "n": 20911,
-   "at": "2026-12-24T15:41:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-member",
-    "verdict": "pass",
-    "note": "r24: pass (text). Fix: #timeout 'after several tries'; closing the page = keep trying, said under the button; progress rows 'ready to start' not 'Got \u2026 ready'."
-   },
-   "n": 20912,
-   "at": "2026-12-24T15:41:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r24: pass; no guest screen changes. Build: guest sign-in to own cart (codes wait on a held domain); guest failure states."
-   },
-   "n": 20913,
-   "at": "2026-12-24T15:41:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "r24: changes. (1) draw the two emails 'Keep trying and email me' depends on (confirmed; nothing was charged), with the order page matching; (2) a buyer's cancel lands on #timeout with the wrong cause: 'You cancelled the order. Nothing was charged.' or a #cancelled; (3) old 2-minute words: #timeout, #bizdone, #regfail's 7:16 deadline (tie it to the 10 minutes)."
-   },
-   "n": 20914,
-   "at": "2026-12-24T15:41:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): changes, two items (round 24, design/2372-cart/ at 54cae10, PR #2862, move 20908; against Jason's 20898, 20904 and 20907). Passes: one $32.25 hold with no timers; the system extends by itself, 2 minutes up to 4 times, 10 minutes at most (20898). The buyer's choices: Keep trying and email me (we email once it's confirmed or nothing was charged; 20907, and the email is a deadline job, 20879 point 5); Finish without the domain at $16.26, a partial capture with the new total shown (0098); or Cancel order, which voids at once. The amounts are unchanged, and the progress lines never say charged before capture. Changes: (1) Words kept true to the money (0098, 20898): Review and the sticky bar say 'If that isn't done within 2 minutes, the hold is released', as do #timeout ('couldn't be registered within 2 minutes') and Brew House's #bizdone ('if it isn't done in 2 minutes'). The real limit is now up to 10 minutes. Use 'within 10 minutes' or 'within a few minutes (10 at most)' everywhere a limit is stated. (2) No unpaid domain (R36 no income, no expense; 0169 \u00a71a 'charged before Name.com is paid'): Finish without the domain and Cancel order are offered while the registration may still be in flight. If Name.com then registers it, we've paid for a name the buyer was never charged for. Build rule, drawn where needed: before a partial capture or a void, the pending registration is cancelled or confirmed not done. If the registrar can't confirm that in a few seconds, the button reads 'Stopping the registration\u2026' and waits for that confirm, within the window. If a name registers anyway after a void or a partial capture, it opens Needs attention for the CFO, with the cost recorded, and the buyer is never charged without consent. Build conditions also: the 'Got \u2026 ready' lines are prepared, not live, until capture (20880); all of 20740 (6-9), 20757, 20769, 20872, 20879, 20881, 20886 (a)-(e) and 20896 carry, with the sandbox gate before Build.",
-    "role": "cfo"
-   },
-   "n": 20915,
-   "at": "2026-12-24T15:41:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "r24: changes. '2 minutes' left on Review, #timeout and #bizdone; #timeout says the name isn't yours twice; #resolving's email line reads as conditional."
-   },
-   "n": 20916,
-   "at": "2026-12-24T15:41:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "r24: changes. 2-minute words on #timeout and #bizdone; progress rows in one form ('50 GB storage ready to add', '$32.25 held on Visa \u00b7\u00b74242'); #timeout's notice shorter; 'Cancel order' in both places; space above the close-page hint."
-   },
-   "n": 20917,
-   "at": "2026-12-24T15:42:02Z"
-  },
-  {
    "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
    "id": 2372,
    "design": {
@@ -5054,7 +4947,20 @@
    },
    "n": 21347,
    "at": "2026-12-24T21:41:00Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR manager review, Planning, round 5: Go. All five round-4 items (21345) are done: 1) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 now say only what is true: the 7-day close's reason stays 'No reply from the requester in 7 days' (SupportQueue.php:960; live :892), and the thread already says 'The reply was not delivered' (:496/:874). 2) remind (:1048-1051) sends nothing after a failed reply and says so once, which matches FAQ 0060 and 0184 \u00a72. 3) replyWhy (:816) names the email reply for an address with no account. 4) Plan :85-86 is fixed. 5) The 0184 \u00a75 note words are suggested (plan :126-127). Carry to Build, not blocking: Suggest a change to claude-docs/support-queue-actions.md:234 ('code tries the other path'): with no account the site's email is the only path and it is never re-sent.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21348,
+   "at": "2026-12-24T21:42:05Z"
   }
  ],
- "last_n": 21347
+ "last_n": 21348
 }
