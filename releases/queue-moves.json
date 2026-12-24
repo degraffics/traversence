@@ -5,18 +5,6 @@
    "id": 2379,
    "design": {
     "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "Round 6 (9f0b5daa9): still simple; every time on one line, the 'your time' lines small and muted; Due's two dates are needed (they differ in Berlin). Optional: FAQ 'written after it' to 'under it'. (as its own agent)"
-   },
-   "n": 21035,
-   "at": "2026-12-24T16:39:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
     "role": "advocate-staff-views",
     "verdict": "pass",
     "note": "Round 6: a viewer in Berlin reads the thread's order and the deadline correctly at 390 and 1280, with nothing to hover or tap. (as its own agent)"
@@ -4635,7 +4623,24 @@
    },
    "n": 21434,
    "at": "2026-12-24T22:42:34Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "new": {
+    "gauge": "area:release",
+    "what": "A handover is refused as a stale base after any later sync, even one that changed none of its files",
+    "why": "package_gate.sync_log lists only commits after the base, then needs one at or before it to trust a shallow copy, so on release-send.yml's shallow mirror the check can never pass once a sync lands.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "stale_base_test passes: a shallow copy that reaches back past the base lets a release go when later syncs changed none of its files; stale_base_test passes: a copy that does not reach the base, and a later sync that changed one of its files, are both still refused",
+    "type": "issue",
+    "words": "Found while planning #2397. tools/page-audit/package_gate.py sync_log() runs git log --since=<base>, which lists only commits after the base, then marks a shallow history complete only if one of those is at or before the base. That cannot happen, so stale_base() refuses every handover after any later sync, whichever files it changed. A deeper shallow fetch does not help; only a full clone passes. Reproduced on a 300-deep copy of the mirror with a file no sync touched. Likely cause of #2387's refusal at 22:41 UTC (move 21431, PR #2888): Sync 22:37 landed after its 22:30 base and changed none of its files (CTO review, move 21434). Suggested: read whether the copy holds a commit at or before the base with its own query (git log -1 --until=<base>), and keep refusing when it doesn't.",
+    "refs": []
+   },
+   "n": 21435,
+   "at": "2026-12-24T22:43:38Z"
   }
  ],
- "last_n": 21434
+ "last_n": 21435
 }
