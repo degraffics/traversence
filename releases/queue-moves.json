@@ -5,17 +5,6 @@
    "id": 2283,
    "record": {
     "kind": "decision",
-    "body": "Senior CEO's direction (19:32 and 19:39 UTC), recorded as the Prior Ruling Check for removing website/api/founder-pull.php and .github/workflows/founder-ping.yml (0184 \u00a77 note; R11 one way, not duplicate ping workflows). Confirmed: FounderMail::onPush sends only through Notify::send (app/lib/FounderMail.php:77, inside once(); onPush -> tick -> batch/messages/decision/critical/tokenExpiry all call once()); no other send path (no mail(), no direct push). Next release (r2 of #2283): batch.json joins queue-ping.yml's paths, queue-pull.php calls FounderMail::onPush, founder-pull.php and founder-ping.yml are removed; messages are sent at once with or without an action (no hold for the digest), link read as url.",
-    "role": ""
-   },
-   "n": 20495,
-   "at": "2026-12-18T19:43:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h7Thz8PNSeDJmprFA)",
-   "id": 2283,
-   "record": {
-    "kind": "decision",
     "body": "Prior Ruling Check for send.py --drops app/lib/FounderMail.php:statusOnly (and the held: path): the senior CEO, 19:28 UTC, citing the 0184 \u00a77 note (Jason, 18:30 UTC): the digest is no longer his channel, so a message held for it is a dead end; every batch.json message is sent at once. statusOnly existed only to hold messages (#199, 2026-12-03); nothing else calls it (git grep over the live mirror).",
     "role": ""
    },
@@ -4636,7 +4625,18 @@
    },
    "n": 20894,
    "at": "2026-12-24T15:24:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-24 (his direction, the ruling, R20; settles move 20884's open point, extends 20768): plan and pack renewals are held the same way as domain renewals: the card is authorized, the renewal is applied and its confirm check passes, then the hold is captured; a failure is resolved silently if it can be, else the hold is released and nothing is charged, with Needs attention raised so the plan or pack never lapses unannounced. Recorded by the session manager.",
+    "role": ""
+   },
+   "n": 20895,
+   "at": "2026-12-24T15:24:52Z"
   }
  ],
- "last_n": 20894
+ "last_n": 20895
 }
