@@ -6,7 +6,7 @@
   "quote": "Real-time operational task queues, urgent platform alerts"
  },
  "release": "dispatch-ref-2379",
- "checked_against": "degraffics/traverse-3way-sync main 815e33c (Sync: 2026-12-24 14:27 UTC)",
+ "checked_against": "degraffics/traverse-3way-sync main 5825b27 (Sync: 2026-12-24 16:09 UTC)",
  "path": [
   {
    "kind": "manifest",
@@ -14,15 +14,27 @@
   },
   {
    "kind": "render",
-   "name": "app/admin/support-console.php"
+   "name": "website/admin/support-ticket.php"
   },
   {
    "kind": "render",
    "name": "app/admin/support-ticket-console.php"
   },
   {
-   "kind": "endpoint",
-   "name": "website/api/support-packet.php"
+   "kind": "render",
+   "name": "app/admin/support-console.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/js/tv-time.js"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
   },
   {
    "kind": "library",
@@ -30,7 +42,47 @@
   },
   {
    "kind": "library",
+   "name": "app/lib/AuditClock.php:askGitHub"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AuditClock.php:payloadWhy"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support-packet.php"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/SupportRun.php:packetFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packet"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onStarted"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyResult"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onCannot"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
   },
   {
    "kind": "library",
@@ -38,7 +90,31 @@
   },
   {
    "kind": "library",
+   "name": "app/lib/SupportRun.php:handOff"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/SupportRun.php:answeredBy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:answerOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:afterAnswered"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:line"
   },
   {
    "kind": "library",
@@ -46,7 +122,7 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/AuditClock.php:payloadWhy"
+   "name": "app/lib/SupportRun.php:lostCalls"
   },
   {
    "kind": "table",
@@ -55,6 +131,14 @@
   {
    "kind": "table",
    "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied"
   }
  ],
  "data": [
@@ -73,18 +157,33 @@
   {
    "kind": "table",
    "name": "support_tickets",
-   "access": "read",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied",
+   "access": "write",
    "where": "live-code"
   }
  ],
  "reuse": [
+  "app/lib/AuditClock.php:askGitHub",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportRun.php:afterAnswered",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:applyResult",
+  "app/lib/SupportRun.php:fromGit",
+  "app/lib/SupportRun.php:handOff",
+  "app/lib/SupportRun.php:lostCalls",
+  "app/lib/SupportRun.php:onCannot",
+  "app/lib/SupportRun.php:onStarted",
   "app/lib/SupportRun.php:packet",
   "app/lib/SupportRun.php:packetJson",
-  "app/lib/SupportRun.php:handOff",
-  "app/lib/SupportRun.php:applyActions",
-  "app/lib/SupportRun.php:afterAnswered",
   "app/lib/SupportRun.php:runnerOff",
-  "app/lib/AuditClock.php:askGitHub",
   "website/js/tv-time.js:paint"
  ],
  "new": [
@@ -208,26 +307,100 @@
     ],
     "found": []
    }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:runnerActive",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "workflowState",
+     "runnerOff",
+     "active"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:runnerOff",
+     "app/lib/AuditClock.php:workflowState"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:authority",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "roleAt",
+     "answerer",
+     "Tier V"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:roleAt",
+     "app/lib/SupportRun.php:answerer"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:addedLine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Task added: "
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:addTask"
+    ]
+   }
   }
  ],
  "done_when": [
   {
-   "page": "/admin/dashboard/support",
+   "page": "/admin/dashboard/support/2",
    "account": "executive",
    "width": 1280,
-   "element": "a ticket's Resolution tasks and thread times",
-   "expected": "each time painted by tv-time.js in the viewer's zone with its zone named",
+   "element": "the Resolution tasks and the thread's times",
+   "expected": "each time in one form with its zone ('12/24/26 6:15 AM MST'), none ending ' UTC'; Due '\u2026, end of day UTC (\u2026 your time)'",
    "stage": "Verify",
    "tool": "live-read:support"
   },
   {
-   "page": "/admin/dashboard/support",
+   "page": "/admin/dashboard/support/2",
    "account": "executive",
    "width": 390,
-   "element": "a ticket's Resolution tasks and thread times",
-   "expected": "each time in the viewer's zone, labelled; no sideways scroll",
+   "element": "the same, the task detail and Show all open",
+   "expected": "every time on one line, no sideways scroll",
    "stage": "Verify",
    "tool": "live-read:support"
+  }
+ ],
+ "outside_the_site": [
+  {
+   "kind": "workflow",
+   "name": ".github/workflows/support-task.yml (fetches the packet, base64, masked token, cannot --push)"
+  },
+  {
+   "kind": "tool",
+   "name": "tools/page-audit/support_move.py (started, result, cannot --push)"
+  },
+  {
+   "kind": "secret",
+   "name": "GitHub secret HEALTH_TOKEN (or CHECK_ACCOUNTS' health_token); the site's .env HEALTH_TOKEN"
   }
  ]
 }

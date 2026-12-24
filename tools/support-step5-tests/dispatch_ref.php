@@ -71,7 +71,7 @@ try {
     // ---- (2) no runner: raised at once, never Queued ------------------------------------------------------------------------------------------
     $b = $mk('A refused call'); $sent = []; $answer = 'GitHub said 422: client_payload is too large.';
     $tb = $S::addTask($pdo, $b, 'Answer the escalation: decide it', 'decide', 'CEO', 'test'); $rb = $task($tb);
-    $ok('(2) GitHub refuses the call for good (422): no retry; the task is No-go at once, "no runner for CEO" with its owner, its one question to the session manager', $rb['status'] === 'No-go' && (int) $rb['tries'] === 0 && strpos((string) $rb['next_step'], 'no runner for CEO (decide): the call to its session was refused: GitHub said 422') !== false && strpos((string) $rb['next_step'], 'Question to the session manager: ') !== false && (string) $rb['call_id'] === '', $rb);
+    $ok('(2) GitHub refuses the call for good (422): no retry; the task is No-go at once, "no runner for CEO" with its owner, its one question to the session manager', $rb['status'] === 'No-go' && (int) $rb['tries'] === 0 && strpos((string) $rb['next_step'], 'no runner for CEO (decide): the call to its session was refused: GitHub said 422') !== false && strpos((string) $rb['next_step'], 'Question to session manager: ') !== false && (string) $rb['call_id'] === '', $rb);
     $ok('(2) the ticket\'s thread says it: "No-go: no runner for CEO: …" naming the session manager', $lines($b, 'No-go: no runner for CEO: the call to its session was refused%the session manager%') === 1);
     $answer = 'GitHub said 502.'; $tb2 = $S::addTask($pdo, $b, 'Read the reply', 'task', 'Project Manager', 'test'); $rb2 = $task($tb2);
     $ok('(2) a refusal another try may change (502) runs once more by the stop rule, then its one question (to the Project Manager)', $rb2['status'] === 'No-go' && (int) $rb2['tries'] === 1 && strpos((string) $rb2['next_step'], 'Question to Project Manager') !== false && $lines($b, 'Retry 1 of 1: task #' . $tb2 . '%') === 1, $rb2);
@@ -82,7 +82,7 @@ try {
     $nt = fn () => (int) $pdo->query('SELECT COUNT(*) FROM support_tickets')->fetchColumn(); $before = $nt();
     $t2 = $S::addTask($pdo, $c, 'Another task', 'task', 'CEO', 'test'); $after = $nt(); $pdo->exec("UPDATE support_tasks SET status = 'Withdrawn' WHERE id = $t2");
     $ok('(2) the cause is one ticket through the intake door, whatever task or role it stops (a second stop on it opens none)', $before === $after && $before > 0 && $task($t2)['status'] === 'Withdrawn', [$before, $after]);
-    $ok('(2) support-task.yml off: nothing sent, and the task is not left Queued: No-go "no runner for Project Manager" with its owner', $tasksSent() === [] && $rc['status'] === 'No-go' && strpos((string) $rc['next_step'], 'no runner for Project Manager (plan): (' . SupportRun::RUNNER_WAIT . 'support-task.yml) support-task.yml is disabled manually on GitHub') !== false && strpos((string) $rc['next_step'], 'Question to the session manager') !== false && (int) $rc['tries'] === 0, $rc);
+    $ok('(2) support-task.yml off: nothing sent, and the task is not left Queued: No-go "no runner for Project Manager" with its owner', $tasksSent() === [] && $rc['status'] === 'No-go' && strpos((string) $rc['next_step'], 'no runner for Project Manager (plan): (' . SupportRun::RUNNER_WAIT . 'support-task.yml) support-task.yml is disabled manually on GitHub') !== false && strpos((string) $rc['next_step'], 'Question to session manager') !== false && (int) $rc['tries'] === 0, $rc);
     $R::sweep($pdo); $R::watchdog($pdo);
     $ok('(2) while it is off the watchdog sends nothing and asks nothing again', $tasksSent() === [] && $lines($c, 'No-go: no runner for Project Manager%') === 1);
     $state = 'active'; $R::watchdog($pdo); $rc = $task($tc);
@@ -91,33 +91,73 @@ try {
     $q = (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE status = 'Queued' AND call_id = '' AND next_step NOT LIKE 'waiting for %'")->fetchColumn();
     $ok('(2) no task anywhere is left Queued with no call after its first dispatch', $q === 0, $pdo->query("SELECT id, task, agent, next_step FROM support_tasks WHERE status = 'Queued' AND call_id = ''")->fetchAll(PDO::FETCH_ASSOC));
 
-    // ---- (3) a question already answered closes itself -------------------------------------------------------------------------------------
-    $d = $mk('Ticket 2: an answered escalation'); $sent = [];
+    // ---- the build's fixes (CTO 1, 3, 4, 5; CIO 3), each by name ---------------------------------------------------------------------------------
+    $subj = $pdo->query("SELECT subject FROM support_tickets WHERE subject LIKE 'No runner for%' ORDER BY id DESC LIMIT 1")->fetchColumn();
+    $ok('CTO 1: the cause\'s ticket through the intake door has its subject ("No runner for <role> (<action>)")', is_string($subj) && preg_match('/^No runner for (CEO|Project Manager) \(\w+\)$/', $subj) === 1, $subj);
+    $h = $mk('A run that starts fast'); $sent = []; $fast = null;
+    $R::$sender = function (string $ev, array $p) use (&$sent, &$fast, $pdo): string { $sent[] = [$ev, $p]; if ($ev === 'support-task' && $fast === null) { $fast = SupportRun::onStarted($pdo, ['task' => (int) $p['task'], 'ticket' => (int) $p['ticket'], 'call' => (string) $p['call'], 'run' => '9'], 'support-task (run 9)'); } return ''; };
+    $th = $S::addTask($pdo, $h, 'A quick task', 'task', 'Project Manager', 'test');
+    $ok('CTO 3: a run that confirms its start before the send returns keeps Running (the "sent" words never overwrite it)', $task($th)['status'] === 'Running' && strpos((string) $task($th)['next_step'], 'Running: its session started') === 0, $task($th));
+    $R::$sender = function (string $ev, array $p) use (&$sent, &$answer): string { if (strlen((string) json_encode($p)) > 65450) return 'GitHub said 422: client_payload is too large.'; if ($answer !== '') return $answer; $sent[] = [$ev, $p]; return ''; };
+    $i = $mk('Unknown workflow state'); $sent = []; $state = 'disabled_manually';
+    $ti = $S::addTask($pdo, $i, 'Wait for the runner', 'task', 'Project Manager', 'test');
+    $pdo->exec("UPDATE support_tasks SET tries = 1 WHERE id = $ti");
+    $state = null; $R::watchdog($pdo);
+    $ok('CTO 4: while GitHub can\'t be read (state unknown) the watchdog does not run it again', $task($ti)['status'] === 'No-go' && $mine($ti) === 0, $task($ti));
+    $state = 'active'; $R::watchdog($pdo);
+    $ok('CTO 4: on GitHub\'s word that it is active it runs again, its tries kept (no reset)', $mine($ti) === 1 && (int) $task($ti)['tries'] === 1, $task($ti));
+    $ok('CTO 5: a rate limit (429, 403 secondary rate limit) or GitHub\'s own fault (5xx, no answer) is tried once more; a 422 or 401 is for good', !$R::refusedForGood('GitHub said 429: too many requests.') && !$R::refusedForGood('GitHub said 403: You have exceeded a secondary rate limit.') && !$R::refusedForGood('GitHub said 503.') && !$R::refusedForGood('GitHub didn\'t answer, twice 5 seconds apart.') && $R::refusedForGood('GitHub said 422: client_payload is too large.') && $R::refusedForGood('GitHub said 401: Bad credentials.'));
+    $rn = new ReflectionMethod('SupportRun', 'readNamed'); $rn->setAccessible(true);
+    $ok('CIO 3: a packet never carries a person\'s files, logs, backups or secrets (app/storage/, website/uploads/, app/data/backups/, .env)', $rn->invoke(null, 'app/storage/logs/x.txt') === null && $rn->invoke(null, 'website/uploads/a.json') === null && $rn->invoke(null, 'app/data/backups/b.json') === null && $rn->invoke(null, 'app/.env') === null && $rn->invoke(null, 'app/lib/SupportRun.php') !== null);
+    $yml2 = (string) @file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/support-task.yml');
+    $ok('CIO 1-2, CTO 6: the fetch masks the token, never prints the packet, decodes base64, tries at most twice with no timer, reports a failure at once, and the packet leaves with the run', strpos($yml2, '::add-mask::$HEALTH_TOKEN') !== false && strpos($yml2, 'base64 -d packet.b64 > support-packet.json') !== false && strpos($yml2, 'for try in 1 2; do') !== false && !preg_match('/sleep \$wait|head -c 300 support-packet/', $yml2) && strpos($yml2, 'support_move.py cannot "$TASK"') !== false && strpos($yml2, '--push') !== false && strpos($yml2, 'rm -f support-packet.json packet.b64') !== false && strpos((string) @file_get_contents(dirname(__DIR__, 2) . '/.gitignore'), 'support-packet.json') !== false);
+    $ok('CTO 6: /api/support-packet.php answers base64 of the JSON, as plain text', strpos((string) @file_get_contents(dirname($app) . '/website/api/support-packet.php'), 'echo base64_encode($json);') !== false);
+
+    // ---- (3) a question already answered closes itself (CTO fix 2: only an answer that came after the question, by the role at the tier) -------
+    // a ruling made the way the queue makes one: added as a task (its "Task added" line on the thread), then done with its evidence
+    $ruling = function (int $k, string $words, string $agent, string $evidence) use ($pdo, $S, &$sent) { $keep = $sent; $id = $S::addTask($pdo, $k, $words, 'decide', $agent, 'test'); $sent = $keep;
+        $pdo->prepare("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = ? WHERE id = ?")->execute([$evidence, $id]); return $id; };
+    $escalated = function (int $k) use ($pdo) { $pdo->prepare("UPDATE support_tickets SET status = 'Escalated' WHERE id = ?")->execute([$k]); };   // as on ticket 2: the answer's own move did not apply
+    $d = $mk('Ticket 2: an answered escalation', 1); $sent = [];
+    $old = $ruling($d, 'A ruling from before', 'CEO', 'Ruled earlier: an older question, task #1 there.');   // made before the question: never its answer
     $t165 = (int) $pdo->query("SELECT MAX(id) FROM support_tasks")->fetchColumn() + 1;
     $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, next_step) VALUES (?, UTC_TIMESTAMP(), 'Verify', 'verify', 'Release & QA Engineering Lead', 'No-go', ?)")->execute([$d, 'No-go: it stopped · Question to Project Manager: task #' . $t165 . ' (Verify) stopped: run it again with what it needs, change it, or withdraw it?']);
     $t165 = (int) $pdo->lastInsertId();
     $S::apply($pdo, $d, 'escalate', ['reason' => 'task #' . $t165 . ' stopped and asks its question'], 'the system');
-    $ok('(3) set-up: the ticket is Escalated with its question open', (string) $tk($d)['status'] === 'Escalated' && $S::questionOpen($pdo, $tk($d)));
-    sleep(1);
-    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Answer the escalation: read the open question', 'decide', 'CEO', 'Done', UTC_TIMESTAMP(), ?)")->execute([$d, 'The open question was task #' . $t165 . ' (Verify) stopped. Its cause is fixed: run Verify again on the current Done-when.']);
-    $t181 = (int) $pdo->lastInsertId();
-    $pdo->prepare("UPDATE support_tickets SET status = 'Escalated' WHERE id = ?")->execute([$d]);   // as on ticket 2: the answer's move did not apply
+    $ok('(3) set-up: the ticket (Tier I) is Escalated with its question open', (string) $tk($d)['status'] === 'Escalated' && $S::questionOpen($pdo, $tk($d)));
+    $ok('(3) negative: a ruling made before the question is not its answer', $R::answerOf($pdo, $d) === null && (int) $old > 0);
+    $t181 = $ruling($d, 'Answer the escalation: read the open question', 'CEO', 'The open question was task #' . $t165 . ' (Verify) stopped. Its cause is fixed: run Verify again on the current Done-when.');
+    $escalated($d);
     $t200 = $S::addTask($pdo, $d, 'Answer the escalation: read the ticket\'s open question and its thread, decide it', 'decide', 'Project Manager', 'test'); $r200 = $task($t200);
-    $ok('(3) the new "Answer the escalation" task closes itself as Done by code, citing the answer (task #' . $t181 . ', CEO); nothing is sent', $r200['status'] === 'Done' && strpos((string) $r200['evidence'], 'Already answered on the thread: task #' . $t181 . ' (CEO, done ') === 0 && strpos((string) $r200['evidence'], 'run Verify again') !== false && $tasksSent() === [], $r200);
+    $ok('(3) the new "Answer the escalation" task closes itself as Done by code, citing the answer (task #' . $t181 . ', the CEO: a higher tier than Tier I\'s); nothing is sent', $r200['status'] === 'Done' && strpos((string) $r200['evidence'], 'Already answered on the thread: task #' . $t181 . ' (CEO, done ') === 0 && strpos((string) $r200['evidence'], 'run Verify again') !== false && $tasksSent() === [], $r200);
     $ok('(3) the answer moves the ticket on (the higher tier acted): no longer Escalated', (string) $tk($d)['status'] !== 'Escalated', $tk($d)['status']);
     $ok('(3) the evidence\'s time is ISO UTC, so the ticket page shows it in the viewer\'s zone', (bool) preg_match('/done \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\)/', (string) $r200['evidence']));
 
-    $e = $mk('Escalated again, already answered'); $sent = [];
-    $S::apply($pdo, $e, 'escalate', ['reason' => 'a question for the CEO'], 'the system'); sleep(1);
-    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'A ruling on the question', 'decide', 'CEO', 'Done', UTC_TIMESTAMP(), 'Ruled: build it as the plan says.')")->execute([$e]);
+    $e = $mk('Escalated again, already answered', 3); $sent = [];
+    $S::apply($pdo, $e, 'escalate', ['reason' => 'a question for the CEO'], 'the system');
+    $pmRule = $ruling($e, 'A ruling by the PM', 'Project Manager', 'Ruled: build it as the plan says.'); $escalated($e);
+    $ok('(3) negative: at Tier IV a Project Manager\'s ruling is not the answer (the CEO answers Tiers III-IV)', (int) $tk($e)['tier'] === 4 && $R::answerOf($pdo, $e) === null && (int) $pmRule > 0);
+    $ruling($e, 'A ruling by the CEO', 'CEO', 'Ruled: build it as the plan says.'); $escalated($e);
     $before = (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $e")->fetchColumn();
     $R::watchdog($pdo);
-    $ok('(3) the watchdog adds no "Answer the escalation" task for a question a ruling already answered, and the work goes on', (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $e")->fetchColumn() === $before && (string) $tk($e)['status'] !== 'Escalated' && $tasksSent() === [], [$tk($e)['status'], $pdo->query("SELECT task, status FROM support_tasks WHERE ticket_id = $e")->fetchAll(PDO::FETCH_ASSOC)]);
+    $ok('(3) the watchdog adds no "Answer the escalation" task for a question the CEO already answered, and the work goes on', (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $e")->fetchColumn() === $before && (string) $tk($e)['status'] !== 'Escalated' && $tasksSent() === [], [$tk($e)['status'], $pdo->query("SELECT task, status FROM support_tasks WHERE ticket_id = $e")->fetchAll(PDO::FETCH_ASSOC)]);
+
+    $v = $mk('A Founder ruling', 4);   // escalated: Tier V $sent = [];
+    $S::apply($pdo, $v, 'escalate', ['reason' => 'the price of the Pro plan'], 'the system');
+    $ruling($v, 'A ruling by the CEO', 'CEO', 'Ruled: keep the price.'); $escalated($v);
+    $ok('(3) negative: a Tier V question is never closed by a CEO\'s ruling (R20: never in Jason\'s name)', $R::answerOf($pdo, $v) === null);
+    $ruling($v, 'Jason\'s ruling', 'Jason (the Founder)', 'Ruled by Jason: keep the price.'); $escalated($v);
+    $ok('(3) a Tier V question is answered by Jason\'s own recorded ruling', ($a5 = $R::answerOf($pdo, $v)) !== null && $a5['agent'] === 'Jason (the Founder)');
+
+    $g = $mk('The escalating task itself', 1); $sent = [];
+    $own = $ruling($g, 'Plan the fix', 'Project Manager', 'Planned it; escalated a question to the higher tier.');   // done after it raised the escalation, but made before it
+    $S::apply($pdo, $g, 'escalate', ['reason' => 'the plan needs a ruling'], 'the system');
+    $ok('(3) negative: the task that raised the escalation is not its answer', $R::answerOf($pdo, $g) === null && (int) $own > 0);
 
     $f = $mk('Escalated, not answered'); $sent = [];
     $S::apply($pdo, $f, 'escalate', ['reason' => 'a question nobody answered'], 'the system');
     $R::watchdog($pdo); $af = $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $f AND task LIKE 'Answer the escalation%'")->fetchAll(PDO::FETCH_ASSOC);
-    $ok('(3) an open question nobody answered still gets its one "Answer the escalation" task, sent to the role at its tier', count($af) === 1 && $af[0]['agent'] === 'CEO' && count($tasksSent()) === 1, $af);
+    $ok('(3) an open question nobody answered still gets its one "Answer the escalation" task, sent to the role at its tier', count($af) === 1 && $af[0]['agent'] === 'CEO' && $mine((int) $af[0]['id']) === 1, $af);
     $ok('(3) a decide task with no answer on the thread is not closed', $af && $af[0]['status'] !== 'Done');
 } finally {
     if ($kept !== null) file_put_contents($pf, $kept);

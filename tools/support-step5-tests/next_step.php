@@ -142,7 +142,7 @@ try {
     $tg = $S::addTask($pdo, $g, 'Answer the escalation: read the ticket\'s open question', 'task', 'Project Manager', 'the system');
     $t = $R::task($pdo, $tg);
     // #2379 (Done-when 1: never Queued with no runner): a workflow off is raised at once, "no runner for <role>" with its owner; it runs once the workflow is on
-    $ok('(d) support-task.yml disabled: no dispatch; the task is raised at once (No-go: no runner for its role, owner the session manager), never left Queued', $tasksSent() === [] && $t['status'] === 'No-go' && (string) $t['call_id'] === '' && strpos((string) $t['next_step'], 'support-task.yml is disabled manually on GitHub') !== false && strpos((string) $t['next_step'], 'no runner for Project Manager') !== false && strpos((string) $t['next_step'], 'Question to the session manager') !== false && (int) $t['tries'] === 0, $t);
+    $ok('(d) support-task.yml disabled: no dispatch; the task is raised at once (No-go: no runner for its role, owner the session manager), never left Queued', $tasksSent() === [] && $t['status'] === 'No-go' && (string) $t['call_id'] === '' && strpos((string) $t['next_step'], 'support-task.yml is disabled manually on GitHub') !== false && strpos((string) $t['next_step'], 'no runner for Project Manager') !== false && strpos((string) $t['next_step'], 'Question to session manager') !== false && (int) $t['tries'] === 0, $t);
     $R::sweep($pdo); $R::sweep($pdo);
     $ok('(d) the sweep while it is off sends nothing and says it once', $tasksSent() === [] && $lines($g, 'No-go: no runner for Project Manager: (it runs once its workflow is active: support-task.yml) support-task.yml is disabled manually%') === 1);
     $state = 'active'; $R::sweep($pdo);
