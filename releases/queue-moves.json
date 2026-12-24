@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "result",
-    "body": "Design gate, round 1: the UI/UX designer's mockup (design/2376-design-gate/, 3 states at 1280 and 390, no sideways scroll, no contrast problems) found two of this build's own issues, fixed in handoffs/design-gate-adr-2376/app/lib/DesignGate.php: the ADR manager's changes row shows only its open items (adrOpen), and asked-for changes lead the next line. Tests: gate.php 74/74 passed, design-calls.php 34/34 passed. Needed: the designer's redraw (4 states, adding the open-question one), then the named roles' reviews and the CTO and Release & QA Build re-reviews; the zip is rebuilt as -4 after that.",
-    "role": "builder"
-   },
-   "n": 21012,
-   "at": "2026-12-24T16:35:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)",
-    "note": "Round 5: Due '12/25/26, end of day UTC (4:59 PM MST your time)' (the UI/UX note); the 'your time' line's wrap checked by height and width; the README's timeline matches the fixture. ticket_tz.mjs 36 checks."
-   },
-   "n": 21013,
-   "at": "2026-12-24T16:36:06Z"
-  },
-  {
    "session": "UI/UX designer (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "design": {
@@ -4683,7 +4661,21 @@
    },
    "n": 21414,
    "at": "2026-12-24T22:35:41Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2387,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on releases/handover/donewhen-whole-2387.zip (handover PR #2888, claude/donewhen-handover-2387), sha256 809ac0b1\u2026e2c2, hashed from the branch. I diffed it against the live mirror a90cecf (Sync 2026-12-24 22:30 UTC). It carries #2380's, #2385's and #2393's code: SupportRun.php's only removed lines are the old 1000-, 2000- and 600-character cuts and the 20-item slice, and the rest is #2387's. As read in 21392, plus the changes since: a hand-run Verify result counts every Done-when line (doneWhenLines, not verifyItems' 20), so a held Done-when never resolves on part of it; the Undo check refuses json_encode false; the console counts code points. Done-when text is refused with its limit, never cut; Verify on an over-limit Done-when holds with one keyed question and one system ticket. No money, nations, privacy, migration or pipeline paths.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2"
+   },
+   "n": 21415,
+   "at": "2026-12-24T22:36:07Z"
   }
  ],
- "last_n": 21412
+ "last_n": 21415
 }
