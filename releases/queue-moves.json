@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "result",
-    "body": "Release #842 (design-gate-adr-2376-4.zip) is live and byte-checked: Live at 2026-12-24 17:04:19 UTC, synced in f0a02ae (Sync 17:06 UTC); all four files match the zip's sha256 on the mirror (deliveries/design-gate-adr-2376-4.json: live, byte-checked by the site). This session's claims are released. Tests: tools/design-gate-tests/gate.php 74/74, tools/queue-tests/design-calls.php 34/34. Next: Verify by code on live (Done-when 3: #2372's history shows the gate holding it until its ADR check).",
-    "role": "builder"
-   },
-   "n": 21094,
-   "at": "2026-12-24T17:08:19Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "end",
-    "body": "Handoff point: release #842 live, synced and byte-checked, claims returned. What the system learned: a machinery fix runs every stage like any ticket (Planning's ADR and CTO checks, the design gate where staff see a change, Build reviews by separate agents); four rounds of review found two blocking bugs (no automatic ADR check; any answer cleared the gate) and five display fixes that the builder's own tests passed over. The 8 silence.php failures that fail on live are ticketed (support move 277); the Design review's older tone, \u00d7 and UTC issues (support moves 279, 280).",
-    "role": "builder"
-   },
-   "n": 21095,
-   "at": "2026-12-24T17:08:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review of the change after the Build gate (support-packet.php's failure opens a system ticket), as its own agent: Go. $task and $call are set before the try. If the database can't connect, $pdo is unset and receive is skipped. One ticket a day per cause. A receive that throws is contained. PHP 8.0 clean. Optional, not taken (so the zip doesn't change again): error_log in the inner catch.",
-    "role": "CTO"
-   },
-   "n": 21096,
-   "at": "2026-12-24T17:08:52Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
@@ -4736,7 +4703,19 @@
    },
    "n": 21502,
    "at": "2026-12-24T23:07:37Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "r2: Changes: five, all wording or command lines. All ten r1 must-changes are taken and read right in the drawings. I ran the commands on copies of PR #2886's real branch (before and after release-send pushed to it) and the live mirror.\nRUN AS WRITTEN, FINE: zipcheck.py (handover and inbox paths), layover.py, map_check.py, rules_check.py, the compare command with a path, and the claim (--local, with replyDraft, (top) and 'crawler'). The workflow's own functions accept a merge of main on a resend, and a branch with the pair put back.\nMUST CHANGE\n1. Test commands (named-test, chain-test/fails; 11, 20). The chain test stops at \"Database configuration missing\": send.py fills the test database from tools/test-db.json, a plain run doesn't. Put this line before {run}, after \"They need the local test database (MariaDB, tools/test-db.json).\":\nexport $(python3 -c \"import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])\")\n2. Resend line (16). \"remove \u2026 this branch's deliveries/ changes\" is refused if the builder copies main's deliveries/README.md without merging main (handover_pair: README is not allowed), and merging main conflicts in that file once another release has landed. A test or map fix doesn't need the pair back. Use:\n\"This release was sent before but not merged, so its handover files are no longer on the branch. Merge main into the branch first; if deliveries/README.md conflicts, take main's copy. To change the zip or its json: also remove releases/inbox/{stem}.zip and deliveries/{stem}.json, make deliveries/README.md the same as main's, and add releases/handover/{stem}.zip and {stem}.json again.\"\n3. in-flight/sent (03): no way on if the holder never goes live; 44 delivery records here say withdrawn. My r1 words missed this. Add an after line, also under Several: \"If it is withdrawn instead: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.\" (Several: \"If it is withdrawn instead: nothing more to do for this reason.\")\n4. service-lists: \"<that folder>\" is never made. Give both commands: \"To write them, a session with the mirror runs these on PR #{pr}'s branch:\" / python3 tools/page-audit/layover.py {zip} --mirror \"<mirror folder>\" --out \"<empty folder>\" / php tools/page-audit/service-defs.php --write \"<that folder>/app\". Also, where drops, callers_checked or allow_pending is added to a command, put its value in double quotes: an FAQ question has spaces.\n5. unclassified, both forms (18, 19): a BLOCK that needs no new zip (a claim that lapsed) has no push. Add: \"If it prints a BLOCK and the zip doesn't change: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.\"\nRedraw 03, 11, 16, 18, 19 and 20. With these words in as written, my next verdict is a pass.\nSuggestions: in-flight/sent gives the builder 15 minutes to 8 hours while waiting for someone else's Sync; ask the ADR manager and CTO, with the second-owner question, whether it runs from that Sync. State 20 pairs a drop with a failing test, which can't happen together (send.py stops at the test), and its test is outside tools/<area>-tests/. On a resend, say the last handover pair is in git, in the commit before \"Release {stem}.zip: sent by release-send.yml\". State 02's fallback reads clearly.\nNOT CHECKED: no MariaDB here, so no test ran to its end; nothing sent, pushed or dispatched."
+   },
+   "n": 21503,
+   "at": "2026-12-24T23:08:58Z"
   }
  ],
- "last_n": 21502
+ "last_n": 21503
 }
