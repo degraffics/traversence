@@ -4,170 +4,6 @@
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
-    "kind": "decision",
-    "body": "Support move 276 (key ses-ed1061b0e320) was opened by mistake with --work 2376, which made it #2376's own support ticket instead of a new one for the 8 silence.php failures that fail on live. The defect is its own ticket: support move 277, key silence-php-8-live. Move 278 records the reason and asks for 276 to be withdrawn. Planning Go by the PM: move 20997. Design gate next: the designer's mockup, then the named roles.",
-    "role": "builder"
-   },
-   "n": 20998,
-   "at": "2026-12-24T16:32:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "Round 3 (840dd3e7a): Due is a date and one form holds, but the 'your time' line is clock-only, so it names the wrong day when the two zones fall on different days. Build: the same form with its date. (as its own agent)"
-   },
-   "n": 20999,
-   "at": "2026-12-24T16:32:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "Round 3: times in another zone are marked, with the viewer's time written under them, visible at 390; no marker in the viewer's own zone. (as its own agent)"
-   },
-   "n": 21000,
-   "at": "2026-12-24T16:32:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "Round 3: Build: every visible time on one line, the task detail too (nowrap); Due's actual date asserted; the fixture's timeline made coherent; the sticky Save bar hidden in the 390 shots. (as its own agent)"
-   },
-   "n": 21001,
-   "at": "2026-12-24T16:32:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Round 3: the times FAQ is its own entry and mostly true, but 'by the end of that day' is not: Due ends 23:59:59 UTC (4:59 PM MST), and Due shows no zone. Build: say UTC and label Due so. (as its own agent)"
-   },
-   "n": 21002,
-   "at": "2026-12-24T16:32:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "Round 3: the viewer's own time is on screen under a time stored in another zone, at 1280 and 390, with no hover needed. (as its own agent)"
-   },
-   "n": 21003,
-   "at": "2026-12-24T16:32:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Planning ADR re-check of the revised plan (handoffs/2380-plan.md, PR #2867; after move 20980): Go on points 1, 3, 4 and 5; point 2 Go once its Tier IV ruling is recorded (0184 \u00a73 Planning: nothing enters Design with a ruling pending). Per point: 1 already set (#2334's rolling migration, senior-ceo-2026-12-23.md 'Jason's orders'; linkWork only when the move made the ticket). 2 conflict cleared: the tasks stay in a 0184 task state (Queued with its reason, note 2026-12-23 ~16:50), onTask still goes through TeamRunner::route first and the Work queue's run is the one runner; the sweep already skips 'waiting for %' (live SupportRun::sweep :336); the new watchdog branch wakes the task into its normal route when the Work ticket is cleared, undone, missing or idle past WAIT_HOURS (24 h, live :356), and onWork('closed') wakes it at once (R38), so every state has an exit (0184 note 2026-12-23, no_dead_ends.php). It is still open: 0184 \u00a75 sets no 'follows a Work ticket's run' rule, so it is 'Suggest a change to 0184 \u00a75' (R3). The new branch must run before the generic 'waiting for %' timeout at :447, and no_dead_ends.php must cover it. 3 already set (byKey, FAILURE-IS-A-TICKET, 0184 \u00a75 note). 4 fixed: tier 1-4 and priority 2-4 for sessions, 'critical' dropped, flagged with the map's provisional value, the PM settles it, Tier V only by escalation (0184 \u00a71-\u00a72, R20), Critical on evidence (0183 \u00a71), System rows keep 5 and 1. 5 already set (one ticket per record, byKey). Tier IV ruling needed for point 2: yes (the CTO, as the platform's Tier IV executive).",
-    "role": "ADR manager"
-   },
-   "n": 21004,
-   "at": "2026-12-24T16:32:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Planning technical re-review of the revised plan (handoffs/2380-plan.md, PR #2867; after move 20988): Go, with three build conditions on edit 2. Edit 1 (made-only link): in, correct, buildable: fromSession's 'made task #' line (TicketIntake.php:609) and add()'s INSERT (GaugeTasks.php:89) are the only made paths; the open-title and duplicate branches (:1627-1628) and add's openFor/TicketGuard returns stay unlinked. Edit 2 (follow marker): in and buildable: linkWork is the only caller with follow (runApproved calls receive directly, unchanged); receive's line lands before the addTask loop (SupportIntake.php:227), so onTask sees it; the sweep's NOT LIKE 'waiting for %' (SupportRun.php:336) already skips it. Conditions: (a) onTask and the watchdog use ONE follow test (Work ticket open AND active within WAIT_HOURS: its stage_at or latest control_ticket_sessions row), else the watchdog's idle wake is re-waited by onTask forever; (b) the existing timeout query (SupportRun.php:447) excludes 'waiting for Work #%', which the new branch owns, else a follower of an active Work ticket is blocked as timed out after 24 h; (c) onWork('closed') is also sent from GaugeTasks::pmEvent, which $done and withdraw() (:220) already call, so a withdrawal wakes at once; the other close paths (QueueReview merge/retire, FlowGuard, SystemTickets, DecidingPm, SiteHealth) are caught by the watchdog on its next clock run, stated. onWork's 'closed' branch clears next_step and calls onTask per waiting task. Edits 3/5 (lock, 1060/1061): in, correct: the work_queue path has no intake_key so no lock; GET_LOCK held through open() and the intake_key UPDATE (:200-201), released before the addTask loop; errorInfo[1] carries the MySQL code. Edit 4 (session cap): in, correct: the flagged field stores the map's provisional value; system and work_queue rows unchanged. Edit on files: in.",
-    "role": "CTO"
-   },
-   "n": 21005,
-   "at": "2026-12-24T16:33:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV ruling (CTO, platform Tier IV executive) on point 2, a suggested change to 0184 \u00a75 (its notes of 2026-12-23): Approved as a recorded change to 0184 \u00a75: a support ticket opened by SupportIntake::linkWork at the moment its Work ticket is made (follow marker 'Follows Work #N's run', written only when receive creates it) has its non-code tasks (Diagnosing and later) wait for that Work ticket's run; tickets linked later, runApproved's first batch and #2334's migration keep today's behaviour. One runner per task (note ~16:50 UTC: 'Each task has one runner ... chosen by TeamRunner::route; a session is only a runner'): while the Work ticket is open and active, its own run on the Work queue (TeamRunner::route for the Work ticket, QueueDispatch) is the task's one runner, so no second agent run or build job is started for the same work; the task stays Queued with its reason ('waiting for Work #N (its run on the Work queue)'), never Running; once it is no longer followed the normal TeamRunner route in SupportRun::onTask takes over, exactly once. No dead ends (note 'no dead ends, enforced by code': every state has an exit that runs by itself; the watchdog finds a wait with nothing running for it): onWork('closed') wakes the task at once when the Work ticket closes (R38), and SupportRun::watchdog wakes it when the Work ticket is cleared, undone, missing or idle past WAIT_HOURS; a woken task runs by its normal route, and if that stops, the existing stop rule and hand-off apply. Status still follows the Work ticket's events (onWork). Conditions: (1) the three build conditions of move 21005 (one shared follow test in onTask and the watchdog; the timeout query excludes 'waiting for Work #%'; onWork('closed') also from GaugeTasks::pmEvent); (2) tools/support-step5-tests/no_dead_ends.php gains the follower's exits (closed, undone, missing, idle) and the release names it; (3) the follow marker is written by code only, never by a session or page action; (4) the ADR manager records this note in 0184 \u00a75 with this move as its source.",
-    "role": "CTO"
-   },
-   "n": 21006,
-   "at": "2026-12-24T16:33:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at 948a40d9a, round 4)",
-    "note": "Round 4: the 'your time' line in the one form with its date (.78rem, meta colour); Due '12/25/26, end of day UTC' and the FAQ says so; every time on one line; ticket_tz.mjs 32 checks (Due's words, a coherent timeline, newest first)."
-   },
-   "n": 21007,
-   "at": "2026-12-24T16:33:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/mockups/2379/@948a40d (claude/dispatch-ref-2379)",
-    "note": "UI/UX reviewer: pass stands (#2379 round 4, 948a40d). 'your time' at .78rem in the meta colour, in the page's one form with its date; every time on one line; no sideways scroll at 390. Build note, not blocking: Due '12/25/26, end of day UTC' is true and labelled, but a Phoenix reader takes 'end of day' as their midnight while it falls at 4:59 PM MST. Add the viewer's time as the other cross-zone times do: '12/25/26, end of day UTC (4:59 PM MST your time)' (R27: shown in a zone, labelled; the deadline is the one time people act on). One panel role only."
-   },
-   "n": 21008,
-   "at": "2026-12-24T16:34:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "Round 4 (948a40d9a): the 'your time' line is in the page's one form with its date, .78rem in the meta colour; none in the viewer's own zone. (as its own agent)"
-   },
-   "n": 21009,
-   "at": "2026-12-24T16:34:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "Round 4: Due's words, newest-first and the shots are done. Build: check the 'your time' line for real wrapping (height or scrollWidth, not rects); the README's timeline to match the fixture. (as its own agent)"
-   },
-   "n": 21010,
-   "at": "2026-12-24T16:34:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Round 4: the FAQ's Due sentence is true (23:59:59 UTC = 4:59 PM MST) and the page labels Due 'end of day UTC'. (as its own agent)"
-   },
-   "n": 21011,
-   "at": "2026-12-24T16:34:55Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
     "kind": "result",
     "body": "Design gate, round 1: the UI/UX designer's mockup (design/2376-design-gate/, 3 states at 1280 and 390, no sideways scroll, no contrast problems) found two of this build's own issues, fixed in handoffs/design-gate-adr-2376/app/lib/DesignGate.php: the ADR manager's changes row shows only its open items (adrOpen), and asked-for changes lead the next line. Tests: gate.php 74/74 passed, design-calls.php 34/34 passed. Needed: the designer's redraw (4 states, adding the open-question one), then the named roles' reviews and the CTO and Release & QA Build re-reviews; the zip is rebuilt as -4 after that.",
     "role": "builder"
@@ -4812,7 +4648,18 @@
    "take": true,
    "n": 21411,
    "at": "2026-12-24T22:32:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "Live read of ticket 2 after #849 (PM's ask): live-read run https://github.com/degraffics/traversence/actions/runs/51678978093 (read=support, order_id=2) loaded /admin/dashboard/support/2 at 1280 and 390 (HTTP 200; at 1280 the task table is 1435 wide in 1280, an old sideways scroll), but its text sits only in the run's artifact, which this session can't fetch (the artifact host is outside its network), and a to_log re-run was blocked by this session's auto mode. So this rests on support moves 309-313 and the live code. (1) Task 293 is a session task: it ran as st-293 calls in support-task.yml, so its action is one of SESSION_ACTIONS (plan, build, verify, diagnose, task, decide), not 'reply'; it asks an agent to send the site email, which no agent can, so it stops No-go each run (310, 313). #849's runner handles only action 'reply' tasks in Verifying (or Escalated or Pending from it), so it does not touch 293: 293 keeps looping until the PM withdraws it. #849 drafts and records the Founder reply by itself at the next all-Go Verify (the Reply step, recordReply when sender_uid < 1 and no address). (2) Yes: on the cut 5-item Done-when the next all-Go Verify would resolve ticket 2 in one step (#849's Live voids the old Go, a fresh Verify reads the 5 items, autoReply records the reply, verify_pass). What holds it now: only an open question (Escalated by 293's stop) or a Verify not yet sent. The move that holds it until #2387: Pending \u00b7 Other ticket #2387, reachable from Resolving only; in one PM result: task_withdraw 293, move higher_tier_acted, move verify_fail (reason: the Done-when is cut, items 6-9 wait on #2387; 0184 \u00a73), move pend kind=ticket detail=#2387. On #2387 Live and the full 9 items re-saved: action_done, then all_tasks_done into Verifying; the Verify reads all 9 and the reply is recorded, Resolved.",
+    "role": "builder"
+   },
+   "n": 21412,
+   "at": "2026-12-24T22:34:56Z"
   }
  ],
- "last_n": 21409
+ "last_n": 21412
 }
