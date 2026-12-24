@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Senior CEO, 19:15 UTC (Jason: 'How to actually run tasks?', screenshot of TRV-20261218-00003's task 'Confirm category and area', agent Project Manager, Evidence None yet). Finding from the live code (sync-app/admin/support-ticket-console.php:141,225): a task runs only by hand on the page (tick \u2192 evidence prompt \u2192 task_done; Mark Done \u2192 Verifying). The agent named on a task executes nothing: the agent pipeline is off (0184 \u00a78) and no session can act on a support ticket (live-read refuses writes; queue.py moves reach only the old Work queue). Gap: R0 'sessions mirror the agents' has no route on the new queue. Decision (Tier IV; 0184 \u00a75, \u00a78, R0, R23): r5f, after r5d/r5e: (1) a repo-side move file for support tickets (releases/support-moves.json, applied by the site on the push's ping like queue-moves.json) with the same engine actions and refusals (task_done needs evidence, apply() decides status); (2) each task row gets a Run button that starts the task's agent role (until agents exist: offers the session hand-off for that ticket and task); (3) the thread shows who ran it. Also flagged: the clock escalates the imported tickets one tier per time allowed (Incoming Urgent 15 min; Escalated +1 tier per 120 min, to Tier V) while nothing works them; r5f's plan must settle whether imported tickets start their clock at import or when a worker exists, cited, before Tier V notify (move 20464) ships.",
-    "role": "ceo"
-   },
-   "n": 20479,
-   "at": "2026-12-18T19:05:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "new": {
     "gauge": "area:records",
     "what": "The one scheduler call fires every 15 minutes on live, not every minute: dispatch_runs fast class only at 18:00:01, 18:15:01, 18:30:01, 18:45:01 (live-read runs 50365716696, 50366130955); Scheduled tasks reads 'The one scheduler call: Every 15 minutes' (run 50366661862) while Scheduler::JOBS['scheduler_call'] preset is 'minute'. Also dispatch run 4674 (18:00:01): all 8 fast jobs 'crash' in 0 s. Fi",
@@ -4639,7 +4628,18 @@
    },
    "n": 20878,
    "at": "2026-12-24T15:20:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): addendum for Jason's move 20878 (silent, fast retries; a progress wheel; promises the code keeps), on top of 20865 and 20872. The next round's verdict checks these. (1) No silent retry charges twice (0098): a retry of the authorization reuses its Request-Id until a definite decline. A charge with no answer is first looked up by that Request-Id and never sent fresh. A retry of the capture reuses the capture's Request-Id. A new authorization happens only after the old one is confirmed voided or declined. Everything runs under the pay lock. (2) Every retry stays inside the hold window (20865): the registrar's retries, the fallbacks and the capture all end before the deadline. A retry that can't finish before it isn't started, and the void at the deadline wins. A 'more time', once Jason sets it, moves the deadline on the order's record first, then the retry runs. (3) Retries are silent only for faults with no money effect (a registrar timeout, a token refresh, a network blip before sending). Any decline, or a charge whose result is unknown, is told to the buyer, with what happened, what we'll do and by when (20878; 0154 \u00a76). (4) The progress lines tell the truth about money: 'Holding $X', 'Registering\u2026', 'Charging $Y', 'Released, nothing charged'. A line never says charged before the capture succeeds (R23). (5) Each promise has its own deadline event that does it, or tells the buyer if it can't (R38): 'we'll email you by\u2026' is a job with that time, and its outcome goes on the order's history. (6) R29: retries go through the same guardReal and testHere path; mock mode can force a timeout, a decline and an unknown result, so test_cart_hold covers each.",
+    "role": "cfo"
+   },
+   "n": 20879,
+   "at": "2026-12-24T15:21:10Z"
   }
  ],
- "last_n": 20878
+ "last_n": 20879
 }
