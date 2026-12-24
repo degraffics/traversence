@@ -6381,6 +6381,17 @@
    },
    "n": 21233,
    "at": "2026-12-24T19:28:53Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning (Prior Ruling Check and integration map): Changes. PRC: no decision conflicts (0184:88 'each Done-when item Go or No-go' and :168 support it; 0144 data-spell kept; R37 PHP 8.0 clean). Tests on draft: done_when_whole.php 24/0, test_donewhen_whole.py 0 failed. MUST-FIX: (1) Map misses applyVerify (mirror SupportRun.php:909-933): N = count of the RESULT's items, so a result with 5 items for a 9-item Done-when passes 'every item Go (5 of 5)'; the title's 'Verify counts every item' needs N checked against the items sent (count on the 'Verify sent' line or verifyItems(doneWhenOf)), a short result Unread/refused; add a test. (2) H ships ahead of D: support_move add_new now sends up to 8,000 but SupportIntake::takeDoneWhen (SupportIntake.php:218) still cuts to 2,000 silently until #2380 is live; keep add_new refusing >2,000 (naming the site's limit) until D is live, or ship H with D. SHOULD-FIX: (3) draft verifyWhy puts doneWhenProblem before verifyOpen; #2385's verifyRunning matches only 'A verify is under way' (2385 diff SupportQueue verifyRunning), so an open verify on an over-limit Done-when lets the clock fire; move the check after verifyOpen. Live verifyOnEntry (SupportQueue.php:1214) returns '' on any verifyWhy: an over-limit Done-when on a Verifying ticket stalls with no task; give it a PM task/line. (4) Undo line 'Done-when back to' (SupportRun.php:1453) still cuts at 600 silently: use doneWhenPreview (plan C says so; draft omits). (5) Undo byte check: undo() re-encodes with undone/undone_at (+~50 bytes, SupportRun.php:1468); check against 65,535 minus a margin. Nits: request TEXT holds what+why+done_when (8k+2k+8k chars) at 4-byte chars could pass 65,535; 'Verify item k' line cuts item to 600 (SupportRun.php:911); JS length is UTF-16 vs mb_strlen. 8,000 vs TEXT/utf8mb4: correct (32,000 B; old+new 64,000 B + JSON checked).",
+    "role": "CTO"
+   },
+   "n": 21234,
+   "at": "2026-12-24T19:29:39Z"
   }
  ],
  "last_n": 21230
