@@ -24,9 +24,12 @@ for (const [tz, want] of [['America/Phoenix', '12/24/26 6:15 AM MST'], ['Europe/
   ok(`${tz} ${w}: the task added at 13:15 UTC reads "${want}"`, texts.includes(want), texts);
   ok(`${tz} ${w}: every time in the viewer's zone reads in one form, "M/D/YY H:MM AM ${ZONE.replace('\\', '')}", none the server's UTC text`, texts.length >= 5 && texts.every((x) => new RegExp('^\\d{1,2}/\\d{1,2}/\\d\\d \\d{1,2}:\\d\\d [AP]M ' + ZONE + '$').test(x)), texts);
   const due = await p.$eval('#st-sum', (d) => { const r = [...d.querySelectorAll('tr')].find((x) => /^Due$/i.test((x.querySelector('th') || {}).textContent || '')); return r ? r.querySelector('td').textContent.trim() : null; });
-  ok(`${tz} ${w}: Due is its date and says what it is: "12/25/26, end of day UTC" (never a clock time)`, due === '12/25/26, end of day UTC', due);
+  const dueWant = '12/25/26, end of day UTC (' + (tz === 'America/Phoenix' ? '4:59 PM MST' : '12:59 AM GMT+1') + ' your time)';
+  ok(`${tz} ${w}: Due is its date, says what it is and the viewer's time: "${dueWant}"`, due === dueWant, due);
   const cells = await p.$$eval('time[data-tv-time], .tz-mine', (l) => l.filter((t) => t.offsetParent !== null).map((t) => t.getClientRects().length));
   ok(`${tz} ${w}: every time on the page sits on one line (the task detail and the "your time" line too)`, cells.length >= 6 && cells.every((c) => c === 1), cells);
+  const wraps = await p.$$eval('.tz-mine', (l) => l.filter((m) => m.offsetParent !== null).map((m) => { const lh = parseFloat(getComputedStyle(m).lineHeight) || parseFloat(getComputedStyle(m).fontSize) * 1.4; return m.getBoundingClientRect().height <= lh * 1.2 && m.scrollWidth <= m.clientWidth + 1; }));
+  ok(`${tz} ${w}: each "your time" line is one line high and fits its cell (a block's rects can't show a wrap)`, wraps.every(Boolean), wraps);
   ok(`${tz} ${w}: no sideways scroll with every panel, the task detail and Show all open`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth));
   const st = await p.$eval('time[data-tz="America/Phoenix"]', (t) => [t.textContent, t.title, t.classList.contains('tz-else')]);
   ok(`${tz} ${w}: a line stored with its zone shows there ("12/24/26 6:20 AM MST")`, st[0] === '12/24/26 6:20 AM MST', st);

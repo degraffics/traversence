@@ -17,4 +17,8 @@ Round 4 (from round 3's content-editor, release-qa-lead, editorial-director and 
 - The "your time" line is in the page's one form, with its date ("12/24/26 2:20 PM GMT+1 your time"), at .78rem in the meta colour.
 - Due reads "12/25/26, end of day UTC" (SupportQueue::open sets 23:59:59 UTC), and the FAQ says so ("for example 4:59 PM MST").
 - Every time on the page stays on one line (nowrap), the task detail's too. The test asserts this for every visible time.
-- The test asserts Due's actual words. The fixture's timeline is coherent: received 13:00, answered 13:10, the task 13:15, Jason's move 13:20 UTC, and the test checks the thread is newest first. The sticky Save bar is static in the shots only. 32 checks.
+- The test asserts Due's actual words. The fixture's timeline is coherent: received 13:00, task #181's answer done 13:10 (quoted by the 13:15 line), the task and the answer line 13:15, Jason's move 13:20 UTC, and the test checks the thread is newest first. The sticky Save bar is static in the shots only. 32 checks.
+
+Round 5 (round 4's release-qa-lead and the UI/UX reviewer's note):
+- Due adds the deadline's moment in the viewer's zone: "12/25/26, end of day UTC (4:59 PM MST your time)", or "(12:59 AM GMT+1 your time)" in Berlin.
+- The test checks each "your time" line's height against its line-height, and that it fits its cell (rects can't show a block's wrap). The README's timeline matches the fixture.
