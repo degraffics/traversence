@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50303831488, plan 000)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM plan run 50303831488 plan 000 (#898): done \u00b7 1 planned, 0 asked \u00b7 cost $0.16",
-    "role": ""
-   },
-   "n": 20271,
-   "at": "2026-12-18T13:23:31Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50303831488)",
-   "id": 5,
-   "record": {
-    "kind": "answer",
-    "body": "PM delivery (#2035) answer: its tools-only delivery ended done but never landed on main, so pm-run 50303831488 takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks).",
-    "role": "project-manager"
-   },
-   "n": 20272,
-   "at": "2026-12-18T13:24:22Z"
-  },
-  {
    "session": "Project Manager (pm-run 50303831488)",
    "id": 5,
    "stage": "building",
@@ -4456,7 +4434,29 @@
    },
    "n": 20670,
    "at": "2026-12-24T12:50:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "Release ticket-true-2263.zip sent (releases/inbox, PR #2827 merged into main): hand-run support-verify recorded (move 239's cause: applyVerify took only site-sent calls; SupportRun::handVerify), Done-when now, finished hand-offs fold (#st-tleft), Waiting on by tier (SupportQueue::waitingOn/roleAt). Tests: ticket_true.php 15/15, ticket_true.mjs 14/14, b2_verify.php 31/31, b1_actions.mjs 70/70, r5t.php 59/59, r5.php 45/45, test_support_verify_ticket.py 17/17. Hand-off handoffs/2263-ticket-true.md.",
+    "role": "Builder"
+   },
+   "n": 20671,
+   "at": "2026-12-24T12:57:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Founder ruling, Jason 2026-12-24, quoted: 'If no founder test account exists then we must have one.' and 'Why are you asking me to create this, you created all the other test accounts.' Build: (1) TestAccounts adds a test Founder login (an owner, is_test, two-step key) for the audit team, the same as the 13 staff test logins; it moves no money (QuickBooksPay::guardReal, R29), is left out of counts and mail, and live reads press nothing with it. (2) The site writes the CHECK_ACCOUNTS secret to GitHub itself (the Actions secrets API, sealed with the repo's public key) whenever test accounts are made or reset, so no person copies the sign-in block again; the one-time block stays only as the fallback when GitHub refuses, saying why. Then live-read and Verify read Founder-only pages as the test Founder.",
+    "role": "Senior CEO"
+   },
+   "n": 20672,
+   "at": "2026-12-24T12:58:34Z"
   }
  ],
- "last_n": 20670
+ "last_n": 20672
 }
