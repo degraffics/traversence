@@ -62,10 +62,10 @@ A small mirror is made with real git, with dated Sync commits, and cloned with `
 | 6 | the base's own sync, committed seconds after its minute | not a later sync | passes |
 | 7 | a later sync moved its file | refused, naming it | refused, as too shallow |
 | 8 | a later sync changed a file with a non-ASCII name | refused, naming it | refused, as too shallow |
-| 9 | the listing fails after one commit (a stand-in `git` on PATH) | refused | passes |
+| 9 | the listing fails after one commit (a stand-in `git` on PATH) | refused | **fails**: a full copy goes |
 | 10 | the `--until` question, then the shallow question, fails (same stand-in) | refused | passes |
 
-Only case 1 is the false refusal. 7 to 9 are what fixing case 1 alone would let through, so each is also run once against that partial fix, to show it catches it.
+Four fail on today's code: 1, 7, 8 and 9 (7 and 8 are refused there, but not by name). Only case 1 is the false refusal. 7 to 9 are what fixing case 1 alone would let through, so each is also run once against that partial fix, to show it catches it.
 
 The search behind the new file (A4; 0184 §5): `git grep` for sync_log, stale_base, is-shallow and "too shallow" over tools/ and .github/. The only suite for this check is test_package_gate.py. It isn't extended because the
 Done when names `stale_base_test`, #2397 will edit beside it, and that suite is pure (no git); the CTO allows either (move 21440).
@@ -87,5 +87,5 @@ Left alone: 3b's refusal can name a file no sync changed (refused either way), a
 4. Tier 4: the CTO session (session_01CXLi5hT79qEYe9Kewj454P).
 5. With no zip, each record names the PR's 40-character head sha in its note, since `--sha` takes only a zip's sha256 (precedents: moves 21224, 21245). release-send doesn't gate a PR with no zip, so the merge waits on these records by hand.
 
-The merge: an ordinary claude/ PR, pinned to the reviewed head, after every gate and while no release-send run is in progress. If it is blocked, that call is the builder's last, so Jason is asked; never routed around.
+The merge: an ordinary claude/ PR, pinned to the reviewed head, after every gate and while no release-send run is in progress. If it is blocked, the builder stops and tells the session manager (B1, move 21470); never routed around.
 Way back: a revert PR; nothing on the live site changes. Verifying: the next handover sent after a later sync passes the stale-base check, read in releases/queue-moves.json.
