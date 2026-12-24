@@ -19,9 +19,13 @@ $id = $S::open($pdo, ['channel' => 'Agent', 'category' => 'Issue', 'area' => 'lo
 $pdo->exec("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status) VALUES ($id, '2026-12-24 13:15:00', 'Answer the escalation: decide it', 'decide', 'CEO', 'Queued')");
 $S::line($pdo, $id, 'action', 'the system', 'Already answered on the thread: task #181 (CEO, done 2026-12-24T14:47:00Z): run Verify again.');
 $pdo->exec("UPDATE support_thread SET at = '2026-12-24 13:15:00' WHERE ticket_id = $id ORDER BY id DESC LIMIT 1");
+$S::line($pdo, $id, 'action', 'Jason (the Founder)', 'Moved it on from the ticket page.', '', '', 'America/Phoenix');   // R27: a line stored with its device's zone shows in that zone
+$pdo->exec("UPDATE support_thread SET at = '2026-12-24 13:20:00' WHERE ticket_id = $id ORDER BY id DESC LIMIT 1");
 $h = tv_support_ticket_page($pdo, $S::ticket($pdo, $id));
 $ok('the page loads js/tv-time.js (it never did: the times showed the server\'s UTC text)', strpos($h, '<script src="/js/tv-time.js?v=') !== false);
 $ok('the task added at 13:15 UTC is a <time data-tv-time> with its ISO moment', strpos($h, '<time datetime="2026-12-24T13:15:00Z" data-tv-time data-tv-short>') !== false);
+$ok('a thread line stored with its zone carries data-tz (R27: shown where it happened)', strpos($h, '<time datetime="2026-12-24T13:20:00Z" data-tv-time data-tv-short data-tz="America/Phoenix">') !== false);
+$ok('a task (no zone stored) carries no data-tz: the viewer\'s zone', strpos($h, '<time datetime="2026-12-24T13:15:00Z" data-tv-time data-tv-short>') !== false);
 $ok('an ISO time inside a thread line is a <time> too', strpos($h, '<time datetime="2026-12-24T14:47:00Z" data-tv-time') !== false);
 preg_match_all('/<time ([^>]*)>/', $h, $m);
 $noIso = array_values(array_filter($m[1], fn ($x) => !preg_match('/datetime="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ" data-tv-time/', $x)));

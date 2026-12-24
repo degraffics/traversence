@@ -19,6 +19,11 @@ for (const [tz, want] of [['America/Phoenix', '12/24/26 6:15 AM MST'], ['Europe/
   ok(`${tz} ${w}: the task added at 13:15 UTC reads "${want}"`, texts.includes(want), texts);
   ok(`${tz} ${w}: every time is labelled with its zone, none shows the server's UTC text`, texts.length > 3 && texts.every((x) => /[A-Z]{3}|GMT/.test(x) && !/ UTC$/.test(x)), texts);
   ok(`${tz} ${w}: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth));
-  if (tz === 'America/Phoenix') await p.screenshot({ path: `${out}/tz-${w}.png`, fullPage: false });
+  const st = await p.$eval('time[data-tz="America/Phoenix"]', (t) => [t.textContent, t.title]);
+  ok(`${tz} ${w}: a line stored with its zone shows there ("12/24/26 6:20 AM MST")${tz !== 'America/Phoenix' ? ', with "Your time:" on hover' : ''}`, st[0] === '12/24/26 6:20 AM MST' && (tz === 'America/Phoenix' ? st[1] === '' : st[1].startsWith('Your time: 12/24/26 2:20 PM')), st);
+  await p.screenshot({ path: `${out}/tz-${tz.split('/')[1]}-${w}.png`, fullPage: true });
+  await p.$$eval('#st-thread, #st-tasks, #st-sum', (l) => l.forEach((d) => { d.open = true; }));   // the panels a person opens (their rows as the page shows them)
+  ok(`${tz} ${w}: with every panel open, still no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.screenshot({ path: `${out}/tz-${tz.split('/')[1]}-${w}-open.png`, fullPage: true });
 }
 await b.close(); console.log('shots: ' + out); console.log(fails ? fails + ' of ' + n + ' FAILED' : 'all ' + n + ' passed'); process.exit(fails ? 1 : 0);
