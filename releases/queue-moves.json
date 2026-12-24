@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "result",
-    "body": "PM triage run 50310462702 sent to the site as triage-2035-50310462702: 1 tickets: 1 do, 0 merge, 0 close, 0 done, 0 tier5; the executives agreed with 0 of 0 spot-checked; cost $0.10 (the PM's and the executives' calls). Tier 5 for the CEO: none. Critical closed: none. Undo: queue.py undo-review 2035 triage-2035-50310462702",
-    "role": ""
-   },
-   "n": 20339,
-   "at": "2026-12-18T14:03:33Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50310462702)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
     "body": "PM run 50310462702 ended (#2035): mode triage; jobs: read success, triage success, triage-batch skipped, review success, apply success, deliver skipped, plan skipped. https://github.com/degraffics/traversence/actions/runs/50310462702",
     "role": ""
    },
@@ -4523,7 +4512,25 @@
    },
    "n": 20738,
    "at": "2026-12-24T14:20:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "Support queue: the session door and the system door (sessions and the site's own alarms open support tickets through SupportIntake::receive; sessions' records land on the ticket)",
+    "why": "Jason, 2026-12-24: 'I should see a ticket in the support queue and see everything that has been done even though you are bypassing the agents and working as sessions.' Sessions have no door into the support queue (queue.py new makes only a Work ticket; support_move.py acts only on an existing ticket); app/data/support-intake-map.json has only work_queue, so every receive('system', ...) is skipped;",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "asked_by": "Jason",
+    "done_when": "tools/support-step5-tests/session_door.php and tools/support-step5-tests/test_support_move_session.py pass on staging; on live a support_move.py new move opens a support ticket whose thread shows the session's records, and a new Work ticket opens its support ticket",
+    "type": "issue",
+    "words": "Build through the one door (SupportIntake::receive): (a) session and system sources in the conformance map, needs mapping where no rule decides; (b) support_move.py new -> SupportRun::fromGit -> receive('session'), and queue.py new opens or links its support ticket; (c) a session's records (start, decision, action with links, end with cost) on the ticket's thread, the TaskCall shape; (d) tests. Then open the playbook fix's support ticket (Work #2373) and record what was done.",
+    "refs": []
+   },
+   "n": 20739,
+   "at": "2026-12-24T14:21:07Z"
   }
  ],
- "last_n": 20738
+ "last_n": 20739
 }
