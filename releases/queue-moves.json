@@ -5083,6 +5083,17 @@
    },
    "n": 21103,
    "at": "2026-12-24T17:11:39Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning, round 2: Changes. Round-1 items 1-6 checked against cc359ede: all fixed. (1) the dep loop now treats a verify dep as met; no_session_verify (e) passes. (2) action.yml:76 is cp -a. (3) workflow_setup.py:24 matches tools/[\\w-]+-tests\\b; repo-only excuses only tools/*-tests; mirror counts as on only when omitted or literally true; rules-registry.yml is marked repo-only. (4) support_verify.py:398 needs 3+ words on whole-word boundaries. (5) support-task.yml:27 has timeout-minutes: 14. (6) donewhen.py:432-433 sets SITE_APP/SITE_ROOT to the layover root. Ran: workflow_setup.py exit 0 (19 workflows); test_workflow_setup and test_support_verify_ticket 28 passed. Committed no_session_verify.php 16/16 on the live mirror 5825b27 with support-verify-by-code-2377.diff applied. NEW BLOCKER (the common order: Verify by code Go before the reply is delivered): passVerify's verify_pass is refused for want of a reply (SupportRun.php:953, the guard at SupportQueue.php:1058), and nothing tries again. Once the reply is delivered, derive's Verifying branch breaks on the new phaseWhy line (diff hunk @@1179, 'Verify by code moves it'). verifyOnEntry sends no second Verify that round, so the ticket stays in Verifying for good (0184 section 5's no-dead-ends note, R26). Shown with the uncommitted (f) case in the working tree's no_session_verify.php, run against the committed release: 20 checks, 2 failed (both '(f) ... passes by code' stay Verifying). It applies equally after readers turn Unread items Go (afterRead, then passVerify). Fix: in the Verifying branch, when codeVerifies, pass the round from this round's newest Verify (SupportRun::lastVerify, a call after entry: every item Go, or Unread read Go by its reader, no No-go) once hasDeliveredReply holds. Either make phaseWhy return '' in that state and build derive's items from lastVerify, or re-run passVerify from the reply's delivery. Commit the (f) case with it. Minor (no change asked): roundAlarm passes level 'high' and kind 'process', which ControlAlarms::raise turns into warning and check. That matches the live alertMove (SupportRun.php:1366). Nothing clears 'support:verify:<id>' when a later Verify passes. Integration map: as in move 21089, except rules-registry is now covered (repo-only), pm-run deliver's and every job's hard-link aliasing is gone, and support-task's setup has a 14-min timeout. No other break.",
+    "role": "CTO"
+   },
+   "n": 21104,
+   "at": "2026-12-24T17:13:51Z"
   }
  ],
  "last_n": 21064
