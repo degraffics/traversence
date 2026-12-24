@@ -151,4 +151,73 @@ SupportQueue::reset(); SupportQueue::ensure($pdo); SupportQueue::reset(); Suppor
 $ok('intake_key is one column with one index, added safe twice', (int) $pdo->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'intake_key'")->fetchColumn() === 1
     && (int) $pdo->query("SELECT COUNT(DISTINCT INDEX_NAME) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND INDEX_NAME = 'intake_key'")->fetchColumn() === 1);
 
+// ---- #2380: follow-ups from #2374's reviews (handoffs/2380-plan.md; moves 21004, 21005, 21006) ------------------------------------------------
+// 1. only a Work ticket the move made is linked (an old one found by the open-title or duplicate check waits for #2334's rolling migration)
+foreach (['control_gauge_tasks', 'control_gauge_task_git'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+foreach (['Database.php', 'ControlLog.php'] as $f) if (is_file($app . '/lib/' . $f)) require_once $app . '/lib/' . $f;
+require_once $app . '/lib/GaugeTasks.php'; GaugeTasks::ensure($pdo);
+$pdo->exec("INSERT INTO control_gauge_tasks (id, at, gauge, item, kind, what, why, who, ticket, stage, stage_at) VALUES (8201, UTC_TIMESTAMP(), 'area:records', 'An old ticket of 2380', 'fix', 'An old ticket of 2380', 'x', 'Session (t)', 'work', 'planning', UTC_TIMESTAMP())");
+$sent = [];
+$g1 = GaugeTasks::fromGit($pdo, json_encode(['moves' => [['n' => 238001, 'session' => 'Session (t)', 'new' => ['gauge' => 'area:records', 'what' => 'An old ticket of 2380', 'why' => 'y', 'goal_words' => 'g']]]]));
+$ok('1: a queue.py new that finds an OLD open ticket (the open-title check) links no support ticket', strpos($g1[0] ?? '', 'already task #8201') !== false && (int) $pdo->query('SELECT COUNT(*) FROM support_tickets WHERE legacy_task_id = 8201')->fetchColumn() === 0, $g1);
+$g2 = GaugeTasks::fromGit($pdo, json_encode(['moves' => [['n' => 238002, 'session' => 'Session (t)', 'new' => ['gauge' => 'area:records', 'what' => 'A ticket 2380 makes', 'why' => 'y', 'goal_words' => 'g']]]]));
+$nw = (int) $pdo->query("SELECT id FROM control_gauge_tasks WHERE item = 'A ticket 2380 makes'")->fetchColumn();
+$fk = $pdo->query('SELECT * FROM support_tickets WHERE legacy_task_id = ' . $nw)->fetchAll(PDO::FETCH_ASSOC);
+$ok('1: a queue.py new that MAKES its Work ticket opens its one support ticket ($made: add() really inserted it)', $nw > 0 && count($fk) === 1 && GaugeTasks::$lastInserted === $nw && strpos($g2[0] ?? '', 'made task #' . $nw) !== false, $g2);
+$gsrc = (string) file_get_contents($app . '/lib/GaugeTasks.php');
+$ok('1: fromGit links only when $made (the open-title and duplicate branches leave it false; fromSession counts only "made task #")', strpos($gsrc, 'if ($made && $id > 0 && is_file') !== false && strpos($gsrc, "\$made = \$id > 0 && str_starts_with((string) \$said, 'made task #')") !== false && strpos($gsrc, '$made = $id > 0 && self::$lastInserted === $id;') !== false);
+$isrc = (string) file_get_contents($app . '/lib/SupportIntake.php');
+$lw = substr($isrc, strpos($isrc, 'public static function linkWork('), strpos($isrc, 'public const RECORD_KINDS') - strpos($isrc, 'public static function linkWork('));
+$ok('1: linkWork\'s No-go texts name #2334\'s rolling migration, never "link it with queue.py new"', substr_count($lw, 'rolling migration (10 at a time), never by hand') === 2 && substr_count($lw, '#2334') >= 2 && strpos($lw, 'queue.py new with that Work ticket') === false);
+// 2. the follow marker, the wait, and only code writes it
+$fid = (int) $fk[0]['id'];
+$mk2380 = $pdo->query("SELECT * FROM support_thread WHERE ticket_id = $fid AND body LIKE 'Follows Work #%'")->fetchAll(PDO::FETCH_ASSOC);
+$firstTask = (int) $pdo->query("SELECT MIN(id) FROM support_thread WHERE ticket_id = $fid AND body LIKE 'Task added:%'")->fetchColumn();
+$ok('2: the ticket linkWork opened says "Follows Work #N\'s run", by the system, before its first task', count($mk2380) === 1 && $mk2380[0]['agent'] === 'the system' && $mk2380[0]['evidence'] === json_encode(['follow' => $nw]) && (int) $mk2380[0]['id'] < $firstTask, $mk2380);
+$ft = $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $fid")->fetchAll(PDO::FETCH_ASSOC);
+$waits = array_filter($ft, fn ($t) => $t['status'] === 'Queued' && $t['next_step'] === 'waiting for Work #' . $nw . ' (its run on the Work queue)');
+$ok('2: its non-code tasks are Queued "waiting for Work #N (its run on the Work queue)"; the rest were done by code; none Running', count($waits) >= 1 && !array_filter($ft, fn ($t) => !in_array($t['status'], ['Done', 'Queued'], true) || ($t['status'] === 'Queued' && !isset($waits[array_search($t, $ft, true)]))), $ft);
+$ok('2: no session call and no build job was sent for them (the Work queue\'s run is their one runner)', !array_filter($sent, fn ($c) => in_array((int) ($c[1]['task'] ?? 0), array_map('intval', array_column($ft, 'id')), true)), $sent);
+$ok('2: SupportRun::followed gives the Work ticket while it is open and active', SupportRun::followed($pdo, $S::ticket($pdo, $fid)) === $nw);
+$pdo->exec("INSERT INTO control_gauge_tasks (id, at, gauge, item, kind, what, why, who, ticket, stage, stage_at) VALUES (8203, UTC_TIMESTAMP(), 'area:records', 'Batch one', 'fix', 'Batch one', 'x', 'S', 'work', 'planning', UTC_TIMESTAMP())");
+$rb = $I::receive('work_queue', $I::fromWorkQueue($pdo, 8203), $pdo, 'Intake (work_queue)');
+$ok('2: a ticket received without linkWork (runApproved\'s first batch, #2334\'s migration) has no marker and is not followed', (int) $pdo->query('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ' . (int) $rb['id'] . " AND body LIKE 'Follows Work #%'")->fetchColumn() === 0 && SupportRun::followed($pdo, $S::ticket($pdo, (int) $rb['id'])) === 0);
+$rs = $I::receive('session', ['key' => 'k-2380-f', 'subject' => 's', 'request' => 'r', 'category' => 'process', 'area' => 'config/workflows', 'role' => 'Builder', 'session' => 'session_X', 'work' => 8204, 'follow' => 1], $pdo);
+$pdo->exec("INSERT INTO support_thread (ticket_id, at, kind, agent, body) VALUES (" . (int) $rs['id'] . ", UTC_TIMESTAMP(), 'action', 'Builder (session_X)', 'Follows Work #8204''s run')");
+$ok('2 (21006 (3)): a payload\'s "follow" or a session\'s line with the words is no marker: only receive writes it, for linkWork', SupportRun::followed($pdo, $S::ticket($pdo, (int) $rs['id'])) === 0 && strpos($isrc, "if (\$follow && \$source === 'work_queue' && \$key > 0)") !== false);
+// 3. dateless system ids: a multi-day failure is one open ticket
+$cal = ['SupportIntake.php' => "'support-record-log'", 'SupportRun.php' => "'support-batch'", 'TestAccounts.php' => "'check-accounts-secret'"];
+$ok3 = true; foreach ($cal as $f => $id) { $src = (string) file_get_contents($app . '/lib/' . $f); if (strpos($src, "'id' => " . $id . ',') === false || preg_match('/' . preg_quote(trim($id, "'"), '/') . "-' \\. g?m?date\\(/", $src)) $ok3 = false; }
+$qp = (string) @file_get_contents(dirname($app) . '/website/api/queue-pull.php');
+$ok('3: the four callers use stable ids without the date (support-record-log, support-batch, queue-pull-support, check-accounts-secret)', $ok3 && $qp !== '' && strpos($qp, "'id' => 'queue-pull-support',") !== false && strpos($qp, "queue-pull-support-' . date(") === false);
+$before = $count(); $a1 = $I::receive('system', ['id' => 'support-batch', 'what' => 'A support task\'s Batch answer was not applied', 'detail' => 'd1', 'component' => 'support-queue'], $pdo);
+$a2 = $I::receive('system', ['id' => 'support-batch', 'what' => 'A support task\'s Batch answer was not applied', 'detail' => 'd2 (the next day)', 'component' => 'support-queue'], $pdo);
+$ok('3: the same failure seen again (another day) is the one open ticket (byKey)', $a1['created'] && !$a2['created'] && $a2['id'] === $a1['id'] && $count() === $before + 1);
+// 4. a session's tier 5 and priority 1 decide nothing: flagged, the map's provisional value stored, the Project Manager settles it
+$c5 = $I::conform('session', ['key' => 'k', 'subject' => 's', 'category' => 'process', 'area' => 'config/workflows', 'session' => 'x', 'tier' => '5', 'priority' => '1']);
+$ok('4: a session\'s tier 5 and priority 1 are flagged "needs mapping", stored as the map\'s provisional tier 1 and priority 4', in_array('tier', $c5['flags'], true) && in_array('priority', $c5['flags'], true) && $c5['values']['tier'] === 1 && $c5['values']['priority'] === 4, $c5);
+$cw = $I::conform('session', ['key' => 'k', 'subject' => 's', 'category' => 'process', 'area' => 'config/workflows', 'session' => 'x', 'priority' => 'critical']);
+$c4 = $I::conform('session', ['key' => 'k', 'subject' => 's', 'category' => 'process', 'area' => 'config/workflows', 'session' => 'x', 'tier' => '4', 'priority' => '2']);
+$ok('4: the word "critical" is dropped from the session map; tier 4 and priority 2 are taken', in_array('priority', $cw['flags'], true) && $cw['values']['priority'] === 4 && $c4['values']['tier'] === 4 && $c4['values']['priority'] === 2 && !$c4['flags'] || $c4['flags'] === [], [$cw, $c4]);
+$cs = $I::conform('system', ['id' => 'x', 'what' => 'w', 'tier' => '5', 'priority' => '1']);
+$ok('4: the system source still takes tier 5 and priority 1', $cs['values']['tier'] === 5 && $cs['values']['priority'] === 1, $cs);
+// 5. races: one ticket per keyed record under GET_LOCK; an ALTER another request raced to is tolerated
+$pdo2 = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$lk = 'si:' . md5('system:race-2380'); $pdo2->query("SELECT GET_LOCK('$lk', 0)");
+$before = $count(); $t0 = microtime(true); $rl = $I::receive('system', ['id' => 'race-2380', 'what' => 'Race', 'detail' => 'd', 'component' => 'support-queue'], $pdo); $dt = microtime(true) - $t0;
+$ok('5: a lock held elsewhere is waited for (5 s), then byKey is read again and the door goes on: one ticket', $dt >= 4.5 && $rl['created'] && $count() === $before + 1, $dt);
+$pdo2->query("SELECT RELEASE_LOCK('$lk')");
+$ok('5: the lock is released in finally (free after receive)', (int) $pdo->query("SELECT IS_FREE_LOCK('" . 'si:' . md5('system:race-ok') . "')")->fetchColumn() === 1 && (function () use ($I, $pdo) { $I::receive('system', ['id' => 'race-ok', 'what' => 'R', 'component' => 'support-queue'], $pdo); return (int) $pdo->query("SELECT IS_FREE_LOCK('" . 'si:' . md5('system:race-ok') . "')")->fetchColumn() === 1; })());
+$kids = [];   // each child is killed when done, never exit(): its exit would close the parent's inherited connection
+if (function_exists('pcntl_fork') && function_exists('posix_kill')) {
+    $before = $count(); $at = microtime(true) + 1.0;
+    for ($k = 0; $k < 4; $k++) { $pid = pcntl_fork(); if ($pid === 0) { $c = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); SupportQueue::reset(); time_sleep_until($at); $I::receive('system', ['id' => 'race-fork-2380', 'what' => 'Race', 'detail' => 'd', 'component' => 'support-queue'], $c); $c = null; posix_kill(posix_getpid(), SIGKILL); } $kids[] = $pid; }
+    foreach ($kids as $pid) pcntl_waitpid($pid, $st);
+    $ok('5: four receives of the same record at the same moment make one ticket', (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_key = 'system:race-fork-2380'")->fetchColumn() === 1);
+}
+$ao = new ReflectionMethod('SupportQueue', 'addOnly'); $ao->setAccessible(true);
+$e1 = null; try { $ao->invoke(null, $pdo, "ALTER TABLE support_tickets ADD COLUMN intake_key VARCHAR(191) NOT NULL DEFAULT ''"); $ao->invoke(null, $pdo, 'ALTER TABLE support_tickets ADD KEY intake_key (intake_key)'); } catch (Throwable $x) { $e1 = $x->getMessage(); }
+$e2 = null; try { $ao->invoke(null, $pdo, 'ALTER TABLE no_such_table_2380 ADD COLUMN x INT'); } catch (PDOException $x) { $e2 = (int) ($x->errorInfo[1] ?? 0); }
+$ok('5: ensureTaskColumns\' ALTER that another request raced to (1060 duplicate column, 1061 duplicate key) is tolerated; any other error is thrown', $e1 === null && $e2 === 1146, [$e1, $e2]);
+
 echo "\n" . ($n - $fails) . " of $n pass\n"; exit($fails ? 1 : 0);
