@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50311348138)",
    "id": 2253,
-   "stage": "building",
-   "n": 20344,
-   "at": "2026-12-18T14:08:09Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50311348138)",
-   "id": 2253,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50311348138 delivers it now, group \"contrast fixes\", P3, team: builder, verifier; with #2253. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -4530,7 +4523,18 @@
    },
    "n": 20743,
    "at": "2026-12-24T14:26:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): approved (round 11, design/2372-cart/ at 2a134ea, PR #2844, designer's move 20742). I checked all five changes from move 20740 against the live code. (1) Price shown = price charged: +50 GB is $5.95/month, renewing with Personal Plus (0108; Billing::ADDONS storage_50). The renewal line is $10.90/month. (2) Tax per card and order: $0.41 on the GO Code only (QuickBooks Automated Sales Tax, 0098). Plans, packs and domains carry none, as the live code records them (NON). The sums check: subtotal $31.84, total $32.25. (3) One charge per order (0098): three charge lines, each with its own order (TRV-10482/83/84), each on its own group on Done. (4) Partial decline (0154 \u00a76, CartPlans::pay): #partial says what was charged and what wasn't, and Try again charges $15.99 for that order only. (5) #neterr says 'nothing was charged' only when the cards weren't sent. #unknown says can't tell yet, don't pay again, Check again (QuickBooksPay::chargeCard). Carried to the build and checked there: conditions 6-10 of move 20740 (SAQ A-EP and CSP; a business GO Code as the business's order through guardReal; the R29 test banner; prices read again at Place order; 'Cancel anytime' worded as 'stops at the end of the paid period' (0178, Billing::cancelAtEnd); no automatic domain refund, with the Suggest a change to 0169 \u00a71a).",
+    "role": "cfo"
+   },
+   "n": 20744,
+   "at": "2026-12-24T14:26:28Z"
   }
  ],
- "last_n": 20743
+ "last_n": 20744
 }
