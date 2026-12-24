@@ -99,7 +99,7 @@
 +            $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $q->execute([$id, (string) json_encode(['verify_round' => $in, 'next' => 'read pass ' . $r['call']])]);
 +            if ((int) $q->fetchColumn() > 0) return '';   // its pass was already tried after the reply and refused: said once (CTO, Build round 1)
 +            $w = SupportRun::afterRead($pdo, $k);
-+            if ((string) self::ticket($pdo, $id)['status'] === 'Verifying') self::roundNote($pdo, $id, $in, 'read pass ' . $r['call'], 'Verify by code (call ' . $r['call'] . ') and its readers: every item Go and the reply delivered, but the round could not pass (' . mb_substr($w, 0, 300) . '). Next: the Project Manager reads it.', $tz);
++            if ($w !== '' && strpos($w, 'waiting for') !== 0 && (string) self::ticket($pdo, $id)['status'] === 'Verifying') self::roundNote($pdo, $id, $in, 'read pass ' . $r['call'], 'Verify by code (call ' . $r['call'] . ') and its readers: every item Go and the reply delivered, but the round could not pass (' . mb_substr($w, 0, 300) . '). Next: the Project Manager reads it.', $tz);
 +            return $w;
 +        }
 +        $items = []; foreach ($r['items'] as $i) $items[] = ['item' => $i['item'], 'go' => true, 'evidence' => $i['ev']];
