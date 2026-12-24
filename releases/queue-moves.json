@@ -4,41 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
-    "kind": "incident",
-    "body": "R20: conflicting direction on whether Jason sees a design before Build. In the Cart/Shop session, Jason asked for mockups and design review, then a build once he agrees. At 14:34 UTC the session manager told this session that Jason has asked not to be made a gate: 'don't wait for him: per the design gate, he sees it once it's live.' Evidence: the session manager's message to session_01CXLi5heu59kLvKgXXmErQ8, 2026-12-24 14:34:40 UTC. Jason's answer in this session at 14:41 UTC: 'show me screens\u2026 have the conflict noted as an incident. I will address' the session manager's statement. Action: Build is held. Jason has the round-15 screens, and he will rule on the session manager's statement. Until he does, this ticket follows his word in this session.",
-    "role": "",
-    "etype": "session-rule",
-    "eby": "session manager (session_01CXLi5i9BvotZMgLbweXvpN)"
-   },
-   "n": 20808,
-   "at": "2026-12-24T14:47:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Incident move 20808 follow-up: at 14:47 UTC the session manager withdrew its 14:34 message. Its correction: 'Jason has asked not to be made a gate' was the session manager's own wording, not Jason's, and should not have been passed on as his request. This ticket keeps Jason's direction in the Cart/Shop session: he sees the approved round before Build, and Build starts on his go. Jason still means to address it himself.",
-    "role": ""
-   },
-   "n": 20809,
-   "at": "2026-12-24T14:48:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "question",
-    "body": "Jason asked (2026-12-24 14:5x UTC): 'when did we decide to allow different payment methods for different items within one transaction?' Answer from the record: no decision says so. The mockup's two wallets in one checkout were the builder's inference from two rules: 0154 'Built: one cart' (2026-11-11) lets a member put items in the cart for a business they handle billing for, paid by 'one card entry'; 0166 \u00a76a (Jason, 2026-11-17) gives each account its own wallet, and they never mix. Together these force a split by payer. The split was never put to Jason as 'Suggest a change to 0154 \u00a76', which breaks R3, and nine reviewers and the CFO didn't flag it. Options for Jason: (a) one account per checkout, the cart grouped by account and each group checked out on its own with one card; (b) keep the split as drawn. Recommended: (a).",
-    "role": ""
-   },
-   "n": 20810,
-   "at": "2026-12-24T14:53:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
     "kind": "decision",
     "body": "Jason's ruling (2026-12-24, Cart/Shop session): one account per checkout. The cart groups items by the account that pays, each group checks out on its own, and one order is paid with one card from that account's wallet (0166 \u00a76a). This replaces the mockup's split checkout (two wallets, three charges in one order). He asked whether listing accounts' purchases were already defined. ADR check: set already are listing roles (0055: billing is the Owner's, not a Manager's or General's), Acting as a listing (0115, tv_acting and the switcher), the business wallet managed by its owner or an accountant if the owner allows (0166 \u00a76a), and one cart holding items for a business the member handles billing for (0154 'Built: one cart', CartPlans owner_type/owner_id). Open: whether the cart follows the account you're acting as, and who can check out a business's group. Suggested change to 0154 \u00a76: the cart belongs to the account you're in. Acting as Brew House shows Brew House's cart and wallet; as yourself, your own; the Shop's Add to cart adds to the current account. A group shows only to people with Access::can() for that account's billing.",
     "role": ""
@@ -5965,7 +5930,18 @@
    },
    "n": 21326,
    "at": "2026-12-24T20:45:04Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Live: support-live-rederive-2385 was sent and merged by release-send (PR #2882) and is in the mirror's Sync 2026-12-24 20:47 UTC; branch claude/live-rederive-2385 is in main. Ticket 2 (live read run 51664339157): Verifying, and its Verify by code now dispatches by itself each round (support moves 283-300; latest sv-2-261224204515, 5 of 5 Go). It does not reach Resolved: the Reply step stops No-go each round ('no reply text is written yet'), the PM answers, and a fresh Verify runs again about every 20 minutes. That is a new gap outside this ticket, to be ticketed. Docs PR #2885 (https://github.com/degraffics/traversence/pull/2885): the 0184 \u00a72 note and handoffs/2385-release-handoff.md.",
+    "role": "builder"
+   },
+   "n": 21327,
+   "at": "2026-12-24T20:53:42Z"
   }
  ],
- "last_n": 21325
+ "last_n": 21327
 }
