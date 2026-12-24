@@ -5,17 +5,6 @@
    "id": 2290,
    "record": {
     "kind": "result",
-    "body": "Diagnosis, no build: lock-out. Notify::hasDevice needs failed_at IS NULL while WebPush::sendToUser retries after 1 day, so after row 5's 5 fails (Dec 9 16:00) no push is ever attempted or logged. No 404/410 (row kept). HTTP code not logged. No push-code change since Nov 19. Proposed: hasDevice retry rule, log the code, keep skip route and push in the Sent log. Awaiting go and #2290 back at Building.",
-    "role": ""
-   },
-   "n": 20536,
-   "at": "2026-12-18T20:54:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2290,
-   "record": {
-    "kind": "result",
     "body": "Side finding (own item): FounderMail::messages (app/lib/FounderMail.php ~line 143) does array_slice(messages, 0, 20) before skipping the ones already sent, so a message past position 20 of releases/batch.json is never sent; the sent ones still take the 20 slots. Fix: filter to unsent first, then cap. The 2290 test message sat 26th and was ignored until moved to the front.",
     "role": ""
    },
@@ -4656,7 +4645,18 @@
    },
    "n": 20935,
    "at": "2026-12-24T15:53:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): approved (round 26, design/2372-cart/ at ce3979e, PR #2864, move 20935; replaces 20924). I read the diff from 739125a: 3 lines, all in #emailok and the mockup's round history. #emailok gains direct links, one per item, and the renewal lines now name Visa \u00b7\u00b74242 ($10.90/month from Jan 24; $15.99/year from Dec 24, 2027), which match the card the order was held and charged on and Billing's renewal (0108). No amount changed. Every condition in 20924 carries, with the sandbox gate before Build.",
+    "role": "cfo"
+   },
+   "n": 20936,
+   "at": "2026-12-24T15:53:36Z"
   }
  ],
- "last_n": 20935
+ "last_n": 20936
 }
