@@ -1,10 +1,27 @@
 diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueue.php
 --- traverse-3way-sync/sync-app/lib/SupportQueue.php	2026-12-24 20:57:17.011784655 +0000
-+++ wr/app/lib/SupportQueue.php	2026-12-24 21:38:59.510062213 +0000
-@@ -451,6 +451,74 @@
++++ wr/app/lib/SupportQueue.php	2026-12-24 21:49:54.265962061 +0000
+@@ -430,7 +430,8 @@
+             }
+             $moot = $next;
+         }
+-        self::line($pdo, (int) $t['ticket_id'], 'action', $who, 'Task done: ' . $t['task'], '', '', $tz, null, '', $evidence);
++        $rec = (string) $t['action'] === 'reply' && strpos($evidence, 'A reply was recorded on the thread') === 0 ? ' (recorded on the thread, not sent: nobody to write to)' : '';   // #2393 (design gate): its words say what happened
++        self::line($pdo, (int) $t['ticket_id'], 'action', $who, 'Task done: ' . $t['task'] . $rec, '', '', $tz, null, '', $evidence);
+         self::derive($pdo, (int) $t['ticket_id'], $who, $tz);   // r5t: the status follows the work (never breaks the done)
+         return 'Done.';
+     }
+@@ -451,6 +452,81 @@
          return (int) $st->fetchColumn() > 0;
      }
  
++    /** #2393 (design gate): how the ticket's reply reached its requester, in words: 'delivered', or 'recorded on the thread (nobody to write to)'. */
++    public static function replyWord(PDO $pdo, int $id): string
++    {
++        $q = $pdo->prepare("SELECT evidence FROM support_thread WHERE ticket_id = ? AND kind = 'reply' AND delivered = 1 ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
++        return strpos((string) $q->fetchColumn(), '"no_requester":1') !== false ? 'recorded on the thread (nobody to write to)' : 'delivered';
++    }
++
 +    /** The words a reply recorded on the thread carries: there was no requester account to send it to (the playbook's Reply inputs; R26). */
 +    public const NO_REQUESTER = 'Recorded on the thread, not sent: there is no requester account to write to';
 +
@@ -42,9 +59,9 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
 +        } catch (Throwable $x) { $r = ['email' => 'failed', 'detail' => mb_substr($x->getMessage(), 0, 200)]; }
 +        $email = (string) ($r['email'] ?? ''); $detail = trim((string) ($r['detail'] ?? ''));
 +        $delivered = $email === 'sent' || ($email === 'held' && str_starts_with($detail, self::POLICY_HOLD));
-+        $words = $delivered ? ($email === 'sent' ? 'Emailed to their address (no account to write to); accepted by the mail server.' : 'Emailed to their address; ' . $detail . ' (nothing is emailed to it).')
++        $words = $delivered ? ($email === 'sent' ? 'Emailed to their address (no account to write to); accepted by the mail server.' : 'Not emailed: ' . $detail . ' (a test account or staging, where nothing goes out); counted as delivered.')
 +            : 'Not delivered: ' . ($detail !== '' ? $detail : 'the email was not sent') . ' (email only: no account).';
-+        self::line($pdo, $id, 'reply', $who, $body, '', '', $tz, $delivered ? 1 : 0, $words, (string) json_encode(['email_only' => 1]));
++        self::line($pdo, $id, 'reply', $who, $body . "\n", '', '', $tz, $delivered ? 1 : 0, $words, (string) json_encode(['email_only' => 1]));
 +        if ($delivered) { self::finish($pdo, $id, 'reply', 'A reply was delivered to the requester\'s address: ' . $words, $who, $tz); return ['ok' => true, 'delivered' => true, 'message' => 'Delivered: ' . $words]; }
 +        $after = self::ticket($pdo, $id); $go = '';
 +        if (self::escalateWhy($after) === '') { try { $go = ' ' . self::escalate($pdo, $id, 'The reply was not delivered: ' . ($detail !== '' ? $detail : 'the email failed'), $who, $tz); } catch (Throwable $x) { $go = ' It could not be escalated: ' . $x->getMessage(); } }
@@ -69,14 +86,14 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
 +        if ($t['merged_into'] !== null || (string) $t['status'] === 'Closed') throw new RuntimeException(self::replyWhy($t) . '.');
 +        $body = trim($body); if ($body === '') throw new RuntimeException('Write the reply first.');
 +        $words = self::NO_REQUESTER . ' (it came in as ' . $t['channel'] . ').';
-+        self::line($pdo, $id, 'reply', $who, mb_substr($body, 0, 2000), '', '', $tz, 1, $words, (string) json_encode(['no_requester' => 1, 'delivered_by' => 'thread', 'channel' => (string) $t['channel']]));   // marked a thread delivery (Tier IV, move 21337)
++        self::line($pdo, $id, 'reply', $who, mb_substr($body, 0, 2000) . "\n", '', '', $tz, 1, $words, (string) json_encode(['no_requester' => 1, 'delivered_by' => 'thread', 'channel' => (string) $t['channel']]));   // marked a thread delivery (Tier IV, move 21337)
 +        self::finish($pdo, $id, 'reply', 'A reply was recorded on the thread: ' . $words, $who, $tz);
 +    }
 +
      /**
       * The Related tickets panel (r3b): [group => rows] in the order Linked, Same Area, Same Category; a group with none is left out. Each row is the
       * ticket's columns plus 'why' (Linked only) and 'merged' (true for a duplicate merged into this one). Same Area and Same Category list other open
-@@ -745,7 +813,7 @@
+@@ -745,7 +821,7 @@
      {
          if ($t['merged_into'] !== null) return 'It is merged into another ticket: reply there';
          if ((string) $t['status'] === 'Closed') return 'It is closed: reopen it first';
@@ -85,7 +102,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
          return '';
      }
  
-@@ -937,8 +1005,12 @@
+@@ -937,8 +1013,12 @@
                          $why = 'The reply email stayed ' . ($stage === 'failed' ? 'failed' : 'held') . ' after ' . $tries . ' tries' . ($detail !== '' ? ' (' . $detail . ')' : '');
                          $pdo->prepare('UPDATE support_thread SET delivery = ?, evidence = ? WHERE id = ?')->execute([mb_substr('Not delivered: ' . $why . '.', 0, 255), (string) json_encode(['retry' => 0, 'mid' => $mid, 'tries' => $tries, 'done' => 'gave_up']), (int) $l['id']]);
                          $after = self::ticket($pdo, $id);
@@ -99,31 +116,32 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
                          $out['gave_up']++;
                      } else {
                          $next = gmdate('Y-m-d H:i:s', $ts + self::RETRY_FIRST * 60 * (2 ** $tries));
-@@ -973,6 +1045,11 @@
+@@ -973,6 +1053,12 @@
              self::line($pdo, $id, 'action', $who, 'Reminder due (2 days with no reply): there is no account to remind. Reach the person another way or escalate it.', '', '', '', null, '', '{"clock":"reminder"}');
              return;
          }
-+        $q = $pdo->prepare("SELECT id FROM support_thread WHERE ticket_id = ? AND kind = 'reply' AND delivered = 0 AND evidence NOT LIKE '%\"retry\":1%' ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
-+        if ($bad = (int) $q->fetchColumn()) {   // #2393 (ADR manager, Planning round 4): an address a reply failed to is never written to again by code
-+            self::line($pdo, $id, 'action', $who, 'Reminder not sent (2 days with no reply): the reply of line #' . $bad . ' was not delivered, and code never writes to that address again. Reach the person another way, or the ticket closes at 7 days.', '', '', '', null, '', '{"clock":"reminder"}');
++        $q = $pdo->prepare("SELECT id, delivered, evidence FROM support_thread WHERE ticket_id = ? AND kind = 'reply' ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
++        $nr = $q->fetch(PDO::FETCH_ASSOC) ?: [];   // CTO round 5, note a: only the newest reply decides (a later one delivered clears an older failure)
++        if (($bad = (int) ($nr['id'] ?? 0)) && (int) $nr['delivered'] === 0 && strpos((string) $nr['evidence'], '"retry":1') === false) {   // #2393 (ADR manager, Planning round 4): an address a reply failed to is never written to again by code
++            self::line($pdo, $id, 'action', $who, 'Reminder not sent (2 days with no reply): the reply of line #' . $bad . ' was not delivered, and the site never writes to that address again. Reach the person another way, or the ticket closes at 7 days.', '', '', '', null, '', '{"clock":"reminder"}');
 +            return;
 +        }
          $title = 'A reminder about your request: ' . mb_strimwidth((string) $t['subject'], 0, 120, '…');
          $body = 'We are waiting for your reply on your request "' . mb_strimwidth((string) $t['subject'], 0, 120, '…') . '" (' . $t['ticket_no'] . '). Without a reply in 5 more days we will close it; you can write to support@traversence.com to reopen it.';
          try { $route = $send ? $send($pdo, $t, $title, $body, 'support:' . $t['ticket_no'] . ':reminder') : self::sendReal($pdo, $t, $title, $body, 'support:' . $t['ticket_no'] . ':reminder'); }
-@@ -1232,6 +1309,11 @@
+@@ -1232,6 +1318,11 @@
              $asked = (int) $q->fetchColumn();
              if ($asked > 0 && $sentAt > $asked) { self::roundAlarm($pdo, $t, ''); self::endStopTasks($pdo, $id); }   // a Verify started after the stop's question: its alarm clears and its task is done
              if (SupportRun::verifyWhy($pdo, $t) !== '') return '';   // one under way: its results come to the thread
 +            if (!$out && ($g = SupportRun::standingGo($pdo, $t)) && $g['call'] !== '') {   // #2393: an earlier round's Go stands (same Done-when, no rework since): not verified again; only the reply is open
 +                $q = $pdo->prepare('SELECT at FROM support_thread WHERE id = ?'); $q->execute([(int) $g['sent']]);
-+                self::roundNote($pdo, $id, $in, 'standing ' . $g['call'], 'Verify is not sent again: ' . $g['by'] . ', sent ' . (string) $q->fetchColumn() . ' UTC, read every Done-when item Go on this Done-when; nothing was reworked or went live since, so its Go stands for this round (Tier IV, move 21336); the reply is the step left.', $tz);
++                self::roundNote($pdo, $id, $in, 'standing ' . $g['call'], 'Verify is not sent again: ' . $g['by'] . ', sent ' . (string) $q->fetchColumn() . ' UTC, read every item of this Done-when Go; nothing has been reworked or gone live since, so its Go stands for this round (Tier IV, move 21336); the reply is the step left.', $tz);
 +                return self::passAfterReply($pdo, $t, $in, $tz);
 +            }
              if ($out) {
                  $lost = self::lostCall($pdo, $id, $in);   // CTO, Build round 1: a call whose workflow died before any result (past SupportRun::VERIFY_WAIT_MIN)
                  if ($lost === '') return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify came back: its Go may have come before the reply
-@@ -1268,29 +1350,28 @@
+@@ -1268,29 +1359,28 @@
      private static function passAfterReply(PDO $pdo, array $t, int $in, string $tz): string
      {
          $id = (int) $t['id'];
@@ -160,8 +178,8 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
          try {
 -            $m = self::apply($pdo, $id, 'verify_pass', ['items' => $items, 'reason' => $by . ': every Done-when item Go, and the reply is delivered'], 'the system (' . $by . ')', $tz);
 -            self::line($pdo, $id, 'action', 'the system', mb_substr($by . ': every Done-when item was Go before the reply; the reply is delivered now, so the round passes (' . $m['from'] . ' → ' . $m['to'] . ').', 0, 1000));
-+            $m = self::apply($pdo, $id, 'verify_pass', ['items' => $g['items'], 'reason' => $by . ': every Done-when item Go, and the reply is delivered'], 'the system (' . $by . ')', $tz);
-+            self::line($pdo, $id, 'action', 'the system', mb_substr($by . ': every Done-when item is Go and the reply is delivered, so the round passes (' . $m['from'] . ' → ' . $m['to'] . ').', 0, 1000));
++            $m = self::apply($pdo, $id, 'verify_pass', ['items' => $g['items'], 'reason' => $by . ': every Done-when item Go, and the reply is ' . self::replyWord($pdo, $id)], 'the system (' . $by . ')', $tz);
++            self::line($pdo, $id, 'action', 'the system', mb_substr($by . ': every Done-when item is Go and the reply is ' . self::replyWord($pdo, $id) . ', so the round passes (' . $m['from'] . ' → ' . $m['to'] . ').', 0, 1000));
              return $m['from'] . ' → ' . $m['to'];
          } catch (RuntimeException $x) {
 -            self::roundNote($pdo, $id, $in, 'pass ' . $r['call'], $by . ': every Done-when item is Go, but the round could not pass: ' . mb_substr($x->getMessage(), 0, 300) . ' Next: the Project Manager reads it.', $tz);
@@ -169,7 +187,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
              return 'not moved: ' . mb_substr($x->getMessage(), 0, 200);
          }
      }
-@@ -1556,6 +1637,7 @@
+@@ -1556,6 +1646,7 @@
              if ((string) $k['action'] !== $action || in_array((string) $k['status'], ['Done', 'Withdrawn'], true)) continue;
              try { self::taskDone($pdo, (int) $k['id'], $evidence, $who, $tz, $id); $n++; } catch (Throwable $x) { self::stopped($pdo, 'A ' . $action . ' task on ticket #' . $id . ' could not be finished: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager reads the ticket\'s thread and finishes the task from its row'); }
          }
@@ -179,7 +197,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
      }
 diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.php
 --- traverse-3way-sync/sync-app/lib/SupportRun.php	2026-12-24 20:57:17.015784655 +0000
-+++ wr/app/lib/SupportRun.php	2026-12-24 21:38:36.549252917 +0000
++++ wr/app/lib/SupportRun.php	2026-12-24 21:47:41.987809433 +0000
 @@ -121,13 +121,15 @@
              require_once __DIR__ . '/TeamRunner.php';
              $action = (string) $t['action'];
@@ -207,7 +225,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
              return self::noRunner($pdo, $t, $ticket, $tz);
          } catch (Throwable $x) {
              try { return self::block($pdo, $t, $ticket, 'the run stopped: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager reads the ticket thread, the Project Manager, ' . self::NEXT_TIME, $tz); }
-@@ -1107,6 +1109,216 @@
+@@ -1107,6 +1109,217 @@
          return $items ? ['call' => $m[1], 'items' => $items] : null;
      }
  
@@ -289,12 +307,13 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +    {
 +        $N = count($go['items']);
 +        $head = 'Your request is done: ' . mb_strimwidth(self::one((string) $t['subject']), 0, 160, '…') . ' (' . $t['ticket_no'] . ').' . "\n"
-+            . 'Checked ' . gmdate('Y-m-d H:i') . ' UTC by ' . $go['by'] . ': ' . $N . ' of ' . $N . ' ' . ($N === 1 ? 'check' : 'checks') . ' Go.';
++            . ($toRequester ? 'We checked it on ' . gmdate('Y-m-d') . ' at ' . gmdate('H:i') . ' UTC: ' . ($N === 1 ? 'the 1 check passed.' : 'all ' . $N . ' checks passed.')   // design gate: a visitor's words; the call stays on the thread
++                : 'Checked ' . gmdate('Y-m-d H:i') . ' UTC by ' . $go['by'] . ': ' . $N . ' of ' . $N . ' ' . ($N === 1 ? 'check' : 'checks') . ' Go.');
 +        $tail = $toRequester ? "\n" . 'If anything still isn\'t right, tell us and we will look at it again.' : '';   // a record on the thread has nobody to answer it
 +        if (!$withItems) return $head . $tail;
 +        $list = '';
 +        foreach (array_values($go['items']) as $k => $i) {
-+            $row = "\n" . ($k + 1) . '. ' . mb_strimwidth(self::one((string) $i['item']), 0, 160, '…') . ' · Go: ' . mb_strimwidth(self::one((string) $i['evidence']), 0, 120, '…');
++            $row = "\n" . ($k + 1) . '. ' . mb_strimwidth(self::one((string) $i['item']), 0, 240, '…') . ' · Go · Evidence: ' . mb_strimwidth(self::one((string) $i['evidence']), 0, 160, '…') . '.';
 +            if (mb_strlen($head . $list . $row . $tail) > 1900) { $list .= "\n" . '(and ' . ($N - $k) . ' more: every item and its evidence is on the ticket)'; break; }
 +            $list .= $row;
 +        }
@@ -344,7 +363,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +    public static $emailSender = null;
 +
 +    /** The next step a Reply that can't be delivered names (0184 §5's note: no dead end). */
-+    public const REPLY_NEXT = 'the Project Manager reaches them another way; if none, Verify fail to Resolving and Pending · Requester reply, closed at 7 days (0184 §2; the thread already says the reply was not delivered)';
++    public const REPLY_NEXT = 'the Project Manager reaches them another way; if there is none, Verify fails the ticket back to Resolving, it is set to Pending · Requester reply, and it closes after 7 days (0184 §2; the thread already says the reply was not delivered)';
 +
 +    /**
 +     * The Verify result's or the clock's draft (draftReply with $auto): a failure is the Reply task's stop rule, at once and once (CTO, Planning
@@ -424,7 +443,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
      /** The reader tasks of item $n whose words carry the item (newest last). */
      private static function readTasks(PDO $pdo, int $id, int $n, string $item): array
      {
-@@ -1164,7 +1376,11 @@
+@@ -1164,7 +1377,11 @@
          if ($st === 'Resolving') { $f = SupportQueue::$follow; SupportQueue::$follow = false; try { $try('all_tasks_done', ['reason' => $by . ': every Done-when item Go'], 'the system (Verify by code)'); } finally { SupportQueue::$follow = $f; } $st = (string) SupportQueue::ticket($pdo, $id)['status']; }
          if ($st === 'Verifying') {
              $pdo->prepare("UPDATE support_tasks SET status = 'Done', done_at = ?, evidence = ? WHERE ticket_id = ? AND action = 'verify' AND status NOT IN ('Done', 'Withdrawn')")->execute([self::now(), mb_substr($result, 0, 2000), $id]);
