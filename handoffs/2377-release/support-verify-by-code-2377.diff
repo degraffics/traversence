@@ -19,7 +19,7 @@
                  $dt = self::stepTask($tasks, $ds['part']);
                  if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
                  elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
-@@ -1179,13 +1182,125 @@
+@@ -1179,13 +1182,124 @@
              if (!$ready) continue;
              self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
          }
@@ -128,12 +128,11 @@
 +    private static function roundAlarm(PDO $pdo, array $t, string $what): void
 +    {
 +        try {
++            if ($what !== '') SupportQueue::addTask($pdo, (int) $t['id'], 'Verify by code stopped: fix the cause and press Verify now, or change the Done-when', 'task', 'Project Manager', 'the system');   // the failure is a task on its own ticket, never a new ticket (0184 §5, FAILURE-IS-A-TICKET; CTO, Build round 3)
 +            if (!is_file(__DIR__ . '/ControlAlarms.php')) return;
 +            require_once __DIR__ . '/ControlAlarms.php';
 +            if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); return; }
 +            ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
-+            require_once __DIR__ . '/SupportIntake.php';   // a failure is a ticket event on the System channel, not a log line alone (send.py's dead-end check)
-+            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-verify-' . (int) $t['id'], 'what' => 'Verify by code stopped', 'detail' => mb_substr(($t['ticket_no'] ?? '#' . (int) $t['id']) . ': ' . $what . '. Next: the Project Manager answers the ticket\'s one question (fix the cause and press Verify now, or change the Done-when), within the Verifying allowance.', 0, 600), 'component' => 'support-queue'], $pdo);
 +        } catch (Throwable $x) { }
 +    }
 +
