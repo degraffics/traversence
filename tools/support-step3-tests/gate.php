@@ -117,14 +117,14 @@ DirectUpload::$moveFn = function ($pdo, int $t, string $to, string $who, string 
 DirectUpload::$linkFn = function ($pdo, array $x, string $who) use (&$linkedT) { $linkedT[] = $x; return [2999, 'made']; };
 DirectUpload::$deliveryFn = function (string $p, string $j, string $m) use (&$deliveries) { $deliveries[$p] = json_decode($j, true); return ['ok' => true, 'url' => 'x']; };
 DirectUpload::$ticketFn = function ($pdo, int $t, array $x) use (&$said) { $said[] = [$t, $x]; };
-DirectUpload::$founderFn = function () use (&$isFounder) { if (!$isFounder) throw new InvalidArgumentException('Only the Founder, signed in with their own staff login, can upload straight onto the live site.'); };
+DirectUpload::$founderFn = function () use (&$isFounder) { if (!$isFounder) throw new InvalidArgumentException('Only Jason (the Founder), signed in on the Founder\'s own staff login, can upload straight onto the live site.'); };
 DirectUpload::$taskFn = fn (int $id) => $open[$id] ?? null;
 $pdo2 = new PDO('sqlite::memory:');
 $try = function (callable $f): string { try { $f(); return ''; } catch (Throwable $e) { return $e->getMessage(); } };
 $live1 = "<?php // the live copy\n";
 $good = $mkzip(['app/lib/TaskCall.php' => "<?php // the hand fix\n", 'app/lib/NewThing.php' => "<?php // new\n", 'release.json' => '{}']);
 $isFounder = false; $w = $try(fn () => DirectUpload::apply($pdo2, 1, $good, 2171, 'the sync reverted a hand upload', 'staging'));
-$ok('direct: anyone but the Founder is refused, nothing written', str_contains($w, 'Only the Founder') && file_get_contents($tmp . '/site/app/lib/TaskCall.php') === $live1 && !$deliveries, $w);
+$ok('direct: anyone but the Founder is refused, nothing written', str_contains($w, 'Only Jason (the Founder)') && file_get_contents($tmp . '/site/app/lib/TaskCall.php') === $live1 && !$deliveries, $w);
 $isFounder = true;
 $w = $try(fn () => DirectUpload::apply($pdo2, 1, $good, 0, 'the sync reverted a hand upload', 'staging')); $ok('direct: no ticket named is refused', str_contains($w, 'Name the Work-queue ticket'), $w);
 $w = $try(fn () => DirectUpload::apply($pdo2, 1, $good, 2172, 'the sync reverted a hand upload', 'staging')); $ok('direct: a closed ticket is refused', str_contains($w, 'is closed'), $w);
@@ -141,7 +141,8 @@ $ok('direct: the files are on the live site', file_get_contents($tmp . '/site/ap
 $ok('direct: the previous copy is kept for Undo', file_get_contents($storeBase . '/direct-uploads/' . $id . '/old/app/lib/TaskCall.php') === $live1);
 $d = $deliveries['deliveries/' . $id . '.json'] ?? [];
 $ok('direct: a delivery is logged with each file\'s hash, live, so the sync keeps them', ($d['files']['app/lib/TaskCall.php']['sha256'] ?? '') === hash('sha256', "<?php // the hand fix\n") && ($d['files']['app/lib/NewThing.php']['live'] ?? false) === true && ($d['status'] ?? '') === 'live', $d);
-$ok('direct: it is said on the named ticket, with its reason and its Undo, and no new ticket', count($said) === 1 && $said[0][0] === 2171 && str_contains($said[0][1]['body'], 'the sync reverted') && str_contains($said[0][1]['body'], 'Undo'), $said);
+$ok('direct: it is said on the named ticket, with its reason and its Undo', count($said) === 1 && $said[0][0] === 2171 && str_contains($said[0][1]['body'], 'the sync reverted') && str_contains($said[0][1]['body'], 'Undo'), $said);
+$ok('direct: linked ticket opened with the reason: one, through the intake (TicketIntake::fromSession), citing the reason and the ticket it came from (r4: the plan\'s item 5)', count($linkedT) === 1 && $linkedT[0]['type'] === 'issue' && str_contains($linkedT[0]['what'], 'direct upload on #2171') && str_contains($linkedT[0]['why'], 'the sync reverted a hand upload of TaskCall.php') && str_contains($linkedT[0]['words'], 'Reason: Staging is down') && $res['linked'] === 2999 && str_contains($res['message'], 'Linked ticket #2999 opened') && str_contains((string) file_get_contents($app . '/lib/DirectUpload.php'), 'TicketIntake::fromSession($pdo, $x, $who)'), $linkedT);
 $ok('direct: history lists it', (DirectUpload::history()[0]['id'] ?? '') === $id && DirectUpload::history()[0]['ticket'] === 2171);
 $w = $try(fn () => DirectUpload::undo($pdo2, 1, $id));
 $ok('direct undo: the previous copy is back and the new file is gone', $w === '' && file_get_contents($tmp . '/site/app/lib/TaskCall.php') === $live1 && !is_file($tmp . '/site/app/lib/NewThing.php'), $w);
@@ -150,7 +151,7 @@ $ok('direct undo: the old bytes are logged as a delivery too, so the sync keeps 
 $ok('direct undo: said on the ticket', count($said) === 2 && str_contains($said[1][1]['body'], 'Undo of direct upload'));
 $w = $try(fn () => DirectUpload::undo($pdo2, 1, $id)); $ok('direct undo: twice is refused', str_contains($w, 'undone already'), $w);
 $w = $try(fn () => DirectUpload::undo($pdo2, 1, '../../etc')); $ok('direct undo: only a direct upload\'s id is taken', str_contains($w, 'isn\'t a direct upload'), $w);
-$isFounder = false; $w = $try(fn () => DirectUpload::undo($pdo2, 1, $id)); $ok('direct undo: Founder only', str_contains($w, 'Only the Founder'), $w); $isFounder = true;
+$isFounder = false; $w = $try(fn () => DirectUpload::undo($pdo2, 1, $id)); $ok('direct undo: Founder only', str_contains($w, 'Only Jason (the Founder)'), $w); $isFounder = true;
 DirectUpload::$deliveryFn = fn () => ['ok' => false, 'error' => 'No GITHUB_DOCS_TOKEN'];
 $w = $try(fn () => DirectUpload::apply($pdo2, 1, $mkzip(['app/lib/TaskCall.php' => "<?php // again\n", 'website/api/new2.php' => "<?php\n"]), 2171, 'the sync reverted a hand upload again', 'staging'));
 $ok('direct: a delivery that can\'t be logged puts every file back and says why', str_contains($w, 'Put back') && str_contains($w, 'No GITHUB_DOCS_TOKEN') && file_get_contents($tmp . '/site/app/lib/TaskCall.php') === $live1 && !is_file($tmp . '/site/website/api/new2.php'), $w);
@@ -185,6 +186,13 @@ $w = $try(fn () => DirectUpload::apply($pdo2, 1, $mkzip(['app/lib/TaskCall.php' 
 $ok('apply: no reason chosen is refused', str_contains($w, 'No reason yet') && str_contains($w, 'four reasons'), $w);
 $w = $try(fn () => DirectUpload::apply($pdo2, 1, $mkzip(['app/lib/TaskCall.php' => "<?php // x\n"]), 2171, 'the sync reverted a hand upload', 'made-up'));
 $ok('apply: a reason that is not one of the four is refused', str_contains($w, 'No reason yet'), $w);
+// r4: the server refuses on the page's rule: while a file of the ticket's (its package's) is held by another ticket, no send goes, even one of only the files it holds
+DirectUpload::$packageFn = fn ($pdo, array $t) => [$mkzip(['app/lib/TaskCall.php' => "<?php\n", 'app/lib/Other.php' => "<?php\n"]), 'fix.zip', ''];
+$claims2 = $claims; $claims[] = ['path' => 'app/lib/Other.php', 'kind' => 'change', 'why' => '#2291 · other', 'session' => 'Builder (session_y)', 'until' => 1797600000];
+$before = file_get_contents($tmp . '/site/app/lib/TaskCall.php');
+$w = $try(fn () => DirectUpload::apply($pdo2, 1, $mkzip(['app/lib/TaskCall.php' => "<?php // only mine\n"]), 2171, 'the sync reverted a hand upload', 'staging'));
+$ok('apply: a manual send of only the files the ticket holds is refused while another of its files is held by another ticket, naming it, nothing written', str_starts_with($w, 'Not applied, nothing changed') && str_contains($w, 'app/lib/Other.php is held by #2291') && file_get_contents($tmp . '/site/app/lib/TaskCall.php') === $before, $w);
+$claims = $claims2; DirectUpload::$packageFn = null;
 $moved = []; $linkedT = []; $said = [];
 $res = DirectUpload::apply($pdo2, 1, $mkzip(['app/lib/TaskCall.php' => "<?php // fallback\n", 'release.json' => '{}']), 2171, 'Release #790 sits at "couldn\'t check"; staging has not answered.', 'staging');
 $ok('after: the ticket moves to Confirmation (its Verifying), once, naming the upload', count($moved) === 1 && $moved[0][0] === 2171 && $moved[0][1] === 'confirmation' && $moved[0][2] === $res['id'], $moved);
