@@ -24,17 +24,20 @@ for (const [tz, want] of [['America/Phoenix', '12/24/26 6:15 AM MST'], ['Europe/
   ok(`${tz} ${w}: the task added at 13:15 UTC reads "${want}"`, texts.includes(want), texts);
   ok(`${tz} ${w}: every time in the viewer's zone reads in one form, "M/D/YY H:MM AM ${ZONE.replace('\\', '')}", none the server's UTC text`, texts.length >= 5 && texts.every((x) => new RegExp('^\\d{1,2}/\\d{1,2}/\\d\\d \\d{1,2}:\\d\\d [AP]M ' + ZONE + '$').test(x)), texts);
   const due = await p.$eval('#st-sum', (d) => { const r = [...d.querySelectorAll('tr')].find((x) => /^Due$/i.test((x.querySelector('th') || {}).textContent || '')); return r ? r.querySelector('td').textContent.trim() : null; });
-  ok(`${tz} ${w}: Due is a date only (a deadline is the end of that day), never a clock time`, /^\d{1,2}\/\d{1,2}\/\d\d$/.test(due || ''), due);
-  const cells = await p.$$eval('time[data-tv-time]', (l) => l.filter((t) => t.offsetParent !== null && t.closest('td.ts, .ts')).map((t) => t.getClientRects().length));
-  ok(`${tz} ${w}: each time in the tasks and thread sits on one line`, cells.length >= 3 && cells.every((c) => c === 1), cells);
+  ok(`${tz} ${w}: Due is its date and says what it is: "12/25/26, end of day UTC" (never a clock time)`, due === '12/25/26, end of day UTC', due);
+  const cells = await p.$$eval('time[data-tv-time], .tz-mine', (l) => l.filter((t) => t.offsetParent !== null).map((t) => t.getClientRects().length));
+  ok(`${tz} ${w}: every time on the page sits on one line (the task detail and the "your time" line too)`, cells.length >= 6 && cells.every((c) => c === 1), cells);
   ok(`${tz} ${w}: no sideways scroll with every panel, the task detail and Show all open`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth));
   const st = await p.$eval('time[data-tz="America/Phoenix"]', (t) => [t.textContent, t.title, t.classList.contains('tz-else')]);
   ok(`${tz} ${w}: a line stored with its zone shows there ("12/24/26 6:20 AM MST")`, st[0] === '12/24/26 6:20 AM MST', st);
   if (tz === 'America/Phoenix') ok(`${tz} ${w}: in the viewer's own zone it carries no marker and no second line`, st[1] === '' && !st[2] && (await p.$$('.tz-mine')).length === 0, st);
   else {
     const mine = await p.$eval('time[data-tz="America/Phoenix"] + .tz-mine', (m) => [m.textContent, m.offsetParent !== null]).catch(() => null);
-    ok(`${tz} ${w}: in another zone it is marked and the viewer's own time is written under it, on screen ("2:20 PM GMT+1 your time": a phone has no hover)`, st[2] && st[1] === 'Your time: 12/24/26 2:20 PM GMT+1' && mine && mine[0] === '2:20 PM GMT+1 your time' && mine[1], [st, mine]);
+    ok(`${tz} ${w}: in another zone it is marked and the viewer's own time is written under it, on screen ("12/24/26 2:20 PM GMT+1 your time", the page's one form: a phone has no hover)`, st[2] && st[1] === 'Your time: 12/24/26 2:20 PM GMT+1' && mine && mine[0] === '12/24/26 2:20 PM GMT+1 your time' && mine[1], [st, mine]);
   }
+  const order = await p.$$eval('#st-thread tr.hrow td.ts time[data-tv-time]', (l) => l.map((t) => t.getAttribute('datetime')));
+  ok(`${tz} ${w}: the thread reads newest first, in time order`, order.length === 3 && order.every((x, i) => i === 0 || x <= order[i - 1]), order);
+  await p.addStyleTag({ content: '.st-sbar{position:static!important}' });   // the shot only: the sticky Save bar would cover rows in a full-page shot
   await p.screenshot({ path: `${out}/tz-${tz.split('/')[1]}-${w}.png`, fullPage: true });
 }
 await b.close(); console.log('shots: ' + out); console.log(fails ? fails + ' of ' + n + ' FAILED' : 'all ' + n + ' passed'); process.exit(fails ? 1 : 0);
