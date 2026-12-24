@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2376,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2376-design-gate/@b2773c0 (PR 2866)",
-    "note": "UI/UX reviewer: pass (#2376 round 2, b2773c0; six states at 1280 and 390). Both my move 21019 items are applied: the two rows are named by their step ('ADR manager \u00b7 Planning check' and 'ADR manager \u00b7 mockup review (Design)'), and the review row says in one line what it checks, the note format moved to the agent's instructions and FAQ 0760. No sideways scroll. Still outside this change and worth its own ticket: a 'changes' row (the ADR mockup review asking for changes) draws in the same orange Note as 'review to come', so an ask reads like a wait; and the \u00d7 on task lines (R23). One panel role only."
-   },
-   "n": 21041,
-   "at": "2026-12-24T16:41:05Z"
-  },
-  {
    "session": "Editorial Director (12) (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "design": {
@@ -4641,7 +4628,20 @@
    },
    "n": 21440,
    "at": "2026-12-24T22:44:48Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. r3: Go on plan r3 (4a52f166f). F1-F6 (move 21433) are all taken, so the four conditions of 21421 that were partly taken are now taken too. No ruling forbids the plan. One new point, G1, goes into the plan's words before Build and is checked at the Build gate.\nF1 taken: a blocked merge goes to the session manager and is never routed around (R0, R20).\nF2 taken: 'within the step's own time allowed', the wording of releases/support-queue-playbooks.json (0184 \u00a72).\nF3 taken: terms, places and results are stated. I re-ran the terms over decisions/, tools/, .github/ and handoffs/ and got the same result; the mirror result is the builder's, not re-run by me. The live check's reader is the independent verifier, in releases/queue-moves.json on main.\nF4 taken: TV_REFUSALS is also removed for service_defs_check's php.\nF5 taken: the Done when (move 21437) covers what send.py and the zip check refuse, as 21408 names; cmd_next's and cmd_land's own refusals stay in words and the plan says so. The PM confirms the wording with the Planning Go.\nF6 taken: ticketed in move 21436.\nG1 (new in r3): base-not-provable's Next is 'to give the check more history'. A handover's builder can't do that, because release-send.yml sets the mirror's depth, and moves 21434 and 21435 both say a deeper shallow fetch does not help. As written it is a dead end (0184 \u00a75 note of 2026-12-18, R26). It must name a step that works, its owner and its time, and hold both before and after 21435 is fixed.\nMOVE 21435 (stale base): not already ticketed. I searched the site's open list and the queue's moves back to about 2026-12-15. #1126 built the stale-base refusal and is at Confirmation; this is a defect in it, not a duplicate. The rule stays as set (0183; package_gate.py: a base that can't be shown clean is refused), and its Done when keeps that. Reproduced on a made-up repo: a shallow copy that reaches back past the base is refused, a full clone passes.\nMOVE 21436 (no record): not already ticketed, but its first half is already set and should be built on (R3), not made anew. #2061 r2e: run-failures.yml records every failed run, and tools/pm-run/test_r2e_2061.py asserts that every workflow is listed. That test fails on this checkout, naming five missing: Support live read, Release send, Site test setup, Support task call, Rules registry. Listing Release send is not enough by itself: its run name carries no ticket, so run_failure.py would send the record to #2061, not to the release's ticket. Its Planning takes both points. The second half (a ticket that left the list) I found set or ticketed nowhere.\nNeither 21435 nor 21436 has a goal; the PM names them (R5).\nSTILL THE PM'S: the structured Planning Go, the Done when wording, and whether the Simplicity Guardian joins the design review. Tier unchanged: Tier 4 by the CTO session, which also confirms the wider public list.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21441,
+   "at": "2026-12-24T22:44:53Z"
   }
  ],
- "last_n": 21440
+ "last_n": 21441
 }
