@@ -5196,6 +5196,19 @@
    },
    "n": 21332,
    "at": "2026-12-24T21:21:16Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: No-go. ADR manager review, Planning, round 1: Changes. (1) 0184 \u00a75 is kept: SupportQueue::reply is unchanged, a failed send escalates, its block names the next step (0184 \u00a75 note, 2026-12-18). The no-requester record is ALREADY SET: all 8 Reply steps in the live playbook (sync-app/data/support-queue-playbooks.json) say 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'. (2) Jason's move 20669 (#2263; in git bea11e329): done means Resolved once Verify confirms every Done-when item, no requester confirmation. The reply reports the Go and asks nothing: it fits. (4) Done-when 1-2 map to reply_step.php (a)-(g); item 3 to the map's live-read:support checks of /admin/dashboard/support/2 at 1280 and 390 (0184 \u00a73 note). (3) Change: the standing Go is set nowhere; it narrows Verify's trigger (claude-docs/support-queue-actions.md; 0184 \u00a73). Record for Tier IV (CTO, as move 21247): 'Suggest a change to 0184 \u00a75 (Verify's trigger): back in Verifying after an Escalated/Pending turn, the round's all-Go Verify by code stands, with no new Verify, when the Done-when is unchanged, nothing was reworked, and no release went Live since that Verify was sent.' Add that last guard to standingGo, with a test. Go once both are recorded.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "nogo"
+   },
+   "n": 21333,
+   "at": "2026-12-24T21:21:28Z"
   }
  ],
  "last_n": 21332
