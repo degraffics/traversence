@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Senior CEO, 19:52 UTC: r5i's scope is widened (adds to move 20499). Evidence: after #804 (r5g) went live at 19:41:02, the automatic support-live-read run 50374014344 read /admin/dashboard/support/3 at 1280 and 390, not TRV-20261218-00013, the page r5g's Done-when names. So the fixed Verify procedure never read r5g's Done-when, and #801, #802 and #804 have no recorded Verify result. Decision (Tier IV): r5i makes the automatic read after a Support release read each page the release's Done-when names (donewhen.py pages, as the 'verify' read does), record Go or No-go per item on the ticket, and name that run on the release record's couldn't-check line. No session stand-in: when r5i is live, its first run verifies #801, #802 and #804. Builder session_01CXLi5mK2r1JHdFVYRCDLUX; next in line; r5h after.",
-    "role": "ceo"
-   },
-   "n": 20501,
-   "at": "2026-12-18T19:47:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Senior CEO, 19:55 UTC, on Jason's 'How do we use our site code playbook to eliminate this handoff issue?'. Decision (Tier IV): (1) a session's state lives on its ticket: each task row carries its playbook step id, owner role, state and evidence, and the thread is the history. (2) A session starts from code: the ticket's next open task, its brief built from the step's fields plus the thread (r5h, TaskCall::briefFrom). (3) A session ends with task_done and its evidence, or with a partial result and its next step; the next session picks up the same task. (4) The senior CEO's and session manager's duties become a Coordination playbook in releases/support-queue-playbooks.json: sequencing releases (R10), Verify after Live (the catalogue's action), hand-off at 200k (R6), routing Tier V. A CEO hand-off then reads 'read the open tickets'. (5) Rules held in memory become code in rules-registry-2276-handoff.md's order (#2276). Order: r5i (building), r5h, the Coordination playbook (r5j), then senior-ceo-*.md retired to a one-line pointer. Builder: session_01CXLi5mK2r1JHdFVYRCDLUX, one release at a time.",
     "role": "ceo"
    },
@@ -4635,7 +4624,18 @@
    },
    "n": 20900,
    "at": "2026-12-24T15:31:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2372-cart/cart-mockup.html r23 (PR 2859): <state>-1280.png, <state>-390.png for 27 states; strip-results-390.png",
+    "note": "Round 23: round 22 (moves 20897, 20899) with Jason's ordering: the current step on top, highlighted ('Registering samrivera-photos.com\u2026'), and finished steps below it, newest first ('Set up your 50 GB storage', 'Held $32.25 on Visa \u00b7\u00b74242'); steps not yet started aren't listed. 'More time' is 2 minutes, up to 4 times (move 20898)."
+   },
+   "n": 20901,
+   "at": "2026-12-24T15:31:11Z"
   }
  ],
- "last_n": 20900
+ "last_n": 20901
 }
