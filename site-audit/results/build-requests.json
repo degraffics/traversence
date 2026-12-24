@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T23:04:29.979Z",
+ "at": "2026-12-24T23:37:41.354Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10628,7 +10628,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 13, accounted for 1 (received 13, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It stays down: open since Dec 24, 23:25 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13309,8 +13309,8 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "stale_base_test passes: a shallow copy that reaches back past the base lets a release go when later syncs changed none of its files; stale_base_test passes: a copy that does not reach the base, and a later sync that changed one of its files, are both still refused",
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 24, 23:14 UTC: Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -13322,7 +13322,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -13416,7 +13416,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A ticket opened by queue.py new with --priority urgent shows priority urgent in build-req…\": it names no page, quoted words, test or live-read read the verifier can read; \"a test covers each level\": it names no page, quoted words, test or live-read read the verifier can read; \"tickets already opened keep a level set by hand\": ",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -13441,6 +13441,39 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "unittest_runner_test passes: a unittest suite named by a Done when runs its tests through donewhen.run_tests and reports their real result, pass and fail; unittest_runner_test passes: a test that reads the app folder still gets it, and a test's git calls work where GIT_CONFIG_COUNT is set",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2403,
+   "at_utc": "2026-12-24T23:31:17Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The test database can't start when the image registry refuses: site-test-setup pulls public.ecr.aws/docker/library/mariadb:10.11 on every job, and ECR Public answered 'Data limit exceeded' three times (support verify run 51684491460 at 23:14 UTC; support-",
+   "what": "The test database can't start when the image registry refuses: site-test-setup pulls public.ecr.aws/docker/library/mariadb:10.11 on every job, and ECR Public answered 'Data limit exceeded' three times (support verify run 51684491460 at 23:14 UTC; support-task run 51685975668 at 23:25 UTC). The job dies with nothing tested",
+   "was": "task",
+   "why": "Verify by code, support tasks and release-send all use .github/actions/site-test-setup; one registry limit stops ticket 2's Verify and its reader task. R38: outside services are called within their limits, cached and with a fallback, never hammered.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-24 23:31 UTC · Create new ticket, draft #54",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "site-test-setup gets the MariaDB 10.11 image from a cache or a second registry when the first refuses, retrying with backoff; a run whose image still can't be had records the cause on its ticket instead of dying silently; a test simulates the refused pull",
    "session": "",
    "returned": "",
    "help": [],
@@ -13877,6 +13910,12 @@
    "count": 37,
    "last_day": [
     {
+     "record": 42370,
+     "ticket": 2398,
+     "kind": "incident",
+     "words": "R6: Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ) · task #2398 · 2026-12-24 23:14 UTC · claim held after the session ended…"
+    },
+    {
      "record": 42329,
      "ticket": 2271,
      "kind": "incident",
@@ -13989,12 +14028,6 @@
      "ticket": 2333,
      "kind": "incident",
      "words": "0182: ticket #2333 · task #2333 · 2026-12-24 16:56 UTC · No activity for 6.8 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 41748,
-     "ticket": 2334,
-     "kind": "incident",
-     "words": "0182: ticket #2334 · task #2334 · 2026-12-24 16:56 UTC · No activity for 6.8 hours at Planning (Priority 2: its stall t…"
     }
    ]
   },
@@ -14027,10 +14060,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18862,
+   "agent": 18863,
    "escalation": 145,
-   "substitution": 1027,
-   "person": 3919,
+   "substitution": 1040,
+   "person": 3925,
    "governance": 131
   },
   "agent_share": 0.941,
@@ -14141,17 +14174,17 @@
    },
    {
     "day": "2026-12-24",
-    "agent": 261,
+    "agent": 262,
     "escalation": 0,
-    "substitution": 548,
-    "person": 115,
+    "substitution": 561,
+    "person": 121,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 128,
+    "agent": 129,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14257,8 +14290,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 181,
-    "person": 547,
+    "substitution": 194,
+    "person": 553,
     "governance": 33
    },
    {
@@ -15425,7 +15458,7 @@
    {
     "day": "2026-12-24",
     "role": "ADR check",
-    "agent": 95,
+    "agent": 96,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15499,8 +15532,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 30,
-    "person": 23,
+    "substitution": 43,
+    "person": 29,
     "governance": 0
    },
    {
@@ -15532,6 +15565,97 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:28:52Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:26:41Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:23:48Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:21:20Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:14:34Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T23:11:13Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T23:10:33Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:09:53Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T23:09:52Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:07:50Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:07:08Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:05:29Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:04:49Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2397,
     "at_utc": "2026-12-24T23:04:19Z",
@@ -15615,108 +15739,17 @@
     "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:51:24Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:51:22Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2398,
-    "at_utc": "2026-12-24T22:50:42Z",
-    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-    "step": "files",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:46:48Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:46:10Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:45:40Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:45:38Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:44:43Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:41:39Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-24T22:40:57Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "answer",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:38:24Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:36:16Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:35:34Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "files",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 207,
+  "planning": 208,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 104,
   "stuck": 46,
-  "done": 164
+  "done": 160
  }
 }

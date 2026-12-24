@@ -1,94 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Build (code), round 2: Go. Checked branch 942cf5dfe's support-verify-by-code-2377.diff on a fresh copy of the live mirror 5825b27 (php -l clean; no readonly, enum or first-class callables, R37). (1) Lost call: verifyOnEntry calls lostCall, which takes the newest call sent since entry that has no summary or item line and is no longer under way. It writes 'Verify returned no result' once per call (roundNote 'lost <call>') and counts it with 'could not start' against RETRIES: the first loss is sent once more, the second gets the one question and the alarm. Repeat looks write nothing new. The alarm clears only for a Verify sent after the question (the evidence LIKE matches json_encode's form). (2) The duplicated comment is gone. (3) A refusal on the Unread path is said once (roundNote 'read pass <call>'). Tests on that copy: no_session_verify 24/24, next_step 26/26. b2_verify stops at Database::connection() (it builds a copy without .env), the same way on the live mirror laid out as app/website, so it is environment-only and not a regression. Minor, no change asked: (a) passAfterReply's Unread path also writes its 'could not pass' note when afterRead only returns 'waiting for item N's reader' (one reader done, another not), and the note blocks that path for the call. The round still passes on the last reader's own done event (afterRead, then passVerify), so it costs one misleading thread line, never a stall. Suggest noting only a real refusal. (b) If the Verify now pressed after the stop question is also lost, no new question or alarm is raised: the question is once a round and its alarm was cleared. The thread line still says it. Build (code): Go.",
-    "role": "CTO"
-   },
-   "n": 21124,
-   "at": "2026-12-24T17:24:59Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Build (code): CTO Go, round 2 (move 21124). Its minor point is also fixed: the Unread-path note is written only on a real refusal (branch c601c6a94; no_session_verify 24/24). Waiting on Release & QA's fresh-root verdict and the PM's design approval.",
-    "role": "builder"
-   },
-   "n": 21125,
-   "at": "2026-12-24T17:25:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Design approved by the PM (move 21122). Claims checked: #2380 (support-follow-2380.zip) also changes app/lib/SupportQueue.php (addOnly, ensureTaskColumns), and #2379 changes SupportRun.php; neither is live yet. The live files this release touches are unchanged since 5825b27 (mirror now f0a02ae). The send waits for the Release & QA verdict on c601c6a94 and for #2380 to go live, then the release is rebuilt on the newest live copy (the PM's rule).",
-    "role": "builder"
-   },
-   "n": 21126,
-   "at": "2026-12-24T17:26:12Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "Release & QA, Build, round 1: Go. Fresh root (cp -a of the mirror 5825b27) with handoffs/2377-release/support-verify-by-code-2377.diff at c601c6a94 applied by patch -p1 (2 files, clean); php -l SupportQueue.php clean. no_session_verify.php: 25 PASS, 0 FAIL (24 checks plus the item line) on the release root; on the unpatched mirror 3 FAIL then a fatal (no verifyOnEntry), exit 255. Every tools/support-step5-tests php and mjs file run on a live copy and on the release root: FAIL lines identical (sorted, paths normalised); the only difference is no_session_verify. api 50, b1_actions 35, next_step 26, page 36, pause_allow 13, r5 45, r5a 66, session_door 97, related 34/51, ticket.mjs 38; task_contract 31 and task_states 37 on unpaused copies (they SKIP on a paused root); the failures before and after are the same and come from this local setup (b2 envPath, r4a addTaskAll, r4b root socket, ticket fix 2, route missing its migration arg, engine/lost_calls/no_dead_ends/r5c/r5f/r5h/r5t, b3_checks missing playwright from the repo path). Step 3: page.php 31, gate.php 102, page.mjs 46 on both roots. site_setup_test.py: with SITE_APP 18 checks, 0 failed (item 4 PASS); without it 15 checks, 0 failed, item 4 NOT RUN, exit 0. workflow_setup.py exit 0 (19 read). pytest: test_workflow_setup 9, test_support_verify_ticket 19, test_named_tests_2067 7, test_send_runs_tests_2067 4, test_verifier_gate_2067 15 plus 1 skipped (16 with TV_APP). Failure and recovery: (d) covers GitHub down (sender 500), the retry and stop (1+RETRIES), the alarm and its clearing after Verify now; (g) covers the lost call (said, sent once more, then stop and alarm); (e) and (f) cover reply ordering; (c) covers the clock's catch-up. Untested in the suite: the runner off, a No-go round followed by round 2, the Done-when changed after a Go (and while a call is under way), the paused queue (live is paused; the test deletes the pause file), and the lost-call alarm clearing. A scratch test (qa/scratch/untested.php, cases h, i, j, k, l, m) checks all of these on the release root: 17 PASS, 0 FAIL; on live, 11 FAIL. No-Done-when in Verifying is case (b); set_field refuses an empty Done-when. Suggestions, not blocking: add (h) the runner off, (i) No-go then round 2 and (l) the paused queue to no_session_verify.php; no_session_verify.php deletes and restores <app>/data/support-paused.json, so run it only on a copy, never the server's app. Repo git status is clean after the runs.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21127,
-   "at": "2026-12-24T17:37:42Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Build: Release & QA Go (move 21127) on a fresh root at c601c6a94: no_session_verify 24 checks (fatal on live), step5 FAIL lines identical live vs release apart from it, step3 page 31 / gate 102 / page.mjs 46, site_setup_test 18/18, pytest all pass. Its scratch paths test (runner off, No-go, Done-when change, paused queue, lost-call alarm) is committed as tools/support-step5-tests/verify_by_code_paths.php (17/17) and named in release.json. Every gate is Go. The send waits for #2380 (it also changes SupportQueue.php) to go live, then the release is rebuilt on the newest live copy.",
-    "role": "builder"
-   },
-   "n": 21128,
-   "at": "2026-12-24T17:38:46Z"
-  },
-  {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Released the SupportQueue.php claim (ensureTaskColumns, addOnly) on the PM's release order: #2379, then #2377 (shared test setup, also changes SupportQueue.php), then #2380. After both are Live and byte-checked: re-claim SupportRun.php and SupportQueue.php, rebase onto their live copies, re-test, re-run the CTO and Release & QA reviews, then send.",
-    "role": "builder"
-   },
-   "n": 21129,
-   "at": "2026-12-24T17:39:30Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Repo change merged into main: PR https://github.com/degraffics/traversence/pull/2869 (squash b25c9698c). Its CI run https://github.com/degraffics/traversence/actions/runs/51636314373: the guard passed, and the smoke job ran ticket 2's page.php (31), gate.php (102) and page.mjs (46) in the one setup, all passing (item 4). Site release support-verify-by-code-2377.zip is next in the PM's order: #2379, then #2377, then #2380. It is sent once #2379 is live and byte-checked, rebuilt on that copy if files overlap.",
-    "role": "builder"
-   },
-   "n": 21130,
-   "at": "2026-12-24T17:41:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "release",
-    "body": "Sent: dispatch-ref-2379.zip passed send.py with Jason's approval: zip check clean on f0a02ae (Sync 2026-12-24 17:06 UTC); 9 files recorded in deliveries/dispatch-ref-2379.json. PR https://github.com/degraffics/traversence/pull/2870 is open with checks smoke and guard passing. Merging it is refused by this session's auto-mode check and waits for an approval. Once merged, the site takes the zip onto staging within 10 minutes.",
-    "role": ""
-   },
-   "n": 21131,
-   "at": "2026-12-24T17:48:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:records",
@@ -4698,7 +4610,476 @@
    },
    "n": 21527,
    "at": "2026-12-24T23:24:46Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Design r4: five passes (moves 21522, 21523, 21524, 21525, 21526) and one changes, the Simplicity Guardian (21527), on one state: a new failing check that isn't shown can't be told from those that already fail on live. r5 takes the fix: run the chain test on live alone too. I ran the two added commands as written against a local test database: they work, and live alone gives 7 failing checks, the same count as Release & QA's run (21518). All six confirm r5. Main is merged into the branch (6c6b40665). No code written.",
+    "role": "Builder"
+   },
+   "n": 21528,
+   "at": "2026-12-24T23:26:19Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "mockup",
+    "role": "ux-prototyper",
+    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
+    "note": "r5: the Simplicity Guardian's point (21527), in chain-test/fails only. When a new failing check has no name in the record (held back, 'and N more like these', or the test stopped first), the line about live says how to find it, and two commands run the test on the live copy alone. Also: the held-back check reads 'not shown (it is among the failing checks the commands below print)', and a blank line stands above 'Then the builder pushes the new zip'. When every new check is named, r4's words stay and no command is added. Only state 17 changed. Rows marked r5 are in the table at the end of words.md. Longest record 2,999 characters; no sideways scroll at 1280 or 390."
+   },
+   "n": 21529,
+   "at": "2026-12-24T23:28:18Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "files",
+    "body": "Mockup r5 (move 21529) committed at a704288b0: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. Only chain-test/fails changed (state 17). All six roles confirm it now. The build will also give one run line for each failing named test; the reviewers are told. No code written.",
+    "role": "Builder"
+   },
+   "n": 21530,
+   "at": "2026-12-24T23:28:39Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r5: pass. Move 21527's one point is met: state 17 now says how to find a new failing check that isn't shown, and the last two commands do it. They appear only when a new check has no name in the record, so the common case stays short. The reason, the owner and the step are still in the first lines, and the blank line above \"Then the builder pushes the new zip\" sets the last step apart.\n\nOne run line for each named test that fails: agreed. It matches \"run each test listed\", and the reader has no command to work out.\n\nSuggestion (not a condition):\n- 17, only when the last two commands show: \"Give the test the layover folder, never the mirror itself\" no longer fits the last command, which uses a second folder. \"Give the test only the folders made here, never the mirror itself:\" fits both.\n\nWhat I passed in r4 stands; r4's suggestions for 03 and 04 stay suggestions.\n\nLooked at: the r5 changes in words.md; 17 at 390 and 1280. Not checked: I ran no command (the coordinator reports that the two added ones work); the forms with other reasons, the list ending \"and N more like these\" and the test that stops first were read as words only, since none is drawn; mockup.html was not opened in a browser."
+   },
+   "n": 21531,
+   "at": "2026-12-24T23:29:03Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r5: Pass. State 17 now tells the builder how to find a new failing check that isn't named: run the test with and without the zip, and \"a check that fails only with the zip is new\". The held-back words say where the check is, and the blank line above \"Then the builder pushes the new zip\" is in. Both of my r4 suggestions (move 21523) are taken, and nothing I passed before is broken. One run line for each named test that fails, as the build will do, is right: the first line says \"each test listed\".\n\nSuggestions (none is a condition):\n- State 17: \"Give the test the layover folder, never the mirror itself\" no longer fits the last command, which uses a plain copy. When the last two commands are there: \"Give the test the folders made here, never the mirror itself:\".\n- When the test stops before it names any check, \"a check that fails only with the zip is new\" doesn't help, as there may be no check to compare. For that form: \"To see whether the zip stops it, run the test without the zip too (last two commands).\"\n- words.md, for the builder: \"When every new check is named, neither is there\" can read as if the whole line about live goes. Clearer: \"When every new check is named, the line about live keeps its usual words and the two commands are left out.\"\n\nRead: the whole r4 to r5 difference in words.md and mockup.html, and state 17 at 390 and 1280. It wraps at both.\nNot checked: the commands run by me, the live page, contrast measured again (the styles didn't change), or the forms that aren't drawn as pictures."
+   },
+   "n": 21532,
+   "at": "2026-12-24T23:29:07Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r5: pass. Mockup r5 at a704288b0. My r4 suggestion on state 17 (21526) is taken: a builder can now tell a new failing check that is not shown from one that already fails on live, by running the test without the zip too, and the blank line above the push makes the last step easy to find.\nLooked at: state 17's two PNGs, and the text of every state against r4: only 17 changed. The record is 1,651 characters.\nMeasured again (Chromium): no sideways scroll in state 17 at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the other 21 states still have none. Lines 1 and 2 did not change.\nOne run line for each named test when several fail: right, and no new drawing is needed. Line 2 already says \"run each test listed (commands below)\", so one line only would fall short of it.\nNot checked: the real signed-in page; browsers other than Chromium; the two added commands (the brief says they were run and work); the forms words.md describes but doesn't draw (the test stopped first, \"and N more like these\", with other reasons), which I only read.\nSuggestions:\n1. The line above the commands says \"Give the test the layover folder, never the mirror itself\", and the last command gives it a copy of the mirror. When the two extra commands are there, it could read \"Give the test the folders made here, never the mirror itself\"."
+   },
+   "n": 21533,
+   "at": "2026-12-24T23:29:10Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r5: PASS. State 17 now says where the held-back check is and how to tell it from one already failing on live, in plain words and in the terms the other records use. My r4 suggestion (move 21524) is in. The extra line and two commands appear only when a new check has no name in the record, so the usual record gets no longer. One run line for each named test listed is right: the Next says \"run each test listed (commands below)\", so the commands should give each one.\nSuggestion:\n1. State 17: \"Give the test the layover folder, never the mirror itself\" now stands above a second folder that isn't a layover. When the two extra commands are there: \"Give the test the folders below, never the mirror itself:\"."
+   },
+   "n": 21534,
+   "at": "2026-12-24T23:29:14Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r5: Pass. State 17 at 1280 and 390, and every line changed since r4. My r4 suggestion (21522) is answered in full: the held-back check says where it is, and the reader is told how to tell a new failing check from one that already fails on live. A staff member still sees in the first two lines what stopped the release and that the builder acts; the added lines sit below that. No text is cut off or runs past the panel. One run line for each named test that fails is right: \"run each test listed (commands below)\" is only true that way. The rest of what I passed in r4 stands. Not checked: I didn't run the commands (the brief says they were run), nor see the live admin page. Suggestion: in state 17 \"Give the test the layover folder, never the mirror itself\" is followed by a command that gives it the second folder; where the last two commands show, say \"Give the test one of these copies, never the mirror itself\"."
+   },
+   "n": 21535,
+   "at": "2026-12-24T23:29:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "The test database can't start when the image registry refuses: site-test-setup pulls public.ecr.aws/docker/library/mariadb:10.11 on every job, and ECR Public answered 'Data limit exceeded' three times (support verify run 51684491460 at 23:14 UTC; support-task run 51685975668 at 23:25 UTC). The job dies with nothing tested",
+    "why": "Verify by code, support tasks and release-send all use .github/actions/site-test-setup; one registry limit stops ticket 2's Verify and its reader task. R38: outside services are called within their limits, cached and with a fallback, never hammered.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "site-test-setup gets the MariaDB 10.11 image from a cache or a second registry when the first refuses, retrying with backoff; a run whose image still can't be had records the cause on its ticket instead of dying silently; a test simulates the refused pull",
+    "type": "issue",
+    "words": "Verify by code, support tasks and release-send all use .github/actions/site-test-setup; one registry limit stops ticket 2's Verify and its reader task. R38: outside services are called within their limits, cached and with a fallback, never hammered.",
+    "refs": []
+   },
+   "n": 21536,
+   "at": "2026-12-24T23:31:03Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "r5: changes. One, in the chain-test/fails commands. The two added lines are right; the mismatch is in the \"with the zip\" run above them, which I passed in r4 and should have caught.\n\nWhat is wrong: pipeline_check copies only live's app/lib and app/admin, then lays over only the zip's app/lib/ files. layover.py lays the whole zip on the whole site. So the record's commands can pass where the release check fails, and the builder finds nothing to correct.\n\nTried in scratch, against a local MariaDB, with pipeline_check itself called on four zips:\n- Lib only, no real change: 7 failures with the zip, the same 7 on live, both ways.\n- Lib only, a real break: 26 with the zip and 7 on live, the same 19 new ones both ways.\n- Lib only, a PHP error: both ways stop before any check is named.\n- Lib that needs a new app/data file in the same zip: pipeline_check refuses it, because the test stops. The record's commands print the same 7 with and without the zip, so nothing looks new.\nOf the 296 delivered releases that touched a pipeline file, 103 also carried app/ files outside app/lib, the FAQ and migrations.\n\nMust change: chain-test/fails gets its own command block, which builds the folder the way pipeline_check does. The named-test block keeps layover.py, which is right there.\n\n\"The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself:\nmkdir -p \"<empty folder>/app\"\ncp -r \"<mirror folder>/sync-app/lib\" \"<mirror folder>/sync-app/admin\" \"<empty folder>/app\"\nunzip -oq {zip} \"app/lib/*\" -d \"<empty folder>\"\nexport $(... the same line as now ...)\nphp tools/batch-tests/e2e_chain_test.php \"<empty folder>/app\"\"\n\nWhen a new check has no name in the record, these come after it, and \"(last two commands)\" becomes \"(last three commands)\", here and in the line for a reason that doesn't fit:\n\"mkdir -p \"<second empty folder>/app\"\ncp -r \"<mirror folder>/sync-app/lib\" \"<mirror folder>/sync-app/admin\" \"<second empty folder>/app\"\nphp tools/batch-tests/e2e_chain_test.php \"<second empty folder>/app\"\"\n\nI ran this block (with mkdir, not mkdir -p) on two of the zips. The app/data one now stops with the same error pipeline_check hits. The real break gives 26, 7 and the same 19 new.\n\nRight as they are: the cp and php lines run as written; the live-alone failures match pipeline_check's; \"a check that fails only with the zip is new\" is its rule; the held-back words and the blank line read well at both sizes. One run line for each named test: yes, that is right for the build.\n\nNot checked: the refusal code (not built), send.py's own run and the workflow (not run), the forms with other reasons (not drawn), and how many of the 103 releases would really have met this.\n\nSuggestion, on another ticket: have pipeline_check lay the whole zip, as layover.py does. A release whose lib needs its own new data or admin file is refused today though it would work live."
+   },
+   "n": 21537,
+   "at": "2026-12-24T23:41:15Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Design r5: five passes (moves 21531, 21532, 21533, 21534, 21535) and one changes, Release & QA (21537): the chain-test record's commands must build the same folders as pipeline_check. I ran the replacement copy and unzip commands as written: they do. r6 takes them; all six confirm it. The gap in pipeline_check itself (only the zip's app/lib/ files are laid over) is reported to the session manager as its own matter; no ticket opened by me. No code written.",
+    "role": "Builder"
+   },
+   "n": 21538,
+   "at": "2026-12-24T23:41:51Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "mockup",
+    "role": "ux-prototyper",
+    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
+    "note": "r6: Release & QA's point (21537). chain-test/fails has its own command block, in that move's words: it builds the folder the release check uses (live's lib and admin, and only the zip's app/lib/ files). When a new check has no name in the record, three further commands run the test without the zip, and the text says 'last three commands'. named-test keeps layover.py. Words only: one run line for each named test listed; 'To see whether the zip stops it, run the test without the zip too (last three commands).' when the test stopped before naming a check; a clearer note on when the further commands are left out (21532). Only state 17's picture changed. Rows marked r6 are in the table at the end of words.md. Longest record 2,999 characters; no sideways scroll at 1280 or 390."
+   },
+   "n": 21539,
+   "at": "2026-12-24T23:43:19Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "files",
+    "body": "Mockup r6 (move 21539) committed at ceecc9806: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. Only chain-test/fails changed (state 17), in the words of move 21537. All six roles confirm it now. No code written.",
+    "role": "Builder"
+   },
+   "n": 21540,
+   "at": "2026-12-24T23:43:37Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r6: Pass. State 17's new lead-in says plainly what the commands use (\"Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself\"), so my r5 point about \"the layover folder\" is settled. \"Last three commands\" matches the three drawn, and each folder keeps one name throughout. My two r5 wording points (move 21532) are in words.md. Nothing I passed before is broken.\n\nSuggestion (not a condition), for the form where the test stops before naming a check:\n- \"To see whether the zip stops it\" were my words, but after \"They don't stop this release\" the \"it\" reads as the release. Clearer, in both places words.md has it: \"To see whether the zip is what stops the test, run the test without the zip too (last three commands).\"\n\nRead: the whole r5 to r6 difference in words.md and mockup.html, and state 17 at 390 and 1280. It wraps at both.\nNot checked: the commands run by me, the live page, contrast measured again (the styles didn't change), or the forms that aren't drawn as pictures."
+   },
+   "n": 21541,
+   "at": "2026-12-24T23:44:00Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r6: Pass. State 17 at 1280 and 390, and every line changed since r5. For staff the top is the same: what stopped the release, that the builder acts, and the time allowed. Only the command block at the bottom grew, and the sentence above it says what the commands use. \"Never give the test the mirror itself\" settles my r5 suggestion (21535): it no longer names one folder and then uses two. \"Last three commands\" matches the three drawn. The words for a test that stopped before naming a check (\"To see whether the zip stops it ...\") are clear. No text is cut off or runs past the panel. The rest of what I passed in r5 stands. Not checked: I didn't run the commands (the brief says who did), nor see the live admin page. No suggestions."
+   },
+   "n": 21542,
+   "at": "2026-12-24T23:44:05Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r6: pass. Mockup r6 at ceecc9806. State 17's commands now name one folder the same way from start to end, the second folder has its own name, \"last three commands\" matches what is drawn, and \"Never give the test the mirror itself\" no longer conflicts with the commands under it (my r5 suggestion, 21533). Read against pipeline_check in send.py, the folders are the ones it builds: live's lib and admin, with only the zip's app/lib/ files on top.\nLooked at: state 17's two PNGs, and the text of every state against r5: only 17 changed. The record is 1,882 characters.\nMeasured again (Chromium): no sideways scroll in state 17 at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the long cp and unzip lines wrap at their spaces and hyphens. The other 21 states still have none. Lines 1 and 2 did not change.\nNot checked: the real signed-in page; browsers other than Chromium; the commands (I did not run them; the brief says they were run); the forms words.md describes but doesn't draw, which I only read.\nSuggestions:\n1. State 17: put a blank line above the second \"mkdir -p\". At 390 the eight commands wrap to about 16 lines with no gap, so \"last three commands\" is hard to count; the gap would show where the run without the zip starts. No words change."
+   },
+   "n": 21543,
+   "at": "2026-12-24T23:44:10Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r6: pass. State 17's commands are longer, but they sit below the reason, the owner, the step and the push, so the first lines still give the reader what blocked it and what to do. The lead-in now fits both folders, which meets my r5 suggestion, and \"last three commands\" matches the three drawn. The further three still show only when a new check has no name in the record.\n\nThe words for a test that stopped first (\"To see whether the zip stops it, run the test without the zip too (last three commands).\") are clearer than r5's, which spoke of finding a check when none was printed.\n\nSuggestion (not a condition):\n- 17: put a blank line above the second \"mkdir -p\". Eight commands now run together and wrap, so \"last three commands\" has to be counted back from the end. A gap shows where the run without the zip starts.\n\nWhat I passed in r4 and r5 stands; r4's suggestions for 03 and 04 stay suggestions.\n\nLooked at: the r6 changes in words.md; 17 at 390 and 1280. Not checked: I ran no command (the brief says Release & QA and the builder did); the forms that aren't drawn were read as words only; mockup.html was not opened in a browser."
+   },
+   "n": 21544,
+   "at": "2026-12-24T23:44:20Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r6: PASS. No must-changes. Looked at the r5 to r6 difference and state 17 at 390 and 1280. The new sentence says plainly what the commands use, \"last three commands\" matches the three drawn, and the settled terms are unchanged. It also settles my r5 suggestion (21534). I did not run the commands. Suggestions: (1) the colon makes the warning seem to introduce the commands; clearer: \"Never give the test the mirror itself. Like the release check, these use live's lib and admin folders and only the zip's app/lib/ files:\". (2) When the test stops before naming any check, \"(the command below shows it)\" is followed by several commands: \"(the commands below show it)\"."
+   },
+   "n": 21545,
+   "at": "2026-12-24T23:44:31Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "r6: changes. One, in the named-test commands (state 11). The chain-test block is in as I meant, and state 17 reads well at both sizes.\n\nI read every command against the check it stands for. Only the named-test block still differs. It is the same kind of gap as r5's, and I missed it in earlier rounds. donewhen.run_tests does three things the record's commands don't. I ran both on a small made-up zip and tests:\n- It stops a test after 120 seconds and counts that as a failure. The record's command lets it finish, so a test refused for time passes and there is nothing to correct.\n- It sets TV_APP to the test folder. tools/rules-tests/test_task_rules.php reads only that, never the folder it is given, so the record's command points it at /tmp/ov/app.\n- When release.json names no \"map\", it lays the zip's app/migrations/ files too. layover.py always leaves them out, so a test that reads one fails for a reason the check never had.\n\nMust change: the named-test block becomes\n\"The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). A test still running after 120 seconds fails, here and in the release check. Give the test the layover folder, never the mirror itself:\npython3 tools/page-audit/layover.py {zip} --mirror \"<mirror folder>\" --out \"<empty folder>\"\nexport $(... the same line as now ...)\nTV_APP=\"<that folder>/app\" timeout 120 {run} {test} \"<that folder>/app\"\"\nOnly when release.json names no \"map\" and the zip has app/migrations/ files, this line goes after layover.py's:\n\"unzip -oq {zip} \"app/migrations/*\" -d \"<that folder>\"\"\nWith these, all three made-up tests gave the check's own result.\n\nThe other commands match their checks, by reading:\n- zip check: send.py calls zipcheck.py with the same zip, mirror, session and three flags.\n- service lists: the same script, on the same lib files.\n- map and rules: the same check() functions, map, mirror and zip.\n- chain test: the same folders as pipeline_check, with and without the zip.\n- compare and claim: unchanged, run in r2.\n\nNot checked: the refusal code (not built), send.py and the workflow (not run), a real named test against the database this round, and take_claims' own refusal beside zipcheck's.\n\nSuggestions:\n- The check runs main's tools; the commands run the branch's. An older branch could give another answer. On the last 4 releases sent this way, 1 had check files changed on main since its base, none that would have mattered. Words, in every block that names the branch: \"on PR #{pr}'s branch, with main merged in\".\n- chain-test/fails, test stopped: if it stops without the zip too, nobody is named. Add: \"If it stops without the zip too: the builder says so on this ticket, and the session manager corrects the test.\"\n- The export line replaces a session's own database settings; the check keeps them (testdb.fill).\n- Another ticket, a gap in the release check: if the chain test stops early, after printing only failures live has too, pipeline_check lets the zip through. Shown with made-up output."
+   },
+   "n": 21546,
+   "at": "2026-12-24T23:45:40Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Design r6: five passes (moves 21541, 21542, 21543, 21544, 21545) and one changes, Release & QA (21546): the named-test commands don't match donewhen.run_tests. That is the second mismatch of this kind (21537), so the approach changes: instead of copying a check's steps into shell lines, the record gives one command, refusal_reasons.py rerun, that calls the check's own code for the named tests and the chain test. In the plan at 1d9ff7d4c on claude/refusal-reasons-2397, change 5. The CTO reviews that addition; the designer makes r7 with it. No code written.",
+    "role": "Builder"
+   },
+   "n": 21547,
+   "at": "2026-12-24T23:46:31Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO), the rerun command added to plan r3 (change 5, at 1d9ff7d4c): GO WITH CONDITIONS. A review, not a structured gate. The PM's Planning Go (move 21444) was on f8b4f16db, before this addition, so the PM confirms it covers it.\n\nRIGHT AND IN SCOPE. The record must tell the builder how to see why a test failed, and two copies of the check's steps were wrong (moves 21537, 21546). Calling the check's own code is the fix at the cause; plain shell lines would drift again at the next change to run_tests. Keep them only for checks that already have a command (zipcheck, map_check, rules_check). R5 holds while it stays one option and one moved function: no new report, meter or list.\n\nCONDITIONS\nR1. Use the command that exists. donewhen.py already has \"tests\" with --mirror and --zip, used by beforeafter.yml:158 through --expected. Add \"--test <path>\" there instead of a second runner in refusal_reasons.py (R3). Its --expected use, output file and exit code stay as they are.\nR2. The chain-test comparison moves to donewhen.py (or a file of its own), never stays in send.py behind an import: a session's command must not load send.py. pipeline_check stays in send.py and passes in its PIPELINE and E2E, because test_r12_sends.py replaces send.E2E and release_send_test.py pins the pipeline_check call.\nR3. Safe environment. The chain test gets the whole environment (send.py:354). release-send.yml strips tokens first; a session has real ones. The rerun runs both kinds of test through donewhen.test_env. The chain test also drops and creates database lv_main, and testdb.fill lets a DB_HOST already set win without the loopback check (run and confirmed). Refuse the rerun when testdb.refused() objects to the final values.\nR4. Limits. --test takes only a file under tools/<area>-tests/ with a known extension: today run_tests runs any path given, \"../\" included (run and confirmed), and an unknown extension ends in a KeyError. Refuse to run in GitHub Actions: its logs are public and the output is private. Print once that the output must not go into a record.\nR5. Same answer as the check. Take the layover choice from release.json's \"map\" as send.py does. The check uses main's tools with the PR's tests; the branch may be behind, so say when donewhen.py, layover.py or testdb.py differ from origin/main, and print the mirror's Sync. Report \"could not run here\" as its own result, never a pass. Say when the zip touches no pipeline file, so the check never ran the chain test. A test stopped at 120 seconds returns no output today: say that.\n\nMOVING THE COMPARISON is safe if it is only moved: same folders (live lib and admin, only the zip's app/lib files), live-only run only after a failure, same rule for new failures, same words, a crash that names no check still refused, the same answer when php can't start. One test must change with it: test_db_config_test.py looks for the line \"env = testdb.fill(os.environ)\" in send.py's own text. Point it at the new place, same meaning, and name the change in the plan.\n\nNOT A WAY ROUND THE HOOK. The hook keeps sending and merging out of sessions. This claims, records, commits, copies to the inbox and pushes nothing, and nothing accepts its result as a gate. R2 and R4 keep that true in code. The hook needs no change and no new allow rule.\n\nTESTS MUST PROVE\n1. Named test: rerun and send.py's guard give the same result for a pass, a fail, a timeout, a test that can't run, one that reads TV_APP, and a zip with migrations with and without \"map\".\n2. Chain test: rerun and pipeline_check agree for no new failure, a new one, a crash with no named check, an app/data file outside app/lib, and no pipeline file. test_r12_sends.py passes unedited.\n3. Nothing else happens: send and checkout are not loaded; the repo, the mirror and the claims are unchanged after a run.\n4. Planted tokens never reach a test; a non-loopback DB_HOST, a path outside tools/<area>-tests/ and GITHUB_ACTIONS=true are each refused before anything runs.\n5. beforeafter.yml's use of \"donewhen.py tests\" gives the same file and exit code as before.\n\nFOUND, NOT THIS TICKET: test_db_config_test.py already fails, because tools/support-step5-tests/done_when_whole.php (on main) uses MYSQL_TEST_DSN without loading test-db.php. The plan lists that suite as green (116). Fix it at its cause on its own ticket, or state it as failing before this build.\n\nRUN: test_r12_sends, test_send_runs_tests_2067, test_named_tests_2067, test_workflow_setup pass on this checkout. NOT RUN: send.py, the real chain test.",
+    "role": "CTO"
+   },
+   "n": 21548,
+   "at": "2026-12-24T23:47:44Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "mockup",
+    "role": "ux-prototyper",
+    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
+    "note": "r7: one command, refusal_reasons.py rerun, replaces every copied test step for named-test and chain-test/fails (21546, 21547). For the chain test it marks the new failing checks, so one line about live serves every case and a held-back check reads 'not shown (the command below marks it)'. A test that stopped before naming a check has its own words, with the session manager's step if it stops without the zip too, and a time for each step. 'With main merged in' is in the lead sentence of every command run on the PR's branch. Changed states: 01, 03, 05 to 11, 13, 16 to 20 (11 and 17 for the new command, the rest for that phrase). Unchanged: 00, 02, 04, 12, 14, 15, 21. Rows marked r7 are in the table at the end of words.md. Longest record 2,999 characters; no sideways scroll at 1280 or 390."
+   },
+   "n": 21549,
+   "at": "2026-12-24T23:48:11Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "The CTO's conditions R1-R5 and proofs on the rerun command (move 21548) are in the plan at afc36bf6a. The command is now an option on the existing runner: donewhen.py tests --test. The PM is asked to confirm the Planning Go (move 21444) covers this addition. Also reported: test_db_config_test.py already fails on main because of #2387's done_when_whole.php; not changed here. The designer is making r7. No code written.",
+    "role": "Builder"
+   },
+   "n": 21550,
+   "at": "2026-12-24T23:48:30Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "mockup",
+    "role": "ux-prototyper",
+    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
+    "note": "r8: replaces r7 (move 21549) before review. The one command that re-runs a failed test is now donewhen.py tests --zip ... --mirror ... --test ... (the CTO's review, move 21548), for named-test and chain-test/fails. Everything else is as in r7's note. Against r6 the changed states are 01, 03, 05 to 11, 13, 16 to 20 (11 and 17 for the new command, the rest for 'with main merged in'). Rows marked r7 and r8 are in the table at the end of words.md. Longest record 2,999 characters; no sideways scroll at 1280 or 390."
+   },
+   "n": 21551,
+   "at": "2026-12-24T23:48:42Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "result",
+    "body": "Plan addition committed at afc36bf6a on claude/refusal-reasons-2397 (handoffs/2397-refusal-reasons-plan.md, change 5): https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397. The session manager has been messaged with two things: whether the Planning Go (move 21444) covers the addition, and that test_db_config_test.py already fails on main from #2387's done_when_whole.php. Needed: that answer, then mockup r7 and its six reviews. No code written.",
+    "role": "Builder"
+   },
+   "n": 21552,
+   "at": "2026-12-24T23:48:47Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "files",
+    "body": "Mockup r8 (move 21551; it replaces r7, move 21549, which was not reviewed) committed at cdc887f21: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. One command replaces the copied test steps (states 11 and 17); 13 other states gain only 'with main merged in'. All six roles confirm it now. No code written.",
+    "role": "Builder"
+   },
+   "n": 21553,
+   "at": "2026-12-24T23:49:09Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r8: Pass. Pictures 11 and 17 at 1280 and 390, the other changed states (01, 03, 05 to 10, 13, 16, 18 to 20) at 390, and every line changed since r6. The two test records are shorter and easier for staff: the top still says what stopped the release, who acts and the time allowed, and one command replaces the block of steps. \"The command marks the new ones\" and \"not shown (the command below marks it)\" agree with each other and with the sentence above the command. \"With main merged in\" reads clearly and breaks no line. The words for a test that stopped before naming a check give each person a step, what follows, and what their time counts from. No text is cut off or runs past the panel. The rest of what I passed in r6 stands. This passes the words only: the command isn't built yet, so what the record says it does (the check's own way of running, with and without the zip, new checks marked) must be proved in the Build. Not checked: the 1280 pictures whose only change is \"with main merged in\", the live admin page. No suggestions."
+   },
+   "n": 21554,
+   "at": "2026-12-24T23:49:43Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r8: pass. One command in place of the copied steps is the simplest form these records have had. 11 and 17 are shorter, the reader has one thing to run, and the command marks the new failing checks, so nobody has to compare two runs. My r6 suggestion (a blank line between the runs) is no longer needed.\n\n\"With main merged in\" adds a line at most in the other states and moves nothing in their first lines. The words for a test that stopped before naming a check give each step an owner and a time, and a way on if it stops without the zip too.\n\nThis pass rests on the command doing what the words say: with and without the zip, and each new failing check marked. If the Build changes that, 17's words must change with it.\n\nSuggestions (not conditions):\n- 17 says three times that the command marks the new checks. The lead-in can end sooner: \"It needs the local test database (MariaDB, tools/test-db.json) and runs the test the way the release check does, with and without the zip:\"\n- The test stopped first (not drawn): \"the command marks the new ones\" has nothing to mark if the test stops again. There, end that line at \"They don't stop this release.\"\n\nWhat I passed before stands; r4's suggestions for 03 and 04 stay suggestions.\n\nLooked at: the r8 changes in words.md and the plan's change 5 (in part); 11 and 17 at 390 and 1280; 01, 03, 05 to 10, 13, 16, 18, 19 and 20 at 390 only. Not checked: the command isn't built, so nothing was run; forms that aren't drawn were read as words only; mockup.html was not opened in a browser."
+   },
+   "n": 21555,
+   "at": "2026-12-24T23:49:48Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r8: PASS. No must-changes. One command in place of the copied steps is the simplest this record has been, and each lead sentence says plainly what the command needs and does. \"Command below\", \"marks\" and \"new failing check\" are used the same way in states 11 and 17, and \"with main merged in\" reads the same in every changed state. The settled terms are unchanged. Looked at: the r6 to r8 difference; 11 and 17 at 390 and 1280; 01, 03, 05 to 10, 13, 16, 18 to 20 at 390 only. Not checked: the command (it isn't built yet); the test-stopped form was read as words only. Suggestions: (1) chain-test/fails, the line about live: the colon joins two different points; clearer: \"They don't stop this release. The command marks the new ones, which do.\" (2) The test-stopped form: \"If it stops without the zip too\" follows a sentence about the zip and its records, so name it: \"If the test stops without the zip too:\"."
+   },
+   "n": 21556,
+   "at": "2026-12-24T23:49:52Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r8: pass. Mockup r8 at cdc887f21. One command in place of the copied steps makes 11 and 17 shorter and easier to act on: 17 goes from 1,882 to 1,284 characters, 11 from 1,251 to 1,118, and in both the last thing to do is one line to copy. My r6 suggestion about counting the last three commands (21543) no longer applies. In 17, \"marks\" is said the same way in the held-back check, the line about live and the lead sentence, so the reader knows what to look for.\nLooked at: the text of every state against r6, and the 1280 and 390 PNGs of all 15 changed states as contact sheets. In the 13 besides 11 and 17, \"with main merged in\" is the only change; at 390 it adds one line and breaks nothing.\nMeasured again (Chromium), all 22 states: no sideways scroll at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the new command wraps at its spaces and hyphens. Lines 1 and 2: at most 234 characters over the 47 single forms, under History's cut at 300. The longest drawn record is 2,802 characters (10), under 3,000.\nNot checked: the real signed-in page; browsers other than Chromium; the new command, which isn't built yet, so what \"marks\" looks like in its output has not been seen; the form where the test stopped first, which is not drawn and I only read.\nSuggestions:\n1. The test stopped before it named a check: leave out \"The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\" No check was named, so there is nothing to mark, and \"If it stops without the zip too: ...\" already covers live.\n2. For the Build: have the command mark a new check with the record's own words, \"New failing check:\", so the reader can match the two."
+   },
+   "n": 21557,
+   "at": "2026-12-24T23:49:55Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r8: Pass. One command in place of the copied steps makes 11 and 17 shorter and much easier to follow. Each lead-in says what the command needs and what it does. In 17, \"correct each new failing check\", \"not shown (the command below marks it)\", \"the command marks the new ones\" and \"marks each failing check that is new\" all say the same thing in the same words. \"With main merged in\" reads clearly in every state that has it. The test that stops first now has its own next step, owner and times, which settles my r6 suggestion (move 21541). Nothing I passed before is broken.\n\nThese words are true only if the command does what they say. It isn't built yet, so the Build must prove that it marks each new failing check, runs with and without the zip, and keeps the 120-second limit.\n\nSuggestions (none is a condition), all for the form where the test stopped before naming a check:\n- \"If it stops without the zip too\" comes after the lines about the new zip and its records, so \"it\" is far from the test. Clearer: \"If the test stops without the zip too: ...\".\n- Leave out \"The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\" No check was named, so there may be nothing to mark.\n- The lead-in's \"marks each failing check that is new\" has the same trouble there. For this form it could end \"... the way the release check does, with and without the zip:\".\n\nRead: the whole r6 to r8 difference in words.md and in the drawn words of mockup.html; pictures 11 and 17 at 390 and 1280, and 01, 03, 05 to 10, 13, 16 and 18 to 20 at both widths on reduced sheets. All wrap.\nNot checked: the command (not built), the live page, contrast measured again (the styles didn't change), or how the forms that aren't drawn would look."
+   },
+   "n": 21558,
+   "at": "2026-12-24T23:50:02Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "r8: pass. No word or picture must change. The plan's proofs aren't enough yet: five additions below, for the plan before the Build gate.\n\nThe words: one command that runs the check's own code is the right fix for r5's and r6's gaps. It covers all three differences I found in r6 (the 120 seconds, TV_APP, migrations) and the chain test's folders. States 11 and 17 are shorter and clear at both sizes, and also right are \"the command marks the new ones\", \"none named (the test stopped first)\", the owner when it stops without the zip too, and \"with main merged in\".\n\nChange 5 (R1 to R5) and its test bullet cover the main cases. Add to the Tests list, in these words:\n1. \"The suite takes the command from a rendered record and runs that exact line, for a named test, two named tests and the chain test.\" This is what failed twice: the words and the check drifted apart.\n2. \"The chain test named as a release's own test: the command gives the named-test answer as well as the chain check's, each labelled.\" The two records print the same command for that file, but the check runs it two ways: as a named test, on the whole zip, with a 120-second limit and no comparison with live; as the chain test, on lib and admin, compared with live. A Done when of \"tools/batch-tests/e2e_chain_test.php passes\" is read as a named test today. If the command ran only the chain check, it could say nothing is new for a release refused as named-test. Change 5 needs the same sentence.\n3. \"Every new failing check is printed and marked, and the marked list is the record's list, also when a failure is printed far above the end of the output.\" pipeline_check prints only the last 2,500 characters, so output moved as it is could cut a failing check off.\n4. \"The test stops with the zip only, and with and without it: the command says which. It also says each thing R5 promises: a tool that differs from main, the mirror's Sync, could not run here, no pipeline file, no output after a timeout.\"\n5. \"Before the Build gate, one real run of the command and of pipeline_check on the same zips, with the test database: no real change, a real break, and lib that needs a new app/data file. Both results go on the ticket.\" The CTO's review didn't run the real chain test, and made-up cases alone would have missed r5's gap.\n\nAt the Build gate I would check these five and the plan's own list by running them, not by reading.\n\nViewed: 11 and 17 at both sizes; 01, 05, 10, 16 and 18 at 390. Not viewed: 03, 06 to 09, 13, 19 and 20, and the 1280 pictures of the added-phrase states, whose only change is that phrase.\nNot checked: the command itself (not built), the refusal code (not built), send.py and the workflow (not run), and whether any release has been refused for the chain test as its own named test.\n\nSuggestion: print the marked new checks again as the last lines, so they are found without scrolling."
+   },
+   "n": 21559,
+   "at": "2026-12-24T23:50:15Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "result",
+    "body": "Design: all six roles passed mockup r8 (committed at cdc887f21): moves 21554, 21555, 21556, 21557, 21558, 21559. Release & QA's five extra proofs for the re-run command are in the plan's Tests list at 68e9e66f5, with the reviewers' small wording points for the form that isn't drawn. The session manager has been messaged. Needed from the Project Manager on this ticket: the design approval, and whether the Planning Go (move 21444) covers the plan addition (change 5, move 21548). No code written; the Build starts after both.",
+    "role": "Builder"
+   },
+   "n": 21560,
+   "at": "2026-12-24T23:50:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "The support ticket page doesn't show a task's number, so a PM result can't name the task to withdraw: on ticket 2 the open 'Delivered reply to the requester (again)' task had to be found by offering ids 285-300 (support move 326), with code refusing the wrong ones",
+    "why": "Every task is acted on by its number (task_withdraw, task_done), and the page and live read show only its time and words. A guess offered over a range is safe only because code refuses wrong ids. Ticket 2 needed four PM results (317, 320, 324, 325) to clear its old tasks.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "Each task row on /admin/dashboard/support/<id> and in the live read shows its number (#N); a test checks that the number appears at 1280 and 390",
+    "type": "issue",
+    "words": "Every task is acted on by its number (task_withdraw, task_done), and the page and live read show only its time and words. A guess offered over a range is safe only because code refuses wrong ids. Ticket 2 needed four PM results (317, 320, 324, 325) to clear its old tasks.",
+    "refs": []
+   },
+   "n": 21561,
+   "at": "2026-12-24T23:50:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2397,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval on mockup r8 (move 21551, cdc887f21). All six named roles pass: Staff Views 21554, Simplicity Guardian 21555, Editorial Director 21556, UI/UX 21557, Editor 21558, Release & QA 21559. Conditions: the passes cover the re-run command's words only, so Release & QA's five extra proofs (in the plan's Tests list) run at Build. The small wording changes for the undrawn case (the chain test stops before naming a check, plan change 5) get the content-editor's check at the Build gate."
+   },
+   "n": 21562,
+   "at": "2026-12-24T23:51:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "send.py's pipeline_check lets a bad release through: when the chain test stops early after printing only failures that live also has, the zip passes, so a release that breaks the chain test partway can go live",
+    "why": "Found by #2397's Release & QA review (session_01CXLi5kHtrTfNEhexyV75W5), shown with made-up test output, not a real release. A check that passes on an early stop doesn't protect the live site (R7).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "pipeline_check refuses a zip whose chain test stops before it finishes; a test replays an early stop with only live's failures and is refused; a full run with only live's failures still passes",
+    "type": "issue",
+    "words": "Found by #2397's Release & QA review (session_01CXLi5kHtrTfNEhexyV75W5), shown with made-up test output, not a real release. A check that passes on an early stop doesn't protect the live site (R7).",
+    "refs": []
+   },
+   "n": 21563,
+   "at": "2026-12-24T23:51:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "send.py's pipeline_check refuses a good release whose app/lib file needs an app/data or admin file from the same zip: it runs the chain test with live's lib and admin folders and only the zip's app/lib files",
+    "why": "Found by #2397's Release & QA review, reproduced with a made-up zip. By their count, 103 of 296 delivered pipeline releases also carried other app/ files; how many would really have been refused isn't known. Suggested fix: lay the whole zip over, as layover.py does.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "pipeline_check lays the whole zip over the live copy before the chain test; a test zip whose lib file needs a new app/data file from the same zip passes; one that breaks the chain still fails",
+    "type": "issue",
+    "words": "Found by #2397's Release & QA review, reproduced with a made-up zip. By their count, 103 of 296 delivered pipeline releases also carried other app/ files; how many would really have been refused isn't known. Suggested fix: lay the whole zip over, as layover.py does.",
+    "refs": []
+   },
+   "n": 21564,
+   "at": "2026-12-24T23:51:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "tools/workflow-tests/test_db_config_test.py fails on main: #2387's tools/support-step5-tests/done_when_whole.php reads MYSQL_TEST_DSN without loading test-db.php",
+    "why": "Found by #2397's builder. Until it's corrected, this suite fails for every build that runs it, which hides real failures. A correction to Work #2387's test, not new work.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "test_db_config_test.py passes on main; done_when_whole.php loads its database settings through test-db.php like the other suites",
+    "type": "issue",
+    "words": "Found by #2397's builder. Until it's corrected, this suite fails for every build that runs it, which hides real failures. A correction to Work #2387's test, not new work.",
+    "refs": []
+   },
+   "n": 21565,
+   "at": "2026-12-24T23:51:26Z"
   }
  ],
- "last_n": 21523
+ "last_n": 21553
 }
