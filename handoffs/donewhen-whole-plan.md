@@ -131,3 +131,20 @@ A support ticket reads its Work ticket's Done-when only through `doneWhenOf` →
 4. Live (stage Verify, after the PM's reset, live-read:support, test Executive): TRV-20261218-00002's page at 1280 and 390 shows
    `#dw-text` with `maxlength="8000"` and "Done-when now (9 items, from the ticket)"; no sideways scroll at 390.
 5. Live (stage Verify): the next "Verify sent by code" line on TRV-20261218-00002 says "9 Done-when items".
+
+## Design (Work #2387, support ticket TRV-20261224-00012; Planning Go, PM move 21249)
+
+Mockup = the draft page in Chromium at 1280 and 390 (`tools/support-step5-tests/done_when_whole.mjs`, 20 checks, 0 failed), element shots
+in `design/2387/`:
+- `donewhen-box-1280.png`, `donewhen-box-390.png`: Details → Done-when ✎ with a 10-item, ~3,900-character paste kept whole; under the box
+  the size line, live: "3,884 of 8,000 characters, 10 items" (empty box: "Up to 8,000 characters; Verify reads up to 20 items of up to
+  1,000 characters each.").
+- `donewhen-over-1280.png`, `donewhen-over-390.png`: 21 items typed: the size line turns to the wait colour and says ": Verify reads up
+  to 20 items" before Save; Save's refusal names the limit in the form's note (as today).
+- `donewhen-held-1280.png`, `donewhen-held-390.png`: a 23-item Done-when from elsewhere: "Done-when now (23 items, from the ticket)"
+  lists every line (items 21–23 in the wait colour) and ends "Verify reads only part of it, so it is held: … ✎ in Details fixes it."
+  (Found while drawing it: the list used verifyItems' 20 cap and said "20 items" for 23 — a second silent cap, fixed: it lists
+  `doneWhenLines`.)
+Also taken in the draft from the CTO's round-2 Build items: heldOver only for Resolving and Verifying tickets (a page view of a
+Resolved or early ticket writes nothing), and the system ticket opens before the keyed line; padded Unread items read "item k (not in
+the result)". done_when_whole.php now 33 checks, 0 failed.

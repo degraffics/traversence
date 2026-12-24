@@ -92,7 +92,7 @@ $ok('Undo line: its preview says it is one ("9 items in all")', strpos($ul, 'cha
 $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $id AND body LIKE 'Verify sent by code%'"); $sent = []; $R::verifyNow($pdo, $id, 'Jason', 'short result', ''); $c5 = (string) (end($sent)[1]['call'] ?? '');
 $five = []; for ($i = 0; $i < 5; $i++) $five[] = ['n' => $i + 1, 'item' => preg_replace('/^\d\. /', '', $items9[$i]), 'verdict' => 'Go', 'evidence' => 'read at 1280 and 390'];
 $r = $R::applyActions($pdo, $id, [['type' => 'verify', 'call' => $c5, 'run' => 'https://github.com/x/actions/runs/2', 'items' => $five]], 'support-live-read (workflow run 2)', 'code');
-$unr = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id AND body LIKE 'Verify item % of 9 (call $c5): Unread: %not in this result: the read returned 5 of the 9 items%'")->fetchColumn();
+$unr = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id AND body LIKE 'Verify item % of 9 (call $c5): Unread: item % (not in the result)%not in this result: the read returned 5 of the 9 items%'")->fetchColumn();
 $ok('short result: items 6 to 9 are Unread "of 9", naming 5 of 9', $unr === 4, [$unr, $r]);
 $ok('short result: the ticket is not Resolved', (string) $tk($id)['status'] !== 'Resolved', $tk($id)['status']);
 
@@ -127,6 +127,10 @@ $R::verifyWhy($pdo, $tk($id3));
 $ok('held: a different over-limit Done-when is said again (once)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id3 AND body LIKE 'Question to the Project Manager: Verify by code is held, because the Done-when has 24 items%'")->fetchColumn() === 1);
 $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
 $h = tv_support_ticket_page($pdo, $tk($id3));
+$ok('page: "Done-when now" lists all 23 lines (no 20-item cap on the page)', preg_match('/<b>Done-when now<\/b> <span class="ts">\(23 items, from the ticket\)<\/span>/', $h) === 1 && substr_count($h, '<li class="st-wait">check 2') === 3);
+$idR = $mk('Resolved'); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 22)))) . " WHERE id = $idR");
+tv_support_ticket_page($pdo, $tk($idR)); $R::verifyWhy($pdo, $tk($idR));
+$ok('held: a Resolved ticket\'s page view writes no question and opens no ticket (only Resolving and Verifying)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $idR AND body LIKE 'Question to the Project Manager: Verify by code is held%'")->fetchColumn() === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE subject LIKE '%Done-when is over what Verify reads%'")->fetchColumn() === 2);
 $ok('page: "Done-when now" says it is held and why', strpos($h, 'data-st-dwover>Verify reads only part of it, so it is held: the Done-when has 23 items') !== false);
 
 // ---- 4. The page's form takes it whole ------------------------------------------------------------------------------------------------------
@@ -135,5 +139,22 @@ $ok('page: the Done-when box takes 8,000 characters (no 2,000 cut in the browser
 $ok('page: the box says its limits', strpos($h, 'Up to 8,000 characters; Verify reads up to 20 items of up to 1,000 characters each.') !== false);
 $ok('page: "Done-when now" lists all 9 items', preg_match('/<b>Done-when now<\/b> <span class="ts">\(9 items, from the ticket\)<\/span>/', $h) === 1 && strpos($h, 'data-st-dwover') === false);
 
+// ---- 5. The router for done_when_whole.mjs (the page at 1280 and 390, b2_verify.php's) --------------------------------------------------------
+$id4 = $mk(); $set($id4, $dw9); $id5 = $mk(); $set($id5, $dw9);
+file_put_contents($tmp . '/router.php', '<?php
+$u = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH); putenv("TV_TEST=1");
+if (preg_match("#^/js/[a-z0-9-]+\\.js$#", $u)) { header("Content-Type: text/javascript"); readfile(__DIR__ . "/website" . $u); return true; }
+if ($u === "/api/auth/session.php") { header("Content-Type: application/json"); echo "{\"csrf_token\":\"t\"}"; return true; }
+require_once __DIR__ . "/app/bootstrap.php"; require_once __DIR__ . "/app/lib/SupportRun.php";
+if ($u === "/api/support.php") { header("Content-Type: application/json"); require __DIR__ . "/website/api/support.php"; return true; }
+if ($u === "/back") { $d = json_decode((string) file_get_contents("php://input"), true); header("Content-Type: application/json"); echo json_encode(SupportRun::fromGit(Database::connection(), json_encode(["moves" => [$d]]))); return true; }
+if (preg_match("#^/ticket/(\\d+)$#", $u, $m)) {
+  require_once __DIR__ . "/app/admin/widgets.php"; require_once __DIR__ . "/app/admin/support-ticket-console.php";
+  $pdo = Database::connection(); $t = SupportQueue::ticket($pdo, (int) $m[1]);
+  echo "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><style>body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}.wrap{max-width:1240px;margin:0 auto;padding:12px 16px 90px}@media(max-width:767px){.wrap{padding:6px 3px 90px}}</style><script src=\"/js/tv-ask.js\"></script><script src=\"/js/tv-time.js\"></script></head><body><div class=wrap>" . tv_support_ticket_page($pdo, $t) . "</div></body></html>";
+  return true;
+}
+http_response_code(404); echo "not here"; return true;');
+file_put_contents($out . '/dww.json', json_encode(['root' => $tmp, 'tickets' => [1280 => $id4, 390 => $id5], 'held' => $id3, 'dw9' => $dw9]));
 echo "\n" . $n . ' checks, ' . $fails . " failed\n";
 exit($fails ? 1 : 0);
