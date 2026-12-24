@@ -36,9 +36,27 @@ jobs:
       - name: The task's packet
         env:
           PACKET: ${{ github.event.client_payload.packet }}
+          TASK: ${{ github.event.client_payload.task }}
+          CALL: ${{ github.event.client_payload.call }}
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
-          printf '%s' "${PACKET:-}" > support-packet.json
-          if [ ! -s support-packet.json ]; then echo "::error::The call carries no packet: the site refuses a blind run, so this is an old call; nothing is run."; exit 1; fi
+          # #2379 (queue move 20906: GitHub refused task #200's call, 422 "client_payload is too large"): the packet goes by reference. The call
+          # carries "packet": "fetch"; the packet is read from the site by the task and its call (SupportRun::packetFor), built fresh. An older
+          # call that still carries its packet inline is written as before.
+          if [ "${PACKET:-}" = "fetch" ]; then
+            [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
+            code=000
+            for wait in 0 10 30; do sleep $wait
+              code=$(curl -sS --max-time 60 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" "https://traversence.com/api/support-packet.php?task=${TASK}&call=${CALL}" -o support-packet.json -w '%{http_code}' || echo 000)
+              [ "$code" = "200" ] && break; echo "::warning::support-packet.php answered HTTP $code"
+              [ "$code" = "404" ] && break
+            done
+            if [ "$code" != "200" ]; then echo "::error::The packet couldn't be fetched (HTTP $code): $(head -c 300 support-packet.json 2>/dev/null)"; rm -f support-packet.json; fi
+          else
+            printf '%s' "${PACKET:-}" > support-packet.json
+          fi
+          if [ ! -s support-packet.json ]; then echo "::error::The call has no packet: the site refuses a blind run, so nothing is run (the site's lost-call check runs it again once, then asks its one question)."; exit 1; fi
           python3 -c "import json; d=json.load(open('support-packet.json')); print('packet: task', d['step']['task'], '·', len(d['ticket']['thread']), 'thread lines ·', len(d.get('files', {})), 'files')"
       # #2263 A2: the run itself confirms its start, before the session begins: the site shows the task Running only from this move
       # (support_move.py started → SupportRun::onStarted; a call whose start never comes is a timeout, the stop rule's: once more, then one question)

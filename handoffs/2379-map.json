@@ -1,0 +1,233 @@
+{
+ "ticket": 2379,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "dispatch-ref-2379",
+ "checked_against": "degraffics/traverse-3way-sync main 815e33c (Sync: 2026-12-24 14:27 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support-packet.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packetFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:noRunner"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:answeredBy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AuditClock.php:payloadWhy"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:packet",
+  "app/lib/SupportRun.php:packetJson",
+  "app/lib/SupportRun.php:handOff",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:afterAnswered",
+  "app/lib/SupportRun.php:runnerOff",
+  "app/lib/AuditClock.php:askGitHub",
+  "website/js/tv-time.js:paint"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:packetFor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "packet by reference",
+     "support-packet",
+     "client_payload.packet",
+     "fetch the packet"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:toSession (inline packet)",
+     ".github/workflows/support-task.yml:30"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/AuditClock.php:payloadWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "client_payload is too large",
+     "PAYLOAD_MAX",
+     "65535",
+     "payload size"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AuditClock.php:122 (properties only)",
+     "app/lib/TaskCall.php:84"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:refusedForGood",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "GitHub said 4",
+     "refused for good",
+     "permanent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:answeredBy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "already answered",
+     "answerOf",
+     "questionOpen",
+     "afterAnswered"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1229 (questionOpen)",
+     "app/lib/SupportRun.php:afterAnswered",
+     "app/lib/TaskCall.php:2829 (Work queue's answerOf, another table)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:answerOf",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Answer the escalation",
+     "\"question\":\"open\""
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:watchdog",
+     "app/lib/SupportQueue.php:1079"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:answeredWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Already answered on the thread"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket's Resolution tasks and thread times",
+   "expected": "each time painted by tv-time.js in the viewer's zone with its zone named",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a ticket's Resolution tasks and thread times",
+   "expected": "each time in the viewer's zone, labelled; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
