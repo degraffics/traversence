@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Ticket 2's stall found at the cause (live read run 51596704797): (1) Verify's Unread branch made no task and no owner (move 240); (2) a Done-when set_field queued no Verify (move 243); (3) the watchdog's call st-181 went to support-task.yml 33 s before it was enabled (GitHub 204, no run). Built next-step-2263.zip: nextVerify (a Done-when change past Building queues its Verify; sent on the event that ends the wait), unreadTasks/afterRead (one task per Unread item to the reader, its Go finishes the round), the stop rule throughout, runnerOff/AuditClock::workflowState (no dispatch to a workflow that would start no run), nextSteps catch-up for allowed tickets. Tests: next_step.php 26/26 new, b2_verify 31/31 updated, 17 support suites unchanged and passing. Handoff handoffs/2263-next-step.md. send.py was refused by this session's permission check; the release waits for it.",
-    "role": "Build & QA Sessions"
-   },
-   "n": 20695,
-   "at": "2026-12-24T13:54:45Z"
-  },
-  {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "next-step-2263.zip built and tested, not sent: branch claude/2263-next-step (015ca9b1a), https://github.com/degraffics/traversence/tree/claude/2263-next-step; handoff handoffs/2263-next-step.md, map handoffs/2263-next-map.json. Tests: next_step.php 26/26 (new), b2_verify.php 31/31 (updated), 17 support suites unchanged and passing. Needed: send.py on handoffs/next-step-2263.zip with --mirror at traverse-3way-sync 406360e or newer (this session's permission check refused send.py and the message to the session manager). Ticket 2 untouched: Escalated, task #181's lost-call retry due ~14:45 UTC.",
-    "role": "Build & QA Sessions"
-   },
-   "n": 20696,
-   "at": "2026-12-24T13:59:52Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -7028,7 +7006,18 @@
    },
    "n": 21304,
    "at": "2026-12-24T19:54:19Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 1839fa4c3fadf7a9d467f0c31d6da22ad0ec7a97 for PR #2881 support-follow-2380.zip (sha256 e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21305,
+   "at": "2026-12-24T20:01:08Z"
   }
  ],
- "last_n": 21299
+ "last_n": 21305
 }
