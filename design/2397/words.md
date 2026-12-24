@@ -1,4 +1,4 @@
-# #2397: the words of a refused release (r3)
+# #2397: the words of a refused release (r4)
 
 For the builder to copy. The states are drawn in `mockup.html` and the PNGs beside it. `{…}` is a field. All release, session and line data in the
 drawings is example data, except the #2393 and #2387 names and times. Times are UTC and say so.
@@ -7,6 +7,8 @@ A field the check can't confirm keeps its place and reads:
 
 - `not shown (the command below shows it)` when the record gives a command;
 - `not shown (it couldn't be checked)` when it doesn't.
+
+Only that part is held back, as in `File: app/lib/SupportQueue.php, line not shown (the command below shows it)`. State 17 draws one.
 
 ## How the page shows a record
 
@@ -34,6 +36,7 @@ Next, <owner>: <step>.
 <resend line, for a release sent before>
 
 <after lines, in the order the code's entry below gives them>
+
 <time lines for steps that wait>
 
 <command lines, when the code has them>
@@ -44,7 +47,7 @@ release-send {head12} {hash}
 ```
 
 A part with nothing in it is left out with its blank line. In an entry's after lines, **[Then]** is the second owner's step with its own time line under it and a blank line on each side,
-**[Sync line]** and **[Closing]** are the lines under "The lines used again and again".
+**[Sync line]**, **[Sync line, rebuild certain]** and **[Closing]** are the lines under "The lines used again and again".
 
 - Every step names who does it, comes in the order it is done, and carries its condition.
 - **The last line is never cut:** `cmd_next` finds a refused head by it, and without it the same head is tried again every 15 minutes.
@@ -95,13 +98,14 @@ release-send b092771a540d 569cee10d6
 - **One reason is one code.** Places that share a code are a list under it, one line each, four at most, then `- and N more like these`. A holder reads `held by {release} ({session}), since {since} UTC`.
 - **Order and numbers:** reasons whose owner is not the builder come first, then the order the check found them.
 - **Line 1:** the count and the first headline. **Line 2:** `Next, <owner>: <reasons>.` for each owner. They can start together, so it never says "Then".
-- **Time:** one line for each owner, once, under line 2, naming the owner when there is more than one. An owner whose only step waits is there too. When any step waits, one more line under them:
+- **Time:** one line for each owner, once, under line 2, naming the owner when there is more than one. An owner whose only step waits is there too, but only when that step is in a reason shown whole: state 10 has no line for the Tier 4 executive. For a removal (drop) the line reads `Time allowed for the Tier 4 executive, if a removal is meant: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).`. When any step waits, one more line under them:
   `A step that waits counts its time from the ticket record of the step before it, or from the Sync it waits for.`
 - **Shorter after lines:** each reason keeps only what is its own ("Several" in the list below).
 - **The end, in this order:** the resend line when it applies, the Sync line when any code rebuilds a file, `When all are done: ...`, and the sentence about records.
 - **Too long:** stop before the reason that would pass 3,000 characters, never inside one, and count the closing lines in. Then, above a list of the rest:
   - all for one owner: `{N} more reasons, all for {owner}. The full text has the details.`, and each line is `{n}. <headline> (<code>)`;
-  - owners differ: `{N} more reasons. The full text has the details.`, and each line is `{n}. <headline> (<code>), for {owner}`. State 10 draws this one;
+  - owners differ: `{N} more reasons. The full text has the details.`, and a builder's line is `{n}. <headline> (<code>), for the builder`. State 10 draws this one;
+  - a line whose owner is not the builder gives the step: `{n}. <headline> (<code>). Next, {owner}: <step>.`;
   - one left: `1 more reason, for {owner}. ...`; when none of their codes has a command, `Their details come with the next check.` in place of the last sentence.
 - **Still too long** (not seen with real combinations): headlines only, as many as fit, `- and N more reasons`, and the first command only.
 - Each kind of command is given once. If `add()` hit its cap of 40, write `40 or more reasons` in line 1.
@@ -142,7 +146,8 @@ Several owners: `Due from the Project Manager by {due} UTC, ...`. A step that wa
 | **Closing Z**: the zip changes | Then the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required. |
 | **Closing P**: the zip stays the same | Then the builder pushes to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count. |
 | **Sync line**, always above the push | If a file is rebuilt: before pushing, the builder ends "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync it was rebuilt on. |
-| **Resend line** | This release was sent before but not merged, so its handover files are no longer on the branch. Before any push: the builder merges main into the branch and, if deliveries/README.md conflicts, takes main's copy. Before changing the zip or its json: the builder also removes releases/inbox/{stem}.zip and deliveries/{stem}.json, makes deliveries/README.md the same as main's, and adds releases/handover/{stem}.zip and {stem}.json again. The last pair is in git, in the commit before "Release {stem}.zip: sent by release-send.yml". |
+| **Sync line, rebuild certain** (in-flight/sent, stale-copy, stale-base; one reason only) | Before pushing, the builder ends "note" in releases/handover/{stem}.json with "built on Sync: YYYY-MM-DD HH:MM UTC", the time of the Sync the file was rebuilt on. |
+| **Resend lines**, one under the other | This release was sent before but not merged, so its handover files are no longer on the branch.<br>Before any push: the builder merges main into the branch and, if deliveries/README.md conflicts, takes main's copy.<br>Before changing the zip or its json: the builder also removes releases/inbox/{stem}.zip and deliveries/{stem}.json, makes deliveries/README.md the same as main's, and adds releases/handover/{stem}.zip and {stem}.json again.<br>The handover zip and json are in git, in the commit before "Release {stem}.zip: sent by release-send.yml". |
 
 With a resend, every command reads `releases/inbox/{stem}.zip`.
 
@@ -173,7 +178,7 @@ php tools/page-audit/service-defs.php --write "<that folder>/app"
 **test**
 
 ```
-The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json):
+The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Give the test the layover folder, never the mirror itself:
 python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"
 export $(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])")
 {run} {test} "<that folder>/app"
@@ -208,7 +213,9 @@ git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/m
 ```
 
 `{zip}` is `releases/handover/{stem}.zip`. `{me}` is the builder's session from releases/handover/{stem}.json: without it the builder's own claims would read as blocks. When that file has `drops`,
-`callers_checked` or `allow_pending`, add the same flag to the command, its value in double quotes: an FAQ question has spaces. `{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
+`callers_checked` or `allow_pending`, add the same flag to the command, its value quoted by code for the shell (Python's `shlex.quote`): an FAQ question can have spaces, apostrophes and double quotes.
+Example, with a made-up question: `Why doesn't "Open now" show my shop?` becomes `--drops 'Why doesn'"'"'t "Open now" show my shop?'`.
+ `{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
 Codes marked "none" hold nothing back, so they carry no command.
 
 ## Every code
@@ -238,14 +245,14 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Headline:** another release that isn't live yet has the same file and goes first
 - **Facts:** `File: {path}` / `Held by: {release}, already sent`
 - **Next, the builder:** wait for its Sync, then rebuild each file listed on the newest live copy
-- **Its time counts from:** that Sync, as the byte-check record on that release's ticket names it
+- **Its time counts from:** that Sync, as the byte-check record on that release's ticket names it, or from the record that it was withdrawn
 - **After lines:**
-  - [Sync line]
+  - [Sync line, rebuild certain]
   - [Closing Z]
-  - If it is withdrawn instead: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If the other release is withdrawn instead: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
 - **Several:**
-  - The builder's time for this reason counts from that Sync, as the byte-check record on that release's ticket names it.
-  - If it is withdrawn instead: nothing more to do for this reason.
+  - The builder's time for this reason counts from that Sync, as the byte-check record on that release's ticket names it, or from the record that it was withdrawn.
+  - If the other release is withdrawn instead: nothing more to do for this reason.
 - **Command:** zip check
 
 ### in-flight/released
@@ -255,13 +262,13 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Was held by: {release}` / `Session: {session}` / `Held since: {since} UTC` / `Released: {released} UTC`
 - **Next, the builder:** check whether each file listed has changed on live since this zip's Sync (command below)
 - **After lines:**
-  - If none has: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
-  - If one has: the builder rebuilds it on the newest live copy.
+  - If none has changed: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.
+  - If one has changed: the builder rebuilds it on the newest live copy.
   - [Sync line]
   - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
 - **Several:**
-  - If none has: nothing more to do for this reason.
-  - If one has: the builder rebuilds it on the newest live copy.
+  - If none has changed: nothing more to do for this reason.
+  - If one has changed: the builder rebuilds it on the newest live copy.
 - **Command:** compare, these files
 
 ### in-flight/unread
@@ -333,7 +340,7 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}` / `Live lines it would take out: {count}`
 - **Next, the builder:** rebuild each file listed on the newest live copy, with only this release's changes
 - **After lines:**
-  - [Sync line]
+  - [Sync line, rebuild certain]
   - [Closing Z]
 - **Command:** zip check
 
@@ -346,10 +353,10 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **After lines:**
   - [Closing Z]
   - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.
-- **Time, counted from:** the Tier 4 executive, from the builder's ticket record
+- **Time, counted from:** the Tier 4 executive, if a removal is meant, from the builder's ticket record
 - **Time, counted from:** the builder, from the record of that check
 - **Several:**
-  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json. The zip is unchanged, but the removal needs a Tier 4 record.
+  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json. The removal needs a Tier 4 record, even if the zip is unchanged.
 - **Command:** zip check
 
 ### drop/faq
@@ -361,10 +368,10 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **After lines:**
   - [Closing Z]
   - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record. A question with a comma in it can't be named there: the builder puts it back in this release.
-- **Time, counted from:** the Tier 4 executive, from the builder's ticket record
+- **Time, counted from:** the Tier 4 executive, if a removal is meant, from the builder's ticket record
 - **Time, counted from:** the builder, from the record of that check
 - **Several:**
-  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json. The zip is unchanged, but the removal needs a Tier 4 record. A question with a comma in it can't be named there: the builder puts it back in this release.
+  - If the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in "drops" in releases/handover/{stem}.json. The removal needs a Tier 4 record, even if the zip is unchanged. A question with a comma in it can't be named there: the builder puts it back in this release.
 - **Command:** zip check
 
 ### broken-caller
@@ -466,10 +473,13 @@ Codes marked "none" hold nothing back, so they carry no command.
 
 - **From:** send.py pipeline_check; the test ran
 - **Headline:** the end-to-end chain test fails with this zip
-- **Facts:** `Test: {test}` / `New failing checks: {count}`
-- **Next, the builder:** run the test (commands below) and correct what fails in the zip
+- **Facts:** `Test: {test}` / `New failing check: {check}`
+- **Next, the builder:** run the test (commands below) and correct each new failing check listed
 - **After lines:**
+  - The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.
   - [Closing Z]
+- **Several:**
+  - The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.
 - **Command:** test
 
 ### chain-test/not-run
@@ -510,7 +520,7 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Facts:** `File: {path}`
 - **Next, the builder:** rebuild each file listed on the newest live copy
 - **After lines:**
-  - [Sync line]
+  - [Sync line, rebuild certain]
   - [Closing Z]
 - **Command:** none
 
@@ -524,7 +534,7 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **After lines:**
   - [Then]
   - If no decision covers it: the Tier 4 executive says so on this ticket, and the builder leaves the file in place.
-  - [Closing Z]
+  - In both cases, the builder then pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
 - **Several:**
   - [Then]
   - If no decision covers it: the Tier 4 executive says so on this ticket, and the builder leaves the file in place.
@@ -802,9 +812,13 @@ Codes marked "none" hold nothing back, so they carry no command.
 
 Notes on the codes:
 
-- **in-flight:** a holder with a pending delivery record is `sent`; a claim is `claim`. A sent release always goes first, so when both hold one file both reasons show. With several sent holders: `wait for the last of their Syncs`, and `If all are withdrawn instead`.
+- **in-flight:** a holder with a pending delivery record is `sent`; a claim is `claim`. A sent release always goes first, so when both hold one file both reasons show. With several sent holders: `wait for the last of their Syncs`, and `If all are withdrawn instead`, and the time counts from `the record that the last of them was withdrawn`.
 - **in-flight/released:** used only when main's history shows it. If the holder went live instead, the same Next is right: the file will have changed.
 - **claimed on a shared file with no holder** is gone: `send.py` always names the parts it claims, so a handover can't reach it.
+- **chain-test/fails:** the test is named once, then one line for each new failing check (`new` in `pipeline_check`), four at most, then `- and N more like these`.
+  - **Safety rule:** a check's name is shown only when that exact text is in the test file on main. Otherwise it reads `not shown (the command below shows it)`: a name built while the test runs could carry private text.
+  - A name is printed as `[step] name`, and the test file holds the step and the name as two PHP strings, with `\'` for an apostrophe. Compare each part, with those escapes undone; the printed line as a whole is never in the file. All 172 checks in the file today pass this.
+  - If the test stops before it names any check, there is one line, with the same "not shown" words.
 - **failure-no-ticket:** `{intake}` is `SupportIntake::receive('system', …)` until `SupportIntake::failure()` is on live, then that. `rules_check.py` already tells which.
 - **unclassified:** `{ticket_title}` is `A refusal in <tool> <function>() has no reason code`; without a known function, `A refusal in <tool> has no reason code`.
 
@@ -841,34 +855,27 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 - PR numbers, ticket numbers and the run could be links. The first line could be bold, and a command could be in a code box with a copy button.
 - The page's header is in MST and the record in UTC. One zone would read better (R27).
 
-## The must-changes from r2, and where each went
+## What r4 changed, and why
 
-| Asked (move, number) | Taken? | Where |
-|---|---|---|
-| 21494.1, 21495.1, 21496.1, 21497.1, 21498a: the Sync line has a condition and comes before the push | Yes, one line everywhere, with the builder named | Every code that rebuilds; 01, 03 to 08, 10, 13, 14, 16 |
-| 21494.2, 21495.3, 21497.4: who acts when no holder is found | Yes, above the Project Manager's step | 05 |
-| 21494.3, 21495.5, 21497.2: the four windows | Yes, now the only form for the Project Manager and session manager (21500) | 01, 05 to 08, 10, 12, 18, 19 |
-| 21494.4: claimed says "which release goes first" | Yes | claimed. Not drawn whole: in 10 it is now one of the listed reasons |
-| 21494.5: words for the reasons that don't fit | Yes, above the list, for one owner and for several | Several reasons; 10 |
-| 21495.2: "Next" for each owner in line 2 | Yes | 07, 08, 10 |
-| 21495.4, 21498b, 21503.2: the resend steps | Yes: Release & QA's steps, above the closing words, in the order they are done | 16 |
-| 21496.2, 21497.3: in-flight/sent counts from the Sync | Yes, the byte-checked one (21502) | 03 |
-| 21496.3, 21503.5: a BLOCK with no new zip | Yes | 18, 19 |
-| 21503.1: the test database line | Yes | named-test, chain-test/fails; 11 |
-| 21503.3: the holder is withdrawn | Yes, one reason and several | 03 |
-| 21503.4: both service-lists commands, and quotes round flag values | Yes | service-lists; The command lines |
-| 21500, 21502: a second owner's window, and what it counts from | Yes, in every code where someone waits, not only the three named | removals (new state 02), 03, 05; also in-flight/claim, claimed, ticket, team-ticket, chain-test/not-run, missing-tests, drop, unclassified |
-| Brief: state 20 uses reasons that can appear together | Yes: a removal and an unclaimed part. The long test path is now in 11, under tools/support-tests/ | 11, 20 |
+| Asked (move, number) | Taken? | Codes | States |
+|---|---|---|---|
+| 21518.1: flag values quoted by code | Yes, with an example | The command lines | none drawn |
+| 21518.2: new failing checks by name, and the line about checks that fail on live | Yes, with the safety rule | chain-test/fails | 17, drawn for the first time |
+| 21514.1, 21515, 21516.1, 21517.3: the Tier 4 executive's time says "if a removal is meant" | Yes; no line when the step is only in a listed reason | drop/name, drop/faq | 10 (line gone), 20 |
+| 21514.2: a listed reason that isn't the builder's gives its Next | Yes | Several reasons | 10 |
+| 21514.3, 21516.2: "Before pushing, the builder ends ..." where the rebuild is certain | Yes, one reason only. With several, the line serves them all and keeps its "If" | in-flight/sent, stale-copy, stale-base | 03, 13, 16 |
+| 21514.5, 21515, 21517.1 and 2: the resend words on four lines, and "The handover zip and json are in git" | Yes | Resend lines | 16 |
+| 21515, 21517.4: a blank line above the time lines for steps that wait | Yes, in every code that has them | in-flight/claim, in-flight/unread, claimed, drop/name, drop/faq, ticket, missing-tests, chain-test/not-run, team-ticket, unclassified/new-ticket, unclassified/open-ticket | 01, 05, 06, 12, 15, 18, 19 |
+| 21515: "If the other release is withdrawn instead" | Yes | in-flight/sent | 03 |
+| 21518: when the time starts if it is withdrawn | Yes, alone and with several reasons | in-flight/sent | 03 |
+| 21513.1: "In both cases, the builder then pushes ..." | Yes | removals | 02 |
+| 21513.3: "If none has changed:", "If one has changed:" | Yes | in-flight/released | 04 |
+| 21513.2: "The removal needs a Tier 4 record, even if the zip is unchanged." | Yes, with several reasons | drop/name, drop/faq | 20 |
+| 21518: a layover folder, never the mirror itself | Yes | named-test, chain-test/fails | 11, 17 |
 
-Found while reading each record as its reader, and corrected in every code: steps with nobody named ("push", "correct it there"); a new zip pushed before its "note" was set; "Then" steps with no condition;
-the Tier 4 executive asked for a check with nobody telling them; removals with no order for the case where no decision covers it.
+Words the same as r3: states 00, 07, 08, 09, 14 and 21, and every code not named above.
 
-The reviewers' exact words changed in one way: "merge main ..." reads "the builder merges main ..." wherever it is not itself the Next.
+State 17 was "a field left out" (new-failure with its line held back). It now draws chain-test/fails with one name held back, so it still shows that case.
 
-Suggestions taken: `(session)` in lists, the two unclassified names, "look for the zip's files in the list", "Due from ..." (for later), the blank line in 05, where a resend's last pair is.
-Not taken:
-
-- Drop the full-text command from 01 and 06: the CTO's M4 asked for it.
-- One priority's time for the builder: main can't vouch for the priority yet (21478, 21500).
-- "The ticket's priority couldn't be read" and semicolons: the four windows are now the normal form, and Due stands in its own sentence.
-- A blank line between a reason's facts and its "If ..." lines, and "(command below)" after "The full text has the details": state 10 has no room to spare.
+Not taken: 21514.4, the byte-check source as its own sentence in 03 (not in the r4 request).
+State 10 measures 2,781 characters (2,837 in r3). A second whole reason still doesn't fit.
