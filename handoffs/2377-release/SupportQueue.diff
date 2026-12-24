@@ -1,0 +1,56 @@
+--- a/app/lib/SupportQueue.php (live mirror 5825b27, Sync 2026-12-24 16:09 UTC)
++++ b/app/lib/SupportQueue.php
+@@ -1163,8 +1163,10 @@
+         $by = []; foreach ($steps as $s) $by[$s['id']] = $s;
+         $rank = array_flip(self::PHASES); $here = $rank[(string) $t['status']]; $n = 0;
+         [, , $since] = self::entry($pdo, $t); $again = (string) $t['status'] === 'Verifying';   // each round of verifying is read afresh; the other statuses keep their earlier tasks, and a return from a failure waits for the task that fixes it
++        $byCode = self::codeVerifies($pdo, $t);   // #2377 (move 20815 item 3): Verify by code reads a Done-when it has items for, so no session verify task duplicates it (ticket 2's task #191)
+         foreach ($steps as $s) {
+             if ($s['status'] !== (string) $t['status'] || $s['condition'] !== '' || $s['part'] === '') continue;
++            if ($s['action'] === 'verify' && $byCode) continue;   // its Unread items, if any, each get one reader task after the code's read (SupportRun::unreadTasks)
+             $tasks = self::tasksOf($pdo, $id);
+             $have = self::stepTask($tasks, $s['part']);
+             $fresh = $have !== null && (!$again || in_array((string) $have['task'], $since, true));   // back from a failure, the earlier round's task is not this round's
+@@ -1179,13 +1181,42 @@
+             if (!$ready) continue;
+             self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
+         }
++        if ($byCode && (string) $t['status'] === 'Verifying') self::verifyOnEntry($pdo, $id, $tz);   // #2377: this round's Verify is the code's (at entry, and the clock's catch-up: derive)
+         return $n;
+     }
+ 
++    /** #2377 (move 20815 item 3): true when Verify by code reads the ticket's Done-when (it has items), so no session verify task is made for it. */
++    public static function codeVerifies(PDO $pdo, array $t): bool
++    {
++        try { require_once __DIR__ . '/SupportRun.php'; [$dw] = SupportRun::doneWhenOf($pdo, $t); return (bool) SupportRun::verifyItems((string) $dw); } catch (Throwable $x) { return false; }
++    }
++
++    /**
++     * #2377: a ticket in Verifying with a Done-when the code reads gets this round's Verify by code (the playbook's session verify task is no longer
++     * made for it), unless one was sent since it entered or is under way, or the reader's workflow is off (sent once it is active), or this round's
++     * Verify could not start twice (the stop rule: SupportRun::nextVerify's one question stands). Returns words ('' when nothing was due). Never throws.
++     */
++    public static function verifyOnEntry(PDO $pdo, int $id, string $tz = ''): string
++    {
++        try {
++            require_once __DIR__ . '/SupportRun.php';
++            $t = self::ticket($pdo, $id);
++            if (!$t || (string) $t['status'] !== 'Verifying' || !self::codeVerifies($pdo, $t) || SupportRun::verifyWhy($pdo, $t) !== '') return '';
++            [$in] = self::entry($pdo, $t);
++            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%')"); $q->execute([$id]);
++            if ((int) $q->fetchColumn() > $in) return '';   // this round's Verify is already out
++            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND body LIKE 'Verify could not start (call sv-%'"); $q->execute([$id, $in]);
++            if ((int) $q->fetchColumn() > SupportRun::RETRIES) return '';
++            if (($off = SupportRun::runnerOff(SupportRun::VERIFY_RUNNER)) !== '') return 'Verify waits: ' . $off;
++            return SupportRun::verifyNow($pdo, $id, 'the system', 'the ticket is in Verifying: Verify by code reads its Done-when (#2377)', $tz);
++        } catch (Throwable $x) { return 'Verify not sent: ' . mb_substr($x->getMessage(), 0, 200); }
++    }
++
+     /** '' when the ticket's current status has done what it is for; else why not (in words). */
+     public static function phaseWhy(PDO $pdo, array $t): string
+     {
+         $st = (string) $t['status']; $tasks = self::tasksOf($pdo, (int) $t['id']);
++        if ($st === 'Verifying' && self::codeVerifies($pdo, $t)) return 'Verify by code moves it: every Done-when item Go (by code, or an Unread one by its reader)';   // #2377: no task's "done" passes a round the code reads
+         if (!$tasks) return 'it has no tasks';
+         $open = count(array_filter($tasks, fn ($k) => !in_array((string) $k['status'], ['Done', 'Withdrawn'], true) && strpos((string) $k['task'], 'Resolve task #') !== 0));
+         if ($open > 0) return $open . ' task' . ($open === 1 ? '' : 's') . ' not done';

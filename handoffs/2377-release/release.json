@@ -1,0 +1,27 @@
+{
+ "ticket": 2377,
+ "title": "Verify by code is a ticket's verify: no session verify task when code reads its Done-when",
+ "why": "Queue move 20815 item 3 (Jason, 2026-12-24: 'why does it keep coming up as a problem?'): ticket TRV-20261218-00002's task #191, the playbook's Verifying step sent to a session, duplicated Verify by code and could not run the tests (support move 249).",
+ "scope": [
+  "app/lib/SupportQueue.php"
+ ],
+ "changes": [
+  {
+   "what": "A ticket in Verifying with Done-when items gets no playbook verify task; its round of Verify by code is sent at once (and by the clock's catch-up if missed), once",
+   "where": "SupportQueue::load, SupportQueue::verifyOnEntry"
+  },
+  {
+   "what": "In Verifying, Verify by code is the gate: a task's done never passes a round the code reads",
+   "where": "SupportQueue::phaseWhy"
+  },
+  {
+   "what": "A Verify that can't start runs once more, then stops (its alert stands); a ticket with no Done-when keeps the playbook's verify task",
+   "where": "SupportQueue::verifyOnEntry, SupportQueue::codeVerifies"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/no_session_verify.php",
+  "tools/support-step5-tests/next_step.php"
+ ],
+ "evidence": "On the live mirror (Sync 2026-12-24 16:09 UTC) with this zip laid over it and a local MariaDB: tools/support-step5-tests/no_session_verify.php 11 checks, 0 failed (4 fail on the live code); next_step.php 26 checks, 0 failed; support-step3-tests gate.php 102 passed, page.php 31 passed; b2_verify, r5t, r4a, engine, no_dead_ends, r4b fail the same environment-only checks before and after, none new; php -l clean."
+}
