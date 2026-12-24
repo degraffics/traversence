@@ -133,7 +133,7 @@ $act = []; foreach ([9111, 9112, 9113] as $w) $act[] = $follower($w);
 [$k7, $w7] = $follower(9117);
 $pdo->exec("UPDATE control_gauge_tasks SET at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, stage_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR WHERE id = 9117");
 $nw = SupportRun::wakeFollowers($pdo, 0, count($w7));   // a limit smaller than the active followers ahead of it
-$ok('an idle follower behind more active followers than the limit is still woken (all are read; the limit caps only the woken)', $woke($w7) && $nw === count($w7) && count($w7) < 3 * count($w7) && !array_filter($act, fn ($a) => $woke($a[1])), [$nw, array_map($task, $w7)]);
+$ok('an idle follower behind more active followers than the limit is still woken (all are read; the limit caps only the woken)', $woke($w7) && $nw === count($w7) && !array_filter($act, fn ($a) => $woke($a[1])), [$nw, array_map($task, $w7)]);
 // Release & QA move 21093: a follower on a paused ticket is left to the pause, and woken once the pause lifts
 [$k8, $w8] = $follower(9118);
 $pdo->exec("UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP() WHERE id = 9118");
