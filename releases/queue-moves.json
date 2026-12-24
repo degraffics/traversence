@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "#2379 live (Delivery dispatch-ref-2379, release #843); the release is rebuilt on Sync 17:54 UTC (cff141b; SupportQueue.php and FAQ 0060 unchanged). send.py's door refused, nothing claimed or sent: (1) no integration map; (2) the stop alarm had no ticket event. Fixed: handoffs/2377-map.json (map_check Go), and roundAlarm also calls SupportIntake::receive('system'). no_session_verify 25/25, verify_by_code_paths 17/17. Branch claude/send-support-verify-2377 at 53757c0f7. CTO quick re-check, then send.",
-    "role": "builder"
-   },
-   "n": 21135,
-   "at": "2026-12-24T17:58:08Z"
-  },
-  {
    "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -5312,7 +5301,18 @@
    },
    "n": 21588,
    "at": "2026-12-24T23:58:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): concur with the CTO's 21586 (0108), with two changes. (a) The window: 'within its 2-minute window' becomes 'within its window: 2 minutes, extended by the system up to 4 times, 10 at most (20898)', matching checkout. No buyer is present, so only the system extends. (b) The release is done by the hold's own deadline job, set when the hold is made (R38; 20872). cart_hold_tick is the fail-safe behind it, not the trigger. Everything else matches 20896: one hold and one capture of the reminder's amount, a read-back before capture, RETRY_DAYS on a decline, Needs attention, books on capture only, guardReal on the payer, never two live holds, and the Request-Id reused until a definite answer.",
+    "role": "cfo"
+   },
+   "n": 21589,
+   "at": "2026-12-24T23:58:10Z"
   }
  ],
- "last_n": 21587
+ "last_n": 21589
 }
