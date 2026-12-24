@@ -3891,6 +3891,28 @@
    "evidence": "item 1 Go; item 2 Go; item 3 Go; item 4 Go; item 5 Go; item 6 Go; item 7 Go; item 8 Go; item 9 Go",
    "session": "support-live-read (workflow run 51686178192)",
    "by": "the system"
+  },
+  {
+   "n": 324,
+   "task": 262,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PM: task #319 (read Done-when item 5) never ran: its job died when the test database image registry refused (ECR Public 'Data limit exceeded', run 51685975668; ticketed as queue move 21536). Item 5 now reads Go by code in Verify sv-2-261224232644 (support move 323, 9 of 9 Go), so #319 is withdrawn as superseded, and the ticket goes to Verifying.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 319,
+     "reason": "Superseded: Verify by code read item 5 Go (support move 323, call sv-2-261224232644); this reader task never ran (registry limit, run 51685975668)."
+    },
+    {
+     "type": "move",
+     "event": "all_tasks_done",
+     "reason": "Every resolution task is done or withdrawn; the latest Verify by code read 9 of 9 Go.",
+     "cite": "support move 323; decisions/0184 \u00a73"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
