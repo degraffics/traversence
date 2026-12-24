@@ -1,0 +1,25 @@
+{
+ "ticket": 2377,
+ "title": "A stopped Verify's task ends by code once a Verify starts again, and never outlives Verifying",
+ "why": "Release & QA's No-go (queue move 21167) on release #844: nothing closed the 'Verify by code stopped' Project Manager task, so it stayed open on a Resolved ticket and, after a No-go, blocked all_tasks_done until closed by hand.",
+ "scope": [
+  "app/lib/SupportQueue.php"
+ ],
+ "changes": [
+  {
+   "what": "The stop task is Done by code, with the call, once a Verify by code is sent after the stop's question; Withdrawn if the ticket leaves Verifying without one",
+   "where": "SupportQueue::endStopTasks, verifyOnEntry, load"
+  },
+  {
+   "what": "The alarm is raised before the task, and the task in its own try (a task that can't be made is said on the thread, never skips the alarm)",
+   "where": "SupportQueue::roundAlarm"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/no_session_verify.php",
+  "tools/support-step5-tests/verify_by_code_paths.php",
+  "tools/support-step5-tests/next_step.php"
+ ],
+ "map": "handoffs/2377-map.json",
+ "evidence": "On the live mirror (Sync 2026-12-24 18:05 UTC, 3d2420e, #844 live) with this release laid over it and a local MariaDB 10.11: no_session_verify.php 28 checks, 0 failed (its 2 new (d) checks fail on the live #844 code); verify_by_code_paths 17/17; next_step 26/26; support-step3 page.php 31, gate.php 102, page.mjs 46; every other support-step5 test gives the same FAIL lines before and after; php -l clean."
+}

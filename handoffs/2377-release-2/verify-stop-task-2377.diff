@@ -1,0 +1,70 @@
+--- a/app/lib/SupportQueue.php (live mirror 3d2420e, Sync 2026-12-24 18:05 UTC, #844 live)
++++ b/app/lib/SupportQueue.php
+@@ -1157,6 +1157,7 @@
+     {
+         self::ensure($pdo);
+         $t = self::ticket($pdo, $id);
++        if ($t && (string) $t['status'] !== 'Verifying') self::endStopTasks($pdo, $id);   // #2377: a stop's task never outlives Verifying (Release & QA, after #844)
+         if (!$t || $t['merged_into'] !== null || !in_array((string) $t['status'], self::PHASES, true)) return 0;
+         require_once __DIR__ . '/SupportIntake.php';
+         $steps = SupportIntake::stepsFor((string) $t['category']);
+@@ -1208,7 +1209,7 @@
+             $sentAt = (int) $q->fetchColumn(); $out = $sentAt > $in;
+             $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND evidence LIKE '{\"verify_round\":%,\"next\":\"question\"}'"); $q->execute([$id]);
+             $asked = (int) $q->fetchColumn();
+-            if ($asked > 0 && $sentAt > $asked) self::roundAlarm($pdo, $t, '');   // a Verify started after the stop's question: its alarm clears
++            if ($asked > 0 && $sentAt > $asked) { self::roundAlarm($pdo, $t, ''); self::endStopTasks($pdo, $id); }   // a Verify started after the stop's question: its alarm clears and its task is done
+             if (SupportRun::verifyWhy($pdo, $t) !== '') return '';   // one under way: its results come to the thread
+             if ($out) {
+                 $lost = self::lostCall($pdo, $id, $in);   // CTO, Build round 1: a call whose workflow died before any result (past SupportRun::VERIFY_WAIT_MIN)
+@@ -1287,12 +1288,45 @@
+     private static function roundAlarm(PDO $pdo, array $t, string $what): void
+     {
+         try {
+-            if ($what !== '') SupportQueue::addTask($pdo, (int) $t['id'], 'Verify by code stopped: fix the cause and press Verify now, or change the Done-when', 'task', 'Project Manager', 'the system');   // the failure is a task on its own ticket, never a new ticket (0184 §5, FAILURE-IS-A-TICKET; CTO, Build round 3)
+-            if (!is_file(__DIR__ . '/ControlAlarms.php')) return;
+-            require_once __DIR__ . '/ControlAlarms.php';
+-            if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); return; }
+-            ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
++            if (is_file(__DIR__ . '/ControlAlarms.php')) {
++                require_once __DIR__ . '/ControlAlarms.php';
++                if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); }
++                else ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
++            }
+         } catch (Throwable $x) { }
++        if ($what === '') return;
++        try {   // its own try: a task that can't be made never skips the alarm (Release & QA, #2377)
++            SupportQueue::addTask($pdo, (int) $t['id'], self::STOP_TASK . ' fix the cause and press Verify now, or change the Done-when', 'task', 'Project Manager', 'the system');   // the failure is a task on its own ticket, never a new ticket (0184 §5, FAILURE-IS-A-TICKET)
++        } catch (Throwable $x) { self::line($pdo, (int) $t['id'], 'action', 'the system', mb_substr('Verify by code stopped, and its task for the Project Manager could not be made: ' . $x->getMessage() . '. Next: the Project Manager answers the question above.', 0, 1000)); }
++    }
++
++    /** #2377: the stop's task, said in these words. */
++    public const STOP_TASK = 'Verify by code stopped:';
++
++    /**
++     * #2377 (Release & QA, after #844): the stop's task ends by code once what it asks for has happened: a Verify by code sent after the stop's
++     * question (Done, with that call), or the ticket gone on from Verifying without one (Withdrawn). Returns how many ended. Never throws.
++     */
++    public static function endStopTasks(PDO $pdo, int $id): int
++    {
++        try {
++            $q = $pdo->prepare("SELECT id, at FROM support_tasks WHERE ticket_id = ? AND task LIKE ? AND status NOT IN ('Done', 'Withdrawn')"); $q->execute([$id, self::STOP_TASK . '%']);
++            $open = $q->fetchAll(PDO::FETCH_ASSOC); if (!$open) return 0;
++            $t = self::ticket($pdo, $id); if (!$t) return 0;
++            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND evidence LIKE '{\"verify_round\":%,\"next\":\"question\"}'"); $q->execute([$id]); $asked = (int) $q->fetchColumn();
++            $q = $pdo->prepare("SELECT id, body FROM support_thread WHERE ticket_id = ? AND id > ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%') ORDER BY id DESC LIMIT 1"); $q->execute([$id, $asked]);
++            $sent = $q->fetch(PDO::FETCH_ASSOC);
++            $call = $sent && preg_match('/\(call (sv-[\w-]+)\)/', (string) $sent['body'], $m) ? $m[1] : '';
++            if ($call === '' && (string) $t['status'] === 'Verifying') return 0;   // still stopped: the task stands
++            $n = 0;
++            foreach ($open as $k) {
++                $pdo->prepare("UPDATE support_tasks SET status = ?, done_at = ?, call_id = '', evidence = ?, next_step = '' WHERE id = ?")->execute([$call !== '' ? 'Done' : 'Withdrawn', self::now(),
++                    $call !== '' ? 'Verify by code started again (call ' . $call . ')' : 'Withdrawn: the ticket went on to ' . $t['status'] . ' without a stopped Verify', (int) $k['id']]);
++                self::line($pdo, $id, 'action', 'the system', 'Task #' . (int) $k['id'] . ' ' . ($call !== '' ? 'done by code: Verify by code started again (call ' . $call . ')' : 'withdrawn by code: the ticket went on to ' . $t['status']) . '.');
++                $n++;
++            }
++            return $n;
++        } catch (Throwable $x) { return 0; }
+     }
+ 
+     /** '' when the ticket's current status has done what it is for; else why not (in words). */

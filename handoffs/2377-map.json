@@ -5,8 +5,8 @@
   "aos_workspace": 1,
   "quote": "Real-time operational task queues, urgent platform alerts"
  },
- "release": "support-verify-by-code-2377",
- "checked_against": "degraffics/traverse-3way-sync main cff141b (Sync: 2026-12-24 17:54 UTC, after #2379 live)",
+ "release": "verify-stop-task-2377",
+ "checked_against": "degraffics/traverse-3way-sync main 3d2420e (Sync: 2026-12-24 18:05 UTC, #844 live)",
  "path": [
   {
    "kind": "manifest",
@@ -94,34 +94,37 @@
   }
  ],
  "reuse": [
-  "app/lib/SupportQueue.php:apply",
-  "app/lib/SupportQueue.php:line",
-  "app/lib/SupportQueue.php:entry",
-  "app/lib/SupportQueue.php:hasDeliveredReply",
-  "app/lib/SupportQueue.php:taskDone",
-  "app/lib/SupportRun.php:verifyNow",
-  "app/lib/SupportRun.php:verifyWhy",
-  "app/lib/SupportRun.php:runnerOff",
-  "app/lib/SupportRun.php:doneWhenOf",
-  "app/lib/SupportRun.php:verifyItems",
-  "app/lib/SupportRun.php:doneWhenNewer",
-  "app/lib/SupportRun.php:lastVerify",
-  "app/lib/SupportRun.php:afterRead",
-  "app/lib/ControlAlarms.php:raise",
   "app/lib/ControlAlarms.php:clear",
   "app/lib/ControlAlarms.php:openOf",
-  "app/lib/SupportQueue.php:addTask"
+  "app/lib/ControlAlarms.php:raise",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:entry",
+  "app/lib/SupportQueue.php:hasDeliveredReply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:load",
+  "app/lib/SupportQueue.php:roundAlarm",
+  "app/lib/SupportQueue.php:taskDone",
+  "app/lib/SupportQueue.php:verifyOnEntry",
+  "app/lib/SupportRun.php:afterRead",
+  "app/lib/SupportRun.php:doneWhenNewer",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:lastVerify",
+  "app/lib/SupportRun.php:runnerOff",
+  "app/lib/SupportRun.php:verifyItems",
+  "app/lib/SupportRun.php:verifyNow",
+  "app/lib/SupportRun.php:verifyWhy"
  ],
  "new": [
   {
-   "ref": "app/lib/SupportQueue.php:codeVerifies",
+   "ref": "app/lib/SupportQueue.php:endStopTasks",
    "kind": "other",
    "search": {
     "terms": [
-     "verifyItems",
-     "doneWhenOf",
-     "codeVerifies",
-     "Done-when items code can read"
+     "Verify by code stopped:",
+     "task_done",
+     "withdraw",
+     "stale task"
     ],
     "over": [
      "decisions/",
@@ -130,114 +133,8 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/SupportRun.php:verifyItems",
-     "app/lib/SupportRun.php:verifyWhy (greys Verify now; not a predicate on load)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/SupportQueue.php:verifyOnEntry",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "nextVerify",
-     "Verify sent by code",
-     "verify on entry",
-     "Verifying entry"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/SupportRun.php:nextVerify (only when the Done-when changes)",
-     "app/lib/SupportRun.php:releaseVerify (on a release's Live)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/SupportQueue.php:passAfterReply",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "A reply must be delivered first",
-     "passVerify",
-     "afterRead",
-     "hasDeliveredReply"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/SupportQueue.php:apply verify_pass",
-     "app/lib/SupportRun.php:passVerify (private; refused before a reply, never retried)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/SupportQueue.php:lostCall",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "lostCalls",
-     "VERIFY_WAIT_MIN",
-     "verifyOpen",
-     "returned no result"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/SupportRun.php:lostCalls (support tasks' calls only)",
-     "app/lib/SupportRun.php:verifyOpen (private)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/SupportQueue.php:roundNote",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "noteNext",
-     "said once",
-     "evidence = ?"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/SupportRun.php:noteNext (private, keyed by a Done-when change, not a round)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/SupportQueue.php:roundAlarm",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "alertMove",
-     "ControlAlarms::raise",
-     "support:move:"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/SupportRun.php:alertMove (private, keyed by a move)"
+     "app/lib/SupportRun.php:unreadTasks (ends reader tasks no longer Unread)",
+     "app/lib/SupportRun.php:applyActions task_done"
     ]
    }
   }
