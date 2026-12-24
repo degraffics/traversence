@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Planning, round 2: Changes. Round-1 items 1-6 checked against cc359ede: all fixed. (1) the dep loop now treats a verify dep as met; no_session_verify (e) passes. (2) action.yml:76 is cp -a. (3) workflow_setup.py:24 matches tools/[\\w-]+-tests\\b; repo-only excuses only tools/*-tests; mirror counts as on only when omitted or literally true; rules-registry.yml is marked repo-only. (4) support_verify.py:398 needs 3+ words on whole-word boundaries. (5) support-task.yml:27 has timeout-minutes: 14. (6) donewhen.py:432-433 sets SITE_APP/SITE_ROOT to the layover root. Ran: workflow_setup.py exit 0 (19 workflows); test_workflow_setup and test_support_verify_ticket 28 passed. Committed no_session_verify.php 16/16 on the live mirror 5825b27 with support-verify-by-code-2377.diff applied. NEW BLOCKER (the common order: Verify by code Go before the reply is delivered): passVerify's verify_pass is refused for want of a reply (SupportRun.php:953, the guard at SupportQueue.php:1058), and nothing tries again. Once the reply is delivered, derive's Verifying branch breaks on the new phaseWhy line (diff hunk @@1179, 'Verify by code moves it'). verifyOnEntry sends no second Verify that round, so the ticket stays in Verifying for good (0184 section 5's no-dead-ends note, R26). Shown with the uncommitted (f) case in the working tree's no_session_verify.php, run against the committed release: 20 checks, 2 failed (both '(f) ... passes by code' stay Verifying). It applies equally after readers turn Unread items Go (afterRead, then passVerify). Fix: in the Verifying branch, when codeVerifies, pass the round from this round's newest Verify (SupportRun::lastVerify, a call after entry: every item Go, or Unread read Go by its reader, no No-go) once hasDeliveredReply holds. Either make phaseWhy return '' in that state and build derive's items from lastVerify, or re-run passVerify from the reply's delivery. Commit the (f) case with it. Minor (no change asked): roundAlarm passes level 'high' and kind 'process', which ControlAlarms::raise turns into warning and check. That matches the live alertMove (SupportRun.php:1366). Nothing clears 'support:verify:<id>' when a later Verify passes. Integration map: as in move 21089, except rules-registry is now covered (repo-only), pm-run deliver's and every job's hard-link aliasing is gone, and support-task's setup has a 14-min timeout. No other break.",
-    "role": "CTO"
-   },
-   "n": 21104,
-   "at": "2026-12-24T17:13:51Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "done_when": "1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)",
@@ -4717,7 +4706,18 @@
    },
    "n": 21510,
    "at": "2026-12-24T23:13:49Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "files",
+    "body": "Mockup r3 (move 21510) committed at e56e9711f: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. It takes every r2 must-change and the CTO's rulings 21500 and 21502. All six roles review it now. #2398 is merged (a704a2fdb), so package_gate.py is free for the Build. No code written.",
+    "role": "Builder"
+   },
+   "n": 21511,
+   "at": "2026-12-24T23:14:17Z"
   }
  ],
- "last_n": 21510
+ "last_n": 21511
 }
