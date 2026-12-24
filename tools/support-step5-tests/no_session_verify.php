@@ -30,6 +30,7 @@ SupportQueue::reset(); $S::ensure($pdo);
 $sent = []; $down = false;
 $R::$sender = function (string $ev, array $p) use (&$sent, &$down): string { if ($down) return 'GitHub said 500.'; $sent[] = [$ev, $p]; return ''; };
 $R::$runnerState = fn (string $file): ?string => 'active';
+$R::$replySender = fn ($p, $t, $title, $body, $thing) => ['pulse' => 'delivered', 'email' => 'held', 'detail' => 'quiet hours (test)'];   // #2393: the Reply step's runner drafts it at the Go; held here, so these cases deliver it by hand as before (the drafted reply's own cases: reply_step.php)
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 $verifies = function (int $id) use (&$sent) { return count(array_filter($sent, fn ($s) => $s[0] === 'support-verify' && (int) ($s[1]['ticket'] ?? 0) === $id)); };   // by reference: an arrow fn would keep the empty list
 $sessionVerify = fn (int $id) => array_values(array_filter($pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $id AND action = 'verify'")->fetchAll(PDO::FETCH_ASSOC), fn ($k) => strpos((string) $k['task'], 'Read Done-when item ') !== 0));

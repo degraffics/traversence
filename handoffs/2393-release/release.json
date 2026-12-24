@@ -1,0 +1,68 @@
+{
+ "ticket": 2393,
+ "title": "The Reply step never blocks Resolved silently: its runner drafts the reply from the ticket, and a ticket whose Verify is all Go is not verified again while only the reply is missing",
+ "why": "Queue move 21328 (machinery, move 20950): ticket TRV-20261218-00002 sat in Verifying with every Verify 5 of 5 Go (support moves 283-300) while its Reply task stopped No-go each round ('no reply text is written yet'); nothing wrote it, its question escalated the ticket and a fresh Verify ran about every 20 minutes. Jason, 2026-12-24 (move 20669): done is Resolved once Verify confirms every Done-when item, with no requester confirmation.",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/lib/SupportQueue.php",
+  "app/data/support-queue-playbooks.json",
+  "app/ui/faq/180-work-queue/0060-support-verify-now.md"
+ ],
+ "changes": [
+  {
+   "what": "The Reply step's runner (Customer Support Specialists, by code): in Verifying, once the round's Go stands, the reply is drafted from the ticket's request, its Done-when and the Go's evidence and delivered (Notify), emailed to a contact address with no account, or recorded on the thread with nobody to write to; before the Go it waits, never a No-go",
+   "where": "SupportRun::onTask (reply branch), replyStep, draftReply, autoReply, replyText; SupportQueue::recordReply, replyEmail, noRequester, contactEmail, replyWord"
+  },
+  {
+   "what": "The Verify result's own event drafts the reply, so an all-Go Verify plus the reply moves the ticket to Resolved in one step",
+   "where": "SupportRun::passVerify; SupportQueue::passAfterReply"
+  },
+  {
+   "what": "A Go stands for the round (no new Verify) back from an Escalated or Pending turn when every item was Go, the Done-when is unchanged, no changing task, set_field or delivery went Live since, and it was sent within WAIT_HOURS (Tier IV, CTO move 21336); the thread names the call and when",
+   "where": "SupportRun::standingGo, goStillStands, CHANGING_ACTIONS; SupportQueue::verifyOnEntryLocked"
+  },
+  {
+   "what": "An address a reply failed to is never written to again by code: a bounce's Reply task is withdrawn into the escalation it raised (one question); the clock's give-up does the same or, at Tier V, asks one question; the 2-day reminder is not sent; one Reply question at a time; the way on is REPLY_NEXT",
+   "where": "SupportRun::replyStop, replyToEscalation, replyGaveUp, REPLY_NEXT; SupportQueue::tick, remind, finish"
+  },
+  {
+   "what": "The words say what happened: a recorded reply is never called delivered; Respond's greyed title is true for an address with no account and for neither; the requester's copy in a visitor's words",
+   "where": "SupportQueue::taskDone, replyWhy, replyWord; SupportRun::replyText"
+  },
+  {
+   "what": "The Issue playbook's Reply input matches the other categories (Tier IV, move 21337)",
+   "where": "app/data/support-queue-playbooks.json (releases/support-queue-playbooks.json kept byte-identical)"
+  },
+  {
+   "what": "FAQ: the reply written at the Go, recorded, emailed, held or failed, and the standing Go (R16)",
+   "where": "app/ui/faq/180-work-queue/0060"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/reply_step.php",
+  "tools/support-step5-tests/no_session_verify.php",
+  "tools/support-step5-tests/verify_by_code_paths.php",
+  "tools/support-step5-tests/next_step.php",
+  "tools/support-step5-tests/r5t.php",
+  "tools/support-step5-tests/r5f.php",
+  "tools/support-step5-tests/r4b.php",
+  "tools/support-step5-tests/live_rederive.php",
+  "tools/support-step5-tests/lost_calls.php"
+ ],
+ "map": "handoffs/2393-map.json",
+ "evidence": "Live mirror 1bb47ae (Sync 2026-12-24 20:47 UTC) with this release laid over it, MariaDB local: reply_step.php 57/57 (fails on the live code); no_session_verify 29/29 and verify_by_code_paths 17/17 with the reply seam held; next_step 26/26; r5t 59/59 and r5f 38/40 unpaused, the same 2 failures as live; r4b.mjs 48/48; reply_shots.mjs 16/16; every other support-step5, support-step3 and support-tests file gives no new failure against live. Reviews: Planning ADR manager Go 21348, CTO Go 21349, Tier IV 21336 and 21337, PM Planning Go 21351; design gate six roles pass (21360, 21364, 21367-21370) on mockup 21365, PM approval 21371; Build CTO 21374, Release & QA 21375; Tier 4 No-go 21377 fixed: a reply sent outside never carries Verify evidence (the thread record keeps it); content editor 21380 (an overflow line the requester can read, no doubled stop) fixed.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/reply_step.php",
+   "what": "1. The Reply step's runner drafts the reply from the ticket's request, Done-when and Verify evidence, recorded on the thread; a ticket with no requester to notify records that instead (checks (a), (b), (i))"
+  },
+  {
+   "test": "tools/support-step5-tests/reply_step.php",
+   "what": "2. A ticket whose latest Verify is all Go is not re-verified while only the Reply step is open; the Reply finishing moves it to Resolved (checks (a) the scenario, (c), (c2), (d))"
+  },
+  {
+   "test": "tools/support-step5-tests/reply_step.php",
+   "what": "3. Tests; ticket 2 resolves once its full Done-when (Work #2387) reads all Go: read on live after this release and #2387 (live-read:support, /admin/dashboard/support/2)"
+  }
+ ]
+}
