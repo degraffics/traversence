@@ -100,3 +100,21 @@ Follow-ups ticketed (see the ticket's records): the site keeps gate/verdict/sha 
 - This session's proxy refuses artifact downloads (blob.core.windows.net).
 - A one-repo cloud session reads `.claude/settings.json`: its SessionStart hook ran here, and `queue.py record` ran with no prompt.
 - `git log -G` on the queue file finds a ticket's moves after the 6-hour trim, as long as each move is appended (as queue.py does).
+- A commit status or check made by `github-actions[bot]` proves nothing about which workflow made it: every workflow run's token creates as that bot, including a workflow a writer pushes on another branch. State that can be forged is never trusted; the safe design is to re-do the work (r4: a recovered PR is sent again through the whole door).
+- Anything that runs a PR's code in a job can rewrite the tools that run after it in that job. Only a separate job running main's code, with the facts it needs taken from a job that ran no PR code, can trust its own checks (r2 three jobs; r9 land re-runs `send.py --door-only`).
+- A refused head that is re-tried on every event loops for ever unless its refusal is keyed to that head, and only to a head the workflow itself pushed (r5–r7).
+- A fetched tip is not the sha a run pushed: someone can push in between. Pin every merge and every key to the sha the run produced (`rebuild(pushed=)`, r7), and prove the race with a test that pushes inside that window, mutation-checked (r8).
+- Parsing a PHP constant by quotes alone breaks on an apostrophe in a comment. Strip comments, read per key, test on the shipped file, and fail closed when it can't be read (r10).
+- The sync's Live byte-check is a commit on main ("Delivery <stem>: live (release #N, byte-checked)"), not a ticket move. A check that reads only the queue never sees it (Done-when 4).
+- A GitHub concurrency group keeps one pending run; newer pending runs cancel older pending ones. Every run must therefore scan all the work, never only its own event's.
+- Reviewers run as subagents of the builder share its session id, so "never the builder" rests on the role label. The Tier 4 review from a separate session found three must-fixes the in-session reviews missed (move 21224).
+- The rules check fails on every PR today on two quoted moves trimmed out of the queue file. That is a standing fault, ticketed as move 21318.
+
+## End
+
+#2383 is complete. All four Done-when items hold:
+- Done-when 1–3 are in `main` through PR #2874 (8cfebac).
+- Done-when 4 was shown live by #2380 (release #847).
+- `release_send_only` is on (PR #2883, 0bce73c).
+
+Follow-ups: moves 21226, 21227, 21228, 21237 and 21318. This session held no claims (`checkout.py release`: 0).
