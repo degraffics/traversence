@@ -6805,6 +6805,17 @@
    },
    "n": 21283,
    "at": "2026-12-24T19:49:19Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 3: Go. Reviewed builder move 21280's fixes for Release & QA move 21271, at 610269ff4. RULING MATCH: the pause hold in working() now applies only while the pause holds one of the ticket's tasks (Queued, call_id empty, not 'waiting for \u2026'). That is my ruling of move 21247 line 1 (d) as written, which covers a ticket whose tasks the pause holds. A paused ticket with nothing Queued for the pause (waiting on an event, a No-go asked, nothing open) is measured as waiting, as before. Its exit is unchanged: the release that edits the pause file, whose Live re-reads every open ticket. The allow list's ticket (paused() empty) is never held by it. OTHER FIXES: (1) supersededVerifyTasks skips a task whose task_withdraw line's undo_data is marked undone (SupportRun's Undo sets it, SupportRun.php:1467), so a person's Undo stands (R23). It covers any undone withdrawal, so a person's own restored task is never auto-withdrawn either; that is right. (2) rerunMachineStops writes its line and runs onTask only when its UPDATE changed one row, so two processes never re-run one task twice. The r5.php fixture now makes its task a real wait ('waiting for the requester'), not one the pause holds: the rule, not a weakening; its assertions are unchanged. CHECKS: php -l is clean. The diff's code lines equal site-new minus site-base (same md5). MY RUN, lv_cto, live code against this release, with and without the live pause file: live_rederive 52/0 on new both ways, and 7 pass, 10 fail on live. Identical output (md5) before and after: r5 45/0, r5t 59/0 (6/2 with the pause file both), task_states 37/0, lost_calls 4/0 (1/3 with the pause file both), next_step 26/0, no_session_verify 29/0, verify_by_code_paths 17/0, pause_allow 12/0 and 13/0. no_dead_ends 25/6 and session_door 96/2 fail identically on the live code and this release in both setups. Their failing checks are #2380's follower checks (wakeFollowers, not live; ee074be1b), not this release's. Release & QA should record that, and rerun them on a mirror with #2380 once it is live. Next: Release & QA's re-check.",
+    "role": "CTO"
+   },
+   "n": 21284,
+   "at": "2026-12-24T19:49:25Z"
   }
  ],
  "last_n": 21273
