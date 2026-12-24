@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2290,
-   "record": {
-    "kind": "result",
-    "body": "Checkpoint, handoffs/2290-2300-checkpoint.md (merged). #2290: #807 and #810 live; Sent log shows 'Push sent: Pushed to 1 device'; release 3 not built (stale-message rule is the CEO's). #2300: #811 live; #784 has NOT cleared by itself 25+ min later (record on main still paused), cause unknown, #2258 press step not dropped. Claims returned.",
-    "role": ""
-   },
-   "n": 20575,
-   "at": "2026-12-18T21:41:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
    "id": 2300,
    "record": {
     "kind": "result",
@@ -4639,7 +4628,20 @@
    },
    "n": 20974,
    "at": "2026-12-24T16:26:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2379,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "ref": "design/mockups/2379/@45f3d0d (claude/dispatch-ref-2379)",
+    "note": "UI/UX reviewer: changes, one item (#2379, 45f3d0d; screens tz-Phoenix/Berlin at 1280 and 390, closed and open). Scope is the time texts only; every time now carries its zone label and the page doesn't scroll sideways at 390. Change: two formats on one page: the header, Details DATE/DUE and the subject line read 'Dec 24, 5:25 PM GMT+1', while the Resolution tasks and the thread read '12/24/26 2:15 PM GMT+1' (and '12/24/26 3:47 PM GMT+1' inside a line). Use one TvTime.fmt format for every time on the page (R27 'data-tv-time, TvTime.fmt()'). Flag, not a change for this build: Suggest a change to R27 (Jason, 2026-11-10). In a list read top to bottom, mixing zones misleads: the Berlin viewer's thread shows '6:20 AM MST' above '2:15 PM GMT+1' though they are five minutes apart (13:20 and 13:15 UTC). Suggested wording: 'in lists and threads, show the viewer's zone; the stored zone where it happened is on hover (Happened at: 6:20 AM MST)'; single records keep R27 as is. For its tier; this build follows R27 as written. One panel role only."
+   },
+   "n": 20975,
+   "at": "2026-12-24T16:27:07Z"
   }
  ],
- "last_n": 20974
+ "last_n": 20975
 }
