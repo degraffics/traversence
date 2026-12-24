@@ -1,0 +1,398 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "Unified technical administration panels"
+ },
+ "release": "test-founder-2263",
+ "checked_against": "degraffics/traverse-3way-sync main 6fa0dbf (Sync: 2026-12-24 13:13 UTC); live keeps no app/migrations; it writes rows in staff_accounts and users, tables from before the delivery log (no CREATE TABLE in live code or a delivered migration to cite), and adds none; website/admin/api.php (staging set-up's block, admin API) changes only to show the block as the fallback",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/testaccounts"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/sections.php:tv_admin_mod_testaccounts"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TestAccounts.php:makeAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TestAccounts.php:toGitHub"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GitHubSecrets.php:put"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/StaffLogin.php:makeTest"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/StaffLogin.php:inSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/StaffLogin.php:asTest"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Workspaces.php:levelOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/Access.php:can"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ApprovalMatrix.php:can"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QuickBooksPay.php:guardReal"
+  },
+  {
+   "kind": "table",
+   "name": "test_records",
+   "migration": "app/migrations/2027-02-16_test_accounts_and_switches.sql"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "test_records",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-16_test_accounts_and_switches.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/StaffLogin.php:makeTest",
+  "app/lib/StaffLogin.php:resetTest",
+  "app/lib/TestAccounts.php:isTestUser",
+  "app/lib/TestAccounts.php:isTestEmail",
+  "app/admin/Access.php:founderRow",
+  "app/lib/ApprovalMatrix.php:forward",
+  "app/lib/DocsRepo.php:token"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/StaffLogin.php:asTest",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "test founder",
+     "isFounder",
+     "tv_test",
+     "is_test",
+     "Founder is never a test login",
+     "level === 'founder'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TestAccounts.php:STAFF",
+     "app/lib/StaffLogin.php:makeTest",
+     "app/admin/Access.php:isFounder",
+     "tools/page-audit/support_verify.py"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/StaffLogin.php:readRequest",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "REQUEST_METHOD",
+     "readRequest",
+     "isRead"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/admin/api.php:24",
+     "app/bootstrap.php:111"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/StaffLogin.php:founderTestWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "test Founder",
+     "founderTestWhy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/Workspaces.php:isTestLogin",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "check+staff-",
+     "isTestLogin",
+     "isTestEmail"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TestAccounts.php:isTestEmail",
+     "app/lib/TestAccounts.php:makeAll"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/Access.php:isTestFounder",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "isTestFounder",
+     "test_founder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/TestAccounts.php:toGitHub",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "actions/secrets",
+     "public-key",
+     "sodium_crypto_box_seal",
+     "CHECK_ACCOUNTS"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/sections.php:tv_admin_mod_testaccounts",
+     "website/admin/api.php",
+     ".github/workflows/live-read.yml"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/GitHubSecrets.php:put",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "actions/secrets",
+     "GITHUB_DOCS_TOKEN",
+     "GITHUB_SYNC_TOKEN",
+     "api.github.com"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/DocsRepo.php:http",
+     "app/lib/service-defs.php:184"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/GitHubSecrets.php:seal",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sodium_crypto_box_seal",
+     "sodium_"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Vault.php:630",
+     "app/lib/StaffLogin.php:seal"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/QuickBooksPay.php:guardActor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "guardReal",
+     "testHere",
+     "isTestUser"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QuickBooksPay.php:guardReal",
+     "app/lib/QuickBooksPay.php:testHere"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/QuickBooksPay.php:testActor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "guardReal",
+     "testHere"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QuickBooksPay.php:testHere"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/QuickBooksPay.php:liveMode",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "envRaw",
+     "mode()",
+     "forced"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QuickBooksPay.php:env"
+    ]
+   }
+  },
+  {
+   "ref": "tools/page-audit/live-read.mjs",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "staff.executive",
+     "staffIn",
+     "who === 'executive'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/page-audit/live-read.mjs",
+     "tools/page-audit/check-kit.mjs:staffIn"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "executive",
+   "width": 1280,
+   "element": "table.ak-tbl",
+   "expected": "a Test Founder row; Replace sign-ins greyed with its reason",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "executive",
+   "width": 390,
+   "element": "table.ak-tbl",
+   "expected": "a Test Founder row, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "founder",
+   "width": 1280,
+   "element": "table.ak-tbl",
+   "expected": "Test Founder",
+   "stage": "Verify",
+   "tool": "live-read:founder"
+  },
+  {
+   "page": "/admin/config/directupload",
+   "account": "founder",
+   "width": 1280,
+   "element": "#du-pre",
+   "expected": "Before you send, read as the test Founder",
+   "stage": "Verify",
+   "tool": "live-read:founder"
+  },
+  {
+   "page": "/admin/config/directupload",
+   "account": "founder",
+   "width": 390,
+   "element": "#du-pre",
+   "expected": "Before you send, read as the test Founder",
+   "stage": "Verify",
+   "tool": "live-read:founder"
+  },
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "founder",
+   "width": 1280,
+   "element": "Replace sign-ins",
+   "expected": "guards.php: money, rulings, approvals and mail refused for the test Founder",
+   "stage": "Build",
+   "tool": "tools/test-founder-tests/guards.php"
+  },
+  {
+   "page": "/admin/config/testaccounts",
+   "account": "none",
+   "width": 1280,
+   "element": "Replace sign-ins",
+   "expected": "secret.php: CHECK_ACCOUNTS sealed and written, the fallback with why",
+   "stage": "Build",
+   "tool": "tools/test-founder-tests/secret.php"
+  }
+ ]
+}
