@@ -440,8 +440,9 @@ def claims_on_main(h, mirror, zp, cwd=DOCS):
     return ''
 
 
-def cmd_land(a, gh=None, cwd=DOCS):
-    import land as landing
+def cmd_land(a, gh=None, cwd=DOCS, landing=None):
+    if landing is None:
+        import land as landing
     gh = gh or GH()
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
@@ -452,44 +453,42 @@ def cmd_land(a, gh=None, cwd=DOCS):
             record(h['ticket'], 'result', '%s: PR #%d (%s.zip) not sent: %s. Next: the builder fixes the zip and pushes it to the branch.' % (key, h['pr'], h['stem'], why), cwd)
         return 1
     zipname = h['stem'] + '.zip'
-    expect = h['head']
     if not os.path.exists(os.path.join(a.dir, 'sent')):
         record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the send step left no verdict. Next: the next run sends it again.' % (h['pr'], zipname), cwd)
         return 1
     if open(os.path.join(a.dir, 'sent')).read().strip() != 'now':   # CTO r4 must-fix 2: no marker skips the checks below
         record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the send step\'s verdict is unreadable.' % (h['pr'], zipname), cwd)
         return 1
-    if True:
-        why = claims_on_main(h, a.mirror, os.path.join(a.dir, zipname), cwd)
-        if why:
-            record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s. Next: the session manager frees or waits for the claim.' % (h['pr'], zipname, why), cwd)
-            return 1
-        got = hashlib.sha256(open(os.path.join(cwd, INBOX + zipname), 'rb').read()).hexdigest() if os.path.isfile(os.path.join(cwd, INBOX + zipname)) else ''
-        if got != h['zsha']:   # Release & QA r2 should-fix (a): the zip the gates passed, never one a test swapped in
-            record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the inbox zip from the send step (sha256 %s) is not the gated zip (%s).' % (
-                h['pr'], zipname, got[:12] or 'none', h['zsha'][:12]), cwd)
-            return 1
-        moves = moves_history(h['ticket'], cwd)   # CTO r2 S2: a No-go recorded while send.py ran stops it here
-        ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(h.get('risky')), bool((h['ho'].get('drops') or '').strip()))
-        if not ok:
-            record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: a gate changed while it was sent: %s.' % (h['pr'], zipname, '; '.join(missing)[:600]), cwd)
-            return 1
-        expect = put_outputs(h, cwd)   # send.py's outputs on the PR's branch, pushed onto the verified head with a lease
-        if expect:
-            record(h['ticket'], 'result', (PUSHED % expect) + ' for PR #%d %s (sha256 %s): send.py passed; merging.' % (h['pr'], zipname, h['zsha']), cwd)
-        if not expect:
-            record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: its head moved after it was verified, or the push was refused. '
-                   'The next run checks it again.' % (h['pr'], zipname), cwd)
-            return 1
-    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'])
+    why = claims_on_main(h, a.mirror, os.path.join(a.dir, zipname), cwd)
+    if why:
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s. Next: the session manager frees or waits for the claim.' % (h['pr'], zipname, why), cwd)
+        return 1
+    got = hashlib.sha256(open(os.path.join(cwd, INBOX + zipname), 'rb').read()).hexdigest() if os.path.isfile(os.path.join(cwd, INBOX + zipname)) else ''
+    if got != h['zsha']:   # Release & QA r2 should-fix (a): the zip the gates passed, never one a test swapped in
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the inbox zip from the send step (sha256 %s) is not the gated zip (%s).' % (
+            h['pr'], zipname, got[:12] or 'none', h['zsha'][:12]), cwd)
+        return 1
+    moves = moves_history(h['ticket'], cwd)   # CTO r2 S2: a No-go recorded while send.py ran stops it here
+    ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(h.get('risky')), bool((h['ho'].get('drops') or '').strip()))
+    if not ok:
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: a gate changed while it was sent: %s.' % (h['pr'], zipname, '; '.join(missing)[:600]), cwd)
+        return 1
+    expect = put_outputs(h, cwd)   # send.py's outputs on the PR's branch, pushed onto the verified head with a lease
+    if not expect:
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: its head moved after it was verified, or the push was refused. '
+               'The next run checks it again.' % (h['pr'], zipname), cwd)
+        return 1
+    record(h['ticket'], 'result', (PUSHED % expect) + ' for PR #%d %s (sha256 %s): send.py passed; merging.' % (h['pr'], zipname, h['zsha']), cwd)
+    mine = [expect]   # the heads this run pushed (its outputs, and any rebuild land() pushes): only these are ever keyed
+    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'], on_push=mine.append)
     if landed:
         gh.dispatch('queue-ping.yml')   # land() dispatched release-ping.yml; a push with the workflow's token starts no workflow
     run = os.environ.get('RUN_URL', '')
-    # not merged: keyed on the head it left (Release & QA r4 must-fix 2), so cmd_next skips that head until someone pushes again
-    tip = '' if landed else (landing.pushed_tip(h['branch'], cwd, 'origin') or expect)
-    record(h['ticket'], 'release' if landed else 'result', '%s: PR #%d %s.zip (sha256 %s): %s%s.' % (
-        'Sent and merged by code (release-send)' if landed else refusal_key(tip, line) + ': sent, not merged', h['pr'], h['stem'], h['zsha'],
-        line, (', run ' + run) if run else ''), cwd)
+    # not merged: keyed on the last head this run pushed (CTO r5 must-fix 1; never a head someone else pushed meanwhile), so cmd_next
+    # skips it until a new push, or until the 6-hour trim of the queue file lets it be tried once more
+    record(h['ticket'], 'release' if landed else 'result', '%s: PR #%d %s.zip (sha256 %s): %s%s%s' % (
+        'Sent and merged by code (release-send)' if landed else refusal_key(mine[-1], line) + ': sent, not merged', h['pr'], h['stem'], h['zsha'],
+        line, (', run ' + run) if run else '', '.' if landed else '. Next: a new push to the branch is tried at once; this head is tried again after 6 hours.'), cwd)
     print(line)
     return 0 if landed else 1
 

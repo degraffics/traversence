@@ -226,14 +226,6 @@ class PutOutputs(unittest.TestCase):
         sh('git', 'fetch', '-q', 'origin', cwd=self.c)
         again = rs.put_outputs(dict(self.h, head=sha), self.c)   # identical outputs, pair already gone: still one new commit, leased
         self.assertTrue(again); self.assertNotEqual(again, sha)
-        key = rs.refusal_key(again, 'PR #7 was not merged')
-        recorded = [key + ': sent, not merged']
-        rs_recorded = rs.recorded
-        try:
-            rs.recorded = lambda k, cwd=None: any(k in r for r in recorded)
-            self.assertTrue(rs.recorded('release-send %s ' % again[:12]))   # the prefix cmd_next skips on
-        finally:
-            rs.recorded = rs_recorded
 
     def test_only_this_prs_commits_are_read_never_mains_history(self):
         other = dict(HO, ticket=1111, drops='x')
@@ -248,6 +240,79 @@ class PutOutputs(unittest.TestCase):
     def test_a_forged_sent_commit_gains_nothing_but_a_fresh_send(self):
         src = open(os.path.join(DOCS, 'tools', 'page-audit', 'release_send.py')).read()
         self.assertNotIn("'earlier'", src)   # no path skips send.py: a recovered PR is sent again
+
+
+class CmdLand(unittest.TestCase):
+    """cmd_land with its seams stood in: what it records, which head it keys, and that no marker skips its checks."""
+
+    def setUp(self):
+        self.cwd = tempfile.mkdtemp(); self.dir = tempfile.mkdtemp()
+        self.zb = zbytes(); self.zsha = hashlib.sha256(self.zb).hexdigest()
+        os.makedirs(os.path.join(self.cwd, 'releases', 'inbox'))
+        open(os.path.join(self.cwd, 'releases', 'inbox', 'x.zip'), 'wb').write(self.zb)
+        json.dump({'pr': 7, 'head': 'a' * 40, 'branch': 'claude/x-2379', 'stem': 'x', 'ticket': 2379, 'zsha': self.zsha, 'ho': HO, 'risky': ''},
+                  open(os.path.join(self.dir, 'handover.json'), 'w'))
+        open(os.path.join(self.dir, 'sent'), 'w').write('now')
+        self.recs, self.calls = [], []
+        self.saved = {k: getattr(rs, k) for k in ('record', 'claims_on_main', 'put_outputs', 'moves_history', 'gates', 'recorded')}
+        rs.record = lambda t, k, note, cwd=None: self.recs.append(note)
+        rs.claims_on_main = lambda *a, **k: self.calls.append('claims') or ''
+        rs.put_outputs = lambda h, cwd=None: 'b' * 40
+        rs.moves_history = lambda t, cwd=None: []
+        rs.gates = lambda *a, **k: (True, [])
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(rs, k, v)
+
+    def landing(self, result, rebuilt=''):
+        test = self
+        class L:
+            class GH:
+                def __init__(self, repo):
+                    pass
+            @staticmethod
+            def land(z, gh, cwd=None, expect='', pr_number=0, on_push=None):
+                test.calls.append(('land', expect, pr_number))
+                if rebuilt:
+                    on_push(rebuilt)
+                return result
+        return L
+
+    def run_land(self, landing):
+        return rs.cmd_land(type('A', (), {'dir': self.dir, 'mirror': 'm'})(), FakeGH([], []), self.cwd, landing)
+
+    def test_an_unmerged_pr_is_keyed_on_the_head_this_run_pushed_and_cmd_next_skips_it(self):
+        self.assertEqual(self.run_land(self.landing((False, "PR #7's head moved after it was verified"))), 1)
+        last = self.recs[-1]
+        self.assertTrue(last.startswith('release-send %s ' % ('b' * 12)), last)
+        rs.recorded = lambda key, cwd=None: any(key in r for r in self.recs)
+        out = tempfile.mkdtemp()
+        pr_b = pr(); pr_b['head']['sha'] = 'b' * 40
+        rs.cmd_next(type('A', (), {'out': out})(), FakeGH([pr_b], files('releases/inbox/x.zip')), self.cwd)
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env')))   # skipped: no send, no record
+        self.assertEqual(len(self.recs), 2)
+
+    def test_a_head_someone_else_pushed_is_never_keyed(self):
+        self.run_land(self.landing((False, 'not merged')))
+        self.assertNotIn('release-send %s ' % ('c' * 12), self.recs[-1])
+        self.recs.clear(); self.run_land(self.landing((False, 'not merged'), rebuilt='d' * 40))
+        self.assertTrue(self.recs[-1].startswith('release-send %s ' % ('d' * 12)))   # land's own rebuild is this run's head
+
+    def test_a_marker_other_than_now_records_unreadable_and_never_claims_or_lands(self):
+        open(os.path.join(self.dir, 'sent'), 'w').write('x')
+        self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
+        self.assertIn('unreadable', self.recs[-1]); self.assertEqual(self.calls, [])
+
+    def test_a_swapped_inbox_zip_is_refused_before_anything_is_pushed(self):
+        open(os.path.join(self.cwd, 'releases', 'inbox', 'x.zip'), 'wb').write(b'other')
+        self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
+        self.assertIn('is not the gated zip', self.recs[-1]); self.assertNotIn(('land', 'b' * 40, 7), self.calls)
+
+    def test_a_landed_pr_is_recorded_as_sent_and_merged_by_code(self):
+        self.assertEqual(self.run_land(self.landing((True, 'x.zip is in main (abc, PR #7)'))), 0)
+        self.assertTrue(self.recs[-1].startswith('Sent and merged by code (release-send): PR #7 x.zip'))
+        self.assertIn(('land', 'b' * 40, 7), self.calls)
 
 
 class Workflow(unittest.TestCase):
