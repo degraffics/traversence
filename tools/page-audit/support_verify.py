@@ -491,8 +491,10 @@ def judge_item(item, plan, read_pages, test_results, url=''):
     return ('No-go' if bad else 'Unread' if unread or not good else 'Go'), ev[:1400]
 
 
-def add_verify_move(d, ticket, call, run, items, session):
-    """Pure: the move {n, event: verify_ticket, ticket, call, run, items, evidence, session}; edits d, returns n."""
+def add_verify_move(d, ticket, call, run, items, session, by=''):
+    """Pure: the move {n, event: verify_ticket, ticket, call, run, items, evidence, session[, by]}; edits d, returns n.
+    by: who dispatched it (support-verify's payload): a hand-run verify (a session's dispatch, not the page's Verify now) is recorded by the
+    site on its run and its sender (SupportRun::handVerify; Jason, 2026-12-24, #2263 move 20666: move 239 was refused)."""
     if not str(call).startswith('sv-') or not items or not str(session).strip():
         raise SystemExit('refused: a verify move names its call (sv-…), its items and its session')
     for i in items:
@@ -501,15 +503,17 @@ def add_verify_move(d, ticket, call, run, items, session):
     n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
     d['moves'].append({'n': n, 'event': 'verify_ticket', 'ticket': int(ticket), 'task': 0, 'call': str(call), 'run': str(run),
                        'items': items, 'evidence': '; '.join('item %d %s' % (i['n'], i['verdict']) for i in items), 'session': str(session).strip()})
+    if str(by or '').strip():
+        d['moves'][-1]['by'] = str(by).strip()[:80]
     return n
 
 
-def send_verify_move(ticket, call, run, items, session, local=False):
+def send_verify_move(ticket, call, run, items, session, local=False, by=''):
     """The move on main's releases/support-moves.json (n taken on main's copy), or the local file."""
     import support_move
     if local:
         d = json.load(open(support_move.FILE)) if os.path.exists(support_move.FILE) else {'moves': []}
-        n = add_verify_move(d, ticket, call, run, items, session)
+        n = add_verify_move(d, ticket, call, run, items, session, by)
         with open(support_move.FILE, 'w') as f:
             json.dump(d, f, indent=1); f.write('\n')
         return n
@@ -517,7 +521,7 @@ def send_verify_move(ticket, call, run, items, session, local=False):
     old, checkout.REL = checkout.REL, support_move.REL
     old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) and isinstance(d.get('moves'), list) else {'moves': []})
     try:
-        return checkout.commit_to_main(lambda d: add_verify_move(d, ticket, call, run, items, session), 'Support move: Verify by code %s (ticket %s)' % (call[:40], ticket))
+        return checkout.commit_to_main(lambda d: add_verify_move(d, ticket, call, run, items, session, by), 'Support move: Verify by code %s (ticket %s)' % (call[:40], ticket))
     finally:
         checkout.REL, checkout.norm = old, old_norm
 
@@ -551,7 +555,7 @@ def ticket_run(ticket, no, call, raw, mirror='', gh=None, record=False, out='liv
         outv.append({'n': i['n'], 'item': i['text'], 'verdict': v, 'evidence': ev})
     if record and outv:
         who = 'support-live-read (workflow run %s)' % (os.environ.get('GITHUB_RUN_ID') or 'by hand')
-        n = send_verify_move(ticket, call, run, outv, who, local=local)
+        n = send_verify_move(ticket, call, run, outv, who, local=local, by=os.environ.get('VERIFY_BY', ''))
         if info is not None:
             info['move'] = n
     return outv

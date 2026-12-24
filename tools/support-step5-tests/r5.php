@@ -117,7 +117,7 @@ $ok('the clock does not escalate it again before another period (status_at moved
 $back($crit, 31); $S::tick($pdo);
 // Jason, 2026-12-23 (no dead ends) and his ruling on #2328 (time raises priority, never tier): an Escalated ticket gets the CEO's task to answer it
 $ans = $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $crit AND task LIKE 'Answer the escalation%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
-$ok('an Escalated ticket is given the CEO\'s task to answer its question (the watchdog, on the clock)', is_array($ans) && $ans['agent'] === 'CEO' && in_array($ans['status'], ['Queued', 'Running', 'No-go'], true), $ans);
+$ok('an Escalated ticket is given the task to answer its question, by the role at its tier (Tier I: the Project Manager; Jason, 2026-12-24, #2263 move 20666) (the watchdog, on the clock)', is_array($ans) && $ans['agent'] === 'Project Manager' && in_array($ans['status'], ['Queued', 'Running', 'No-go'], true), $ans);
 $back($crit, 31); $S::tick($pdo); $back($crit, 31); $S::tick($pdo);
 $ok('it stays Escalated while its answer is under way (how time moves tier or priority is #2328\'s, Jason\'s ruling of 2026-12-19)', $status($crit) === 'Escalated', $status($crit));
 $ok('it is asked once, not on every tick', (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $crit AND task LIKE 'Answer the escalation%'")->fetchColumn() === 1);

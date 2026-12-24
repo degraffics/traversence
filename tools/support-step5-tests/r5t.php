@@ -102,7 +102,8 @@ $ok('a move with no evidence is refused', strpos($out[0] ?? '', 'refused') !== f
 // 6. Escalated lasts while its named question is open
 $es = $mk('Escalate me', 'Question'); $S::addTask($pdo, $es, 'Confirm category and area', 'diagnose', 'Project Manager', 'test');
 $S::escalate($pdo, $es, 'Needs the executive to say which plan applies', 'Maria');
-$ok('escalating names the question and who is asked, on the status line', $st($es) === 'Escalated' && (function () use ($thread, $es) { foreach (array_reverse($thread($es)) as $l) if ($l['to_status'] === 'Escalated') return strpos((string) $l['evidence'], '"question":"open"') !== false && strpos((string) $l['evidence'], 'tier II executive') !== false; return false; })());
+$ok('escalating names the question and who is asked, on the status line', $st($es) === 'Escalated' && (function () use ($thread, $es) { foreach (array_reverse($thread($es)) as $l) if ($l['to_status'] === 'Escalated') return strpos((string) $l['evidence'], '"question":"open"') !== false && strpos((string) $l['evidence'], '"to":"the Project Manager"') !== false; return false; })());   // Tier II waits on the Project Manager (Jason, 2026-12-24, #2263 move 20666)
+$ok('Waiting on: the role at its tier and the question, beside its status (never Jason below Tier V)', $S::waitingOn($pdo, $row($es)) === 'Waiting on: The Project Manager, Needs the executive to say which plan applies' && $S::roleAt(3) === 'the CEO' && strpos($S::roleAt(4), 'Tier IV executive') !== false && strpos($S::roleAt(5), 'Jason (the Founder)') === 0 && strpos($S::roleAt(4) . $S::roleAt(3) . $S::roleAt(2) . $S::roleAt(1), 'Jason') === false && $S::waitingOn($pdo, ['status' => 'Resolving', 'id' => $es, 'tier' => 2]) === '', $S::waitingOn($pdo, $row($es)));
 $ok('the question is open', $S::questionOpen($pdo, $row($es)));
 $done($es, 'Find the answer%');
 $ok('a task finishing does not take it out of Escalated', $st($es) === 'Escalated', $st($es));

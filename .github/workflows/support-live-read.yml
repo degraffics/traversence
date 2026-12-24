@@ -74,6 +74,7 @@ jobs:
       TICKET_NO: ${{ github.event.client_payload.no }}
       CALL: ${{ github.event.client_payload.call }}
       ITEMS: ${{ github.event.client_payload.items }}   # through the environment, never pasted into the script
+      VERIFY_BY: ${{ github.event.client_payload.by }}   # who dispatched it: the site's Verify now names its person, a session's hand-run dispatch the session (kept on the move)
       MYSQL_TEST_DSN: 'mysql:host=127.0.0.1;dbname=lv_main'
       MYSQL_TEST_USER: tv
       DB_HOST: 127.0.0.1

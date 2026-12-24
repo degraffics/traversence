@@ -105,7 +105,8 @@ for (const w of [1280, 390]) {
   ok(`${w} Withdraw: an empty reason keeps the box open with the site's notice`, await box.isVisible());
   await box.locator('.tv-ask-in').fill('the first task covers it');
   await Promise.all([reload(p), box.locator('button.yes').click()]);
-  ok(`${w} Withdraw: the task's chip reads Withdrawn`, (await p.locator('#st-tasks tr.trow').nth(1).locator('.chip').innerText()) === 'Withdrawn');
+  // #2263 move 20666: a withdrawn task is a finished leftover: it folds away under "Finished hand-offs" (closed), its chip there reads Withdrawn
+  ok(`${w} Withdraw: the task moves into the closed "Finished hand-offs" fold, its chip reading Withdrawn`, !(await p.locator('#st-tleft').evaluate((d) => d.open)) && (await p.locator('#st-tleft tr.trow .chip').first().textContent()) === 'Withdrawn');
   await undoNewest(p, w, 'Withdraw', 'it is needed after all');
   ok(`${w} Withdraw: after Undo the task is Queued again`, (await p.locator('#st-tasks tr.trow').nth(1).locator('.chip').innerText()) === 'Queued');
 
