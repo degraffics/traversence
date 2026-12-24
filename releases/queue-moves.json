@@ -5,17 +5,6 @@
    "id": 2035,
    "record": {
     "kind": "decision",
-    "body": "PM run 50304813918 routes (#2035), mode triage: triage: route: batch, because triage is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h)",
-    "role": ""
-   },
-   "n": 20279,
-   "at": "2026-12-18T13:27:30Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50304813918)",
-   "id": 2035,
-   "record": {
-    "kind": "decision",
     "body": "PM triage run 50304813918: 2 tickets (1 stale, taken again); route: session, because the Batch lane was asked, but the Batch API refused this repository's BATCH_API_KEY (HTTP 401; a key not scoped to a workspace needs the BATCH_WORKSPACE_ID secret): a session call per batch instead.",
     "role": ""
    },
@@ -4466,7 +4455,18 @@
    },
    "n": 20678,
    "at": "2026-12-24T13:23:51Z"
+  },
+  {
+   "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "Test Founder release (test-founder-2263.zip) built and tested, NOT sent: this session's permission check refused send.py (it gives a test login Founder-level reads and has the site write the CHECK_ACCOUNTS secret), so a person must allow that step. Tests: guards.php 38/38, secret.php 18/18, live_read_founder.mjs 8/8, test_support_verify_ticket.py 18/18, map_check Go. Docs side, map and zip committed locally on claude/test-founder-2263 (031bbe4), not pushed, not in main. Claims held for test-founder-2263.zip. CHECK_ACCOUNTS write not tried live: GITHUB_DOCS_TOKEN needs 'Secrets: Read and write' on degraffics/traversence (https://github.com/settings/personal-access-tokens). Session manager told (BLOCKED).",
+    "role": "builder"
+   },
+   "n": 20679,
+   "at": "2026-12-24T13:23:58Z"
   }
  ],
- "last_n": 20678
+ "last_n": 20679
 }
