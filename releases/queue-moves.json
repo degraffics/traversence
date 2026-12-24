@@ -6048,6 +6048,17 @@
    },
    "n": 21194,
    "at": "2026-12-24T18:42:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r3 (CTO): No-go on 986a7fa (PR #2874). Tests pass: release_send_test 16, gates_test 15, test_session_hooks+test_land 53. Fixed: A (sent state needs status release-send/sent, state success, creator github-actions[bot]; recovered PR limited to OUTPUTS+EXTRA_OK; forged-author test), C (land refuses an inbox zip whose sha256 isn't zsha, release_send.py:480-484), S1 (rebuild lease=expect, land.py:113), S2 (gates re-read in land, :485-489; origin/main is the land job's fresh checkout), S3 (handoff corrected, line 51). Workflow permissions right: pick statuses:read, land statuses:write; GET commits/{sha}/statuses is a list of {context,state,creator.login}, newest first, so per_page=100 is fine. MUST-FIX D (B not fixed for rebuilt heads; worse): land.rebuild() makes a NEW commit on main's tip (land.py:128, message 'Rebuilt on main for <zip>', no Handover line); the release-send commit is not its ancestor. sent_handover's git log -n 5 from that head (release_send.py:354-357) walks main's history, which with merge_method 'merge' holds earlier releases' release-send commits and their Handover lines. Probe in a scratch repo: main = base, other, merge of a release-send commit, rebuild commit -> SENT_LINE finds the OTHER release's json. Result: a different ticket is refused (handover_problems ticket mismatch) and the head is skipped for good = stranded; the same ticket takes the other release's handover facts (drops, allow_pending, session), and a drops-only Tier 4 requirement can be dropped. Fix: put the Handover line in the rebuild commit's message (rebuild(..., trailer=)), or search only origin/main..head and require the match's commit to be the head or the head's first parent; add a test that marks a rebuilt head and recovers it with main holding another Handover line. SHOULD-FIX: S5 GH.mark (release_send.py:239-240) ignores api()'s ok; a failed POST after put_outputs pushed (:491-492) leaves the head unmarked and stranded with a 'pushed \u2026 merging' record. Check ok and record 'pushed but not marked' for the session manager. S6 any workflow's GITHUB_TOKEN creates statuses as github-actions[bot]: a repo writer can push, on any other branch, a workflow with permissions statuses:write that POSTs release-send/sent to a forged commit's sha, so A is narrowed to deliberate abuse by writers, not closed. Bind it: write the run id in the status target_url and check GET actions/runs/{id} has path .github/workflows/release-send.yml and head_branch main, or state it in the Tier 4 limits beside the forgeable send verdict. S7 no tests for C's sha refusal, S2's re-read in cmd_land, or on_push marking after a rebuild; S4 (cmd_send, claims_on_main, successful cmd_land) still open, stated.",
+    "role": "cto"
+   },
+   "n": 21195,
+   "at": "2026-12-24T18:42:10Z"
   }
  ],
  "last_n": 21193
