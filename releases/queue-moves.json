@@ -6001,6 +6001,17 @@
    },
    "n": 21187,
    "at": "2026-12-24T18:33:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r2 pushed: commit c570b5aa729fe09000317e0ec9e7f46cbf3e526b on PR https://github.com/degraffics/traversence/pull/2874, fixing the Build reviews' No-go items (Release & QA 21181, CTO 21182): builder checked against the ticket's start record; adr not required (plan r3); gate roles checked; workflow split into pick (write, main code), send (read only, PR tests) and land (write, trusts only pick's handover); sent-but-unmerged PRs recovered; refused heads skipped; land() takes the PR number and refuses before a rebuild if the head moved; hook also refuses land.py and other send.py forms. Tests: release_send_test 18/0, gates_test 15/0, test_db_config_test 7/0, test_session_hooks + test_land 53/0. Limits handed to the Tier 4 session in handoffs/2383-build.md (QueueDispatch read of the new keys not done; territories beyond code-detectable ones self-declared; send-job verdict forgeable by PR test code; gh pr merge from another checkout). Build reviews r2 running.",
+    "role": "builder"
+   },
+   "n": 21188,
+   "at": "2026-12-24T18:34:14Z"
   }
  ],
  "last_n": 21187
