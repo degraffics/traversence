@@ -19,7 +19,7 @@
                  $dt = self::stepTask($tasks, $ds['part']);
                  if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
                  elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
-@@ -1179,13 +1182,103 @@
+@@ -1179,13 +1182,123 @@
              if (!$ready) continue;
              self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
          }
@@ -46,14 +46,20 @@
 +            if (!$t || (string) $t['status'] !== 'Verifying' || !self::codeVerifies($pdo, $t)) return '';
 +            [$in] = self::entry($pdo, $t);
 +            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%')"); $q->execute([$id]);
-+            $out = (int) $q->fetchColumn() > $in;
-+            if ($out) self::roundAlarm($pdo, $t, '');   // a Verify started since: its stop alarm, if any, clears
++            $sentAt = (int) $q->fetchColumn(); $out = $sentAt > $in;
++            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND evidence LIKE '{\"verify_round\":%,\"next\":\"question\"}'"); $q->execute([$id]);
++            $asked = (int) $q->fetchColumn();
++            if ($asked > 0 && $sentAt > $asked) self::roundAlarm($pdo, $t, '');   // a Verify started after the stop's question: its alarm clears
 +            if (SupportRun::verifyWhy($pdo, $t) !== '') return '';   // one under way: its results come to the thread
-+            if ($out) return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify is already out: its Go may have come before the reply   // this round's Verify is already out: its Go may have come before the reply
-+            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND body LIKE 'Verify could not start (call sv-%'"); $q->execute([$id, $in]);
++            if ($out) {
++                $lost = self::lostCall($pdo, $id, $in);   // CTO, Build round 1: a call whose workflow died before any result (past SupportRun::VERIFY_WAIT_MIN)
++                if ($lost === '') return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify came back: its Go may have come before the reply
++                self::roundNote($pdo, $id, $in, 'lost ' . $lost, 'Verify returned no result (call ' . $lost . '): its run ended or was lost before it wrote one; it is sent once more, then the Project Manager is asked.', $tz);
++            }
++            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND (body LIKE 'Verify could not start (call sv-%' OR body LIKE 'Verify returned no result (call sv-%')"); $q->execute([$id, $in]);
 +            if ((int) $q->fetchColumn() > SupportRun::RETRIES) {   // the stop rule: once more, then ONE question to the Project Manager and an alert, said once a round
-+                $qu = 'Verify by code could not start ' . (SupportRun::RETRIES + 1) . ' times this round (see the lines above): press Verify now once its cause is fixed, or change the Done-when?';
-+                if (self::roundNote($pdo, $id, $in, 'question', 'Question to the Project Manager: ' . $qu, $tz)) self::roundAlarm($pdo, $t, 'Verify by code could not start ' . (SupportRun::RETRIES + 1) . ' times');
++                $qu = 'Verify by code could not start, or returned no result, ' . (SupportRun::RETRIES + 1) . ' times this round (see the lines above): press Verify now once its cause is fixed, or change the Done-when?';
++                if (self::roundNote($pdo, $id, $in, 'question', 'Question to the Project Manager: ' . $qu, $tz)) self::roundAlarm($pdo, $t, 'Verify by code could not start, or returned no result, ' . (SupportRun::RETRIES + 1) . ' times');
 +                return 'stopped: one question to the Project Manager';
 +            }
 +            if (($off = SupportRun::runnerOff(SupportRun::VERIFY_RUNNER)) !== '') {
@@ -62,6 +68,15 @@
 +            }
 +            return SupportRun::verifyNow($pdo, $id, 'the system', 'the ticket is in Verifying: Verify by code reads its Done-when (#2377)', $tz);
 +        } catch (Throwable $x) { return 'Verify not sent: ' . mb_substr($x->getMessage(), 0, 200); }
++    }
++
++    /** #2377: the newest Verify sent since $in when it wrote no result at all (no item or summary line) and is no longer under way; '' otherwise. */
++    private static function lostCall(PDO $pdo, int $id, int $in): string
++    {
++        $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND id > ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%') ORDER BY id DESC LIMIT 1"); $q->execute([$id, $in]);
++        if (!preg_match('/^Verify sent by (?:code|hand) \((call (sv-[\w-]+))\)/', (string) $q->fetchColumn(), $m)) return '';
++        $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND (body LIKE ? OR body LIKE ?)'); $q->execute([$id, '%Verify by code (call ' . $m[2] . ')%', 'Verify item % (call ' . $m[2] . '): %']);
++        return (int) $q->fetchColumn() > 0 ? '' : $m[2];
 +    }
 +
 +    /**
@@ -80,7 +95,12 @@
 +        if (in_array('Unread', $vs, true)) {
 +            $q = $pdo->prepare("SELECT id FROM support_tasks WHERE ticket_id = ? AND task LIKE ? AND status = 'Done' ORDER BY id DESC LIMIT 1"); $q->execute([$id, 'Read Done-when item % (Verify Unread, call ' . $r['call'] . ')%']);
 +            $k = (int) $q->fetchColumn();
-+            return $k > 0 ? SupportRun::afterRead($pdo, $k) : '';   // it waits for its readers, as before
++            if ($k <= 0) return '';   // it waits for its readers, as before
++            $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $q->execute([$id, (string) json_encode(['verify_round' => $in, 'next' => 'read pass ' . $r['call']])]);
++            if ((int) $q->fetchColumn() > 0) return '';   // its pass was already tried after the reply and refused: said once (CTO, Build round 1)
++            $w = SupportRun::afterRead($pdo, $k);
++            if ((string) self::ticket($pdo, $id)['status'] === 'Verifying') self::roundNote($pdo, $id, $in, 'read pass ' . $r['call'], 'Verify by code (call ' . $r['call'] . ') and its readers: every item Go and the reply delivered, but the round could not pass (' . mb_substr($w, 0, 300) . '). Next: the Project Manager reads it.', $tz);
++            return $w;
 +        }
 +        $items = []; foreach ($r['items'] as $i) $items[] = ['item' => $i['item'], 'go' => true, 'evidence' => $i['ev']];
 +        $by = 'Verify by code (call ' . $r['call'] . ')';

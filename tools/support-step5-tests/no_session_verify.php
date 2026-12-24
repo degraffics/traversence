@@ -9,7 +9,8 @@
 //  (e) the Reply step that waits on the skipped verify step still loads in Verifying, and the ticket reaches Resolved only by Verify by code's
 //      Go with a delivered reply (verify_pass refuses without one: never a dead end);
 //  (f) the code's Go (or its readers' Go) comes back before the reply: once the reply is delivered, the round passes by code, with no button
-//      and no second Verify (ADR manager, Planning round 2).
+//      and no second Verify (ADR manager, Planning round 2);
+//  (g) a Verify whose run never reports (past its wait) is said, sent once more, then ONE question and the alarm (CTO, Build round 1).
 //   MYSQL_TEST_DSN=… php tools/support-step5-tests/no_session_verify.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -90,6 +91,17 @@ try {
     $ok('(f) an Unread item read Go before the reply: the ticket still waits in Verifying', $rd && (string) $S::ticket($pdo, $g)['status'] === 'Verifying', [$rd, $S::ticket($pdo, $g)['status']]);
     $deliver($g);
     $ok('(f) and the reply\'s delivery passes it by code too, with no second Verify', (string) $S::ticket($pdo, $g)['status'] === 'Resolved' && $verifies($g) === 1, [$S::ticket($pdo, $g)['status'], $verifies($g), array_slice($S::thread($pdo, $g), -4)]);
+
+    // ---- (g) a call that never reports: said, sent once more, then the question -----------------------------------------------------
+    $age = function (int $id) use ($pdo) { $pdo->exec("UPDATE support_thread SET at = DATE_SUB(at, INTERVAL 3 HOUR) WHERE ticket_id = $id AND body LIKE 'Verify sent by %'"); };
+    $gq = $mk('Lost call', $DW); $sent = [];
+    $toVerifying($gq); $S::deriveAll($pdo, 'the clock');
+    $ok('(g) while a Verify is under way (inside its wait), nothing more is sent', $verifies($gq) === 1 && $lines($gq, 'Verify returned no result%') === 0);
+    $age($gq); $S::deriveAll($pdo, 'the clock');
+    $ok('(g) past its wait with no result: it is said on the thread and sent once more', $lines($gq, 'Verify returned no result (call sv-%') === 1 && $verifies($gq) === 2, [$verifies($gq), array_slice($S::thread($pdo, $gq), -3)]);
+    $age($gq); $S::deriveAll($pdo, 'the clock'); $S::deriveAll($pdo, 'the clock');
+    $ok('(g) the second lost call stops it: no third Verify, one question to the Project Manager and the alarm', $verifies($gq) === 2 && $lines($gq, 'Question to the Project Manager: Verify by code could not start, or returned no result%') === 1
+        && ControlAlarms::openOf($pdo, 'support:verify:' . $gq) !== null, [$verifies($gq), array_slice($S::thread($pdo, $gq), -3)]);
 
     // ---- (b) nothing for code to read: the playbook's verify task stays ---------------------------------------------------------------
     $b = $mk('Nothing to read', null); $sent = [];
