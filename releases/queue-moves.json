@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2276,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, ~19:35 UTC: 'This is another instance of not following established rules or procedures that would eliminate the creation of made up solutions.' Case: #2283 added .github/workflows/founder-ping.yml when queue-ping.yml already pings the site on pushed files (R3: never invent what's already set). Root cause: my builder briefs didn't require the R3 reuse search, and map_check accepts a 'new' item without proof that nothing existing does it. Decision (Tier IV; R3, 0184 \u00a73 note: Planning maps existing vs new tools): (1) rule NEW-NEEDS-SEARCH in releases/rules.json, enforced in map_check.py: every 'new' item in a map carries the search it rests on (the git grep terms run over decisions/, tools/, .github/ and the live mirror, and what they returned); an item whose kind already exists (a ping workflow, a dispatcher, a sender, an intake path, a scheduler job) is refused with the existing one named and 'Next: reuse <it>, rework in Planning, owner the builder'; (2) every builder brief from the senior CEO states the R3 search as Planning's first step; (3) #2283's founder-ping.yml is folded into queue-ping.yml in its next release. Owner: the senior CEO; the build is in this ticket's scope, ahead of FAILURE-IS-A-TICKET.",
-    "role": "ceo"
-   },
-   "n": 20492,
-   "at": "2026-12-18T19:34:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "id": 2263,
    "record": {
     "kind": "decision",
@@ -4632,7 +4621,19 @@
    },
    "n": 20891,
    "at": "2026-12-24T15:24:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "r21: pass; every window state drawn, no sideways scroll at 390. Build: the leave-the-page line made true ('If something needs your choice, it's here for 2 minutes; after that nothing is charged and we email you'); More time's final words wait on Jason (move 20883); Brew House reuses the member's #timeout and #regfail."
+   },
+   "n": 20892,
+   "at": "2026-12-24T15:24:42Z"
   }
  ],
- "last_n": 20891
+ "last_n": 20892
 }
