@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Senior CEO, 19:55 UTC, on Jason's 'How do we use our site code playbook to eliminate this handoff issue?'. Decision (Tier IV): (1) a session's state lives on its ticket: each task row carries its playbook step id, owner role, state and evidence, and the thread is the history. (2) A session starts from code: the ticket's next open task, its brief built from the step's fields plus the thread (r5h, TaskCall::briefFrom). (3) A session ends with task_done and its evidence, or with a partial result and its next step; the next session picks up the same task. (4) The senior CEO's and session manager's duties become a Coordination playbook in releases/support-queue-playbooks.json: sequencing releases (R10), Verify after Live (the catalogue's action), hand-off at 200k (R6), routing Tier V. A CEO hand-off then reads 'read the open tickets'. (5) Rules held in memory become code in rules-registry-2276-handoff.md's order (#2276). Order: r5i (building), r5h, the Coordination playbook (r5j), then senior-ceo-*.md retired to a one-line pointer. Builder: session_01CXLi5mK2r1JHdFVYRCDLUX, one release at a time.",
-    "role": "ceo"
-   },
-   "n": 20502,
-   "at": "2026-12-18T19:48:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Senior CEO, 19:58 UTC, on the previous CEO's verifier report for #801 and #802. #802: Go on the every-minute call (run 50372477167: 'The one scheduler call / Every minute \u00b7 last ran just now'); 10-minute spacing owed. #801: Agent column Go (runs 50371619765, 50372198473); ticket number once Go at 390, partial at 1280; font size couldn't be checked. Possible regression: TRV-20261218-00013 at 1280 now reports 'no sideways scroll: false' (6460 chars, was 6401). Decision (Tier IV): no session re-check. r5i's automatic Done-when read re-verifies #801, #802 and #804 and adds two items: no sideways scroll at 1280 and 390 on 00013, and the computed font size. If sideways scroll is confirmed, the fix is the next release, before r5h (owner: builder session_01CXLi5mK2r1JHdFVYRCDLUX).",
     "role": "ceo"
    },
@@ -4635,7 +4624,18 @@
    },
    "n": 20901,
    "at": "2026-12-24T15:31:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2372-cart/cart-mockup.html r23 (PRs 2859, 2860): <state>-1280.png, <state>-390.png for 27 states; strip-results-390.png",
+    "note": "Round 23 (move 20901) with Jason's 'no need to show limit': the More time button reads 'Give it 2 more minutes', with no count; it still hides after the fourth (move 20898)."
+   },
+   "n": 20902,
+   "at": "2026-12-24T15:33:03Z"
   }
  ],
- "last_n": 20901
+ "last_n": 20902
 }
