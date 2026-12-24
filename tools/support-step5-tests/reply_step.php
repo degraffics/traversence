@@ -131,7 +131,12 @@ try {
     // ---- (e) privacy: the requester's copy has no admin paths; the thread keeps the items ------------------------------------------------
     $body = (string) ($mail[0]['body'] ?? '');
     $ok('(e) the requester\'s copy names no admin path (privacy): the count only', strpos($body, '/admin/') === false && strpos($body, 'all 2 checks passed') !== false, $body);
-    $ok('(e) replyText with its items lists each item and its evidence', strpos($R::replyText(['subject' => 's', 'ticket_no' => 'TRV-1'], ['by' => 'Verify by code (call sv-1)', 'items' => [['item' => 'Item one', 'evidence' => 'PASS one']]]), "\n1. Item one · Go · Evidence: PASS one.") !== false);
+    $ok('(e) replyText for the thread record lists each item and its evidence', strpos($R::replyText(['subject' => 's', 'ticket_no' => 'TRV-1'], ['by' => 'Verify by code (call sv-1)', 'items' => [['item' => 'Item one', 'evidence' => 'PASS one']]], true, false), "\n1. Item one · Go · Evidence: PASS one.") !== false);
+
+    $pn = ['subject' => 'Plain', 'ticket_no' => 'TRV-9'];
+    $gp = ['by' => 'Verify by code (call sv-9)', 'items' => [['item' => 'The list shows the member', 'evidence' => 'PASS row shows Maria Lopez, 14 Elm St']]];
+    $sentBody = $R::replyText($pn, $gp); $recBody = $R::replyText($pn, $gp, true, false);
+    $ok('(e) Tier 4 (CTO 21377): evidence holding a person\'s name reaches the thread record, never the body sent to the requester', strpos($sentBody, 'Maria Lopez') === false && strpos($sentBody, "\n1. The list shows the member.") !== false && strpos($sentBody, 'The evidence for each check is kept with your request.') !== false && strpos($recBody, 'Maria Lopez') !== false, [$sentBody, $recBody]);
 
     // ---- (f) a failed send: No-go and escalated, never Resolved ----------------------------------------------------------------------
     $f = $mk('Mail refused', $DW); $sent = []; $mailAs = 'failed';
@@ -199,6 +204,7 @@ try {
     $toVerifying($fa); $back($fa, $callOf($fa), ['Go', 'Go']);
     $rf = $replies($fa);
     $ok('(i) a Founder ticket with a contact address is not "no requester" (read from the ticket, never the channel): the reply is emailed to that address, then Resolved (Tier IV 21337)', !$S::noRequester($S::ticket($pdo, $fa)) && count($emails) === 1 && count($rf) === 1 && (int) $rf[0]['delivered'] === 1 && strpos((string) $rf[0]['delivery'], 'Emailed to their address') === 0 && $st($fa) === 'Resolved', [$emails, $rf, $st($fa)]);
+    $ok('(i) the emailed reply carries no evidence (Tier 4, CTO 21377)', strpos((string) ($emails[0]['body'] ?? ''), 'PASS read by code') === false && strpos((string) ($emails[0]['body'] ?? ''), 'The evidence for each check is kept with your request.') !== false, $emails);
     $ok('(i) recordReply refuses it, naming the email', (function () use ($S, $pdo, $fa) { try { $S::recordReply($pdo, $fa, 'x', 'test'); return false; } catch (RuntimeException $x) { return strpos($x->getMessage(), 'It has a contact address') === 0; } })());
 
     // ---- (j) CTO round 3: an address that failed is never written to again, even after the Go lapses; one question at a time -------------
