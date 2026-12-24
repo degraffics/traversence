@@ -1,0 +1,120 @@
+{
+ "ticket": 2261,
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "Unified technical administration panels"
+ },
+ "release": "direct-upload-r4-2261",
+ "checked_against": "degraffics/traverse-3way-sync main 77116c0 (Sync: 2026-12-23 22:45 UTC); live keeps no app/migrations",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/directupload"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/direct-upload-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DirectUpload.php:prereqs"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DirectUpload.php:ticketFiles"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DirectUpload.php:held"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DirectUpload.php:heldBy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DirectUpload.php:package"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TicketIntake.php:fromSession"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "site_releases"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_releases",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/DirectUpload.php:held",
+  "app/lib/DirectUpload.php:heldBy",
+  "app/lib/DirectUpload.php:package",
+  "app/lib/DirectUpload.php:read",
+  "app/lib/TicketIntake.php:fromSession"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/DirectUpload.php:ticketFiles",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ticketFiles",
+     "heldBy",
+     "Before you send",
+     "prereqs",
+     "held by #"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md",
+     "app/lib/DirectUpload.php:heldBy",
+     "app/lib/DirectUpload.php:prereqs",
+     "app/admin/direct-upload-console.php"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/directupload",
+   "account": "executive",
+   "width": 1280,
+   "element": "#du-pre",
+   "expected": "Before you send, 5 items",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/config/directupload",
+   "account": "executive",
+   "width": 390,
+   "element": "#du-pre",
+   "expected": "Before you send, 5 items",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

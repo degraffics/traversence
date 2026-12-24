@@ -27,9 +27,13 @@ for (const w of [1280, 390]) {
   let p = await open(w, 'ready'); const pk = p.locator('[data-du=package]'), mn = p.locator('[data-du=manual]');
   ok(w + ' ready: both buttons start asleep', await pk.isDisabled() && await mn.isDisabled());
   ok(w + ' ready: before the reason, the lines say to choose it', /Next: choose the reason/.test(await p.locator('[data-du-pstatus]').innerText()));
+  const preT = async () => p.evaluate(() => [...document.querySelectorAll('#du-pre li')].map(l => l.querySelector('.tag').textContent + ' ' + l.querySelector('b').textContent));
+  let pr = await preT();
+  ok(w + ' ready: #du-pre lists 5 items, each ok or a named missing; the reason starts missing ("4 of 5")', pr.length === 5 && pr.filter(x => x.startsWith('ok ')).length === 4 && pr[3] === 'missing No reason yet' && (await p.locator('[data-du-prec]').innerText()) === '4 of 5', pr);
   await p.selectOption('#du-k', 'staging'); ok(w + ' ready: a reason alone does not wake them', await pk.isDisabled());
   await p.fill('#du-r', 'Release #790 sits at "couldn\'t check".'); ok(w + ' ready: reason and sentence wake both', !(await pk.isDisabled()) && !(await mn.isDisabled()));
   ok(w + ' ready: the package line reads as a next step', /^Next: put the package/.test(await p.locator('[data-du-pstatus]').innerText()));
+  pr = await preT(); ok(w + ' ready: with the reason in, its item turns ok and the count reads "Ready · 5 of 5"', pr[3] === 'ok A reason is chosen and written' && (await p.locator('[data-du-prec]').innerText()) === 'Ready · 5 of 5', pr);
   const geo = await p.evaluate(() => { const c = [...document.querySelectorAll('.du-two > .ak-card')].map(e => e.getBoundingClientRect()); return { sameRow: Math.abs(c[0].top - c[1].top) < 2, stacked: c[1].top >= c[0].bottom - 1, sw: document.documentElement.scrollWidth, m: [...document.querySelectorAll('.ak-card')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(innerWidth - r.right)]; }) }; });
   ok(w + ' ready: the send cards sit ' + (w >= 768 ? 'side by side' : 'stacked'), w >= 768 ? geo.sameRow : geo.stacked, geo);
   ok(w + ' ready: no sideways scroll', geo.sw <= w, geo.sw);
@@ -57,15 +61,16 @@ for (const w of [1280, 390]) {
   // BLOCKED
   p = await open(w, 'blocked');
   const bl = await p.evaluate(() => ({ open: [...document.querySelectorAll('details')].map(d => [d.querySelector('h3').textContent, d.open]), sw: document.documentElement.scrollWidth, text: document.querySelector('details[open]').innerText }));
-  ok(w + ' blocked: "Before you send" and "Files" open by themselves, the history stays folded', bl.open.filter(x => x[1]).map(x => x[0]).join() === 'Before you send,Files' && !/Past planning|Done-when is set/.test(bl.text.split('Files')[0]), bl.open);
+  ok(w + ' blocked: "Before you send" and "Files" open by themselves, the history stays folded', bl.open.filter(x => x[1]).map(x => x[0]).join() === 'Before you send,Files' && /missing/.test(bl.text), bl.open);   // r4: the open fold lists all five, the ok ones too (the plan's item 2)
   ok(w + ' blocked: no sideways scroll', bl.sw <= w, bl.sw);
   await p.selectOption('#du-k', 'staging'); await p.fill('#du-r', 'Staging has not answered since 15:20.');
-  ok(w + ' blocked: the package stays asleep with the reason; manual can wake (its files are judged when chosen)', await p.locator('[data-du=package]').isDisabled() && !(await p.locator('[data-du=manual]').isDisabled()));
+  ok(w + ' blocked: both buttons stay disabled for a held file, the reason in or not: Upload manually never wakes while a file of the ticket\'s is held by another ticket (r4), each titled with the held file', await p.locator('[data-du=package]').isDisabled() && await p.locator('[data-du=manual]').isDisabled() && /held by #2291.*clear it first/.test(await p.locator('[data-du=manual]').getAttribute('title')) && /held by #2291.*clear it first/.test(await p.locator('[data-du=package]').getAttribute('title')));
+  ok(w + ' blocked: #du-pre lists 5 items, each ok or a named missing; #du-claims row shows tag bad, the holder\'s ticket and who', await p.locator('#du-pre li').count() === 5 && await p.locator('#du-claims tr:has-text("app/lib/Releases.php") .tag.bad').count() === 1 && /#2291, Builder \(session_k9Q2\)/.test(await p.locator('#du-claims tr:has-text("app/lib/Releases.php") .tag.bad').innerText()));
   // NO TICKET
   p = await open(w, 'none'); const nt = await p.evaluate(() => ({ rows: document.querySelectorAll('.du-row a[href*="?ticket="]').length, inputs: document.querySelectorAll('input,select').length, sw: document.documentElement.scrollWidth, line: document.querySelector('[data-tv-status]').textContent }));
   ok(w + ' no ticket: the qualifying tickets are links, no field to type a number, no sideways scroll, next step said', nt.rows === 2 && nt.inputs === 0 && nt.sw <= w && /^Next: open the ticket/.test(nt.line), nt);
   // NOT THE FOUNDER
-  p = await open(w, 'nf'); const nf = await p.evaluate(() => ({ dis: [...document.querySelectorAll('button')].every(x => x.disabled), titles: [...document.querySelectorAll('button')].every(x => /Only the Founder/.test(x.title)), sw: document.documentElement.scrollWidth }));
+  p = await open(w, 'nf'); const nf = await p.evaluate(() => ({ dis: [...document.querySelectorAll('button')].every(x => x.disabled), titles: [...document.querySelectorAll('button')].every(x => /^Only Jason \(the Founder\), signed in on the Founder's own staff login/.test(x.title)), sw: document.documentElement.scrollWidth }));
   ok(w + ' other staff: every button is disabled with the reason as its title, no sideways scroll', nf.dis && nf.titles && nf.sw <= w, nf);
 }
 await b.close(); console.log(fails ? fails + ' of ' + n + ' FAILED' : 'all ' + n + ' passed'); process.exit(fails ? 1 : 0);
