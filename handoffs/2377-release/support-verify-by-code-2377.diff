@@ -1,4 +1,4 @@
---- a/app/lib/SupportQueue.php (live mirror 5825b27, Sync 2026-12-24 16:09 UTC)
+--- a/app/lib/SupportQueue.php (live mirror cff141b, Sync 2026-12-24 17:54 UTC)
 +++ b/app/lib/SupportQueue.php
 @@ -1163,8 +1163,10 @@
          $by = []; foreach ($steps as $s) $by[$s['id']] = $s;
@@ -19,7 +19,7 @@
                  $dt = self::stepTask($tasks, $ds['part']);
                  if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
                  elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
-@@ -1179,13 +1182,123 @@
+@@ -1179,13 +1182,125 @@
              if (!$ready) continue;
              self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
          }
@@ -132,6 +132,8 @@
 +            require_once __DIR__ . '/ControlAlarms.php';
 +            if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); return; }
 +            ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
++            require_once __DIR__ . '/SupportIntake.php';   // a failure is a ticket event on the System channel, not a log line alone (send.py's dead-end check)
++            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-verify-' . (int) $t['id'], 'what' => 'Verify by code stopped', 'detail' => mb_substr(($t['ticket_no'] ?? '#' . (int) $t['id']) . ': ' . $what . '. Next: the Project Manager answers the ticket\'s one question (fix the cause and press Verify now, or change the Done-when), within the Verifying allowance.', 0, 600), 'component' => 'support-queue'], $pdo);
 +        } catch (Throwable $x) { }
 +    }
 +
@@ -143,7 +145,7 @@
          if (!$tasks) return 'it has no tasks';
          $open = count(array_filter($tasks, fn ($k) => !in_array((string) $k['status'], ['Done', 'Withdrawn'], true) && strpos((string) $k['task'], 'Resolve task #') !== 0));
          if ($open > 0) return $open . ' task' . ($open === 1 ? '' : 's') . ' not done';
---- a/app/ui/faq/180-work-queue/0060-support-verify-now.md (live mirror 5825b27)
+--- a/app/ui/faq/180-work-queue/0060-support-verify-now.md (live mirror cff141b)
 +++ b/app/ui/faq/180-work-queue/0060-support-verify-now.md
 @@ -1,2 +1,2 @@
  ### How is a support ticket verified, and what does Verify now do?

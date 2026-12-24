@@ -128,6 +128,7 @@ try {
     $ok('(d) it stops with one question to the Project Manager, said once, and its alarm on the Control board', $q === 1 && $lines($d, 'Question to the Project Manager: Verify by code could not start%') === 1
         && (int) $pdo->query("SELECT COUNT(*) FROM control_alarms WHERE akey = 'support:verify:$d'")->fetchColumn() >= 1, [$q, $pdo->query("SELECT akey FROM control_alarms")->fetchAll(PDO::FETCH_COLUMN)]);
     $down = false;
+    $ok('(d) the stop is a ticket event too: a System ticket says Verify by code stopped, one per stopped ticket (this one and that of (g); never a log line alone)', (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE channel = 'System' AND subject LIKE 'Verify by code stopped%'")->fetchColumn() === 2, $pdo->query('SELECT id, channel, subject, status FROM support_tickets ORDER BY id')->fetchAll(PDO::FETCH_ASSOC));
     $R::verifyNow($pdo, $d, 'Jason', 'the cause is fixed'); $S::deriveAll($pdo, 'the clock');
     $ok('(d) once a Verify starts again (Verify now), the stop alarm clears on the next look', ControlAlarms::openOf($pdo, 'support:verify:' . $d) === null && $verifies($d) >= 1, [ControlAlarms::openOf($pdo, 'support:verify:' . $d), $verifies($d)]);
 } finally {
