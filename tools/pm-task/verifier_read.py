@@ -43,13 +43,36 @@ def reads(brief, dw):
 
 
 def dw_input(dw, limit=60000):
-    """Pure: the Done when's pages as live-read.yml's `dw` input (compact JSON, under GitHub's input limit: quoted words cut first)."""
-    d = {'done_when': ((dw or {}).get('done_when') or '')[:2000], 'pages': (dw or {}).get('pages') or []}
+    """Pure: the Done when's pages as live-read.yml's `dw` input (compact JSON, under GitHub's input limit). Whole when it fits; else the
+    Done when's text is shortened first (it is context: the read's checks are its pages), then quoted words and pages, each said in the
+    input's `cut` (#21221: never a silent cut, never sliced JSON). dw_cut() reads it back."""
+    text = (dw or {}).get('done_when') or ''
+    d = {'done_when': text, 'pages': (dw or {}).get('pages') or []}
     s = json.dumps(d, separators=(',', ':'), ensure_ascii=False)
     if len(s) > limit:
-        d['pages'] = [dict(p, shows=(p.get('shows') or [])[:3]) for p in d['pages']][:20]
-        s = json.dumps(d, separators=(',', ':'), ensure_ascii=False)[:limit]
+        d['done_when'] = text[:2000]
+        d['cut'] = ['the Done when\'s text: %d of %d characters carried (context only; its checks are the pages)' % (len(d['done_when']), len(text))]
+        s = json.dumps(d, separators=(',', ':'), ensure_ascii=False)
+    if len(s) > limit:
+        ps = d['pages']
+        words = sum(len(p.get('shows') or []) for p in ps)
+        d['pages'] = [dict(p, shows=(p.get('shows') or [])[:3]) for p in ps][:20]
+        kept = sum(len(p.get('shows') or []) for p in d['pages'])
+        d['cut'].append('%d of %d quoted words and %d of %d pages carried' % (kept, words, len(d['pages']), len(ps)))
+        s = json.dumps(d, separators=(',', ':'), ensure_ascii=False)
+    while len(s) > limit and d['pages']:
+        d['pages'].pop()
+        d['cut'][-1] = '%d of %d quoted words and %d of %d pages carried' % (sum(len(p.get('shows') or []) for p in d['pages']), words, len(d['pages']), len(ps))
+        s = json.dumps(d, separators=(',', ':'), ensure_ascii=False)
     return s
+
+
+def dw_cut(s):
+    """Pure: what dw_input could not carry ([] when the read's input is whole)."""
+    try:
+        return list(json.loads(s or '{}').get('cut') or [])
+    except ValueError:
+        return ['the read\'s input is not JSON']
 
 
 def judge(read, files):
@@ -136,8 +159,10 @@ def one(gh, read, pages, dw, ticket, call, wait=720, sleep=time.sleep, now=time.
     """Dispatch one read, find its run by name, wait, download and judge it: {'read', 'status', 'line', 'url', 'files'}."""
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
     inputs = {'read': read, 'call': call}
+    cut = []
     if read == 'verify':
         inputs.update({'order_id': str(ticket), 'dw': dw_input(dw)})
+        cut = dw_cut(inputs['dw'])
     try:
         gh.dispatch(inputs)
     except Exception as e:
@@ -171,6 +196,10 @@ def one(gh, read, pages, dw, ticket, call, wait=720, sleep=time.sleep, now=time.
     st, line = judge(read, files)
     if run.get('conclusion') != 'success' and st == 'pass':
         st, line = 'unread', 'its run ended %s' % run.get('conclusion')
+    if cut and st == 'pass' and any('quoted words' in x for x in cut):   # #21221: a check not carried is not a pass
+        st, line = 'unread', '%s; but over GitHub\'s input limit only %s: split the Done when' % (line, '; '.join(cut))
+    elif cut:
+        line = '%s (not carried: %s)' % (line, '; '.join(cut))
     return {'read': read, 'status': st, 'line': line, 'url': url, 'files': files}
 
 
