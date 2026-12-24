@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
    "id": 2261,
    "record": {
-    "kind": "decision",
-    "body": "Jason's rulings, 2026-12-18 ~16:00 UTC, relayed by the Senior CEO (session_01CXLi5kA6JpMyJQpuzZMb8K), replacing the ticket's first text. (a) He adopted the model where direct upload is the Release step's fallback: used only when the normal release path can't carry the fix (staging down or \"couldn't check\", the fix is to the release path itself, staging can't reproduce the issue, or a known-good file must be restored: a sync revert or a failed rollback); every use opens a linked ticket to fix whatever forced it. (b) \"mostly good, but we should have manual upload as an option to push files when these events are triggered.\" Earlier direction (~15:50 UTC): \"the ticket number should be auto-filled so it reserves it and removes conflicts.\" Design from the Senior CEO: entered from a ticket (/admin/config/directupload?ticket=N, never typed, never created by the page); prerequisites checked and named (R26); two ways to send (the ticket's package that passed send.py, or manual zip/files); claims stay in git (checkout.py at planning), the page only reads them; after upload a delivery, byte-checked, ticket to Verifying, linked fix ticket via TicketIntake; status line is a next step.",
-    "role": "Builder"
-   },
-   "n": 20403,
-   "at": "2026-12-18T16:00:52Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
-   "id": 2261,
-   "record": {
     "kind": "start",
     "body": "Planning (read only): ADR check against 0184 \u00a74/\u00a76, 0183 \u00a76, R3, R10, R14, R23, R24, R26; no code yet.",
     "role": "Builder"
@@ -4593,7 +4582,19 @@
    },
    "n": 20802,
    "at": "2026-12-24T14:40:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r15: pass. Build: #regfail 'We took the name out of your cart.'; #done domain row '$15.99 is held and charged once it's registered'; the line under Place order still repeats the renewals (small)."
+   },
+   "n": 20803,
+   "at": "2026-12-24T14:40:41Z"
   }
  ],
- "last_n": 20802
+ "last_n": 20803
 }
