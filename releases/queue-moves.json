@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "decision",
-    "body": "CTO Build re-review (as its own agent): No-go, one item. Met: (8), curl -S, the failed --push said, staging not sent, the FAQ clash, the machinery subject, the identical-words and stopped-task negative tests, php -l. Not met: (2). A Tier V escalation's 'Answer the escalation' task (the CEO's, which sends the Decision Brief), once Done, has afterAnswered apply higher_tier_acted with no tier check, so the question closes before Jason rules (R20). Fixes: afterAnswered does nothing at Tier V; the watchdog adds no second task while the brief waits on Jason; a negative test for both; addedLine reads only action lines.",
-    "role": "CTO"
-   },
-   "n": 21069,
-   "at": "2026-12-24T16:51:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2379,
    "design": {
@@ -4631,7 +4620,19 @@
    },
    "n": 21468,
    "at": "2026-12-24T22:55:47Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Changes. The shape is right: plain headline first, then who acts, then facts, codes last. Seven wording fixes, all in words.md (redraw the states they touch).\n\nMUST CHANGE\n1. Every code, the Next line. Now: \"<step>, within the step's own time allowed.\" Glued to the end, it changes the meaning where the step ends in a clause: stale-mirror reads \"the next run reads the newest live copy, within the step's own time allowed\"; release-json \"a sentence naming what comes next, within ...\"; also base-not-provable, switch, runtime-paths, no-sync-time. Want its own sentence: \"Next, <owner>: <step>. Time: within the step's own time allowed.\" Several reasons: \"Next: each reason below names who does what. Time: within the step's own time allowed. One push can carry them all.\" This keeps the ADR manager's words (move 21433, F2).\n2. \"push any commit to PR #{pr}\" (in-flight and its two other forms, claimed, stale-mirror, ticket, delivery-log, unclassified). It doesn't say what to commit, and words.md's \"may be an empty one\" is a step sessions are told not to take. Want: \"bring PR #{pr}'s branch up to date with main and push\" (\"brings ... and pushes\" where the builder is named), and the \"empty one\" sentence removed. The builder confirms the workflow takes such a push as a new head; if not, name another real change.\n3. Every \"rebuild ... on the newest live copy\" (in-flight, released since, claimed, stale-copy, stale-base, base-not-provable). package_gate.stale_base reads the Sync time in the handover note, so a rebuilt zip with the old note is refused again. Only stale-base mentions it, as \"set the handover note to that Sync\", with no Sync named before it. base-not-provable's \"put the newest Sync's time in \"note\"\" leaves out the form the check needs. Want one sentence wherever a file is rebuilt, in the lines after the facts so the first two lines stay under 300 characters: \"End \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\" Same form in base-not-provable's \"If none changed\". stale-base's Next becomes \"rebuild each file listed on the newest live copy\".\n4. State 10 and any field not shown. Now: \"correct each line listed\" above \"line not shown (it couldn't be checked)\": it points at a line that isn't there. Want, for codes with a full-text command: \"not shown (the command below shows it)\". Keep \"it couldn't be checked\" only where there is no command.\n5. unclassified, both forms (states 11, 12, run log). Now: \"reason not classified\", and the log's \"unclassified: reason not classified\" says it twice. Want the headline: \"the check stopped it but gave no reason we can show (reason not classified)\". \"correct what it blocks\" becomes \"correct what it says is wrong\", and \"If it blocks nothing\" becomes \"If it finds nothing wrong\".\n6. stale-copy (states 05, 07). Now: \"Lines: 3\". Under a file name this reads as line 3, since new-failure uses \"line 412\" that way. Want: \"Lines it would take out: 3\".\n7. failure-no-ticket. Now: \"open a ticket there with SupportIntake::failure(); the log line may stay\". It reads as if the builder opens a ticket. Want: \"make the code open a ticket at each line listed, with SupportIntake::failure(). The log line may stay\".\n\nTHE KNOWN POINTS: the key on the last line and package_gate.problems left unnamed are both right for a reader.\n\nSuggestions:\n- Rules: \"Rule: R13: A new outside call ...\" and \"rule R13: ...\" in lists; without the colon the id runs into the title. These ids are the audit's, not CLAUDE.md's R13, so \"site check R13\" is clearer.\n- State 05: \"And 3 more reasons: new-failure, unclaimed, faq-file\" gives bare codes. Use the headlines with the code in brackets where they fit.\n- First line for three or more: \"Not sent, for 3 reasons. The first: another release that isn't live yet has the same file.\"\n- \"The zip and its gate records stand\" -> \"still count\". \"Since:\" -> \"Held since:\".\n- \"the handover json\" -> releases/handover/{stem}.json in drop, br"
+   },
+   "n": 21469,
+   "at": "2026-12-24T22:55:58Z"
   }
  ],
- "last_n": 21468
+ "last_n": 21469
 }
