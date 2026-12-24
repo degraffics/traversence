@@ -5,17 +5,6 @@
    "id": 2290,
    "record": {
     "kind": "result",
-    "body": "Release 3 (no stale Founder sends) sent as the first Batch release job: request 16 (research/ai-results/rel-2290-r3-src/rel-2290-r3.jsonl, max $0.60, on main). When the answer lands, the site's ReleaseJob (#2263, release #818) checks it and puts it in releases/inbox itself; a refusal becomes a ticket event. Watching for its release and byte check.",
-    "role": "Senior CEO"
-   },
-   "n": 20605,
-   "at": "2026-12-19T02:51:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2290,
-   "record": {
-    "kind": "result",
     "body": "Release 3 live: release #819 (no-stale-sends-2290, PR #2799), byte-checked 03:36:32 UTC; read myself: the mirror's FounderMail.php is byte-identical. A message that never went and is over 24 h old is kept as expired, never sent late. Written by Batch release job rel-2290-r3 ($0.066); the site refused it on format, so the senior CEO fixed the test's PDO stubs and one log-only catch and sent it. Test: tools/founder-tests/test_no_stale_sends.php 6 pass, 2 fail on the old file.",
     "role": "Senior CEO"
    },
@@ -4632,7 +4621,18 @@
    },
    "n": 21004,
    "at": "2026-12-24T16:32:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Planning technical re-review of the revised plan (handoffs/2380-plan.md, PR #2867; after move 20988): Go, with three build conditions on edit 2. Edit 1 (made-only link): in, correct, buildable: fromSession's 'made task #' line (TicketIntake.php:609) and add()'s INSERT (GaugeTasks.php:89) are the only made paths; the open-title and duplicate branches (:1627-1628) and add's openFor/TicketGuard returns stay unlinked. Edit 2 (follow marker): in and buildable: linkWork is the only caller with follow (runApproved calls receive directly, unchanged); receive's line lands before the addTask loop (SupportIntake.php:227), so onTask sees it; the sweep's NOT LIKE 'waiting for %' (SupportRun.php:336) already skips it. Conditions: (a) onTask and the watchdog use ONE follow test (Work ticket open AND active within WAIT_HOURS: its stage_at or latest control_ticket_sessions row), else the watchdog's idle wake is re-waited by onTask forever; (b) the existing timeout query (SupportRun.php:447) excludes 'waiting for Work #%', which the new branch owns, else a follower of an active Work ticket is blocked as timed out after 24 h; (c) onWork('closed') is also sent from GaugeTasks::pmEvent, which $done and withdraw() (:220) already call, so a withdrawal wakes at once; the other close paths (QueueReview merge/retire, FlowGuard, SystemTickets, DecidingPm, SiteHealth) are caught by the watchdog on its next clock run, stated. onWork's 'closed' branch clears next_step and calls onTask per waiting task. Edits 3/5 (lock, 1060/1061): in, correct: the work_queue path has no intake_key so no lock; GET_LOCK held through open() and the intake_key UPDATE (:200-201), released before the addTask loop; errorInfo[1] carries the MySQL code. Edit 4 (session cap): in, correct: the flagged field stores the map's provisional value; system and work_queue rows unchanged. Edit on files: in.",
+    "role": "CTO"
+   },
+   "n": 21005,
+   "at": "2026-12-24T16:33:15Z"
   }
  ],
- "last_n": 21004
+ "last_n": 21005
 }
