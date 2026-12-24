@@ -42,6 +42,10 @@
   {
    "what": "A Verify whose run never reports (past its wait) is said on the thread and sent once more, then counts with 'could not start' toward the one question and alarm; the stop alarm clears only for a Verify started after its question; an Unread round refused after the reply is said once (CTO, Build round 1)",
    "where": "SupportQueue::verifyOnEntry, lostCall, passAfterReply"
+  },
+  {
+   "what": "A stopped Verify by code is a ticket event on its own ticket: one task for the Project Manager there (never a new ticket, 0184 §5), beside the alarm and the thread's question",
+   "where": "SupportQueue::roundAlarm"
   }
  ],
  "tests": [
@@ -50,5 +54,6 @@
   "tools/workflow-tests/site_setup_test.py",
   "tools/support-step5-tests/verify_by_code_paths.php"
  ],
- "evidence": "On the live mirror (Sync 2026-12-24 16:09 UTC, 5825b27) with this release laid over it and a local MariaDB 10.11: tools/support-step5-tests/no_session_verify.php 24 checks, 0 failed (3 fail and it stops on the live code; its (f) cases fail on the round-1 build); next_step.php 26/26; support-step3-tests gate.php 102, page.php 31, page.mjs 46 passed; every other support-step5 test fails the same count before and after (engine 1, lost_calls 3, no_dead_ends 7, r4a 1, r4b 1, r5f 4, r5f3 4, r5h 5, r5t 2, route 1: environment-only), none new; php -l clean."
+ "evidence": "On the live mirror (Sync 2026-12-24 17:54 UTC, cff141b, after #2379 went live) with this release laid over it and a local MariaDB 10.11: tools/support-step5-tests/no_session_verify.php 24 checks, 0 failed (3 fail and it stops on the live code; its (f) cases fail on the round-1 build); next_step.php 26/26; support-step3-tests gate.php 102, page.php 31, page.mjs 46 passed; every other support-step5 test fails the same count before and after (engine 1, lost_calls 3, no_dead_ends 7, r4a 1, r4b 1, r5f 4, r5f3 4, r5h 5, r5t 2, route 1: environment-only), none new; php -l clean. Rebuilt on Sync 17:54 UTC (cff141b, #2379's SupportRun.php live; SupportQueue.php and FAQ 0060 unchanged since 5825b27): no_session_verify 25/25 (3 FAIL on live), verify_by_code_paths 17/17, next_step 26, page 31, gate 102, page.mjs 46, site_setup_test 18/18; support-step5 FAIL lines identical live vs release apart from the two new tests.",
+ "map": "handoffs/2377-map.json"
 }

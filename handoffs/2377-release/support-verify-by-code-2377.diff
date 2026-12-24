@@ -1,4 +1,4 @@
---- a/app/lib/SupportQueue.php (live mirror 5825b27, Sync 2026-12-24 16:09 UTC)
+--- a/app/lib/SupportQueue.php (live mirror cff141b, Sync 2026-12-24 17:54 UTC)
 +++ b/app/lib/SupportQueue.php
 @@ -1163,8 +1163,10 @@
          $by = []; foreach ($steps as $s) $by[$s['id']] = $s;
@@ -19,7 +19,7 @@
                  $dt = self::stepTask($tasks, $ds['part']);
                  if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
                  elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
-@@ -1179,13 +1182,123 @@
+@@ -1179,13 +1182,124 @@
              if (!$ready) continue;
              self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
          }
@@ -128,6 +128,7 @@
 +    private static function roundAlarm(PDO $pdo, array $t, string $what): void
 +    {
 +        try {
++            if ($what !== '') SupportQueue::addTask($pdo, (int) $t['id'], 'Verify by code stopped: fix the cause and press Verify now, or change the Done-when', 'task', 'Project Manager', 'the system');   // the failure is a task on its own ticket, never a new ticket (0184 §5, FAILURE-IS-A-TICKET; CTO, Build round 3)
 +            if (!is_file(__DIR__ . '/ControlAlarms.php')) return;
 +            require_once __DIR__ . '/ControlAlarms.php';
 +            if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); return; }
@@ -143,7 +144,7 @@
          if (!$tasks) return 'it has no tasks';
          $open = count(array_filter($tasks, fn ($k) => !in_array((string) $k['status'], ['Done', 'Withdrawn'], true) && strpos((string) $k['task'], 'Resolve task #') !== 0));
          if ($open > 0) return $open . ' task' . ($open === 1 ? '' : 's') . ' not done';
---- a/app/ui/faq/180-work-queue/0060-support-verify-now.md (live mirror 5825b27)
+--- a/app/ui/faq/180-work-queue/0060-support-verify-now.md (live mirror cff141b)
 +++ b/app/ui/faq/180-work-queue/0060-support-verify-now.md
 @@ -1,2 +1,2 @@
  ### How is a support ticket verified, and what does Verify now do?
