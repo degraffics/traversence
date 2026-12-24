@@ -3,17 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r23 (PRs 2859, 2860): <state>-1280.png, <state>-390.png for 27 states; strip-results-390.png",
-    "note": "Round 23 (move 20901) with Jason's 'no need to show limit': the More time button reads 'Give it 2 more minutes', with no count; it still hides after the fourth (move 20898)."
-   },
-   "n": 20902,
-   "at": "2026-12-24T15:33:03Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "ask": "Jason asked (2026-12-24): 'cancel order vs more time request? we need to think like the customer here?' Builder's reading: a buyer waiting on a slow step doesn't want 'more time'. They want to know it's still working, and to keep waiting or stop. Suggested for #resolving: one button 'Keep trying', which adds the next 2 minutes (up to 4 times, move 20898), and one link 'Cancel order', which releases the hold at once with nothing charged and the cart kept. Drop 'Ask our team' from this screen; it stays on #timeout and #regfail. Waiting on Jason's go before drawing.",
    "n": 20903,
    "at": "2026-12-24T15:33:20Z"
@@ -5073,7 +5062,20 @@
    },
    "n": 21342,
    "at": "2026-12-24T21:31:35Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: No-go. CTO, Planning, round 3 (Prior Ruling Check and integration map): Changes. Kept: round-2 items 1-4 hold where the answer comes inside WAIT_HOURS (probe A bounce, D give-up: withdrawn into the escalation, one question after the answer, 1 email, tier stops); Tier V give-up one question; finish clears the stale wait; Issue playbook Reply input matches (the only playbook diff vs mirror); zip = working code; map_check Go; reply_step 46/46, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 (same 2 pre-existing); pause file restored byte-identical. Findings (MariaDB probe): 1) Re-send to a failed address: SupportRun.php:1215 scopes 'failed' to replies after the newest Verify. When the escalation is answered after the Go lapses (WAIT_HOURS, goStillStands :1174, or any site delivery Live), verifyOnEntry (SupportQueue.php:1268-1290) sends a fresh Verify; its Go -> passVerify -> autoReply sends again to the bounced/gave-up address and escalates again (probe B: 2 emails, Tier II->III). Key 'failed' to the last undelivered, non-held reply line (reset only by a person's Respond or a changed address), not to the Verify. 2) Two questions: load adds a new Reply task while an earlier one is still No-go with its question (probe E: #18 and #20; B: #8 and #10), after any later escalation's answer, time_exceeded included. Reuse or close the open one. 3) Tier IV 21337 not built as ruled: 'a requester with an account or an address is always sent the reply'; the build stops with a question (replyWhy SupportQueue.php:777; recordReply :473 refuses). The way on is not real: no path records a reply sent another way (Respond refuses without an account, recordReply with an address), so Resolved is unreachable and the only exit is verify_fail -> Pending \u00b7 Requester reply -> closed_no_reply at 7 days, a false wait (nobody was written to; no inbound channel). Send through the site's own mail to the address, or get the ruling amended at Tier IV. The question's words (replyWhy: 'add a task to reach the person, or escalate it') contradict REPLY_NEXT. 4) REPLY_NEXT (SupportRun.php:1238) after a bounce calls it waiting for a requester reply: say it closes at 7 days, nothing reached them. 5) The standing-Go line (SupportQueue.php:1269) names the call but not its time (21336). 6) Tests: late answer (no 2nd email, tier fixed), escalation after the question (one open Reply task), Founder with an address.",
+    "role": "CTO",
+    "gate": "planning",
+    "verdict": "nogo"
+   },
+   "n": 21343,
+   "at": "2026-12-24T21:33:06Z"
   }
  ],
- "last_n": 21342
+ "last_n": 21343
 }
