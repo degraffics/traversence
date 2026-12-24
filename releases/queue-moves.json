@@ -1,107 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 ~13:48 UTC (his direction, recorded as the ruling, R20): step the checkout: 1 Customer, 2 Billing, 3 Shipping, 4 Confirmation/checkout, to keep only what's needed on screen. And his alternative for cart line actions: Edit and Delete as round icons, Save for later and Share as words. This settles move 20684 (0058 \u00a711): icons stay for Edit/Delete; words for Save for later/Share. Round 7 built to it: PR 2837, design/2372-cart/ (steps-390-strip.png). Shipping shows only when the cart has something printed or made, else it's skipped as Not needed. Sent to the Design reviewer.",
-    "role": ""
-   },
-   "n": 20693,
-   "at": "2026-12-24T13:50:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@0da5ee1 (PR #2837)",
-    "note": "Design: approved (Design reviewer, round 7, 0da5ee1; built to Jason's direction, move 20693). Rendered #cart #guest #billing #shipping #review at 1280, 390 (first screen and full page) and 360: no page overflow, every target at least 30px, phone fields 48px/16px, stepper 44px, completed steps fold to one line with Edit, the bar says 'Step n of 4 \u00b7 nothing is charged yet' and Place order carries the total and the renewal line. Edit and Delete are round icons with titles; Save for later and Share are words, per move 20693. To fix in the build, not blocking: (a) the icon labels repeat 'Edit' and 'Delete' on every line; name the item (aria-label 'Delete Spring menu \u2014 Brew House') so a screen reader can tell them apart. (b) At 1280 the Review step lists the lines and totals twice (the step card and the Order summary column); keep one (one fact once). This is the Design review only, not Jason's OK."
-   },
-   "n": 20694,
-   "at": "2026-12-24T13:51:52Z"
-  },
-  {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Ticket 2's stall found at the cause (live read run 51596704797): (1) Verify's Unread branch made no task and no owner (move 240); (2) a Done-when set_field queued no Verify (move 243); (3) the watchdog's call st-181 went to support-task.yml 33 s before it was enabled (GitHub 204, no run). Built next-step-2263.zip: nextVerify (a Done-when change past Building queues its Verify; sent on the event that ends the wait), unreadTasks/afterRead (one task per Unread item to the reader, its Go finishes the round), the stop rule throughout, runnerOff/AuditClock::workflowState (no dispatch to a workflow that would start no run), nextSteps catch-up for allowed tickets. Tests: next_step.php 26/26 new, b2_verify 31/31 updated, 17 support suites unchanged and passing. Handoff handoffs/2263-next-step.md. send.py was refused by this session's permission check; the release waits for it.",
-    "role": "Build & QA Sessions"
-   },
-   "n": 20695,
-   "at": "2026-12-24T13:54:45Z"
-  },
-  {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "next-step-2263.zip built and tested, not sent: branch claude/2263-next-step (015ca9b1a), https://github.com/degraffics/traversence/tree/claude/2263-next-step; handoff handoffs/2263-next-step.md, map handoffs/2263-next-map.json. Tests: next_step.php 26/26 (new), b2_verify.php 31/31 (updated), 17 support suites unchanged and passing. Needed: send.py on handoffs/next-step-2263.zip with --mirror at traverse-3way-sync 406360e or newer (this session's permission check refused send.py and the message to the session manager). Ticket 2 untouched: Escalated, task #181's lost-call retry due ~14:45 UTC.",
-    "role": "Build & QA Sessions"
-   },
-   "n": 20696,
-   "at": "2026-12-24T13:59:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (on r7, his direction): the cart header wastes space and uses too much text where icons can do it; the step buttons waste space and fell off brand: no rounded bottom edge, they should be interface buttons with moderately visible vertical dividers and a thickened bottom edge when active or done. Step 1: Sign in or guest. Step 2: signed in fills in what we know. Look at the wallet options. Shipping same as billing. Round 8 (PR 2838): header 'Cart (5)' with Saved for later and Shop as 44px icons; segmented stepper (1px dividers, 3px bottom edge: copper on, sage done); step 1 Sign in button first, then 'or check out as a guest' with email; step 2 for a member is the wallet (saved cards, default first, per 0166 and faq 'Wallet', plus A new card) and the billing address from the account; step 3 'Same as billing address' tick, untick opens the shipping address (#shipaddr). Wallets: 0095 says Apple Pay only if the QuickBooks account offers it, on QuickBooks' own payment page; our page takes cards only (0098); Apple Pay or Google Pay on our page is open: Suggest a change to 0098 once QuickBooks Payments' support is confirmed. Sent to the Design reviewer.",
-    "role": ""
-   },
-   "n": 20697,
-   "at": "2026-12-24T14:01:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@0da5ee1 (PR #2837)",
-    "note": "UI/UX reviewer: pass on round 7 (0da5ee1), re-recorded under the panel's role slug (session manager's correction, 2026-12-24; DesignGate ROLES). Same verdict as move 20694 (recorded as design-reviewer): 1280/390/360 checked, all five states; build fixes (a) item-named aria-labels on the Edit/Delete icons, (b) one copy of the lines and totals on the 1280 Review step. This is one panel role's pass only: it does not clear the mockup for Build or for Jason; the other panel roles and the PM decide."
-   },
-   "n": 20698,
-   "at": "2026-12-24T14:01:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r8 (b064b60): design/2372-cart/{cart,guest,billing,shipping,shipaddr,review}-1280.png and -390.png, -390-screen.png; steps-390-strip.png",
-    "note": "Round 8, recorded as the UI/UX designer (27)'s mockup (the session manager's correction, 2026-12-24: the builder session drew it in that role, R0 sessions mirror the agents). A newer mockup asks each named role again."
-   },
-   "n": 20699,
-   "at": "2026-12-24T14:02:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "ask": "To the Project Manager: please name the Release & QA Engineering Lead (release-qa-lead) on #2372's design review (failure, empty and recovery states of the cart and checkout), and confirm advocate-guest, advocate-member, advocate-business-owner and privacy-guards are named (guest checkout; members' wallet; 'for you or your business'; email, billing address and card). The session manager asked for all of them (2026-12-24). Each role's review of r8 is being run now.",
-   "n": 20700,
-   "at": "2026-12-24T14:02:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@b064b60 (PR #2838)",
-    "note": "UI/UX reviewer: changes, one item (round 8, b064b60). Rendered #cart #guest #billing #shipping #shipaddr #review at 1280, 390 and 360: no overflow, targets at least 30px (stepper 42px), phone fields 48px/16px, icon aria-labels name the item, Review at 1280 shows the lines once, segmented stepper labels fit at 360. Change: at 1280 the new #shipaddr state shows the phone-only 'Show order summary' disclosure as an unstyled line above the Customer row ('\u25b6 Show order summary4.54 >'), beside the real Order summary column. Hide .phsum above 767px in that state as in the others (one copy of the summary; R7 'every state drawn' right). Everything else passes. One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20701,
-   "at": "2026-12-24T14:02:27Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2372,
    "design": {
@@ -6767,7 +6666,336 @@
    },
    "n": 21280,
    "at": "2026-12-24T19:47:55Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Released all five of #2385's claims (SupportQueue.php derive/tick/verifyOnEntry, ReleaseWatch.php onLive/supportLive, support_tick.php, FAQ 0060 and 0020) so #2380 goes first. Nothing of #2385 was sent: releases/inbox and deliveries hold none; the 'sent but not live' reading came from these claims' release name. Next: rebase onto #2380 once it is live, claim again, rebuild the zip, then the handover.",
+    "role": "builder"
+   },
+   "n": 21281,
+   "at": "2026-12-24T19:48:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2263,
+   "record": {
+    "kind": "incident",
+    "body": "R10: the zip check reported support-live-rederive-2385.zip as 'sent but not live' when nothing was sent; it read check-out claims carrying a release name (releases/checkouts.json) as a send, blocking #2380. Folded into the claims-and-zip-check ticket (queue move 21090): a claim is never reported as a sent release; the refusal names the claim, its holder and its functions.",
+    "role": "",
+    "etype": "stale-claim",
+    "eby": "zipcheck / checkout.py"
+   },
+   "n": 21282,
+   "at": "2026-12-24T19:49:13Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate: Go on support-follow-2380.zip 6e2c4ce9cfc3: handover zip on claude/handover-2380 sha256 equals the zip reviewed at 21270; its 8 files are byte-identical to /home/user/w2380; release.json done_when names session_door.php and no_dead_ends.php; re-run on local MariaDB: session_door.php 115/115, no_dead_ends.php 39 checks 0 failed; reviews 21222, 21251, 21270.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "6e2c4ce9cfc3ee2c0a05db935c7040209066e81d446f9b7dd44042b15f73996d"
+   },
+   "n": 21283,
+   "at": "2026-12-24T19:49:19Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 3: Go. Reviewed builder move 21280's fixes for Release & QA move 21271, at 610269ff4. RULING MATCH: the pause hold in working() now applies only while the pause holds one of the ticket's tasks (Queued, call_id empty, not 'waiting for \u2026'). That is my ruling of move 21247 line 1 (d) as written, which covers a ticket whose tasks the pause holds. A paused ticket with nothing Queued for the pause (waiting on an event, a No-go asked, nothing open) is measured as waiting, as before. Its exit is unchanged: the release that edits the pause file, whose Live re-reads every open ticket. The allow list's ticket (paused() empty) is never held by it. OTHER FIXES: (1) supersededVerifyTasks skips a task whose task_withdraw line's undo_data is marked undone (SupportRun's Undo sets it, SupportRun.php:1467), so a person's Undo stands (R23). It covers any undone withdrawal, so a person's own restored task is never auto-withdrawn either; that is right. (2) rerunMachineStops writes its line and runs onTask only when its UPDATE changed one row, so two processes never re-run one task twice. The r5.php fixture now makes its task a real wait ('waiting for the requester'), not one the pause holds: the rule, not a weakening; its assertions are unchanged. CHECKS: php -l is clean. The diff's code lines equal site-new minus site-base (same md5). MY RUN, lv_cto, live code against this release, with and without the live pause file: live_rederive 52/0 on new both ways, and 7 pass, 10 fail on live. Identical output (md5) before and after: r5 45/0, r5t 59/0 (6/2 with the pause file both), task_states 37/0, lost_calls 4/0 (1/3 with the pause file both), next_step 26/0, no_session_verify 29/0, verify_by_code_paths 17/0, pause_allow 12/0 and 13/0. no_dead_ends 25/6 and session_door 96/2 fail identically on the live code and this release in both setups. Their failing checks are #2380's follower checks (wakeFollowers, not live; ee074be1b), not this release's. Release & QA should record that, and rerun them on a mirror with #2380 once it is live. Next: Release & QA's re-check.",
+    "role": "CTO"
+   },
+   "n": 21284,
+   "at": "2026-12-24T19:49:25Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "release",
+    "body": "Handed over (#2383 release path): PR #2881, releases/handover/support-follow-2380.zip, sha256 6e2c4ce9cfc3ee2c0a05db935c7040209066e81d446f9b7dd44042b15f73996d, built on Sync 2026-12-24 18:34 UTC. Gates: build Go 21283. Tier 4 asked of the CTO session (session_01CXLi5hT79qEYe9Kewj454P). The structured planning Go and design notpage were asked of the PM. The workflow sends and merges.",
+    "role": "builder"
+   },
+   "n": 21285,
+   "at": "2026-12-24T19:49:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning gate (PM, session manager), structured: Go, as recorded in move 21067 (ADR manager 21004, CTO 21005, Tier IV ruling 21006).",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21286,
+   "at": "2026-12-24T19:49:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "mockup",
+    "role": "designer",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-box-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-box-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-long-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-long-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-held-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-held-390.png",
+    "note": "Round 3 after cognitive-load 21276 and editorial-director 21277 changes: held note in its own sentences (doneWhenHeld); a refusal once, in the form's note, cleared on typing; FAQ 0050/0080 wording. done_when_whole.mjs 36/0, done_when_whole.php 33/0, b1_actions.mjs 70/0."
+   },
+   "n": 21287,
+   "at": "2026-12-24T19:50:16Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA review, Build, round 2: Go. Reviewed the build at 610269ff4 (builder move 21280): fresh copies of site-new (SupportQueue.php md5 7278b4ce), with and without the live pause file, MariaDB lv_qa; the recorded diff matches site-new byte for byte, and the zip holds the same 5 files as release.json's scope. The round-1 findings (move 21271) are fixed. (1) working() now holds a paused ticket only while one of its tasks is Queued, unsent and not waiting on an event. r5 is 45/0 on base and new, with and without the pause file (round 1: 45/8 on new with the pause file). Its fixture change makes the Urgent-Resolving task a real wait, as r5t section 7 and task_states (e) did: made to the rule, not weakened. (2) The Undo now stands: my round-1 probe on new gives the undo ok, the task back to No-go after the derive, and 1 withdraw line (round 1: Withdrawn again, 2 lines). live_rederive (l) tests it with 4 checks, all PASS. (3) rerunMachineStops checks rowCount() === 1. (4) release.json names LIVE_BUDGET, verifyOnEntry's GET_LOCK and support_tick's printed held line as reviewed by reading. (5) The evidence says 52/0, and the map lists namesRelease, lastLine, ENGINE_FILES and verifyOnEntryLocked. Tests: live_rederive 52/0 on new with and without the pause file; on base it fails (FAIL lines, then a fatal error at live_rederive.php:108); scenario (a) PASS. Regression, before vs after, with and without the pause file: every FAIL and fatal line is identical. Passes: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, lost_calls 4/0, task_contract 31/0, r5 45/0, r5d 13/0, r5g 6/0, r5i 16/0, ticket_true 15/0, ticket_tz 8/0, test_support_pause, test_guard_sweep_r8. Failing the same on both sides: dispatch_ref 2, r5a 64/66 (65/66 with the pause file), r5f 2 (a fatal error with the pause file), lost_calls 3 and r5h 5 with the pause file, r5t's fatal error with it; task_states skips with it. no_dead_ends and session_door on main (since #2380's test commit ee074be1b) call #2380 code that is not on live, and stop on both sides alike. Their round-1 versions (6d8373e6a) give no_dead_ends 22/0 (no pause file) and session_door 96/97, identical before and after. php -l clean, PHP 8.0 only. map_check Go; rules_check.failure_problems empty (with the mirror). Conditions, not defects: the final zip is rebuilt after the #2380 rebase (both change SupportQueue.php as whole files), so live_rederive and this regression run again on the rebuilt files before the build gate; the build gate (--gate build --sha) is recorded on that final zip.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21288,
+   "at": "2026-12-24T19:50:22Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/handover-2380/handoffs/2380-faq-0040.diff (FAQ 0040's new words, text only: no page layout changes, so no 1280/390 mockup)",
+    "note": "Design: no page or layout changes. The one visible change is FAQ 0040's added sentence about Queued tasks waiting for their work-list item's own run (shipped in support-follow-2380.zip). Reviewers: content-editor, editorial-director."
+   },
+   "n": 21289,
+   "at": "2026-12-24T19:50:41Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on the handover zip support-follow-2380.zip (PR #2881), sha256 6e2c4ce9\u2026996d, which I verified from claude/handover-2380. It is high-risk because it touches app/lib/GaugeTasks.php (PIPELINE). I diffed every file against the mirror at Sync 2026-12-24 18:34 UTC.\nGaugeTasks: $lastInserted is reset at the top of add() and set only on INSERT, and a TicketGuard or duplicate return leaves it 0, so fromGit links a ticket only when this move made it. The TicketIntake path keys on 'made task #'; if that wording changes, it simply doesn't link (it fails safe).\nsupportClosed: it runs from pmEvent on every stage move, but costs one indexed SELECT and returns at once unless the ticket is cleared or undone. On close it calls SupportRun::onWork('closed') and wakeFollowers, capped at 30 a run, with a guarded UPDATE so each task wakes only once. It catches everything and opens a system ticket on failure. None of withdraw, stage, done, clearFix or undo (or their callers) is inside a transaction, so SupportQueue::ensure's DDL commits nothing early.\nSupportIntake: GET_LOCK is released in finally before the tasks are added, and the lock-alarm flag stops it recursing. The follow marker is written only by code: receive's $follow comes only from linkWork, and followed() checks the agent, the evidence and the body together. SupportQueue::addOnly tolerates only 1060/1061 and its ALTERs stay add-only. The session map now caps tier at 1-4 and priority at 2-4, in line with R20 and 0183 \u00a71. The dateless system ids are fine.\nNo money, nations or privacy paths. TestAccounts changes only an id string. No migration, no data_reason, no drops.\nNit, not blocking: add() calls linkWork, and on a failure linkWork can open a system ticket through add(), which resets $lastInserted. fromGit's second linkWork is then skipped, so the session's Done when is not copied onto that support ticket. Go.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "6e2c4ce9cfc3ee2c0a05db935c7040209066e81d446f9b7dd44042b15f73996d"
+   },
+   "n": 21290,
+   "at": "2026-12-24T19:50:46Z"
+  },
+  {
+   "session": "cognitive-load (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "Round 3: A and B taken. donewhen-long-390 shows one current state: the size line's '8,999 of 8,000 characters: 999 over; shorten it or split the ticket before Save.' with no stale refusal and no second notice; the test checks that typing clears it and that a refusal shows once. The held note reads in its own sentences: 'Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut).' with \u270e beside it, and the item and length variants match. Every state now says what is wrong, by how much, and the one step that fixes it. Pass."
+   },
+   "n": 21291,
+   "at": "2026-12-24T19:50:51Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "Round 3: pass. The stale refusal is fixed: in donewhen-long-390 the form shows only the size line once the text is changed, and a refusal shows once, as a sentence. FAQ 0050 and 0080 are as written, and 0080's sentence is back in one piece. I'm content with the held note in its own sentences: 'Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut).' It is clearer than the round-2 colon chain, and it reads the same in the list, in Verify now's reason ('\u2026 Details, Done-when \u270e fixes it.') and in the PM's question. The three variants (items, item length, characters) follow one pattern."
+   },
+   "n": 21292,
+   "at": "2026-12-24T19:50:55Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "result",
+    "body": "Design gate ready for the PM's approval: all six named reviewers pass on the round-3 mockup (21287): ui-ux-reviewer 21274, advocate-staff-views 21275, content-editor 21278, release-qa-lead 21279, cognitive-load 21291, editorial-director 21292 (rounds 1-2 changes taken: no browser cut, size line wraps with the fix in en-US numbers, amber #8f5600 with words 'not read by Verify', held note in its own sentences with a \u270e that opens the form, a refusal once and cleared on typing, FAQ 0050/0080). Draft on claude/donewhen-whole cf114c1; done_when_whole.php 33/0, done_when_whole.mjs 36/0, regression lines unchanged; map_check and rules_check Go. Build notes carried: the 65,535-byte Undo refusal test; a thread 'Refused (' check in the browser test. Next: the PM's design approval, then Build after #2380 and #2385 are live.",
+    "role": "builder"
+   },
+   "n": 21293,
+   "at": "2026-12-24T19:51:13Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "Tier 4 Go (CTO session_01CXLi5hT79qEYe9Kewj454P, move 21290) on sha 6e2c4ce9cfc3. Its nit, not blocking and not fixed in this zip: a linkWork failure whose system ticket goes through GaugeTasks::add would reset $lastInserted, so fromGit would skip that move's Done-when copy (the next linkWork takes it). Gates now: planning 21286, build 21283 and tier4 21290 are Go; design is waiting on the content-editor and editorial-director (mockup 21289), then the PM's approve.",
+    "role": "builder"
+   },
+   "n": 21294,
+   "at": "2026-12-24T19:51:18Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "Voice and shape fit 0057/R16 (staff page, plain words, one paragraph, closing staff line kept). Two fixes. (1) Accuracy: 'they start by themselves as soon as the item is closed or withdrawn' overstates it: only GaugeTasks' clear, done, withdraw and undo paths wake at once (supportClosed -> onWork 'closed'); merge, retire and the other close paths, and the 24-hour idle rule, wake only on SupportRun::watchdog's next run. 'a day' should say 24 hours. (2) Consistency: the task's own line reads 'waiting for Work #N (its run on the Work queue)' and the neighbouring FAQs say 'Work ticket' 35 times; 'work-list item' (used only here and in 0090) should be 'Work ticket'. Exact words: in the Queued list replace 'waiting for its work-list item's own run' with 'waiting for its Work ticket's own run (the line names it as Work # and its number)'; replace the whole sentence 'A ticket opened the moment its work-list item is made ... nothing done for a day.' with: 'A ticket opened the moment its Work ticket is made follows that Work ticket's run: while the Work ticket is open and has had something done in the last 24 hours, its tasks wait, so the same work is never started twice. When the Work ticket is cleared or withdrawn, they start by themselves at once; when it is closed another way (merged or retired, for example) or has had nothing done for 24 hours, they start on the system's next check.' Rest unchanged. Optional follow-up, not this gate: 0090's 'work-list item' to 'Work ticket'."
+   },
+   "n": 21295,
+   "at": "2026-12-24T19:51:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2387,
+   "design": {
+    "kind": "approve",
+    "note": "PM (session manager): all six named roles passed round 3 (mockup 21287): ui-ux-reviewer 21274, advocate-staff-views 21275, content-editor 21278, release-qa-lead 21279, cognitive-load 21291, editorial-director 21292."
+   },
+   "n": 21296,
+   "at": "2026-12-24T19:51:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "Done-when 4 proof run: #2380 handed over on PR https://github.com/degraffics/traversence/pull/2881 (support-follow-2380.zip, sha256 6e2c4ce9\u2026). release-send run 51655994025's pick read it and waits, as designed: planning gate not yet seen as a structured record, design not yet approve/notpage, tier4 missing (pipeline file). Pending runs collapse to one per the concurrency group (the others show 'cancelled'; every run scans all handover PRs). Watching the next runs.",
+    "role": "builder"
+   },
+   "n": 21297,
+   "at": "2026-12-24T19:51:37Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Mostly true to the code: the Queued reason ('waiting for its work-list item's own run') matches SupportRun::onTask's followed() wait; 'open and being worked on' matches followed() (cleared_at/undone_at NULL and stage_at or a control_ticket_sessions record within WAIT_HOURS=24); 'nothing done for a day' matches; 'work-list item' is the term 0090 already uses; plain words, staff-only line kept, anchor unchanged (question not reworded). One overclaim: 'they start by themselves as soon as the item is closed or withdrawn' \u2014 only GaugeTasks' done/withdraw (pmEvent), undo and clearFix call supportClosed and wake at once; the other close paths (QueueReview merge and retire, FlowGuard, SystemTickets, DecidingPm, SiteHealth) wake only on SupportRun::watchdog via SupportQueue::tick's sweep, the 5-minute support_tick; the idle-a-day wake is also on that check. Replace the sentence from 'so the same work' to the end of it with: 'so the same work is never started twice. They start by themselves once the item is closed or withdrawn (at once when it is finished, withdrawn or undone on the Work queue; within five minutes, on the queue's next check, when it is closed another way, such as a merge or a retirement), or once it has had nothing done for a day (no stage move and no session on it in 24 hours).'"
+   },
+   "n": 21298,
+   "at": "2026-12-24T19:51:45Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Round 2: true to the code. The Queued line ('Work # and its number') matches onTask's wait 'waiting for Work #N (its run on the Work queue)'. The wait condition (open, with a stage move or a session in the last 24 hours) matches followed(): cleared_at and undone_at NULL, stage_at or control_ticket_sessions within WAIT_HOURS. 'At once' when finished, withdrawn or undone matches GaugeTasks::supportClosed's callers (done and withdraw through pmEvent, undo, clearFix). 'On the queue's next check, within five minutes' for other closes (QueueReview merge and retire, FlowGuard, SystemTickets, DecidingPm, SiteHealth) and for 24 hours idle matches SupportRun::watchdog's wakeFollowers via SupportQueue::tick's sweep on the 5-minute support_tick. 'Work ticket' is the term the other entries use most. Plain words, nothing overclaimed, the question and its anchor unchanged, Staff only kept. A note, no change needed: the watchdog wakes at most 30 tasks a run, which only matters in a pile-up."
+   },
+   "n": 21299,
+   "at": "2026-12-24T19:52:25Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "Round 2: pass. Read the whole paragraph again against the code. 'Work ticket' is used throughout and the Queued-list words are as asked. The timing is true: finished (done or clear), withdrawn and undone wake at once (GaugeTasks::supportClosed -> SupportRun::onWork 'closed' -> wakeFollowers). Other closes and the 24-hour idle rule wake on SupportRun::watchdog, which runs from support_tick every 5 minutes on live (Scheduler::JOBS; SupportQueue::tick -> SupportRun::sweep -> watchdog). '(a stage move or a session on it)' matches followed()'s stage_at and control_ticket_sessions test. The voice fits the neighbouring 180-work-queue files and 0057/R16. One edge case, not a blocker: wakeFollowers wakes at most 30 a run, so a larger backlog takes another 5-minute run. Optional follow-up outside this gate: change 0090's 'work-list item' to 'Work ticket'."
+   },
+   "n": 21300,
+   "at": "2026-12-24T19:52:34Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate on the rebuilt zip e28d5e137e7d: branch zip sha equals scratchpad send zip; all 8 files cmp-identical to /home/user/w2380; against the old zip 6e2c4ce9cfc3 only app/ui/faq/180-work-queue/0040-support-task-states.md differs (release.json and 7 code files byte-identical; FAQ wording passed by content-editor 21299 and editorial-director 21300); session_door.php 115 of 115 pass; earlier Go 21283 on 6e2c4ce9cfc3.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf"
+   },
+   "n": 21301,
+   "at": "2026-12-24T19:53:40Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "FAQ 0040 rewritten from both round 1 reviews and passed in round 2 (content-editor 21299, editorial-director 21300). Handover zip rebuilt, PR #2881 at 7cdef9edc, sha256 e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf; only the FAQ differs from 6e2c4ce9cfc3. Build gate Go on the new sha (21301). Waiting on: the CTO's Tier 4 re-record on the new sha, and the PM's design approve. Optional follow-up from the editors: FAQ 0090 also says 'work-list item'.",
+    "role": "builder"
+   },
+   "n": 21302,
+   "at": "2026-12-24T19:53:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2380,
+   "design": {
+    "kind": "approve",
+    "note": "PM (session manager): FAQ 0040's new wording passed round 2 by the content-editor (21299) and the editorial-director (21300) on mockup 21289; no other page change. Zip sha256 e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf."
+   },
+   "n": 21303,
+   "at": "2026-12-24T19:54:07Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt handover zip support-follow-2380.zip (PR #2881, commit 7cdef9ed), sha256 e28d5e13\u2026a477cf, which I verified from the branch. I unzipped both zips and compared them: the only difference from 6e2c4ce9 (my Go, move 21290) is app/ui/faq/180-work-queue/0040-support-task-states.md. release.json and the seven code files are byte-identical. The new FAQ text matches the code: a 24-hour activity window (WAIT_HOURS, stage_at or a session record); an immediate wake on done, withdraw or undo through GaugeTasks' close paths; other closes picked up by the watchdog. One wording check for the FAQ's owner, not blocking: 'within five minutes' should match the watchdog's clock cadence in Scheduler::JOBS. Go, as in 21290.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf"
+   },
+   "n": 21304,
+   "at": "2026-12-24T19:54:19Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 1839fa4c3fadf7a9d467f0c31d6da22ad0ec7a97 for PR #2881 support-follow-2380.zip (sha256 e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21305,
+   "at": "2026-12-24T20:01:08Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2380,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2881 support-follow-2380.zip (sha256 e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf): support-follow-2380.zip is in main (1839fa4c3, PR #2881), run https://github.com/degraffics/traversence/actions/runs/51656715999.",
+    "role": "release-send"
+   },
+   "n": 21306,
+   "at": "2026-12-24T20:01:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "Done-when 4 proof run #2380: release-send.yml sent PR https://github.com/degraffics/traversence/pull/2881 at 20:01:06 UTC and merged it at 20:01:15 (merged_by github-actions[bot], checked by no_person.py); Live as release #847 at 20:01:38 UTC per the session manager. no_person.py 2380 still waits for the Live byte-checked record and the session manager's list_events record ('no person: 0 permission_response events in session_01CXLi5iArtAUWbgwh2groM2'). release_send_only stays false until both are in.",
+    "role": "builder"
+   },
+   "n": 21307,
+   "at": "2026-12-24T20:02:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "no person: 0 permission_response events in session_01CXLi5iArtAUWbgwh2groM2 (read by the session manager with list_events, kinds other and control_request, from 19:49 UTC, before PR #2881 opened, to 20:02 UTC, after Live 20:01:38: queued notifications and prompt suggestions only).",
+    "role": ""
+   },
+   "n": 21308,
+   "at": "2026-12-24T20:02:55Z"
   }
  ],
- "last_n": 21273
+ "last_n": 21307
 }

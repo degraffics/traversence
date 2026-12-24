@@ -1,0 +1,137 @@
+{
+    "id": 847,
+    "title": "Support intake follow-ups: a Work ticket's support ticket follows its run; no old ticket linked; dateless system ids; session tier and priority capped; one tick",
+    "why": "Follow-ups from #2374's reviews (handoffs/2380-plan.md; Planning Go, PM move 21067). The ADR manager's condition (move 20959): queue.py new linked an OLD Work ticket found by the duplicate check, ahead of #2334's 10-at-a-time migration. linkWork on every new Work ticket would start a second agent run for the same work once the pause lifts. System ids with a date opened one ticket a day. A session could set Tier V and Critical. Two receives of the same record could make two tickets. Tier IV ruling, move 21006: a ticket opened as its Work ticket is made follows that ticket's run (decisions/0184 §5's note of 2026-12-24).",
+    "proposals": "",
+    "zip": "support-follow-2380.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-24 20:01:30",
+    "staged_at": "2026-12-24 20:01:32",
+    "vetted_at": "2026-12-24 20:01:35",
+    "live_at": "2026-12-24 20:01:35",
+    "files": {
+        "app/ui/faq/180-work-queue/0040-support-task-states.md": {
+            "sha": "4e3d9b0e5f705fcd20d11489c25a160b81435c073c3ad0815df462109695e954",
+            "size": 1467,
+            "live_was": "a223ab94974b3b4a914760d3ef9b267119847a07d4c8fe7c52f5d512e6b11bcb",
+            "existed": true,
+            "old_sha": "a223ab94974b3b4a914760d3ef9b267119847a07d4c8fe7c52f5d512e6b11bcb"
+        },
+        "app/data/support-intake-map.json": {
+            "sha": "1dccd8d024cbe006f72c5bfaeabc499a34ba257a747c88c3681a800b5470cdf3",
+            "size": 11627,
+            "live_was": "56bffccc98579317a1c161792022bfba1e5c576aff605f2072a127a886ecc4f5",
+            "existed": true,
+            "old_sha": "56bffccc98579317a1c161792022bfba1e5c576aff605f2072a127a886ecc4f5"
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "078365224db444fb97fd3fbeab28cf600997fa82c0363f9d62655e81d71947b5",
+            "size": 171051,
+            "live_was": "5fd4c5b091a5d2bc346c86f68e7f47ef77d0a1306f482c9dfdba7707bba92d19",
+            "existed": true,
+            "old_sha": "5fd4c5b091a5d2bc346c86f68e7f47ef77d0a1306f482c9dfdba7707bba92d19"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "f20ea6636ae73898953469342d8a296991e1f5a3d9403744ebeb9d485db09bde",
+            "size": 33808,
+            "live_was": "5544232a8001da91a48b4f7035a6e688d3e095ec1c5e9d3f5161ec74a0f8e3a7",
+            "existed": true,
+            "old_sha": "5544232a8001da91a48b4f7035a6e688d3e095ec1c5e9d3f5161ec74a0f8e3a7"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "c9f057cae330f71e26572c32a2de72b5297a11aac3a0306425493082af943b12",
+            "size": 160389,
+            "live_was": "6009ceaa9a42147f3cc79277f73bdacff082d4c425c82b6fd4814b8e79a2f71f",
+            "existed": true,
+            "old_sha": "6009ceaa9a42147f3cc79277f73bdacff082d4c425c82b6fd4814b8e79a2f71f"
+        },
+        "app/lib/TestAccounts.php": {
+            "sha": "9f01737a67230075efc4e186046c379e3fb7f44ea9988bd07a003e3bf1b3c724",
+            "size": 14860,
+            "live_was": "9b3c31ed6a0c35e227cf6bbbaa599677d639860532ef918beb28c8ef2514cfde",
+            "existed": true,
+            "old_sha": "9b3c31ed6a0c35e227cf6bbbaa599677d639860532ef918beb28c8ef2514cfde"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "c620c323571b7fdec0a2d460845d4c7fb75437eb1f8b5276929dfd7e33f7c46d",
+            "size": 125899,
+            "live_was": "99b282e97b453a37a1e81881f2e930a6fb9aa5ac046e9fc07825c7d1d957da7c",
+            "existed": true,
+            "old_sha": "99b282e97b453a37a1e81881f2e930a6fb9aa5ac046e9fc07825c7d1d957da7c"
+        },
+        "website/api/queue-pull.php": {
+            "sha": "230281f9b41b5ed9b984d114b43ae7d60a9439bd8078aabd9f393d2056dd9ffa",
+            "size": 4923,
+            "live_was": "2cc17b5cdcb496a1c83d585f2e7d3af4a54eae0013d1c1ef838cbe9c81771ab3",
+            "existed": true,
+            "old_sha": "2cc17b5cdcb496a1c83d585f2e7d3af4a54eae0013d1c1ef838cbe9c81771ab3"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-24T20:01:38+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "6 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-24T20:01:28+00:00",
+            "by": 0,
+            "msg": "Uploaded support-follow-2380.zip: 8 files."
+        },
+        {
+            "at": "2026-12-24T20:01:30+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-follow-2380.zip (git 915bf357ca)."
+        },
+        {
+            "at": "2026-12-24T20:01:30+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-24T20:01:33+00:00",
+            "by": 0,
+            "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-24T20:01:35+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-24T20:01:35+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-24T20:01:37+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
