@@ -210,7 +210,11 @@ try {
     $openQ = (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $j AND action = 'reply' AND status = 'No-go' AND next_step LIKE '%Question to %'")->fetchColumn();
     $ok('(j) after a fresh Verify the failed address gets no second email, and the tier rises no further', $mailFor($j) === 1 && (int) $S::ticket($pdo, $j)['tier'] <= 2 && $verifies($j) === 2, [$mailFor($j), $S::ticket($pdo, $j)['tier'], $verifies($j)]);
     $ok('(j) and at most one Reply task asks its question (a later copy is withdrawn, naming the one that stands)', $openQ <= 1, $pdo->query("SELECT id, task, status, next_step FROM support_tasks WHERE ticket_id = $j AND action = 'reply'")->fetchAll(PDO::FETCH_ASSOC));
-    $ok('(j) the way on says what the 7-day close means here (no false wait for a reply)', strpos($R::REPLY_NEXT, 'notes the reply could not be delivered') !== false && strpos($R::REPLY_NEXT, 'reaches them another way') !== false);
+    $ok('(j) the way on says what the 7-day close means here (no false wait for a reply)', strpos($R::REPLY_NEXT, 'the thread already says the reply was not delivered') !== false && strpos($R::REPLY_NEXT, 'reaches them another way') !== false);
+    $pdo->exec("UPDATE support_tickets SET status = 'Pending', pending_kind = 'requester', pending_detail = 'the reply bounced', status_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 3 DAY) WHERE id = $j");
+    $m0 = $mailFor($j); $S::tick($pdo, null, null, function ($p, $t, $title, $body, $thing) use (&$mail) { $mail[] = ['ticket' => (int) $t['id'], 'title' => $title, 'body' => $body]; return ['pulse' => 'delivered', 'email' => 'sent', 'detail' => '']; });
+    $ok('(j) the 2-day reminder is not sent to an address a reply failed to, and says so (ADR manager, Planning round 4)', $mailFor($j) === $m0 && $lines($j, 'Reminder not sent (2 days with no reply): the reply of line #%') === 1, [$mailFor($j), array_slice($S::thread($pdo, $j), -2)]);
+    $ok('(j) replyWhy tells the truth for a ticket with an address but no account', strpos($S::replyWhy(['merged_into' => null, 'status' => 'Verifying', 'sender_uid' => 0, 'channel' => 'Founder', 'sent_by' => 'jo@example.org']), 'the Reply step emails its reply there') !== false);
     $ok('(c) the standing-Go line names the call and when it was sent (Tier IV 21336)', $lines($c, 'Verify is not sent again: Verify by code (call sv-%), sent 20%UTC, read every Done-when item Go%') === 1);
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
