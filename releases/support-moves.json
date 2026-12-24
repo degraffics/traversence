@@ -2100,6 +2100,24 @@
    ],
    "evidence": "item 1 Unread; item 2 Unread; item 3 Unread; item 4 Unread; item 5 Unread; item 6 Unread; item 7 Unread; item 8 Unread; item 9 Unread",
    "session": "support-live-read (workflow run 51462434307)"
+  },
+  {
+   "n": 238,
+   "task": 177,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Done-when: per-check test paths named (live mirror Sync 2026-12-23 22:45 UTC: page.php 26/26, page.mjs 40/40, gate.php 100/100).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "1. /admin/config/directupload?ticket=<qualifying> \u00b7 Founder \u00b7 1280, 390 \u00b7 #du-ticket shows the ticket number as text (no input) (tools/support-step3-tests/page.php: the ticket number is text with a link to the ticket, never an input) and #du-pre lists 5 items, each ok or a named missing \u00b7 tests page.php, page.mjs.\n2. Same, ticket at Planning or with no Done-when \u00b7 #du-pre names the missing item with its way forward; both send buttons disabled with that title (tools/support-step3-tests/page.php: a ticket still at planning with no Done-when names both, each with its way forward, and the manual way is not offered a wake).\n3. Same, a file held by another ticket \u00b7 #du-claims row shows tag bad, the holder's ticket and who (tools/support-step3-tests/page.php: shows only the failing item, with who holds it and the way forward); both buttons disabled; no claim written (tools/support-step3-tests/page.php: no claim is written).\n4. Same, all files held by this ticket \u00b7 package button enabled (tools/support-step3-tests/page.mjs: reason and sentence wake both); one click after TvAsk.gate applies (tools/support-step3-tests/page.mjs: the package asks once, then posts act package); a deliveries/direct-*.json delivery exists (tools/support-step3-tests/gate.php: a delivery is logged with each file's hash); ticket record written (tools/support-step3-tests/gate.php: it is said on the named ticket, with its reason and its Undo); linked ticket opened with the reason.\n5. Manual: one loose file and one zip each apply (tools/support-step3-tests/gate.php: the files are on the live site; tools/support-step3-tests/gate.php: a loose file is wrapped as a zip at its site path); a zip with a migration (tools/support-step3-tests/gate.php: a migration is refused, nothing written), bootstrap-super-admin.php (tools/support-step3-tests/gate.php: the never list is refused, nothing written) or a path outside the three roots (tools/support-step3-tests/gate.php: a path outside app, website and trvgo is refused) is refused \u00b7 gate.php.\n6. /admin/config/directupload with no ticket \u00b7 Founder \u00b7 lists qualifying tickets with Open links (tools/support-step3-tests/page.php: it lists the tickets that qualify, each linking in with its number).\n7. Non-Founder (Test Executive) \u00b7 1280, 390 \u00b7 every control disabled (tools/support-step3-tests/page.mjs: other staff: every button is disabled with the reason as its title), title 'Only Jason (the Founder), signed in on the Founder's own staff login'; scrollWidth <= 390; .ak-card margins 3px.\n8. Every [data-tv-status] text begins 'Next:' and never contains 'Success' (tools/support-step3-tests/page.php: every status line is a next step, never); no alert(, confirm(, prompt( in the source (tools/support-step3-tests/page.php: nothing uses a browser dialog).\n9. Live: no upload made by the verifier; Test Executive read after Live.",
+     "cite": "Jason, 2026-12-18: 'Approve both' (handoffs/direct-upload-r3-plan.md: its items name the tests page.php, page.mjs and gate.php); item 9 dropped by Jason 2026-12-23 (Work #2261 move 20635). Item wording unchanged.",
+     "reason": "Project Manager: each check that an existing test reads now names that test and its PASS line, so Verify by code counts it read only through that test's own line (rule agreed with #2263 B4's builder). Checks no test covers are left bare and stay Unread: #du-pre's 5 items (the page shows 4 of 4), both buttons disabled for a held file (the manual way can wake), the linked ticket (the test says no new ticket), and item 9."
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
