@@ -2942,6 +2942,33 @@
    "run": "51653936675",
    "evidence": "Actions run 51653936675 started (call st-261-261224193502)",
    "session": "st-261-261224193502"
+  },
+  {
+   "n": 288,
+   "task": 261,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: Verify by code (run 51651334651, call sv-2-261224191727) gave 5 Go, 0 No-go (page.php, page.mjs, gate.php all passed). Only open question: task #248 (Delivered reply to the requester, again) stops with no reply text. The earlier PM attempt (task #247) was refused: 'This request came in as Founder with no account to write to' (SupportQueue.php:738), so a site reply can never be delivered on this ticket and re-running #248 repeats the same No-go. R4/R20: the CEO session is the only one that writes to Jason; R19: email to Jason through the site's own email is a standing OK. Decided here, Tier I.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #248 cannot deliver: the requester came in as Founder with no account, so Reply is refused by code. It is withdrawn, not re-run. The verified result (Verify by code: 5 Go, run 51651334651) is told to Jason by the CEO through the site email, and the CEO records the delivery on this ticket so the Resolved gate can pass.",
+     "cite": "decisions/0184 section 5 (Reply Go only when delivered); CLAUDE.md R4, R19, R20; SupportQueue.php:738"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 248,
+     "reason": "Founder request with no account: a site reply is refused (no account to write to). Replaced by a CEO task that reaches Jason by the site email."
+    },
+    {
+     "type": "task_add",
+     "task": "Tell Jason (Founder, no account) by the site email that the direct-upload ticket-number auto-fill is verified (5 of 5 Done-when Go, run 51651334651, https://github.com/degraffics/traversence/actions/runs/51651334651) and record the delivery on this ticket, so Resolved can follow",
+     "action": "reply",
+     "agent": "CEO"
+    }
+   ],
+   "session": "st-261-261224193502"
   }
  ]
 }
