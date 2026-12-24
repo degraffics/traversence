@@ -4759,6 +4759,23 @@
    },
    "n": 21535,
    "at": "2026-12-24T23:29:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "The test database can't start when the image registry refuses: site-test-setup pulls public.ecr.aws/docker/library/mariadb:10.11 on every job, and ECR Public answered 'Data limit exceeded' three times (support verify run 51684491460 at 23:14 UTC; support-task run 51685975668 at 23:25 UTC). The job dies with nothing tested",
+    "why": "Verify by code, support tasks and release-send all use .github/actions/site-test-setup; one registry limit stops ticket 2's Verify and its reader task. R38: outside services are called within their limits, cached and with a fallback, never hammered.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "site-test-setup gets the MariaDB 10.11 image from a cache or a second registry when the first refuses, retrying with backoff; a run whose image still can't be had records the cause on its ticket instead of dying silently; a test simulates the refused pull",
+    "type": "issue",
+    "words": "Verify by code, support tasks and release-send all use .github/actions/site-test-setup; one registry limit stops ticket 2's Verify and its reader task. R38: outside services are called within their limits, cached and with a fallback, never hammered.",
+    "refs": []
+   },
+   "n": 21536,
+   "at": "2026-12-24T23:31:03Z"
   }
  ],
  "last_n": 21528
