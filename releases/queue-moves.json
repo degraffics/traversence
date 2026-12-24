@@ -6279,6 +6279,22 @@
    },
    "n": 21220,
    "at": "2026-12-24T19:13:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+    "why": "Found 2026-12-24 ~19:15 UTC: SupportRun::applyActions set_field done_when keeps mb_substr($v, 0, 2000); ticket TRV-20261218-00002's 9-item Done-when (support move 243) was cut to 5 items, so its Verify (move 283) read 5 and would have resolved the ticket on half its checks. A silent cut breaks 'words kept true' (R8) and no dead ends (R26).",
+    "source": "sync-app/lib/SupportRun.php:1356 (mb_substr 0, 2000); support moves 243, 283; live read 2026-12-24 19:1x (Done-when now: 5 items)",
+    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "level": "routine",
+    "asked_by": "session manager (machinery, move 20950)",
+    "done_when": "1. set_field done_when longer than the column or limit is refused with the limit named, never cut; or the limit is raised to the TEXT column and the refusal applies beyond it.\n2. Every place that cuts a Done-when (packet, thread line, verifyItems' 20-item cap) says so on the ticket instead of dropping items silently.\n3. Tests; ticket 2's full 9-item Done-when is set and read whole by Verify."
+   },
+   "n": 21221,
+   "at": "2026-12-24T19:14:09Z"
   }
  ],
  "last_n": 21220
