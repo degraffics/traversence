@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2330,
-   "record": {
-    "kind": "result",
-    "body": "Opened for Jason (2026-12-19 12:40 UTC); sent into the Support queue by release intake-2330 (PR #2807). A page change: Design (mockup at 1280 and 390) comes before Build.",
-    "role": "Senior CEO"
-   },
-   "n": 20619,
-   "at": "2026-12-19T12:42:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "new": {
     "gauge": "area:support",
     "what": "Queue files on main can't be broken: support-task runs write moves only through support_move.py, and an unparseable releases/*.json is refused",
@@ -4629,7 +4618,20 @@
    },
    "n": 21018,
    "at": "2026-12-24T16:36:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2376,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "ref": "design/2376-design-gate/@861b98e (PR 2866)",
+    "note": "UI/UX reviewer: changes, two items (#2376, 861b98e; held-adr, held-adr-waiting, adr-done, adr-changes at 1280 and 390). No sideways scroll; the new first row and the next line read in order. Changes: (1) The ADR manager now has two rows with the same name: the first ('ADR manager: check to come (Planning)') and one among the reviewers ('ADR manager: review to come' / 'asked for changes'). A reader can't tell them apart, and in adr-done the first is green while the second still waits. Name each by its step: 'ADR manager \u00b7 Planning check' and 'ADR manager \u00b7 mockup check' (one name, one step; R23 each state line says what it is). (2) The mockup-check row's description carries the note's internal format ('\"<behaviour>: <source>\" (a decision 0154 \u00a76, a rule R23, faq.md#\u2026, \u2026)'), eight lines at 390. Keep the line to what it checks ('Checks that each behaviour the mockup shows has a decision that sets it'); the note format belongs in the reviewer's instructions or FAQ (R16), not the panel. Outside this change but worth its own ticket: a 'changes' row uses the same orange Note as a review still to come (README's pre-existing list); now that the ADR row can ask for changes it matters more. One panel role only."
+   },
+   "n": 21019,
+   "at": "2026-12-24T16:37:11Z"
   }
  ],
- "last_n": 21018
+ "last_n": 21019
 }
