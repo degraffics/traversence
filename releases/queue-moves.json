@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50309470628)",
    "id": 7,
-   "stage": "building",
-   "n": 20326,
-   "at": "2026-12-18T13:57:10Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50309470628)",
-   "id": 7,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50309470628 delivers it now, group \"after-launch-ui\", P3, team: builder, design, verifier; with #7, #9. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -4502,7 +4495,20 @@
    },
    "n": 20725,
    "at": "2026-12-24T14:12:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "ref": "design/2372-cart/cart-mockup.html@ab9f5b7 (PR #2840)",
+    "note": "UI/UX reviewer: changes, two items (round 9, ab9f5b7). All 17 states rendered at 1280, 390 and 360: no overflow, no script errors, targets at least 30px (the state strip is mockup chrome), phone fields 48px/16px, the #shipaddr summary fix holds, the grouping by paying account, both wallets, the expired card greyed with Update, declined/neterr saying 'Nothing was charged', the empty state, the guest path and both done screens (time with its zone, R27) all pass. Changes: (1) At 1280 the Review states lost their right column (r7 note b), so the primary action sits at the bottom of a long card: Place order at y=847 of a 900px window, and in #neterr 'Try again' at y=903, below the fold. Keep the lines once, but give 1280 a right column with Total today and the button (no lines), so the action is always in view next to the total (Baymard; R23 'one button where it's shown'). (2) #placing: Not you?, Billing Edit and Edit cart stay live while the order is being placed. Grey them with the reason ('Placing your order\u2026') until it finishes or fails (R23 disallowed actions greyed with the reason; no change mid-charge). One panel role only; it does not clear the mockup for Build or Jason."
+   },
+   "n": 20726,
+   "at": "2026-12-24T14:12:21Z"
   }
  ],
- "last_n": 20725
+ "last_n": 20726
 }
