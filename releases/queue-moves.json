@@ -6348,6 +6348,17 @@
    },
    "n": 21230,
    "at": "2026-12-24T19:25:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r9 (Release & QA): No-go. Commit 07813c2 (PR #2874), diff ea81c5f..07813c2, read with move 21224 and handoffs/2383-build.md r9. QA: release_send_test 25 OK; gates_test 18 OK; test_db_config_test 7 OK; pytest session_hooks+test_land+send_runs_tests_2067+send_ticket+send_prestage 71 passed. Mutations (scratch worktree, removed): land not calling door() -> release_send_test fails; cmd_land ignoring territories -> fails; ident() taking free text -> gates_test fails; who() taking another session_ -> gates_test fails; high_risk ignoring in_territory -> both fail. send.py without --door-only: every change is behind a.door_only, so current sessions are unaffected; releases/rules.json release_send_only still false. Fixes (1) and (4) as Tier 4 asked. MUST FIX: (a) territories() misparses the real constant. On the newest copy in git (research/ai-results/ready/team-pm-8/files/app/lib/TeamRunner.php) it finds 42 entries, stopping at address: the apostrophes in its comments (0179's, 0066's) break the quote pairing, so nations and privacy are never found (Landmarks, Nations, HeldNames, Auth, StaffLogin, People, AccountDeletion, /privacy.php, /place/landmark.php, app/storage/). Leading-slash folders (/api/auth/, /user/domains/) never match website/... names either. Fix: strip PHP comments before parsing, map /x to website/x with a prefix match, and test against the real constant text (the fixture's format is not the mirror's). (b) No test pins --door-only: dropping it from door() (then land would run the PR's named tests and chain test in the job holding the write token), or making guard ignore it, passes every suite. Test that door()'s command carries --door-only, and that send.py --door-only calls neither run_tests, pipeline_check nor service_defs_check. (c) A loop: pick's candidate() works out risky without the territories, so a territory zip with no Tier 4 Go comes back ready on every run. The send job then runs, and land refuses it with an unkeyed result every 15 minutes. Fix: pick works out the same risk, or land keys the refusal and a new gate move clears it. SHOULD FIX: territories() returning [] fails open (land always has the mirror, so refuse when the constant cannot be parsed); --door-only is open to sessions with no mark in the delivery note (refuse it outside the workflow, or say door-only in the note); the pm-run form in ident() is still free text a session can type (queue.py could refuse pm-run ids inside a session). Record truthful except the known-limits lines still saying territories rely on release.json and land not re-running the door (now outdated). Not reviewed: uncommitted edits in the shared checkout after 07813c2.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21231,
+   "at": "2026-12-24T19:27:04Z"
   }
  ],
  "last_n": 21230
