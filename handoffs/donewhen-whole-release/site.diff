@@ -1,0 +1,109 @@
+--- base/app/lib/SupportRun.php	2026-12-24 19:21:36.389212126 +0000
++++ new/app/lib/SupportRun.php	2026-12-24 19:22:06.589514050 +0000
+@@ -798,15 +798,48 @@
+     public const VERIFY_WAIT_MIN = 60;
+     public const VERIFY_VERDICTS = ['Go', 'No-go', 'Unread'];
+ 
+-    /** The Done-when's items, as B1's form keeps them: one a line (a leading "-", "*", "1." or "1)" is the list's, not the item's). At most 20. */
++    /** The Done-when's items, as B1's form keeps them: one a line (a leading "-", "*", "1." or "1)" is the list's, not the item's). At most
++     * VERIFY_ITEMS_MAX of at most VERIFY_ITEM_MAX characters: Verify's read size. A Done-when over it is refused at set_field and greys Verify
++     * (doneWhenProblem), so this cap never drops an item silently (#21221). */
+     public static function verifyItems(string $dw): array
+     {
++        return array_slice(array_map(fn ($l) => mb_substr($l, 0, self::VERIFY_ITEM_MAX), self::doneWhenLines($dw)), 0, self::VERIFY_ITEMS_MAX);
++    }
++
++    /** The Done-when's lines as items, whole and uncapped (verifyItems' list before its read size). */
++    private static function doneWhenLines(string $dw): array
++    {
+         $out = [];
+         foreach (preg_split('/\R/', $dw) ?: [] as $l) {
+             $l = trim((string) preg_replace('/^\s*(?:[-*•]|\d{1,2}[.)])\s+/u', '', (string) $l));
+-            if ($l !== '') $out[] = mb_substr($l, 0, 1000);
++            if ($l !== '') $out[] = $l;
+         }
+-        return array_slice($out, 0, 20);
++        return $out;
++    }
++
++    /** #21221: the Done-when's limit (characters): support_tickets.done_when and support_thread.undo_data are TEXT (65,535 bytes), so old and
++     * new together fit at 4 bytes a character. Verify reads up to VERIFY_ITEMS_MAX items of up to VERIFY_ITEM_MAX characters each. */
++    public const DONE_WHEN_MAX = 8000;
++    public const VERIFY_ITEMS_MAX = 20;
++    public const VERIFY_ITEM_MAX = 1000;
++
++    /** #21221: '' when Verify can read the Done-when whole; else what is over, with its limit (never cut: the caller refuses or greys). */
++    public static function doneWhenProblem(string $dw): string
++    {
++        $dw = trim($dw); $n = mb_strlen($dw);
++        if ($n > self::DONE_WHEN_MAX) return 'the Done-when is ' . number_format($n) . ' characters; the limit is ' . number_format(self::DONE_WHEN_MAX) . ': shorten it or split the ticket (nothing was cut)';
++        $items = self::doneWhenLines($dw); $c = count($items);
++        if ($c > self::VERIFY_ITEMS_MAX) return 'the Done-when has ' . $c . ' items; Verify reads up to ' . self::VERIFY_ITEMS_MAX . ': join or split them (nothing was cut)';
++        foreach ($items as $i => $l) if (($m = mb_strlen($l)) > self::VERIFY_ITEM_MAX) return 'Done-when item ' . ($i + 1) . ' is ' . number_format($m) . ' characters; Verify reads up to ' . number_format(self::VERIFY_ITEM_MAX) . ' an item: split it (nothing was cut)';
++        return '';
++    }
++
++    /** #21221: a thread line's preview of a Done-when: whole up to $max, else its start and what the whole holds (never a silent cut). */
++    public static function doneWhenPreview(string $dw, int $max = 600): string
++    {
++        $dw = trim($dw); $n = mb_strlen($dw); if ($n <= $max) return $dw;
++        $c = count(self::doneWhenLines($dw));
++        return mb_substr($dw, 0, $max) . '… (' . number_format($n) . ' characters, ' . $c . ' item' . ($c === 1 ? '' : 's') . ' in all: the whole Done-when is in Details, and this line\'s Undo keeps it)';
+     }
+ 
+     /** The pages an item means that only the site can name: each support ticket number it writes (TRV-YYYYMMDD-NNNNN) is that ticket's page. */
+@@ -837,6 +870,7 @@
+         if ((string) ($t['status'] ?? '') === 'Closed') return 'A Closed ticket is not verified: it is reopened first';
+         [$dw] = self::doneWhenOf($pdo, $t);
+         if (!self::verifyItems($dw)) return 'It has no Done-when to verify: set it first (Details, Done-when ✎)';
++        if (($dp = self::doneWhenProblem($dw)) !== '') return 'Verify would read only part of it: ' . $dp . ' (Details, Done-when ✎)';   // #21221: never a partial read
+         $o = self::verifyOpen($pdo, (int) $t['id']);
+         if ($o !== null) return 'A verify is under way (call ' . $o['call'] . '): its Go or No-go per item comes to the thread';
+         return '';
+@@ -1353,10 +1387,13 @@
+                         // B1: a Done-when carries its cite (the ruling or approval it carries out); a person's tier change rests on its reason when it names no cite
+                         if ($cite === '' && !($f === 'tier' && $source === 'page' && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
+                         if ($f === 'done_when') {
+-                            $v = mb_substr(trim((string) $v), 0, 2000); if ($v === '') throw new RuntimeException('say the Done-when');
++                            $v = trim((string) $v); if ($v === '') throw new RuntimeException('say the Done-when');
++                            if (($dp = self::doneWhenProblem($v)) !== '') throw new RuntimeException($dp);   // #21221: refused with its limit, never cut
+                             $old = $tk['done_when'] ?? null; if ($old !== null && trim((string) $old) === $v) throw new RuntimeException('the Done-when is already that');
++                            $u = ['type' => 'set_field', 'field' => 'done_when', 'old' => $old, 'new' => $v];
++                            if (strlen((string) json_encode($u, JSON_UNESCAPED_UNICODE)) > 65535) throw new RuntimeException('the old and new Done-when together are over the 65,535 bytes its Undo keeps: shorten it (nothing was cut)');
+                             $pdo->prepare('UPDATE support_tickets SET done_when = ? WHERE id = ?')->execute([$v, $ticketId]);
+-                            $w = 'set done_when: ' . mb_substr($v, 0, 600) . ' (was: ' . (trim((string) $old) !== '' ? mb_substr((string) $old, 0, 600) : 'none set on the ticket') . ')'; $u = ['type' => 'set_field', 'field' => 'done_when', 'old' => $old, 'new' => $v];
++                            $w = 'set done_when: ' . self::doneWhenPreview($v, 500) . ' (was: ' . (trim((string) $old) !== '' ? self::doneWhenPreview((string) $old, 500) : 'none set on the ticket') . ')';
+                         } else {
+                             $v = (int) $v; if (!isset(SupportQueue::TIERS[$v])) throw new RuntimeException('a tier is 1 to 5');
+                             $old = (int) $tk['tier']; if ($old === $v) throw new RuntimeException('the tier is already ' . SupportQueue::TIERS[$v]);
+--- base/app/admin/support-ticket-console.php	2026-12-24 19:21:36.399023440 +0000
++++ new/app/admin/support-ticket-console.php	2026-12-24 19:22:18.433520614 +0000
+@@ -140,7 +140,8 @@
+         . ($dw !== '' ? '<tr class="dwf" id="st-dwf" hidden><td colspan="2"><p>' . nl2br($e($dw)) . '</p><p class="ts">From ' . $e($dwFrom) . '</p></td></tr>' : '')
+         . '</tbody></table>'
+         // B1: the two Details forms, in place under the table: each says why, and the Done-when names what it carries out
+-        . '<div class="st-rf" id="st-dwform" hidden><label for="dw-text">Done-when (one item a line)</label><textarea id="dw-text" rows="5" maxlength="2000" data-spell>' . $e($dw) . '</textarea>'
++        . '<div class="st-rf" id="st-dwform" hidden><label for="dw-text">Done-when (one item a line)</label><textarea id="dw-text" rows="5" maxlength="' . SupportRun::DONE_WHEN_MAX . '" data-spell aria-describedby="dw-size">' . $e($dw) . '</textarea>'
++            . '<p class="ts" id="dw-size" data-st-dwsize data-max="' . SupportRun::DONE_WHEN_MAX . '" data-items="' . SupportRun::VERIFY_ITEMS_MAX . '" data-item="' . SupportRun::VERIFY_ITEM_MAX . '">Up to ' . number_format(SupportRun::DONE_WHEN_MAX) . ' characters; Verify reads up to ' . SupportRun::VERIFY_ITEMS_MAX . ' items of up to ' . number_format(SupportRun::VERIFY_ITEM_MAX) . ' characters each.</p>'
+         . '<label for="dw-cite">Citation: the ruling or approval it carries out (a move, a decision, a message)</label><input id="dw-cite" autocomplete="off" placeholder="#2263 move 20636">'
+         . '<label for="dw-why">Why (kept on the thread)</label><input id="dw-why" autocomplete="off" data-spell><p class="ak-note" data-st-dw hidden></p><div class="row"><button class="st-b fill" type="button" data-st="dwapply">Save Done-when</button><button class="st-b" type="button" data-st="dwcancel">Cancel</button></div></div>'
+         . ($tierWhy === '' ? '<div class="st-rf" id="st-tierform" hidden><label for="tier-v">Tier</label><select id="tier-v">' . implode('', array_map(fn ($k, $v) => '<option value="' . $k . '"' . ((int) $k === (int) $t['tier'] ? ' selected' : '') . '>Tier ' . $v . '</option>', array_keys(SupportQueue::TIERS), SupportQueue::TIERS)) . '</select>'
+@@ -169,7 +170,8 @@
+     // are shown only while nothing has replaced them (the ticket's cited set_field or its Work ticket's own), and the current items are listed under it
+     $reqText = (string) $t['request']; $dwItems = SupportRun::verifyItems($dw);
+     if ($dw !== '' && $dwFrom !== 'the request') $reqText = rtrim((string) preg_replace('/\s*Done when:\s*.+$/si', '', $reqText));
+-    $dwNow = $dwItems ? '<div class="st-dwnow" id="st-dwnow"><b>Done-when now</b> <span class="ts">(' . count($dwItems) . ' item' . (count($dwItems) === 1 ? '' : 's') . ', from ' . $e($dwFrom) . ')</span><ol>' . implode('', array_map(fn ($x) => '<li>' . $e($x) . '</li>', $dwItems)) . '</ol></div>' : '';
++    $dwNow = $dwItems ? '<div class="st-dwnow" id="st-dwnow"><b>Done-when now</b> <span class="ts">(' . count($dwItems) . ' item' . (count($dwItems) === 1 ? '' : 's') . ', from ' . $e($dwFrom) . ')</span><ol>' . implode('', array_map(fn ($x) => '<li>' . $e($x) . '</li>', $dwItems)) . '</ol>'
++        . (($dwP = SupportRun::doneWhenProblem($dw)) !== '' ? '<p class="st-wait" data-st-dwover>Verify reads only part of it, so it is held: ' . $e($dwP) . '. ✎ in Details fixes it.</p>' : '') . '</div>' : '';   // #21221: never a silent cap
+     $h .= '<details class="blk rq-b" id="st-req" open><summary><span class="st-sj"><span class="t" id="st-sjt">Subject: ' . $e((string) $t['subject']) . '</span><input id="st-subj" data-f="subject" value="' . $e((string) $t['subject']) . '" aria-label="Subject" data-spell hidden></span>'
+         . '<button class="st-ic" type="button" data-st="sjedit" title="Edit the subject" aria-label="Edit the subject"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>' . $chev . '</summary><div class="st-req"><p>' . $e((string) $t['sent_by'] !== '' ? (string) $t['sent_by'] : 'Unknown') . ' · ' . $e((string) $t['channel']) . ' · ' . $time((string) $t['at'], 'n/j/y', (string) ($t['tz'] ?? '')) . '</p>'
+         . '<p>' . nl2br($e($reqText)) . '</p>' . $dwNow . '</div></details>';
+@@ -299,7 +301,7 @@
+         . 'function need(sel,msg,note){var f=$(sel);if(f&&f.value.trim())return f.value.trim();var n=$(note);if(n){n.textContent=msg;n.hidden=false;}if(f)f.focus();return null;}'
+         . 'function pane(id,o){var p=$(id);if(!p)return;p.hidden=!o;if(o){var d=p.closest("details");if(d)d.open=true;var f=p.querySelector("textarea,select,input");if(f)f.focus();if(p.scrollIntoView)p.scrollIntoView({block:"nearest"});}}'
+         . 'var dwt=$("[data-st=dwtg]");if(dwt)dwt.addEventListener("click",function(){var o=dwt.getAttribute("aria-expanded")!=="true";dwt.setAttribute("aria-expanded",o);$("#st-dwf").hidden=!o;});'
+-        . '$("[data-st=dwedit]").addEventListener("click",function(){pane("#st-dwform",true);});$("[data-st=dwcancel]").addEventListener("click",function(){pane("#st-dwform",false);});'
++        . '$("[data-st=dwedit]").addEventListener("click",function(){pane("#st-dwform",true);});var dz=$("[data-st-dwsize]"),dx=$("#dw-text");if(dz&&dx){var dz0=dz.textContent,dzf=function(){var v=dx.value.trim(),n=v.length,it=v===""?[]:v.split(/\\r?\\n/).map(function(l){return l.replace(/^\\s*(?:[-*\\u2022]|\\d{1,2}[.)])\\s+/,"").trim();}).filter(function(l){return l!=="";}),mx=+dz.dataset.max,mi=+dz.dataset.items,ml=+dz.dataset.item,lg=it.findIndex(function(l){return l.length>ml;});dz.textContent=n?n.toLocaleString()+" of "+mx.toLocaleString()+" characters, "+it.length+" item"+(it.length===1?"":"s")+(it.length>mi?": Verify reads up to "+mi+" items":lg>=0?": item "+(lg+1)+" is over "+ml.toLocaleString()+" characters":""):dz0;dz.classList.toggle("st-wait",it.length>mi||lg>=0);};dx.addEventListener("input",dzf);dzf();}$("[data-st=dwcancel]").addEventListener("click",function(){pane("#st-dwform",false);});'
+         . '$("[data-st=dwapply]").addEventListener("click",function(){var b=this,v=need("#dw-text","Write the Done-when first.","[data-st-dw]");if(v===null)return;var c=need("#dw-cite","Name the ruling or approval it carries out.","[data-st-dw]");if(c===null)return;var w=need("#dw-why","Say why: it is kept on the thread.","[data-st-dw]");if(w===null)return;one(b,{type:"set_field",field:"done_when",value:v,cite:c,reason:w},"Done-when saved.","[data-st-dw]");});'
+         . 'var te=$("[data-st=tieredit]");if(te&&!te.disabled&&$("#st-tierform")){te.addEventListener("click",function(){pane("#st-tierform",true);});$("[data-st=tiercancel]").addEventListener("click",function(){pane("#st-tierform",false);});'
+         . '$("[data-st=tierapply]").addEventListener("click",function(){var b=this,w=need("#tier-why","Say why: it is kept on the thread.","[data-st-tier]");if(w===null)return;one(b,{type:"set_field",field:"tier",value:parseInt($("#tier-v").value,10),cite:$("#tier-cite").value.trim(),reason:w},"Tier set.","[data-st-tier]");});}'

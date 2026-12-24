@@ -24,7 +24,7 @@ flagged "needs mapping"), and the session's records land on that ticket's thread
 new's key (default: made from the session and the subject) finds the ticket again, so a record can name it before its number is known.
 --work names the Work-queue ticket it is about: that Work ticket's support ticket is the one (linked, never a second).
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'support-moves.json')
@@ -59,6 +59,25 @@ def add(path, task, ticket, evidence, session):
     return n
 
 
+# #21221: the site's Done-when limits (SupportRun::DONE_WHEN_MAX, VERIFY_ITEMS_MAX, VERIFY_ITEM_MAX): over them a move is refused here, with
+# the limit named, as the site refuses it; nothing is cut.
+DONE_WHEN_MAX, VERIFY_ITEMS_MAX, VERIFY_ITEM_MAX = 8000, 20, 1000
+
+
+def done_when_problem(dw):
+    """Pure: '' when Verify can read the Done-when whole, else what is over and its limit (SupportRun::doneWhenProblem's words)."""
+    dw = str(dw or '').strip()
+    if len(dw) > DONE_WHEN_MAX:
+        return 'the Done-when is {:,} characters; the limit is {:,}: shorten it or split the ticket (nothing was cut)'.format(len(dw), DONE_WHEN_MAX)
+    items = [x for x in (re.sub(r'^\s*(?:[-*\u2022]|\d{1,2}[.)])\s+', '', l).strip() for l in re.split(r'\r\n|\r|\n', dw)) if x]
+    if len(items) > VERIFY_ITEMS_MAX:
+        return 'the Done-when has %d items; Verify reads up to %d: join or split them (nothing was cut)' % (len(items), VERIFY_ITEMS_MAX)
+    for i, x in enumerate(items):
+        if len(x) > VERIFY_ITEM_MAX:
+            return 'Done-when item {} is {:,} characters; Verify reads up to {:,} an item: split it (nothing was cut)'.format(i + 1, len(x), VERIFY_ITEM_MAX)
+    return ''
+
+
 ACTION_TYPES = ('set_field', 'ruling', 'task_add', 'task_withdraw', 'task_done', 'move', 'reply', 'release', 'question')
 OUTCOMES = ('done', 'nogo', 'question')
 
@@ -72,6 +91,8 @@ def check_actions(actions):
             raise SystemExit('refused: each action has a type: ' + ', '.join(ACTION_TYPES))
         if a['type'] == 'set_field' and (a.get('field') not in ('done_when', 'tier') or not str(a.get('cite', '')).strip()):
             raise SystemExit('refused: set_field sets done_when or tier, with its cite')
+        if a['type'] == 'set_field' and a.get('field') == 'done_when' and done_when_problem(a.get('value')):
+            raise SystemExit('refused: ' + done_when_problem(a.get('value')))
     return actions
 
 
@@ -230,9 +251,11 @@ def add_new(d, subject, request, category, area, role, session, tier=None, prior
             m[k] = int(v)
     if int(work or 0) > 0:   # about a Work-queue ticket: its support ticket is the one (linked, never a second)
         m['work'] = int(work)
-    for k, v in (('done_when', done_when), ('asked_by', asked_by), ('why', why)):
+    if done_when_problem(done_when):   # #21221: refused with its limit, never cut
+        raise SystemExit('refused: ' + done_when_problem(done_when))
+    for k, v, mx in (('done_when', done_when, DONE_WHEN_MAX), ('asked_by', asked_by, 2000), ('why', why, 2000)):
         if str(v or '').strip():
-            m[k] = str(v).strip()[:2000]
+            m[k] = str(v).strip()[:mx]
     d['moves'].append(m)
     return n, m['key']
 

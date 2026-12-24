@@ -1,0 +1,121 @@
+{
+ "ticket": 0,
+ "ticket_move": 21221,
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyItems"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyNow"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:takeDoneWhen"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:verifyItems",
+  "app/lib/SupportRun.php:verifyWhy",
+  "app/lib/SupportRun.php:verifyNow",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:packetJson",
+  "app/lib/SupportIntake.php:takeDoneWhen"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:doneWhenProblem",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "doneWhenProblem",
+     "done_when.*(limit|max|too long)",
+     "DONE_WHEN_MAX",
+     "verifyItems",
+     "mb_substr.*done_when"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:802",
+     "app/lib/SupportRun.php:1356",
+     "app/lib/SupportIntake.php:218",
+     "app/lib/GaugeTasks.php:132"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "#dw-text",
+   "expected": "maxlength 8000; Done-when now lists 9 items on TRV-20261218-00002 after the PM's reset",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "#dw-text",
+   "expected": "maxlength 8000, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
