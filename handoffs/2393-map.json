@@ -1,0 +1,438 @@
+{
+ "ticket": 2393,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-reply-step-2393",
+ "checked_against": "degraffics/traverse-3way-sync main 1bb47ae (Sync: 2026-12-24 20:47 UTC, #2380 and #2385 live)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:passVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:draftReply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:autoReply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:reply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:recordReply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:finish"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:load"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:replyStep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:verifyOnEntry"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:standingGo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_releases",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:reply",
+  "app/lib/SupportQueue.php:privacy",
+  "app/lib/SupportQueue.php:replyWhy",
+  "app/lib/SupportQueue.php:finish",
+  "app/lib/SupportQueue.php:taskDone",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:load",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:codeVerifies",
+  "app/lib/SupportQueue.php:hasDeliveredReply",
+  "app/lib/SupportRun.php:lastVerify",
+  "app/lib/SupportRun.php:doneWhenNewer",
+  "app/lib/SupportRun.php:afterRead",
+  "app/lib/SupportRun.php:waiting",
+  "app/lib/SupportRun.php:block",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:verifyNow"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:standingGo",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "standing",
+     "stands for",
+     "lastVerify",
+     "passAfterReply",
+     "doneWhenNewer"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:1100",
+     "app/lib/SupportQueue.php:1268"
+    ]
+   },
+   "note": "lastVerify (:1100) reads the newest Verify's items with no round, Done-when or rework check; passAfterReply (:1268) takes only this round's Go. Neither is a Go that stands across an Escalated turn."
+  },
+  {
+   "ref": "app/lib/SupportRun.php:draftReply",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "draftReply",
+     "draft.*reply",
+     "reply text",
+     "SupportQueue::reply("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:145",
+     "app/lib/SupportRun.php:1472",
+     "tools/support-step5-tests/r5f.php:55",
+     "tools/support-step5-tests/r5t.php:49"
+    ]
+   },
+   "note": "onTask (:145) blocks 'no reply text is written yet': nothing drafts it; applyActions' reply (:1472) sends an agent's own body; r5f/r5t keep the No-go outside Verifying."
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyText",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "replyText",
+     "Your request",
+     "reply body"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "no reply body is built by code anywhere (grep 'Your request', 'replyText', 'reply body': nothing)"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyStep",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "replyStep",
+     "action === 'reply'",
+     "Delivered reply"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:112",
+     "app/data/support-queue-playbooks.json:1693"
+    ]
+   },
+   "note": "onTask (:112) is the one task runner; the playbook's Reply step (:1693) is owner.kind code with no code behind it"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:recordReply",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "recordReply",
+     "no sender",
+     "recorded on the owner",
+     "no requester",
+     "replyWhy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/data/support-queue-playbooks.json:1693",
+     "app/data/support-queue-playbooks.json:2034",
+     "app/lib/SupportQueue.php:744"
+    ]
+   },
+   "note": "the playbook's inputs (:1693, :2034) set it: 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'; replyWhy (:744) refuses Respond with no account"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:autoReply",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "autoReply",
+     "draft on the Verify result",
+     "stop rule",
+     "handOff"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:332",
+     "app/lib/SupportRun.php:436"
+    ]
+   },
+   "note": "block (:332) and handOff (:436) are the stop rule it calls; nothing drafts a reply on an event today"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyStop",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "replyStop",
+     "bounce",
+     "escalateWhy",
+     "RETRIES"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:332",
+     "app/lib/SupportQueue.php:776"
+    ]
+   },
+   "note": "reply (:776) escalates a bounce itself; block (:332) would retry the same address, so a sent bounce stops with handOff"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:goStillStands",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "CHANGING_ACTIONS",
+     "live_at",
+     "site_releases",
+     "WAIT_HOURS"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:412"
+    ]
+   },
+   "note": "WAIT_HOURS (:412) is the watchdog's day; nothing reads site_releases.live_at against a Verify (Tier IV move 21336)"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyToEscalation",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Withdrawn into",
+     "escalation",
+     "Answer the escalation"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:708",
+     "app/lib/SupportRun.php:436"
+    ]
+   },
+   "note": "escalate (:708) raises the tier and its Answer task; handOff (:436) a task's question: a bounced reply had both, two questions (CTO round 2)"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyGaveUp",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "RETRY_MAX",
+     "gave_up",
+     "stayed held"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:708"
+    ]
+   },
+   "note": "the clock's give-up escalates (:708) or only says so at Tier V; its Reply task kept waiting (CTO round 2)"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:noRequester",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sender_uid",
+     "sent_by",
+     "no requester",
+     "replyWhy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:744"
+    ]
+   },
+   "note": "replyWhy (:744) reads sender_uid only; Tier IV move 21337: no account and no contact email, read from the ticket"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:replyEmail",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Mailer::send",
+     "email only",
+     "sent_by",
+     "contact"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:776",
+     "app/lib/Mailer.php:91"
+    ]
+   },
+   "note": "reply (:776) writes to accounts only (Notify); Mailer::send (:91) is the site's own mail for an address: Tier IV 21337, a ticket with an address but no account still gets the reply"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:contactEmail",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sent_by",
+     "email"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:744"
+    ]
+   },
+   "note": "replyWhy (:744) reads sender_uid only; nothing reads an address from sent_by"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "ticket 2's status and thread",
+   "expected": "a reply line 'Recorded on the thread, not sent: there is no requester account to write to (it came in as Founder)' and Resolved ('Verified: every item Go'), with no Verify sent after the standing Go",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the same thread",
+   "expected": "the same lines, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "outside_the_site": [
+  "GitHub Actions: support-live-read.yml runs Verify by code (unchanged)",
+  "The site's own mail (Notify::send, unchanged) for a requester with an account"
+ ],
+ "kinds": [
+  "content"
+ ]
+}
