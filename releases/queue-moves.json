@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "system \u00b7 failed runs (#2061)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "Workflow run failed (#2061 r2e): Queue ping run 50377977852 (attempt 1) ended failure: \"Queue: Session (session_01CXLi5jUdV7xpMSeYTGRr2M) record 2276\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/50377977852",
-    "role": "system \u00b7 failed runs"
-   },
-   "n": 20515,
-   "at": "2026-12-18T20:06:46Z"
-  },
-  {
    "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
    "id": 2263,
    "record": {
@@ -4644,7 +4633,18 @@
    },
    "n": 20914,
    "at": "2026-12-24T15:41:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): changes, two items (round 24, design/2372-cart/ at 54cae10, PR #2862, move 20908; against Jason's 20898, 20904 and 20907). Passes: one $32.25 hold with no timers; the system extends by itself, 2 minutes up to 4 times, 10 minutes at most (20898). The buyer's choices: Keep trying and email me (we email once it's confirmed or nothing was charged; 20907, and the email is a deadline job, 20879 point 5); Finish without the domain at $16.26, a partial capture with the new total shown (0098); or Cancel order, which voids at once. The amounts are unchanged, and the progress lines never say charged before capture. Changes: (1) Words kept true to the money (0098, 20898): Review and the sticky bar say 'If that isn't done within 2 minutes, the hold is released', as do #timeout ('couldn't be registered within 2 minutes') and Brew House's #bizdone ('if it isn't done in 2 minutes'). The real limit is now up to 10 minutes. Use 'within 10 minutes' or 'within a few minutes (10 at most)' everywhere a limit is stated. (2) No unpaid domain (R36 no income, no expense; 0169 \u00a71a 'charged before Name.com is paid'): Finish without the domain and Cancel order are offered while the registration may still be in flight. If Name.com then registers it, we've paid for a name the buyer was never charged for. Build rule, drawn where needed: before a partial capture or a void, the pending registration is cancelled or confirmed not done. If the registrar can't confirm that in a few seconds, the button reads 'Stopping the registration\u2026' and waits for that confirm, within the window. If a name registers anyway after a void or a partial capture, it opens Needs attention for the CFO, with the cost recorded, and the buyer is never charged without consent. Build conditions also: the 'Got \u2026 ready' lines are prepared, not live, until capture (20880); all of 20740 (6-9), 20757, 20769, 20872, 20879, 20881, 20886 (a)-(e) and 20896 carry, with the sandbox gate before Build.",
+    "role": "cfo"
+   },
+   "n": 20915,
+   "at": "2026-12-24T15:41:54Z"
   }
  ],
- "last_n": 20914
+ "last_n": 20915
 }
