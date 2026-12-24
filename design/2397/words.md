@@ -1,4 +1,4 @@
-# #2397: the words of a refused release (r4)
+# #2397: the words of a refused release (r5)
 
 For the builder to copy. The states are drawn in `mockup.html` and the PNGs beside it. `{…}` is a field. All release, session and line data in the
 drawings is example data, except the #2393 and #2387 names and times. Times are UTC and say so.
@@ -8,7 +8,7 @@ A field the check can't confirm keeps its place and reads:
 - `not shown (the command below shows it)` when the record gives a command;
 - `not shown (it couldn't be checked)` when it doesn't.
 
-Only that part is held back, as in `File: app/lib/SupportQueue.php, line not shown (the command below shows it)`. State 17 draws one.
+Only that part is held back, as in `File: app/lib/SupportQueue.php, line not shown (the command below shows it)`. State 05 draws one. A failing check that is held back has its own words (chain-test/fails, below); state 17 draws it.
 
 ## How the page shows a record
 
@@ -210,6 +210,13 @@ git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/m
 ```
 To check, a session with a full, current copy of the mirror runs this. It prints every file that changed; look for the zip's files in the list:
 git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/main
+```
+
+**test, when a new failing check has no name in the record:** the block above comes last, with these two lines after it
+
+```
+cp -r "<mirror folder>/sync-app" "<second empty folder>/app"
+php tools/batch-tests/e2e_chain_test.php "<second empty folder>/app"
 ```
 
 `{zip}` is `releases/handover/{stem}.zip`. `{me}` is the builder's session from releases/handover/{stem}.json: without it the builder's own claims would read as blocks. When that file has `drops`,
@@ -815,10 +822,17 @@ Notes on the codes:
 - **in-flight:** a holder with a pending delivery record is `sent`; a claim is `claim`. A sent release always goes first, so when both hold one file both reasons show. With several sent holders: `wait for the last of their Syncs`, and `If all are withdrawn instead`, and the time counts from `the record that the last of them was withdrawn`.
 - **in-flight/released:** used only when main's history shows it. If the holder went live instead, the same Next is right: the file will have changed.
 - **claimed on a shared file with no holder** is gone: `send.py` always names the parts it claims, so a handover can't reach it.
-- **chain-test/fails:** the test is named once, then one line for each new failing check (`new` in `pipeline_check`), four at most, then `- and N more like these`.
-  - **Safety rule:** a check's name is shown only when that exact text is in the test file on main. Otherwise it reads `not shown (the command below shows it)`: a name built while the test runs could carry private text.
+- **chain-test/fails:** the test is named once, then one line for each new failing check (`new` in `pipeline_check`), four at most, then `- and N more like these`. Fewer than four when the record would pass 3,000 characters: some names are over 200.
+  - **Safety rule:** a check's name is shown only when that exact text is in the test file on main. Otherwise it reads `not shown (it is among the failing checks the commands below print)`: a name built while the test runs could carry private text.
   - A name is printed as `[step] name`, and the test file holds the step and the name as two PHP strings, with `\'` for an apostrophe. Compare each part, with those escapes undone; the printed line as a whole is never in the file. All 172 checks in the file today pass this.
-  - If the test stops before it names any check, there is one line, with the same "not shown" words.
+  - If the test stops before it names any check, there is one line, `New failing check: not shown (the command below shows it)`: no failing check was printed, so the words above would be wrong.
+  - **When a new failing check has no name in the record** (one is held back, the list ends `- and N more like these`, or the test stopped first), alone or with other reasons, two things change:
+    - the line about live reads `The test can also print checks that fail on live without this zip. They don't stop this release. To find a new one not shown here, run the test without the zip too (last two commands): a check that fails only with the zip is new.`;
+    - the test's commands come last, with the two for the live copy alone at the end. If a named test fails too, its run line comes just above the chain test's.
+  - When every new check is named, neither is there.
+  - If the reason is only in the list of those that don't fit, its line ends `To find the new checks, run the test without the zip too (last two commands): a check that fails only with the zip is new.`, and the same commands follow. If the record holds headlines only, that ending and the two lines for the live copy are left out.
+  - A blank line stands above `Then the builder pushes the new zip` when this is the only reason.
+  - Today `send.py` stops at this test with no other reason, so the forms with other reasons are for a later change.
 - **failure-no-ticket:** `{intake}` is `SupportIntake::receive('system', …)` until `SupportIntake::failure()` is on live, then that. `rules_check.py` already tells which.
 - **unclassified:** `{ticket_title}` is `A refusal in <tool> <function>() has no reason code`; without a known function, `A refusal in <tool> has no reason code`.
 
@@ -855,7 +869,7 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 - PR numbers, ticket numbers and the run could be links. The first line could be bold, and a command could be in a code box with a copy button.
 - The page's header is in MST and the record in UTC. One zone would read better (R27).
 
-## What r4 changed, and why
+## What r4 and r5 changed, and why
 
 | Asked (move, number) | Taken? | Codes | States |
 |---|---|---|---|
@@ -872,6 +886,11 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 | 21513.3: "If none has changed:", "If one has changed:" | Yes | in-flight/released | 04 |
 | 21513.2: "The removal needs a Tier 4 record, even if the zip is unchanged." | Yes, with several reasons | drop/name, drop/faq | 20 |
 | 21518: a layover folder, never the mirror itself | Yes | named-test, chain-test/fails | 11, 17 |
+| **r5.** 21527: a new failing check with no name can be told from those that fail on live | Yes: new line and two commands, only in that case | chain-test/fails | 17 |
+| **r5.** 21523, 21524, 21525: the held-back check says where it is | Yes, this field only | chain-test/fails | 17 |
+| **r5.** 21523: a blank line above "Then the builder pushes the new zip" | Yes | chain-test/fails | 17 |
+
+r5 changes no other code or state.
 
 Words the same as r3: states 00, 07, 08, 09, 14 and 21, and every code not named above.
 
