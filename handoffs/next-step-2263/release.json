@@ -1,0 +1,43 @@
+{
+  "ticket": 2263,
+  "title": "Every support ticket state has its next step queued by code: a Done-when change past Building queues its Verify, an Unread item is one task to its reader, the stop rule throughout, and no dispatch to a workflow that would start no run",
+  "why": "The finding of Jason's one-ticket run (2026-12-24, #2263 move 20668: \"unpause only one ticket to see it the system fixes it\"; only ticket 2 on the pause's allow list, release #838). Ticket 2 (TRV-20261218-00002) stalled three ways, all in the machine: (1) move 240's Verify by code gave items 1-4, 7 and 9 Unread and SupportRun::applyVerify left the status with words only: no task, no owner; (2) move 243 set the Done-when through the one applier and nothing queued a fresh Verify (set_field only wrote the field); (3) the watchdog's \"Answer the escalation\" call st-181 went to support-task.yml at 13:15:01 UTC, 33 seconds before the workflow was enabled (13:15:34): GitHub answered 204 and no run ever started (live read run 51596704797: task Queued, no support-task run since 2026-12-23 15:29). Fixed at the cause in SupportRun: set_field done_when (and its Undo) calls nextVerify: sent at once on a ticket past Building in Resolving or Verifying; queued, said once, while it is Escalated or Pending, a call is reading the old Done-when, or support-live-read.yml is off; sent on the event that ends the wait (SupportQueue::after on a move into Resolving or Verifying; applyVerify when the reading call's results come, which are then kept as evidence only). Each Unread item of a round with no No-go is ONE task (action verify) to the role that reads it as a person (#2162, TeamRunner::auditReader: the playbook's verify owner, the Operations & Reconciliation Manager), sent to its session at once; a reader's Go for every Unread item finishes the round through the engine (passVerify, the code path B2 used); the next code round ends the reader tasks it settles. The stop rule throughout: a reader's No-go runs once more, then ONE question to the Project Manager (block, unchanged); a Verify that can't start runs once more, then ONE question and an alert. toSession and verifyNow read the workflow's state first (AuditClock::workflowState) and never send a call no run takes; the task stays Queued with the reason and the sweep sends it once active. The watchdog's catch-up (nextSteps) finds a state whose event was missed, for allowed tickets only: it is what moves ticket 2, whose events came before this release, with no hand push. A second Verify in the same second gets its own call id; a call's item lines count as its answer (verifyOpen). FAQ 0060 updated.",
+  "changes": [
+    {
+      "what": "A Done-when change on a ticket past Building sends its Verify by code, or says on the thread what it waits for",
+      "where": "/admin/dashboard/support/<id>: Activity & response thread; SupportRun::nextVerify"
+    },
+    {
+      "what": "An Unread Done-when item becomes one task for the role that reads it as a person; their Go finishes the round",
+      "where": "/admin/dashboard/support/<id>: Resolution tasks; SupportRun::unreadTasks, afterRead"
+    },
+    {
+      "what": "A task or Verify is never sent to a GitHub workflow that is off: it waits, said, and goes once the workflow is on",
+      "where": "SupportRun::toSession, verifyNow, runnerOff; AuditClock::workflowState"
+    },
+    {
+      "what": "FAQ: how a support ticket is verified (Unread items, Done-when changes)",
+      "where": "/faq (Work queue: 0060-support-verify-now)"
+    }
+  ],
+  "proposals": "",
+  "switch": "",
+  "scope": [
+    "app/lib/SupportRun.php",
+    "app/lib/SupportQueue.php",
+    "app/lib/AuditClock.php",
+    "app/ui/faq/180-work-queue/0060-support-verify-now.md"
+  ],
+  "tests": [
+    "tools/support-step5-tests/next_step.php",
+    "tools/support-step5-tests/b2_verify.php",
+    "tools/support-step5-tests/task_contract.php",
+    "tools/support-step5-tests/task_states.php",
+    "tools/support-step5-tests/no_dead_ends.php",
+    "tools/support-step5-tests/lost_calls.php",
+    "tools/support-step5-tests/pause_allow.php"
+  ],
+  "evidence": "MariaDB 10.11 (lv_main), the live mirror 406360e (Sync 2026-12-24 13:44 UTC) with this zip over it, on a copy without the pause file. New next_step.php 26/26: (b) Unread items 2 and 3 → one verify task each to the Operations & Reconciliation Manager, sent at once, the line naming them and the Next; no second task from the catch-up; one reader's Go waits for the other; both → Resolved with the readers' evidence; (c) a reader's No-go retries once (new call), the second asks ONE question to the Project Manager, no third run; (a) a Done-when change in Verifying sends a Verify at once with the new items; its all-Go result → Resolved and ends the open reader task; move 243's case: a result's set_field on a clock-Escalated ticket queues (said once), the task done answers the escalation and that move sends it, the catch-up sends no second; a change while a call reads → queued, the old call's Go kept as evidence only, the fresh Verify sent on its results; Resolving with its build open → not sent, queued with its reason; (c) GitHub refusing a Verify: 2 starts then ONE question and an alert; (d) support-task.yml disabled: no dispatch, Queued with no call and its reason, said once over two sweeps, sent once active with no try spent; Verify now refused in plain words while support-live-read.yml is off; (e) the watchdog sends a Verify for a Done-when changed before the release, allowed ticket only; an Unread round applied before the release gets its reader task. Updated b2_verify.php 31/31 (Unread now makes the reader task). Unchanged and passing: task_contract 31, task_states 37, no_dead_ends 22, lost_calls 4, r5 45, r5d 13, r5f 40, r5g 6, r5h 9, r5i 16, r5t 59, b1_actions 35, ticket_true 15, pause_allow 12, ticket 27, page 36, api 50, test_support_verify_ticket.py 17. r5c needs releases/support-intake-map.json on the repo root (the same on the live copy, not counted). php -l clean; PHP 8.0 only.",
+  "done_when_live": "The byte check. Then, with no hand push: ticket 2 (TRV-20261218-00002) is verified again by the system itself (a 'Verify sent by code' line naming the Done-when change, from the watchdog's catch-up or the move back into Verifying), and it reaches Resolved (every item Go) or names its next owner (a reader task per Unread item, a No-go task, or one question to the Project Manager).",
+  "map": "handoffs/2263-next-map.json"
+}
