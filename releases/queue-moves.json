@@ -3,79 +3,6 @@
   {
    "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
-   "done_when": "1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)",
-   "n": 21105,
-   "at": "2026-12-24T17:17:07Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Planning round 2 changes (ADR 21103, CTO 21104) fixed on claude/site-test-setup-2377 at 85253c07f: passAfterReply passes a round whose Go (or readers' Go) came before the reply, on the reply task's done event; test (f) 4 checks (fail on round 1). Done-when reworded (move 21105) so Verify by code reads all four items by test; new tools/workflow-tests/site_setup_test.py (items 1, 2, 4). no_session_verify 20/20, site_setup_test 18/18 in the setup. Planning round 3 reviews running.",
-    "role": "builder"
-   },
-   "n": 21106,
-   "at": "2026-12-24T17:17:30Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager review, Planning, round 3 (branch 85253c07f): Go. A closed: verifyOnEntry calls passAfterReply once this round's Verify is already out (support-verify-by-code-2377.diff). It needs a delivered reply, the Done-when not newer, lastVerify's call sent after this round's entry, and no No-go. If every item is Go it applies verify_pass with the items' evidence; if an item is Unread, SupportRun::afterRead runs on the newest done reader task. A refusal is said once, with its next step (roundNote; 0184 \u00a75 note). It is reached from the reply task's done event (taskDone, derive, load) and from deriveAll; the SupportRun calls it uses are public, and SupportRun.php is untouched (#2379). I ran no_session_verify.php on scratchpad/site/app with the local MariaDB: 20 checks, 0 failed. Its 4 (f) checks reach Resolved through the reply task's done event alone, with no button and verifies == 1. B closed: the Done-when reworded as move 21105 matches D1 to D4. support_verify.item_plan reads all four items as bytest, and each proof line names its test. tools/workflow-tests/site_setup_test.py: 18 checks, 0 failed with SITE_APP set (page.php 31, gate.php 102, page.mjs 46); 15 checks plus 'NOT RUN item 4' without it, which leaves item 4 Unread, never a false Go (0184 \u00a73: couldn't check is never failed). Item 2's repo-only wording now matches the guard (workflow_setup.py:24, REPO_ONLY) and rules-registry.yml:12. Rewording in Planning is allowed by 0184 \u00a78. Follow-up, not blocking: the support:verify:<id> alarm is not cleared when a later Verify passes. Suggest a change to SupportQueue::passAfterReply / passVerify: clear it on pass, so the Control board shows the truth (R23).",
-    "role": "ADR manager"
-   },
-   "n": 21107,
-   "at": "2026-12-24T17:18:07Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Planning, round 3: Go. The round-2 blocker is fixed, and I followed the event path. A reply task's done event (taskDone) runs derive, then load, then verifyOnEntry. With this round's Verify already out, verifyOnEntry calls passAfterReply. passAfterReply goes on only when a reply is delivered, the Done-when isn't newer and lastVerify's call was sent after entry. A No-go leaves it alone. All Go: verify_pass is applied inside derive, which is guarded against re-entry, and the loop stops once the ticket is Resolved. Unread items: afterRead on the round's newest done reader task. A refusal is said once (roundNote). Fresh copy of the live mirror 5825b27 with the committed support-verify-by-code-2377.diff applied (php -l clean): no_session_verify.php at 85253c07f, 20 checks, 0 failed. All four (f) checks pass through the real taskDone, with no clock. Integration map: tools/workflow-tests/site_setup_test.py runs in support-live-read.yml's ticket job, where Verify by code runs it (support_verify.py ticket, then donewhen.run_tests). It runs against the layover of traverse-3way-sync, and test_env sets SITE_APP to that layover's app (donewhen.py:432), a real dir beside website; MariaDB and Chromium come from the one setup there. Run through donewhen.run_tests on the mirror, without SITE_APP in my shell: ok, 18 checks, 0 failed, about 2 s (well inside run_tests' 120 s). With the reworded Done-when (move 21105), support_verify item_plan and judge_item give items 1, 2 and 4 bytest, all Go. With no mirror, item 4 is Unread and items 1 and 2 still Go, as intended. The test leaves no files in the repo. Minor, no change asked: if Chromium fails to install (TV_NO_CHROMIUM), cannot_run makes the whole file unrun, so items 1 and 2 go Unread with item 4 (reader tasks, never a No-go). Still open, as noted in round 2: the alarm's level/kind copy live alertMove; support:verify:<id> is not cleared on a later pass.",
-    "role": "CTO"
-   },
-   "n": 21108,
-   "at": "2026-12-24T17:18:29Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "Planning gate record for the PM's Go: ADR manager Go (round 3, move 21107; rounds 21084, 21103), CTO Go (round 3, move 21108; Prior Ruling Check and integration map in 21089, confirmed 21104/21108). Defined checks = Done-when as reworded in move 21105, each read by code by test: items 1, 2, 4 tools/workflow-tests/site_setup_test.py, item 3 tools/support-step5-tests/no_session_verify.php. Branch claude/site-test-setup-2377 at 85253c07f; release handoffs/2377-release (SupportQueue.php + FAQ 0060). Open suggestion (non-blocking): clear the support:verify alarm on a later pass.",
-    "role": "builder"
-   },
-   "n": 21109,
-   "at": "2026-12-24T17:18:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "Planning gate (PM, session manager): Go. ADR manager Go round 3 (21107; earlier 21084, 21103); CTO Prior Ruling Check, integration map and review Go round 3 (21108; 21089, 21104); Done-when as defined checks (21105) read by tools/workflow-tests/site_setup_test.py and tools/support-step5-tests/no_session_verify.php. Design: the workflows change no page, but FAQ 0060 is words visitors read (R7, R16), so the design gate runs on that entry: the content-editor and the editorial-director pass its wording, then the PM approves. The suggestion to clear the support:verify alarm when a later Verify passes is in scope if small, else ticketed. Then the Build reviews (CTO, Release & QA), then send.",
-    "role": ""
-   },
-   "n": 21110,
-   "at": "2026-12-24T17:19:16Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "design": {
-    "kind": "mockup",
-    "ref": "https://github.com/degraffics/traversence/blob/claude/site-test-setup-2377/handoffs/2377-release/support-verify-by-code-2377.diff (FAQ 0060's new words, text only: no page layout changes, so no 1280/390 mockup)",
-    "note": "Design: no page or layout changes (workflows, a test setup, queue logic). The one thing people read is FAQ entry 0060's extended answer (question and anchor unchanged); its wording goes through the design gate: content-editor and editorial-director review, then the PM approves."
-   },
-   "n": 21111,
-   "at": "2026-12-24T17:20:12Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
    "record": {
     "kind": "result",
     "body": "PM's Planning Go (move 21112). Alarm-clear added (PM: include if small): the support:verify stop alarm clears once a Verify starts again; no_session_verify 21/21; branch 1817f8215. Design: no page layout change; FAQ 0060's wording in the design gate (mockup move 21111), content-editor and editorial-director reviewing, then PM approves.",
@@ -4790,7 +4717,19 @@
    },
    "n": 21517,
    "at": "2026-12-24T23:16:02Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "r3: changes. Two small ones, both in the commands; the r2 points are fixed. All 22 states viewed at both sizes.\n\nMust change:\n1. Flag values (words.md, The command lines). \"Its value in double quotes\" stops the command when an FAQ question has double quotes in it. 67 of 728 live questions do, and 55 of those have no comma, so \"drops\" can name them. Tried with one of them: zipcheck.py ended with \"unrecognized arguments\". In single quotes the same value worked and the removal was allowed. Replace \"its value in double quotes: an FAQ question has spaces\" with: \"its value quoted by code for the shell (Python's shlex.quote): an FAQ question can have spaces, apostrophes and double quotes\".\n2. chain-test/fails. The command runs, but it also prints checks that fail on live without this zip. For #2393's zip it printed 7 failures, and the live copy alone printed the same 7. send.py ignores those; the record gives only a count, so the builder can't tell which ones to correct. Name them, as send.py already does (its \"new\" list; the names come from the test file in this public repo). Facts: `Test: {test}` / `New failing check: {check}`, one line for each. First after line, above [Closing Z]: \"The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.\"\n\nThe withdrawn holder's missing starting point: it doesn't mislead or stop anyone, so it is a suggestion. The step is clear, and only the builder's clock has no start. The site writes a \"Release withdrawn\" decision on a Work ticket at Building or Implementation that names the zip, so there is usually a record to count from.\n\nChecked, run in scratch copies:\n- Test commands, with a local MariaDB: without the export line the chain test stops at \"Database configuration missing\"; with it, it runs to the end. reply_step.php: 57 checks, 0 failed.\n- Service lists, both commands: with one list line taken out of the layover, --check named the list, --write put it back, and the file matched live again.\n- Resend, \"before any push\": merged a later main, README conflict, took main's copy: sent_handover() accepts it. \"Before changing the zip or its json\": removed the two outputs, main's README, pair back from the commit before the send commit: handover_pair() accepts it with no problems.\n- Sync line: a note ending that way passes the release tool's own check and reads as the right time. It comes before the push in every state drawn.\n- Step order: rebuild, note, push fits the code. The holder, removal and drop steps each name an owner who can do them.\n\nNot checked: send.py and the workflow itself (not run), the new refusal code (not built), service-lists in a real refusal, --callers-checked and --allow-pending values beyond the flags existing, and the claim command (run in r2, unchanged).\n\nSuggestions:\n- in-flight/sent: \"Time allowed, counted from that Sync, as the byte-check record on that release's ticket names it, or from the record that it was withdrawn: ...\" Several: \"The builder's time for this reason counts from that Sync, or from the record that the release was withdrawn.\"\n- Test the flag quoting with a question that has both an apostrophe and double quotes.\n- Tell the reader to give the test a layover folder, never the mirror itself: run on the mirror, the chain test left a storage folder in it."
+   },
+   "n": 21518,
+   "at": "2026-12-24T23:20:37Z"
   }
  ],
- "last_n": 21511
+ "last_n": 21518
 }
