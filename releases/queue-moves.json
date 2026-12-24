@@ -5123,6 +5123,17 @@
    },
    "n": 21107,
    "at": "2026-12-24T17:18:07Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning, round 3: Go. The round-2 blocker is fixed, and I followed the event path. A reply task's done event (taskDone) runs derive, then load, then verifyOnEntry. With this round's Verify already out, verifyOnEntry calls passAfterReply. passAfterReply goes on only when a reply is delivered, the Done-when isn't newer and lastVerify's call was sent after entry. A No-go leaves it alone. All Go: verify_pass is applied inside derive, which is guarded against re-entry, and the loop stops once the ticket is Resolved. Unread items: afterRead on the round's newest done reader task. A refusal is said once (roundNote). Fresh copy of the live mirror 5825b27 with the committed support-verify-by-code-2377.diff applied (php -l clean): no_session_verify.php at 85253c07f, 20 checks, 0 failed. All four (f) checks pass through the real taskDone, with no clock. Integration map: tools/workflow-tests/site_setup_test.py runs in support-live-read.yml's ticket job, where Verify by code runs it (support_verify.py ticket, then donewhen.run_tests). It runs against the layover of traverse-3way-sync, and test_env sets SITE_APP to that layover's app (donewhen.py:432), a real dir beside website; MariaDB and Chromium come from the one setup there. Run through donewhen.run_tests on the mirror, without SITE_APP in my shell: ok, 18 checks, 0 failed, about 2 s (well inside run_tests' 120 s). With the reworded Done-when (move 21105), support_verify item_plan and judge_item give items 1, 2 and 4 bytest, all Go. With no mirror, item 4 is Unread and items 1 and 2 still Go, as intended. The test leaves no files in the repo. Minor, no change asked: if Chromium fails to install (TV_NO_CHROMIUM), cannot_run makes the whole file unrun, so items 1 and 2 go Unread with item 4 (reader tasks, never a No-go). Still open, as noted in round 2: the alarm's level/kind copy live alertMove; support:verify:<id> is not cleared on a later pass.",
+    "role": "CTO"
+   },
+   "n": 21108,
+   "at": "2026-12-24T17:18:29Z"
   }
  ],
  "last_n": 21064
