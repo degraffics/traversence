@@ -6414,6 +6414,22 @@
    },
    "n": 21237,
    "at": "2026-12-24T19:32:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "release-send's checks hold against env-prefix bypasses and admin sections, with tests for pick's territory wait",
+    "why": "Build reviews r10 of #2383 (CTO 21235, Release & QA 21236): GITHUB_ACTIONS=true before send.py --door-only and CLAUDE_CODE_REMOTE_SESSION_ID= before queue.py --as pass align.pre; TERRITORIES admin routes (/admin/config/dbupdates, /admin/config/testaccounts, /admin/backoffice/orders) name no file (the code is in app/admin/sections.php), so a change there is not high-risk, here or in ReleaseKind; fi",
+    "source": "moves 21235, 21236; tools/session-hooks/align.py; tools/page-audit/release_send.py in_territory; mirror TeamRunner::TERRITORIES, ReleaseKind::territory",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Build reviews via #2383",
+    "done_when": "1. The session hook refuses --door-only and the GITHUB_ACTIONS= / CLAUDE_CODE_REMOTE_SESSION_ID= prefixes in session commands (tools/rules-tests/test_session_hooks.py). 2. A change to an admin section in a territory counts as high-risk (Suggest a change to TeamRunner::TERRITORIES: name the section functions or sections.php). 3. Tests catch the five surviving mutations."
+   },
+   "n": 21238,
+   "at": "2026-12-24T19:32:50Z"
   }
  ],
  "last_n": 21235
