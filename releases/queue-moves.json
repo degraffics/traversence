@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (his direction, the ruling, R20; widens 20854/20865/20878): 'this could also be for storage... needing to install and confirm package purchase was activated or is ready for activation... etc.' The hold is not domain-only: any cart item whose delivery needs a step that can fail (registering or renewing a domain, installing a storage pack and confirming it is active or ready to activate, and the like) makes the order held while those steps run, inside the 2-minute window, then captured on success; a failure is resolved silently if it can be, else the buyer removes that item and the rest is captured. Each such item kind names its provisioning step and its confirm check. Open, not assumed: which catalog items qualify beyond domains and storage packs (plans, add-ons 0155, Shop apps 0169), to be listed from the catalog by the ADR manager and CFO and brought to Jason. Recorded by the session manager.",
-    "role": ""
-   },
-   "n": 20880,
-   "at": "2026-12-24T15:21:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): money checks for Jason's move 20880 (the hold covers any item whose delivery has a step that can fail), plus the catalog list he asked for. Checks: nothing is captured until every held item's provisioning step has passed its confirm check, all inside the 2-minute window (20865) and any 'more time' Jason sets. The confirm check reads the result (the row, the quota, the registrar's answer), not that the call returned. If any item's check fails and can't be fixed in the window, that item comes off the order (its new total and tax shown first), and the rest is captured once, or the whole hold is voided at the deadline (20854, 20872). Delivery of a held item is undone or never shown if the hold is voided, so nothing is delivered unpaid. All of 20862, 20872 and 20879 apply. Catalog list, from live code (Billing::PLANS/ADDONS/ADDON_SETUP, OneOffs::KINDS, QrIssue, AccountDomains) and decisions. This is the CFO's read; the ADR manager confirms it on the ticket. Qualify, confirmable in seconds: (1) domains, purchase and renewal: Name.com, external (0169 \u00a71a; 20755, 20768). (2) Storage packs storage_25 to storage_5tb: quota raised and read back (Billing; 20880). (3) Plans, Personal Plus/Pro, listing plans and the QR plan: the subscription row and Billing::syncTier (plan_tier, SupportAccess::sync), whose failures today only go to error_log. (4) The AI credits pack ai_50: the monthly credits granted and read back. (5) A month of Pro (OneOffs pro_month, Billing::oneMonth): today a failure after the charge is 'Needs attention \u2026 or refund'. (6) Keep in 4K (OneOffs keep_4k, MemberPosts::keep): today it can fail after the charge. (7) GO Codes: issued, and their trvgo.us address answering. 0098 today: 'nothing can stop the order being marked paid'. Qualify once built: (8) Shop apps and add-ons with a partner's API onboarding (0155 \u00a71 step 2, 0169's lifecycle, 1Password first): onboarding must confirm inside the window, or the app is left out of the hold (Jason's call per app). Don't fit a 2-minute window, so suggest leaving them out of the hold, for Jason: (9) the Maps add-on's $125 setup (maps_location, Billing::ADDON_SETUP), if setup is work by our team; (10) printed and made-to-order products: 0098 already invoices them when the proof is approved; (11) services such as White Glove, design and video (0154 \u00a73): human work over days. Suggestion for these: charge on their own existing terms (invoice on approval, or charged now with 0178's fix, credit, then refund), never held.",
-    "role": "cfo"
-   },
-   "n": 20881,
-   "at": "2026-12-24T15:22:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -5222,7 +5200,19 @@
    },
    "n": 21334,
    "at": "2026-12-24T21:21:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "design": {
+    "kind": "mockup",
+    "role": "designer",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-390.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-390.png",
+    "note": "The ticket page's thread (app/admin/support-ticket-console.php, unchanged code) with the Reply step's drafted reply, rendered from the real page code by tools/support-step5-tests/reply_shots.php and reply_shots.mjs (16 checks: the line reads whole, its lines break, its delivery words, no sideways scroll at 1280 and 390). account: delivered to the requester's Pulse and email (their copy: the count only, no admin paths); founder: no requester account, recorded on the thread with every item and its evidence. New words only: the reply body ('Your request is done: \u2026', 'Checked \u2026 by Verify by code (call \u2026): N of N checks Go.', the items, 'If anything still isn't right, tell us and we will look at it again.') and the delivery words 'Recorded on the thread, not sent: there is no requester account to write to (it came in as <channel>).' Suggested roles: content-editor, ui-ux-reviewer, advocate-staff-views, release-qa-lead."
+   },
+   "n": 21335,
+   "at": "2026-12-24T21:22:40Z"
   }
  ],
- "last_n": 21332
+ "last_n": 21335
 }
