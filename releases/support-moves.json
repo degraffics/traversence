@@ -2589,6 +2589,28 @@
    "run": "51611768566",
    "evidence": "Actions run 51611768566 started (call st-197-261224151004)",
    "session": "st-197-261224151004"
+  },
+  {
+   "n": 268,
+   "task": 197,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and tasks #191/#192/#196: all stopped with the same blocker. They could not run tools/support-step3-tests/page.php, page.mjs and gate.php, because those need the site's app/ (usage: php page.php <site root>/app), and app/ lives only in degraffics/traverse-3way-sync (sync-app/, sync-storage/), not in this repo. Release #788 is live and byte-checked. This is an access gap, not a Done-when failure. CLAUDE.md R1 and R19 already let any session add_repo degraffics/traverse-3way-sync (shallow, sparse) without asking, so this is Tier I and nothing goes to Jason. I did not run the checks myself in this session.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The verifiers add degraffics/traverse-3way-sync (shallow, sparse: sync-app/ and sync-storage/) with add_repo. They run php tools/support-step3-tests/page.php <clone>/sync-app <outdir>, then page.mjs on that outdir, then gate.php, and record each Done-when item as pass or fail by its named assertion. Not being able to reach app/ is not a reason for No-go. A real FAIL from the checks goes to the builder as a fix task.",
+     "cite": "CLAUDE.md R1, R19 (standing OK: add both repos); decisions/0184 \u00a74"
+    },
+    {
+     "type": "task_add",
+     "task": "Verify Done-when items 1-5 against the live mirror: add_repo degraffics/traverse-3way-sync (sparse sync-app/, sync-storage/), run tools/support-step3-tests/page.php, page.mjs and gate.php against sync-app, and report each item pass or fail with the assertion output",
+     "action": "verify",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-197-261224151004"
   }
  ]
 }
