@@ -11,7 +11,7 @@ staging sees it, a release package that has any of:
   stale base        the note doesn't say "built on Sync: <time>", or a sync newer than it changed a file this zip carries (or can't be shown not to)
 
 Each refusal states its reason and what fixes it; `problems()` returns them all so one send names every cause. Pure: no network, the
-mirror read only through `git log`. Test: tools/page-audit/test_package_gate.py.
+mirror read only through `git log`. Tests: tools/support-step3-tests/test_package_gate.py, and stale_base_test.py beside it (the real sync_log on a real shallow clone).
 """
 import os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -76,11 +76,21 @@ def evidence(plan):
 
 
 def sync_log(mirror, since):
-    """([(commit time, [changed paths as site paths])], complete): the mirror's commits since `since`; complete False when the (shallow) history can't show them all."""
+    """([(commit time, [changed paths as site paths])], complete): the mirror's commits since `since`; complete False when git failed or a shallow history can't show them all."""
+    def git(*args, timeout=20):
+        r = subprocess.run(['git', '-C', mirror, *args], capture_output=True, text=True, timeout=timeout)
+        return r.returncode == 0, r.stdout
+    when = since.strftime('%Y-%m-%d %H:%M:%S +0000')
     try:
-        out = subprocess.run(['git', '-C', mirror, 'log', '--since=' + since.strftime('%Y-%m-%d %H:%M:%S +0000'), '--name-only', '--format=@@%ct|%s'],
-                             capture_output=True, text=True, timeout=60).stdout
-        shallow = subprocess.run(['git', '-C', mirror, 'rev-parse', '--is-shallow-repository'], capture_output=True, text=True, timeout=20).stdout.strip() == 'true'
+        # --no-renames: a file a later sync moved is listed under its old name too; quotePath off: a non-ASCII path as it is written (#2398)
+        listed, out = git('-c', 'core.quotePath=false', 'log', '--since=' + when, '--no-renames', '--name-only', '--format=@@%ct|%s', timeout=60)
+        known, shallow = git('rev-parse', '--is-shallow-repository')
+        # A shallow copy shows everything since the base only if it reaches back to it. The listing above holds only commits after the base, so
+        # that is asked on its own. It relies on the mirror being one straight line of commits with their times in order, as the sync writes it.
+        reaches = known and shallow.strip() == 'false'
+        if known and not reaches:
+            found, older = git('log', '-1', '--until=' + when, '--format=%ct')
+            reaches = found and bool(older.strip())
     except (OSError, subprocess.SubprocessError):
         return [], False
     commits = []
@@ -93,9 +103,7 @@ def sync_log(mirror, since):
                 if p.startswith(pre):
                     paths.append(to + p[len(pre):])
         commits.append((int(ts), subj, paths))
-    # a shallow clone that holds no commit older than the base can't show what happened in between
-    complete = not shallow or any(datetime.fromtimestamp(ts, timezone.utc) <= since for ts, _s, _p in commits) or False
-    return commits, complete
+    return commits, listed and reaches   # a listing that failed partway keeps what it read, and isn't complete
 
 
 def stale_base(note, names, mirror, log=sync_log):

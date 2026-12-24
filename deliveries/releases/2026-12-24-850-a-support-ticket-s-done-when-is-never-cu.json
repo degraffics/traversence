@@ -1,0 +1,109 @@
+{
+    "id": 850,
+    "title": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify cou",
+    "why": "Queue move 21221 (machinery, Jason's rule move 20950): SupportRun::applyActions set_field done_when kept mb_substr(..., 0, 2000) and said nothing; TRV-20261218-00002's 9-item Done-when (support move 243) was stored as its first 5 items and its Verify (move 283) read 5. Words kept true (R8), no dead ends (R26).",
+    "proposals": "",
+    "zip": "donewhen-whole-2387.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-24 22:50:05",
+    "staged_at": "2026-12-24 22:50:06",
+    "vetted_at": "2026-12-24 22:50:09",
+    "live_at": "2026-12-24 22:50:09",
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "7e5a6426e53900f49ba418f58e2adebeb87cbf8caed3fa52c1756db56d22c47f",
+            "size": 190412,
+            "live_was": "fa6c76598b89659204abb7c9ca00b2576b286723a278f43bb61a8caf7ced666d",
+            "existed": true,
+            "old_sha": "fa6c76598b89659204abb7c9ca00b2576b286723a278f43bb61a8caf7ced666d"
+        },
+        "app/admin/support-ticket-console.php": {
+            "sha": "bd5d97a0e474e12f13769faacf136422a299ffc7f9a219700ed72c7b0c731ab1",
+            "size": 68096,
+            "live_was": "91013d0104141266f6934c058b5eb5cff8248a6cc0398e08e57b3ee8c3d3a18f",
+            "existed": true,
+            "old_sha": "91013d0104141266f6934c058b5eb5cff8248a6cc0398e08e57b3ee8c3d3a18f"
+        },
+        "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md": {
+            "sha": "09f6d17f058d00b311e6e4a1be11efcf5c444f2d6850b57d611aab6b28a76dc6",
+            "size": 1269,
+            "live_was": "15f11500b923f35d1e0cf338a7f950ce8df402c23e8010f060dfbafa6fa93d6f",
+            "existed": true,
+            "old_sha": "15f11500b923f35d1e0cf338a7f950ce8df402c23e8010f060dfbafa6fa93d6f"
+        },
+        "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md": {
+            "sha": "1ec492f06f9f08ef22aae63fd8d3c614f5e844e21d1b83a1e7100ce047044393",
+            "size": 1679,
+            "live_was": "7867be91b1957c6c2c2e4ad1cb8c5545d53f2c62b414a4d491bd373ce4ebbbdd",
+            "existed": true,
+            "old_sha": "7867be91b1957c6c2c2e4ad1cb8c5545d53f2c62b414a4d491bd373ce4ebbbdd"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-24T22:50:13+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-24T22:50:03+00:00",
+            "by": 0,
+            "msg": "Uploaded donewhen-whole-2387.zip: 4 files."
+        },
+        {
+            "at": "2026-12-24T22:50:05+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/donewhen-whole-2387.zip (git 5cc918c109)."
+        },
+        {
+            "at": "2026-12-24T22:50:05+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-24T22:50:07+00:00",
+            "by": 0,
+            "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-24T22:50:09+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-24T22:50:09+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-24T22:50:13+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

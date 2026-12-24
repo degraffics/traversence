@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T22:45:02.415Z",
+ "at": "2026-12-24T23:04:29.979Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2666,7 +2666,7 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
-   "session": "",
+   "session": "PM task call (138-261224225743)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5678,7 +5678,7 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "",
+   "session": "PM task call (741-261224225746)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -6149,7 +6149,7 @@
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
    "session": "",
-   "returned": "Returned to the queue Dec 23, 22:53 UTC: PM task call (759-261223105142) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
     "Help request: task call 759-261217071615 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -8248,7 +8248,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (33 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (34 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11001,8 +11001,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
-   "session": "PM task call (2272-261224105545)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 24, 22:56 UTC: PM task call (2272-261224105545) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -11020,7 +11020,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "Queued",
    "late": false
   },
   {
@@ -12918,11 +12918,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "1. set_field done_when longer than the column or limit is refused with the limit named, never cut; or the limit is raised to the TEXT column and the refusal applies beyond it.\n2. Every place that cuts a Done-when (packet, thread line, verifyItems' 20-item cap) says so on the ticket instead of dropping items silently.\n3. Tests; ticket 2's full 9-item Done-when is set and read whole by Verify.",
-   "session": "",
+   "session": "PM task call (2387-261224225149)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12933,9 +12933,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -13242,7 +13242,7 @@
    "help": [],
    "lane": "editorial-director",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -13281,7 +13281,7 @@
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -13309,26 +13309,20 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "stale_base_test passes: a shallow copy that reaches back past the base lets a release go when later syncs changed none of its files; stale_base_test passes: a copy that does not reach the base, and a later sync that changed one of its files, are both still refused",
-   "session": "",
+   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2398 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
+   "shown_stage": "Planning",
+   "status": "In progress",
    "late": false
   },
   {
@@ -13362,6 +13356,105 @@
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Ready",
+   "late": false
+  },
+  {
+   "id": 2400,
+   "at_utc": "2026-12-24T22:53:50Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The stale-base check passes when it can't read the mirror or the note's sync time isn't real",
+   "what": "The stale-base check passes when it can't read the mirror or the note's sync time isn't real",
+   "was": "task",
+   "why": "Found in #2398's Planning reviews (moves 21456 C2, 21458). Each passes the check today, on a full copy too: (1) the mirror folder isn't a git checkout, or git log fails with nothing read; (2) the note's sync time is later than the mirror's newest sync, or names no real sync; (3) a later commit whose subject isn't 'Sync:' changed a carried file; (4) a second sync in the base's own minute. Also: the",
+   "source": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ), in Create new ticket, 2026-12-24 22:53 UTC · Create new ticket, draft #51",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "unread_base_test passes: a mirror that can't be read, and a base time that names no real sync, are each refused with the step that fixes it; unread_base_test passes: a depth-1 mirror whose only commit is the base's own sync still goes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2401,
+   "at_utc": "2026-12-24T22:59:52Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A new Work ticket's urgent level is lost: queue.py new sends level 'urgent' (moves 21394, 21408, 21435), but build-requests.json shows priority 4 (routine) for #2396, #2397 and #2398, so runnable work sorted by that number puts urgent machinery behind rou",
+   "what": "A new Work ticket's urgent level is lost: queue.py new sends level 'urgent' (moves 21394, 21408, 21435), but build-requests.json shows priority 4 (routine) for #2396, #2397 and #2398, so runnable work sorted by that number puts urgent machinery behind routine work",
+   "was": "task",
+   "why": "Found by #2397's builder; checked against site-audit/results/build-requests.json and the moves' level field. Suspected cause, not confirmed: QueueTruth::onNew sets Routine on a new ticket without reading the move's level. Jason, 2026-12-24: machinery issues must be fixed immediately, so their urgency must hold.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-24 22:59 UTC · Create new ticket, draft #52",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "A ticket opened by queue.py new with --priority urgent shows priority urgent in build-requests.json and sorts ahead of routine work; a test covers each level; tickets already opened keep a level set by hand",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A ticket opened by queue.py new with --priority urgent shows priority urgent in build-req…\": it names no page, quoted words, test or live-read read the verifier can read; \"a test covers each level\": it names no page, quoted words, test or live-read read the verifier can read; \"tickets already opened keep a level set by hand\": ",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2402,
+   "at_utc": "2026-12-24T23:03:20Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The release check can't run a Python unittest suite named by a Done when: it fails with nothing tested",
+   "what": "The release check can't run a Python unittest suite named by a Done when: it fails with nothing tested",
+   "was": "task",
+   "why": "Found by Release & QA in #2398's build gate (move 21483, Q2) and reproduced by its builder on test_package_gate.py. release_send_test, gates_test and stale_base_test fail the same way. Second part: test_env drops the GIT_CONFIG_KEY_* variables (their names read as a secret) but keeps GIT_CONFIG_COUNT, so a test's own git calls fail where those are set, as in a cloud session. Suggested: one fix in",
+   "source": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ), in Create new ticket, 2026-12-24 23:03 UTC · Create new ticket, draft #53",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "unittest_runner_test passes: a unittest suite named by a Done when runs its tests through donewhen.run_tests and reports their real result, pass and fail; unittest_runner_test passes: a test that reads the app folder still gets it, and a test's git calls work where GIT_CONFIG_COUNT is set",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -13781,8 +13874,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 40,
+   "count": 37,
    "last_day": [
+    {
+     "record": 42329,
+     "ticket": 2271,
+     "kind": "incident",
+     "words": "0182: ticket #2271 · task #2271 · 2026-12-24 22:57 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 42304,
+     "ticket": 2272,
+     "kind": "incident",
+     "words": "R6: PM task call (2272-261224105545) · task #2272 · 2026-12-24 22:56 UTC · claim held with no sign of work since Dec 24…"
+    },
+    {
+     "record": 42303,
+     "ticket": 2272,
+     "kind": "incident",
+     "words": "0182: ticket #2272 · task #2272 · 2026-12-24 22:56 UTC · No activity for 5.9 hours at Planning (Priority 2: its stall t…"
+    },
+    {
+     "record": 42288,
+     "ticket": 2387,
+     "kind": "incident",
+     "words": "0182: ticket #2387 · task #2387 · 2026-12-24 22:51 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 42244,
      "ticket": 2393,
@@ -13878,30 +13995,6 @@
      "ticket": 2334,
      "kind": "incident",
      "words": "0182: ticket #2334 · task #2334 · 2026-12-24 16:56 UTC · No activity for 6.8 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 41688,
-     "ticket": 2374,
-     "kind": "incident",
-     "words": "0182: ticket #2374 · task #2374 · 2026-12-24 16:09 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 41529,
-     "ticket": 2362,
-     "kind": "incident",
-     "words": "0182: ticket #2362 · task #2362 · 2026-12-24 09:10 UTC · No activity for 24.2 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 41521,
-     "ticket": 738,
-     "kind": "incident",
-     "words": "0182: ticket #738 · task #738 · 2026-12-24 05:05 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 41520,
-     "ticket": 751,
-     "kind": "incident",
-     "words": "0182: ticket #751 · task #751 · 2026-12-24 05:05 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -13934,13 +14027,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 18826,
+   "agent": 18862,
    "escalation": 145,
-   "substitution": 1008,
-   "person": 3907,
+   "substitution": 1027,
+   "person": 3919,
    "governance": 131
   },
-  "agent_share": 0.942,
+  "agent_share": 0.941,
   "days": [
    {
     "day": "2026-12-11",
@@ -14048,17 +14141,17 @@
    },
    {
     "day": "2026-12-24",
-    "agent": 225,
+    "agent": 261,
     "escalation": 0,
-    "substitution": 529,
-    "person": 103,
+    "substitution": 548,
+    "person": 115,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 125,
+    "agent": 128,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14124,7 +14217,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 51,
+    "substitution": 53,
     "person": 1417,
     "governance": 22
    },
@@ -14154,18 +14247,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 14541,
+    "agent": 14549,
     "escalation": 121,
-    "substitution": 734,
-    "person": 1357,
+    "substitution": 737,
+    "person": 1360,
     "governance": 63
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 167,
-    "person": 538,
+    "substitution": 181,
+    "person": 547,
     "governance": 33
    },
    {
@@ -14218,7 +14311,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1369,
+    "agent": 1387,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14234,7 +14327,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 996,
+    "agent": 1003,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15332,7 +15425,7 @@
    {
     "day": "2026-12-24",
     "role": "ADR check",
-    "agent": 92,
+    "agent": 95,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15370,7 +15463,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 20,
+    "substitution": 22,
     "person": 10,
     "governance": 0
    },
@@ -15395,10 +15488,10 @@
    {
     "day": "2026-12-24",
     "role": "Project Manager",
-    "agent": 47,
+    "agent": 55,
     "escalation": 0,
-    "substitution": 493,
-    "person": 79,
+    "substitution": 496,
+    "person": 82,
     "governance": 0
    },
    {
@@ -15406,8 +15499,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 16,
-    "person": 14,
+    "substitution": 30,
+    "person": 23,
     "governance": 0
    },
    {
@@ -15422,7 +15515,7 @@
    {
     "day": "2026-12-24",
     "role": "result vs time (#2067)",
-    "agent": 27,
+    "agent": 45,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15431,7 +15524,7 @@
    {
     "day": "2026-12-24",
     "role": "the deciding PM (#2035)",
-    "agent": 22,
+    "agent": 29,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15439,6 +15532,139 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:04:19Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2400,
+    "at_utc": "2026-12-24T23:03:42Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "move:planning",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T23:03:40Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T23:03:29Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T23:00:30Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T22:59:26Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2400,
+    "at_utc": "2026-12-24T22:57:55Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "files",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T22:55:30Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T22:54:52Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T22:54:12Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T22:53:59Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2387,
+    "at_utc": "2026-12-24T22:52:51Z",
+    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2387,
+    "at_utc": "2026-12-24T22:51:24Z",
+    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T22:51:22Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2398,
+    "at_utc": "2026-12-24T22:50:42Z",
+    "who": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+    "step": "files",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T22:46:48Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T22:46:10Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2397,
+    "at_utc": "2026-12-24T22:45:40Z",
+    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2387,
+    "at_utc": "2026-12-24T22:45:38Z",
+    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2397,
     "at_utc": "2026-12-24T22:44:43Z",
@@ -15480,150 +15706,17 @@
     "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
     "step": "files",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:35:09Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:32:07Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:24:02Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:22:40Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:22:20Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:22:18Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:10:29Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:08:07Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:06:07Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:06:05Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:06:03Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2387,
-    "at_utc": "2026-12-24T22:06:01Z",
-    "who": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:05:22Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:04:19Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:03:39Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:01:53Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T22:01:21Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T21:59:33Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2393,
-    "at_utc": "2026-12-24T21:59:13Z",
-    "who": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-    "step": "release",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 205,
+  "planning": 207,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
-  "confirmation": 103,
+  "confirmation": 104,
   "stuck": 46,
-  "done": 168
+  "done": 164
  }
 }
