@@ -101,7 +101,7 @@ sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. E
 - #2393 replayed on a small offline repo and mirror with #2387's real claim, through zipcheck.py, send.py, cmd_send and cmd_land (S6): the record names in-flight, the path, donewhen-whole-2387 and its
   session. The same with the claim released before land, and with a holder known only
   from a branch's delivery record.
-- Move 21431 replayed (N1): a shallow mirror and a later sync that changed none of the zip's files gives `base-not-provable` with its own Next, never "not classified".
+- `base-not-provable` (N1; move 21431's reason): a shallow mirror that does not reach the base, with a later sync, gives `base-not-provable` with its own Next, never "not classified".
 - Every exit in send.py, every BLOCK in zipcheck.py and every reason of package_gate, map_problems and failure_problems has a code, and every code has words, a step, an owner and a time (read from the source, so a new one without them fails).
 - Lines planted in a file, a test's output, a rule's msg, an FAQ question, a migration and a colon-less "Refused" line never reach the log, marker, send.txt or record.
 - The headline leak reproduced (PM, move 21425): a line starting "Refused" with no colon, then private lines; it fails on today's `public()`. The PM's scan of the recorded refusals found none that leaked.
@@ -116,6 +116,7 @@ in releases/queue-moves.json on main.
 
 ## Gates, merge and way back
 
+- **Order:** #2398 (session_01CXLi5iHSGbn2Bm9dfmyypJ) changes `sync_log()` in package_gate.py and merges first. This build edits that file only from the main that has it. After #2398, move 21431's own case passes the door.
 - The PM's answers (moves 21424-21430): the goal is set; the artifact is left out; the design gate applies to the record and run-log words, reviewed by content-editor, editorial-director, ui-ux-reviewer,
   release-qa-lead and advocate-staff-views, on a mockup of a refused handover's ticket record at 1280 and 390. The mockup is made by the UI/UX designer, never the builder. The Simplicity
   Guardian (cognitive-load) is the sixth reviewer (move 21439). The Done when is confirmed by the PM. The Planning Go is the PM's to record.
