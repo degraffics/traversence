@@ -1,25 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2261,
-   "stage": "building",
-   "note": "PM (session manager): r4 fixes the page to its approved plan, Senior CEO's Tier IV ruling move 20665; builder session_01CXLi5gY9k5VHhekEzLAhtR",
-   "n": 20667,
-   "at": "2026-12-24T12:39:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's direction, 2026-12-24, quoted: 'try and unpause only one ticket to see it the system fixes it and we dont spend all day fix8ng the machine to get that one ticket to done.' Build: the pause takes an allow list (app/data/support-paused.json 'allow': [ticket ids]); only those tickets' tasks run, everything else stays paused, support-task.yml re-enabled for them. A ticket on the allow list is run by the system alone: no session pushes it by hand; a stall is recorded as the finding and fixed once in the machine. Also from Jason: 'completed shouldn't have waiting on roles': 'Waiting on' shows only on an open status (Escalated, Pending), never on a done task or a Resolved/Closed ticket. Done means Closed: Resolved closes on the requester's confirmation or after three days (0184 \u00a72).",
-    "role": "Senior CEO"
-   },
-   "n": 20668,
-   "at": "2026-12-24T12:39:27Z"
-  },
-  {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
@@ -6045,7 +6026,18 @@
    },
    "n": 21191,
    "at": "2026-12-24T18:37:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r3 pushed: commit 986a7fa217817eb142fcc8bbe5e1d641ed0e4dc9 on PR https://github.com/degraffics/traversence/pull/2874, fixing r2's No-go items (Release & QA 21189, CTO 21190): the sent state needs a commit status release-send/sent created by github-actions[bot] (forged author/message refused, tested); rebuilt heads marked too; land refuses an inbox zip that isn't the gated zip's sha256 and re-reads the gates before pushing; land.rebuild leases on the verified head; build record corrected. Tests: release_send_test 18/0, gates_test 15/0, test_db_config_test 7/0, test_session_hooks + test_land 53/0. Build reviews r3 running.",
+    "role": "builder"
+   },
+   "n": 21192,
+   "at": "2026-12-24T18:40:06Z"
   }
  ],
- "last_n": 21187
+ "last_n": 21192
 }
