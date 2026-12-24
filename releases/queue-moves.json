@@ -2,31 +2,6 @@
  "moves": [
   {
    "session": "Project Manager (pm-run 50303831488, plan 000)",
-   "new": {
-    "gauge": "area:audit",
-    "what": "Replace white-on-#C85A17 text (99+ badge) with a pairing at 4.5:1 or better (css-theme-brand.md); live's badge uses --tv-btn-inv, so fix the staged build's change",
-    "why": "Opened from Audit #898 (at found) by the plan step: Release #505 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17:",
-    "source": "task #898 (Audit)",
-    "goal": "",
-    "goal_words": "Executives see /admin/config/thresholds and every admin page's nav badge pass the 4.5:1 text-contrast rule, so release #505's design calls can go live",
-    "done_when": "/admin/config/thresholds shows 'Thresholds & gates' with no white text on #c85a17 (4.26:1) in the before-and-after contrast check",
-    "replaces": [
-     898
-    ]
-   },
-   "goal": "Executives see /admin/config/thresholds and every admin page's nav badge pass the 4.5:1 text-contrast rule, so release #505's design calls can go live",
-   "done_when": "/admin/config/thresholds shows 'Thresholds & gates' with no white text on #c85a17 (4.26:1) in the before-and-after contrast check",
-   "scope": "app/ui/app-shell.php, app/ui/theme-tokens.php, app/admin/kit-css.php",
-   "record": {
-    "kind": "decision",
-    "role": "project-manager",
-    "body": "PM plan (#2035): planned \u2014 opened from Audit #898 (#2067 r2g: an Audit ticket's work goes on the Work ticket it opens); goal, Done when and scope written."
-   },
-   "n": 20268,
-   "at": "2026-12-18T13:23:22Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50303831488, plan 000)",
    "id": 898,
    "withdraw": "its work goes on the Work ticket it opened, \"Replace white-on-#C85A17 text (99+ badge) with a pairing at 4.5:1 or better (css-theme-brand.md); live's badge uses --tv-btn-inv, so fix the staged build's change\" (#2067 r2g; replaced by it)",
    "n": 20269,
@@ -4466,7 +4441,18 @@
    "note": "PM (session manager): r4 fixes the page to its approved plan, Senior CEO's Tier IV ruling move 20665; builder session_01CXLi5gY9k5VHhekEzLAhtR",
    "n": 20667,
    "at": "2026-12-24T12:39:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "decision",
+    "body": "Jason's direction, 2026-12-24, quoted: 'try and unpause only one ticket to see it the system fixes it and we dont spend all day fix8ng the machine to get that one ticket to done.' Build: the pause takes an allow list (app/data/support-paused.json 'allow': [ticket ids]); only those tickets' tasks run, everything else stays paused, support-task.yml re-enabled for them. A ticket on the allow list is run by the system alone: no session pushes it by hand; a stall is recorded as the finding and fixed once in the machine. Also from Jason: 'completed shouldn't have waiting on roles': 'Waiting on' shows only on an open status (Escalated, Pending), never on a done task or a Resolved/Closed ticket. Done means Closed: Resolved closes on the requester's confirmation or after three days (0184 \u00a72).",
+    "role": "Senior CEO"
+   },
+   "n": 20668,
+   "at": "2026-12-24T12:39:27Z"
   }
  ],
- "last_n": 20667
+ "last_n": 20668
 }
