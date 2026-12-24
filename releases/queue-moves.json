@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "start",
-    "body": "Taken over from session_01CXLi5k1GUx9WJVs2X7D5AR at its handoff (635b6dbb5), rebased on origin/main. Next: Planning review on the built change (ADR manager, CTO), then Design (no page change), Build reviews, send.",
-    "role": "builder"
-   },
-   "n": 21077,
-   "at": "2026-12-24T17:00:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "result",
-    "body": "send.py ran (Jason's permission). It was refused at the door, then at pre-stage, then by the zip check; each cause is fixed: release.json now has scope, tests and evidence; the map's admin route is not a public page; task_contract sets a paused copy's pause aside; GitHub's purpose is now edited at its source, service-defs.php, and OutsideServices.php written from it. One block remains, not ours: support-follow-2380.zip (session_01CXLi5iArtAUWbgwh2groM2, claimed 16:55 UTC) also changes app/lib/SupportRun.php and isn't live yet. Next: once it is live and synced, rebuild SupportRun.php on that live copy, re-run the tests, send again.",
-    "role": ""
-   },
-   "n": 21078,
-   "at": "2026-12-24T17:00:55Z"
-  },
-  {
    "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4696,7 +4674,20 @@
    },
    "n": 21482,
    "at": "2026-12-24T23:00:19Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
+   "id": 2398,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. GO WITH CONDITIONS on head 9ec1804a1d86eab7214cfe71d3d29d616e209d02 (PR #2890, tools only, no zip).\n\nDONE WHEN. Both clauses are proven by tools/support-step3-tests/stale_base_test.py, run directly: 11 of 11 pass through the real sync_log on real shallow clones; with main's package_gate.py 4 of the 11 fail, the false refusal among them. I broke the new code 8 ways: 7 were caught; the 8th (ignoring the shallow question's exit code) changed no outcome in the tested case, because a second guard still refuses. donewhen.py finds the file by the ticket's name for both clauses.\n\nFOUND, missed so far: donewhen.py finds the test but can't run it. run_tests() passes the app folder as an argument, and the bare unittest.main() reads it as a test name: exit 1, nothing tested. The same happens to test_package_gate, release_send_test and gates_test (all tried), so it is an existing fault shared by suites written this way, not a fault in this fix. It does not block here: I found run_tests called by send.py, the staging check and support_verify.py, for a zip or a support ticket, and this Work-queue ticket has neither. Where GIT_CONFIG_COUNT is set, as in this session, the runner also drops the GIT_CONFIG_KEY_* variables and the test's git calls then fail.\n\nPATHS. Four files on GitHub: handoffs/2398-stale-base-plan.md, tools/README.md, tools/page-audit/package_gate.py, tools/support-step3-tests/stale_base_test.py. All in the plan's scope; nothing under app/, website/, trvgo/, releases/ or deliveries/. Local merge with origin/main 9c7c49fb6 is clean; GitHub's own mergeable field read 'unknown'.\n\nSUITES on this head: test_package_gate 15, test_gate_tooling 23 (1 skipped), test_no_dead_ends 16, test_checkout_hooks 5, release_send_test 27: all pass, so no new failure in them.\nREAL MIRROR, 300 deep: bases 22:30 and 20:00 with an untouched file go; a base older than the copy is refused as too shallow; from base 2026-12-22 00:00, all 48 files changed since are refused and an untouched one goes.\nCLAIMS: package_gate.py::sync_log and the new test are held by the builder until 02:50 UTC; no other live claim on them. PLANNING: the PM's Go is move 21462, notpage 21463. OTHER REVIEWS: ADR manager Go with B1 (21470); CTO Go, no conditions (21472); the cases left alone are in the ticket opened by move 21459.\n\nCONDITIONS\nQ1. Merge only this head, after the CTO session's Tier 4 Go naming it, and with no release-send run in progress. A new commit needs this gate again. If the merge is blocked, the builder tells the session manager (B1), not Jason.\nQ2. Before this ticket is Resolved, the builder opens a ticket for the runner fault above (donewhen.run_tests against unittest suites, and the dropped GIT_CONFIG_KEY_* variables), or names an existing one.\nQ3. Verifying reads two things: stale_base_test.py run directly from main (python3 tools/support-step3-tests/stale_base_test.py, no argument), exit 0; and the first real handover sent after a later sync that changed none of its files, not refused as a stale base, read in releases/queue-moves.json or its git history (the file is trimmed to 6 hours). A handover with no later sync proves nothing.\n\nWAY BACK: revert the PR; nothing on the live site changes, and the false refusal returns.\nNOT RUN: send.py on a real handover, release-send.yml, PHP and page tests, the rest of tools/rules-tests in a full copy. The PR has no CI check runs.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21483,
+   "at": "2026-12-24T23:02:29Z"
   }
  ],
- "last_n": 21476
+ "last_n": 21483
 }
