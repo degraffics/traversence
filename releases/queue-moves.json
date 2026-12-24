@@ -5813,6 +5813,17 @@
    },
    "n": 21169,
    "at": "2026-12-24T18:17:41Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), follow-up verify-stop-task-2377 round 1: Changes. Checked dd82f540c's handoffs/2377-release-2/verify-stop-task-2377.diff on a fresh copy of the live mirror 3d2420e: patch clean, php -l clean. R37 fine (a class const between methods is legal; no readonly, enum or first-class callables). Tests on that copy: no_session_verify 28/28, next_step 26/26, verify_by_code_paths 17/17. A first run failed because the support tables were missing in the shared lv_main: another session's run had dropped them at the same time; a rerun passed, so run these tests one at a time. Door: rules_check.failure_problems on a zip of SupportQueue.php and release.json returns none; roundAlarm keeps a ticket event (SupportQueue::addTask) in its block. The roundAlarm split is correct: the alarm comes first, and a task that can't be made is said on the thread. Calling endStopTasks at the top of load is safe on every status (try/catch, read-mostly, it matches only its own 'Verify by code stopped:' prefix). But load is called only from derive's PHASES branch, so in effect only Diagnosing, Evaluating and Resolving reach it. Resolving after a No-go is covered and tested. Escalated and Pending are left alone, which is right: the task should stand. CHANGES: (1) The stop task can be left open on a Resolved ticket. After the stop, Verify now writes 'Verify sent' (verifyNow calls no derive). If its all-Go result arrives (applyVerify, then passVerify, then verify_pass, then after(), then derive(Resolved), which breaks: Resolved is not in PHASES, SupportQueue.php:1111, and deriveAll skips Resolved, :1449) before any derive has run in Verifying, verifyOnEntry's endStopTasks never runs. The brief's 'so Resolved' doesn't hold. The clock's 5-minute catch-up usually wins, because a Verify takes minutes, but it is a race. Fix: in SupportQueue::after() (live :1097-1101), before its derive or resumeWaiters, call endStopTasks when $res['to'] is Resolved or Closed (the moves that end the work). Add a no_session_verify case: stop, Verify now, then the all-Go result through fromGit with the reply delivered and no deriveAll in between. Expect Resolved with the stop task Done (call sv-...). (2) map_check on handoffs/2377-map.json against the mirror and this zip is No-go: the map names app/ui/faq/180-work-queue/0060-support-verify-now.md as in the zip, but release.json's scope is only SupportQueue.php. Ship an updated FAQ 0060 (R16: what changed, from a visitor's view: the Project Manager's task for a stopped Verify ends by itself once a Verify starts again, and is withdrawn if the ticket moves on), or correct the map.",
+    "role": "CTO"
+   },
+   "n": 21170,
+   "at": "2026-12-24T18:19:29Z"
   }
  ],
  "last_n": 21064
