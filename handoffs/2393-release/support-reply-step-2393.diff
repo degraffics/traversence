@@ -197,7 +197,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
      }
 diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.php
 --- traverse-3way-sync/sync-app/lib/SupportRun.php	2026-12-24 20:57:17.015784655 +0000
-+++ wr/app/lib/SupportRun.php	2026-12-24 22:00:00.470026608 +0000
++++ wr/app/lib/SupportRun.php	2026-12-24 22:02:30.922926876 +0000
 @@ -121,13 +121,15 @@
              require_once __DIR__ . '/TeamRunner.php';
              $action = (string) $t['action'];
@@ -225,7 +225,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
              return self::noRunner($pdo, $t, $ticket, $tz);
          } catch (Throwable $x) {
              try { return self::block($pdo, $t, $ticket, 'the run stopped: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager reads the ticket thread, the Project Manager, ' . self::NEXT_TIME, $tz); }
-@@ -1107,6 +1109,217 @@
+@@ -1107,6 +1109,218 @@
          return $items ? ['call' => $m[1], 'items' => $items] : null;
      }
  
@@ -313,8 +313,9 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +        if (!$withItems) return $head . $tail;
 +        $list = '';
 +        foreach (array_values($go['items']) as $k => $i) {
-+            $row = "\n" . ($k + 1) . '. ' . mb_strimwidth(self::one((string) $i['item']), 0, 240, '…') . ($toRequester ? '.' : ' · Go · Evidence: ' . mb_strimwidth(self::one((string) $i['evidence']), 0, 160, '…') . '.');   // Tier 4 (CTO, move 21377): a reply sent outside never carries evidence (a live read can hold other people's names); the thread record keeps it
-+            if (mb_strlen($head . $list . $row . $tail) > 1900) { $list .= "\n" . '(and ' . ($N - $k) . ' more: every item and its evidence is on the ticket)'; break; }
++            $iw = mb_strimwidth(self::one((string) $i['item']), 0, 240, '…'); $stop = preg_match('/[.?!…]$/u', $iw) ? '' : '.';   // content editor (21380): never a doubled stop
++            $row = "\n" . ($k + 1) . '. ' . $iw . ($toRequester ? $stop : ' · Go · Evidence: ' . mb_strimwidth(self::one((string) $i['evidence']), 0, 160, '…') . '.');   // Tier 4 (CTO, move 21377): a reply sent outside never carries evidence (a live read can hold other people's names); the thread record keeps it
++            if (mb_strlen($head . $list . $row . $tail) > 1900) { $list .= "\n" . ($toRequester ? '(and ' . ($N - $k) . ' more ' . ($N - $k === 1 ? 'check' : 'checks') . ', all passed: each is kept with your request)' : '(and ' . ($N - $k) . ' more: every item and its evidence is on the ticket)'); break; }
 +            $list .= $row;
 +        }
 +        return $head . $list . $tail;
@@ -443,7 +444,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
      /** The reader tasks of item $n whose words carry the item (newest last). */
      private static function readTasks(PDO $pdo, int $id, int $n, string $item): array
      {
-@@ -1164,7 +1377,11 @@
+@@ -1164,7 +1378,11 @@
          if ($st === 'Resolving') { $f = SupportQueue::$follow; SupportQueue::$follow = false; try { $try('all_tasks_done', ['reason' => $by . ': every Done-when item Go'], 'the system (Verify by code)'); } finally { SupportQueue::$follow = $f; } $st = (string) SupportQueue::ticket($pdo, $id)['status']; }
          if ($st === 'Verifying') {
              $pdo->prepare("UPDATE support_tasks SET status = 'Done', done_at = ?, evidence = ? WHERE ticket_id = ? AND action = 'verify' AND status NOT IN ('Done', 'Withdrawn')")->execute([self::now(), mb_substr($result, 0, 2000), $id]);
