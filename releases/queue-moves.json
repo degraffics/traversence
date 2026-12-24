@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Founder rulings, Jason 2026-12-24, quoted: (1) 'Guests and users are not quoted adr rules, we FAQs that should be used instead.' A reply to a visitor, guest or user cites the FAQ entry the site shows (for example app/ui/faq/090-orders-we-prepare-for-you/0390-can-i-create-an-account-from-europe.md for a UK sign-up), never a decision number; the ADR check stays internal. Where no FAQ entry answers it, the resolution adds or updates one (R16) and the reply links it. (2) 'Verification is done on live site by an audit team member correct?' Yes, per 0184 \u00a72 ('the audit team's watch'; Verify's accountable role, the Operations & Reconciliation Manager): Verify runs on the live site, signed in as an audit account, never by the builder. Gap to close: the audit account (the Test Executive) can't open Founder-only pages (Direct upload), so those items are read today only through named tests; the audit account needs read access to every page a Done-when names.",
-    "role": "Senior CEO"
-   },
-   "n": 20670,
-   "at": "2026-12-24T12:50:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
    "id": 2263,
    "record": {
@@ -6136,7 +6125,18 @@
    },
    "n": 21202,
    "at": "2026-12-24T18:50:17Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 1: Changes. Checked handoffs/2385-plan.md and 2385-map.json against CLAUDE.md R0, R3, R38, playbook principle 9, decisions/0184 \u00a72, \u00a73, \u00a75 and its notes, releases/rules.json failure_ticket, the live mirror e9109d1 (ReleaseWatch::onLive :214; SupportQueue tick :863, load :1157, verifyOnEntry :1202, questionOpen :1385, timeOnly :1399, derive :1423, deriveAll :1481; SupportRun pauseSql :82, watchdog :488, afterAnswered :616, verifyWhy :834, nextSteps :1131; data/support-paused.json; scripts/support_tick.php) and releases/queue-moves.json. C1 (onLive calls SupportQueue::onReleaseLive): already set: R38 (events, not timers) and its precedents on the same Live event: #822 TaskCall::onReleaseLive, #1126 r8 FlowGuard::sweep, #2263 syncScheduler (ReleaseWatch.php :222-227). Change 1: the plan's 'in its own try (logged)' must not be an error_log line: FAILURE-IS-A-TICKET (0184 \u00a75 note, releases/rules.json failure_ticket; rules_check.failure_problems) refuses a new log-only failure path at the door. The catch calls SupportIntake::failure (or, per ticket, the failure goes on that ticket as a task or escalation, as derive's own stopped() already does), with its owner and next step (the clock's deriveAll within 5 minutes). C2 (which tickets): already set in shape: FlowGuard::sweep and syncScheduler's touchesScheduler (re-run what a release's files can change) and SupportRun::nextSteps (nextVerify, unreadTasks; reused, not new). Pause: keeping C2 inside SupportRun::pauseSql is required (Jason 2026-12-23 pause, allow [2] per Jason 2026-12-24 #2263 move 20668, support-paused.json). Change 2: use deriveAll's open set (not Resolved, Closed or Pending; SupportQueue.php :1484) so the Live re-derive and the catch-up agree, or state why Pending is included. C3 (the Escalated exit): conflict: Jason 2026-12-19, quoted in live SupportQueue::timeOnly (:1393-1398) and 0184 \u00a72's table (Escalated leaves when 'the higher tier acts'): 'a time escalation with nothing done since still holds (the higher tier is needed)'. C3 resumes a time-only escalation with no task done since and withdraws the higher tier's own 'Answer the escalation' task in its name, so it adds a code exit the ruling withholds (playbook principle 9: never assume past the rules). What is already set and may be reused: (a) code withdrawing a task its remedy superseded: endStopTasks (#2377 follow-up, Release and QA move 21167, CTO Go 21173) and #844's codeVerifies (no session verify task where Verify by code reads; load :1170); so withdrawing the session verify tasks (#191, its (again) copies, #198) by code with 'superseded: Verify by code reads this Done-when (#2377)' is Go, each with its thread line and its asked question closed; (b) a No-go task re-run once its cause is fixed: #2379's RUNNER_WAIT re-run in watchdog (:499-506); (c) the ruled exit: a done Answer task moves it by afterAnswered (:616, higher_tier_acted, never at Tier V). Suggested resolution (within the rules, no ruling needed): keep (a); do not withdraw the Answer task (#202, No-go on GitHub 422, cause fixed by #2379's packets by reference) and do not add a new higher_tier_acted path; instead re-queue that No-go Answer task once (as the RUNNER_WAIT re-run does, its tries kept, one thread line naming the fixed cause and the withdrawn tasks), so the Project Manager's agent (answerer at Tiers I-II) answers and afterAnswered resumes Verifying, where verifyOnEntry sends the round's Verify. The alternative, code resuming with nothing done, is 'Suggest a change to 0184 \u00a72 (Escalated) and the 2026-12-19 timeOnly ruling: \u2026', Jason's ruling, so Tier 5 via the CEO; not needed here. Change 3: whichever path, gate C3's task withdrawals and re-runs by SupportRun::pauseSql/pause() (derive and deriveAll run unpaused; Jason's pause stops all task activity except allow), exclude Tier V (CTO note 21074), and keep tests (f) (g) (h) and add: paused ticket not in allow untouched; the Answer task re-run once, never twice; afterAnswered moves it. C4 (the clock waits on a running Verify): open: suggest a change to 0184 \u00a72 (note), decided by its tier: 'Verifying's time allowed does not run while Verify by code's read is under way (bounded by SupportRun::VERIFY_WAIT_MIN, then the lost-call rule)'. It is consistent with 0184 \u00a72 (time alone never changes a tier; a late ticket is shown late and handled within its tier), R38 (a step waits only for a real check) and the clock's own precedent (tick skips capacity_wait, 0183 \u00a74.5: a wait is no failure; r5t counts from last activity), but it changes how the table's Critical 5 minutes is measured, so it is recorded as that suggestion on the ticket with the PM's Go, not applied as decided. Change 4: match only verifyWhy's 'A verify is under way' (not any non-empty verifyWhy: no Done-when or merged must not hold the clock) and keep the ticket shown late on its page while held (0184 \u00a72 'shown late'). Also R16: name the FAQ entry checked (app/ui/faq/180-work-queue/0060-support-verify-now.md and the support queue's clock entry) and update it for C1 and C4, or record why the live text already covers it (as CTO 21173 did). Verdict: Changes 1-4; C1 and C2 Go once 1-2 are in; C3 as resolved above; C4 as a recorded suggestion with the PM's Go.",
+    "role": "ADR manager"
+   },
+   "n": 21203,
+   "at": "2026-12-24T18:51:32Z"
   }
  ],
- "last_n": 21193
+ "last_n": 21203
 }
