@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Founder screenshots, 20:09\u201320:10 UTC (phone, 390), ticket 'Direct upload page: the ticket number fills itself\u2026' (Escalated, Urgent), and Jason: 'Must pull tasks automatically right?'. Yes: tasks come from the category's playbook by code (intake: category \u2192 playbook \u2192 tasks; releases/support-queue-playbooks.json), never typed. Seen: (1) only one task, 'Confirm ca\u2026', shown as Working, with the thread's latest 'Running: Confirm categor\u2026', and the playbook's next steps aren't pulled in; (2) the manual 'The task (what is to be done)' + Add task form is open as the main path; (3) R17 breach at 390: two columns, the body about 62% wide, Shortcuts in an empty right column, the number cut to 'TRV-20\u2026', the subject cut; (4) r5i's Verify called /admin/dashboard/support/2 at 390 a Go (run 50376763174), a false Go because it checks words, not layout. Decision (Tier IV). r5f2: one column, edge to edge at 390, the full number, the subject wrapping; live-read-dw.mjs layout checks at 390 (main \u226595% of the viewport width, nothing beside it, no ellipsis on the number or subject, no sideways scroll). r5t: find why 'Confirm category and area' sits at Working (the TaskCall run's state in task_runs / job_runs); once it's done, every playbook step for the category is pulled onto the ticket automatically, and the manual add stays only as a folded exception under \u22ef. Owner: builder session_01CXLi5iu49NQhNimF4AYfNH. Order: r5i2, r5t (tasks: the cause first), r5f2, then r5h.",
-    "role": "ceo"
-   },
-   "n": 20516,
-   "at": "2026-12-18T20:11:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Founder direction, 20:11 UTC, with a phone screenshot of the Support queue list: 'Not moving tickets along. Status should always be current for ticket activity.' Seen: TRV-20261218-00002 (Direct upload page) and 00003 (Support queue step 5, the ticket under active build all evening, releases #797\u2013#806) both show Escalated (paused badge), due 12/19/26. 00003's real state is Resolving, with releases going live. Decision (Tier IV, 0184: statuses move only by code): r5t widens. Status is derived by code from the ticket's activity: a task running or a release in progress \u2192 Resolving; a release live awaiting Verify \u2192 Verifying; all tasks done and verified \u2192 Resolved; Escalated only while a named Tier V or owner question is open, and it leaves Escalated the moment work resumes. Every task event, release event and Verify result re-derives the status, so status always matches activity. Repo-side work-queue moves on the mirrored tickets (00003 = #2263) feed the same events. r5t Done when: 00002 and 00003 show their true statuses on the list at 1280 and 390, and a release's Live event moves its ticket to Verifying within a minute, read by Verify. Owner: builder session_01CXLi5iu49NQhNimF4AYfNH. Order: r5i2, r5t, r5f2, r5h.",
     "role": "ceo"
    },
@@ -4644,7 +4633,19 @@
    },
    "n": 20915,
    "at": "2026-12-24T15:41:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r24: changes. '2 minutes' left on Review, #timeout and #bizdone; #timeout says the name isn't yours twice; #resolving's email line reads as conditional."
+   },
+   "n": 20916,
+   "at": "2026-12-24T15:41:59Z"
   }
  ],
- "last_n": 20915
+ "last_n": 20916
 }
