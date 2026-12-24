@@ -64,10 +64,12 @@ final class DesignGate
         'advocate-new-member' => ['New member advocate', 'the page as a new member sees it'],
         'advocate-business-owner' => ['Business owner advocate', 'the page as a business owner sees it'],
         'advocate-staff-views' => ['Staff Views advocate (A12)', 'the admin page as staff see it'],
-        'adr-manager' => ['ADR manager', 'for each behaviour the mockup shows, what sets it, one per line in the review\'s note: "<behaviour>: <source>" (a decision 0154 §6, a rule R23, faq.md#…, the Terms or Privacy page, OutsideServices.php, a ruling "move 20811"), or "<behaviour>: Suggest a change to <decision>: …" for one nothing sets, which makes the review "changes" (R3, R3a, R20)'],
+        'adr-manager' => ['ADR manager', 'the decision behind each behaviour the mockup shows, one line each ("<behaviour>: <source>"); one nothing sets is "Suggest a change to <decision>: …"'],
         'project-manager' => ['Project Manager (8)', 'approves once every specialist has passed'],
     ];
     public const ADR = 'adr-manager';
+    /** What the ADR manager's mockup check checks, as the page says it (the note's format is in its brief, ROLES, and FAQ 0760). */
+    public const ADR_SHORT = 'the decision behind each thing the mockup does; asks for changes where none does';
     /** #2376: mockups recorded before this release keep counting once the ticket's ADR check lands (no work is lost; the ADR manager
      * reviews them); one recorded after it and before the check doesn't (record() refuses it; only a row written past the class). */
     public static string $since = '2026-12-25 00:00:00';   // after this release is live: record() refuses an early mockup from then on
@@ -175,12 +177,12 @@ final class DesignGate
         $m = [];
         // no mockup is asked for before the check (a mockup call would only be refused: TaskCall::gateKindOf reads these words)
         if (!$adr['done']) $m[] = self::ADR_CHECK;
-        elseif (!$out['mockup']) $m[] = 'a mockup at 1280 and 390 from the ' . self::ROLES[self::DESIGNER][0] . ($out['early'] ? ', made after ' . self::ADR_CHECK . ' (the last one came before it)' : ' (design before build)');
+        elseif (!$out['mockup']) $m[] = 'a mockup at 1280 and 390 from the ' . self::ROLES[self::DESIGNER][0] . ($out['early'] ? ', made after the ADR manager\'s check; the last one came before it' : ' (design before build)');
         else {
             foreach ($named as $slug => $why) {
                 $v = $out['reviews'][$slug] ?? null;
                 if (!$v) $m[] = 'a design review from the ' . self::ROLES[$slug][0];
-                elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for (each "Suggest a change" ruled by its tier first, R20): ' . mb_strimwidth(self::adrOpen(trim((string) $v['note'])), 0, 160, '…');
+                elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for, once each is ruled: ' . mb_strimwidth(self::adrOpen(trim((string) $v['note'])), 0, 160, '…');
                 elseif ($v['verdict'] !== 'pass') $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for: ' . mb_strimwidth(trim((string) $v['note']), 0, 120, '…');
             }
         }
@@ -483,10 +485,10 @@ final class DesignGate
         $s = self::state($pdo, $r); $L = [];
         if (!$s['page']) return ['steps' => [], 'next' => 'Changes no page: no design review.', 'state' => $s];
         // each step: [the role and where it stands, its tone, the mockup's files, what it checks · why it's named]
-        $L[] = [self::ROLES[self::ADR][0] . ': ' . ($s['adr']['done'] ? 'check recorded (Planning)' : ($s['adr']['waiting'] !== '' ? 'check waits for its answer (Planning)' : 'check to come (Planning)')), $s['adr']['done'] ? 'ok' : 'wait', '', 'Cites what is set before Design (R3a); no mockup until it is recorded'];
+        $L[] = [self::ROLES[self::ADR][0] . ' · Planning check: ' . ($s['adr']['done'] ? 'recorded' : ($s['adr']['waiting'] !== '' ? 'waits for its answer (the question is in the thread below)' : 'to come')), $s['adr']['done'] ? 'ok' : 'wait', '', 'Cites what is set before Design (R3a); no mockup until it is recorded'];
         $L[] = [self::ROLES[self::DESIGNER][0] . ': ' . ($s['mockup'] ? 'mockup recorded' : 'mockup to come'), $s['mockup'] ? 'ok' : 'wait', (string) ($s['mockup']['ref'] ?? ''), 'At 1280 and 390, in the brand\'s CSS and the site\'s components, from Done when'];
         foreach ($s['named'] as $slug => $why) { $v = $s['reviews'][$slug] ?? null;
-            $L[] = [self::ROLES[$slug][0] . ': ' . (!$v ? 'review to come' : ($v['verdict'] === 'pass' ? 'passed' : 'asked for changes: ' . ($slug === self::ADR ? self::adrOpen((string) $v['note']) : (string) $v['note']))), !$v ? 'wait' : ($v['verdict'] === 'pass' ? 'ok' : 'held'), '', 'Checks ' . self::ROLES[$slug][1] . ' · named: ' . $why];
+            $L[] = [self::ROLES[$slug][0] . ($slug === self::ADR ? ' · mockup review (Design)' : '') . ': ' . (!$v ? 'review to come' : ($v['verdict'] === 'pass' ? 'passed' : 'asked for changes: ' . ($slug === self::ADR ? self::adrOpen((string) $v['note']) : (string) $v['note']))), !$v ? 'wait' : ($v['verdict'] === 'pass' ? 'ok' : 'held'), '', 'Checks ' . ($slug === self::ADR ? self::ADR_SHORT : self::ROLES[$slug][1]) . ' · named: ' . $why];
         }
         // what the site's approval still waits for once every role has passed (#200 move 171): the ADR check, then the tests
         $wait = '';

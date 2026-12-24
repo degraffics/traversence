@@ -178,7 +178,7 @@ $t('… "Suggest a change to" names its decision', str_contains($e, 'Name the de
 $msg = DesignGate::record($pdo, $q, 'review', 'adr-manager', 'ADR (s-a)', 'pass', "One card per order: 0154 note 2026-12-24\nPaying for a business from your own wallet: Suggest a change to 0166 §6a: a member's wallet pays a business's items");
 $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $q));
 $t('a behaviour no decision sets makes the review "changes", even sent as a pass', ($s['reviews']['adr-manager']['verdict'] ?? '') === 'changes' && str_contains($msg, 'changes asked'), $msg);
-$t('… the gate holds it for a new mockup once its tier rules, with the suggestion', (bool) array_filter($s['missing'], fn ($x) => str_contains($x, 'ruled by its tier first') && str_contains($x, 'Suggest a change to 0166')));
+$t('… the gate holds it for a new mockup once its tier rules, with the suggestion', (bool) array_filter($s['missing'], fn ($x) => str_contains($x, 'once each is ruled') && str_contains($x, 'Suggest a change to 0166')));
 $dq = DesignGate::due($pdo, GaugeTasks::task($pdo, $q));
 $t('… the Project Manager is asked to route it (R20) and record the ruling, with the command', (bool) array_filter($dq, fn ($x) => $x['role'] === 'project-manager' && str_contains($x['ask'], 'queue.py record ' . $q . ' decision')));
 $t('… the designer is asked to redraw to the ruling, with the command (a way forward, R26)', (bool) array_filter($dq, fn ($x) => $x['role'] === 'ux-prototyper' && str_contains($x['ask'], 'queue.py design ' . $q . ' mockup')));
@@ -210,7 +210,7 @@ $t('#2372: its mockup came before any ADR check: held for the check, the mockup 
 $adr($c); $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $c));
 $t('… once the check lands, a new mockup is asked for, made after it (the old one and its passes don\'t count)', $s['mockup'] === null && $s['reviews'] === [] && (bool) array_filter($s['missing'], fn ($x) => str_contains($x, 'made after the ADR manager\'s check')), implode(' | ', $s['missing']));
 $L = DesignGate::lines($pdo, GaugeTasks::task($pdo, $c));
-$t('the page\'s lines start with the ADR manager\'s check', str_starts_with($L['steps'][0][0], 'ADR manager: check recorded') && $L['steps'][0][1] === 'ok');
+$t('the page\'s lines start with the ADR manager\'s check', str_starts_with($L['steps'][0][0], 'ADR manager · Planning check: recorded') && (bool) array_filter($L['steps'], fn ($x) => str_starts_with($x[0], 'ADR manager · mockup review (Design): ')) && $L['steps'][0][1] === 'ok');
 // in flight: a mockup recorded before this release keeps counting once the check lands; the ADR manager is asked to review it
 $f = $mk('The shop page shows one checkout', 'in flight', 'On /shop.php one checkout shows', false);
 $pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, ref, who) VALUES (?, UTC_TIMESTAMP() - INTERVAL 3 HOUR, 'mockup', 'ux-prototyper', 'design/shop-1280.png design/shop-390.png', 'Designer')")->execute([$f]);
