@@ -2675,6 +2675,96 @@
    ],
    "evidence": "Recorded for session_01CXLi5i9BvotZMgLbweXvpN, which did the work as session manager: queue move 20716 opened Work ticket #2373; PR #2839 merged into main; files handoffs/builder-playbook.md (\u00a7R7: the design gate's panel, the PM's system approval, Tier 4 for a high-risk area) and CLAUDE.md (R7: anything people see passes the design gate first, DesignGate). The Done-when is the three items on move 20716, left to Verify by code.",
    "key": "ses-c127c4a559c0"
+  },
+  {
+   "n": 274,
+   "event": "record",
+   "kind": "question",
+   "note": "To the Project Manager: the support queue is paused with only ticket 2 on the allow list (app/data/support-paused.json). Should this ticket (TRV-20261224-00001) go on the allow list so its Verify can run by code? Only the PM adds it, with a recorded move.",
+   "role": "Builder",
+   "session": "session_01CXLi5kzMCLnwJ34QqnHrwU",
+   "links": [],
+   "evidence": "To the Project Manager: the support queue is paused with only ticket 2 on the allow list (app/data/support-paused.json). Should this ticket (TRV-20261224-00001) go on the allow list so its Verify can run by code? Only the PM adds it, with a recorded move.",
+   "ticket": 19
+  },
+  {
+   "n": 275,
+   "event": "record",
+   "kind": "answer",
+   "note": "Answer from the Project Manager (session manager session_01CXLi5i9BvotZMgLbweXvpN, move 20950): #19 stays off the pause allow list. Jason's test is ticket 2 alone. #19's work is done and recorded; it is verified once the pause lifts. Recorded by the builder (session_01CXLi5kzMCLnwJ34QqnHrwU).",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Answer from the Project Manager (session manager session_01CXLi5i9BvotZMgLbweXvpN, move 20950): #19 stays off the pause allow list. Jason's test is ticket 2 alone. #19's work is done and recorded; it is verified once the pause lifts. Recorded by the builder (session_01CXLi5kzMCLnwJ34QqnHrwU).",
+   "ticket": 19
+  },
+  {
+   "n": 276,
+   "event": "new",
+   "key": "ses-ed1061b0e320",
+   "subject": "silence.php: 8 checks fail on the live code (session silence, spend, incidents, queue.py incident, live-read Pre-flight)",
+   "request": "Found in #2376's build review (Release & QA Lead): tools/queue-dispatch-tests/silence.php run on the live mirror 5825b27 with the live DesignGate fails the same 8 checks with or without #2376's release: 'its line names the session', 'not with a release named', 'spend totals the hand-offs only', 'an incident counts what came before it, per rule and who', 'the history per rule', 'the history per session' (sections 1-4), 'queue.py: an incident', 'live-read reads Pre-flight, read-only' (section 6). Either the live code drifted from #200 r2's behaviour or the test did; find which and fix at the cause. Bench: MariaDB, php silence.php <live sync-app> <build folder>.",
+   "category": "Issue",
+   "area": "config/control",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5iqCTv6KDeipMXMsyT",
+   "links": [],
+   "evidence": "Session session_01CXLi5iqCTv6KDeipMXMsyT (Release & QA Engineering Lead) opens a support ticket: silence.php: 8 checks fail on the live code (session silence, spend, incidents, queue.py incident, live-read Pre-flight)",
+   "work": 2376,
+   "done_when": "tools/queue-dispatch-tests/silence.php passes with 0 failed on the live mirror",
+   "why": "R7: a test that fails on live is a defect, not a waiver (session manager, 2026-12-24)"
+  },
+  {
+   "n": 277,
+   "event": "new",
+   "key": "silence-php-8-live",
+   "subject": "silence.php: 8 checks fail on the live code (session silence, spend, incidents, queue.py incident, live-read Pre-flight)",
+   "request": "Found in #2376's build review (Release & QA Lead): tools/queue-dispatch-tests/silence.php on the live mirror 5825b27 with the live DesignGate fails the same 8 checks with or without #2376's release: 'its line names the session', 'not with a release named', 'spend totals the hand-offs only', 'an incident counts what came before it, per rule and who', 'the history per rule', 'the history per session' (sections 1-4), 'queue.py: an incident', 'live-read reads Pre-flight, read-only' (section 6). Find whether the live code or the test drifted from #200 r2 and fix it at the cause.",
+   "category": "Issue",
+   "area": "config/control",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5iqCTv6KDeipMXMsyT",
+   "links": [],
+   "evidence": "Session session_01CXLi5iqCTv6KDeipMXMsyT (Release & QA Engineering Lead) opens a support ticket: silence.php: 8 checks fail on the live code (session silence, spend, incidents, queue.py incident, live-read Pre-flight)",
+   "done_when": "tools/queue-dispatch-tests/silence.php passes with 0 failed on the live mirror",
+   "why": "R7: a test that fails on live is a defect, not a waiver (session manager, 2026-12-24)"
+  },
+  {
+   "n": 278,
+   "event": "record",
+   "kind": "decision",
+   "note": "Opened in error with --work 2376, which links it to #2376's own support ticket. The silence.php defect is its own ticket (key silence-php-8-live). Withdraw this one.",
+   "role": "Builder",
+   "session": "session_01CXLi5iqCTv6KDeipMXMsyT",
+   "links": [],
+   "evidence": "Opened in error with --work 2376, which links it to #2376's own support ticket. The silence.php defect is its own ticket (key silence-php-8-live). Withdraw this one.",
+   "key": "ses-ed1061b0e320"
+  },
+  {
+   "n": 279,
+   "event": "new",
+   "key": "design-review-tone-x",
+   "subject": "Work ticket Design review: a 'changes' row looks like 'to come', and its status lines carry an \u00d7 (R23)",
+   "request": "Found by the UI/UX reviewer and the designer in #2376's design review (move 21041; design/2376-design-gate/README.md). On a Work ticket's Design review (admin/design-review.php, tv_cb_wq_design), a role that asked for changes is drawn in the same orange 'info' tone as a review still to come (its tone map sends 'held' to 'info'), and every status line gets tv-ask.js's \u00d7 and 'Note:'/'Success:' label, which R23 forbids on task lines ('task lines have no \u00d7'). Both predate #2376.",
+   "category": "Issue",
+   "area": "config/control",
+   "role": "UI/UX reviewer",
+   "session": "session_01CXLi5iqCTv6KDeipMXMsyT",
+   "links": [],
+   "evidence": "Session session_01CXLi5iqCTv6KDeipMXMsyT (UI/UX reviewer) opens a support ticket: Work ticket Design review: a 'changes' row looks like 'to come', and its status lines carry an \u00d7 (R23)",
+   "done_when": "/admin/config/control shows a 'changes' row in its own tone and no \u00d7 on the Design review's status lines, at 1280 and 390",
+   "why": "R23; the UI/UX reviewer's note on #2376 round 2"
+  },
+  {
+   "n": 280,
+   "event": "record",
+   "kind": "decision",
+   "note": "Also found by the UI/UX reviewer (#2376 round 3): the ticket page's 'Sessions on it' shows its times in UTC, not in the viewer's zone (R27: data-tv-time, TvTime.fmt()).",
+   "role": "UI/UX reviewer",
+   "session": "session_01CXLi5iqCTv6KDeipMXMsyT",
+   "links": [],
+   "evidence": "Also found by the UI/UX reviewer (#2376 round 3): the ticket page's 'Sessions on it' shows its times in UTC, not in the viewer's zone (R27: data-tv-time, TvTime.fmt()).",
+   "key": "design-review-tone-x"
   }
  ]
 }
