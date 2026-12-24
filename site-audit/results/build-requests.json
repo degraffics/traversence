@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T14:06:02.854Z",
+ "at": "2026-12-24T14:11:44.458Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10162,7 +10162,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -12517,44 +12517,87 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: r8: at 1280 #shipaddr shows the phone-only Show order summary as an unstyled line; hide above 767px (the reviewer session's own record also stands)"
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: r8: renewal terms 4 times, keep the line under Review's total and the cart line's Renews; one 'nothing is charged' sentence, once on Billing; /month and /year everywhere; 'Check out · $31.89' not Proceed to checkout; Review heading 'Your order'; a design note leaked into the rail's aria-label; storage line 'Adds 50 GB to your Gallery'"
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2372 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: r8: phone footer cuts Plus and uses short forms; /month /year everywhere; phone stepper labels >= .8rem, numbers >= .7rem, clear of dividers; tax line 'from your billing address' in both places; Edit everywhere (not Change); guest hint 'For your receipt and the link to your GO Codes.'; contrast passes"
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Guest advocate (A1)'s changes: r8: guest path shows a member cart and the member's billing; draw a guest cart of GO Codes only, a #billing-guest state with card and address fields and no wallet wording, Review 'Guest · email · Edit', no renewal lines, where codes land (0096 token link), inline email error"
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Release & QA Engineering Lead's changes: r8: only Undo after Delete drawn. Missing: empty cart; guest with non-GO-Code items (0154 §6); declined card and expired saved card; field error; network error and double Place order (busy); item unavailable and price change; success/receipt (#done)"
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Member advocate's changes: r8: a signed-in member goes straight to Billing, step 1 done; this all-digital cart shows Shipping as Not needed; renewal dates for each (plan and domain) on the card picked"
+     "role": "release-qa-lead",
+     "name": "Release & QA Engineering Lead",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Business owner advocate's changes: r8: (1) every cart line names who it's for (for Brew House / for you), per faq's Shop answer; (2) Pay with names whose wallet (0166 §6a: each account's own, never mixed); a mixed cart pays each account's items from its own wallet or splits by account; (3) show 'Acting as Brew House' with Switch (0115, faq); (4) Review names whose card renews, and 'Receipt to <business email>, in Brew House's orders'."
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-business-owner",
+     "name": "Business owner advocate",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2372 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2373,
+   "at_utc": "2026-12-24T14:06:34Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Playbook: replace 'the standing Design reviewer session' with the design gate's panel (DesignGate::ROLES), the PM's system approval and a high-risk area's Tier 4 sign-off",
+   "what": "Playbook: replace 'the standing Design reviewer session' with the design gate's panel (DesignGate::ROLES), the PM's system approval and a high-risk area's Tier 4 sign-off",
+   "was": "task",
+   "why": "Jason, 2026-12-24: ticket the playbook fix. handoffs/builder-playbook.md §R7 ('Design review before Jason sees it', 2026-11-23) still names one standing Design reviewer; DesignGate (Jason 2026-12-03, decisions/0180's note) replaced it with a panel. Following the old line, #2372's cart mockups reached Jason with only UI/UX review recorded (moves 20681-20694).",
+   "source": "handoffs/builder-playbook.md §R7; app/lib/DesignGate.php; decisions/0180 note 2026-12-03; decisions/0184 §3 Design row; CLAUDE.md R7",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "1. handoffs/builder-playbook.md §R7 names the design gate's panel (UI/UX designer makes the mockup; the named specialists pass it; the PM's system approval; Tier 4 for a high-risk territory) and no longer says 'standing Design reviewer session'.\n2. CLAUDE.md R7's 'anything people see goes to the Design reviewer first' reads 'goes through the design gate first (DesignGate)'.\n3. git grep 'standing Design reviewer' finds no rule text outside history.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -13095,7 +13138,7 @@
   "totals": {
    "agent": 18664,
    "escalation": 145,
-   "substitution": 513,
+   "substitution": 514,
    "person": 3811,
    "governance": 131
   },
@@ -13209,7 +13252,7 @@
     "day": "2026-12-24",
     "agent": 63,
     "escalation": 0,
-    "substitution": 34,
+    "substitution": 35,
     "person": 7,
     "governance": 0
    }
@@ -13315,7 +13358,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 264,
+    "substitution": 265,
     "person": 1279,
     "governance": 63
    },
@@ -14511,7 +14554,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 23,
+    "substitution": 24,
     "person": 1,
     "governance": 0
    },
@@ -14535,6 +14578,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:11:05Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T14:04:52Z",
@@ -14702,19 +14752,12 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-24T13:12:04Z",
-    "who": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 187,
+  "planning": 188,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
