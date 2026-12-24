@@ -2446,6 +2446,16 @@
    "evidence": "Item 2 is asserted by tools/support-step3-tests/page.php line 70-71: a ticket at planning with no Done-when lists #du-pre with stage 'The ticket is still at planning' and done_when 'The ticket has no Done-when' as named missing items, shows 'Next: Set its Done-when items as defined checks.', and both send buttons (package, manual) render disabled with title 'The ticket is still at planning: clear it first'; line 70 also checks the manual way gets no wake. handoffs/2261-direct-upload-r4.md records page.php 31/31 passing, and the PM's ruling on this thread (2026-12-24 14:48) records the named tests passed in sv-2-261224130351. Limit: I could not re-run page.php here because app/ (the site root it needs) is not in this repo, and the #du-pre read is Founder-only so the Test Executive could not read it live; the verdict rests on the test's assertion and its recorded pass, not on a fresh run.",
    "actions": [],
    "session": "st-193-261224145006"
+  },
+  {
+   "n": 257,
+   "task": 192,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Item 1 not verified by me: the site's app/ code is only in degraffics/traverse-3way-sync, which this session cannot clone (no credential; tools/support-step3-tests/page.php needs <site root>/app/admin/direct-upload-console.php), so I could not rerun page.php/page.mjs. The only evidence is the earlier code-run Verify sv-2-261224130351 (releases/support-moves.json): page.php 'ticket number is text with a link, never an input' and '#du-pre lists 5 items' passed, but #du-ticket/#du-pre are Founder-only selectors that live-read (Test Executive) cannot see, so item 1 stayed Unread. Needs: a session with the mirror (add_repo traverse-3way-sync) to rerun page.php and page.mjs at 1280/390, or a Founder-login read.",
+   "actions": [],
+   "session": "st-192-261224145002"
   }
  ]
 }
