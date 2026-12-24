@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2379,
-   "stage": "building",
-   "note": "PM: Planning Go (20967), design approved (above); Build under review.",
-   "n": 21071,
-   "at": "2026-12-24T16:52:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2263,
    "record": {
     "kind": "incident",
@@ -4633,7 +4625,19 @@
    },
    "n": 21470,
    "at": "2026-12-24T22:56:20Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "note": "Changes: the look is right (no sideways scroll at 1280 or 390, wrapping and line breaks match the page), but six things in the words and states must change.\n1. States 01, 02, 03, 11, 12, and codes claimed, stale-mirror, ticket, delivery-log. Now: \"push any commit to PR #2886\" (words.md: \"may be an empty one\"). Want: \"update the branch from main and push it to PR #2886\"; words.md drops the empty commit. Why: sessions are told not to push empty commits, so the step is a dead end (R26). Updating from main is what cleared #2393 (move 21405), and it leaves the zip's sha as it was.\n2. States 04 and 05, line 2. Now: \"Next: each reason below names who does what, within the step's own time allowed. One push can carry them all.\" Want the owners named in order, e.g. \"Next, the Project Manager: reason 1. Then the builder: reasons 2 and 3, in one push.\" Why: History shows only the start of a record, so with several reasons it doesn't say who acts, though words.md says the first two lines do (R23). Keep both lines under 300 characters.\n3. States not drawn, at 1280 and 390 (R7, every state): (a) one file held by two releases, which the plan allows (\"carries every release others_pending() names\"): the facts and both \"If ... goes first\" lines assume one holder; (b) exactly two reasons, whose first line has its own form; (c) more than four places, with \"- and N more like these\". Give words.md the one-line form of an in-flight place too.\n4. words.md, \"The record, one reason\". Now the template has no slot for the closing words (Z, P), and state 13 puts them before the after lines. Want a \"<closing words>\" line in the template, in the order drawn. Why: the builder copies the template.\n5. State 14 and words.md \"The run log\". Now: https://traversence.com/admin/config/control#wq-2393. Want: https://traversence.com/admin/config/control?tab=development#wq-2393, the form the site's own ticket links use (R21).\n6. words.md, the 40-character rule. Now: \"No site, test or map path today has a longer run\". Not so: workers/crawler/tests/test_refresh_archive.py is 45 and fits at 390, yet the rule would hide it as \"couldn't be checked\". The rule also misses joined text: a release name with underscores is one run with \"releases/handover/\" before it (support_reply_step_requester_2393.zip scrolls the panel 14px at 390). Want: measure the longest run in the finished line, not the field alone; correct the claim; set a limit that lets real test paths show; and say what a too-long release name does, since the command needs it.\nSuggestions: \"within the step's own time allowed\" reads as part of the step after long Nexts (done-when, unclaimed); a sentence of its own is clearer, the ADR manager's point kept. \"Lines: 3\" could be \"Live lines it would take out: 3\". In the log, \"its session session_...\" repeats the word. Mark \"Builder claimed files ... Handed over as PR #2886\" and the log's last two blocks as examples. Draw the History line as it is cut. Key last and package_gate.problems left unnamed: agreed. Page changes for another ticket: break long words in Sessions on it; a code box, since commands split at \"--\" on a phone."
+   },
+   "n": 21471,
+   "at": "2026-12-24T22:56:54Z"
   }
  ],
- "last_n": 21470
+ "last_n": 21471
 }
