@@ -6125,6 +6125,17 @@
    },
    "n": 21201,
    "at": "2026-12-24T18:49:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r5 (CTO): No-go. Commit b7b3cf032aeb9e779d572ed6f056e6e59637e1f9 (tip of claude/stops-fix-2383; 1d2c3e9 does not exist). Tests run: release_send_test 18 OK, gates_test 15 OK, test_session_hooks + test_land 53 passed. Closed: r4 must-fix 3 (lease test restored, PutOutputs), the dead statuses() stubs, the background-process limit stated in handoffs/2383-build.md; must-fix 2's code (release_send.py:459 refuses any marker but 'now'); --allow-empty resend (tested). MUST-FIX 1 (new bug from r5's key): release_send.py:489 keys the 'sent, not merged' record on landing.pushed_tip(), the remote tip after land() fails. When land() fails because someone else moved the head (land.py:371/383/394, 'head moved after it was verified'), that tip is the builder's own new push, so cmd_next (release_send.py:352) skips the builder's fix as 'refused already; waiting for a new push' until another push or the 6-hour trim. Key on the last head this run pushed instead: pass land()'s existing on_push hook (land.py:324) and key on put_outputs' sha or the last on_push value, never the fetched tip. MUST-FIX 2 (r4 1 and 2 not tested): release_send_test.py:224-236's second half monkeypatches rs.recorded and asserts the monkeypatch, so nothing tests that cmd_land records the key or that cmd_next then skips; and no test feeds cmd_land a 'sent' marker other than 'now'. Add cmd_land tests (fake land and record): unmerged leaves a key on the run's pushed head and cmd_next skips it; a moved head by someone else is not keyed; a 'sent' of 'x' records unreadable and never calls claims_on_main or land. Should-fix: release_send.py:462 'if True:' left after the inversion: dedent it; the 'sent, not merged' note should say its Next (a push or the 6-hour window). The rest may wait for Done-when 4's live run.",
+    "role": "cto"
+   },
+   "n": 21202,
+   "at": "2026-12-24T18:50:17Z"
   }
  ],
  "last_n": 21193
