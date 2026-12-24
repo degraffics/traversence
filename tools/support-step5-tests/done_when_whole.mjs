@@ -51,6 +51,8 @@ try {
     await p.click('[data-st=dwapply]'); await p.waitForTimeout(900);
     const note = ((await p.textContent('[data-st-dw]')) || '').trim();
     ok(w + ': Save with 21 items: refused once, in the form\'s note (a sentence), naming 20; no second notice', /^The Done-when has 21 items; Verify reads up to 20: join some items or split the ticket \(nothing was cut\)\.$/.test(note) && (await p.locator('#st-dwform ~ .tv-note, #st-dwform .tv-note, .tv-note-lb').count()) === 0, note);
+    const fresh = await p.evaluate(u => fetch(u).then(r => r.text()), base + '/ticket/' + cfg.tickets[String(w)]);   // the thread as the page shows it on its next load
+    ok(w + ': Save with 21 items: the thread has its "Refused (" line, naming 20', /Refused \(page, [^)]*\): set_field: the Done-when has 21 items; Verify reads up to 20: join some items or split the ticket/.test(fresh));
     await p.type('#dw-text', ' ');
     ok(w + ': typing in the box clears the old refusal (the size line says what is true)', await p.isHidden('[data-st-dw]'));
     await p.fill('#dw-text', '1. short\n2. ' + 'y'.repeat(1001));

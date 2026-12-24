@@ -109,6 +109,13 @@ $ok('exactly at the limits (20 items, 1,000 characters an item, under 8,000): ap
 $r = $set($id2, str_repeat('é', 1000) . "\n" . str_repeat('ü', 1000) . "\n" . str_repeat('ß', 1000), 'code');
 $ok('multibyte: counted in characters, stored whole', ($r[0]['ok'] ?? false) === true && mb_strlen((string) $tk($id2)['done_when']) === 3002, $r);
 
+// the Undo keeps old and new whole: a pair over TEXT's 65,535 bytes (less undo()'s own 512) is refused, naming it, never stored half
+// (8,000 characters twice fit, so only an old value written past the limit by other code can meet it: 16,000 four-byte characters, ~64 KB)
+$idU = $mk(); $big = implode("\n", array_fill(0, 16, str_repeat('😀', 999)));
+$pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote($big) . " WHERE id = $idU");
+$r = $set($idU, implode("\n", array_fill(0, 8, str_repeat('🙂', 999))));
+$ok('Undo bytes: old + new over 65,535 bytes: refused, naming it; the Done-when unchanged', ($r[0]['ok'] ?? true) === false && strpos($lastLine($idU), 'over the 65,535 bytes its Undo keeps') !== false && (string) $tk($idU)['done_when'] === $big, $lastLine($idU));
+
 // ---- 3. Over Verify's read from elsewhere: Verify is greyed, never a partial read ------------------------------------------------------------
 $id3 = $mk(); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
 $why = $R::verifyWhy($pdo, $tk($id3));
