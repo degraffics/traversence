@@ -4711,6 +4711,18 @@
    },
    "n": 21531,
    "at": "2026-12-24T23:29:03Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r5: Pass. State 17 now tells the builder how to find a new failing check that isn't named: run the test with and without the zip, and \"a check that fails only with the zip is new\". The held-back words say where the check is, and the blank line above \"Then the builder pushes the new zip\" is in. Both of my r4 suggestions (move 21523) are taken, and nothing I passed before is broken. One run line for each named test that fails, as the build will do, is right: the first line says \"each test listed\".\n\nSuggestions (none is a condition):\n- State 17: \"Give the test the layover folder, never the mirror itself\" no longer fits the last command, which uses a plain copy. When the last two commands are there: \"Give the test the folders made here, never the mirror itself:\".\n- When the test stops before it names any check, \"a check that fails only with the zip is new\" doesn't help, as there may be no check to compare. For that form: \"To see whether the zip stops it, run the test without the zip too (last two commands).\"\n- words.md, for the builder: \"When every new check is named, neither is there\" can read as if the whole line about live goes. Clearer: \"When every new check is named, the line about live keeps its usual words and the two commands are left out.\"\n\nRead: the whole r4 to r5 difference in words.md and mockup.html, and state 17 at 390 and 1280. It wraps at both.\nNot checked: the commands run by me, the live page, contrast measured again (the styles didn't change), or the forms that aren't drawn as pictures."
+   },
+   "n": 21532,
+   "at": "2026-12-24T23:29:07Z"
   }
  ],
  "last_n": 21528
