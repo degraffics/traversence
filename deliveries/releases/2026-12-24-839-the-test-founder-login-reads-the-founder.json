@@ -1,0 +1,94 @@
+{
+    "id": 839,
+    "title": "The test Founder login (reads the Founder's pages, does nothing of the Founder's), and CHECK_ACCOUNTS written to GitHub by the site itself",
+    "why": "Founder ruling, #2263 move 20671 (Jason, confirmed to the session manager 2026-12-24): \"If no founder test account exists then we must have one.\" Ticket 2's Done-when items read /admin/config/directupload as the Founder, and Verify by code could only say Unread (support_verify.py: \"the live read signs in only as the test Executive\"). TestAccounts makes a test Founder (STAFF['founder']: an owner at the founder level, users.is_test, a password and a two-step key, like the other staff test logins; its check+staff-founder address). StaffLogin::asTest marks every test login in session; the test Founder is the Founder only on a read (a GET or HEAD: Access::isFounder, who(), levelOf), so the Founder's pages open for the audit team's live reads. On anything else it is an Executive whose role reads general (no owner's powers over staff, levels, test accounts or staging), and Access::can refuses every Founder-only row with one clear reason (StaffLogin::founderTestWhy: the Founder's rulings, Tier V answers, approvals, settings and money are Jason's own, and nothing it does is recorded as his); every isFounder() gate on a POST (qanswer, qbatch, the tree, Direct upload, Switches, TeamRunner) refuses it. ApprovalMatrix refuses it money.* and every founder_only row even on a read. QuickBooksPay::guardReal and the refund, credit and saved-card paths refuse it (guardActor) while payments are live, whoever's order. It is never an Owner the site mails (DailyReport::owners, Releases' review mail), never Jason's stand-in in the founder lists (levelOf reads its row as an Executive: Pulse, CommsSetup), never 'another owner' for the last-owner checks or StaffLogin::enforced, and its address can't be changed to a person's. The site writes CHECK_ACCOUNTS to GitHub itself whenever the accounts are made or reset (TestAccounts::toGitHub → GitHubSecrets::put: the repo's public key, the block sealed with libsodium's sealed box, PUT /actions/secrets/CHECK_ACCOUNTS) with the site's existing GitHub token setting, GITHUB_DOCS_TOKEN; only when GitHub refuses does the page (and staging's set-up) show the one-time block, saying exactly what's missing with its URL. FAQ: 0240 updated, 0245 new.",
+    "proposals": "",
+    "zip": "test-founder-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/sections.php": {
+            "sha": "22261952e348b20e5b31d8f1626e90b3bf7aa9930e1de0081dd4299388caccbe",
+            "size": 285891,
+            "live_was": "5c58e54fa4fecaf570911c0f03390d3904dbd153a5f0ccf49014956bced18170"
+        },
+        "app/admin/Access.php": {
+            "sha": "a6d25eebf2187fb7b6d8e24117c8744f60f7874e01c61250d4c0b4c504e43ce2",
+            "size": 13016,
+            "live_was": "af3ba9add78745554b730bf71d029a30d188379b99c4a0b77030a6d656c2be33"
+        },
+        "app/ui/faq/030-the-directory-get-local/0245-i-m-on-the-traversence-team-what-is-the-test-founder-login.md": {
+            "sha": "774d1d7a5dad893114435138131619c81e54fe300c3bbe196d8feecb0d7a7845",
+            "size": 797,
+            "live_was": null
+        },
+        "app/ui/faq/030-the-directory-get-local/0240-i-m-on-the-traversence-team-what-are-switches-and-test-accou.md": {
+            "sha": "7332d177c9aa239efc245aef30580d3e80e95fd32a4954e4cba6e5ee8513ffc5",
+            "size": 1261,
+            "live_was": "c0343a5c0a39bdfe5e8061f1ad7a3f83179a227d7baa550f8fc51450cf96235d"
+        },
+        "app/lib/Workspaces.php": {
+            "sha": "ee27e291a4bb4e6b8c6547771d6d986770568f8171598d48e007b957b34d5977",
+            "size": 19640,
+            "live_was": "f9cf2e2391a3eaf67e0d94acd3910beb6e737f5d53216b9c44180b18df8d9dc3"
+        },
+        "app/lib/DailyReport.php": {
+            "sha": "a60bb8c51190617d2900abfaf9594c2b916db6959bb467d3a705faa188df623a",
+            "size": 31197,
+            "live_was": "39e67b7ac094ead0cb4a86417e34391f87b2e057c64a6850d8789f993b1bff8e"
+        },
+        "app/lib/QuickBooksPay.php": {
+            "sha": "df243434c97f366df90285d26b4fdedc8d6ad65ec64e901062514611f1d4f7fb",
+            "size": 91387,
+            "live_was": "c4f773da0de4d0235f1e5f54b5db37c24c00836e1f13f1f66cbf0654e9ece27e"
+        },
+        "app/lib/Releases.php": {
+            "sha": "68eedaf6b23af0a9d16198f796c8f1d4f3d484c8618cf2aa916d0c637685d83c",
+            "size": 234488,
+            "live_was": "89f6e9751ff06d0896a38968e3b139590c638427f3cd27723bb5b3735b1d0921"
+        },
+        "app/lib/TestAccounts.php": {
+            "sha": "9b3c31ed6a0c35e227cf6bbbaa599677d639860532ef918beb28c8ef2514cfde",
+            "size": 14877,
+            "live_was": "68fa26b56a77a2beeb5b5dc2957e495e982f327059918665948dc2ae05c3fc7b"
+        },
+        "app/lib/StaffLogin.php": {
+            "sha": "ae07fbcce9118bed255e402444b5b2a11c0cd857b8f7823fd7edca385c088d03",
+            "size": 58625,
+            "live_was": "a807e1021be00a36f15ef1f4c7e428f1524945b88984bd09192be45ffbe17e05"
+        },
+        "app/lib/ApprovalMatrix.php": {
+            "sha": "133cedda84cb32656c6aadf6fc300f052780f7a1dc3fcf1eaf70cbc8ab83a299",
+            "size": 33045,
+            "live_was": "c017b908b83b01c803361d83a3ee544aaf2dddef84a6987fd27d945f811b2d86"
+        },
+        "app/lib/GitHubSecrets.php": {
+            "sha": "5b1f1f50098ad9f99fa5d47af547fbd8a6747602547c9caf4c0fcc9c3ba1aff5",
+            "size": 6581,
+            "live_was": null
+        },
+        "website/admin/api.php": {
+            "sha": "2def0ae2910959df81a37c6fa4d9acaed8b52805ee4219eb02024fa7dfe62116",
+            "size": 68784,
+            "live_was": "c7b98ba1e50332fe50a0f9d310951e5589c7628adcf6a3ee8e3e1e59c76cc671"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T13:42:15+00:00",
+            "by": 0,
+            "msg": "Uploaded test-founder-2263.zip: 13 files."
+        }
+    ]
+}
