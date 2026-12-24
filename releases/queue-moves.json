@@ -3,13 +3,6 @@
   {
    "session": "Project Manager (pm-run 50314890106)",
    "id": 2253,
-   "stage": "building",
-   "n": 20379,
-   "at": "2026-12-18T14:27:32Z"
-  },
-  {
-   "session": "Project Manager (pm-run 50314890106)",
-   "id": 2253,
    "record": {
     "kind": "decision",
     "body": "PM delivery (#2035): pm-run 50314890106 delivers it now, group \"contrast fixes\", P3, team: builder, verifier; with #2253. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
@@ -4581,7 +4574,18 @@
    },
    "n": 20778,
    "at": "2026-12-24T14:34:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2374,
+   "record": {
+    "kind": "start",
+    "body": "Builder (session_01CXLi5kzMCLnwJ34QqnHrwU), given the task by the session manager (session_01CXLi5i9BvotZMgLbweXvpN) for Jason's 2026-12-24 finding. Read decisions/0184 and the live code (SupportIntake, SupportRun::fromGit, GaugeTasks::fromGit/add, support_move.py, queue.py). Found: no session door; map has only work_queue so every receive('system') is skipped; nothing calls receive('work_queue') for new Work tickets (only runApproved's first batch). Building release session-door-2374.zip.",
+    "role": "builder"
+   },
+   "n": 20779,
+   "at": "2026-12-24T14:35:00Z"
   }
  ],
- "last_n": 20778
+ "last_n": 20779
 }
