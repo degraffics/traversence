@@ -152,8 +152,9 @@ worker), not in Settings.
 - **Note (Jason, 2026-12-24, #2372): a cart has one holder, and its items never mix.** "The cart must have a single id
   holder. We … shouldn't mix them." This replaces "for the member or a business they handle billing for" above. Each
   cart belongs to one account, a member or a business; acting as a business (0115) shows that business's cart, and
-  the Shop's **Add to cart** adds to the account you're in. One account per checkout: one order, one card from that
-  account's wallet (0166 §6a). A business's cart is seen and checked out only by those allowed its billing (0055: the
+  the Shop's **Add to cart** adds to the account you're in. One account per checkout: one checkout, one account, one card from
+  that account's wallet (0166 §6a); each kind its own order and charge (0098), a domain its own hold (Jason,
+  2026-12-24, move 20755). Wording settled by Planning's ADR check, move 20827. A business's cart is seen and checked out only by those allowed its billing (0055: the
   Owner, or an accountant the owner allows). Rows already holding another account's items move to that account's cart
   (adds and moves only, nothing deleted). Built with #2372.
 - **Try Pro free for 7 days (§5):** `Billing::selfTrial` (`SELF_TRIAL_DAYS = 7`), the Plans page's **Start my free week**
