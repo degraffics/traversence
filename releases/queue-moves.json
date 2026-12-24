@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Founder ruling, Jason 2026-12-24, quoted: 'We dont need requestors to complete tickets, the ticket is resolved when the request is confirmed to addressed.' Done means Resolved: a ticket is done when the site's Verify confirms every Done-when item with evidence (verify_pass). No requester confirmation is needed. Resolved is not a wait: it shows no 'waiting on' and counts as done in the queue's totals. It replaces my move 20668's 'done means Closed'. Suggest a change to 0184 \u00a72: Resolved \u2192 Closed needs no requester step.",
-    "role": "Senior CEO"
-   },
-   "n": 20669,
-   "at": "2026-12-24T12:41:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Founder rulings, Jason 2026-12-24, quoted: (1) 'Guests and users are not quoted adr rules, we FAQs that should be used instead.' A reply to a visitor, guest or user cites the FAQ entry the site shows (for example app/ui/faq/090-orders-we-prepare-for-you/0390-can-i-create-an-account-from-europe.md for a UK sign-up), never a decision number; the ADR check stays internal. Where no FAQ entry answers it, the resolution adds or updates one (R16) and the reply links it. (2) 'Verification is done on live site by an audit team member correct?' Yes, per 0184 \u00a72 ('the audit team's watch'; Verify's accountable role, the Operations & Reconciliation Manager): Verify runs on the live site, signed in as an audit account, never by the builder. Gap to close: the audit account (the Test Executive) can't open Founder-only pages (Direct upload), so those items are read today only through named tests; the audit account needs read access to every page a Done-when names.",
     "role": "Senior CEO"
    },
@@ -6037,7 +6026,18 @@
    },
    "n": 21192,
    "at": "2026-12-24T18:40:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r3 (Release & QA): No-go. Release identifier: commit 986a7fa217817eb142fcc8bbe5e1d641ed0e4dc9 on claude/stops-fix-2383 (PR #2874), repo machinery, no site zip; reviewed git diff c570b5a..986a7fa and handoffs/2383-build.md. QA at 986a7fa: release_send_test 16 OK; gates_test 15 OK; test_db_config_test 7 OK; pytest test_session_hooks + test_land + test_send_runs_tests_2067 + test_send_ticket + test_send_prestage: 70 passed. Forgery probe re-run: a builder commit with --author release-send and a Handover line is now refused (sent_handover None with no status, and None with a release-send/sent status made by a person). r2 must-fix 1 is closed for author/message forgery. Fixed from r2: way-back and MariaDB bullets now true; --as/QUEUE_AS and --role conventions stated; should-fix (a) done (land refuses an inbox zip whose sha256 is not the gated zip, and re-reads the gates before pushing); rebuild leases on the verified head and the rebuilt head is marked. Switch-off unchanged: releases/rules.json not touched, release_send_only false, hook tests pass. Each Done-when keeps its named check (1 release_send_test + test_session_hooks, 2 test_db_config_test, 3 gates_test, 4 no_person.py on the first live release). MUST-FIX 1 (record not truthful; residual forgery): r3 says the mark can't be forged because only the workflow's token makes a github-actions[bot] status. False: every workflow run in this repo gets a GITHUB_TOKEN whose statuses are created by github-actions[bot], including a workflow file a builder pushes on its own claude/ or any other branch (a push event runs that branch's own workflow; nothing fences .github/ on branches, main has no protection). Probe: the forged author+Handover commit with a release-send/sent status whose creator is github-actions[bot] is taken as sent (returns stem and handover). The workflow can mark a sha on the PR branch without its file being in the PR's files, so the OUTPUTS check doesn't catch it. That path skips send.py's door (it still needs Go gates citing the zip sha and green checks). Fix either: bind the mark to release-send.yml itself (e.g. verify via the Actions API that the status's run is a release-send.yml run on main, or anchor the pushed sha in something only that workflow writes), or state it truthfully in Known limits alongside the malicious-test limit (same class: a repo writer bypassing send.py's door) and correct the r3 bullet. Wording alone is enough for Go from me if Tier 4 accepts the limit. SHOULD-FIX: (b) from r2 still open, not mentioned in r3: recorded() reads only the current trimmed queue-moves.json, so a refused head is re-recorded every 15 min after the 6 h trim (use git log -G as cmd_next does, or say it in Known limits). (c) gh.mark's result is unchecked: a failed status POST leaves a sent-but-unmerged PR that the next run skips (inbox zip, no handover, no mark), stranded with no record; check it and record the failure. (d) sent_handover takes any success mark even if a newer release-send/sent status on the head says otherwise; read the newest one only. Not run: cmd_send/claims_on_main/successful cmd_land end to end (as the record says).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21193,
+   "at": "2026-12-24T18:41:59Z"
   }
  ],
- "last_n": 21192
+ "last_n": 21193
 }
