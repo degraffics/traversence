@@ -19,7 +19,7 @@
                  $dt = self::stepTask($tasks, $ds['part']);
                  if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
                  elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
-@@ -1179,13 +1182,99 @@
+@@ -1179,13 +1182,103 @@
              if (!$ready) continue;
              self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
          }
@@ -43,10 +43,13 @@
 +        try {
 +            require_once __DIR__ . '/SupportRun.php';
 +            $t = self::ticket($pdo, $id);
-+            if (!$t || (string) $t['status'] !== 'Verifying' || !self::codeVerifies($pdo, $t) || SupportRun::verifyWhy($pdo, $t) !== '') return '';
++            if (!$t || (string) $t['status'] !== 'Verifying' || !self::codeVerifies($pdo, $t)) return '';
 +            [$in] = self::entry($pdo, $t);
 +            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%')"); $q->execute([$id]);
-+            if ((int) $q->fetchColumn() > $in) return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify is already out: its Go may have come before the reply
++            $out = (int) $q->fetchColumn() > $in;
++            if ($out) self::roundAlarm($pdo, $t, '');   // a Verify started since: its stop alarm, if any, clears
++            if (SupportRun::verifyWhy($pdo, $t) !== '') return '';   // one under way: its results come to the thread
++            if ($out) return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify is already out: its Go may have come before the reply   // this round's Verify is already out: its Go may have come before the reply
 +            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND body LIKE 'Verify could not start (call sv-%'"); $q->execute([$id, $in]);
 +            if ((int) $q->fetchColumn() > SupportRun::RETRIES) {   // the stop rule: once more, then ONE question to the Project Manager and an alert, said once a round
 +                $qu = 'Verify by code could not start ' . (SupportRun::RETRIES + 1) . ' times this round (see the lines above): press Verify now once its cause is fixed, or change the Done-when?';
@@ -101,12 +104,13 @@
 +        return true;
 +    }
 +
-+    /** #2377: the Control board's alarm for a ticket whose Verify by code stopped (where the board is). Never throws. */
++    /** #2377: the Control board's alarm for a ticket whose Verify by code stopped (where the board is); $what '' clears it (a Verify started since). Never throws. */
 +    private static function roundAlarm(PDO $pdo, array $t, string $what): void
 +    {
 +        try {
 +            if (!is_file(__DIR__ . '/ControlAlarms.php')) return;
 +            require_once __DIR__ . '/ControlAlarms.php';
++            if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); return; }
 +            ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
 +        } catch (Throwable $x) { }
 +    }

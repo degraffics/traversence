@@ -116,6 +116,8 @@ try {
     $ok('(d) it stops with one question to the Project Manager, said once, and its alarm on the Control board', $q === 1 && $lines($d, 'Question to the Project Manager: Verify by code could not start%') === 1
         && (int) $pdo->query("SELECT COUNT(*) FROM control_alarms WHERE akey = 'support:verify:$d'")->fetchColumn() >= 1, [$q, $pdo->query("SELECT akey FROM control_alarms")->fetchAll(PDO::FETCH_COLUMN)]);
     $down = false;
+    $R::verifyNow($pdo, $d, 'Jason', 'the cause is fixed'); $S::deriveAll($pdo, 'the clock');
+    $ok('(d) once a Verify starts again (Verify now), the stop alarm clears on the next look', ControlAlarms::openOf($pdo, 'support:verify:' . $d) === null && $verifies($d) >= 1, [ControlAlarms::openOf($pdo, 'support:verify:' . $d), $verifies($d)]);
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
 }
