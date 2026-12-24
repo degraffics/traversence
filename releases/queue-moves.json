@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50314890106, plan 000)",
-   "id": 1257,
-   "record": {
-    "kind": "decision",
-    "body": "PM plan (#2035): route: batch, because plan is thinking only and the site says batch first (the promotional balance lasts: thinking-only steps go to the Batch lane first, sparing the plan pool (#2033 item h; decisions/0183 note 8)), so it runs on the Batch lane (#2033 item h). pm-run 50314890106 plans its scope and Done when (with #1257); the site's scope call does it by the Batch API (DecidingPm::plans).",
-    "role": "project-manager"
-   },
-   "n": 20378,
-   "at": "2026-12-18T14:26:24Z"
-  },
-  {
    "session": "Project Manager (pm-run 50314890106)",
    "id": 2253,
    "stage": "building",
@@ -4579,7 +4568,20 @@
    },
    "n": 20777,
    "at": "2026-12-24T14:34:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "ref": "design/2372-cart/cart-mockup.html@5cb0cdc (PR #2846)",
+    "note": "UI/UX reviewer: pass (round 13, 5cb0cdc). All 21 states at 1280, 390 and 360: no overflow, no script errors, phone fields 48px/16px. Jason's domain hold reads right: Review splits Charged now $16.26 (10.90 + 5.36) from Held $15.99, the phone bar says '$16.26 now, $15.99 held', #regdone says the hold is now charged, #regfail says the hold is released and nothing charged. Cart badge (move 20749 b) applied: 1 after #partial, none after done, unchanged in #unknown. Build note, not blocking: #regfail keeps the success header ('Thank you, Sam. Order placed.' with a check) while one order failed; #partial uses a warning header for the same kind of outcome. Make them consistent, e.g. 'Order placed, except the domain' with the warning only on the failed block, and make 'Find another name' the box's action next to the notice (R23 the next step where it's shown). One panel role only; it does not clear the mockup for Build or Jason."
+   },
+   "n": 20778,
+   "at": "2026-12-24T14:34:35Z"
   }
  ],
- "last_n": 20777
+ "last_n": 20778
 }
