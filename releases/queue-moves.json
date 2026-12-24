@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (his direction, the ruling, R20): 'cart ticket is development not machine fixes, so we wait for system fixes. All machine issue must be fixed immediately so we can get back on track!' Rule: machinery fixes (the system that runs tickets: queue, dispatch, runners, checks, gates, records) are taken at once, ahead of the queue's order, without asking; development (#2372 cart and the rest) waits until the system works (ticket TRV-20261218-00002 closes on its own). Taken now: session door (#2374 builder), moves 20815, 20905 and 20814 (design gate needs Planning's ADR check). Recorded by the session manager.",
-    "role": ""
-   },
-   "n": 20950,
-   "at": "2026-12-24T16:02:15Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -4974,7 +4963,21 @@
    },
    "n": 21380,
    "at": "2026-12-24T22:02:10Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. CTO, Build review on the rebuilt zip: sha256 matches. Against 083a7df5 the only code change is SupportRun::replyText: with toRequester each item row is the item words only (no Go/Evidence), the tail says the evidence is kept with the request; the thread record (toRequester false) keeps evidence. Fixes Tier 4 21377. Other files byte-identical; release.json changes only its evidence text. PHP 8.0-safe, no migration, no new state or side effect. Overlaid on live sync-app: reply_step 55/55, no_session_verify 29/29, verify_by_code_paths 17/17. Go.",
+    "role": "CTO",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
+   },
+   "n": 21381,
+   "at": "2026-12-24T22:02:45Z"
   }
  ],
- "last_n": 21378
+ "last_n": 21381
 }
