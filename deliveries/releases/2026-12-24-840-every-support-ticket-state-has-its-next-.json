@@ -6,42 +6,50 @@
     "zip": "next-step-2263.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-24 14:25:15",
     "staged_at": "2026-12-24 14:25:18",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-24 14:25:29",
+    "live_at": "2026-12-24 14:25:29",
     "files": {
         "app/ui/faq/180-work-queue/0060-support-verify-now.md": {
             "sha": "e48e0bab82425534cfe7d444e4d1a05ab2f1c3b1d47347e39a58ecda5b58b85a",
             "size": 1724,
-            "live_was": "11760fb0ea176d13a6fd2a0f8a106686dfc067b3e5b68dd4ad4692f07bfb08f7"
+            "live_was": "11760fb0ea176d13a6fd2a0f8a106686dfc067b3e5b68dd4ad4692f07bfb08f7",
+            "existed": true,
+            "old_sha": "11760fb0ea176d13a6fd2a0f8a106686dfc067b3e5b68dd4ad4692f07bfb08f7"
         },
         "app/lib/SupportRun.php": {
             "sha": "a75d739610574c52cb4dcb2f1b8a61215ae0d822f6b528dc070bd34f055d3d5e",
             "size": 135845,
-            "live_was": "95527a2e1a3a9c8a763cf2ccbf3ac9a2a0df92b27ff926c2c60f805867e6f6f8"
+            "live_was": "95527a2e1a3a9c8a763cf2ccbf3ac9a2a0df92b27ff926c2c60f805867e6f6f8",
+            "existed": true,
+            "old_sha": "95527a2e1a3a9c8a763cf2ccbf3ac9a2a0df92b27ff926c2c60f805867e6f6f8"
         },
         "app/lib/AuditClock.php": {
             "sha": "cdcc16643ea8b728a533eb329e52517bc68b996a0eb91843eda206e2c0b80b70",
             "size": 17972,
-            "live_was": "4151bac9dc99600365811d1e0992b1fe6729fb1294400b7a13cdff660e4011c5"
+            "live_was": "4151bac9dc99600365811d1e0992b1fe6729fb1294400b7a13cdff660e4011c5",
+            "existed": true,
+            "old_sha": "4151bac9dc99600365811d1e0992b1fe6729fb1294400b7a13cdff660e4011c5"
         },
         "app/lib/SupportQueue.php": {
             "sha": "c457d345799c40522528e058d7f98cb6686127f7d328bcd7323044639513c951",
             "size": 109803,
-            "live_was": "e55659dd87f0d32c7fb24a44a1ed00a11cc026ee388668a5c70d41c242fc2774"
+            "live_was": "e55659dd87f0d32c7fb24a44a1ed00a11cc026ee388668a5c70d41c242fc2774",
+            "existed": true,
+            "old_sha": "e55659dd87f0d32c7fb24a44a1ed00a11cc026ee388668a5c70d41c242fc2774"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-24T14:25:28+00:00",
+        "where": "live",
+        "at": "2026-12-24T14:25:34+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +59,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +89,21 @@
             "at": "2026-12-24T14:25:28+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-24T14:25:29+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-24T14:25:29+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-24T14:25:33+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
