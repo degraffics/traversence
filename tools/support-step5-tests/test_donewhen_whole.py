@@ -19,6 +19,17 @@ ITEMS9[8] += ' Then the live Report lists it.'   # a "report" word only in item 
 DW9 = '\n'.join('%d. %s' % (i + 1, t) for i, t in enumerate(ITEMS9))
 
 
+class Skipped(Exception):
+    pass
+
+
+def skip(why):
+    """A check that cannot run is said, never passed silently (ADR manager, round 2, move 21240)."""
+    if 'pytest' in sys.modules:
+        sys.modules['pytest'].skip(why)
+    raise Skipped(why)
+
+
 def refused(f):
     try:
         f()
@@ -45,7 +56,7 @@ def test_limits_match_the_site_constants():
     mirror = os.environ.get('TV_MIRROR', '/home/user/traverse-3way-sync')
     f = os.path.join(mirror, 'sync-app', 'lib', 'SupportRun.php')
     if not os.path.isfile(f) or 'DONE_WHEN_MAX' not in open(f, encoding='utf-8').read():
-        return   # before the release is live the mirror has no constants; then the check is the draft's own (TV_MIRROR=<copy>)
+        skip('no SupportRun constants at %s: set TV_MIRROR=<the release\'s copy> (before the release is live the mirror has none)' % mirror)
     import re
     src = open(f, encoding='utf-8').read()
     got = {k: int(re.search(r'const %s = (\d+);' % k, src).group(1)) for k in ('DONE_WHEN_MAX', 'VERIFY_ITEMS_MAX', 'VERIFY_ITEM_MAX')}
@@ -130,6 +141,8 @@ if __name__ == '__main__':
         if k.startswith('test_') and callable(f):
             try:
                 f(); print('PASS', k)
+            except Skipped as x:
+                print('SKIP', k, str(x))
             except AssertionError as x:
                 fails += 1; print('FAIL', k, str(x)[:300])
     print('%d failed' % fails)
