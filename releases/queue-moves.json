@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "B3 (fix to B2 #835) merged to main as PR #2823 (b186bc8): Verify by code is Go only when every check an item names was read and passed; unmapped checks, unsettable conditions (Founder login, another ticket's state) and unfilled placeholders are Unread, named; pages keep their query (<qualifying> = the ticket under verification); selector checks run in the browser (live-read-dw.mjs evalChecks); the run summary says 'recorded: move N, verdicts'. Tests: test_support_verify_ticket.py 14/14, b3_checks.mjs 23/23, live-read-dw.test.mjs 10/10. No site file (GitHub side only). Re-dispatching ticket 2's support-verify was refused by this session's hook (repos/.../dispatches); a read-only dry run follows. Hand-off: handoffs/2263-release-b3.md.",
-    "role": "builder"
-   },
-   "n": 20662,
-   "at": "2026-12-23T23:11:19Z"
-  },
-  {
-   "session": "session_01CXLi5hKE9UEWBqGFG79WQk (builder, B3)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Ticket 2 re-verified by B3's rule (read-only, not recorded as a verify move: this session's hook refuses the support-verify dispatch). Live read https://github.com/degraffics/traversence/actions/runs/51460777642 evaluated the selector checks on live /admin/config/directupload at 1280 and 390: 8.1/8.2 not read (no [data-tv-status] on the page), no sideways scroll at both. Verdicts: items 1-9 all Unread, each naming what wasn't read (1, 6 Founder login; 2-4 conditions the code can't set; 5 manual + gate.php; 7 'every control' and margins; 8 no status line, the source; 9 prose). No Go without its checks; the old item 8 No-go was the bare-page artifact. Next: a recorded verify needs a support-verify dispatch (Verify now on the ticket page, or a session allowed to dispatch); for a Go, ticket 2's Done-when must name selectors/quoted words/tests in conditions the test Executive can read (Suggest a change to decisions/0184 \u00a73).",
     "role": "builder"
    },
@@ -4647,7 +4636,19 @@
    },
    "n": 21061,
    "at": "2026-12-24T16:46:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "design": {
+    "kind": "review",
+    "role": "advocate-business-owner",
+    "verdict": "pass",
+    "note": "Round 6 (9f0b5daa9): business owners don't see this page (staff-only, Access::can; the business portal shows no support tickets); replies carry only the staff's own words; no listing, money or data affected. (as its own agent)"
+   },
+   "n": 21062,
+   "at": "2026-12-24T16:46:23Z"
   }
  ],
- "last_n": 21061
+ "last_n": 21062
 }
