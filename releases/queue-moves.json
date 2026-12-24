@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
-    "kind": "decision",
-    "body": "Tier IV, part of r5h: a task row shows one line: the result word (Go/No-go/Blocked), a summary of at most 12 words and the next owner. The raw result, evidence and Next go in its \u25be fold. Rows are checked at 390 and 1280. support-live-read adds a check that a task row's visible text stays within its summary length. RUN shows only where a person truly acts (R23); a code-settled re-run has none.",
-    "role": "Senior CEO"
-   },
-   "n": 20562,
-   "at": "2026-12-18T21:25:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2263,
-   "record": {
     "kind": "incident",
     "body": "0184: \u00a73 Design gate / Build against the mockup failed. Who: r5f3's Design, Build and Verify (support-live-read). Evidence: Jason's screenshot 21:25 of the Support ticket task row 'ADR and duplicate check' (Blocked), ~60 words stacked and the \u25be fold unused. The live read measures only scroll, cut text and font size. Action: move 20562 (one-line row, detail in the fold, row-length check added to the live read).",
     "role": "Senior CEO",
@@ -4655,7 +4644,24 @@
    },
    "n": 20961,
    "at": "2026-12-24T16:19:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "Support intake follow-ups from #2374's reviews: no old Work ticket linked ahead of #2334, no second agent run per system ticket, dateless system ids, session tier and priority capped",
+    "why": "The ADR manager's and CTO's after-the-fact reviews of #2374 (moves 20959 and the CTO's record): GaugeTasks::fromGit links an OLD Work ticket found by the duplicate check, ahead of #2334's 10-at-a-time migration; linkWork on every GaugeTasks::add would start a second agent run per system-made ticket once the pause lifts; system ids with a date open one ticket a day; a session can set tier 5 and pri",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "tools/support-step5-tests/session_door.php passes with checks for each of (1)-(5) on staging",
+    "type": "issue",
+    "words": "Machinery. (1) linkWork only for tickets made in that call (not a duplicate-check hit), or a Tier 4 ruling allowing it; (2) decide with the PM whether a system-made Work ticket's support ticket runs its own tasks or waits for the Work ticket's run; (3) drop the date from support-record-log, support-batch, queue-pull-support and check-accounts-secret ids; (4) cap the session source at tier 4 and priority 2; (5) a unique guard for intake_key opens. Tests in tools/support-step5-tests/session_door.php.",
+    "refs": []
+   },
+   "n": 20962,
+   "at": "2026-12-24T16:19:37Z"
   }
  ],
- "last_n": 20961
+ "last_n": 20962
 }
