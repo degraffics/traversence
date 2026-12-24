@@ -5783,6 +5783,17 @@
    },
    "n": 21166,
    "at": "2026-12-24T18:13:40Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA, Build, round 2: No-go on the stop task as built; fix it forward, don't roll back. Note first: release #844 is already state live (live_at 2026-12-24 18:04:07, deliveries/releases/2026-12-24-844-*.json), so a No-go here can't stop it. What passes: fresh cp -a root from the mirror at cff141b with the sent zip (beddab57e, PR #2871) laid over it equals handoffs/2377-release/support-verify-by-code-2377.diff applied by patch -p1 (diff -r clean); php -l clean. no_session_verify 26 PASS, 0 FAIL (live: 3 FAIL then a fatal); verify_by_code_paths 17/0 (live 11 FAIL); next_step 26/0. Every support-step5 php and mjs file, live copy against the release (real copies): FAIL lines identical except those two (new: dispatch_ref 44, ticket_tz 6, both the same before and after); task_states 37/0 on unpaused copies. Step 3: page.php 31, gate.php 102, page.mjs 46 on both. The new stop task (roundAlarm to addTask), scratch qa/scratch/stoptask.php: paused: one PM task, Queued with the pause named, no support-task call, alarm open, still one after 3 clock passes. Dispatch failing (502): no throw, one task (No-go with its own question, stop rule), alarm open, ticket stays Verifying. One per stop, and a second stop in round 2 gets its own one. verify_pass is not blocked (Verify now, reply, Go: Resolved). The defect: nothing closes the task once a Verify by code starts again (roundAlarm('') clears only the alarm). (s) after Resolved the task stays Queued with a PM session already dispatched (call st-27-...): a stale open task, and a session spent on a solved stop. (t) after a No-go the next round is blocked: all_tasks_done refuses with '1 of 4 tasks not done' until someone closes the stop task by hand, though code knows its remedy was done. Change (R0, R23): in roundAlarm with what '', or where verifyOnEntry sees a Verify sent after the stop's question, mark the round's open 'Verify by code stopped:' task Done by code (task_done through applyActions, evidence 'Verify by code started again (call sv-...)'), and withdraw it if the ticket reaches Resolved. Add both to no_session_verify (d): after Verify now the stop task is Done, and a No-go then all_tasks_done goes into Verifying. Minor: raise the alarm before addTask (or in its own try), so an addTask throw can't skip the alarm.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21167,
+   "at": "2026-12-24T18:15:11Z"
   }
  ],
  "last_n": 21064
