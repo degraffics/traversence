@@ -5,30 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "review",
-    "role": "advocate-member",
-    "verdict": "pass",
-    "note": "r9 notes: label step 3 'Not needed' from the start of checkout; Brew House's new card 'for the domain's renewals'; cart's Plus line 'Renews Jan 24 at $4.95/month'."
-   },
-   "n": 20718,
-   "at": "2026-12-24T14:11:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r9 notes: under Total today show each card's charge (tax per group's billing address); tie each order number to its account on Done; draw one card through and the other declined after Place order (0154: a failure stops there and says what was done); build: business receipt falls back to the owner's email, said on the page."
-   },
-   "n": 20719,
-   "at": "2026-12-24T14:11:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
     "role": "release-qa-lead",
     "verdict": "pass",
     "note": "r9: every r8 state drawn. Build: inline errors on card number, expiry, security code and ZIP too; the taken-domain line offers Save for later or clears once Find another succeeds (R26)."
@@ -6855,7 +6831,21 @@
    },
    "n": 21312,
    "at": "2026-12-24T20:11:25Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt handover zip support-live-rederive-2385.zip (PR #2882), sha256 d05aad81\u202676d3, verified from claude/live-rederive-2385. I unzipped and compared it with 22ecd9a4 (my No-go, move 21310): only app/lib/ReleaseWatch.php and release.json (where and evidence text) differ. The must-fix is closed. onLive now runs liveSync first: the old block moved unchanged (syncScheduler, probe, the ticket or askSync, put() on every path). Only then does supportOnLive call SupportQueue::onReleaseLive, which catches and reports its own failures. A re-fired Live (state already recorded) only re-reads the support tickets, which is idempotent, and the comment now matches the code. Everything else as ruled in 21310. Go.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3"
+   },
+   "n": 21313,
+   "at": "2026-12-24T20:11:50Z"
   }
  ],
- "last_n": 21312
+ "last_n": 21313
 }
