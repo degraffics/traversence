@@ -1,78 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r26: pass. Build: Brew House's #emailok goes to billing@brewhouse.example, names it and Mastercard \u00b7\u00b71881, links into its own pages, and See your order opens its Orders."
-   },
-   "n": 20941,
-   "at": "2026-12-24T15:53:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r26: pass; per-item links fit. Build: Garage sale's two links on one line under it; 'See your order' as the email's one button."
-   },
-   "n": 20942,
-   "at": "2026-12-24T15:54:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "r26: pass at 390 and 1280. Build: #regdone uses the same four links as the email; the links survive an expired session by signing in and going on to the exact place (R26); count taps (data-out)."
-   },
-   "n": 20943,
-   "at": "2026-12-24T15:54:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r26: pass; type and contrast hold. Build: Garage sale's links on their own line; #emailnone's links on their own line."
-   },
-   "n": 20944,
-   "at": "2026-12-24T15:54:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@ce3979e (PR #2864)",
-    "note": "UI/UX reviewer: pass (round 26, ce3979e; 3-line change to #emailok, Jason's direct links). Rendered at 1280, 390 and 360: no overflow, no script errors. One link per item reads right. Build note, not blocking: at 390 Garage sale's two links wrap as 'Open Garage sale \u00b7' / 'Download it to print', leaving a dangling dot; put its links on their own line like the other items, separated by a gap, not '\u00b7'. My r25 notes (cancelled not drawn as an error; one button in the emails) still stand for the build. One panel role only."
-   },
-   "n": 20945,
-   "at": "2026-12-24T15:54:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Design gate for round 26 (ce3979e, move 20935) is complete. All nine named roles passed: the eight specialists (moves 20937-20944) and the UI/UX reviewer. The CFO's Tier 4 approval is move 20936. The PM's system approval follows. Build notes are on each pass. Waiting on Jason's go in the Cart/Shop session. The CFO's QuickBooks sandbox gate comes first in Build.",
-    "role": ""
-   },
-   "n": 20946,
-   "at": "2026-12-24T15:54:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2263,
    "record": {
@@ -4985,7 +4913,21 @@
    },
    "n": 21373,
    "at": "2026-12-24T21:53:56Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. CTO, Build review: Go. sha256 verified; zip = 4 files, each live origin/main 1bb47ae plus only #2393's hunks (playbook: one Issue Reply input line, byte-identical to releases/ copy on the branch; FAQ 0060 one paragraph). map_check Go. PHP 8.0: no 8.1+ syntax in added lines (arrow fns, str_starts_with are 8.0); no ALTER/DDL added; SQL plain SELECT/UPDATE. Scratch copy on MariaDB: reply_step 53/53 (throws on live code), no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, live_rederive 55/55 (paused and unpaused), lost_calls 4/4 unpaused (3 fail paused, the same on live), r5t 59/59 and r5f 38/40 unpaused, the same 2 r5f failures on the live mirror (pre-existing). States' exits match the map (waiting/held/bounce->escalation/withdrawn/one question/recorded/standing Go). Notes to fix in place on the next touch, not blocking: (1) SupportRun.php:1207 draftReply's $auto parameter is never read (passed at :1254) - drop it; (2) SupportQueue.php:465-470 recordReply's docblock sits above contactEmail (two stacked docblocks), move it to :518; (3) SupportRun.php:1149 two comments run together on one line (the second is stale text); (4) SupportRun.php:124 restates $inVerify inline - compute $inVerify first and use !($action==='reply' && $inVerify). goStillStands treats any site_releases live_at since the Verify as no-standing (conservative, per Tier IV 21336).",
+    "role": "CTO",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5"
+   },
+   "n": 21374,
+   "at": "2026-12-24T21:55:43Z"
   }
  ],
- "last_n": 21373
+ "last_n": 21374
 }
