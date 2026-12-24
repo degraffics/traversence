@@ -103,6 +103,15 @@ try {
     $ok('(g) the second lost call stops it: no third Verify, one question to the Project Manager and the alarm', $verifies($gq) === 2 && $lines($gq, 'Question to the Project Manager: Verify by code could not start, or returned no result%') === 1
         && ControlAlarms::openOf($pdo, 'support:verify:' . $gq) !== null, [$verifies($gq), array_slice($S::thread($pdo, $gq), -3)]);
 
+    // ---- (n) the race: Verify now after a stop, its Go arrives before any look in Verifying: Resolved, and the stop task ends with it ----
+    $nq = $mk('Stop then Go', $DW); $sent = []; $down = true;
+    $toVerifying($nq); $S::deriveAll($pdo, 'the clock'); $S::deriveAll($pdo, 'the clock'); $down = false;
+    $S::line($pdo, $nq, 'reply', 'Customer Support Specialists', 'Thanks: it is built and live.', '', '', '', 1, 'pulse');
+    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'reply delivered' WHERE ticket_id = $nq AND action = 'reply'");
+    $R::verifyNow($pdo, $nq, 'Jason', 'the cause is fixed'); $back($nq, $callOf($nq), ['Go', 'Go']);
+    $sn = $pdo->query("SELECT status, evidence FROM support_tasks WHERE ticket_id = $nq AND task LIKE 'Verify by code stopped:%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC) ?: [];
+    $ok('(n) a stop, Verify now, and its Go before any look: Resolved, and the stop task is done with the call that passed it', (string) $S::ticket($pdo, $nq)['status'] === 'Resolved' && ($sn['status'] ?? '') === 'Done' && strpos((string) ($sn['evidence'] ?? ''), 'Verify by code started again (call ' . $callOf($nq) . ')') === 0, [$S::ticket($pdo, $nq)['status'], $sn, $callOf($nq)]);
+
     // ---- (b) nothing for code to read: the playbook's verify task stays ---------------------------------------------------------------
     $b = $mk('Nothing to read', null); $sent = [];
     $toVerifying($b);
@@ -134,6 +143,13 @@ try {
         $pdo->query("SELECT ticket_id, task, agent, status FROM support_tasks WHERE task LIKE 'Verify by code stopped%'")->fetchAll(PDO::FETCH_ASSOC));
     $R::verifyNow($pdo, $d, 'Jason', 'the cause is fixed'); $S::deriveAll($pdo, 'the clock');
     $ok('(d) once a Verify starts again (Verify now), the stop alarm clears on the next look', ControlAlarms::openOf($pdo, 'support:verify:' . $d) === null && $verifies($d) >= 1, [ControlAlarms::openOf($pdo, 'support:verify:' . $d), $verifies($d)]);
+    $stop = fn (int $id) => $pdo->query("SELECT status, evidence FROM support_tasks WHERE ticket_id = $id AND task LIKE 'Verify by code stopped:%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC) ?: [];
+    $ok('(d) and the stop task for the Project Manager is done by code, with the call that started (Release & QA, after #844)', ($stop($d)['status'] ?? '') === 'Done' && strpos((string) ($stop($d)['evidence'] ?? ''), 'Verify by code started again (call sv-') === 0, $stop($d));
+    $back($d, $callOf($d), ['Go', 'No-go']);
+    $ok('(d) a No-go after the stop: back to Resolving, and no stop task left open', (string) $S::ticket($pdo, $d)['status'] === 'Resolving' && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $d AND task LIKE 'Verify by code stopped:%' AND status NOT IN ('Done', 'Withdrawn')")->fetchColumn() === 0, $pdo->query("SELECT task, status FROM support_tasks WHERE ticket_id = $d")->fetchAll(PDO::FETCH_ASSOC));
+    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'fixed', call_id = '' WHERE ticket_id = $d AND status NOT IN ('Done', 'Withdrawn')");
+    $again = $toVerifying($d);
+    $ok('(d) and the next round starts: every task done moves it back into Verifying (the stop task never blocks it)', $again === '' && (string) $S::ticket($pdo, $d)['status'] === 'Verifying', [$again, $S::ticket($pdo, $d)['status']]);
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
 }
