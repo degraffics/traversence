@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50315898916)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50315898916 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50315898916",
-    "role": ""
-   },
-   "n": 20396,
-   "at": "2026-12-18T14:37:16Z"
-  },
-  {
    "session": "Session (session_01CXLi5mJuuNA6x1dUZaDWce)",
    "new": {
     "gauge": "area:releases",
@@ -4601,7 +4590,18 @@
    "done_when": "/qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.",
    "n": 20795,
    "at": "2026-12-24T14:39:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Build scope after Jason's rulings 20743, 20755 and 20768 and the session manager's scope check: the live code captures at once (QuickBooksPay capture true, ~933 and ~1233) and AccountDomains refunds a failed purchase automatically (~536-553). The build therefore includes: QuickBooksPay authorize (capture false), capture and void; AccountDomains hold, register, capture or void, with no automatic refund (0178 note 2); renewals held the same way (Renew now and auto-renew on the saved card), a failed one releasing the hold and opening Needs attention; the CFO's checks in moves 20740 (6-10), 20757 and 20769 (an hour sweep for stale holds, books on capture only, guardReal and guardActor, mock mode); Intuit's hold, capture and void tried in the sandbox and recorded in 0098 (R29). test_cart_hold (tools/cart-tests/) covers it in mock mode. If it won't fit one release, the backend goes first.",
+    "role": ""
+   },
+   "n": 20796,
+   "at": "2026-12-24T14:39:42Z"
   }
  ],
- "last_n": 20795
+ "last_n": 20796
 }
