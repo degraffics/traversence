@@ -1,142 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Round 2 (78e8e0b): the page's time words are true and in the house voice. The FAQ sentence is false: a line stored with a zone shows in that zone, not yours. Build: its own FAQ entry, reworded. Asked for ' UTC' on the no-script text. (as its own agent)"
-   },
-   "n": 20986,
-   "at": "2026-12-24T16:29:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "changes",
-    "note": "Round 2: in another zone the thread mixes zones, and 'Your time' is a hover title a phone never shows. Build: show the viewer's time on screen beside a time in another zone, at 1280 and 390. Due at 23:59 UTC read as the next day. (as its own agent)"
-   },
-   "n": 20987,
-   "at": "2026-12-24T16:29:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Planning technical review of plan-2380: No-go as first written; five edits, all taken into the plan. (2) TeamRunner::route is pure, so: a 'follow' marker line written by receive before its addTask loop; SupportRun::onTask makes every non-code task on such a ticket 'waiting for Work #N' while that Work ticket is open; the watchdog wakes it into its normal route when the Work ticket is cleared, undone, missing or idle past WAIT_HOURS; GaugeTasks' close and undo paths send onWork('closed') (R38). (1) a $made flag (fromSession's 'made task #', or add()'s real insert via GaugeTasks::$lastInserted) gates linkWork. (3/5) GET_LOCK 'si:'.md5(key) held through open and the key UPDATE, released in finally; 1060/1061 read from errorInfo[1]. (4) drop 'critical' from the session priority table; a flagged field stores the provisional value. Files: + SupportRun onTask/watchdog/onWork, GaugeTasks close/undo, r5a.php. No caller breaks.",
-    "role": "CTO"
-   },
-   "n": 20988,
-   "at": "2026-12-24T16:30:22Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (Planning), round 2: Go. SET_BY counts R20's sources (resolved). The 'breaks' rule is already set: R3, builder-playbook.md:213-215, 0180:527. The site's own check is already set: R0, reusing AdrCheck::run as TicketIntake.php:372 and SupportQueue.php:665 do. Mockups kept from before the release follow R3. Asked: drop the bare 'against' from BREAKS; done in -3. Tier 1-3.",
-    "role": "ADR manager"
-   },
-   "n": 20989,
-   "at": "2026-12-24T16:30:49Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "CTO Tier 4 review, Planning round 2: Go. The map lists every caller; the ADR role text gives the note format; QueueDispatch::record \u2192 DesignGate::onAdr asks the next role at once (R38), and a failure opens a support ticket. The display change goes to the PM as its design-gate call (R7). Wording fix (release.json's words on #2372's mockups) made in -3.",
-    "role": "CTO"
-   },
-   "n": 20990,
-   "at": "2026-12-24T16:30:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at 840dd3e7a, round 3)",
-    "note": "Round 3: Due as a date; a time in another zone than the viewer's is marked with the viewer's time written under it ('2:20 PM GMT+1 your time'); its own FAQ entry for times; ticket_tz.mjs 28 checks (everything opened at 390, one-line time cells, exact zone label). Not taken: ' UTC' on the no-script text, by fix 2's ruling (handoffs/support-step5-handoff.md:43)."
-   },
-   "n": 20991,
-   "at": "2026-12-24T16:30:54Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "CTO Tier 4 review, Build (code), round 1 changes (an automatic ADR check was missing; any answer cleared the gate) \u2192 round 2: Go. autoCheck runs once per ticket per request with no loop; an ADR question is answered only by an ADR record after it by id; mockups before $since kept; the memo is cleared on every record before autoApprove; approved is cleared with no mockup. Notes taken in -3: no bare 'against'; $since set after go-live. Not changed: insertRecord writers don't clear the memo (ADR records go through record()).",
-    "role": "CTO"
-   },
-   "n": 20992,
-   "at": "2026-12-24T16:30:57Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "Release & QA, Build, round 1 changes \u2192 round 2: Go once the QueueDispatch.php claim held. It does, on main's releases/checkouts.json (this session, release -2, then -3); the mirror was fetched again (5825b27, unchanged). Tests: gate.php 74/74, tools/queue-tests/design-calls.php 34/34, silence.php 41/8 with the same 8 failing on live without the release (ticketed: support move 277, key silence-php-8-live), r3e 28/28, matrix 181/181; php -l clean, PHP 8.0.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 20993,
-   "at": "2026-12-24T16:31:00Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "result",
-    "body": "Tests: design-gate-adr-2376-3 on the live mirror 5825b27: tools/design-gate-tests/gate.php 74/74 passed, tools/queue-tests/design-calls.php 34/34 passed, deciding_pm_r3e_db.php 28/28 passed, approval-matrix matrix.php 181/181 passed; silence.php section 5 passed, its 8 live failures ticketed separately (support move 277). Zip in releases/inbox on PR 2866 (head b8cabee88); -1 and -2 withdrawn unmerged.",
-    "role": "builder"
-   },
-   "n": 20994,
-   "at": "2026-12-24T16:31:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2380,
-   "record": {
-    "kind": "result",
-    "body": "Planning record committed: handoffs/2380-plan.md (PR #2867, merged into main), the plan as revised by the ADR manager (move 20980) and the CTO (move 20988). Sent to the PM for its Go; nothing built. Needed: the PM's Go (and, if it chooses, the ADR manager's re-check of point 2 or a Tier IV ruling).",
-    "role": "builder"
-   },
-   "n": 20995,
-   "at": "2026-12-24T16:31:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/mockups/2379/@840dd3e (claude/dispatch-ref-2379)",
-    "note": "UI/UX reviewer: pass (#2379 round 3, 840dd3e). One form holds; Due as a date; a time stored in another zone is underlined and carries the viewer's time under it ('2:20 PM GMT+1 your time'), so the thread reads in order on a phone without hover; every panel, the task detail and Show all open in the 1280 and 390 shots; no sideways scroll. This answers most of my R27 list concern (move 20975) inside R27 as written. Build note, not blocking: the 'your time' line is drawn at about 11px; keep it at the page's small-text size (.78rem, the meta colour) so it stays readable at 390. One panel role only."
-   },
-   "n": 20996,
-   "at": "2026-12-24T16:31:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "Planning gate (PM, session manager): Go. ADR manager Go (20989, after 20984), CTO Prior Ruling Check and map Go (20990, after 20985; handoffs/2376-map.json). Build reviews already Go (CTO 20992, Release & QA 20993, tests 20994) but the release changes what people see (a new first row in the ticket's Design review section; the queue's Held text names the ADR check), so the design gate runs before merge: designer's mockup at 1280 and 390, the named specialists (ui-ux-reviewer, cognitive-load, editorial-director, content-editor, release-qa-lead, advocate-staff-views), the PM's system approval. PR #2866 is merged only after that.",
-    "role": ""
-   },
-   "n": 20997,
-   "at": "2026-12-24T16:31:47Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -4917,7 +4781,18 @@
    },
    "n": 21408,
    "at": "2026-12-24T22:29:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "Live: support-reply-step-2393 sent and merged by release-send (PR #2886, run 51677814639) and in the mirror's Sync 2026-12-24 22:30 UTC (a90cecf). Its four files are byte-identical to the zip (sha256 74a68317); claude/reply-step-2393 is in main. Claims returned. Docs PR #2887 (https://github.com/degraffics/traversence/pull/2887): handoffs/2393-release-handoff.md with what the system learned, and releases/support-queue-playbooks.json byte-identical to live. Done-when 1-2 built and tested; item 3 (ticket 2 resolves) waits on #2387 live and its full Done-when re-saved, read on live then.",
+    "role": "builder"
+   },
+   "n": 21409,
+   "at": "2026-12-24T22:31:55Z"
   }
  ],
- "last_n": 21408
+ "last_n": 21409
 }
