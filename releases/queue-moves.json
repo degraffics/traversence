@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to decisions/0058 \u00a711: cart lines carry their actions as words (Edit \u00b7 Delete \u00b7 Save for later \u00b7 Share, with a qty stepper where an item has a quantity), not 30px round icons; source: Jason's Amazon reference for the cart, 2026-12-24 (this ticket's request). Round 4 of the mockups (the standing Design reviewer's move 20683 applied) is in main, design/2372-cart/; sent to the reviewer.",
-    "role": ""
-   },
-   "n": 20684,
-   "at": "2026-12-24T13:36:46Z"
-  },
-  {
    "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
    "id": 2372,
    "design": {
@@ -6525,7 +6514,18 @@
    },
    "n": 21250,
    "at": "2026-12-24T19:36:30Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build tests/recovery/map review of the send-refusal delta: Go. no_dead_ends.php 39/39 (new check: followed() with control_gauge_tasks renamed away gives 0 and opens exactly one 'system:support-follow-test' ticket across two calls); session_door.php 115/115; test_support_move_session.py all pass. Mutation (scratch qa4, receive call removed from followed()'s catch): the new check FAILS (39 checks, 1 failed), so it guards the path. Other two paths: code review suffices, no test required for this release. supportClosed's catch reuses the same SupportIntake::receive('system', id) door the follow test proves (deduped by intake_key), with noGo as fallback and the watchdog's wakeFollowers as recovery, so nothing waits for good; I'd accept a later test that makes onWork throw (e.g. support_tasks renamed) and counts one 'system:support-closed-wake' ticket. The lock-release catch only fires on a dead connection, where receive would also fail to its noGo fallback; the static lockAlarm flag stops recursion through receive's own finally; MySQL frees the lock at connection end; review is enough. map_check Go; rules_check Go (R7/D0184-3 signed_in_live: 2 live-read Done-when items; FAILURE-IS-A-TICKET: no log-only path in 9 changed files; 32 non-blocking gaps). Zip's GaugeTasks/SupportIntake/SupportRun byte-equal to /home/user/w2380. Rendered *.html cleaned.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21251,
+   "at": "2026-12-24T19:37:33Z"
   }
  ],
- "last_n": 21246
+ "last_n": 21251
 }
