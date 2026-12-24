@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T15:18:32.860Z",
+ "at": "2026-12-24T15:20:32.614Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12380,7 +12380,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 24, 15:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Daily report is late (due Dec 24, 3:04 PM UTC · last started Dec 24, 2:04 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6466. Opened by the sys",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 3:04 PM UTC · last started Dec 24, 2:04 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6466. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12517,49 +12517,34 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: UI/UX reviewer: changes, one item (round 20, 1ba390a). 26 states at 1280, 390 and 360: no overflow, no script errors. Jason's one-order hold reads right: Review '$32.25 held', #done lists what starts once charged, #resolving says it's trying again with nothing charged, #regfail 'Remove it and pay $16.26' (10.90 + 4.95 + 0.41) with Ask our team; amber for the waiting notice matches css-theme-brand.md's Held use. Change: #done and #resolving now end with no action at all (r19's 'Go to my GO Codes' is gone): the page's last line is the email note. Give each a way forward: an order link ('See this order' → its Orders page, where the status updates) and, on #resolving, Ask our team (R26 never a dead end; R23 the next step where it's shown). One panel role only; it does not clear the mockup for Build or Jason."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2372 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: r20: changes. (1) #done and #resolving end with no button (R26): 'See this order'; (2) #regdone and #partial rows cut off at 390; (3) #regfail's mockup note sits between the action and the order."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: r20: changes. 'Nothing is held or charged until you place your order'; #neterr 'nothing was held or charged'; #unknown 'whether your card was held… don't place the order again', title 'Wait: we're checking your card'; one domain sentence for both carts."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: r20: changes. #regdone/#partial rows cut off at 390 (undoes the r9 fix); 'then' points back ('once the order is charged'); Brew House's summary tax wording; #partial 'We charged $16.26 of the $32.25 held'."
     },
     {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Release & QA Engineering Lead's changes: r20: changes. (1) the no-answer-at-24h state and the 12 h reminder email need drawing once Jason picks A or B (move 20867); (2) #neterr/#unknown still use the charge model; (3) #regfail needs Find another name or a reason it's left out (R26). Everything else matches the ruling at 390."
     },
     {
-     "role": "release-qa-lead",
-     "name": "Release & QA Engineering Lead",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-business-owner",
-     "name": "Business owner advocate",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
-    },
-    {
-     "role": "privacy-guards",
-     "name": "Privacy & 0066 Guards (25)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r20 (PR 2855): <state>-1280.png, <state>-390.png for 26 states (adds resolving); strip-results-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2372 review --role privacy-guards --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Member advocate's changes: r20: changes. (1) #regfail needs a way to walk away whole ('Cancel the order: release the $32.25 hold') and 'Find another name' (R26); (2) renewal dates can't be fixed while nothing starts until capture ('Renews a month after it starts' on Review, the real date on #regdone/#partial); (3) say how long we keep trying before asking."
     }
    ],
    "offered_utc": "",
@@ -13245,11 +13230,11 @@
   "totals": {
    "agent": 18665,
    "escalation": 145,
-   "substitution": 654,
+   "substitution": 664,
    "person": 3813,
    "governance": 131
   },
-  "agent_share": 0.959,
+  "agent_share": 0.958,
   "days": [
    {
     "day": "2026-12-11",
@@ -13359,7 +13344,7 @@
     "day": "2026-12-24",
     "agent": 64,
     "escalation": 0,
-    "substitution": 175,
+    "substitution": 185,
     "person": 9,
     "governance": 0
    }
@@ -13465,7 +13450,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 405,
+    "substitution": 415,
     "person": 1279,
     "governance": 63
    },
@@ -14661,7 +14646,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 164,
+    "substitution": 174,
     "person": 1,
     "governance": 0
    },
@@ -14685,6 +14670,76 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:19:20Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:19:20Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:19:20Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:19:19Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:19:19Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:19:17Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:18:40Z",
+    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:18:39Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:18:39Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:18:38Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T15:18:12Z",
@@ -14788,76 +14843,6 @@
     "at_utc": "2026-12-24T15:13:00Z",
     "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
     "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:12:33Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:12:31Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:10:09Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:10:08Z",
-    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:10:08Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:10:07Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:10:07Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:10:07Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:09:28Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T15:09:27Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
     "role": "Project Manager"
    }
   ]
