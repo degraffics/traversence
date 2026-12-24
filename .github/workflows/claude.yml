@@ -6,6 +6,7 @@ on:
     types: [created]
 jobs:
   claude:
+    # site-tests: none (it answers an @claude comment on an issue or PR; a site test runs in a verify, a task or a release check, each with the one setup; #2377)
     if: contains(github.event.comment.body, '@claude')
     runs-on: ubuntu-latest
     permissions:

@@ -81,39 +81,25 @@ jobs:
       DB_USERNAME: tv
       DB_PASSWORD: tv
       DB_DATABASE: lv_main    # #2067 r2j: Database::connection() needs it (no .env here); a harness test sets its own (tvh)
-    services:
-      mariadb:
-        # a verify call and an apply call start it (an empty image is no service). #1136 r6: an apply touching the pipeline is sent only once
-        # send.py's e2e chain test passes, which needs this database and pytest; call 51-261212004711 was refused for want of both
-        image: ${{ (github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply') && 'public.ecr.aws/docker/library/mariadb:10.11' || '' }}
-        env:
-          MARIADB_ROOT_PASSWORD: root
-          MARIADB_DATABASE: lv_main
-          MARIADB_USER: tv
-          MARIADB_PASSWORD: tv
-        ports: ['3306:3306']
-        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - name: Check the brief's payload
         run: python3 tools/pm-task/outcome.py check
-      - uses: actions/checkout@v6
+      # #2377 (move 20815): the one test setup: the live mirror (traverse-3way-sync, laid out as site/app and site/website), the test
+      # MariaDB for a verify or an apply call (send.py's e2e chain test needs it and pytest: call 51-261212004711 was refused for want of
+      # both) and Chromium for a verify's read
+      - uses: ./.github/actions/site-test-setup
         with:
-          repository: degraffics/traverse-3way-sync
-          token: ${{ secrets.MIRROR_READ_TOKEN }}
-          path: traverse-3way-sync
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          db: ${{ github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply' }}
+          chromium: ${{ github.event.client_payload.kind == 'verify' }}
+          pytest: ${{ github.event.client_payload.kind == 'apply' }}
       - name: Git identity for the call's queue records
         run: |
           git config --global user.name "PM task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: The test database lets the tests create theirs (tv may make lv_main and others, as on a builder's machine)
-        if: github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply'
-        run: docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
-      - name: pytest for send.py's e2e chain test (its 'landed' step runs tools/pm-task/test_land.py)
-        if: github.event.client_payload.kind == 'apply'
-        run: python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || echo "::warning::pytest couldn't be installed"
       # #628 (CEO, 2026-12-10: #21's verify, run 48598266078, never started: "staff sign-in TRV-0002 couldn't reach the site in 3 tries"):
       # the site not answering is the machinery's, retried here with waits; if it still can't be read, no session is called and the
       # outcome says so as the machinery's (outcome.py MACHINERY_SITE), never the ticket's failure.
@@ -154,8 +140,7 @@ jobs:
           DW_PAGES: ${{ steps.vread.outputs.dw_done == '1' && 'none.json' || 'dw-pages.json' }}
           SCHEMA: '1'               # #2067 r2j: the live tables' structure (no rows) into live-read/schema.sql for the test database
         run: |
-          bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
-          for wait in 0 60 180; do
+          for wait in 0 60 180; do   # Chromium: the one setup above (#2377)
             sleep $wait
             code=0; node tools/page-audit/live-read.mjs || code=$?
             if [ "$code" = 0 ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -175,9 +160,9 @@ jobs:
         run: |
           if [ ! -s live-read/schema.sql ]; then echo "::warning::no live schema was read (live-read/schema.json says why); tests that need tables make their own"; exit 0; fi
           for db in lv_main tvh; do
-            docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
-              && docker exec -i ${{ job.services.mariadb.id }} mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
-              && echo "$db: $(docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
+            docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
+              && docker exec -i "$TV_DB_CONTAINER" mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
+              && echo "$db: $(docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
             [ -s "schema-$db.err" ] && head -5 "schema-$db.err"
           done
           echo "schema=1" >> live-read/schema.ok
@@ -187,7 +172,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             ${{ github.event.client_payload.brief }}
-            ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files (traverse-3way-sync/sync-app as app/). It is a test database, never the live one.' || '' }}
+            ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files laid out as a site root ($SITE_APP is its app/, beside website/: php tools/<x>-tests/<t>.php "$SITE_APP"). It is a test database, never the live one.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/donewhen.json (#2067 r2j): every page this ticket''s Done when names, read before you (admin pages as the test Executive, public pages signed out, at 1280 and 390): for each, read true/false (and why), its file in live-read/ (dw-<page>-<width>.txt: the page''s text, then its buttons and links by name, so an icon button''s title such as Undo is there) and whether the Done when''s quoted words are on it. A page the read couldn''t open is never the ticket''s failure: when a part can''t be judged because its page or test couldn''t be read or run here, end RESULT: unread — <the pages by path, comma-separated, and why>, never RESULT: fail; the job reads them again once and asks you again. RESULT: fail is for a part you saw, on a page that was read, that isn''t true. A part that shows only after a form that reads (method get) is read by that form''s address with its query (e.g. /admin/promotions.php?kit=1&listing=<a test listing''s number from the live mirror or queue.json>): name it in RESULT: unread and the re-read opens it; a part that needs a press that changes something (a POST) or a live event that hasn''t happened is said as such. The test databases lv_main and tvh hold the live tables'' structure (live-read/schema.json says how many; no rows): run a test that uses the design harness (tools/order-tests: its seeds name tvh) with DB_DATABASE=tvh.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/verifier.json (#2067 r5): the verifier''s own live read, dispatched by this job (live-read.yml): each read (the Done when''s pages, the Report, the expected times) with pass, fail or unread, its line and its run''s link, already recorded on the ticket; its files are in live-read/verifier/<read>/ (the live Report''s text: live-read/verifier/report/report.txt; the expected-time summary: live-read/verifier/expected/queue.json). Judge on them and cite the run''s link in your verdict.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/ticket.json (#628 G16): this ticket''s releases, matched by its release move (release.json''s ticket, the ticket''s own release, a zip named for it; never the title), each with its state, Live time (UTC) and byte-check line; and its sandbox checks (QuickBooksPay::testHere''s sandbox case, read-only, run by the site as the test account: ok true = shown, false = not shown, null = couldn''t run, with what the sandbox showed). queue.json''s tickets carry the same releases. Judge a Done when''s live release and its "Confirmed in the sandbox" on them; when the sandbox says no check is written for the ticket, say that.' || '' }}
@@ -228,7 +213,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             ${{ github.event.client_payload.brief }}
-            - A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv; lv_main and tvh hold the live tables' structure, no rows): a Done when that asks for a test runs it here against the live mirror's files (traverse-3way-sync/sync-app as app/); a design-harness test (tools/order-tests) with DB_DATABASE=tvh.
+            - A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv; lv_main and tvh hold the live tables' structure, no rows): a Done when that asks for a test runs it here against the live mirror's files laid out as a site root ($SITE_APP is its app/, beside website/); a design-harness test (tools/order-tests) with DB_DATABASE=tvh.
             - live-read/ticket.json: this ticket's releases (state, Live time UTC, byte check) and sandbox checks. live-read/donewhen.json: every page its Done when names, read true/false, its file (dw-<page>-<width>.txt: text, then buttons and links by name) and whether the quoted words are on it.
             - live-read/verifier.json (#2067 r5): the verifier's own live read (dispatched live-read.yml runs, each with its link; files in live-read/verifier/<read>/, the Report's text in live-read/verifier/report/report.txt).
             - Second look (#2067 r2j): the first look couldn't judge ("${{ steps.first.outputs.line }}"), so the job read the live site again just now, with the pages it named (${{ steps.first.outputs.pages }}). Judge again from live-read/ as it is now. If a part still can't be judged because its page or test couldn't be read or run, end RESULT: unread — <what and why> (it is then the machinery's, not the ticket's failure); RESULT: fail only for a part you saw that isn't true.

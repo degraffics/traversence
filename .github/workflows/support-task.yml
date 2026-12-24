@@ -21,6 +21,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      # #2377 (move 20815): the one test setup (the live mirror as site/app and site/website, MariaDB, Chromium), so a task that runs a
+      # Done-when's tests runs them here (task #191 on ticket 2 couldn't: support move 249)
+      - uses: ./.github/actions/site-test-setup
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
       - name: Git identity for the call's record
         run: |
           git config --global user.name "Support task call"
@@ -52,7 +57,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             ${{ github.event.client_payload.brief }}
-          claude_args: --max-turns ${{ github.event.client_payload.max_turns }}
+            - The site's tests run in this job (#2377): the live mirror is laid out as a site root at $SITE_ROOT ($SITE_APP is its app/, beside website/), a test MariaDB is up (127.0.0.1, user tv, password tv, lv_main; DB_* and BENCH_DB_* set; never a live database), and Playwright with Chromium is installed. Run a test the task names as it says, with $SITE_APP as <site root>/app: php tools/<x>-tests/<t>.php "$SITE_APP", node tools/<x>-tests/<t>.mjs "$SITE_APP", python3 tools/<x>-tests/<t>.py; cite its PASS/FAIL lines as the evidence.
+          claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --allowedTools "Bash(php tools/*),Bash(node tools/*),Bash(python3 tools/*),Bash(python3 -m pytest *)"   # #2377: the named tests, run here
       - name: The plan pool's state (out sends the site's next tasks by Batch; used clears it)
         if: always() && steps.plan.outputs.execution_file != ''
         env:

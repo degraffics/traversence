@@ -389,6 +389,15 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
                 paths.append((path, ''))
         else:
             checks.append({'kind': 'unread', 'text': 'test %s' % t, 'why': why})
+    # #2377 (move 20815, item 3): a check the code couldn't map on its own is still read by code when a test line the item names says it in so
+    # many words ("A; B (tools/…: A; B)": the proof sits after B, but its PASS line says A too). Ticket 2's item 2 went to a session for this.
+    flat = lambda s: re.sub(r'[^a-z0-9#]+', ' ', (s or '').lower()).strip()
+    for c in checks:
+        if c['kind'] != 'unread' or not flat(c['text']):
+            continue
+        pr = [p for b in checks if b['kind'] == 'bytest' for p in b['proofs'] if flat(c['text']) in flat(p[1])]
+        if pr:
+            text_ = c['text']; c.clear(); c.update(kind='bytest', text=text_, proofs=pr)
     for i, c in enumerate(checks):
         c['key'] = '%d.%d' % (item['n'], i + 1)
     pages = []

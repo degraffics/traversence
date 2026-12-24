@@ -60,7 +60,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/page-audit
+          sparse-checkout: |
+            tools/page-audit
+            .github/actions
       # #2090: the standard Report (Jason, 2026-12-17: "available from session or site request"): /api/report.php's text, read with the
       # site audit's token (no browser, no sign-in), kept with the run and printed between markers for `queue.py report`, which reads
       # this run's log and then deletes it. Read only: the same Report the Control Board's Report view shows.
@@ -88,14 +90,14 @@ jobs:
           code=$(curl -sS --max-time 150 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/queue-read.php' -o live-read/queue.json -w '%{http_code}' || true)
           if [ "$code" != "200" ]; then echo "::error::/api/queue-read.php answered HTTP $code"; exit 1; fi
           python3 -c "import json;d=json.load(open('live-read/queue.json'));e=d.get('expected') or {};e['late_ids']=(e.get('late_ids') or [])[:40];s=json.dumps(e);print('=== EXPECTED BEGIN ===');print(s);print('=== EXPECTED END ===');print('::notice title=Result vs time::'+s)"
-      - uses: actions/setup-node@v4
+      # #2377 (move 20815): the one setup, its Chromium only (a live read runs no test: no mirror, no database)
+      - name: Playwright and Chromium (the one setup)
         if: inputs.read != 'report' && inputs.read != 'expected'
+        uses: ./.github/actions/site-test-setup
         with:
-          node-version: '20'
-      - name: Playwright and Chromium
-        if: inputs.read != 'report' && inputs.read != 'expected'
-        run: |
-          bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
+          mirror: 'false'
+          db: 'false'
+          pytest: 'false'
       - name: The Done when's pages a verify sent (#2067 r5)
         if: inputs.read == 'verify' && inputs.dw != ''
         env:

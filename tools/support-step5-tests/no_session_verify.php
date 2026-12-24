@@ -1,0 +1,80 @@
+<?php
+// #2377 (queue move 20815, item 3): a ticket whose Done-when items code can read gets no session verify task. Ticket 2's task #191 (the
+// playbook's Verifying step, sent to a session through support-task.yml) duplicated Verify by code and could not run the tests (support move
+// 249). Checked here, on the real SupportQueue/SupportRun with MariaDB and GitHub stood in:
+//  (a) a ticket entering Verifying with a Done-when: no playbook verify task, and this round's Verify by code is sent at once (once);
+//  (b) a ticket entering Verifying with no Done-when keeps the playbook's verify task (code has nothing to read);
+//  (c) the clock's catch-up (SupportQueue::deriveAll) sends the round's Verify for a Verifying ticket whose entry event was missed, once;
+//  (d) a Verify that can't start runs once more from the catch-up, then never again (the stop rule; nextVerify's one question stands).
+//   MYSQL_TEST_DSN=… php tools/support-step5-tests/no_session_verify.php <site root>/app
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
+if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php no_session_verify.php <site root>/app\n"); exit(2); }
+$ok = function (string $name, bool $c, $i = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . ($c || $i === null ? '' : ' — ' . mb_substr(json_encode($i, JSON_UNESCAPED_UNICODE), 0, 900)) . "\n"; if (!$c) $fails++; };
+$dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
+putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php';
+$pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied', 'users', 'control_log', 'control_alarms'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
+$pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
+$pdo->exec("INSERT INTO users (id, email, display_name) VALUES (7, 'm@example.com', 'Maria')");
+$S = 'SupportQueue'; $R = 'SupportRun';
+$pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null; @unlink($pf);   // put back at the end
+SupportQueue::reset(); $S::ensure($pdo);
+
+$sent = []; $down = false;
+$R::$sender = function (string $ev, array $p) use (&$sent, &$down): string { if ($down) return 'GitHub said 500.'; $sent[] = [$ev, $p]; return ''; };
+$R::$runnerState = fn (string $file): ?string => 'active';
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+$verifies = function (int $id) use (&$sent) { return count(array_filter($sent, fn ($s) => $s[0] === 'support-verify' && (int) ($s[1]['ticket'] ?? 0) === $id)); };   // by reference: an arrow fn would keep the empty list
+$sessionVerify = fn (int $id) => array_values(array_filter($pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $id AND action = 'verify'")->fetchAll(PDO::FETCH_ASSOC), fn ($k) => strpos((string) $k['task'], 'Read Done-when item ') !== 0));
+$lines = fn (int $k, string $like) => (int) $pdo->query('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ' . $k . ' AND body LIKE ' . $pdo->quote($like))->fetchColumn();
+// a Request ticket in Resolving with its build and release done (as ticket 2 was), then every task done: the engine moves it to Verifying
+$mk = function (string $subj, ?string $dw) use ($pdo, $S) {
+    $id = $S::open($pdo, ['channel' => 'Founder', 'category' => 'Request', 'area' => SupportQueue::areas()[0], 'subject' => $subj, 'request' => 'Please build it.', 'sender_uid' => 7, 'priority' => 2, 'tier' => 1], 'test');
+    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'done', call_id = '' WHERE ticket_id = $id");
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Package, release and byte check', 'release', 'Release & QA Engineering Lead', 'Done', UTC_TIMESTAMP(), 'release #837 live, byte-checked')")->execute([$id]);
+    $pdo->prepare("UPDATE support_tickets SET status = 'Resolving', done_when = ? WHERE id = ?")->execute([$dw, $id]);
+    $S::line($pdo, $id, 'reply', 'Customer Support Specialists', 'Thanks: it is built and live.', '', '', '', 1, 'pulse');
+    return $id;
+};
+$toVerifying = function (int $id) use ($pdo, $S) { try { $S::apply($pdo, $id, 'all_tasks_done', ['reason' => 'Every task is done'], 'the system (test)'); } catch (RuntimeException $x) { return $x->getMessage(); } return ''; };
+$DW = "/admin/config/directupload · #du-ticket shows the ticket number as text (tools/x/page.php: the ticket number is text)\n#du-claims row shows tag bad (tools/x/page.mjs: tag bad)";
+
+try {
+    // ---- (a) code reads the Done-when: no session verify task, the code's Verify at once ------------------------------------------------
+    $a = $mk('Reads by code', $DW); $sent = [];
+    $why = $toVerifying($a);
+    $ok('(a) the ticket moves to Verifying', $why === '' && (string) $S::ticket($pdo, $a)['status'] === 'Verifying', [$why, $S::ticket($pdo, $a)['status']]);
+    $ok('(a) no session verify task is made from the playbook (ticket 2\'s task #191)', $sessionVerify($a) === [], $sessionVerify($a));
+    $ok('(a) no support-task call carries a verify', count(array_filter($sent , fn ($s) => $s[0] === 'support-task')) === 0, array_column($sent, 0));
+    $ok('(a) this round\'s Verify by code is sent once, at entry', $verifies($a) === 1 && $lines($a, 'Verify sent by code (call sv-%') === 1, array_column($sent, 0));
+    $R::nextSteps($pdo); $S::deriveAll($pdo); $S::verifyOnEntry($pdo, $a);
+    $ok('(a) the catch-up and a second look send no second Verify while it is under way', $verifies($a) === 1);
+    $ok('(a) codeVerifies: true with items, false with none', $S::codeVerifies($pdo, $S::ticket($pdo, $a)) && !$S::codeVerifies($pdo, ['id' => 0, 'done_when' => ''] + $S::ticket($pdo, $a)));
+
+    // ---- (b) nothing for code to read: the playbook's verify task stays ---------------------------------------------------------------
+    $b = $mk('Nothing to read', null); $sent = [];
+    $toVerifying($b);
+    $ok('(b) a ticket with no Done-when keeps the playbook\'s verify task, and no Verify by code is sent', (string) $S::ticket($pdo, $b)['status'] === 'Verifying' && count($sessionVerify($b)) >= 1 && $verifies($b) === 0, [$S::ticket($pdo, $b)['status'], $sessionVerify($b), array_column($sent, 0)]);
+
+    // ---- (c) the entry event was missed: the catch-up sends it, once -----------------------------------------------------------------
+    $c = $mk('Missed entry', $DW); $pdo->exec("UPDATE support_tickets SET status = 'Verifying' WHERE id = $c"); $sent = [];
+    $S::deriveAll($pdo, 'the clock');
+    $ok('(c) the clock\'s catch-up (deriveAll) sends a Verifying ticket\'s own round of Verify by code', $verifies($c) === 1, array_column($sent, 0));
+    $S::deriveAll($pdo, 'the clock'); $R::nextSteps($pdo);
+    $ok('(c) and only once', $verifies($c) === 1);
+
+    // ---- (d) the stop rule: a Verify that can't start runs once more, then never again ------------------------------------------------
+    $d = $mk('GitHub down', $DW); $sent = []; $down = true;
+    $toVerifying($d);
+    $first = $lines($d, 'Verify could not start (call sv-%');
+    $S::deriveAll($pdo, 'the clock'); $S::deriveAll($pdo, 'the clock'); $S::deriveAll($pdo, 'the clock');
+    $all = $lines($d, 'Verify could not start (call sv-%');
+    $ok('(d) a Verify that can\'t start at entry is said on the thread, runs once more from the catch-up, then stops', $first === 1 && $all === 1 + SupportRun::RETRIES, [$first, $all]);
+    $ok('(d) and still no session verify task is made in its place', $sessionVerify($d) === []);
+    $down = false;
+} finally {
+    if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
+}
+echo $fails ? "$n checks, $fails failed\n" : "$n checks, 0 failed\n";
+exit($fails ? 1 : 0);
