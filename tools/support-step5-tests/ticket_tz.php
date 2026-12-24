@@ -34,4 +34,13 @@ preg_match_all('/<time ([^>]*)>/', $h, $m);
 $noIso = array_values(array_filter($m[1], fn ($x) => !preg_match('/datetime="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ" data-tv-time/', $x)));
 $ok('every time on the page carries its ISO moment and data-tv-time (painted in the viewer\'s zone)', count($m[1]) > 3 && $noIso === [], $noIso);
 file_put_contents("$out/tz.html", $shell($h));
+// #2379 r2 (the live read after release #843: the queue list scrolled sideways at 1280): the list, its Date and Due as dates, as a full queue of open tickets reads
+require_once $app . '/admin/support-console.php';
+foreach (['Direct upload r4: before you send lists any missing item', 'The test Founder login reads the Founder pages', 'Every support ticket state has its next step queued by code', 'Support intake follow-ups from the reviews', 'Cart and shop: the result screens in a warmer voice', 'One shared test setup for every workflow that runs the tests', 'Gated releases go out without a person', 'The support queue pause takes an allow list'] as $k => $subj)
+    $S::open($pdo, ['channel' => 'Agent', 'category' => $k % 2 ? 'Request' : 'Issue', 'area' => SupportQueue::areas()[$k % count(SupportQueue::areas())], 'subject' => $subj, 'request' => 'Please.', 'sent_by' => 'Session', 'priority' => 1 + $k % 4, 'tier' => 1 + $k % 4], 'Code');
+$_GET['sq_st'] = 'all';
+$l = tv_admin_mod_support($pdo);
+$ok('the queue list: Date and Due are dates, never painted into clock times (no <time> around a date-only value)', preg_match_all('/<td class="c-(d|du)"><span class="sq-date">\d{1,2}\/\d{1,2}\/\d\d<\/span><\/td>/', $l) >= 16 && strpos($l, '<td class="c-d"><time') === false, mb_substr($l, 0, 300));
+$ok('the queue list loads tv-time.js (a moment on it is shown in the viewer\'s zone)', strpos($l, '/js/tv-time.js') !== false);
+file_put_contents("$out/list.html", $shell($l));
 echo "out: $out\n" . $n . ' checks, ' . $fails . ' failed' . "\n"; exit($fails ? 1 : 0);

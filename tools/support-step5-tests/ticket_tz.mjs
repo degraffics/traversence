@@ -45,4 +45,14 @@ for (const [tz, want] of [['America/Phoenix', '12/24/26 6:15 AM MST'], ['Europe/
   await p.addStyleTag({ content: '.st-sbar{position:static!important}' });   // the shot only: the sticky Save bar would cover rows in a full-page shot
   await p.screenshot({ path: `${out}/tz-${tz.split('/')[1]}-${w}.png`, fullPage: true });
 }
+// #2379 r2: the queue list never scrolls sideways at 1280 or 390 once tv-time.js paints it (release #843 widened it to 1432 at 1280)
+for (const w of [1280, 390]) {
+  const p = await (await b.newContext({ viewport: { width: w, height: 900 }, timezoneId: 'America/Phoenix' })).newPage();
+  await p.route('**/js/tv-time.js*', (rt) => rt.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(js, 'utf8') }));
+  await p.goto('file://' + out + '/list.html'); await p.waitForFunction(() => !!window.TvTime); await p.waitForTimeout(200);
+  ok(`queue list ${w}: no sideways scroll with tv-time.js loaded`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth));
+  const dates = await p.$$eval('td.c-d, td.c-du', (l) => l.map((t) => t.textContent.trim()));
+  ok(`queue list ${w}: Date and Due read as dates ("12/24/26"), never a clock time`, dates.length >= 16 && dates.every((x) => /^\d{1,2}\/\d{1,2}\/\d\d$/.test(x)), dates.slice(0, 4));
+  await p.screenshot({ path: `${out}/list-${w}.png`, fullPage: true });
+}
 await b.close(); console.log('shots: ' + out); console.log(fails ? fails + ' of ' + n + ' FAILED' : 'all ' + n + ' passed'); process.exit(fails ? 1 : 0);

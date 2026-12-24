@@ -1,0 +1,16 @@
+diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
+index 6be1301..ec6784e 100644
+--- a/sync-app/admin/support-console.php
++++ b/sync-app/admin/support-console.php
+@@ -54,7 +54,10 @@ function tv_admin_mod_support(PDO $pdo): string
+         $p = array_filter($p, fn ($v) => $v !== '' && $v !== null && $v !== 'open' && $v !== 25);
+         return $base . ($p ? '?' . http_build_query($p) : '');
+     };
+-    $time = fn (string $at, string $fmt) => '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime($at . ' UTC'))) . '" data-tv-time>' . $e(gmdate($fmt, (int) strtotime($at . ' UTC'))) . ($fmt === 'n/j/y' ? '' : ' UTC') . '</time>';
++    // #2379 r2 (the live read after release #843: the list scrolled sideways at 1280): a date-only cell (Date, Due) is a date, never painted into a clock time;
++    // a moment keeps its <time data-tv-time>, shown in the viewer's zone, labelled (R27)
++    $time = fn (string $at, string $fmt) => $fmt === 'n/j/y' ? '<span class="sq-date">' . $e(gmdate($fmt, (int) strtotime($at . ' UTC'))) . '</span>'
++        : '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime($at . ' UTC'))) . '" data-tv-time data-tv-short>' . $e(gmdate($fmt, (int) strtotime($at . ' UTC'))) . ' UTC</time>';
+     $textKeys = ['ticket' => 'Ticket #', 'subject' => 'Subject', 'assigned' => 'Assigned', 'date' => 'Date', 'due' => 'Due'];
+     $filtered = $f['status'] !== 'open' || $f['category'] !== '' || $f['priority'] > 0 || array_filter(array_intersect_key($f, $textKeys), fn ($v) => $v !== '');
+ 
