@@ -1,5 +1,5 @@
 --- site-base/app/lib/SupportQueue.php	2026-12-24 18:38:46.430996200 +0000
-+++ site-new/app/lib/SupportQueue.php	2026-12-24 19:36:38.459167433 +0000
++++ site-new/app/lib/SupportQueue.php	2026-12-24 19:39:49.530483160 +0000
 @@ -864,7 +864,7 @@
      {
          self::ensure($pdo);
@@ -9,17 +9,19 @@
          $who = 'the clock';
          // r5f: tasks still Queued (made before their runner existed) are run now
          try { require_once __DIR__ . '/SupportRun.php'; SupportRun::sweep($pdo); } catch (Throwable $x) { $out['errors'][] = 'run: ' . mb_substr($x->getMessage(), 0, 160); }
-@@ -889,8 +889,9 @@
+@@ -889,10 +889,11 @@
                      if ($allowed !== null && $age >= $allowed) { self::apply($pdo, $id, 'three_days', ['reason' => intdiv($allowed, 1440) . ' days passed with no word from the requester'], $who); $out['closed']++; }
                      continue;
                  }
 -                $allowed = self::ALLOWED[$st][(int) $t['priority']] ?? null;
 +                $allowed = self::ALLOWED[$st][self::windowPriority($pdo, $t)] ?? null;   // #2385: the window of the priority a person or intake set; the clock's own raises never shrink it
                  if ($allowed === null || $age < $allowed) continue;
-+                if (($hold = self::working($pdo, $t)) !== '') { $out['held'][] = $t['ticket_no'] . ': ' . $hold; continue; }   // #2385, suggested change to 0184 §2 (note), pending the Tier IV ruling (move 21219): a time limit measures waiting, never working
                  $age = (int) floor(($ts - strtotime(self::lastActivity($pdo, $t) . ' UTC')) / 60); if ($age < $allowed) continue;   // r5t: the time allowed counts from the last activity, not only the status change
                  if ($st === 'Escalated' && (int) $t['priority'] <= 1) continue;   // #2263 A2: already Critical: nothing above it to raise to (the tier is never the clock's)
++                if (($hold = self::working($pdo, $t)) !== '') { $out['held'][] = $t['ticket_no'] . ': ' . $hold; continue; }   // #2385: the 0184 §2 note (Tier IV ruling move 21247): a time limit measures waiting, never working; checked last, so 'held' lists only tickets the clock would raise
                  self::apply($pdo, $id, 'time_exceeded', ['reason' => $age . ' minutes in ' . $st . ', ' . $allowed . ' allowed'], $who); $out['escalated']++;
+             } catch (Throwable $x) { $out['errors'][] = $t['ticket_no'] . ': ' . mb_substr($x->getMessage(), 0, 160); }
+         }
 @@ -1201,6 +1202,15 @@
       */
      public static function verifyOnEntry(PDO $pdo, int $id, string $tz = ''): string
@@ -182,7 +184,7 @@
 +    }
 +
 +    /**
-+     * #2385, suggested change to 0184 §2 (note), pending the Tier IV ruling (move 21219, its trigger): a status's time allowed measures waiting, never working.
++     * #2385, the 0184 §2 note (Tier IV ruling move 21247; its trigger move 21219): a status's time allowed measures waiting, never working.
 +     * Why the clock must not fire now ('' when it may): a task on the ticket is running (Running, or Queued with its call sent and its start not yet
 +     * confirmed: the system's own dispatch), on a call younger than SupportRun::LOST_CALL_MIN, its Verify by code or a reader's session is reading (verifyRunning), or the support queue's pause holds
 +     * its tasks (a wait the system made). Each is bounded by its own rule: the lost-call timeout, VERIFY_WAIT_MIN, WAIT_HOURS, the pause's release.

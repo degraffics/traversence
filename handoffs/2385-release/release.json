@@ -47,5 +47,6 @@
   "tools/support-step5-tests/lost_calls.php"
  ],
  "map": "handoffs/2385-map.json",
- "evidence": "Live mirror e9109d1 (Sync 2026-12-24 18:34 UTC) with this release laid over it, MariaDB local, each on copies with and without the live pause file: live_rederive 45/0 (fails on the live code); r5t and task_states updated to the rule (pass on both); every other support test's lines identical before and after (handoffs/2385-plan.md, Rounds 2 and 3)."
+ "evidence": "Live mirror e9109d1 (Sync 2026-12-24 18:34 UTC) with this release laid over it, MariaDB local, each on copies with and without the live pause file: live_rederive 45/0 (fails on the live code); r5t and task_states updated to the rule (pass on both); every other support test's lines identical before and after (handoffs/2385-plan.md, Rounds 2 and 3). Build reviews: Editor pass (21256, after 21254); CTO Changes (21255) fixed: the hold check moved after the last-activity and Critical-Escalated checks, comments cite the ruling 21247; live_rederive 46/0, r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0.",
+ "live_note": "app/scripts/support_tick.php is in scope, so this release's Live event also runs Scheduler::sync (ReleaseWatch::touchesScheduler, #2263): expected and harmless, as no job, cron line or schedule changes (CTO move 21255)."
 }
