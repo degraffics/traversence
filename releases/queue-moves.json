@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Release #792 (r3c, the blank Support page fix): confirmed live by Jason, 2026-12-18 ~17:16 UTC, signed in as the Founder at /admin/backoffice/support; his screenshot shows the section drawing 'Nothing here yet.' with its way forward. Cause (builder, with evidence): SupportQueue::ensure() read app/migrations/*.sql, which isn't kept on live, so it threw and the section drew nothing; fixed by SupportQueue::DDL kept equal to the migration by a test. Lesson: verification never loaded the page signed in through the real admin route; every page release is now checked that way.",
-    "role": "ceo"
-   },
-   "n": 20435,
-   "at": "2026-12-18T17:21:39Z"
-  },
-  {
    "session": "Session (session_01CXLi5jSAuDK7zhhUgEiC85)",
    "id": 2263,
    "record": {
@@ -4630,7 +4619,19 @@
    },
    "n": 20834,
    "at": "2026-12-24T15:07:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "r17: pass; rendered at 390 and 1280; Sam's card and email nowhere on the business path. Build: the business failure screens reuse the member's with Brew House's wording; #bizdone's fallback to a mockup note; Ask our team to the support form."
+   },
+   "n": 20835,
+   "at": "2026-12-24T15:07:10Z"
   }
  ],
- "last_n": 20834
+ "last_n": 20835
 }
