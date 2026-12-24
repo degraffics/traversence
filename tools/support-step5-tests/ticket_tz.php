@@ -40,7 +40,7 @@ foreach (['Direct upload r4: before you send lists any missing item', 'The test 
     $S::open($pdo, ['channel' => 'Agent', 'category' => $k % 2 ? 'Request' : 'Issue', 'area' => SupportQueue::areas()[$k % count(SupportQueue::areas())], 'subject' => $subj, 'request' => 'Please.', 'sent_by' => 'Session', 'priority' => 1 + $k % 4, 'tier' => 1 + $k % 4], 'Code');
 $_GET['sq_st'] = 'all';
 $l = tv_admin_mod_support($pdo);
-$ok('the queue list: Date and Due are dates, never painted into clock times (no <time> around a date-only value)', preg_match_all('/<td class="c-(d|du)"><span class="sq-date">\d{1,2}\/\d{1,2}\/\d\d<\/span><\/td>/', $l) >= 16 && strpos($l, '<td class="c-d"><time') === false, mb_substr($l, 0, 300));
-$ok('the queue list loads tv-time.js (a moment on it is shown in the viewer\'s zone)', strpos($l, '/js/tv-time.js') !== false);
+$ok('the queue list: Date and Due are dates with their zone on the title, never painted into clock times (CTO r2, R27)', preg_match_all('/<td class="c-d"><span class="sq-date" title="UTC date">\d{1,2}\/\d{1,2}\/\d\d<\/span><\/td>/', $l) >= 8 && preg_match_all('/<td class="c-du"><span class="sq-date" title="Due by the end of this day, UTC">\d{1,2}\/\d{1,2}\/\d\d<\/span><\/td>/', $l) >= 8, mb_substr($l, 0, 300));
+$ok('the queue list: no <time> in a Date or Due cell, nor anywhere on the list (it shows dates only, so it loads no tv-time.js)', strpos($l, '<td class="c-d"><time') === false && strpos($l, '<td class="c-du"><time') === false && strpos($l, '<time') === false && strpos($l, 'tv-time.js') === false);
 file_put_contents("$out/list.html", $shell($l));
 echo "out: $out\n" . $n . ' checks, ' . $fails . ' failed' . "\n"; exit($fails ? 1 : 0);

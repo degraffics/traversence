@@ -1,16 +1,31 @@
 diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
-index 6be1301..ec6784e 100644
+index 6be1301..545c756 100644
 --- a/sync-app/admin/support-console.php
 +++ b/sync-app/admin/support-console.php
-@@ -54,7 +54,10 @@ function tv_admin_mod_support(PDO $pdo): string
+@@ -54,7 +54,9 @@ function tv_admin_mod_support(PDO $pdo): string
          $p = array_filter($p, fn ($v) => $v !== '' && $v !== null && $v !== 'open' && $v !== 25);
          return $base . ($p ? '?' . http_build_query($p) : '');
      };
 -    $time = fn (string $at, string $fmt) => '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime($at . ' UTC'))) . '" data-tv-time>' . $e(gmdate($fmt, (int) strtotime($at . ' UTC'))) . ($fmt === 'n/j/y' ? '' : ' UTC') . '</time>';
-+    // #2379 r2 (the live read after release #843: the list scrolled sideways at 1280): a date-only cell (Date, Due) is a date, never painted into a clock time;
-+    // a moment keeps its <time data-tv-time>, shown in the viewer's zone, labelled (R27)
-+    $time = fn (string $at, string $fmt) => $fmt === 'n/j/y' ? '<span class="sq-date">' . $e(gmdate($fmt, (int) strtotime($at . ' UTC'))) . '</span>'
-+        : '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime($at . ' UTC'))) . '" data-tv-time data-tv-short>' . $e(gmdate($fmt, (int) strtotime($at . ' UTC'))) . ' UTC</time>';
++    // #2379 r2 (the live read after release #843: the list scrolled sideways at 1280): the list shows dates only (Date, Due): a date, never painted into a clock
++    // time; R27: it says its zone on its title (Due: the end of that day, UTC), so the cell never widens. Every caller passes 'n/j/y'.
++    $time = fn (string $at, string $fmt, string $title = 'UTC date') => '<span class="sq-date" title="' . $e($title) . '">' . $e(gmdate('n/j/y', (int) strtotime($at . ' UTC'))) . '</span>';
      $textKeys = ['ticket' => 'Ticket #', 'subject' => 'Subject', 'assigned' => 'Assigned', 'date' => 'Date', 'due' => 'Due'];
      $filtered = $f['status'] !== 'open' || $f['category'] !== '' || $f['priority'] > 0 || array_filter(array_intersect_key($f, $textKeys), fn ($v) => $v !== '');
  
+@@ -138,7 +140,7 @@ function tv_admin_mod_support(PDO $pdo): string
+         $badge = tv_support_badge((int) $t['priority'], (int) $t['tier']);
+         $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
+         $stat = (string) $t['status'] . ((string) $t['status'] === 'Pending' && (string) $t['pending_kind'] !== '' ? ' · ' . (SupportQueue::PENDING[$t['pending_kind']] ?? '') : '');
+-        $due = $time((string) $t['due_at'], 'n/j/y');
++        $due = $time((string) $t['due_at'], 'n/j/y', 'Due by the end of this day, UTC');
+         $last = $t['last'] ? (string) $t['last']['body'] . ' (' . gmdate('g:i A', (int) strtotime($t['last']['at'] . ' UTC')) . ' UTC, ' . (string) $t['last']['agent'] . ')' : '';
+         $req = mb_strlen((string) $t['request']) > 600 ? mb_substr((string) $t['request'], 0, 600) . '…' : (string) $t['request'];
+         $h .= '<tr class="sq-row" data-sq="' . $id . '"><td class="c-bm">' . $badge . '</td>'
+@@ -173,6 +175,5 @@ function tv_admin_mod_support(PDO $pdo): string
+         . 'var s=r.querySelector("[data-sq-show]");if(s){s.addEventListener("change",function(){var o=s.options[s.selectedIndex];try{localStorage.setItem("tv-sq-show",o.value);}catch(e){}location.href=o.getAttribute("data-href");});'
+         . 'try{var k=localStorage.getItem("tv-sq-show");if(k&&!/[?&]sq_show=/.test(location.search)&&k!==s.value&&["10","25","50","100"].indexOf(k)>-1){var x=s.querySelector("option[value=\\""+k+"\\"]");if(x)location.replace(x.getAttribute("data-href"));}}catch(e){}}'
+         . '})();</script>';
+-    $h .= '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';   // #2379, R27: the queue's times in the viewer's zone, labelled (it was never loaded)
+     return $h;
+ }
