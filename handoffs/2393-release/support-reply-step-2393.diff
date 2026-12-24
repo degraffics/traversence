@@ -1,6 +1,6 @@
 diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueue.php
 --- traverse-3way-sync/sync-app/lib/SupportQueue.php	2026-12-24 20:57:17.011784655 +0000
-+++ wr/app/lib/SupportQueue.php	2026-12-24 21:11:05.360762170 +0000
++++ wr/app/lib/SupportQueue.php	2026-12-24 21:17:51.001129985 +0000
 @@ -451,6 +451,26 @@
          return (int) $st->fetchColumn() > 0;
      }
@@ -55,7 +55,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
 -            $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $q->execute([$id, (string) json_encode(['verify_round' => $in, 'next' => 'read pass ' . $r['call']])]);
 +        if (!($g = SupportRun::standingGo($pdo, $t)) || $g['call'] === '') return '';   // no Go stands yet (a No-go, an Unread item without its reader's Go, a newer Done-when): it waits, as before
 +        if (!self::hasDeliveredReply($pdo, $id)) {   // #2393: the Reply step's runner drafts it from that Go, at once
-+            $d = SupportRun::draftReply($pdo, $id, $tz);
++            $d = SupportRun::autoReply($pdo, $id, $tz);
 +            $now = self::ticket($pdo, $id);
 +            if ($now && (string) $now['status'] !== 'Verifying') return 'Verifying → ' . $now['status'] . ' (the reply: ' . $d['state'] . ')';   // its finish already passed the round
 +            if (!self::hasDeliveredReply($pdo, $id)) return 'the reply: ' . $d['state'] . ': ' . $d['words'];
@@ -87,7 +87,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
      }
 diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.php
 --- traverse-3way-sync/sync-app/lib/SupportRun.php	2026-12-24 20:57:17.015784655 +0000
-+++ wr/app/lib/SupportRun.php	2026-12-24 21:11:05.359697699 +0000
++++ wr/app/lib/SupportRun.php	2026-12-24 21:19:10.100563340 +0000
 @@ -121,13 +121,14 @@
              require_once __DIR__ . '/TeamRunner.php';
              $action = (string) $t['action'];
@@ -114,7 +114,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
              return self::noRunner($pdo, $t, $ticket, $tz);
          } catch (Throwable $x) {
              try { return self::block($pdo, $t, $ticket, 'the run stopped: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager reads the ticket thread, the Project Manager, ' . self::NEXT_TIME, $tz); }
-@@ -1107,6 +1108,108 @@
+@@ -1107,6 +1108,150 @@
          return $items ? ['call' => $m[1], 'items' => $items] : null;
      }
  
@@ -128,7 +128,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +    /**
 +     * The Go that stands for the ticket's current round of Verifying, or null: the newest Verify by code with every item Go (an Unread item counts
 +     * once its reader's task for that call is Done), read on the current Done-when (not doneWhenNewer), and sent after the ticket last entered
-+     * Resolving (no rework since: an Escalated or Pending turn in between keeps it). A Done-when code can't read: every task of this round that is
++     * Resolving (no rework since: an Escalated or Pending turn in between keeps it), with no release Live on the ticket since (#2385's line). A Done-when code can't read: every task of this round that is
 +     * not a reply is Done, each with its evidence. Returns ['by', 'call', 'sent', 'items' => [['item', 'go' => true, 'evidence']], 'reader' => the newest reader task's id, 0 if none].
 +     */
 +    public static function standingGo(PDO $pdo, array $t): ?array
@@ -152,7 +152,9 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +        $q = $pdo->prepare('SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND body LIKE ?'); $q->execute([$id, 'Verify sent by % (call ' . $r['call'] . ')%']); $sent = (int) $q->fetchColumn();
 +        $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND kind = 'status' AND to_status = 'Resolving'"); $q->execute([$id]);
 +        if ($sent < 1 || (int) $q->fetchColumn() > $sent) return null;   // reworked since that Verify: its Go no longer stands
-+        if ($sent < self::verifySent($pdo, $id) || $sent < self::doneWhenChange($pdo, $id)) return null;   // a newer Verify is out (its result stands for the round), or the Done-when changed after it was sent
++        if ($sent < self::verifySent($pdo, $id) || $sent < self::doneWhenChange($pdo, $id)) return null;
++        $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND evidence LIKE '{\"release_live\":%'"); $q->execute([$id, $sent]);
++        if ((int) $q->fetchColumn() > 0) return null;   // a release went Live since (#2385 said so on the thread): what it changed is read afresh (ADR manager, Planning)   // a newer Verify is out (its result stands for the round), or the Done-when changed after it was sent
 +        $items = []; $reader = 0;
 +        foreach ($r['items'] as $n => $i) {
 +            if ($i['v'] === 'No-go') return null;
@@ -165,13 +167,13 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +        return ['by' => 'Verify by code (call ' . $r['call'] . ')' . ($reader > 0 ? ' and its readers' : ''), 'call' => $r['call'], 'sent' => $sent, 'items' => $items, 'reader' => $reader];
 +    }
 +
-+    /** The reply's words, from the ticket's request, its Done-when items and the Go's evidence. $withItems false: no item words (they can name admin paths). */
-+    public static function replyText(array $t, array $go, bool $withItems = true): string
++    /** The reply's words, from the ticket's request, its Done-when items and the Go's evidence. $withItems false: no item words (they can name admin paths); $toRequester false: a record on the thread, with no "tell us" line. */
++    public static function replyText(array $t, array $go, bool $withItems = true, bool $toRequester = true): string
 +    {
 +        $N = count($go['items']);
 +        $head = 'Your request is done: ' . mb_strimwidth(self::one((string) $t['subject']), 0, 160, '…') . ' (' . $t['ticket_no'] . ').' . "\n"
 +            . 'Checked ' . gmdate('Y-m-d H:i') . ' UTC by ' . $go['by'] . ': ' . $N . ' of ' . $N . ' ' . ($N === 1 ? 'check' : 'checks') . ' Go.';
-+        $tail = "\n" . 'If anything still isn\'t right, tell us and we will look at it again.';
++        $tail = $toRequester ? "\n" . 'If anything still isn\'t right, tell us and we will look at it again.' : '';   // a record on the thread has nobody to answer it
 +        if (!$withItems) return $head . $tail;
 +        $list = '';
 +        foreach (array_values($go['items']) as $k => $i) {
@@ -186,7 +188,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +     * The Reply, by code: drafted from the standing Go and delivered (SupportQueue::reply), or recorded on the thread when there is no requester
 +     * account to write to (SupportQueue::recordReply). Returns ['state' => delivered|recorded|waiting|held|failed, 'words']. Never throws.
 +     */
-+    public static function draftReply(PDO $pdo, int $id, string $tz = '', ?callable $send = null): array
++    public static function draftReply(PDO $pdo, int $id, string $tz = '', ?callable $send = null, bool $auto = false): array
 +    {
 +        try {
 +            if (SupportQueue::hasDeliveredReply($pdo, $id)) return ['state' => 'delivered', 'words' => 'a reply is already delivered'];
@@ -194,18 +196,58 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +            if (!$t || $t['merged_into'] !== null || (string) $t['status'] === 'Closed') return ['state' => 'waiting', 'words' => 'the ticket is merged or closed'];
 +            $go = self::standingGo($pdo, $t);
 +            if (!$go) return ['state' => 'waiting', 'words' => 'this round\'s Verify to read every Done-when item Go (the reply reports it)'];
++            // CTO, Planning 2-3: one send per Go. A held reply since this Go waits for the clock's retry (nothing is sent again); after a failed
++            // one, only the Reply task's own run sends again (its one retry, or its run after the Project Manager's answer), never an event or the clock
++            $q = $pdo->prepare("SELECT id, delivered, evidence FROM support_thread WHERE ticket_id = ? AND kind = 'reply' AND id > ? ORDER BY id DESC LIMIT 1"); $q->execute([$id, (int) $go['sent']]);
++            if ($last = $q->fetch(PDO::FETCH_ASSOC)) {
++                if (strpos((string) $last['evidence'], '"retry":1') !== false) return ['state' => 'held', 'words' => 'the reply of line #' . (int) $last['id'] . ' is in their Pulse and its email is held; the clock tries it again'];
++                if ($auto) return ['state' => 'failed', 'words' => 'the reply of line #' . (int) $last['id'] . ' was not delivered', 'sent' => false];
++            }
 +            $who = 'the system (Customer Support Specialists)';
 +            if ((int) ($t['sender_uid'] ?? 0) < 1) {
-+                SupportQueue::recordReply($pdo, $id, self::replyText($t, $go), $who, $tz);
++                SupportQueue::recordReply($pdo, $id, self::replyText($t, $go, true, false), $who, $tz);
 +                return ['state' => 'recorded', 'words' => 'no requester account to write to (it came in as ' . $t['channel'] . '): the reply is recorded on the thread'];
 +            }
 +            $body = self::replyText($t, $go);
 +            if (SupportQueue::privacy($pdo, $body) !== '') $body = self::replyText($t, $go, false);   // item words can name admin paths: the reply says the count, the thread keeps the items
 +            $r = SupportQueue::reply($pdo, $id, $body, $who, $tz, $send ?? self::$replySender);
 +            if ($r['delivered']) return ['state' => 'delivered', 'words' => $r['message']];
-+            if ($r['ok']) $pdo->prepare("UPDATE support_tasks SET next_step = ? WHERE ticket_id = ? AND action = 'reply' AND status = 'Queued'")->execute([mb_substr('waiting for the held email\'s next try (' . $r['message'] . ')', 0, 400), $id]);   // the clock's retry delivers it, and its finish passes the round
-+            return ['state' => $r['ok'] ? 'held' : 'failed', 'words' => $r['message']];
-+        } catch (Throwable $x) { return ['state' => 'failed', 'words' => 'the reply could not be drafted: ' . mb_substr($x->getMessage(), 0, 200)]; }
++            if ($r['ok']) { $pdo->prepare("UPDATE support_tasks SET next_step = ? WHERE ticket_id = ? AND action = 'reply' AND status = 'Queued'")->execute([mb_substr('waiting for the held email\'s next try (' . $r['message'] . ')', 0, 400), $id]); return ['state' => 'held', 'words' => $r['message']]; }   // the clock's retry delivers it, and its finish passes the round
++            return ['state' => 'failed', 'words' => $r['message'], 'sent' => true];
++        } catch (Throwable $x) { return ['state' => 'failed', 'words' => 'the reply could not be drafted: ' . mb_substr($x->getMessage(), 0, 200), 'sent' => false]; }   // e.g. privacy refuses the subject: nothing was sent
++    }
++
++    /** The next step a Reply that can't be delivered names (0184 §5's note: no dead end). */
++    public const REPLY_NEXT = 'Closed: no reply (0184 §2), or reach the requester another way; the Project Manager';
++
++    /**
++     * The Verify result's or the clock's draft (draftReply with $auto): a failure is the Reply task's stop rule, at once and once (CTO, Planning
++     * 3-4): its open task takes block (one retry by its own run, then one question). With no open Reply task, one line says it, once per Go.
++     */
++    public static function autoReply(PDO $pdo, int $id, string $tz = ''): array
++    {
++        $d = self::draftReply($pdo, $id, $tz, null, true);
++        if ($d['state'] !== 'failed' || ($d['sent'] ?? true) === false && strpos($d['words'], 'was not delivered') !== false) return $d;   // a failure already handled by its task stays with it
++        $q = $pdo->prepare("SELECT * FROM support_tasks WHERE ticket_id = ? AND action = 'reply' AND status = 'Queued' ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
++        $t = $q->fetch(PDO::FETCH_ASSOC); $ticket = SupportQueue::ticket($pdo, $id);
++        if ($t && $ticket) { $d['words'] .= '; ' . self::replyStop($pdo, $t, $ticket, $d, $tz); return $d; }
++        if ($ticket) SupportQueue::line($pdo, $id, 'action', 'the system', mb_substr('No-go: the reply could not be delivered: ' . $d['words'] . '. Next: ' . self::REPLY_NEXT . '.', 0, 1000), '', '', $tz);
++        return $d;
++    }
++
++    /**
++     * A Reply that could not be delivered stops its task: a send that went out and bounced was already escalated by SupportQueue::reply
++     * (0184 §5), so its task stops at once with ONE question (no retry: it would send again to the same address); one that failed before
++     * sending (privacy, a draft error) takes the stop rule (one retry, then the question). Returns words.
++     */
++    private static function replyStop(PDO $pdo, array $t, array $ticket, array $d, string $tz): string
++    {
++        $why = mb_substr($d['words'], 0, 120) . ' (suggested: ' . self::REPLY_NEXT . ', ' . self::NEXT_TIME . ')';
++        if (!empty($d['sent'])) {
++            SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', mb_substr('No-go: ' . $d['words'], 0, 400) . ' (task #' . (int) $t['id'] . ': ' . $t['task'] . ')', '', '', $tz);
++            return 'stopped; ' . self::handOff($pdo, $t, $ticket, $why, $tz);
++        }
++        return self::block($pdo, $t, $ticket, mb_substr($d['words'], 0, 240), self::REPLY_NEXT . ', ' . self::NEXT_TIME, $tz);
 +    }
 +
 +    /** The Reply task's run: delivered or recorded is Done (SupportQueue::reply and recordReply finish it); before the Go it waits; a failed send is the stop rule's No-go. */
@@ -214,7 +256,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +        $d = self::draftReply($pdo, (int) $ticket['id'], $tz);
 +        if ($d['state'] === 'waiting') return self::waiting($pdo, $t, $ticket, $d['words'], $tz);
 +        if ($d['state'] === 'held') return self::waiting($pdo, $t, $ticket, 'the held email\'s next try (' . mb_substr($d['words'], 0, 200) . ')', $tz);
-+        if ($d['state'] === 'failed') return self::block($pdo, $t, $ticket, mb_substr($d['words'], 0, 240), 'the Customer Support Specialists reach the requester another way, or the Project Manager escalates it, ' . self::NEXT_TIME, $tz);
++        if ($d['state'] === 'failed') return self::replyStop($pdo, $t, $ticket, $d, $tz);
 +        $now = self::task($pdo, (int) $t['id']);
 +        if ($now && !in_array((string) $now['status'], ['Done', 'Withdrawn'], true)) SupportQueue::finish($pdo, (int) $ticket['id'], 'reply', 'Checked by code: ' . $d['words'], 'the system (' . $t['agent'] . ')', $tz);
 +        return 'done by code: ' . $d['words'];
@@ -223,12 +265,12 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
      /** The reader tasks of item $n whose words carry the item (newest last). */
      private static function readTasks(PDO $pdo, int $id, int $n, string $item): array
      {
-@@ -1164,7 +1267,11 @@
+@@ -1164,7 +1309,11 @@
          if ($st === 'Resolving') { $f = SupportQueue::$follow; SupportQueue::$follow = false; try { $try('all_tasks_done', ['reason' => $by . ': every Done-when item Go'], 'the system (Verify by code)'); } finally { SupportQueue::$follow = $f; } $st = (string) SupportQueue::ticket($pdo, $id)['status']; }
          if ($st === 'Verifying') {
              $pdo->prepare("UPDATE support_tasks SET status = 'Done', done_at = ?, evidence = ? WHERE ticket_id = ? AND action = 'verify' AND status NOT IN ('Done', 'Withdrawn')")->execute([self::now(), mb_substr($result, 0, 2000), $id]);
 -            $try('verify_pass', ['items' => $ctxItems, 'reason' => $by . ': every Done-when item Go']);
-+            $d = SupportQueue::hasDeliveredReply($pdo, $id) ? null : self::draftReply($pdo, $id, $tz);   // #2393: the Go is in, so the Reply step's runner drafts it now (its finish may pass the round itself)
++            $d = SupportQueue::hasDeliveredReply($pdo, $id) ? null : self::autoReply($pdo, $id, $tz);   // #2393: the Go is in, so the Reply step's runner drafts it now (its finish may pass the round itself)
 +            $st = (string) SupportQueue::ticket($pdo, $id)['status'];
 +            if ($st === 'Verifying') $try('verify_pass', ['items' => $ctxItems, 'reason' => $by . ': every Done-when item Go']);
 +            else $moved .= ($moved !== '' ? ', ' : '') . 'Verifying → ' . $st;

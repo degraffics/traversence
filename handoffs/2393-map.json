@@ -22,6 +22,10 @@
   },
   {
    "kind": "library",
+   "name": "app/lib/SupportRun.php:autoReply"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/SupportQueue.php:reply"
   },
   {
@@ -220,6 +224,52 @@
     ]
    },
    "note": "the playbook's inputs (:1693, :2034) set it: 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'; replyWhy (:744) refuses Respond with no account"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:autoReply",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "autoReply",
+     "draft on the Verify result",
+     "stop rule",
+     "handOff"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:332",
+     "app/lib/SupportRun.php:436"
+    ]
+   },
+   "note": "block (:332) and handOff (:436) are the stop rule it calls; nothing drafts a reply on an event today"
+  },
+  {
+   "ref": "app/lib/SupportRun.php:replyStop",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "replyStop",
+     "bounce",
+     "escalateWhy",
+     "RETRIES"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:332",
+     "app/lib/SupportQueue.php:776"
+    ]
+   },
+   "note": "reply (:776) escalates a bounce itself; block (:332) would retry the same address, so a sent bounce stops with handOff"
   }
  ],
  "done_when": [
