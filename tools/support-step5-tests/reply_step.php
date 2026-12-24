@@ -7,10 +7,13 @@
 //      that one result drafts the reply from the ticket's request, Done-when and the Go's evidence, delivers it, and moves it to Resolved;
 //  (b) a ticket with no requester account (Founder, as ticket 2): the reply is recorded on the thread instead (said so, never sent), and Resolved;
 //  (c) an earlier round's all-Go Verify stands when the ticket comes back to Verifying (an escalation in between, same Done-when, no rework):
-//      no Verify is sent again, the catch-up sends none, and the reply drafted from that Go moves it to Resolved;
-//  (d) a Done-when changed since, or a rework (Resolving) since: the earlier Go no longer stands, and the round's Verify is sent;
+//      no Verify is sent again, the catch-up sends none, a held reply is never sent twice, and the clock's retry of it moves it to Resolved;
+//      (c2) a direct verifyOnEntry (its lock re-entered through the reply's finish) drafts and resolves it once;
+//  (d) a Done-when changed since, a rework (Resolving) since, or a release Live on the ticket since: the earlier Go no longer stands, and the
+//      round's Verify is sent;
 //  (e) a reply whose items name admin paths: the requester's copy says the count, never the paths (privacy), and the thread keeps every item;
-//  (f) a send that fails: No-go and escalated (0184 §5: a bounce escalates), never Resolved, never a second Verify;
+//  (f) a send that fails: escalated (0184 §5), its task stops at once with one question (no resend to the same address), never re-sent by the clock (Tier V too);
+//      a reply privacy refuses before sending: nothing sent, its task stops with its question; never Resolved, never a second Verify;
 //  (g) outside Verifying, a reply task with no text still stops with its one question (a Question's answer is a person's to write).
 //   php tools/support-step5-tests/reply_step.php <site root>/app
 declare(strict_types=1);
@@ -31,13 +34,14 @@ SupportQueue::reset(); $S::ensure($pdo);
 $sent = []; $mail = []; $mailAs = 'sent';
 $R::$sender = function (string $ev, array $p) use (&$sent): string { $sent[] = [$ev, $p]; return ''; };
 $R::$runnerState = fn (string $file): ?string => 'active';
-$R::$replySender = function ($p, $t, $title, $body, $thing) use (&$mail, &$mailAs) { $mail[] = ['ticket' => (int) $t['id'], 'title' => $title, 'body' => $body]; return $mailAs === 'failed' ? ['pulse' => '', 'email' => 'failed', 'detail' => 'the mail server refused it (test)'] : ['pulse' => 'delivered', 'email' => $mailAs, 'detail' => $mailAs === 'held' ? 'quiet hours (test)' : '']; };
+$R::$replySender = function ($p, $t, $title, $body, $thing) use (&$mail, &$mailAs) { $mail[] = ['ticket' => (int) $t['id'], 'title' => $title, 'body' => $body]; return $mailAs === 'failed' ? ['pulse' => '', 'email' => 'failed', 'detail' => 'the mail server refused it (test)'] : ['pulse' => 'delivered', 'email' => $mailAs, 'detail' => $mailAs === 'held' ? 'quiet hours (test)' : '', 'mid' => 500 + count($mail)]; };
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 $verifies = function (int $id) use (&$sent) { return count(array_filter($sent, fn ($s) => $s[0] === 'support-verify' && (int) ($s[1]['ticket'] ?? 0) === $id)); };
 $callOf = function (int $id) use (&$sent) { $c = ''; foreach ($sent as $x) if ($x[0] === 'support-verify' && (int) ($x[1]['ticket'] ?? 0) === $id) $c = (string) $x[1]['call']; return $c; };
 $lines = fn (int $k, string $like) => (int) $pdo->query('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ' . $k . ' AND body LIKE ' . $pdo->quote($like))->fetchColumn();
 $st = fn (int $id) => (string) $S::ticket($pdo, $id)['status'];
 $replyTask = fn (int $id) => $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $id AND action = 'reply' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC) ?: [];
+$mailFor = function (int $id) use (&$mail) { return count(array_filter($mail, fn ($m) => $m['ticket'] === $id)); };
 $replies = fn (int $id) => $pdo->query("SELECT * FROM support_thread WHERE ticket_id = $id AND kind = 'reply' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 $DW = "/admin/config/directupload · #du-ticket shows the ticket number as text (tools/x/page.php: the ticket number is text)\n#du-claims row shows tag bad (tools/x/page.mjs: tag bad)";
 $mk = function (string $subj, ?string $dw, int $uid = 7, string $channel = 'Customer') use ($pdo, $S) {
@@ -89,9 +93,17 @@ try {
     $S::deriveAll($pdo, 'the clock'); $R::nextSteps($pdo); $S::deriveAll($pdo, 'the clock');
     $ok('(c) back in Verifying on the same Done-when with no rework: no Verify is sent again (one only), by the entry or the catch-up', $st($c) === 'Verifying' && $verifies($c) === 1, [$st($c), $verifies($c)]);
     $ok('(c) the thread says once why: the earlier Go stands for this round, the reply is the step left', $lines($c, 'Verify is not sent again: Verify by code (call ' . $callOf($c) . ') read every Done-when item Go on this Done-when%') === 1);
-    $mailAs = 'sent'; $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $c AND kind = 'reply'");   // the held email is withdrawn: the next draft is delivered
-    foreach ($pdo->query("SELECT id FROM support_tasks WHERE ticket_id = $c AND action = 'reply' AND status = 'Queued'")->fetchAll(PDO::FETCH_COLUMN) as $k) $R::onTask($pdo, (int) $k);
-    $ok('(c) the reply drafted from that standing Go is delivered and the ticket moves to Resolved, still with one Verify', $st($c) === 'Resolved' && $verifies($c) === 1 && count($mail) >= 2, [$st($c), $verifies($c), array_slice($S::thread($pdo, $c), -4)]);
+    $ok('(c) a held reply is sent once: the entry, the catch-up and the clock send it no second time (CTO, Planning 2)', $mailFor($c) === 1 && count($replies($c)) === 1, [$mailFor($c), count($replies($c))]);
+    $pdo->exec("UPDATE support_thread SET evidence = REPLACE(evidence, SUBSTRING(evidence, LOCATE('\"next\"', evidence)), '\"next\":\"2000-01-01 00:00:00\"}') WHERE ticket_id = $c AND kind = 'reply'");   // its next try is due
+    $S::tick($pdo, null, fn ($p, int $mid) => 'sent');   // the clock's held-email retry: the email goes now
+    $ok('(c) the clock\'s retry delivers the held email, and that alone moves it to Resolved: one email, one Verify', $st($c) === 'Resolved' && $verifies($c) === 1 && $mailFor($c) === 1 && (int) $replies($c)[0]['delivered'] === 1, [$st($c), $verifies($c), $mailFor($c), array_slice($S::thread($pdo, $c), -4)]);
+
+    // ---- (c2) GET_LOCK re-entry: verifyOnEntry called directly (outside derive) with a standing Go drafts and passes it once ------------
+    $c2 = $mk('Direct look', $DW); $sent = []; $mailAs = 'held';
+    $toVerifying($c2); $back($c2, $callOf($c2), ['Go', 'Go']);
+    $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $c2 AND kind = 'reply'"); $mailAs = 'sent';   // as if no reply was ever tried (a ticket from before this release)
+    $w = $S::verifyOnEntry($pdo, $c2);
+    $ok('(c2) a direct verifyOnEntry (its lock taken, then again inside the reply\'s finish) drafts the reply and resolves it, with one Verify', $st($c2) === 'Resolved' && $verifies($c2) === 1 && $mailFor($c2) === 2, [$w, $st($c2), $verifies($c2), $mailFor($c2)]);
 
     // ---- (d) a newer Done-when or a rework: the earlier Go no longer stands ---------------------------------------------------------
     $d = $mk('Done-when changed', $DW); $sent = []; $mailAs = 'held';
@@ -105,6 +117,13 @@ try {
     $toVerifying($e);
     $ok('(d) after a rework the earlier round\'s Go no longer stands: back in Verifying, the round\'s Verify is sent', $st($e) === 'Verifying' && $verifies($e) === 2, [$st($e), $verifies($e)]);
 
+    $h = $mk('Release live since', $DW); $sent = []; $mailAs = 'held';
+    $toVerifying($h); $back($h, $callOf($h), ['Go', 'Go']);
+    $ok('(d) set up: all Go with the email held, the Go stands', $R::standingGo($pdo, $S::ticket($pdo, $h)) !== null);
+    $S::line($pdo, $h, 'action', 'the system', 'Release #900 went live: the ticket was read again at once (R38).', '', '', '', null, '', (string) json_encode(['release_live' => 900]));
+    $ok('(d) a release went Live on the ticket since that Verify (#2385\'s line): the Go no longer stands (ADR manager, Planning)', $R::standingGo($pdo, $S::ticket($pdo, $h)) === null);
+    $mailAs = 'sent';
+
     // ---- (e) privacy: the requester's copy has no admin paths; the thread keeps the items ------------------------------------------------
     $body = (string) ($mail[0]['body'] ?? '');
     $ok('(e) the requester\'s copy names no admin path (privacy): the count only', strpos($body, '/admin/') === false && strpos($body, '2 of 2 checks Go') !== false, $body);
@@ -113,9 +132,20 @@ try {
     // ---- (f) a failed send: No-go and escalated, never Resolved ----------------------------------------------------------------------
     $f = $mk('Mail refused', $DW); $sent = []; $mailAs = 'failed';
     $toVerifying($f); $back($f, $callOf($f), ['Go', 'Go']);
+    $rf = $replyTask($f);
     $ok('(f) a send that fails is not delivered: escalated (a bounce escalates, 0184 §5), never Resolved', $st($f) === 'Escalated' && $replies($f) !== [] && (int) $replies($f)[0]['delivered'] === 0, [$st($f), $replies($f)]);
-    $S::deriveAll($pdo, 'the clock');
-    $ok('(f) and no second Verify is sent for it', $verifies($f) === 1);
+    $ok('(f) its Reply task takes the stop rule at once: a bounced send is not retried to the same address: No-go at once with one question naming the way on (CTO, Planning 3)', ($rf['status'] ?? '') === 'No-go' && $mailFor($f) === 1 && strpos((string) $rf['next_step'], 'Closed: no reply') !== false && strpos((string) $rf['next_step'], 'Question to') !== false, [$rf, $mailFor($f)]);
+    $S::deriveAll($pdo, 'the clock'); $S::verifyOnEntry($pdo, $f); $R::nextSteps($pdo); $S::deriveAll($pdo, 'the clock');
+    $ok('(f) and nothing is sent again by the clock or the catch-up: no second email, no second Verify', $verifies($f) === 1 && $mailFor($f) === 1, [$verifies($f), $mailFor($f)]);
+    $f5 = $mk('Mail refused at Tier V', $DW); $sent = [];
+    $pdo->exec("UPDATE support_tickets SET tier = 5 WHERE id = $f5");
+    $toVerifying($f5); $back($f5, $callOf($f5), ['Go', 'Go']);
+    for ($i = 0; $i < 3; $i++) { $S::deriveAll($pdo, 'the clock'); $R::nextSteps($pdo); }
+    $ok('(f) at Tier V (escalation refused) a failed send is not re-sent on every clock tick', $mailFor($f5) === 1 && $verifies($f5) === 1, [$mailFor($f5), $st($f5)]);
+    $fp = $mk('Write to me at someone@example.org', $DW); $sent = []; $mailAs = 'sent';
+    $toVerifying($fp); $back($fp, $callOf($fp), ['Go', 'Go']);
+    $rp = $replyTask($fp);
+    $ok('(f) a reply privacy refuses before sending (an address in the subject): nothing sent, and its task stops with its one question, never a silent wait (CTO, Planning 4)', $mailFor($fp) === 0 && ($rp['status'] ?? '') === 'No-go' && strpos((string) $rp['next_step'], 'the reply could not be drafted') !== false, [$mailFor($fp), $rp]);
 
     // ---- (g) outside Verifying: a reply with no text still asks its one question ---------------------------------------------------
     $g = $mk('Answer it', $DW); $sent = [];
