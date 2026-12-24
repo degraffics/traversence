@@ -6191,6 +6191,17 @@
    },
    "n": 21209,
    "at": "2026-12-24T18:57:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r7 (Release & QA): No-go. Commit 3b39d2d. Counts: release_send_test 23 OK, gates_test 15 OK, test_db_config_test 7 OK, pytest (session_hooks, test_land, send_runs_tests_2067, send_ticket, send_prestage) 71 passed; no regression since r6. Code: the CTO r6 race fix is correct: rebuild(pushed=) appends the worktree HEAD right after its leased force-push, every '' return of rebuild on the branch path follows that push so mine[-1] cannot be empty, and both expect assignments in land() use it. MUST-FIX (test only): test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed does not exercise the race. Its intruder pushes on the 2nd gh.pr call, which comes after expect is already pinned, so fetched tip and own sha are the same. Mutation check in a temp worktree: reverting line 381 to expect = pushed_tip(...) still passes (1 passed); reverting line 404 too, all 32 test_land pass. Fix: push the intruder inside the window, e.g. wrap land.rebuild in the test so the wrapper calls the real rebuild then pushes to origin before returning; then the reverted code would key and merge the intruder and the test must fail. Re-run the mutation to show it fails. Should-fix: the c*40 stub (landing.pushed_tip) is never called by cmd_land, so it only guards a reintroduction through that exact name; acceptable, say so in the test comment. Record handoffs/2383-build.md unchanged in r7: still truthful (line 44 now holds), but add the r7 pin and the new not-merged next-step wording (handover pushes at once, others at the 15-minute run). Switch-off unchanged (no .github or rules-tests diff).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21210,
+   "at": "2026-12-24T18:57:57Z"
   }
  ],
  "last_n": 21209
