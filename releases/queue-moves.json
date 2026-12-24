@@ -3,13 +3,6 @@
   {
    "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
    "id": 2261,
-   "release": "direct-upload-fallback-2261-r2.zip",
-   "n": 20415,
-   "at": "2026-12-18T16:19:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
-   "id": 2261,
    "record": {
     "kind": "result",
     "body": "Release #786 (direct-upload-fallback-2261.zip) was withdrawn on staging at 16:14:53 UTC by the access check: app/admin/direct-upload-console.php Access::can 1 \u2192 0 (live's only Access::can sat in the header comment; my rewrite dropped it). Fixed in place: a real Access::can(DirectUpload::ACTION\u2026) call beside DirectUpload::may(); gate.php now runs the access check's own counts (103 pass; against the live mirror when LIVE_MIRROR is set). Resent as direct-upload-fallback-2261-r2.zip (replaces the first), built on Sync 16:18 UTC; PR #2688 squash-merged (b781f88). The zip holds release.json plus 5 files.",
@@ -4608,7 +4601,23 @@
    },
    "n": 20814,
    "at": "2026-12-24T14:59:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read",
+    "why": "Jason, 2026-12-24: 'why does it keep coming up as a problem?' Each runner builds its own setup and was fixed one at a time (support-live-read B2/B4); support-task.yml has none of it, so task #191 on ticket TRV-20261218-00002 could not run page.php, page.mjs or gate.php (support move 249), and it duplicated Verify by code.",
+    "source": "support move 249; .github/workflows/support-task.yml, support-live-read.yml, live-read.yml; tools/page-audit/donewhen.py run_tests; CLAUDE.md R0",
+    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "1. One setup (a composite action or reusable workflow) lays out the mirror as <root>/app and <root>/website, starts MariaDB and installs Chromium; support-live-read, support-task, live-read and send.py's CI use it.\n2. A check fails any workflow that runs a tools/*-tests file without that setup.\n3. A ticket whose Done-when items code can read gets no session verify task.\n4. Ticket 2's page.php, page.mjs and gate.php run in support-task.yml's setup."
+   },
+   "n": 20815,
+   "at": "2026-12-24T15:00:01Z"
   }
  ],
- "last_n": 20814
+ "last_n": 20815
 }
