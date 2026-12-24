@@ -121,6 +121,7 @@ $ok('a Tier V one with none kept stays: it is Jason\'s', $S::questionOpen($pdo, 
 $cl = $mk('Busy', 'Question', ['priority' => 2]); $S::addTask($pdo, $cl, 'Confirm category and area', 'diagnose', 'Project Manager', 'test');
 $old = gmdate('Y-m-d H:i:s', time() - 100 * 60);
 $pdo->exec("UPDATE support_tickets SET status_at = '$old' WHERE id = $cl"); $pdo->exec("UPDATE support_thread SET at = '$old' WHERE ticket_id = $cl"); $pdo->exec("UPDATE support_tasks SET done_at = '$old', at = '$old' WHERE ticket_id = $cl");
+$pdo->exec("UPDATE support_tasks SET status = 'Queued', call_id = '', next_step = 'waiting for the requester (test)' WHERE ticket_id = $cl AND status IN ('Queued', 'Running')");   // #2385: nothing happening means waiting, no call under way (a call sent and not yet started is work: SupportQueue::working)
 $S::tick($pdo);
 $ok('past its 60 minutes in Diagnosing with nothing happening, the clock escalates it', $st($cl) === 'Escalated', $st($cl));
 // 7b. Jason, 2026-12-19: a time-only escalation holds while nothing moves, and lets go once the work has moved since (no task No-go)

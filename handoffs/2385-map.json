@@ -1,0 +1,431 @@
+{
+ "ticket": 2385,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-live-rederive-2385",
+ "checked_against": "degraffics/traverse-3way-sync main (Sync: 2026-12-24 20:03 UTC, #847 live)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:goLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:onLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ReleaseWatch.php:supportLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:onReleaseLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:load"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:verifyOnEntry"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyNow"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/ReleaseWatch.php:ticketsOf",
+  "app/lib/TaskCall.php:onReleaseLive",
+  "app/lib/FlowGuard.php:sweep",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:load",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:questionOpen",
+  "app/lib/SupportQueue.php:codeVerifies",
+  "app/lib/SupportQueue.php:verifyOnEntry",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportRun.php:nextVerify",
+  "app/lib/SupportRun.php:unreadTasks",
+  "app/lib/SupportRun.php:verifyWhy",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:onWork",
+  "app/lib/SupportRun.php:refusedForGood",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:afterAnswered",
+  "app/lib/SupportRun.php:lastVerify",
+  "app/lib/SupportRun.php:paused",
+  "app/lib/ControlAlarms.php:clear",
+  "app/lib/ControlAlarms.php:openOf",
+  "app/lib/SupportQueue.php:save",
+  "app/lib/SupportRun.php:lostCalls"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:onReleaseLive",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onReleaseLive",
+     "release live",
+     "Live event",
+     "support_tickets",
+     "deriveAll",
+     "nextSteps"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TaskCall.php:2550 onReleaseLive (Work tickets waiting on a release's zip; not support tickets)",
+     "app/lib/ReleaseWatch.php:214 onLive (FlowGuard::sweep, TaskCall::onReleaseLive, syncScheduler; nothing for support tickets)",
+     "app/lib/SupportQueue.php:1481 deriveAll (the clock's 5-minute catch-up)",
+     "app/lib/SupportRun.php:1131 nextSteps (the watchdog's catch-up for nextVerify and unreadTasks)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:supersededVerifyTasks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "superseded",
+     "task_withdraw",
+     "endStopTasks",
+     "codeVerifies",
+     "Read Done-when item"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:endStopTasks (a stop's task ended by its fix)",
+     "app/lib/SupportRun.php:unreadTasks (ends reader tasks no longer Unread, only for the newest call)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:rerunMachineStops",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "RUNNER_WAIT",
+     "refusedForGood",
+     "runs again"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:499 watchdog (re-runs a task whose workflow was off once it is active)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:touchesEngine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "touchesScheduler",
+     "ENGINE_FILES"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ReleaseWatch.php:touchesScheduler (the same shape for Scheduler.php)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:verifyRunning",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "verifyOpen",
+     "A verify is under way",
+     "capacity_wait"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:824 verifyOpen (private)",
+     "app/lib/SupportQueue.php:875 tick (capacity_wait skip)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:LIVE_BUDGET",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "LIMIT 500",
+     "MAX_WAITING"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1484 deriveAll (LIMIT 500)",
+     "app/lib/ReleaseWatch.php:48 MAX_WAITING"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:working",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "capacity_wait",
+     "lastActivity",
+     "LOST_CALL_MIN"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:875 tick (capacity_wait skip)",
+     "app/lib/SupportRun.php:687 LOST_CALL_MIN"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:windowPriority",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "the tier stays",
+     "Priority ",
+     "ALLOWED"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1084 apply (the clock's raise line)",
+     "app/lib/SupportQueue.php:351 save (a person's Priority A → B line)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:namesRelease",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onReleaseLive",
+     "zip_name"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TaskCall.php:2550 onReleaseLive (matches a release by its zip)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:lastLine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "MAX(id)",
+     "support_thread"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:961 verifySent (the newest line of a kind)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:ENGINE_FILES",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "touchesScheduler",
+     "PIPELINE"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ReleaseWatch.php:touchesScheduler"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:verifyOnEntryLocked",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "GET_LOCK",
+     "verifyOnEntry"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1202 verifyOnEntry"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ReleaseWatch.php:supportOnLive",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onLive",
+     "TaskCall::onReleaseLive"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ReleaseWatch.php:214 onLive"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ReleaseWatch.php:liveSync",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "askSync",
+     "probe",
+     "syncScheduler"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ReleaseWatch.php:214 onLive (its sync ask, moved unchanged)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "ticket 2's status, tasks and thread",
+   "expected": "#191, its (again) copies, #198 and #196 Withdrawn ('superseded…', each with an Undo line); #202 run again after the Live/byte check; once the Project Manager answers it, Verifying and 'Verify sent by code (call sv-2-…)'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the same thread",
+   "expected": "the same lines, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "outside_the_site": [
+  "GitHub Actions: support-live-read.yml runs Verify by code (unchanged)"
+ ],
+ "kinds": [
+  "content"
+ ]
+}
