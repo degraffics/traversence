@@ -30,11 +30,16 @@
   {
    "what": "FAQ: how a ticket in Verifying is checked now (R16)",
    "where": "app/ui/faq/180-work-queue/0060-support-verify-now.md (its question and anchor unchanged)"
+  },
+  {
+   "what": "The round's Go came before the reply (by code, or its readers): once the reply is delivered (the reply task's done event, or the clock's catch-up), the round passes by code, with no button and no second Verify; a pass that is still refused is said once for the Project Manager (ADR manager and CTO, Planning round 2)",
+   "where": "SupportQueue::verifyOnEntry, passAfterReply"
   }
  ],
  "tests": [
   "tools/support-step5-tests/no_session_verify.php",
-  "tools/support-step5-tests/next_step.php"
+  "tools/support-step5-tests/next_step.php",
+  "tools/workflow-tests/site_setup_test.py"
  ],
- "evidence": "On the live mirror (Sync 2026-12-24 16:09 UTC, 5825b27) with this release laid over it and a local MariaDB 10.11: tools/support-step5-tests/no_session_verify.php 16 checks, 0 failed (3 fail and it stops on the live code; 2 fail on the round-0 build); next_step.php 26/26; support-step3-tests gate.php 102, page.php 31, page.mjs 46 passed; every other support-step5 test fails the same count before and after (engine 1, lost_calls 3, no_dead_ends 7, r4a 1, r4b 1, r5f 4, r5f3 4, r5h 5, r5t 2, route 1: environment-only), none new; php -l clean."
+ "evidence": "On the live mirror (Sync 2026-12-24 16:09 UTC, 5825b27) with this release laid over it and a local MariaDB 10.11: tools/support-step5-tests/no_session_verify.php 20 checks, 0 failed (3 fail and it stops on the live code; its (f) cases fail on the round-1 build); next_step.php 26/26; support-step3-tests gate.php 102, page.php 31, page.mjs 46 passed; every other support-step5 test fails the same count before and after (engine 1, lost_calls 3, no_dead_ends 7, r4a 1, r4b 1, r5f 4, r5f3 4, r5h 5, r5t 2, route 1: environment-only), none new; php -l clean."
 }

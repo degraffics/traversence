@@ -19,7 +19,7 @@
                  $dt = self::stepTask($tasks, $ds['part']);
                  if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
                  elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
-@@ -1179,13 +1182,69 @@
+@@ -1179,13 +1182,99 @@
              if (!$ready) continue;
              self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
          }
@@ -46,7 +46,7 @@
 +            if (!$t || (string) $t['status'] !== 'Verifying' || !self::codeVerifies($pdo, $t) || SupportRun::verifyWhy($pdo, $t) !== '') return '';
 +            [$in] = self::entry($pdo, $t);
 +            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%')"); $q->execute([$id]);
-+            if ((int) $q->fetchColumn() > $in) return '';   // this round's Verify is already out
++            if ((int) $q->fetchColumn() > $in) return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify is already out: its Go may have come before the reply
 +            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND body LIKE 'Verify could not start (call sv-%'"); $q->execute([$id, $in]);
 +            if ((int) $q->fetchColumn() > SupportRun::RETRIES) {   // the stop rule: once more, then ONE question to the Project Manager and an alert, said once a round
 +                $qu = 'Verify by code could not start ' . (SupportRun::RETRIES + 1) . ' times this round (see the lines above): press Verify now once its cause is fixed, or change the Done-when?';
@@ -59,6 +59,36 @@
 +            }
 +            return SupportRun::verifyNow($pdo, $id, 'the system', 'the ticket is in Verifying: Verify by code reads its Done-when (#2377)', $tz);
 +        } catch (Throwable $x) { return 'Verify not sent: ' . mb_substr($x->getMessage(), 0, 200); }
++    }
++
++    /**
++     * #2377 (ADR manager, Planning round 2): this round's Verify by code came back every item Go (the Unread ones read Go by their reader) before the
++     * reply was delivered, so verify_pass was refused then. Once the reply is delivered, the round passes by code: no button, no second Verify. The
++     * code's own pass does it (SupportRun::afterRead with the round's newest done reader task), else verify_pass with the items' evidence. Returns words.
++     */
++    private static function passAfterReply(PDO $pdo, array $t, int $in, string $tz): string
++    {
++        $id = (int) $t['id'];
++        if (!self::hasDeliveredReply($pdo, $id) || SupportRun::doneWhenNewer($pdo, $t) || !($r = SupportRun::lastVerify($pdo, $id))) return '';
++        $q = $pdo->prepare('SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND body LIKE ?'); $q->execute([$id, 'Verify sent by % (call ' . $r['call'] . ')%']);
++        if ((int) $q->fetchColumn() <= $in) return '';   // the newest result is an earlier round's
++        $vs = array_column($r['items'], 'v');
++        if (in_array('No-go', $vs, true)) return '';
++        if (in_array('Unread', $vs, true)) {
++            $q = $pdo->prepare("SELECT id FROM support_tasks WHERE ticket_id = ? AND task LIKE ? AND status = 'Done' ORDER BY id DESC LIMIT 1"); $q->execute([$id, 'Read Done-when item % (Verify Unread, call ' . $r['call'] . ')%']);
++            $k = (int) $q->fetchColumn();
++            return $k > 0 ? SupportRun::afterRead($pdo, $k) : '';   // it waits for its readers, as before
++        }
++        $items = []; foreach ($r['items'] as $i) $items[] = ['item' => $i['item'], 'go' => true, 'evidence' => $i['ev']];
++        $by = 'Verify by code (call ' . $r['call'] . ')';
++        try {
++            $m = self::apply($pdo, $id, 'verify_pass', ['items' => $items, 'reason' => $by . ': every Done-when item Go, and the reply is delivered'], 'the system (' . $by . ')', $tz);
++            self::line($pdo, $id, 'action', 'the system', mb_substr($by . ': every Done-when item was Go before the reply; the reply is delivered now, so the round passes (' . $m['from'] . ' → ' . $m['to'] . ').', 0, 1000));
++            return $m['from'] . ' → ' . $m['to'];
++        } catch (RuntimeException $x) {
++            self::roundNote($pdo, $id, $in, 'pass ' . $r['call'], $by . ': every Done-when item is Go, but the round could not pass: ' . mb_substr($x->getMessage(), 0, 300) . ' Next: the Project Manager reads it.', $tz);
++            return 'not moved: ' . mb_substr($x->getMessage(), 0, 200);
++        }
 +    }
 +
 +    /** #2377: a thread line said once for this round of Verifying ($in: its entry line; $key names the wait). True when it was said now. */
