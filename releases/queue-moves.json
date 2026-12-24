@@ -1,121 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "done_when": "dispatch_ref-test passes: a task whose role has no runner is raised at once as 'No-go: no runner for <role>' with its owner (the session manager for the machinery), never left Queued; dispatch_ref-test passes: a task whose open question is already answered on the thread closes itself as Done citing the answer (negative tests: Tier V not closed, an older ruling not counted, the escalating task not counted); ticket_tz-test passes: the support ticket page shows every time in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled, at 1280 and 390 with no sideways scroll; next_step-test and task_contract-test pass on the zip",
-   "terms_why": "PM Planning Go with conditions, move 20967: R27 as written (stored zone, else the viewer's); the CTO's defined checks (move 20966)",
-   "n": 20968,
-   "at": "2026-12-24T16:23:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "decision",
-    "body": "CIO Tier 4 review (Privacy and identity), as its own agent: changes. (1) The fetch step masks a token taken from CHECK_ACCOUNTS (::add-mask::), uses curl --fail, and never prints the body or the decoded JSON; on failure it prints only the HTTP status and code. (2) support-packet.json is kept out of commits (.gitignore, or deleted in an always() step). (3) Data minimisation: readNamed refuses app/storage/ and website/uploads/. (4) GitHub's purpose in OutsideServices.php:72 adds 'support-task runs (ticket packets)'. Found: the packet carries no sent_by, sender_uid or email (SupportRun::packet); its intake sources are internal only; the token and call binding are enough; no spend (R36); the Privacy page needs no change. All four are taken into Build.",
-    "role": "CIO"
-   },
-   "n": 20969,
-   "at": "2026-12-24T16:24:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379 at 45f3d0d)",
-    "note": "The real page rendered with #2379's build: times in the zone stored with them (data-tz), else the viewer's, labelled. The task added at 13:15 UTC reads 6:15 AM MST for Jason; it read 1:15 PM. No layout, word or control changes."
-   },
-   "n": 20970,
-   "at": "2026-12-24T16:26:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "name",
-    "role": "content-editor"
-   },
-   "n": 20971,
-   "at": "2026-12-24T16:26:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "name",
-    "role": "cognitive-load"
-   },
-   "n": 20972,
-   "at": "2026-12-24T16:26:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "name",
-    "role": "release-qa-lead"
-   },
-   "n": 20973,
-   "at": "2026-12-24T16:26:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2374,
-   "record": {
-    "kind": "result",
-    "body": "Builder's results for Done-when items 2 and 3 (the PM's checks, move 20965 citing 20958); the gate verdict is the Release & QA Lead's and the PM's, not this record's. Item 2: live read run 51623654608 (read=support, as founder) of /admin/dashboard/support/19 (TRV-20261224-00001) shows the session's records by role and session ('Done (Session manager, session session_01CXLi5kzMCLnwJ34QqnHrwU)', 'Asked (Builder, ...)') with 'Links: https://github.com/degraffics/traversence/pull/2839 \u00b7 queue move 20716'. Item 3: the follow-up made with queue.py new (move 20962) is Work #2380; the live read of /admin/dashboard/support/20 shows its support ticket TRV-20261224-00002, whose thread says 'Done-when taken from Work-queue ticket #2380' at 4:19 PM, the line written for the ticket whose legacy_task_id is 2380, within one ping of the move.",
-    "role": "builder"
-   },
-   "n": 20974,
-   "at": "2026-12-24T16:26:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/mockups/2379/@45f3d0d (claude/dispatch-ref-2379)",
-    "note": "UI/UX reviewer: changes, one item (#2379, 45f3d0d; screens tz-Phoenix/Berlin at 1280 and 390, closed and open). Scope is the time texts only; every time now carries its zone label and the page doesn't scroll sideways at 390. Change: two formats on one page: the header, Details DATE/DUE and the subject line read 'Dec 24, 5:25 PM GMT+1', while the Resolution tasks and the thread read '12/24/26 2:15 PM GMT+1' (and '12/24/26 3:47 PM GMT+1' inside a line). Use one TvTime.fmt format for every time on the page (R27 'data-tv-time, TvTime.fmt()'). Flag, not a change for this build: Suggest a change to R27 (Jason, 2026-11-10). In a list read top to bottom, mixing zones misleads: the Berlin viewer's thread shows '6:20 AM MST' above '2:15 PM GMT+1' though they are five minutes apart (13:20 and 13:15 UTC). Suggested wording: 'in lists and threads, show the viewer's zone; the stored zone where it happened is on hover (Happened at: 6:20 AM MST)'; single records keep R27 as is. For its tier; this build follows R27 as written. One panel role only."
-   },
-   "n": 20975,
-   "at": "2026-12-24T16:27:07Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "name",
-    "role": "editorial-director"
-   },
-   "n": 20976,
-   "at": "2026-12-24T16:27:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "name",
-    "role": "advocate-staff-views"
-   },
-   "n": 20977,
-   "at": "2026-12-24T16:27:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280-open.png design/mockups/2379/tz-Berlin-390-open.png (branch claude/dispatch-ref-2379, round 2)",
-    "note": "Round 2, from the UI/UX review of 45f3d0d: one time form everywhere on the page (Details, Subject, tasks and thread: '12/24/26 6:15 AM MST'). ticket_tz.mjs 20/20 checks the one form."
-   },
-   "n": 20978,
-   "at": "2026-12-24T16:27:53Z"
-  },
-  {
    "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
    "id": 2379,
    "design": {
@@ -5075,7 +4960,18 @@
    },
    "n": 21405,
    "at": "2026-12-24T22:23:49Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed b8795695d4e05c876ea668c46f8aee365e33b0fd for PR #2886 support-reply-step-2393.zip (sha256 74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21406,
+   "at": "2026-12-24T22:28:13Z"
   }
  ],
- "last_n": 21405
+ "last_n": 21406
 }
