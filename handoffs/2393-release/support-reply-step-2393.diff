@@ -1,6 +1,6 @@
 diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueue.php
 --- traverse-3way-sync/sync-app/lib/SupportQueue.php	2026-12-24 20:57:17.011784655 +0000
-+++ wr/app/lib/SupportQueue.php	2026-12-24 21:34:22.587837717 +0000
++++ wr/app/lib/SupportQueue.php	2026-12-24 21:38:59.510062213 +0000
 @@ -451,6 +451,74 @@
          return (int) $st->fetchColumn() > 0;
      }
@@ -76,6 +76,15 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
      /**
       * The Related tickets panel (r3b): [group => rows] in the order Linked, Same Area, Same Category; a group with none is left out. Each row is the
       * ticket's columns plus 'why' (Linked only) and 'merged' (true for a duplicate merged into this one). Same Area and Same Category list other open
+@@ -745,7 +813,7 @@
+     {
+         if ($t['merged_into'] !== null) return 'It is merged into another ticket: reply there';
+         if ((string) $t['status'] === 'Closed') return 'It is closed: reopen it first';
+-        if ((int) ($t['sender_uid'] ?? 0) < 1) return 'This request came in as ' . $t['channel'] . ' with no account to write to: add a task to reach the person, or escalate it';
++        if ((int) ($t['sender_uid'] ?? 0) < 1) return self::contactEmail($t) !== '' ? 'This request came in as ' . $t['channel'] . ' with no account, only an address: the Reply step emails its reply there once Verify is all Go' : 'This request came in as ' . $t['channel'] . ' with no account to write to: its reply is recorded on the thread once Verify is all Go; to reach the person, add a task';   // #2393 (ADR manager, round 4)
+         return '';
+     }
+ 
 @@ -937,8 +1005,12 @@
                          $why = 'The reply email stayed ' . ($stage === 'failed' ? 'failed' : 'held') . ' after ' . $tries . ' tries' . ($detail !== '' ? ' (' . $detail . ')' : '');
                          $pdo->prepare('UPDATE support_thread SET delivery = ?, evidence = ? WHERE id = ?')->execute([mb_substr('Not delivered: ' . $why . '.', 0, 255), (string) json_encode(['retry' => 0, 'mid' => $mid, 'tries' => $tries, 'done' => 'gave_up']), (int) $l['id']]);
@@ -90,7 +99,19 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
                          $out['gave_up']++;
                      } else {
                          $next = gmdate('Y-m-d H:i:s', $ts + self::RETRY_FIRST * 60 * (2 ** $tries));
-@@ -1232,6 +1304,11 @@
+@@ -973,6 +1045,11 @@
+             self::line($pdo, $id, 'action', $who, 'Reminder due (2 days with no reply): there is no account to remind. Reach the person another way or escalate it.', '', '', '', null, '', '{"clock":"reminder"}');
+             return;
+         }
++        $q = $pdo->prepare("SELECT id FROM support_thread WHERE ticket_id = ? AND kind = 'reply' AND delivered = 0 AND evidence NOT LIKE '%\"retry\":1%' ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
++        if ($bad = (int) $q->fetchColumn()) {   // #2393 (ADR manager, Planning round 4): an address a reply failed to is never written to again by code
++            self::line($pdo, $id, 'action', $who, 'Reminder not sent (2 days with no reply): the reply of line #' . $bad . ' was not delivered, and code never writes to that address again. Reach the person another way, or the ticket closes at 7 days.', '', '', '', null, '', '{"clock":"reminder"}');
++            return;
++        }
+         $title = 'A reminder about your request: ' . mb_strimwidth((string) $t['subject'], 0, 120, '…');
+         $body = 'We are waiting for your reply on your request "' . mb_strimwidth((string) $t['subject'], 0, 120, '…') . '" (' . $t['ticket_no'] . '). Without a reply in 5 more days we will close it; you can write to support@traversence.com to reopen it.';
+         try { $route = $send ? $send($pdo, $t, $title, $body, 'support:' . $t['ticket_no'] . ':reminder') : self::sendReal($pdo, $t, $title, $body, 'support:' . $t['ticket_no'] . ':reminder'); }
+@@ -1232,6 +1309,11 @@
              $asked = (int) $q->fetchColumn();
              if ($asked > 0 && $sentAt > $asked) { self::roundAlarm($pdo, $t, ''); self::endStopTasks($pdo, $id); }   // a Verify started after the stop's question: its alarm clears and its task is done
              if (SupportRun::verifyWhy($pdo, $t) !== '') return '';   // one under way: its results come to the thread
@@ -102,7 +123,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
              if ($out) {
                  $lost = self::lostCall($pdo, $id, $in);   // CTO, Build round 1: a call whose workflow died before any result (past SupportRun::VERIFY_WAIT_MIN)
                  if ($lost === '') return self::passAfterReply($pdo, $t, $in, $tz);   // this round's Verify came back: its Go may have come before the reply
-@@ -1268,29 +1345,28 @@
+@@ -1268,29 +1350,28 @@
      private static function passAfterReply(PDO $pdo, array $t, int $in, string $tz): string
      {
          $id = (int) $t['id'];
@@ -148,7 +169,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
              return 'not moved: ' . mb_substr($x->getMessage(), 0, 200);
          }
      }
-@@ -1556,6 +1632,7 @@
+@@ -1556,6 +1637,7 @@
              if ((string) $k['action'] !== $action || in_array((string) $k['status'], ['Done', 'Withdrawn'], true)) continue;
              try { self::taskDone($pdo, (int) $k['id'], $evidence, $who, $tz, $id); $n++; } catch (Throwable $x) { self::stopped($pdo, 'A ' . $action . ' task on ticket #' . $id . ' could not be finished: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager reads the ticket\'s thread and finishes the task from its row'); }
          }
@@ -158,7 +179,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
      }
 diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.php
 --- traverse-3way-sync/sync-app/lib/SupportRun.php	2026-12-24 20:57:17.015784655 +0000
-+++ wr/app/lib/SupportRun.php	2026-12-24 21:34:22.591048243 +0000
++++ wr/app/lib/SupportRun.php	2026-12-24 21:38:36.549252917 +0000
 @@ -121,13 +121,15 @@
              require_once __DIR__ . '/TeamRunner.php';
              $action = (string) $t['action'];
@@ -323,7 +344,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +    public static $emailSender = null;
 +
 +    /** The next step a Reply that can't be delivered names (0184 §5's note: no dead end). */
-+    public const REPLY_NEXT = 'the Project Manager reaches them another way; if none, Verify fail to Resolving and Pending · Requester reply, whose 7-day close (0184 §2) notes the reply could not be delivered';
++    public const REPLY_NEXT = 'the Project Manager reaches them another way; if none, Verify fail to Resolving and Pending · Requester reply, closed at 7 days (0184 §2; the thread already says the reply was not delivered)';
 +
 +    /**
 +     * The Verify result's or the clock's draft (draftReply with $auto): a failure is the Reply task's stop rule, at once and once (CTO, Planning
@@ -417,11 +438,11 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
          return $moved;
      }
 --- traverse-3way-sync/sync-app/ui/faq/180-work-queue/0060-support-verify-now.md	2026-12-24 20:57:17.035860556 +0000
-+++ wr/app/ui/faq/180-work-queue/0060-support-verify-now.md	2026-12-24 21:34:54.612762899 +0000
++++ wr/app/ui/faq/180-work-queue/0060-support-verify-now.md	2026-12-24 21:38:36.549876267 +0000
 @@ -1,2 +1,2 @@
  ### How is a support ticket verified, and what does Verify now do?
 -If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. Each time a ticket with a Done-when reaches Verifying, this check runs by itself at once, and its result moves the ticket on; no one is given a separate verify task (the reply to the requester is still its own task). If every item is Go before that reply is delivered, the ticket moves on by itself once the reply is delivered. If the check's workflow is switched off, the check waits until it is back on, and the thread says so. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm, which clears once a check starts again. A ticket without a Done-when is still verified by a person. A verify task that stopped on a ticket whose Done-when this check reads is withdrawn by itself, because the check does that work now, with the reason and an Undo on the thread. The same check also runs by itself when a release linked to the ticket goes live (and when a release changes the support queue itself, every open ticket not waiting on someone has its next step worked out again at once, so one in Verifying is checked again), and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.
-+If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. Each time a ticket with a Done-when reaches Verifying, this check runs by itself at once, and its result moves the ticket on; no one is given a separate verify task. Once every item is Go, the site writes the reply to the requester itself: it says the request is done and how many checks passed, and goes to their Pulse and email. A ticket with nobody to write to (no requester account and no contact email, such as one the site raised) has that reply recorded on its thread instead, saying so. A ticket with a contact email but no account gets the reply by email; it is never only recorded. The check's Go and the reply then move the ticket to Resolved together. If the email is held (quiet hours), the ticket moves on once it is delivered: the site tries a held email again on a growing wait. If it bounces or its tries give up, the ticket is escalated (or the Project Manager asked one question) and that address is never sent to again: the team reaches them another way, or, if there is none, the ticket goes back to Resolving and is closed after 7 days with a note that the reply could not be delivered. A ticket that comes back to Verifying with the same Done-when and nothing reworked or gone live on the site since, within 24 hours of that check, is not checked again: its earlier Go stands, and only the reply is left. If the check's workflow is switched off, the check waits until it is back on, and the thread says so. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm, which clears once a check starts again. A ticket without a Done-when is still verified by a person. A verify task that stopped on a ticket whose Done-when this check reads is withdrawn by itself, because the check does that work now, with the reason and an Undo on the thread. The same check also runs by itself when a release linked to the ticket goes live (and when a release changes the support queue itself, every open ticket not waiting on someone has its next step worked out again at once, so one in Verifying is checked again), and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.
++If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. Each time a ticket with a Done-when reaches Verifying, this check runs by itself at once, and its result moves the ticket on; no one is given a separate verify task. Once every item is Go, the site writes the reply to the requester itself: it says the request is done and how many checks passed, and goes to their Pulse and email. A ticket with nobody to write to (no requester account and no contact email, such as one the site raised) has that reply recorded on its thread instead, saying so. A ticket with a contact email but no account gets the reply by email; it is never only recorded. The check's Go and the reply then move the ticket to Resolved together. If the email is held (quiet hours), the ticket moves on once it is delivered: the site tries a held email again on a growing wait. If it bounces or its tries give up, the ticket is escalated (or the Project Manager asked one question) and that address is never sent to again: the team reaches them another way, or, if there is none, the ticket goes back to Resolving to wait on the requester and is closed after 7 days, its thread already saying the reply was not delivered. No reminder is sent to an address that failed. A ticket that comes back to Verifying with the same Done-when and nothing reworked or gone live on the site since, within 24 hours of that check, is not checked again: its earlier Go stands, and only the reply is left. If the check's workflow is switched off, the check waits until it is back on, and the thread says so. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm, which clears once a check starts again. A ticket without a Done-when is still verified by a person. A verify task that stopped on a ticket whose Done-when this check reads is withdrawn by itself, because the check does that work now, with the reason and an Undo on the thread. The same check also runs by itself when a release linked to the ticket goes live (and when a release changes the support queue itself, every open ticket not waiting on someone has its next step worked out again at once, so one in Verifying is checked again), and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.
 --- traverse-3way-sync/sync-app/data/support-queue-playbooks.json	2026-12-24 20:57:16.943784653 +0000
 +++ wr/app/data/support-queue-playbooks.json	2026-12-24 21:24:47.050741423 +0000
 @@ -941,7 +941,7 @@
