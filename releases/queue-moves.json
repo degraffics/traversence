@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "system \u00b7 failed runs (#2061)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "Workflow run failed (#2061 r2e): Queue ping run 50394385881 (attempt 1) ended failure: \"Queue: Session (session_01CXLi5iRtWcnwyUVJ9brSka) record 2263\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/50394385881",
-    "role": "system \u00b7 failed runs"
-   },
-   "n": 20580,
-   "at": "2026-12-18T21:44:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2263,
    "record": {
@@ -4641,7 +4630,18 @@
    },
    "n": 20979,
    "at": "2026-12-24T16:28:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Planning ADR check of plan-2380 (points 1-5): 1 already set (handoffs/senior-ceo-2026-12-23.md, Jason's orders: queue to zero before old work comes over; GaugeTasks.php:1627 links an old ticket on a duplicate hit today) - Go. 2 conflict as first written (0184 notes of 2026-12-23: no dead ends, one runner per task by TeamRunner::route; SupportQueue::addTask:395 r5f) - Tier IV decides; fix: name the Work ticket as the task's runner via TeamRunner::route, Queued 'waiting for Work #N', sweep and watchdog skip it while the Work ticket is open. 3 already set (0184 \u00a75 FAILURE-IS-A-TICKET) - Go. 4 tier 5 already set (0184 \u00a71-\u00a72, R20); priority 1 reworded to 'Critical on evidence (0183 \u00a71), settled by the PM', the System rows keep 5 and 1. 5 open, a correctness fix, nothing conflicts - Go. Overall No-go until 2 and 4 are revised; the builder has revised both in the plan (2: routed to the Work ticket's run, no dead end; 4: reworded).",
+    "role": "ADR manager"
+   },
+   "n": 20980,
+   "at": "2026-12-24T16:28:16Z"
   }
  ],
- "last_n": 20979
+ "last_n": 20980
 }
