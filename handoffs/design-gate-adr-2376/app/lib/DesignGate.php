@@ -64,10 +64,22 @@ final class DesignGate
         'advocate-new-member' => ['New member advocate', 'the page as a new member sees it'],
         'advocate-business-owner' => ['Business owner advocate', 'the page as a business owner sees it'],
         'advocate-staff-views' => ['Staff Views advocate (A12)', 'the admin page as staff see it'],
-        'adr-manager' => ['ADR manager', 'for each behaviour the mockup shows, the decision that sets it; one no decision sets is "Suggest a change to <decision>" (R3, R3a)'],
+        'adr-manager' => ['ADR manager', 'for each behaviour the mockup shows, what sets it, one per line in the review\'s note: "<behaviour>: <source>" (a decision 0154 §6, a rule R23, faq.md#…, the Terms or Privacy page, OutsideServices.php, a ruling "move 20811"), or "<behaviour>: Suggest a change to <decision>: …" for one nothing sets, which makes the review "changes" (R3, R3a, R20)'],
         'project-manager' => ['Project Manager (8)', 'approves once every specialist has passed'],
     ];
     public const ADR = 'adr-manager';
+    /** #2376: mockups recorded before this release keep counting once the ticket's ADR check lands (no work is lost; the ADR manager
+     * reviews them); one recorded after it and before the check doesn't (record() refuses it; only a row written past the class). */
+    public static string $since = '2026-12-24 16:30:00';
+    private static array $adrMemo = [];
+    /** A behaviour the mockup draws against what is set ("Two wallets: breaks 0166 §6a"): the review asks for changes. */
+    public const BREAKS = '/\b(?:breaks|contradicts|conflicts with|goes against|against)\b/i';
+    private static array $autoRan = [];
+    /** The site runs its own ADR check on a page ticket that has none (autoCheck); a test turns it off to read the hold itself. */
+    public static bool $autoCheck = true;
+    /** What R20 counts as already set: a decision (0154), a CLAUDE.md rule (R23), an FAQ answer (faq.md#…), the Terms or Privacy
+     * page, the outside-services registry (OutsideServices.php) or a queue ruling ("move 20811"). */
+    public const SET_BY = '/\b(?:0\d{3}|R\d{1,2}[a-z]?)\b|\bfaq(?:\.md|\.php)?#[\w-]+|\b(?:terms|privacy)(?:\.php| page)\b|\bOutsideServices(?:\.php)?\b|\bmove\s+\d{3,6}\b/i';
     /** What the gate names until Planning's ADR check is on the ticket (#2376). */
     public const ADR_CHECK = 'the ADR manager\'s check (Planning)';
     public const DESIGNER = 'ux-prototyper';
@@ -152,7 +164,7 @@ final class DesignGate
         $named = self::proposed($r);
         foreach ($recs as $x) {
             // #2376: a mockup made before Planning's ADR check doesn't count (nor the reviews of it): it was drawn without the decisions
-            if ($x['kind'] === 'mockup' && ($adr['at'] === null || (string) $x['at'] < (string) $adr['at'])) { $out['early'] = $x; $out['mockup'] = null; $out['reviews'] = []; $out['approved'] = null; continue; }
+            if ($x['kind'] === 'mockup' && (string) $x['at'] >= self::$since && ($adr['at'] === null || (string) $x['at'] < (string) $adr['at'])) { $out['early'] = $x; $out['mockup'] = null; $out['reviews'] = []; $out['approved'] = null; continue; }
             if ($x['kind'] === 'name' && isset(self::ROLES[$x['role']]) && $x['role'] !== self::PM && $x['role'] !== self::DESIGNER) $named[$x['role']] = 'named by the Project Manager' . (trim((string) $x['note']) !== '' ? ': ' . $x['note'] : '');
             if ($x['kind'] === 'unname') unset($named[$x['role']]);
             if ($x['kind'] === 'mockup') { $out['mockup'] = $x; $out['reviews'] = []; $out['approved'] = null; }   // a new mockup asks every specialist again
@@ -168,13 +180,13 @@ final class DesignGate
             foreach ($named as $slug => $why) {
                 $v = $out['reviews'][$slug] ?? null;
                 if (!$v) $m[] = 'a design review from the ' . self::ROLES[$slug][0];
-                elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $m[] = 'a ruling by its tier on the ADR manager\'s "Suggest a change", then a new mockup: ' . mb_strimwidth(trim((string) $v['note']), 0, 160, '…');
+                elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for (each "Suggest a change" ruled by its tier first, R20): ' . mb_strimwidth(trim((string) $v['note']), 0, 160, '…');
                 elseif ($v['verdict'] !== 'pass') $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for: ' . mb_strimwidth(trim((string) $v['note']), 0, 120, '…');
             }
         }
         // the approval counts only after the mockup and every review it follows
         $last = 0; foreach (array_merge([$out['mockup']], array_values($out['reviews'])) as $x) if ($x) $last = max($last, (int) $x['id']);
-        if ($out['approved'] && (int) $out['approved']['id'] < $last) $out['approved'] = null;
+        if ($out['approved'] && ((int) $out['approved']['id'] < $last || !$out['mockup'])) $out['approved'] = null;
         if (!$out['approved']) $m[] = 'design approval from the ' . self::ROLES[self::PM][0];
         $out['missing'] = $m;
         return $out;
@@ -199,7 +211,9 @@ final class DesignGate
         $out = [];
         foreach ($s['named'] as $slug => $why) { $v = $s['reviews'][$slug] ?? null;
             if (!$v) $out[] = $one($slug, 'Review the mockup (' . $s['mockup']['ref'] . ') for ' . self::ROLES[$slug][1] . '; record it: queue.py design ' . (int) $r['id'] . ' review --role ' . $slug . ' --verdict pass|changes');
-            elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) $out[] = $one(self::PM, 'The ADR manager found behaviours no decision sets: put each "Suggest a change to <decision>" to its tier (R20); the designer redraws to the ruling: ' . (string) $v['note']);
+            elseif ($v['verdict'] !== 'pass' && $slug === self::ADR) {
+                if (preg_match('/\bsuggest a change to\b/i', (string) $v['note'])) $out[] = $one(self::PM, 'The ADR manager found behaviours no decision sets: put each "Suggest a change to <decision>" to its tier (R20) and record the ruling (queue.py record ' . (int) $r['id'] . ' decision --note "Ruling on the Suggest a change to <decision>: …"); the designer redraws to it: ' . (string) $v['note']);
+                $out[] = $one(self::DESIGNER, 'A new mockup with the ADR manager\'s changes (to the ruling, where a "Suggest a change" was put to its tier; ask on the ticket if none is recorded yet): ' . (string) $v['note'] . '; record it: queue.py design ' . (int) $r['id'] . ' mockup --link "…-1280.png …-390.png"'); }
             elseif ($v['verdict'] !== 'pass') $out[] = $one(self::DESIGNER, 'A new mockup with the ' . self::ROLES[$slug][0] . '\'s changes: ' . (string) $v['note']); }
         if (!$out) $out[] = $one(self::PM, 'Every specialist passed: approve it (queue.py design ' . (int) $r['id'] . ' approve)');
         return array_values(array_unique($out, SORT_REGULAR));
@@ -218,6 +232,7 @@ final class DesignGate
      */
     public static function askOnce(PDO $pdo, array $r): void
     {
+        self::autoCheck($pdo, $r);
         $due = self::due($pdo, $r); if (!$due) return;
         $sig = substr(sha1(json_encode(array_column($due, 'role')) . '|' . (string) (self::state($pdo, $r)['mockup']['id'] ?? 0)), 0, 16);
         $last = ''; foreach (self::records($pdo, (int) $r['id']) as $x) if ($x['kind'] === 'asked') $last = (string) $x['ref'];
@@ -255,6 +270,7 @@ final class DesignGate
             if (in_array($kind, ['name', 'unname'], true)) { if (!isset(self::ROLES[$role]) || in_array($role, [self::PM, self::DESIGNER], true)) throw new RuntimeException('Name a specialist by its role: ' . implode(', ', array_diff(array_keys(self::ROLES), [self::PM, self::DESIGNER])) . '.'); }
             else $role = self::PM;
             if (in_array($kind, ['unname', 'notpage'], true) && $note === '') throw new RuntimeException('Say why: it\'s kept in its History.');
+            if ($kind === 'unname' && $role === self::ADR) throw new RuntimeException('The ADR manager reviews every page change (#2376, R3): it can\'t be taken off. A ticket that changes no page is "notpage".');
             if ($kind === 'approve') { $s = self::state($pdo, $r); $open = array_filter($s['missing'], fn ($x) => !str_starts_with($x, 'design approval'));
                 if (!$s['page']) throw new RuntimeException('It changes no page: there\'s no design to approve.');
                 if ($open) throw new RuntimeException('Not yet: it still needs ' . implode(', ', $open) . '.'); }
@@ -364,32 +380,68 @@ final class DesignGate
      */
     public static function adrCheck(PDO $pdo, int $id): array
     {
-        $out = ['done' => false, 'at' => null, 'waiting' => ''];
+        if (isset(self::$adrMemo[$id])) return self::$adrMemo[$id];
+        $out = ['done' => false, 'at' => null, 'waiting' => '', 'any' => false];
         try {
-            $st = $pdo->prepare("SELECT kind, at, answered_at, session, role, body FROM control_ticket_sessions WHERE task_id = ? AND kind IN ('decision', 'answer', 'result', 'question') ORDER BY id");
+            $st = $pdo->prepare("SELECT id, kind, at, answered_at, session, role, body FROM control_ticket_sessions WHERE task_id = ? AND kind IN ('decision', 'answer', 'result', 'question') ORDER BY id");
             $st->execute([$id]); $rows = $st->fetchAll(PDO::FETCH_ASSOC);
         } catch (Throwable $x) { return $out; }
-        $at = null;
+        $at = null; $open = null;   // the oldest ADR question no ADR record has answered since (any 'answer' marks every question answered, so answered_at isn't read)
         foreach ($rows as $x) {
             $sys = (string) $x['session'] === 'system · ADR check';
             if (!$sys && !preg_match('/^\s*adr[- ]manager\b/i', (string) $x['role'] !== '' ? (string) $x['role'] : (string) $x['session'])) continue;   // the role column is the writer's own: a session's role is in its name ("ADR manager (session_…)")
-            if ($x['kind'] === 'question') {
-                if ($x['answered_at'] === null) $out['waiting'] = trim((string) $x['body']) ?: 'open';
-                elseif ($sys) $at = $at === null ? (string) $x['answered_at'] : min($at, (string) $x['answered_at']);   // the site's question, answered: the check is complete
-                continue;
-            }
+            $out['any'] = true;
+            if ($x['kind'] === 'question') { if ($open === null) $open = $x; continue; }
             // the site's check that hands it to the ADR manager ("for the ADR manager: …", AdrCheck::record) isn't a check yet
             if ($sys && preg_match('/:\s*for the ADR manager:/i', (string) $x['body'])) continue;
-            $at = $at === null ? (string) $x['at'] : min($at, (string) $x['at']);
+            if ($at === null) $at = (string) $x['at'];
+            $open = null;   // an ADR record after the question answers it
         }
-        return ['done' => $at !== null && $out['waiting'] === '', 'at' => $at, 'waiting' => $out['waiting']];
+        if ($open) $out['waiting'] = trim((string) $open['body']) ?: 'open';
+        $out['at'] = $at; $out['done'] = $at !== null && $out['waiting'] === '';
+        return self::$adrMemo[$id] = $out;
+    }
+
+    /** Forget what was read for ticket $id (QueueDispatch::record calls it on every record: the next read is fresh). */
+    public static function forget(int $id): void
+    {
+        unset(self::$memo[$id], self::$adrMemo[$id]);
+    }
+
+    /**
+     * #2376 (R0: the platform's code does the routine check): a page-changing ticket at Planning with no ADR record at all gets the
+     * site's own ADR check now (AdrCheck::run, the code index first, its AI only within its cap; Tier 4–5 goes to the ADR manager),
+     * recorded on it (AdrCheck::record): "already set" or "open" completes it, an "ask" hands it to the ADR manager. Once per request.
+     */
+    public static function autoCheck(PDO $pdo, array $r): void
+    {
+        $id = (int) ($r['id'] ?? 0);
+        if (!self::$autoCheck || !$id || isset(self::$autoRan[$id]) || (string) ($r['ticket'] ?? 'work') !== 'work' || (string) ($r['stage'] ?? '') !== 'planning') return;
+        self::$autoRan[$id] = true;
+        if (self::adrCheck($pdo, $id)['any'] || !self::changesPage($r, self::records($pdo, $id)) || !is_file(__DIR__ . '/AdrCheck.php')) return;
+        try {
+            require_once __DIR__ . '/AdrCheck.php';
+            $c = AdrCheck::run($pdo, ['what' => (string) ($r['what'] ?? ''), 'why' => (string) ($r['why'] ?? ''), 'id' => $id], self::words($r), [], (int) ($r['tier'] ?? 0), '', []);
+            AdrCheck::record($pdo, $id, $c); self::forget($id);
+        } catch (Throwable $x) { error_log('design gate adr check #' . $id . ': ' . $x->getMessage());
+            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'design-adr-check-' . $id, 'what' => 'The site\'s ADR check could not run on ticket #' . $id, 'component' => 'config/control', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the ADR manager records the check on the ticket (queue.py record ' . $id . ' decision --role "ADR manager" --note "ADR check: already set: <source>" or "open: <what>"); the IT manager looks at AdrCheck::run.'], $pdo); } catch (Throwable $y) {} }
+    }
+
+    /** #2376 (R38): a ticket record just landed (QueueDispatch::record); once it completes Planning's ADR check, the next role is asked now. */
+    public static function onAdr(PDO $pdo, int $id): void
+    {
+        self::forget($id);
+        if (!self::adrCheck($pdo, $id)['done']) return;
+        require_once __DIR__ . '/GaugeTasks.php'; $r = GaugeTasks::task($pdo, $id);
+        if ($r && ($r['cleared_at'] ?? null) === null && ($r['undone_at'] ?? null) === null) self::askOnce($pdo, $r);
     }
 
     /**
      * #2376: the ADR manager's review, pure: [verdict, why it's refused or '']. Its note names each behaviour the mockup shows and
-     * the decision that sets it, one per line or "; " ("Cart grouped by account: 0154 §6"; a CLAUDE.md rule, R23, counts), or
-     * "Suggest a change to <decision>: …" for one no decision sets. Any such suggestion makes the review "changes"; a "changes"
-     * with every behaviour set is refused (that's a pass), as is a behaviour that names neither.
+     * what sets it, one per line or "; " ("Cart grouped by account: 0154 §6"; R20's sources count: a rule R23, faq.md#…, the Terms or
+     * Privacy page, OutsideServices.php, a queue ruling "move 20811"), or
+     * "Suggest a change to <decision>: …" for one no decision sets, or "breaks <decision>" for one drawn against it. Either makes
+     * the review "changes"; a "changes" with every behaviour set is refused (that's a pass), as is a behaviour that names neither.
      */
     public static function adrReview(string $verdict, string $note): array
     {
@@ -399,13 +451,14 @@ final class DesignGate
         if (!$parts) return [$verdict, 'The ADR manager names each behaviour the mockup shows and the decision that sets it ("<behaviour>: 0154 §6"), or "Suggest a change to <decision>: …" for one no decision sets (R3).'];
         $unset = [];
         foreach ($parts as $p) {
-            $sugg = (bool) preg_match('/\bsuggest a change to\b/i', $p); $cites = (bool) preg_match('/\b(?:0\d{3}|R\d{1,2}[a-z]?)\b/', $p);
+            $sugg = (bool) preg_match('/\bsuggest a change to\b/i', $p); $cites = (bool) preg_match(self::SET_BY, $p);
             if ($sugg && !preg_match('/\bsuggest a change to\s+(?:decisions\/|ADR\s*)?(?:0\d{3}|R\d{1,2}[a-z]?)\b/i', $p)) return [$verdict, 'Name the decision to change: "Suggest a change to <decision>: …" (e.g. "Suggest a change to 0154: …"): "' . mb_strimwidth($p, 0, 120, '…') . '".'];
             if ($sugg) $unset[] = $p;
-            elseif (!$cites) return [$verdict, 'Each behaviour names the decision that sets it ("<behaviour>: 0154 §6") or "Suggest a change to <decision>: …" (R3): "' . mb_strimwidth($p, 0, 120, '…') . '" names neither.'];
+            elseif ($cites && preg_match(self::BREAKS, $p)) $unset[] = $p;   // drawn against what a decision sets: the designer redraws to it
+            elseif (!$cites) return [$verdict, 'Each behaviour names what sets it ("<behaviour>: 0154 §6", a rule R23, faq.md#…, the Terms or Privacy page, OutsideServices.php or a queue ruling "move 20811") or "Suggest a change to <decision>: …" (R3): "' . mb_strimwidth($p, 0, 120, '…') . '" names neither.'];
         }
         if ($unset) return ['changes', ''];
-        if ($verdict === 'changes') return [$verdict, 'Every behaviour names the decision that sets it: that is a pass. A behaviour no decision sets is "Suggest a change to <decision>: …".'];
+        if ($verdict === 'changes') return [$verdict, 'Every behaviour names the decision that sets it: that is a pass. A behaviour no decision sets is "Suggest a change to <decision>: …"; one drawn against a decision is "<behaviour>: breaks <decision>".'];
         return ['pass', ''];
     }
 

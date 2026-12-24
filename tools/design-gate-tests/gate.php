@@ -60,7 +60,7 @@ $d = QueueDispatch::dispatch($pdo, $p, 'Jason'); $T = GaugeTasks::task($pdo, $p)
 $asked = fn ($id) => (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = $id AND kind = 'asked'")->fetchColumn();
 $lastAsk = fn ($id) => (string) $pdo->query("SELECT note FROM control_design_reviews WHERE task_id = $id AND kind = 'asked' ORDER BY id DESC LIMIT 1")->fetchColumn();
 $n0 = $asked($p);   // #2376: the ADR manager may have been asked before its check landed; then the designer, once
-$t('R38: held for design, its roles are asked at once, once', $n0 >= 1 && str_contains($lastAsk($p), 'UI/UX designer') && (GaugeTasks::gate($pdo, GaugeTasks::task($pdo, $p)) || true) && $asked($p) === $n0);
+$t('R38: held for design, its roles are asked at once, once', $n0 >= 1 && str_contains($lastAsk($p), 'UI/UX designer') && (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = $p AND kind = 'asked' AND note LIKE '%UI/UX designer%'")->fetchColumn() === 1 && (GaugeTasks::gate($pdo, GaugeTasks::task($pdo, $p)) || true) && $asked($p) === $n0);
 $t('R38: the designer is asked first', array_column(DesignGate::due($pdo, GaugeTasks::task($pdo, $p)), 'role') === ['ux-prototyper']);
 $t('a page change: held at Planning, the hold names the mockup first', $d['state'] === 'held' && $T['stage'] === 'planning' && str_contains($T['hold'], 'a mockup at 1280 and 390 from the UI/UX designer (27)'));
 $t('… and the PM\'s approval', str_contains($T['hold'], 'design approval from the Project Manager (8)'));
@@ -136,7 +136,8 @@ $x = $mk('A new map card on the home page', 'more to see', 'the card shows at 39
 $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'building' WHERE id = ?")->execute([$x]);
 $t('a ticket already past Planning: no design hold', DesignGate::missing($pdo, GaugeTasks::task($pdo, $x)) === []);
 
-// 7. #2376: Planning's ADR check before Design; the ADR manager in the review
+// 7. #2376: Planning's ADR check before Design; the ADR manager in the review (the site's own check is off here, to read the hold; on in 8)
+DesignGate::$autoCheck = false; DesignGate::$since = gmdate('Y-m-d H:i:s', time() - 7200);
 $q = $mk('The cart groups items by who pays', 'one account per checkout', 'On /cart.php a member sees one wallet at 1280 and 390', false);
 $T = GaugeTasks::task($pdo, $q); $miss = DesignGate::missing($pdo, $T);
 $t('no ADR check on the ticket: missing() names "the ADR manager\'s check (Planning)" first', ($miss[0] ?? '') === "the ADR manager's check (Planning)", implode(' | ', $miss));
@@ -158,7 +159,8 @@ $T = GaugeTasks::task($pdo, $q);
 $t('answered: the check is recorded, the gate no longer names it', DesignGate::adrCheck($pdo, $q)['done'] && !in_array("the ADR manager's check (Planning)", DesignGate::missing($pdo, $T), true));
 $t('… the designer is asked next', array_column(DesignGate::due($pdo, $T), 'role') === ['ux-prototyper']);
 $t('a session\'s own ADR record (role ADR manager) counts as the check', (function () use ($mk, $pdo) { $z = $mk('The help page lists the hours', 'asked', 'On /help.php the hours show', false);
-    QueueDispatch::record($pdo, $z, 'ADR manager (session_adr2)', 'decision', 'ADR check: already set: 0058 §20, decisions/0058.md.'); return DesignGate::adrCheck($pdo, $z)['done']; })());
+    QueueDispatch::record($pdo, $z, 'ADR manager (session_adr2)', 'decision', 'ADR check: already set: 0058 §20, decisions/0058.md.'); $GLOBALS['z2376'] = $z; return DesignGate::adrCheck($pdo, $z)['done']; })());
+$t('R38: that decision asks the designer at once (QueueDispatch::record, no report pass)', str_contains($lastAsk($GLOBALS['z2376']), 'UI/UX designer'), $lastAsk($GLOBALS['z2376']));
 $t('… another role\'s decision record doesn\'t', (function () use ($mk, $pdo) { $z = $mk('The help page lists the days', 'asked', 'On /help.php the days show', false);
     QueueDispatch::record($pdo, $z, 'Builder (session_b)', 'decision', 'Tier II: built as asked.'); return !DesignGate::adrCheck($pdo, $z)['done']; })());
 DesignGate::record($pdo, $q, 'mockup', '', 'Designer (s-d)', '', 'one wallet', 'design/cart-1280.png design/cart-390.png');
@@ -176,19 +178,54 @@ $t('… "Suggest a change to" names its decision', str_contains($e, 'Name the de
 $msg = DesignGate::record($pdo, $q, 'review', 'adr-manager', 'ADR (s-a)', 'pass', "One card per order: 0154 note 2026-12-24\nPaying for a business from your own wallet: Suggest a change to 0166 §6a: a member's wallet pays a business's items");
 $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $q));
 $t('a behaviour no decision sets makes the review "changes", even sent as a pass', ($s['reviews']['adr-manager']['verdict'] ?? '') === 'changes' && str_contains($msg, 'changes asked'), $msg);
-$t('… the gate holds it for a ruling by its tier, with the suggestion', (bool) array_filter($s['missing'], fn ($x) => str_contains($x, 'a ruling by its tier') && str_contains($x, 'Suggest a change to 0166')));
-$t('… the Project Manager is asked to route it (R20), not the designer to redraw at once', in_array('project-manager', array_column(DesignGate::due($pdo, GaugeTasks::task($pdo, $q)), 'role'), true));
+$t('… the gate holds it for a new mockup once its tier rules, with the suggestion', (bool) array_filter($s['missing'], fn ($x) => str_contains($x, 'ruled by its tier first') && str_contains($x, 'Suggest a change to 0166')));
+$dq = DesignGate::due($pdo, GaugeTasks::task($pdo, $q));
+$t('… the Project Manager is asked to route it (R20) and record the ruling, with the command', (bool) array_filter($dq, fn ($x) => $x['role'] === 'project-manager' && str_contains($x['ask'], 'queue.py record ' . $q . ' decision')));
+$t('… the designer is asked to redraw to the ruling, with the command (a way forward, R26)', (bool) array_filter($dq, fn ($x) => $x['role'] === 'ux-prototyper' && str_contains($x['ask'], 'queue.py design ' . $q . ' mockup')));
+$t('… TaskCall reads it as the designer\'s mockup call', !is_file("$S/app/lib/TaskCall.php") || (function () use ($pdo, $q, $S) { require_once "$S/app/lib/TaskCall.php"; return TaskCall::gateKindOf(DesignGate::missing($pdo, GaugeTasks::task($pdo, $q)), []) === 'mockup'; })());
+QueueDispatch::record($pdo, $q, 'Project Manager (session_pm)', 'decision', 'Ruling on the Suggest a change to 0166 §6a: one account per checkout (move 20811); a member\'s wallet never pays a business\'s items.');
+DesignGate::record($pdo, $q, 'mockup', '', 'Designer (s-d)', '', 'r2 to the ruling', 'design/cart-r2-1280.png design/cart-r2-390.png');
+DesignGate::record($pdo, $q, 'review', 'adr-manager', 'ADR (s-a)', 'pass', "One card per order: 0154 note 2026-12-24\nOne account per checkout: move 20811");
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $q));
+$t('recovery: the redraw to the ruling and the ADR manager\'s pass clear its line', ($s['reviews']['adr-manager']['verdict'] ?? '') === 'pass' && !array_filter($s['missing'], fn ($x) => str_contains($x, 'ADR manager')));
+$e = $throws(fn () => DesignGate::record($pdo, $q, 'review', 'adr-manager', 'ADR (s-a)', 'pass', "Two wallets in one checkout: breaks 0166 §6a\nSticky bar: 0058 §11"));
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $q));
+$t('a behaviour drawn against a decision ("breaks 0166 §6a") is a "changes" for the designer', $e === '' && ($s['reviews']['adr-manager']['verdict'] ?? '') === 'changes' && !array_filter(DesignGate::due($pdo, GaugeTasks::task($pdo, $q)), fn ($x) => $x['role'] === 'project-manager'), $e);
+$t('the ADR manager can\'t be taken off a page change', str_contains($throws(fn () => DesignGate::record($pdo, $q, 'unname', 'adr-manager', 'PM', '', 'not needed')), 'can\'t be taken off'));
 $t('pure: adrReview reads "; " lists and rules (R23)', DesignGate::adrReview('pass', 'Delete with Undo: R23; Sticky bar at 390: 0058 §11') === ['pass', '']);
+$t('pure: R20\'s other sources count as set (faq.md#…, the Terms page, OutsideServices.php, a queue ruling)', DesignGate::adrReview('pass', "Help link: faq.md#go-codes\nAge line: the Terms page\nMap tiles: OutsideServices.php\nOne card per order: move 20811") === ['pass', '']);
+$t('an ADR question isn\'t answered by another role\'s answer (any answer marks every question answered)', (function () use ($mk, $pdo) { $z = $mk('The help page lists the weeks', 'asked', 'On /help.php the weeks show', false);
+    QueueDispatch::record($pdo, $z, 'system · ADR check', 'decision', 'ADR check (the site\'s code index): for the ADR manager: Tier 4.', 'ADR manager');
+    QueueDispatch::record($pdo, $z, 'system · ADR check', 'question', 'For the ADR manager: Tier 4.', 'ADR manager');
+    QueueDispatch::record($pdo, $z, 'Builder (session_b)', 'answer', 'the help request is settled');
+    return DesignGate::adrCheck($pdo, $z)['waiting'] !== '' && !DesignGate::adrCheck($pdo, $z)['done']; })());
 $t('pure: one suggestion among set behaviours is a "changes"', DesignGate::adrReview('pass', "Sticky bar: 0058 §11\nSave for later: Suggest a change to 0154: keep items for later")[0] === 'changes');
 // #2372's case: a mockup recorded before the ADR check doesn't count once the check lands
 $c = $mk('The cart shows one checkout per account', 'move 20810', 'On /cart.php the cart shows one wallet', false);
 $pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, ref, who) VALUES (?, UTC_TIMESTAMP() - INTERVAL 1 HOUR, 'mockup', 'ux-prototyper', 'design/2372-cart/cart-1280.png design/2372-cart/cart-390.png', 'Designer')")->execute([$c]);
 $pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, verdict, who) VALUES (?, UTC_TIMESTAMP() - INTERVAL 50 MINUTE, 'review', 'cognitive-load', 'pass', 'S')")->execute([$c]);
-(new ReflectionProperty('DesignGate', 'memo'))->setValue(null, []);   // the rows above were written past the class (as the old history was)
+DesignGate::forget($c);   // the rows above were written past the class (as the old history was)
 $T = GaugeTasks::task($pdo, $c); $miss = DesignGate::missing($pdo, $T);
 $t('#2372: its mockup came before any ADR check: held for the check, the mockup not counted', ($miss[0] ?? '') === "the ADR manager's check (Planning)" && DesignGate::state($pdo, $T)['mockup'] === null, implode(' | ', $miss));
 $adr($c); $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $c));
 $t('… once the check lands, a new mockup is asked for, made after it (the old one and its passes don\'t count)', $s['mockup'] === null && $s['reviews'] === [] && (bool) array_filter($s['missing'], fn ($x) => str_contains($x, 'made after the ADR manager\'s check')), implode(' | ', $s['missing']));
 $L = DesignGate::lines($pdo, GaugeTasks::task($pdo, $c));
 $t('the page\'s lines start with the ADR manager\'s check', str_starts_with($L['steps'][0][0], 'ADR manager: check recorded') && $L['steps'][0][1] === 'ok');
+// in flight: a mockup recorded before this release keeps counting once the check lands; the ADR manager is asked to review it
+$f = $mk('The shop page shows one checkout', 'in flight', 'On /shop.php one checkout shows', false);
+$pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, ref, who) VALUES (?, UTC_TIMESTAMP() - INTERVAL 3 HOUR, 'mockup', 'ux-prototyper', 'design/shop-1280.png design/shop-390.png', 'Designer')")->execute([$f]);
+$pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, verdict, who) VALUES (?, UTC_TIMESTAMP() - INTERVAL 170 MINUTE, 'review', 'cognitive-load', 'pass', 'S')")->execute([$f]);
+DesignGate::forget($f); $T = GaugeTasks::task($pdo, $f);
+$t('in flight, no check yet: held for it', (DesignGate::missing($pdo, $T)[0] ?? '') === "the ADR manager's check (Planning)");
+$adr($f); $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $f));
+$t('… once it lands, the mockup from before the release and its pass still count; the ADR manager reviews it', $s['mockup'] !== null && isset($s['reviews']['cognitive-load']) && in_array('a design review from the ADR manager', $s['missing'], true), implode(' | ', $s['missing']));
+
+// 8. R0: the site runs its own ADR check on a page ticket that has none, and the designer is asked next
+DesignGate::$autoCheck = true;
+$g = $mk('The about page shows the team', 'asked', 'On /about.php the team shows', false);
+GaugeTasks::gate($pdo, GaugeTasks::task($pdo, $g)); $a = DesignGate::adrCheck($pdo, $g);
+$t('a page ticket with no ADR record gets the site\'s check by itself (AdrCheck::run, recorded)', $a['any'] && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $g AND session = 'system · ADR check' AND kind = 'decision'")->fetchColumn() === 1);
+$t('… done or handed to the ADR manager, never silent', $a['done'] ? str_contains($lastAsk($g), 'UI/UX designer') : array_column(DesignGate::due($pdo, GaugeTasks::task($pdo, $g)), 'role') === ['adr-manager']);
+GaugeTasks::gate($pdo, GaugeTasks::task($pdo, $g));
+$t('… once: a second gate call records no second check', (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $g AND session = 'system · ADR check' AND kind = 'decision'")->fetchColumn() === 1);
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);
