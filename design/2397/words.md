@@ -1,4 +1,4 @@
-# #2397: the words of a refused release (r6)
+# #2397: the words of a refused release (r8)
 
 For the builder to copy. The states are drawn in `mockup.html` and the PNGs beside it. `{…}` is a field. All release, session and line data in the
 drawings is example data, except the #2393 and #2387 names and times. Times are UTC and say so.
@@ -85,7 +85,7 @@ If a file is rebuilt: before pushing, the builder ends "note" in releases/handov
 When all are done: the builder merges main into PR #2886's branch and pushes, with the new zip if it changed.
 A changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.
 
-The full text is private. To read it, a session with the mirror runs this on PR #2886's branch:
+The full text is private. To read it, a session with the mirror runs this on PR #2886's branch, with main merged in:
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror "<mirror folder>" --session session_01CXLi5i2iF2ayR9akzNhTjQ
 
 To claim, the builder's session runs, once for each part:
@@ -156,7 +156,7 @@ With a resend, every command reads `releases/inbox/{stem}.zip`.
 **zip check**
 
 ```
-The full text is private. To read it, a session with the mirror runs this on PR #{pr}'s branch:
+The full text is private. To read it, a session with the mirror runs this on PR #{pr}'s branch, with main merged in:
 python3 tools/page-audit/zipcheck.py {zip} --mirror "<mirror folder>" --session {me}
 ```
 
@@ -170,7 +170,7 @@ python3 tools/page-audit/checkout.py claim "<file>::<part>" --change --why "<why
 **write the lists**
 
 ```
-To write them, a session with the mirror runs these on PR #{pr}'s branch:
+To write them, a session with the mirror runs these on PR #{pr}'s branch, with main merged in:
 python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"
 php tools/page-audit/service-defs.php --write "<that folder>/app"
 ```
@@ -178,34 +178,28 @@ php tools/page-audit/service-defs.php --write "<that folder>/app"
 **named test**
 
 ```
-The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Give the test the layover folder, never the mirror itself:
-python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"
-export $(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])")
-{run} {test} "<that folder>/app"
+The test's output is private. To read it, a session with the mirror runs this on PR #{pr}'s branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:
+python3 tools/page-audit/donewhen.py tests --zip {zip} --mirror "<mirror folder>" --test {test}
 ```
 
 **chain test**
 
 ```
-The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself:
-mkdir -p "<empty folder>/app"
-cp -r "<mirror folder>/sync-app/lib" "<mirror folder>/sync-app/admin" "<empty folder>/app"
-unzip -oq {zip} "app/lib/*" -d "<empty folder>"
-export $(python3 -c "import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])")
-php tools/batch-tests/e2e_chain_test.php "<empty folder>/app"
+The test's output is private. To read it, a session with the mirror runs this on PR #{pr}'s branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json), runs the test the way the release check does, with and without the zip, and marks each failing check that is new:
+python3 tools/page-audit/donewhen.py tests --zip {zip} --mirror "<mirror folder>" --test {test}
 ```
 
 **map**
 
 ```
-The full text is private. To read it, a session with the mirror runs this on PR #{pr}'s branch:
+The full text is private. To read it, a session with the mirror runs this on PR #{pr}'s branch, with main merged in:
 python3 tools/page-audit/map_check.py {map} --mirror "<mirror folder>" --zip {zip}
 ```
 
 **rules**
 
 ```
-The full text is private. To read it, a session with the mirror runs this on PR #{pr}'s branch:
+The full text is private. To read it, a session with the mirror runs this on PR #{pr}'s branch, with main merged in:
 python3 tools/page-audit/rules_check.py {map} --mirror "<mirror folder>" --zip {zip}
 ```
 
@@ -223,19 +217,11 @@ To check, a session with a full, current copy of the mirror runs this. It prints
 git -C "<mirror folder>" diff --name-only "<commit of this zip's Sync>" origin/main
 ```
 
-**chain test, when a new failing check has no name in the record:** its block comes last, with these three lines after it
-
-```
-mkdir -p "<second empty folder>/app"
-cp -r "<mirror folder>/sync-app/lib" "<mirror folder>/sync-app/admin" "<second empty folder>/app"
-php tools/batch-tests/e2e_chain_test.php "<second empty folder>/app"
-```
-
 `{zip}` is `releases/handover/{stem}.zip`. `{me}` is the builder's session from releases/handover/{stem}.json: without it the builder's own claims would read as blocks. When that file has `drops`,
 `callers_checked` or `allow_pending`, add the same flag to the command, its value quoted by code for the shell (Python's `shlex.quote`): an FAQ question can have spaces, apostrophes and double quotes.
 Example, with a made-up question: `Why doesn't "Open now" show my shop?` becomes `--drops 'Why doesn'"'"'t "Open now" show my shop?'`.
-When several named tests are listed, the named test block has one run line (its last line) for each.
-`{mpath}` is each listed file's path in the mirror, each in double quotes. `{run}` is `php`, `python3` or `node`, from the test's ending.
+When several named tests are listed, `--test {test}` is repeated for each, on the one line. Each path is quoted with `shlex.quote`, like every other value.
+`{mpath}` is each listed file's path in the mirror, each in double quotes.
 Codes marked "none" hold nothing back, so they carry no command.
 
 ## Every code
@@ -466,7 +452,7 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **From:** send.py
 - **Headline:** a test this release names fails
 - **Facts:** `Test: {test}`
-- **Next, the builder:** run each test listed (commands below) and correct what fails
+- **Next, the builder:** run each test listed (command below) and correct what fails
 - **After lines:**
   - If only the test changed: the builder pushes it to PR #{pr}. The zip is unchanged, so its Build and Tier 4 records still count.
   - If the zip changed: the builder pushes the new zip to PR #{pr}. The new zip needs new Build records, and a new Tier 4 record where one is required.
@@ -494,12 +480,12 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **From:** send.py pipeline_check; the test ran
 - **Headline:** the end-to-end chain test fails with this zip
 - **Facts:** `Test: {test}` / `New failing check: {check}`
-- **Next, the builder:** run the test (commands below) and correct each new failing check listed
+- **Next, the builder:** run the test (command below) and correct each new failing check
 - **After lines:**
-  - The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.
+  - The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.
   - [Closing Z]
 - **Several:**
-  - The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.
+  - The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.
 - **Command:** chain test
 
 ### chain-test/not-run
@@ -835,16 +821,13 @@ Notes on the codes:
 - **in-flight:** a holder with a pending delivery record is `sent`; a claim is `claim`. A sent release always goes first, so when both hold one file both reasons show. With several sent holders: `wait for the last of their Syncs`, and `If all are withdrawn instead`, and the time counts from `the record that the last of them was withdrawn`.
 - **in-flight/released:** used only when main's history shows it. If the holder went live instead, the same Next is right: the file will have changed.
 - **claimed on a shared file with no holder** is gone: `send.py` always names the parts it claims, so a handover can't reach it.
-- **chain-test/fails:** the test is named once, then one line for each new failing check (`new` in `pipeline_check`), four at most, then `- and N more like these`. Fewer than four when the record would pass 3,000 characters: some names are over 200.
-  - **Safety rule:** a check's name is shown only when that exact text is in the test file on main. Otherwise it reads `not shown (it is among the failing checks the commands below print)`: a name built while the test runs could carry private text.
+- **chain-test/fails:** the test is named once, then one line for each new failing check (`new` in `pipeline_check`), four at most, then `- and N more like these`.
+  - **Safety rule:** a check's name is shown only when that exact text is in the test file on main. Otherwise it reads `not shown (the command below marks it)`: a name built while the test runs could carry private text.
   - A name is printed as `[step] name`, and the test file holds the step and the name as two PHP strings, with `\'` for an apostrophe. Compare each part, with those escapes undone; the printed line as a whole is never in the file. All 172 checks in the file today pass this.
-  - If the test stops before it names any check, there is one line, `New failing check: not shown (the command below shows it)`: no failing check was printed, so the words above would be wrong.
-  - **When a new failing check has no name in the record** (one is held back, or the list ends `- and N more like these`), alone or with other reasons, two things change:
-    - the line about live reads `The test can also print checks that fail on live without this zip. They don't stop this release. To find a new one not shown here, run the test without the zip too (last three commands): a check that fails only with the zip is new.`;
-    - the chain test's commands come last, with the three for the live copy alone at the end.
-  - When the test stopped before naming any check, the same three commands are there, and the line about live reads `The test can also print checks that fail on live without this zip. They don't stop this release. To see whether the zip stops it, run the test without the zip too (last three commands).`
-  - When every new check is named, the line about live keeps its usual words and the further commands are left out.
-  - If the reason is only in the list of those that don't fit, its line ends `To find the new checks, run the test without the zip too (last three commands): a check that fails only with the zip is new.` (or, if the test stopped, `To see whether the zip stops it, run the test without the zip too (last three commands).`), and the same commands follow. If the record holds headlines only, that ending and the three lines for the live copy are left out.
+  - **The test stopped before it named any check:** there is one line, `New failing check: none named (the test stopped first)`, and these words change:
+    - Next, the builder: `run the test (command below) and correct what stops it`
+    - after `[Closing Z]`: `If it stops without the zip too: the builder says so on this ticket, and the session manager corrects the test. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.` With several reasons, only its first sentence, under the line about live.
+    - time lines: the session manager, counted from the builder's ticket record; the builder, counted from the session manager's.
   - A blank line stands above `Then the builder pushes the new zip` when this is the only reason.
   - Today `send.py` stops at this test with no other reason, so the forms with other reasons are for a later change.
 - **failure-no-ticket:** `{intake}` is `SupportIntake::receive('system', …)` until `SupportIntake::failure()` is on live, then that. `rules_check.py` already tells which.
@@ -883,12 +866,12 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 - PR numbers, ticket numbers and the run could be links. The first line could be bold, and a command could be in a code box with a copy button.
 - The page's header is in MST and the record in UTC. One zone would read better (R27).
 
-## What r4, r5 and r6 changed, and why
+## What r4 to r8 changed, and why
 
 | Asked (move, number) | Taken? | Codes | States |
 |---|---|---|---|
 | 21518.1: flag values quoted by code | Yes, with an example | The command lines | none drawn |
-| 21518.2: new failing checks by name, and the line about checks that fail on live | Yes, with the safety rule | chain-test/fails | 17, drawn for the first time |
+| 21518.2: new failing checks by name, and a line about checks that fail on live (its words are r7's) | Yes, with the safety rule | chain-test/fails | 17, drawn for the first time |
 | 21514.1, 21515, 21516.1, 21517.3: the Tier 4 executive's time says "if a removal is meant" | Yes; no line when the step is only in a listed reason | drop/name, drop/faq | 10 (line gone), 20 |
 | 21514.2: a listed reason that isn't the builder's gives its Next | Yes | Several reasons | 10 |
 | 21514.3, 21516.2: "Before pushing, the builder ends ..." where the rebuild is certain | Yes, one reason only. With several, the line serves them all and keeps its "If" | in-flight/sent, stale-copy, stale-base | 03, 13, 16 |
@@ -899,19 +882,16 @@ Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=deve
 | 21513.1: "In both cases, the builder then pushes ..." | Yes | removals | 02 |
 | 21513.3: "If none has changed:", "If one has changed:" | Yes | in-flight/released | 04 |
 | 21513.2: "The removal needs a Tier 4 record, even if the zip is unchanged." | Yes, with several reasons | drop/name, drop/faq | 20 |
-| 21518: a layover folder, never the mirror itself | Yes | named-test, chain-test/fails | 11, 17 |
-| **r5.** 21527: a new failing check with no name can be told from those that fail on live | Yes: new line and two commands, only in that case | chain-test/fails | 17 |
-| **r5.** 21523, 21524, 21525: the held-back check says where it is | Yes, this field only | chain-test/fails | 17 |
 | **r5.** 21523: a blank line above "Then the builder pushes the new zip" | Yes | chain-test/fails | 17 |
-| **r6.** 21537: the commands build the folder the release check uses | Yes: its own block in place of `layover.py`, and three commands for the live copy alone in place of r5's two | chain-test/fails | 17 |
-| **r6.** 21530: one run line for each named test listed | Yes, words only | named-test | none drawn |
-| **r6.** 21532: the usual words when every check is named; "To see whether the zip stops it" when the test stopped | Yes, words only | chain-test/fails | none drawn |
+| **r8.** 21546, 21547, 21548: one command, `donewhen.py tests --zip`, runs a failed test through the check's own code (r7 had it in `refusal_reasons.py`) | Yes, in place of every layover, copy, unzip, export and run line of r4 to r6 | named-test, chain-test/fails | 11, 17 |
+| **r7.** 21527, 21537: a new failing check can be told from those that fail on live | Yes: the command marks the new ones, so one line serves every case | chain-test/fails | 17 |
+| **r7.** 21523, 21524: a held-back check says where it is | Yes: "not shown (the command below marks it)", this field only | chain-test/fails | 17 |
+| **r7.** 21546: the test stopped, and it stops without the zip too | Yes, with the builder's push after it and a time for each step | chain-test/fails | none drawn |
+| **r7.** 21546: "with main merged in" | Yes, in every command run on the PR's branch | Every code whose command is zip check, map, rules, write the lists, named test or chain test | 01, 03, 05 to 11, 13, 16 to 20 |
 
-r5 and r6 change no other code or state.
-
-Words the same as r3: states 00, 07, 08, 09, 14 and 21, and every code not named above.
+States the same as r3: 00, 14 and 21.
 
 State 17 was "a field left out" (new-failure with its line held back). It now draws chain-test/fails with one name held back, so it still shows that case.
 
 Not taken: 21514.4, the byte-check source as its own sentence in 03 (not in the r4 request).
-State 10 measures 2,781 characters (2,837 in r3). A second whole reason still doesn't fit.
+State 10 measures 2,802 characters (2,837 in r3). A second whole reason still doesn't fit.

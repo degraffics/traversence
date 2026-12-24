@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#2397: a refused release says why (mockup r6)</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#2397: a refused release says why (mockup r8)</title>
 <!-- One state: mockup.html?s=01-in-flight. All of them: mockup.html. A look-alike with its own small stylesheet, not the site's source. -->
 <style>*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:14px/1.5 Inter,system-ui,sans-serif}
 .bg{position:relative;min-height:100vh;background:#bcb29c}
@@ -19,7 +19,7 @@ section{display:none}section.on{display:block}body.all section{display:block;bor
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
 <li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>release-send b092771a540d 569cee10d6: PR #2886 (support-reply-step-2393.zip) not sent: send.py refused it: The zip check didn&#x27;t pass (exit 1, 35 lines of output kept private); names: support-reply-step-2393.zip, app/data/support-queue-playbooks.json, app/lib/SupportQueue.php, app/lib/SupportRun.php, app/ui/faq/180-work-queue/0060-support-verify-now.md, tools/support-step5-tests/reply_step.php, tools/page-audit/faq_split.py, tools/page-audit/rules_gen.py. Next: the builder fixes the zip and pushes it to the branch.</p></li></ul></div></div></section>
-<section id="01-in-flight"><div class="bg"><div class="note"><b>In flight: #2393</b><p>The real case with the new words.</p><small>Mockup note, not part of the page. The record is 1714 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="01-in-flight"><div class="bg"><div class="note"><b>In flight: #2393</b><p>The real case with the new words.</p><small>Mockup note, not part of the page. The record is 1735 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -39,7 +39,7 @@ If the zip changed: the builder pushes the new zip to PR #2886. The new zip need
 <br>
 Time allowed for the builder, counted from the ticket record that the file is released, or from the other release&#x27;s Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
@@ -64,7 +64,7 @@ In both cases, the builder then pushes the new zip to PR #2886. The new zip need
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: removals (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="03-in-flight-sent"><div class="bg"><div class="note"><b>In flight, the holder is already sent</b><p>Example. A sent release goes first, so there is nothing to choose. Its delivery record names no session.</p><small>Mockup note, not part of the page. The record is 1318 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="03-in-flight-sent"><div class="bg"><div class="note"><b>In flight, the holder is already sent</b><p>Example. A sent release goes first, so there is nothing to choose. Its delivery record names no session.</p><small>Mockup note, not part of the page. The record is 1339 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -79,7 +79,7 @@ Before pushing, the builder ends &quot;note&quot; in releases/handover/support-r
 Then the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 If the other release is withdrawn instead: the builder merges main into PR #2886&#x27;s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
@@ -110,7 +110,7 @@ git -C &quot;&lt;mirror folder&gt;&quot; diff --name-only &quot;&lt;commit of th
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: in-flight/released (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="05-in-flight-unread"><div class="bg"><div class="note"><b>In flight, holder not read back</b><p>Example. The builder reads the name, then the Project Manager chooses, then the builder acts on it.</p><small>Mockup note, not part of the page. The record is 2047 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="05-in-flight-unread"><div class="bg"><div class="note"><b>In flight, holder not read back</b><p>Example. The builder reads the name, then the Project Manager chooses, then the builder acts on it.</p><small>Mockup note, not part of the page. The record is 2068 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -133,13 +133,13 @@ If the zip changed: the builder pushes the new zip to PR #2886. The new zip need
 <br>
 Time allowed for the builder, counted from the ticket record that the file is released, or from the other release&#x27;s Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: in-flight/unread (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="06-two-holders"><div class="bg"><div class="note"><b>One file, two holders</b><p>Example: the second release is made up. Each holder is one line.</p><small>Mockup note, not part of the page. The record is 1817 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="06-two-holders"><div class="bg"><div class="note"><b>One file, two holders</b><p>Example: the second release is made up. Each holder is one line.</p><small>Mockup note, not part of the page. The record is 1838 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -157,13 +157,13 @@ If the zip changed: the builder pushes the new zip to PR #2886. The new zip need
 <br>
 Time allowed for the builder, counted from the ticket record that the file is released, or from the other release&#x27;s Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: in-flight/claim (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="07-two-reasons"><div class="bg"><div class="note"><b>Exactly two reasons</b><p>Example.</p><small>Mockup note, not part of the page. The record is 2206 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="07-two-reasons"><div class="bg"><div class="note"><b>Exactly two reasons</b><p>Example.</p><small>Mockup note, not part of the page. The record is 2227 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -191,7 +191,7 @@ If a file is rebuilt: before pushing, the builder ends &quot;note&quot; in relea
 When all are done: the builder merges main into PR #2886&#x27;s branch and pushes, with the new zip if it changed.<br>
 A changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 To claim, the builder&#x27;s session runs, once for each part:<br>
@@ -199,7 +199,7 @@ python3 tools/page-audit/checkout.py claim &quot;&lt;file&gt;::&lt;part&gt;&quot
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="08-several"><div class="bg"><div class="note"><b>Several reasons</b><p>Example. Lines 1 and 2 name the first reason and who has which. Each time is given once.</p><small>Mockup note, not part of the page. The record is 2504 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="08-several"><div class="bg"><div class="note"><b>Several reasons</b><p>Example. Lines 1 and 2 name the first reason and who has which. Each time is given once.</p><small>Mockup note, not part of the page. The record is 2525 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -232,7 +232,7 @@ If a file is rebuilt: before pushing, the builder ends &quot;note&quot; in relea
 When all are done: the builder merges main into PR #2886&#x27;s branch and pushes, with the new zip if it changed.<br>
 A changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 To claim, the builder&#x27;s session runs, once for each part:<br>
@@ -240,7 +240,7 @@ python3 tools/page-audit/checkout.py claim &quot;&lt;file&gt;::&lt;part&gt;&quot
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="09-many-places"><div class="bg"><div class="note"><b>More than four places</b><p>Example. Four places, then a count.</p><small>Mockup note, not part of the page. The record is 1061 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="09-many-places"><div class="bg"><div class="note"><b>More than four places</b><p>Example. Four places, then a count.</p><small>Mockup note, not part of the page. The record is 1082 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -256,13 +256,13 @@ Time allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours
 <br>
 Then the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: new-failure (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="10-more-than-fit"><div class="bg"><div class="note"><b>More reasons than fit</b><p>Example with 9 reasons. Whole reasons only; the rest keep their number, headline, code and owner.</p><small>Mockup note, not part of the page. The record is 2781 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="10-more-than-fit"><div class="bg"><div class="note"><b>More reasons than fit</b><p>Example with 9 reasons. Whole reasons only; the rest keep their number, headline, code and owner.</p><small>Mockup note, not part of the page. The record is 2802 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -295,7 +295,7 @@ If a file is rebuilt: before pushing, the builder ends &quot;note&quot; in relea
 When all are done: the builder merges main into PR #2886&#x27;s branch and pushes, with the new zip if it changed.<br>
 A changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 To claim, the builder&#x27;s session runs, once for each part:<br>
@@ -303,12 +303,12 @@ python3 tools/page-audit/checkout.py claim &quot;&lt;file&gt;::&lt;part&gt;&quot
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="11-named-test"><div class="bg"><div class="note"><b>A failing named test</b><p>Example.</p><small>Mockup note, not part of the page. The record is 1251 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="11-named-test"><div class="bg"><div class="note"><b>A failing named test</b><p>Example.</p><small>Mockup note, not part of the page. The record is 1118 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
 <li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: a test this release names fails.<br>
-Next, the builder: run each test listed (commands below) and correct what fails.<br>
+Next, the builder: run each test listed (command below) and correct what fails.<br>
 Time allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
 Test: tools/support-tests/test_support_run_loads_queue.php<br>
@@ -316,10 +316,8 @@ Test: tools/support-tests/test_support_run_loads_queue.php<br>
 If only the test changed: the builder pushes it to PR #2886. The zip is unchanged, so its Build and Tier 4 records still count.<br>
 If the zip changed: the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 <br>
-The test&#x27;s output is private. To read it, a session with the mirror runs these on PR #2886&#x27;s branch. They need the local test database (MariaDB, tools/test-db.json). Give the test the layover folder, never the mirror itself:<br>
-python3 tools/page-audit/layover.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --out &quot;&lt;empty folder&gt;&quot;<br>
-export $(python3 -c &quot;import sys; sys.path.insert(0, &#x27;tools/page-audit&#x27;); import testdb; print(*[k + &#x27;=&#x27; + v for k, v in testdb.load().items()])&quot;)<br>
-php tools/support-tests/test_support_run_loads_queue.php &quot;&lt;that folder&gt;/app&quot;<br>
+The test&#x27;s output is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:<br>
+python3 tools/page-audit/donewhen.py tests --zip releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --test tools/support-tests/test_support_run_loads_queue.php<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: named-test (exit 1)<br>
@@ -341,7 +339,7 @@ Time allowed for the builder, counted from the session manager&#x27;s ticket rec
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: chain-test/not-run (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="13-stale-copy"><div class="bg"><div class="note"><b>Stale copy</b><p>Example. A count of lines, never a line.</p><small>Mockup note, not part of the page. The record is 1036 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="13-stale-copy"><div class="bg"><div class="note"><b>Stale copy</b><p>Example. A count of lines, never a line.</p><small>Mockup note, not part of the page. The record is 1057 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -355,7 +353,7 @@ Live lines it would take out: 3<br>
 Before pushing, the builder ends &quot;note&quot; in releases/handover/support-reply-step-2393.json with &quot;built on Sync: YYYY-MM-DD HH:MM UTC&quot;, the time of the Sync the file was rebuilt on.<br>
 Then the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
@@ -400,7 +398,7 @@ Time allowed for the builder, counted from the Project Manager&#x27;s ticket rec
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: missing-tests (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="16-resend"><div class="bg"><div class="note"><b>A release sent before, not merged</b><p>Example. Its handover files are gone from the branch, so the steps to put them back come first and the command reads the inbox copy.</p><small>Mockup note, not part of the page. The record is 1662 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="16-resend"><div class="bg"><div class="note"><b>A release sent before, not merged</b><p>Example. Its handover files are gone from the branch, so the steps to put them back come first and the command reads the inbox copy.</p><small>Mockup note, not part of the page. The record is 1683 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -419,42 +417,35 @@ The handover zip and json are in git, in the commit before &quot;Release support
 Before pushing, the builder ends &quot;note&quot; in releases/handover/support-reply-step-2393.json with &quot;built on Sync: YYYY-MM-DD HH:MM UTC&quot;, the time of the Sync the file was rebuilt on.<br>
 Then the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/inbox/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: stale-copy (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="17-chain-test-fails"><div class="bg"><div class="note"><b>The chain test fails with this zip</b><p>Example. New failing checks by name. The second name isn&#x27;t in the test file on main, so it isn&#x27;t shown: the last three commands help the builder find it.</p><small>Mockup note, not part of the page. The record is 1882 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="17-chain-test-fails"><div class="bg"><div class="note"><b>The chain test fails with this zip</b><p>Example. New failing checks by name. The second name isn&#x27;t in the test file on main, so it isn&#x27;t shown: the command marks it.</p><small>Mockup note, not part of the page. The record is 1284 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
 <li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: the end-to-end chain test fails with this zip.<br>
-Next, the builder: run the test (commands below) and correct each new failing check listed.<br>
+Next, the builder: run the test (command below) and correct each new failing check.<br>
 Time allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
 Test: tools/batch-tests/e2e_chain_test.php<br>
 New failing check: [approve] the filled gate is approved: Building (or its approve call starts)<br>
-New failing check: not shown (it is among the failing checks the commands below print)<br>
+New failing check: not shown (the command below marks it)<br>
 <br>
-The test can also print checks that fail on live without this zip. They don&#x27;t stop this release. To find a new one not shown here, run the test without the zip too (last three commands): a check that fails only with the zip is new.<br>
+The test can also print checks that fail on live without this zip. They don&#x27;t stop this release: the command marks the new ones.<br>
 <br>
 Then the builder pushes the new zip to PR #2886. The new zip needs new Build records, and a new Tier 4 record where one is required.<br>
 <br>
-The test&#x27;s output is private. To read it, a session with the mirror runs these on PR #2886&#x27;s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live&#x27;s lib and admin folders and only the zip&#x27;s app/lib/ files. Never give the test the mirror itself:<br>
-mkdir -p &quot;&lt;empty folder&gt;/app&quot;<br>
-cp -r &quot;&lt;mirror folder&gt;/sync-app/lib&quot; &quot;&lt;mirror folder&gt;/sync-app/admin&quot; &quot;&lt;empty folder&gt;/app&quot;<br>
-unzip -oq releases/handover/support-reply-step-2393.zip &quot;app/lib/*&quot; -d &quot;&lt;empty folder&gt;&quot;<br>
-export $(python3 -c &quot;import sys; sys.path.insert(0, &#x27;tools/page-audit&#x27;); import testdb; print(*[k + &#x27;=&#x27; + v for k, v in testdb.load().items()])&quot;)<br>
-php tools/batch-tests/e2e_chain_test.php &quot;&lt;empty folder&gt;/app&quot;<br>
-mkdir -p &quot;&lt;second empty folder&gt;/app&quot;<br>
-cp -r &quot;&lt;mirror folder&gt;/sync-app/lib&quot; &quot;&lt;mirror folder&gt;/sync-app/admin&quot; &quot;&lt;second empty folder&gt;/app&quot;<br>
-php tools/batch-tests/e2e_chain_test.php &quot;&lt;second empty folder&gt;/app&quot;<br>
+The test&#x27;s output is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json), runs the test the way the release check does, with and without the zip, and marks each failing check that is new:<br>
+python3 tools/page-audit/donewhen.py tests --zip releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --test tools/batch-tests/e2e_chain_test.php<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: chain-test/fails (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="18-unclassified-new"><div class="bg"><div class="note"><b>Reason not classified, ticket opened</b><p>Example.</p><small>Mockup note, not part of the page. The record is 1758 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="18-unclassified-new"><div class="bg"><div class="note"><b>Reason not classified, ticket opened</b><p>Example.</p><small>Mockup note, not part of the page. The record is 1779 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -470,13 +461,13 @@ A ticket was opened to fix the release tool: &quot;A refusal in send.py guard() 
 Time allowed for the Project Manager, counted from the builder&#x27;s ticket record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.<br>
 Time allowed for the builder, counted from the record that closes that ticket: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: unclassified/new-ticket (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="19-unclassified-open"><div class="bg"><div class="note"><b>Reason not classified, ticket already open</b><p>Example: the ticket number is made up.</p><small>Mockup note, not part of the page. The record is 1726 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="19-unclassified-open"><div class="bg"><div class="note"><b>Reason not classified, ticket already open</b><p>Example: the ticket number is made up.</p><small>Mockup note, not part of the page. The record is 1747 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -492,13 +483,13 @@ A ticket to fix the release tool is already open: #2411 &quot;A refusal in send.
 Time allowed for the Project Manager, counted from the builder&#x27;s ticket record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.<br>
 Time allowed for the builder, counted from the record that closes that ticket: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 Release: support-reply-step-2393.zip, PR #2886<br>
 Reason code: unclassified/open-ticket (exit 1)<br>
 release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
-<section id="20-long-names"><div class="bg"><div class="note"><b>Longest names</b><p>Stress test: a long FAQ path, and the longest function name on the site (32 characters).</p><small>Mockup note, not part of the page. The record is 1994 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
+<section id="20-long-names"><div class="bg"><div class="note"><b>Longest names</b><p>Stress test: a long FAQ path, and the longest function name on the site (32 characters).</p><small>Mockup note, not part of the page. The record is 2015 characters (limit 3,000). The "Handed over as PR" line above it is an example.</small></div>
 <div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
 <h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
 <ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Example: Handed over as PR #2886.</p></li>
@@ -522,7 +513,7 @@ Part: sizeOfBlackWhiteBlackRunBothWays<br>
 When all are done: the builder merges main into PR #2886&#x27;s branch and pushes, with the new zip if it changed.<br>
 A changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.<br>
 <br>
-The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch:<br>
+The full text is private. To read it, a session with the mirror runs this on PR #2886&#x27;s branch, with main merged in:<br>
 python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &quot;&lt;mirror folder&gt;&quot; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
 <br>
 To claim, the builder&#x27;s session runs, once for each part:<br>
