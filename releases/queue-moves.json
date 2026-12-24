@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50313771719)",
-   "id": 7,
-   "record": {
-    "kind": "decision",
-    "body": "PM delivery (#2035): pm-run 50313771719 delivers it now, group \"after-launch-ui\", P3, team: builder, design, verifier; with #7. Build: route: agent, because a release built, tested and sent from the repo needs the repo and tools, which an agent run has (a site-dispatched GitHub run on the plan), and one may start now. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins).",
-    "role": "project-manager"
-   },
-   "n": 20371,
-   "at": "2026-12-18T14:21:14Z"
-  },
-  {
    "session": "Builder (pm-run 50313771719, group 000)",
    "id": 7,
    "record": {
@@ -4573,7 +4562,18 @@
    },
    "n": 20770,
    "at": "2026-12-24T14:33:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): approved (round 13, design/2372-cart/ at 5cb0cdc, PR #2846, move 20770). The money is checked against 0098, 0154 \u00a76, 0178, R23 and R29, and against Jason's rulings 20743, 20755 and 20768. Order total $32.25 = charged now $16.26 ($10.90 + $5.36) + held while it registers $15.99 = $31.84 + $0.41 tax on the GO Code only. Each charge and each hold is its own order. 'Non-refundable once registered' appears in the cart, on Review and in the Terms line, before payment. #done (held), #regdone (hold captured) and #regfail (released, nothing charged, may show as pending) are drawn. #partial says 'nothing was charged or held'. #neterr and #unknown are true. Plans say 'stops at the end of the paid period'. No Undo on money. Carried to the build, where they'll be checked: build conditions 6-9 of move 20740, all of move 20757 (Request-Ids, the lock, the void by code, the one-hour sweep, books on capture only, guardReal and guardActor, mock mode, the sandbox run recorded in 0098), and all of move 20769 (renewals held the same way, the price from the reminder, guardReal before the saved-card hold). Where a renewal shows in the cart, it uses these same Held, Charged and Released lines.",
+    "role": "cfo"
+   },
+   "n": 20771,
+   "at": "2026-12-24T14:34:04Z"
   }
  ],
- "last_n": 20770
+ "last_n": 20771
 }
