@@ -1,0 +1,59 @@
+{
+    "id": 841,
+    "title": "Support queue: the session door and the system door",
+    "why": "Jason, 2026-12-24: \"I should see a ticket in the support queue and see everything that has been done even though you are bypassing the agents and working as sessions.\" Sessions had no door into the support queue (queue.py new made only a Work ticket; support_move.py acted only on an existing ticket); the intake map had only work_queue, so every SupportIntake::receive('system', ...) call (stuck tasks, refused moves, env skips, queue-pull failures, Batch and release-job failures, no runner) was skipped and made no ticket; and nothing called receive('work_queue') for new Work tickets, so only the first batch ever reached the support queue. Now, through the one door: the map's session and system sources (each field by rule, else flagged needs mapping); support_move.py new and record (SupportRun::fromGit -> receive('session') and SupportIntake::record: start, decision, action with links, end with its cost, by role and session, the TaskCall shape); every new Work ticket opens or links its support ticket (SupportIntake::linkWork from GaugeTasks::add and from a queue.py new, with its Done when); a record key (support_tickets.intake_key, added guarded, safe twice) so a finding seen again is one open ticket, never a stream.",
+    "proposals": "",
+    "zip": "session-door-2374.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/data/support-intake-map.json": {
+            "sha": "56bffccc98579317a1c161792022bfba1e5c576aff605f2072a127a886ecc4f5",
+            "size": 11332,
+            "live_was": "ec5582f545cd02ba5739fc56de896f7cc785f9289310f8bb9e9800db3219ccda"
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "5fd4c5b091a5d2bc346c86f68e7f47ef77d0a1306f482c9dfdba7707bba92d19",
+            "size": 168148,
+            "live_was": "03b6ff43a379daec0eb95fdba66ed7d96ae45964cc91e528321e7717d188b443"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "5544232a8001da91a48b4f7035a6e688d3e095ec1c5e9d3f5161ec74a0f8e3a7",
+            "size": 30648,
+            "live_was": "13541fce079905e88699221c5fbdcbb7f4c7d90a5546ec6caf34c7b8d7b4ddf9"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "281a8be8c9e08f68abd9fcfc6cffa38d89fa5897c87a4be634c47dfde0e29b07",
+            "size": 110854,
+            "live_was": "c457d345799c40522528e058d7f98cb6686127f7d328bcd7323044639513c951"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "a4e2d5e5fb5b36abaafed7e0a964bf316a7564d5607d03b00fed7c67463498ee",
+            "size": 139279,
+            "live_was": "a75d739610574c52cb4dcb2f1b8a61215ae0d822f6b528dc070bd34f055d3d5e"
+        },
+        "app/ui/faq/180-work-queue/0090-support-ticket-sessions-and-alarms.md": {
+            "sha": "bba18e1f91f673a97e619f649aa853d863d0952099dd70a3c666cee11f42d548",
+            "size": 960,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T16:07:22+00:00",
+            "by": 0,
+            "msg": "Uploaded session-door-2374.zip: 6 files."
+        }
+    ]
+}
