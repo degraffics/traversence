@@ -6295,6 +6295,17 @@
    },
    "n": 21221,
    "at": "2026-12-24T19:14:09Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build tests/recovery/map re-check after fix 93cfcf73c and the #2377 r2 rebase: Go. (1) Fix read: session_door.php now inserts an open, active control_gauge_tasks row 8204 (kind fix, planning, stage_at now) before the 21006 (3) check, so only the missing system marker can make followed() 0; no_dead_ends.php drops the always-true count(w7)<3*count(w7) clause, and the limit test still checks nw===count(w7) and no active follower woken. (2) Tests on /home/user/w2380/app: session_door.php 115/115 pass; no_dead_ends.php 38 checks, 0 failed; test_support_move_session.py all pass. (3) Mutation in a scratch copy: SupportRun::followed with the agent='the system' and evidence={follow:w} conditions removed -> 2 (21006 (3)) FAILs (114/115; one first run also showed two transient 5: lock fails, gone on re-run with the same mutation, the unmutated copy 115/115), so the check now catches the fault it names. (4) Rebase: w2380's SupportQueue.php differs from live e9109d1 only by #2380's addOnly additions (nothing of #2377 r2 lost); map_check on a fresh zip of the 8 rebased files vs mirror e9109d1: every line Go, exit 0. (5) Other suites, w2380 vs live e9109d1 copy: engine.php same fatal on both (the mirror has no app/migrations, so the migration file is missing; environment, not this change); r5a.php 65/66 vs 64/66 (both fail 'a second run adds nothing'; live alone also fails the shipped map byte-equal check, which this release fixes); route.php 8 checks, 1 failed on both (migration path not given); next_step.php 3 failed on both, the same checks (only timestamps differ); task_states, r5, lost_calls, pause_allow all pass on both. No regression from #2380.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21222,
+   "at": "2026-12-24T19:14:28Z"
   }
  ],
  "last_n": 21220
