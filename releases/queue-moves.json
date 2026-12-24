@@ -4838,6 +4838,18 @@
    },
    "n": 21545,
    "at": "2026-12-24T23:44:31Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "r6: changes. One, in the named-test commands (state 11). The chain-test block is in as I meant, and state 17 reads well at both sizes.\n\nI read every command against the check it stands for. Only the named-test block still differs. It is the same kind of gap as r5's, and I missed it in earlier rounds. donewhen.run_tests does three things the record's commands don't. I ran both on a small made-up zip and tests:\n- It stops a test after 120 seconds and counts that as a failure. The record's command lets it finish, so a test refused for time passes and there is nothing to correct.\n- It sets TV_APP to the test folder. tools/rules-tests/test_task_rules.php reads only that, never the folder it is given, so the record's command points it at /tmp/ov/app.\n- When release.json names no \"map\", it lays the zip's app/migrations/ files too. layover.py always leaves them out, so a test that reads one fails for a reason the check never had.\n\nMust change: the named-test block becomes\n\"The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). A test still running after 120 seconds fails, here and in the release check. Give the test the layover folder, never the mirror itself:\npython3 tools/page-audit/layover.py {zip} --mirror \"<mirror folder>\" --out \"<empty folder>\"\nexport $(... the same line as now ...)\nTV_APP=\"<that folder>/app\" timeout 120 {run} {test} \"<that folder>/app\"\"\nOnly when release.json names no \"map\" and the zip has app/migrations/ files, this line goes after layover.py's:\n\"unzip -oq {zip} \"app/migrations/*\" -d \"<that folder>\"\"\nWith these, all three made-up tests gave the check's own result.\n\nThe other commands match their checks, by reading:\n- zip check: send.py calls zipcheck.py with the same zip, mirror, session and three flags.\n- service lists: the same script, on the same lib files.\n- map and rules: the same check() functions, map, mirror and zip.\n- chain test: the same folders as pipeline_check, with and without the zip.\n- compare and claim: unchanged, run in r2.\n\nNot checked: the refusal code (not built), send.py and the workflow (not run), a real named test against the database this round, and take_claims' own refusal beside zipcheck's.\n\nSuggestions:\n- The check runs main's tools; the commands run the branch's. An older branch could give another answer. On the last 4 releases sent this way, 1 had check files changed on main since its base, none that would have mattered. Words, in every block that names the branch: \"on PR #{pr}'s branch, with main merged in\".\n- chain-test/fails, test stopped: if it stops without the zip too, nobody is named. Add: \"If it stops without the zip too: the builder says so on this ticket, and the session manager corrects the test.\"\n- The export line replaces a session's own database settings; the check keeps them (testdb.fill).\n- Another ticket, a gap in the release check: if the chain test stops early, after printing only failures live has too, pipeline_check lets the zip through. Shown with made-up output."
+   },
+   "n": 21546,
+   "at": "2026-12-24T23:45:40Z"
   }
  ],
  "last_n": 21538
