@@ -6852,6 +6852,17 @@
    },
    "n": 21287,
    "at": "2026-12-24T19:50:16Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA review, Build, round 2: Go. Reviewed the build at 610269ff4 (builder move 21280): fresh copies of site-new (SupportQueue.php md5 7278b4ce), with and without the live pause file, MariaDB lv_qa; the recorded diff matches site-new byte for byte, and the zip holds the same 5 files as release.json's scope. The round-1 findings (move 21271) are fixed. (1) working() now holds a paused ticket only while one of its tasks is Queued, unsent and not waiting on an event. r5 is 45/0 on base and new, with and without the pause file (round 1: 45/8 on new with the pause file). Its fixture change makes the Urgent-Resolving task a real wait, as r5t section 7 and task_states (e) did: made to the rule, not weakened. (2) The Undo now stands: my round-1 probe on new gives the undo ok, the task back to No-go after the derive, and 1 withdraw line (round 1: Withdrawn again, 2 lines). live_rederive (l) tests it with 4 checks, all PASS. (3) rerunMachineStops checks rowCount() === 1. (4) release.json names LIVE_BUDGET, verifyOnEntry's GET_LOCK and support_tick's printed held line as reviewed by reading. (5) The evidence says 52/0, and the map lists namesRelease, lastLine, ENGINE_FILES and verifyOnEntryLocked. Tests: live_rederive 52/0 on new with and without the pause file; on base it fails (FAIL lines, then a fatal error at live_rederive.php:108); scenario (a) PASS. Regression, before vs after, with and without the pause file: every FAIL and fatal line is identical. Passes: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, lost_calls 4/0, task_contract 31/0, r5 45/0, r5d 13/0, r5g 6/0, r5i 16/0, ticket_true 15/0, ticket_tz 8/0, test_support_pause, test_guard_sweep_r8. Failing the same on both sides: dispatch_ref 2, r5a 64/66 (65/66 with the pause file), r5f 2 (a fatal error with the pause file), lost_calls 3 and r5h 5 with the pause file, r5t's fatal error with it; task_states skips with it. no_dead_ends and session_door on main (since #2380's test commit ee074be1b) call #2380 code that is not on live, and stop on both sides alike. Their round-1 versions (6d8373e6a) give no_dead_ends 22/0 (no pause file) and session_door 96/97, identical before and after. php -l clean, PHP 8.0 only. map_check Go; rules_check.failure_problems empty (with the mirror). Conditions, not defects: the final zip is rebuilt after the #2380 rebase (both change SupportQueue.php as whole files), so live_rederive and this regression run again on the rebuilt files before the build gate; the build gate (--gate build --sha) is recorded on that final zip.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21288,
+   "at": "2026-12-24T19:50:22Z"
   }
  ],
  "last_n": 21273
