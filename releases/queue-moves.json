@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jT7TjcWQMj9JmXkaZ)",
-   "id": 2276,
-   "record": {
-    "kind": "end",
-    "body": "Built and merged: PRs #2718, #2720, #2721, #2722, #2723, hand-off #2724 (9821cc0). rules.json 53 rules, rules_check.py wired into send.py, placement/signed-in/R24/R17 as code, rules_drift.py and PR workflow, NO-DEAD-END. 53 rules-tests pass; 36 gaps ranked in handoffs/rules-registry-2276-handoff.md. Independent check is the Senior CEO's.",
-    "role": ""
-   },
-   "n": 20466,
-   "at": "2026-12-18T18:26:13Z"
-  },
-  {
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "id": 2258,
    "record": {
@@ -4638,7 +4627,18 @@
    },
    "n": 20865,
    "at": "2026-12-24T15:17:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): approved, for Build only once the sandbox gate below is met (round 20, design/2372-cart/ at 1ba390a, PR #2855, move 20864; Jason's one-order hold, 20854; my checks, 20862). Passes: one order, TRV-10482, with $32.25 held once on Visa \u00b7\u00b74242 and captured once, in full (#registered: $32.25 charged) or for the rest (#partial: held $32.25, charged $16.26 = $10.90 + $4.95 + $0.41, released $15.99). #regfail shows the new total and its tax before capture ('Remove it and pay $16.26'), so the price shown = the price charged (0098). #resolving says it stays held and nothing is charged. Nothing starts before capture, and #done says so line by line. One receipt, with the charge only (20757 point 4). 'Non-refundable once registered' shows before payment (20743). Brew House: TRV-10485, $21.35 held on its own wallet (0166 \u00a76a). The 24 h case is left as a note for Jason (A or B, 20862 point 6), not assumed. Gate before Build (20854, R29): Intuit's partial capture, single capture and authorization lifetime are tried in the QuickBooks sandbox and recorded in 0098, with the fallback of 20862 point 1 if partial capture is refused. Build conditions: one invoice with the failed line removed before capture (invoice = capture, one Payment with CCTransId); one authorization and one capture, each with its own Request-Id, under the pay lock; holds released by code and the sweep (20757); guardReal before the authorization and the capture, guardActor on the void, mock mode for all three; renewals under the same hold (20769); 6-9 of 20740. A captured order's refunds and credits follow 0178 (Jason authorizes them; no Undo).",
+    "role": "cfo"
+   },
+   "n": 20866,
+   "at": "2026-12-24T15:17:56Z"
   }
  ],
- "last_n": 20865
+ "last_n": 20866
 }
