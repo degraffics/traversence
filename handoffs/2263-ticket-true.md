@@ -32,3 +32,18 @@ Pre-existing on the live copy, unchanged: r4a.php 1 fail (addTaskAll), engine.ph
   task); one function each (`roleAt`, `answerer`) now says it.
 - Tests for a page that is not live yet must not land on main before it: a Done-when that names a test is verified against the live mirror, so
   r4's page tests go with r4's release, not before.
+
+# Release support-allow-2263.zip (#2263 moves 20668, 20669; Jason 2026-12-24)
+Built on Sync 2026-12-24 13:03 UTC (cfcf1f0). Map: `handoffs/2263-allow-map.json`.
+- The pause takes an allow list: `app/data/support-paused.json` `"allow": [2]`; `SupportRun::pause()` reads it, `paused($ticket)` is '' for an
+  allowed ticket, and `pauseSql('k.id')` keeps the sweep, the watchdog, lost calls and reclaim to the allowed tickets. A held ticket's task says
+  "Queued: the support queue is paused: … (only ticket #2 runs)". After Live: support-task.yml is re-enabled (Undo: its `/disable`).
+- "Waiting on" shows on Escalated and Pending only (Pending: its kind and detail), never on Resolved or Closed.
+- Done means Resolved: the queue's default list is "Open (not Resolved or Closed)".
+Tests: pause_allow.php 13/13 (new), ticket_true 15/15, page.php 36/36, r5t 59/59, r5 45/45, task_contract 31/31, task_states 37/37,
+no_dead_ends 22/22, ticket 27/27, b2_verify 31/31, b1_actions 35/35. related.php 1 fail, the same on the live copy.
+
+## What the system learned
+- A trailing `//` comment written into the middle of a one-line `if … elseif …` swallowed the `elseif`, and the status filter silently listed
+  every ticket. A filter test has to check that the rows it returns all match, not only that one row is present (pause_allow.php now does).
+- send.py runs the named tests itself, so it needs MYSQL_TEST_DSN in its environment.
