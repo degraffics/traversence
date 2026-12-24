@@ -6697,6 +6697,18 @@
    },
    "n": 21267,
    "at": "2026-12-24T19:43:08Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "Staff can't yet act on the warning. 1) The size line is cut off at 390 AND 1280 (over shots end 'Verify reads up to'/'up to 20 it'): the reason, the part that matters, is hidden. Let #dw-size wrap (white-space:normal; no ellipsis), recheck both widths. 2) Live line names the limit, not the fix. ': Verify reads up to 20 items' -> ': Verify reads up to 20 items; join or split them before Save'; ': item k is over 1,000 characters' -> ': item k is over 1,000 characters; split it before Save'. 3) maxlength=8000 still cuts a paste silently at 8,000 (the bug, moved), and the server's 8,005 refusal can't be reached. Drop maxlength (server refuses with the limit), or on reaching it the line reads '8,000 of 8,000 characters: the limit; a longer paste is cut, so shorten it or split the ticket'. 4) Held note reads as a chain of colons. 'Verify reads only part of it, so it is held: the Done-when has 23 items; Verify reads up to 20: join or split them (nothing was cut). \u270e in Details fixes it.' -> 'Held: Verify reads up to 20 items and this Done-when has 23 (nothing was cut). Join or split them:' followed by a 30px \u270e button that opens the Done-when form (R23, one button where it's shown; not a pointer to Details). 5) Items 21-23 and the held note don't look different from 1-20 in the shots; the wait colour must be visibly distinct (and not colour alone: prefix 'not read:' or a marker). The rest (8,000, numbers named, nothing cut, Refused line on the thread) lets staff do their job."
+   },
+   "n": 21268,
+   "at": "2026-12-24T19:43:11Z"
   }
  ],
  "last_n": 21253
