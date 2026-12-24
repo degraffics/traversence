@@ -179,6 +179,21 @@ def _back(s, words):
     return re.sub('\x00(\\d+)\x00', lambda m: "'%s'" % words[int(m.group(1))], s)
 
 
+PROOF = re.compile(r"\((" + r"tools/[\w-]+-tests/[\w./-]+\.(?:php|mjs|py|cjs)" + r"):\s*((?:[^()]|\([^()]*\))+)\)")
+
+
+def _proofs(text):
+    """Pure (#2263 B4): (text with each "(tools/…-tests/<file>: <PASS line words>[; <file>: <words>])" as \x01<i>\x01, [[(test, words)]]).
+    The item names the test that reads the check before it, and the words of that test's own PASS line."""
+    found = []
+
+    def rep(m):
+        inner = m.group(1) + ': ' + m.group(2)
+        found.append([(a.group(1), a.group(2).strip()) for a in re.finditer(r"(tools/[\w-]+-tests/[\w./-]+\.(?:php|mjs|py|cjs)):\s*(.+?)(?=;\s*tools/|$)", inner)])
+        return ' \x01%d\x01' % (len(found) - 1)
+    return PROOF.sub(rep, text), found
+
+
 def _segments(text):
     """Pure: the item's parts: split on ' · ' and ';' outside quotes."""
     s, words = _quotes(text)
@@ -274,7 +289,22 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
     ctx.setdefault('who', 'executive'); ctx.setdefault('sizes', list(WIDTHS)); ctx['why'] = ''
     sizes_named = []
     checks, tests = [], []
+    text, proofs = _proofs(text)
     for seg, words in _segments(text):
+        if '\x01' in seg:   # #2263 B4: a check the item proves by a named test: read through that test's own PASS line
+            parts = re.split(r'\s*\x01(\d+)\x01\s*', seg)
+            tail = parts[-1].strip(' ,')
+            share = tail if re.match(r'^(?:is|are|was|were)\b[\w\s-]{0,40}$', tail, re.I) else ''
+            for k in range(0, len(parts) - 1, 2):
+                piece = re.sub(r'^(?:(?:,|and|or)\s+)+|^,\s*', '', parts[k].strip(' ,')).strip()
+                piece = re.sub(r'^(?:same\b,?|manual\b:?|live\s*:)\s*', '', piece, flags=re.I).strip() or piece
+                pr = proofs[int(parts[k + 1])]
+                checks.append({'kind': 'bytest', 'text': _back(piece + (' ' + share if share else ''), words), 'proofs': pr})
+            if share or not tail:
+                continue
+            seg = re.sub(r'^(?:(?:,|and|or)\s+)+', '', tail).strip()
+            if not seg:
+                continue
         low = seg.lower()
         m = re.match(r'^same\b,?\s*(.*)$', seg, re.I)
         if m:
@@ -344,6 +374,7 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
         if c['kind'] == 'layout' and c['width'] and c['width'] not in ctx['sizes']:
             ctx['sizes'] = ctx['sizes'] + [c['width']]
     known = known if known is not None else {}
+    proved = sorted({t for c in checks if c['kind'] == 'bytest' for t, _ in c['proofs']})
     paths = []
     for t in tests:
         if '/' in t:
@@ -365,7 +396,7 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
         pages.append({'page': page, 'who': ctx['who'], 'sizes': list(ctx['sizes']), 'what': text[:300],
                       'shows': [c['words'] for c in checks if c['kind'] == 'words'],
                       'checks': [{k: c[k] for k in ('key', 'sel', 'op', 'n', 'words', 'all') if k in c} for c in checks if c['kind'] == 'sel']})
-    return {'ctx': ctx, 'pages': pages, 'tests': [p for p, _ in paths], 'checks': checks}
+    return {'ctx': ctx, 'pages': pages, 'tests': [p for p, _ in paths], 'checks': checks, 'runs': sorted(set([p for p, _ in paths]) | set(proved))}
 
 
 def merged_dw(items, plans):
@@ -399,6 +430,21 @@ def judge_item(item, plan, read_pages, test_results, url=''):
     for c in plan['checks']:
         if c['kind'] == 'unread':
             unread += 1; parts.append('%s: not read (%s)' % (c['text'], c['why'])); continue
+        if c['kind'] == 'bytest':   # #2263 B4: read through the test it names: that test's own PASS line, never the test's overall result
+            for t, w in c['proofs']:
+                r = next((x for x in test_results if x.get('test') == t), None)
+                lines = str((r or {}).get('output') or '').splitlines()
+                hit = lambda pre: [ln.strip() for ln in lines if ln.lstrip().startswith(pre) and w.lower() in ln.lower()]
+                p_, f_ = hit('PASS'), hit('FAIL')
+                if r is None or (r.get('ok') is not True and not p_ and not f_):
+                    unread += 1; parts.append('%s: not read (%s did not run: %s)' % (c['text'], t, (r or {}).get('why') or 'no result'))
+                elif f_:
+                    bad += 1; parts.append('%s: FAILED (%s: "%s")' % (c['text'], t, f_[0][:200]))
+                elif p_:
+                    good += 1; parts.append('%s: passed (%s: "%s"%s)' % (c['text'], t, p_[0][:200], ', %d lines' % len(p_) if len(p_) > 1 else ''))
+                else:
+                    unread += 1; parts.append('%s: not read (no line of %s says "%s")' % (c['text'], t, w[:120]))
+            continue
         if ctx.get('why') or not page:
             unread += 1; parts.append('%s: not read (%s)' % (c['text'], ctx.get('why') or 'it names no page to read it on')); continue
         for w in ([c['width']] if c['kind'] == 'layout' and c.get('width') else sizes):
@@ -495,7 +541,7 @@ def ticket_run(ticket, no, call, raw, mirror='', gh=None, record=False, out='liv
                 read_pages = json.load(open(f)).get('pages') or []
             except ValueError:
                 read_pages = []
-    tests = sorted({t for pl in plans for t in pl['tests']})
+    tests = sorted({t for pl in plans for t in pl.get('runs', pl['tests'])})
     results = (runner or donewhen.run_tests)([{'test': t, 'what': 'Done-when'} for t in tests], mirror, None) if tests and mirror else \
         [{'test': t, 'ok': None, 'why': 'no live mirror here to run it on'} for t in tests]
     run = os.environ.get('GITHUB_RUN_ID') and 'https://github.com/%s/actions/runs/%s' % (os.environ.get('GITHUB_REPOSITORY') or vr.REPO, os.environ['GITHUB_RUN_ID']) or 'by hand'

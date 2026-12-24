@@ -497,7 +497,7 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                     out.append({'test': t['test'], 'what': t['what'], 'ok': None, 'why': 'could not run in the release check: ' + cant}); continue
                 err = first_error(text)
                 out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (
-                    r.returncode, (err + ' … ' if err and err not in tail else '') + tail)})
+                    r.returncode, (err + ' … ' if err and err not in tail else '') + tail), 'output': text[-200000:]})   # #2263 B4: its PASS/FAIL lines, the evidence for the checks an item proves by it
             except subprocess.TimeoutExpired:
                 out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % timeout})
         return out

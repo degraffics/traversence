@@ -136,6 +136,38 @@ def test_judge_unread_is_never_a_nogo():
     assert v == 'Unread'
 
 
+# #2263 B4 (move 238): a check the item proves by a named test is read through that test's own PASS line
+B4 = ("Same, a file held by another ticket \u00b7 #du-claims row shows tag bad (tools/support-step3-tests/page.php: shows only the failing item); both buttons disabled; "
+      "no claim written (tools/support-step3-tests/page.php: no claim is written).")
+B4b = "Manual: a zip with a migration (tools/x-tests/g.php: a migration is refused), bootstrap.php (tools/x-tests/g.php: the never list is refused; tools/x-tests/h.php: never) is refused \u00b7 g.php."
+
+
+def test_a_check_proved_by_its_named_test():
+    pl = sv.item_plan({'n': 3, 'text': B4, 'pages': []}, ticket=2)
+    k = [(c['kind'], c['text']) for c in pl['checks']]
+    assert k == [('bytest', '#du-claims row shows tag bad'), ('unread', 'both buttons disabled'), ('bytest', 'no claim written')], k
+    assert pl['runs'] == ['tools/support-step3-tests/page.php'] and pl['tests'] == []   # run for its lines; not a whole-test check
+    out = 'PASS blocked: shows only the failing item, with who\nFAIL other: something else\nPASS blocked: no claim is written (only reads)\n'
+    v, ev = sv.judge_item({}, pl, [], [{'test': 'tools/support-step3-tests/page.php', 'ok': False, 'why': 'exit 1', 'output': out}])
+    assert v == 'Unread' and '#du-claims row shows tag bad: passed (tools/support-step3-tests/page.php: "PASS blocked: shows only the failing item, with who")' in ev
+    assert 'no claim written: passed' in ev and 'both buttons disabled: not read' in ev   # the test's other FAIL is not this check's
+    pl2 = sv.item_plan({'n': 3, 'text': B4.replace('; both buttons disabled', ''), 'pages': []}, ticket=2)
+    assert sv.judge_item({}, pl2, [], [{'test': 'tools/support-step3-tests/page.php', 'ok': True, 'output': out}])[0] == 'Go'
+
+
+def test_a_proved_check_fails_on_its_fail_line_and_is_unread_without_its_line():
+    pl = sv.item_plan({'n': 1, 'text': B4b, 'pages': []})
+    k = [(c['kind'], c['text'], len(c.get('proofs') or [])) for c in pl['checks']]
+    assert k == [('bytest', 'a zip with a migration is refused', 1), ('bytest', 'bootstrap.php is refused', 2), ('unread', 'test g.php', 0)], k   # "Manual:" read by its test; the shared "is refused"
+    r = [{'test': 'tools/x-tests/g.php', 'ok': False, 'output': 'FAIL direct: a migration is refused — x\nPASS the never list is refused\n'},
+         {'test': 'tools/x-tests/h.php', 'ok': True, 'output': 'PASS something\n'}]
+    v, ev = sv.judge_item({}, pl, [], r)
+    assert v == 'No-go' and 'test g.php: not read (no test named g.php' in ev and 'a zip with a migration is refused: FAILED (tools/x-tests/g.php: "FAIL direct: a migration is refused' in ev
+    assert 'bootstrap.php is refused: not read (no line of tools/x-tests/h.php says "never")' in ev
+    v, ev = sv.judge_item({}, pl, [], [{'test': 'tools/x-tests/g.php', 'ok': None, 'why': 'could not run: playwright'}])
+    assert v == 'Unread' and 'did not run: could not run: playwright' in ev
+
+
 def test_summary_line():
     res = [{'n': 1, 'verdict': 'Go'}, {'n': 2, 'verdict': 'No-go'}]
     assert sv.summary_line('TRV-1', 'sv-1', res, 240) == 'Verify by code TRV-1 (sv-1): recorded: move 240, verdicts item 1 Go; item 2 No-go'
