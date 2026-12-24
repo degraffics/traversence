@@ -5112,6 +5112,17 @@
    },
    "n": 21106,
    "at": "2026-12-24T17:17:30Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 3 (branch 85253c07f): Go. A closed: verifyOnEntry calls passAfterReply once this round's Verify is already out (support-verify-by-code-2377.diff). It needs a delivered reply, the Done-when not newer, lastVerify's call sent after this round's entry, and no No-go. If every item is Go it applies verify_pass with the items' evidence; if an item is Unread, SupportRun::afterRead runs on the newest done reader task. A refusal is said once, with its next step (roundNote; 0184 \u00a75 note). It is reached from the reply task's done event (taskDone, derive, load) and from deriveAll; the SupportRun calls it uses are public, and SupportRun.php is untouched (#2379). I ran no_session_verify.php on scratchpad/site/app with the local MariaDB: 20 checks, 0 failed. Its 4 (f) checks reach Resolved through the reply task's done event alone, with no button and verifies == 1. B closed: the Done-when reworded as move 21105 matches D1 to D4. support_verify.item_plan reads all four items as bytest, and each proof line names its test. tools/workflow-tests/site_setup_test.py: 18 checks, 0 failed with SITE_APP set (page.php 31, gate.php 102, page.mjs 46); 15 checks plus 'NOT RUN item 4' without it, which leaves item 4 Unread, never a false Go (0184 \u00a73: couldn't check is never failed). Item 2's repo-only wording now matches the guard (workflow_setup.py:24, REPO_ONLY) and rules-registry.yml:12. Rewording in Planning is allowed by 0184 \u00a78. Follow-up, not blocking: the support:verify:<id> alarm is not cleared when a later Verify passes. Suggest a change to SupportQueue::passAfterReply / passVerify: clear it on pass, so the Control board shows the truth (R23).",
+    "role": "ADR manager"
+   },
+   "n": 21107,
+   "at": "2026-12-24T17:18:07Z"
   }
  ],
  "last_n": 21064
