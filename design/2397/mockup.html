@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#2397: a refused release says why (mockup)</title>
+<!-- One state: mockup.html?s=01-in-flight. All of them: mockup.html. A look-alike with its own small stylesheet, not the site's source. -->
+<style>*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:14px/1.5 Inter,system-ui,sans-serif}
+.bg{position:relative;min-height:100vh;background:#bcb29c}
+.note{position:absolute;left:32px;top:28px;width:560px;color:#2A1D14}.note b{display:block;font:700 22px/1.3 Merriweather,Georgia,serif;margin-bottom:8px}.note p{margin:0 0 8px;font-size:15px}.note small{font-size:13px}
+.panel{margin-left:auto;width:min(30rem,calc(100vw - 6px));min-height:100vh;overflow:auto;background:#FFFBF2;border-left:1px solid #E3DBC6;padding:.8rem 1rem 1.4rem;position:relative}
+.x{position:absolute;top:.35rem;right:.5rem;font-size:22px;line-height:1;color:#6b5d49;background:none;border:0;padding:.2rem .4rem}
+.crumb{margin:0 2rem .2rem 0;font-size:12px;color:#6b5d49}h3{margin:0 0 .4rem;font-size:15px}.st{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:13.5px;margin:.4rem 0}
+.pill{border-radius:999px;padding:.05rem .5rem;font:600 11.5px Inter,sans-serif;border:1px solid currentColor;color:#8a5a00}
+h4{margin:.9rem 0 .35rem;font:700 14px Inter,sans-serif}h4 small{font-weight:400;color:#6b5d49}
+ul.runs{list-style:none;margin:0;padding:0;display:grid;gap:3px}.run{background:#F6F1E4;border:1px solid #E3DBC6;border-radius:.5rem;padding:.45rem .6rem;font-size:13px}.run p{margin:.15rem 0}
+.log{min-height:100vh;background:#1f242b;color:#d6dbe1;padding:16px;font:12px/1.65 ui-monospace,Menlo,Consolas,monospace}.log h3{font:600 14px Inter,sans-serif;color:#fff}.log p{margin:0 0 14px;color:#aeb6bf;font:13px/1.5 Inter,sans-serif}.log ol{margin:0 0 18px;padding:0;list-style:none}.log li{white-space:pre-wrap;overflow-wrap:anywhere}
+section{display:none}section.on{display:block}body.all section{display:block;border-bottom:8px solid #3E2B1F}
+@media(max-width:1100px){.note{display:none}}</style></head><body>
+<section id="00-today"><div class="bg"><div class="note"><b>Today</b><p>The real record (move 21400), for comparison. Eight names, none said to be the one that blocks, and a Next that was wrong.</p><small>Mockup note, not part of the page. The record is 519 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>release-send b092771a540d 569cee10d6: PR #2886 (support-reply-step-2393.zip) not sent: send.py refused it: The zip check didn&#x27;t pass (exit 1, 35 lines of output kept private); names: support-reply-step-2393.zip, app/data/support-queue-playbooks.json, app/lib/SupportQueue.php, app/lib/SupportRun.php, app/ui/faq/180-work-queue/0060-support-verify-now.md, tools/support-step5-tests/reply_step.php, tools/page-audit/faq_split.py, tools/page-audit/rules_gen.py. Next: the builder fixes the zip and pushes it to the branch.</p></li></ul></div></div></section>
+<section id="01-in-flight"><div class="bg"><div class="note"><b>In flight: #2393</b><p>The real case with the new words. The first two lines say what blocks it and who acts.</p><small>Mockup note, not part of the page. The record is 965 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: another release that isn&#x27;t live yet has the same file.<br>
+Next, the Project Manager: say on this ticket which release goes first, within the step&#x27;s own time allowed.<br>
+<br>
+File: app/lib/SupportRun.php<br>
+Held by: donewhen-whole-2387<br>
+Its session: session_01CXLi5jkxGNj998PySqXg77<br>
+Since: 2026-12-24 21:59 UTC<br>
+<br>
+If this release goes first: the other session gives the file up, then the builder pushes any commit to PR #2886. The zip and its gate records stand.<br>
+If the other goes first: after its Sync, the builder rebuilds the file on the newest live copy and pushes the new zip, which needs new Build records (and Tier 4 where required).<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: in-flight (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="02-released-since"><div class="bg"><div class="note"><b>In flight, holder gave it up since</b><p>The holder&#x27;s claim was returned before the record was written. The PM has nothing to decide, so the builder acts. The release time is an example.</p><small>Mockup note, not part of the page. The record is 942 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: another release had the same file, and has given it up since.<br>
+Next, the builder: see whether the file has changed on live since this zip&#x27;s Sync, within the step&#x27;s own time allowed.<br>
+<br>
+File: app/lib/SupportRun.php<br>
+Was held by: donewhen-whole-2387<br>
+Its session: session_01CXLi5jkxGNj998PySqXg77<br>
+Since: 2026-12-24 21:59 UTC<br>
+Given up: 2026-12-24 22:09 UTC, after this check ran<br>
+<br>
+If it has not changed: push any commit to PR #2886. The zip and its gate records stand.<br>
+If it has changed: rebuild the file on the newest live copy and push the new zip, which needs new Build records (and Tier 4 where required).<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: in-flight (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="03-holder-unread"><div class="bg"><div class="note"><b>In flight, holder not read back</b><p>The holder could not be confirmed from main, so it is not named. The builder reads it, then the PM decides.</p><small>Mockup note, not part of the page. The record is 780 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: another release that isn&#x27;t live yet has the same file.<br>
+Next, the builder: run the command below and write the holder&#x27;s name on this ticket, within the step&#x27;s own time allowed.<br>
+<br>
+File: app/lib/SupportRun.php<br>
+Held by: not shown (it couldn&#x27;t be read back)<br>
+<br>
+Then the Project Manager says on this ticket which release goes first.<br>
+If the command finds no holder now: the builder pushes any commit to PR #2886. The zip and its gate records stand.<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: in-flight (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="04-several"><div class="bg"><div class="note"><b>Several reasons at once</b><p>Example. Each reason is numbered with its own facts and Next. The one that waits on someone else comes first. Two places with one reason are a list.</p><small>Mockup note, not part of the page. The record is 1604 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent, 3 reasons: another release that isn&#x27;t live yet has the same file; and more below.<br>
+Next: each reason below names who does what, within the step&#x27;s own time allowed. One push can carry them all.<br>
+<br>
+1. Another release that isn&#x27;t live yet has the same file (in-flight)<br>
+File: app/lib/SupportRun.php<br>
+Held by: donewhen-whole-2387<br>
+Its session: session_01CXLi5jkxGNj998PySqXg77<br>
+Since: 2026-12-24 21:59 UTC<br>
+Next, the Project Manager: say on this ticket which release goes first.<br>
+If this release goes first: the other session gives the file up.<br>
+If the other goes first: after its Sync, the builder rebuilds the file on the newest live copy.<br>
+<br>
+2. The zip breaks a site rule (new-failure)<br>
+- app/lib/SupportQueue.php, line 412, rule R13 A new outside call goes through staging&#x27;s gate<br>
+- app/lib/SupportRun.php, line 1207, rule R01 Every method a file calls exists<br>
+Next, the builder: correct each line listed.<br>
+<br>
+3. The zip changes a part nobody claimed for it (unclaimed)<br>
+File: app/lib/SupportQueue.php<br>
+Part: replyDraft<br>
+Next, the builder: claim each part listed (python3 tools/page-audit/checkout.py claim &lt;file&gt;::&lt;part&gt; --change --why &quot;…&quot; --ticket 2393).<br>
+<br>
+When all are done: the builder pushes to PR #2886. A new zip needs new Build records (and Tier 4 where required); an unchanged zip keeps its records.<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886 (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="05-more-than-fit"><div class="bg"><div class="note"><b>More reasons than fit</b><p>Example. The list stops at a whole reason, before 3,000 characters; the rest are named by code. Places that share a reason are listed under it, four at most. The closing lines are always whole.</p><small>Mockup note, not part of the page. The record is 2693 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent, 9 reasons: another release that isn&#x27;t live yet has the same file; and more below.<br>
+Next: each reason below names who does what, within the step&#x27;s own time allowed. One push can carry them all.<br>
+<br>
+1. Another release that isn&#x27;t live yet has the same file (in-flight)<br>
+File: app/lib/SupportRun.php<br>
+Held by: donewhen-whole-2387<br>
+Its session: session_01CXLi5jkxGNj998PySqXg77<br>
+Since: 2026-12-24 21:59 UTC<br>
+Next, the Project Manager: say on this ticket which release goes first.<br>
+If this release goes first: the other session gives the file up.<br>
+If the other goes first: after its Sync, the builder rebuilds the file on the newest live copy.<br>
+<br>
+2. Another session has this part checked out (claimed)<br>
+File: app/lib/SupportQueue.php<br>
+Part: verifyOnEntry<br>
+Checked out by: session_01CXLi5hT79qEYe9Kewj454P<br>
+Since: 2026-12-24 21:40 UTC<br>
+Next, the Project Manager: say on this ticket which session goes first.<br>
+If this release goes first: the other session gives the part up.<br>
+If the other goes first: after its Sync, the builder rebuilds the file on the newest live copy.<br>
+<br>
+3. Live code still calls a function the old way (broken-caller)<br>
+File: app/lib/SupportQueue.php<br>
+Function: verifyItems<br>
+Next, the builder: keep the old arguments working, or change the callers in this zip.<br>
+If every call has been checked and fits: name the function in &quot;callers_checked&quot; in the handover json.<br>
+<br>
+4. A migration changes or removes data without saying so (migration)<br>
+File: app/migrations/2026-12-24_support_reply.sql<br>
+Next, the builder: add the reason to release.json as &quot;data_reason&quot;, and name anything it drops under &quot;removes&quot;.<br>
+<br>
+5. The zip would take out lines put live after it was built (stale-copy)<br>
+File: app/data/support-queue-playbooks.json<br>
+Lines: 6<br>
+Next, the builder: rebuild each file listed on the newest live copy, with only this release&#x27;s changes.<br>
+<br>
+6. The zip removes something that is live (drop)<br>
+File: app/lib/SupportQueue.php<br>
+Removed: replyWords<br>
+Next, the builder: put back what is listed.<br>
+If the removal is meant: the Tier 4 executive records a Prior Ruling Check on this ticket, then the builder names it in &quot;drops&quot; in the handover json. It then needs a Tier 4 record.<br>
+<br>
+And 3 more reasons: new-failure, unclaimed, faq-file. The full text has the details.<br>
+<br>
+When all are done: the builder pushes to PR #2886. A new zip needs new Build records (and Tier 4 where required); an unchanged zip keeps its records.<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886 (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="06-named-test"><div class="bg"><div class="note"><b>A failing named test</b><p>Example. The test&#x27;s output is never shown; two commands show it privately.</p><small>Mockup note, not part of the page. The record is 772 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: a test this release names fails.<br>
+Next, the builder: run each test listed with the commands below and correct what fails, within the step&#x27;s own time allowed.<br>
+<br>
+Test: tools/support-step5-tests/reply_step.php<br>
+<br>
+If only the test changes: push it to PR #2886. The zip and its gate records stand.<br>
+If the zip changes: push the new zip, which needs new Build records (and Tier 4 where required).<br>
+<br>
+The test&#x27;s output is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/layover.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --out &lt;empty folder&gt;<br>
+php tools/support-step5-tests/reply_step.php &lt;that folder&gt;/app<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: named-test (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="07-stale-copy"><div class="bg"><div class="note"><b>Stale copy</b><p>Example. The count of lines is shown, never a line.</p><small>Mockup note, not part of the page. The record is 700 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: the zip would take out lines put live after it was built.<br>
+Next, the builder: rebuild each file listed on the newest live copy, with only this release&#x27;s changes, within the step&#x27;s own time allowed.<br>
+<br>
+File: app/ui/faq/180-work-queue/0060-support-verify-now.md<br>
+Lines: 3<br>
+<br>
+Then push the new zip to PR #2886. It needs new Build records (and Tier 4 where required).<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: stale-copy (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="08-base-not-provable"><div class="bg"><div class="note"><b>Base not provable: #2387</b><p>The real case (move 21431) with the new words. No single file blocks it, so none is named.</p><small>Mockup note, not part of the page. The record is 786 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2387</p><h3>A support ticket&#x27;s Done-when is never cut silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5jkxGNj998PySqXg77.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5jkxGNj998PySqXg77 · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2888.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:41 PM MST</time></p><p>Not sent: the check couldn&#x27;t tell whether live has changed since this zip was built.<br>
+Next, the builder: on a full copy of the mirror, compare the zip&#x27;s files between its own Sync and the newest one (command below), within the step&#x27;s own time allowed.<br>
+<br>
+If none changed: put the newest Sync&#x27;s time in &quot;note&quot; in releases/handover/donewhen-whole-2387.json and push. The zip and its gate records stand.<br>
+If one changed: rebuild that file on the newest live copy and push the new zip, which needs new Build records (and Tier 4 where required).<br>
+<br>
+To compare, a session with a full copy of the mirror runs:<br>
+git -C &lt;mirror&gt; diff --name-only &lt;the zip&#x27;s Sync commit&gt; origin/main<br>
+<br>
+Release: donewhen-whole-2387.zip, PR #2888<br>
+Reason code: base-not-provable (exit 1)<br>
+release-send aba757f7084c 6297312b23</p></li></ul></div></div></section>
+<section id="09-missing-test"><div class="bg"><div class="note"><b>A missing test file</b><p>Example. The path comes from release.json, because the file itself is what is missing.</p><small>Mockup note, not part of the page. The record is 522 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: a test this release names isn&#x27;t in the repo.<br>
+Next, the builder: add each test file listed to PR #2886&#x27;s branch, within the step&#x27;s own time allowed.<br>
+<br>
+Test: tools/support-step5-tests/reply_step_requester_account.php<br>
+<br>
+Then push. The zip and its gate records stand.<br>
+If the name is wrong: correct it in release.json and push the new zip, which needs new Build records (and Tier 4 where required).<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: missing-tests (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="10-field-left-out"><div class="bg"><div class="note"><b>A field that could not be checked</b><p>Example. Only the line number is held back; the file, the rule and the Next stay.</p><small>Mockup note, not part of the page. The record is 674 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: the zip breaks a site rule.<br>
+Next, the builder: correct each line listed, within the step&#x27;s own time allowed.<br>
+<br>
+File: app/lib/SupportQueue.php, line not shown (it couldn&#x27;t be checked)<br>
+Rule: R13 A new outside call goes through staging&#x27;s gate<br>
+<br>
+Then push the new zip to PR #2886. It needs new Build records (and Tier 4 where required).<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: new-failure (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="11-unclassified"><div class="bg"><div class="note"><b>Reason not classified, ticket opened</b><p>Example. The tool gave no code, so a ticket opens for the tool. The builder still has a step.</p><small>Mockup note, not part of the page. The record is 783 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: reason not classified.<br>
+Next, the builder: run the command below and correct what it blocks, within the step&#x27;s own time allowed.<br>
+<br>
+If it blocks nothing: the builder says so on this ticket. The Project Manager then has this release wait on the ticket below, and the builder pushes any commit once that ticket is done.<br>
+Opened for the release tool: &quot;A refusal in send.py guard() has no reason code&quot;. Its number shows in the Work queue shortly.<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: unclassified (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="12-unclassified-open"><div class="bg"><div class="note"><b>Reason not classified, ticket already open</b><p>Example (the number is made up). It names the open ticket and opens no second one.</p><small>Mockup note, not part of the page. The record is 780 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: reason not classified.<br>
+Next, the builder: run the command below and correct what it blocks, within the step&#x27;s own time allowed.<br>
+<br>
+If it blocks nothing: the builder says so on this ticket. The Project Manager then has this release wait on the ticket below, and the builder pushes any commit once that ticket is done.<br>
+Already open for the release tool: #2411 &quot;A refusal in send.py guard() has no reason code&quot;. No second ticket was opened.<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: unclassified (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="13-long-names"><div class="bg"><div class="note"><b>Longest names</b><p>Stress test: the longest path and the longest function name on the mirror (32 characters), to prove they wrap at 390.</p><small>Mockup note, not part of the page. The record is 924 characters (limit 3,000).</small></div>
+<div class="panel"><button class="x" aria-label="Close">×</button><p class="crumb">Work queue · #2393</p><h3>The Reply step never blocks Resolved silently</h3><p class="st"><span class="pill">Working</span> <span>With session_01CXLi5i2iF2ayR9akzNhTjQ.</span></p>
+<h4>Sessions on it <small>worked by session_01CXLi5i2iF2ayR9akzNhTjQ · owned by system · Project Manager</small></h4>
+<ul class="runs"><li class="run"><p><b>Builder</b> claimed files · <time>Dec 24, 3:02 PM MST</time></p><p>Handed over as PR #2886.</p></li>
+<li class="run rec"><p><b>release-send (workflow)</b> reported a result · <time>Dec 24, 3:11 PM MST</time></p><p>Not sent: the zip removes something that is live.<br>
+Next, the builder: put back what is listed, within the step&#x27;s own time allowed.<br>
+<br>
+File: app/ui/faq/030-the-directory-get-local/2520-what-happens-when-your-crawler-can-t-confirm-a-business.md<br>
+Removed: sizeOfBlackWhiteBlackRunBothWays<br>
+<br>
+Then push the new zip to PR #2886. It needs new Build records (and Tier 4 where required).<br>
+If the removal is meant: the Tier 4 executive records a Prior Ruling Check on this ticket, then the builder names it in &quot;drops&quot; in the handover json and pushes. That way the zip stays the same, and it needs a Tier 4 record.<br>
+<br>
+The full text is private. To read it, a session with the mirror runs:<br>
+python3 tools/page-audit/zipcheck.py releases/handover/support-reply-step-2393.zip --mirror &lt;mirror&gt; --session session_01CXLi5i2iF2ayR9akzNhTjQ<br>
+<br>
+Release: support-reply-step-2393.zip, PR #2886<br>
+Reason code: drop (exit 1)<br>
+release-send b092771a540d 569cee10d6</p></li></ul></div></div></section>
+<section id="14-run-log"><div class="log"><h3>release-send · land</h3><p>The matching lines in the public GitHub Actions log: one headline, one line per reason, then where the Next is.</p><ol><li>PR #2886 (support-reply-step-2393.zip) not sent (exit 1), 1 reason</li><li>  in-flight: app/lib/SupportRun.php, held by donewhen-whole-2387, its session session_01CXLi5jkxGNj998PySqXg77, since 2026-12-24 21:59 UTC</li><li>Next steps: on ticket #2393, https://traversence.com/admin/config/control#wq-2393</li></ol><ol><li>PR #2888 (donewhen-whole-2387.zip) not sent (exit 1), 1 reason</li><li>  base-not-provable: the check couldn&#x27;t tell whether live has changed since this zip was built</li><li>Next steps: on ticket #2387, https://traversence.com/admin/config/control#wq-2387</li></ol><ol><li>PR #2886 (support-reply-step-2393.zip) not sent (exit 1), 3 reasons</li><li>  in-flight: app/lib/SupportRun.php, held by donewhen-whole-2387, its session session_01CXLi5jkxGNj998PySqXg77, since 2026-12-24 21:59 UTC</li><li>  new-failure: app/lib/SupportQueue.php, line 412, rule R13 A new outside call goes through staging&#x27;s gate</li><li>  new-failure: app/lib/SupportRun.php, line 1207, rule R01 Every method a file calls exists</li><li>  unclaimed: app/lib/SupportQueue.php, part replyDraft</li><li>Next steps: on ticket #2393, https://traversence.com/admin/config/control#wq-2393</li></ol><ol><li>PR #2886 (support-reply-step-2393.zip) not sent (exit 1), 1 reason</li><li>  unclassified: reason not classified</li><li>Next steps: on ticket #2393, https://traversence.com/admin/config/control#wq-2393</li></ol></div></section>
+<script>var k=new URLSearchParams(location.search).get('s'),n=k&&document.getElementById(k);if(n)n.classList.add('on');else document.body.classList.add('all');</script></body></html>
