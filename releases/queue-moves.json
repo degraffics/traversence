@@ -4802,6 +4802,18 @@
    },
    "n": 21542,
    "at": "2026-12-24T23:44:05Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r6: pass. Mockup r6 at ceecc9806. State 17's commands now name one folder the same way from start to end, the second folder has its own name, \"last three commands\" matches what is drawn, and \"Never give the test the mirror itself\" no longer conflicts with the commands under it (my r5 suggestion, 21533). Read against pipeline_check in send.py, the folders are the ones it builds: live's lib and admin, with only the zip's app/lib/ files on top.\nLooked at: state 17's two PNGs, and the text of every state against r5: only 17 changed. The record is 1,882 characters.\nMeasured again (Chromium): no sideways scroll in state 17 at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the long cp and unzip lines wrap at their spaces and hyphens. The other 21 states still have none. Lines 1 and 2 did not change.\nNot checked: the real signed-in page; browsers other than Chromium; the commands (I did not run them; the brief says they were run); the forms words.md describes but doesn't draw, which I only read.\nSuggestions:\n1. State 17: put a blank line above the second \"mkdir -p\". At 390 the eight commands wrap to about 16 lines with no gap, so \"last three commands\" is hard to count; the gap would show where the run without the zip starts. No words change."
+   },
+   "n": 21543,
+   "at": "2026-12-24T23:44:10Z"
   }
  ],
  "last_n": 21538
