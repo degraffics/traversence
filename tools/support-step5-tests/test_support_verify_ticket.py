@@ -63,9 +63,26 @@ def test_the_query_is_carried_and_its_placeholder_filled():
     assert v == 'Unread' and '#a shows \'b\': not read (its page holds a placeholder <other>' in ev
 
 
+def test_founder_items_are_read_as_the_test_founder():
+    pl = sv.item_plan({'n': 1, 'text': '/admin/config/directupload \u00b7 as the Founder \u00b7 #du-ticket shows "TRV-1"', 'pages': []})
+    assert pl['ctx']['who'] == 'founder' and pl['ctx']['why'] == '' and pl['pages'][0]['who'] == 'founder'
+    pl = sv.item_plan({'n': 1, 'text': '/admin/config/directupload \u00b7 Test Founder \u00b7 shows "TRV-1"', 'pages': []})
+    assert pl['pages'][0]['who'] == 'founder'
+    ex = sv.item_plan({'n': 2, 'text': '/admin/config/directupload \u00b7 Non-Founder (Test Executive) \u00b7 shows "TRV-1"', 'pages': []})
+    assert ex['pages'][0]['who'] == 'executive'
+    dw = sv.merged_dw([{'n': 1, 'text': 'a'}, {'n': 2, 'text': 'b'}], [pl, ex])
+    assert sorted(p['who'] for p in dw['pages']) == ['executive', 'founder']   # one read per page and login: the same page as both
+    v, ev = sv.judge_item({}, pl, [{'page': '/admin/config/directupload', 'width': 1280, 'read': False, 'why': 'CHECK_ACCOUNTS has no staff.founder login yet'},
+                                    {'page': '/admin/config/directupload', 'width': 390, 'read': False, 'why': 'CHECK_ACCOUNTS has no staff.founder login yet'}], [])
+    assert v == 'Unread' and 'no staff.founder login' in ev   # no test Founder in the block: Unread, never a pass
+    both = [{'page': '/admin/config/directupload', 'who': 'founder', 'width': w, 'read': True, 'wide': True, 'shows': [{'words': 'TRV-1', 'found': True}]} for w in (1280, 390)] \
+        + [{'page': '/admin/config/directupload', 'who': 'executive', 'width': w, 'read': True, 'wide': True, 'shows': [{'words': 'TRV-1', 'found': False}]} for w in (1280, 390)]
+    assert sv.judge_item({}, pl, both, [])[0] == 'Go' and sv.judge_item({}, ex, both, [])[0] == 'No-go'   # each item judged on its own login's read
+
+
 def test_a_condition_the_code_cant_set_is_unread_never_read_bare():
     p1, p2, _, _ = plans(T2)
-    assert p1['pages'] == [] and 'Founder' in p1['ctx']['why']   # the live read is the test Executive's: never read as the Founder's page
+    assert [(x['page'], x['who']) for x in p1['pages']] == [('/admin/config/directupload?ticket=2', 'founder')] and p1['ctx']['why'] == ''   # #2263 move 20671: read as the test Founder
     assert p2['pages'] == [] and 'ticket at Planning or with no Done-when' in p2['ctx']['why']
     assert sv.item_plan({'n': 1, 'text': '/admin/config/directupload with no ticket \u00b7 #a lists 2 items', 'pages': []})['pages'][0]['page'] == '/admin/config/directupload'
 

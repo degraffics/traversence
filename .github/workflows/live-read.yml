@@ -1,5 +1,6 @@
 # Live read for building (Jason, 2026-11-23: "this is why we have those accounts, we use them for building and audits").
-# Run by hand only (a build session starts it): signs in as the test Executive from CHECK_ACCOUNTS through the page checks'
+# Run by hand only (a build session starts it): signs in as the test Executive (or, with as=founder or read=founder, the test Founder:
+# #2263 move 20671, for the Founder-only pages) from CHECK_ACCOUNTS through the page checks'
 # kit (tools/page-audit/check-kit.mjs), opens only the named admin pages, presses nothing, and keeps what they show as
 # this run's artifact for one day. Nothing is committed; nothing on the site changes (tools/page-audit/live-read.mjs).
 name: Live read (build)
@@ -12,7 +13,7 @@ on:
       read:
         description: 'What to read'
         type: choice
-        options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify, report, expected, support]
+        options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify, report, expected, support, founder]
         default: orders
       order_id:
         description: "The order's number (for: order), the crawler run's (for: ir0001, default 1290), the search (for: rows), a service's name (for: card), or a ticket (for: verify: its releases and sandbox checks, ticket.json), or a support ticket's number (for: support; none = the first the list links to)"
@@ -26,6 +27,11 @@ on:
         description: "For: verify, the pages a Done when names, comma-separated (/admin/config/register,/listing/x): admin as the test Executive, others signed out, 1280 and 390 (#2067 r2j)"
         type: string
         default: ''
+      as:
+        description: "#2263: the test login the pages are read as: executive, or founder (the test Founder, for the Founder-only pages; read=founder always is). It presses nothing either way"
+        type: choice
+        options: [executive, founder]
+        default: executive
       to_log:
         description: "Also print the pages' text in this run's log (deleted by the session once read)"
         type: boolean
@@ -102,6 +108,7 @@ jobs:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
           READ: ${{ inputs.read }}
+          AS: ${{ inputs.as }}
           ORDER_ID: ${{ inputs.order_id }}
           TABLE: ${{ inputs.table }}
           TICKET: ${{ inputs.read == 'verify' && inputs.order_id || '' }}

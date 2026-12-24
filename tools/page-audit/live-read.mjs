@@ -15,6 +15,11 @@
 // Undo, is no text: #3's verify saw no Undo). A page that couldn't be read is read again once; donewhen.json says for each page
 // whether it was read and whether the Done when's quoted words are on it. SCHEMA=1: the live tables' structure (config/verify_schema,
 // no rows) into schema.sql, for the call's test database (#14's m2b: "no schema in the test database").
+// #2263 move 20671 (Jason, 2026-12-24: "If no founder test account exists then we must have one"): AS=founder (or READ=founder) signs in
+// as the test Founder (CHECK_ACCOUNTS' staff.founder) instead, for the Founder-only pages (/admin/config/directupload…); a Done-when page
+// whose who is 'founder' is read as the test Founder, in its own signed-in window. The same read-only fence: every request after the
+// sign-in that isn't a GET or HEAD is refused in the browser, and the site itself refuses the test Founder every ruling, approval,
+// setting and money action (StaffLogin::asTest). A block without staff.founder: those pages are not read, and said so (never a pass).
 import { chromium } from 'playwright';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -77,14 +82,19 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // (the number in the order/run field; with none, the first ticket the list links to), at 1280 and 390, each page's HTML kept with its text and picture;
   // a page with next to no text is an error, never a pass (a blank page answers 200)
   support: () => [SUPPORT_LIST, ...(/^\d{1,9}$/.test(ID) ? [`/admin/dashboard/support/${ID}`] : [])],
+  // founder (#2263 move 20671): the Founder-only pages as the test Founder reads them (Direct upload, with the ticket in the order/run field)
+  founder: () => [`/admin/config/directupload${/^\d{1,9}$/.test(ID) ? '?ticket=' + ID : ''}`],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
 if (!PAGES[READ]) fail(`READ must be one of: ${Object.keys(PAGES).join(', ')}.`);
 const paths = PAGES[READ]();
 if (!paths) fail(READ === 'card' ? 'For card, put the service\'s name (letters, digits, spaces and . ( ) & \' -) in the order/run field.' : READ === 'meta' || READ === 'rows' ? 'TABLE must be an operational table\'s name (letters, digits and _; no tables of people), and the search letters, digits and _ :.-' : 'ORDER_ID must be the order\'s number (digits only).');
-const exec = ACC?.staff?.executive;
-if (!exec) fail('CHECK_ACCOUNTS has no staff.executive login (System Configuration → Test accounts).');
+const AS = READ === 'founder' || String(process.env.AS || '').trim() === 'founder' ? 'founder' : 'executive';   // #2263: the login the named pages are read as
+const NAME = { executive: 'the test Executive', founder: 'the test Founder' };
+const NO_FOUNDER = 'CHECK_ACCOUNTS has no staff.founder login yet (System Configuration → Test accounts: Replace sign-ins makes it and writes the secret)';
+const exec = ACC?.staff?.[AS];
+if (!exec) fail(AS === 'founder' ? NO_FOUNDER + '.' : 'CHECK_ACCOUNTS has no staff.executive login (System Configuration → Test accounts).');
 mkdirSync(OUT, { recursive: true });
 
 // #2067 r2j: the Done when's pages (verify only)
@@ -138,23 +148,35 @@ try {
       const line = `${w}px ${path}: HTTP ${res.status()}, landed on ${read.url}, ${read.text.length} characters, ${read.links.length} admin links, no sideways scroll: ${read.wide} (page ${read.scrollW} wide in ${read.viewW}${read.wide ? '' : '; past the edge: ' + (read.sticksOut || []).join('; ')}), font size: body ${read.fonts?.body || '?'}, ticket number ${read.fonts?.ticketNumber || 'none on page'}, writes refused: ${refused}, layout: ${JSON.stringify(read.layout)}`;
       summary.push(line); console.log(line);
       if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's text; the session deletes this run's log once read)`); console.log(read.text); console.log('::endgroup::'); }
-      if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent the test Executive back to sign in.`);
+      if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent ${NAME[AS]} back to sign in.`);
     }
   }
   if (READ === 'verify' && dwPages.length) {   // #2067 r2j: every page the Done when names, read before the call judges
     let pub = null; const pubPage = async () => { if (!pub) { pub = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } }); await pub.route('**/*', (r) => (['GET', 'HEAD'].includes(r.request().method()) ? r.continue() : r.abort())); } return pub.newPage(); };
+    // #2263: a page read as the other test login (founder or executive) signs that login in once, in its own window, with the same fence
+    const other = {}; const otherPage = async (who) => {
+      if (other[who] !== undefined) return other[who];
+      const a = ACC?.staff?.[who]; if (!a) return (other[who] = null);
+      const c = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } });
+      try { await staffIn(c, a); } catch (e) { console.log(`::warning::${NAME[who] || who} couldn't sign in: ${String(e.message || e).slice(0, 160)}`); return (other[who] = null); }
+      await c.route('**/*', (r) => (['GET', 'HEAD'].includes(r.request().method()) ? r.continue() : r.abort()));
+      return (other[who] = await c.newPage());
+    };
     const out = []; let pp = null;
     for (const d of dwPages) for (const w of (d.sizes || [1280, 390])) {
-      const pg = d.who === 'executive' ? p : (pp ||= await pubPage());
+      const who = d.who === 'founder' || d.who === 'executive' ? d.who : 'public';
+      const pg = who === AS ? p : who === 'public' ? (pp ||= await pubPage()) : await otherPage(who);
+      if (!pg) { const why = who === 'founder' ? NO_FOUNDER : `CHECK_ACCOUNTS has no staff.${who} login, or it couldn't sign in`; out.push({ page: d.page, who: d.who, width: w, what: d.what, read: false, why }); summary.push(`Done when ${w}px ${d.page} (${NAME[who]}): NOT read (${why})`); console.log(summary[summary.length - 1]); continue; }
       let r = await readDw(pg, d, w, SITE, OUT);
       if (!r.read) { await pg.waitForTimeout(20000); const again = await readDw(pg, d, w, SITE, OUT); r = { ...again, reread: true, first_why: r.why }; }   // read again once
       out.push({ page: d.page, who: d.who, width: w, what: d.what, ...r });
-      const line = `Done when ${w}px ${d.page} (${d.who === 'executive' ? 'test Executive' : 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}${r.read ? `; page ${r.scrollW} wide in a ${r.viewW} window (${r.wide ? 'no sideways scroll' : 'SIDEWAYS SCROLL' + ((r.sticksOut || []).length ? ', past the edge: ' + r.sticksOut.join('; ') : '')}); font size: body ${r.fonts?.body || '?'}, ticket number ${r.fonts?.ticketNumber || 'not on the page'}` : ''}${(r.checks || []).length ? '; checks: ' + r.checks.map((c) => `${c.key} ${c.ok === true ? 'passed' : c.ok === false ? 'FAILED' : 'not read'} (${c.why || c.saw || ''})`).join(', ') : ''}`;   // #2263 B3: the item's selector checks
+      const line = `Done when ${w}px ${d.page} (${NAME[who] || 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}${r.read ? `; page ${r.scrollW} wide in a ${r.viewW} window (${r.wide ? 'no sideways scroll' : 'SIDEWAYS SCROLL' + ((r.sticksOut || []).length ? ', past the edge: ' + r.sticksOut.join('; ') : '')}); font size: body ${r.fonts?.body || '?'}, ticket number ${r.fonts?.ticketNumber || 'not on the page'}` : ''}${(r.checks || []).length ? '; checks: ' + r.checks.map((c) => `${c.key} ${c.ok === true ? 'passed' : c.ok === false ? 'FAILED' : 'not read'} (${c.why || c.saw || ''})`).join(', ') : ''}`;   // #2263 B3: the item's selector checks
       summary.push(line); console.log(line);
     }
     const unread = [...new Set(out.filter((x) => !x.read).map((x) => `${x.page} at ${x.width} (${x.why})`))];
     writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: out, unread }, null, 1));
     if (pub) await pub.close();
+    for (const x of Object.values(other)) if (x) await x.context().close();
   } else if (READ === 'verify') writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: [], unread: [], note: dwSpec ? 'its Done when names no page' : 'no Done when given to the read' }, null, 1));
   if ((READ === 'verify' && process.env.SCHEMA === '1') || READ === 'schema') {   // #2067 r2j: the live tables' structure (no rows) for the call's test database
     const sc = await p.evaluate(async () => {

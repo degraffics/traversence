@@ -156,7 +156,7 @@ def ticket_items(raw):
 QUOTED = re.compile(r"(?<![A-Za-z])'((?:[^']|'(?=[A-Za-z]))+?)'(?![A-Za-z])|\"([^\"]+?)\"|\u2018([^\u2019]+?)\u2019|\u201c([^\u201d]+?)\u201d")
 SELECTOR = r"(?<![\w/])(?:[a-z][a-z0-9]*)?(?:#[A-Za-z][\w-]*|\.[a-z][\w-]*|\[[\w-]+(?:[~|^$*]?=[^\]]+)?\])(?:[#.][\w-]+|\[[^\]]+\])*"
 PAGE_AT = re.compile(r"^(?:(?:on|in|at|open)\s+)?(/(?:admin|business|member|account|trvgo|listing)(?:/[\w.-]+)*)(\?[^\s]*)?\s*(.*)$", re.I)
-WHO = re.compile(r"^(?:(?:as|signed in as|read by)\s+)?(?:the\s+|a\s+)?(founder|jason|test executive|executive|non-founder(?:\s*\((?:the\s+)?test executive\))?|signed out|visitor|public)(?:'s login)?$", re.I)
+WHO = re.compile(r"^(?:(?:as|signed in as|read by)\s+)?(?:the\s+|a\s+)?(founder|test founder|jason|test executive|executive|non-founder(?:\s*\((?:the\s+)?test executive\))?|signed out|visitor|public)(?:'s login)?$", re.I)
 SIZES = re.compile(r"^(?:at\s+)?\d{3,4}(?:px)?(?:\s*(?:,|and|&)\s*\d{3,4}(?:px)?)*$", re.I)
 FILES = r"[\w.-]+\.(?:php|mjs|py|cjs)"
 TESTS = re.compile(r"^(?:(?:the\s+)?tests?(?:\s+files?)?:?\s+)?(" + FILES + r"(?:\s*(?:,|and)\s*" + FILES + r")*)(?:\s+pass(?:es)?)?$", re.I)
@@ -339,7 +339,7 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
                 continue
         if WHO.match(seg):
             w = WHO.match(seg).group(1).lower()
-            ctx['who'] = 'founder' if w in ('founder', 'jason') else 'public' if w in ('signed out', 'visitor', 'public') else 'executive'
+            ctx['who'] = 'founder' if w in ('founder', 'test founder', 'jason') else 'public' if w in ('signed out', 'visitor', 'public') else 'executive'
             continue
         if SIZES.match(seg):
             sizes_named = [int(x) for x in re.findall(r'\d{3,4}', seg)]
@@ -368,8 +368,8 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
         else:
             ctx['why'] = ctx['why'] or 'its page holds a placeholder %s the code can\'t fill' % hole.group(0)
     ctx['page'] = page
-    if ctx['who'] == 'founder':
-        ctx['why'] = ctx['why'] or "it reads as the Founder; the live read signs in only as the test Executive"
+    # #2263 move 20671: an item read as the Founder is read as the test Founder (CHECK_ACCOUNTS' staff.founder; live-read.mjs signs it in
+    # for those pages, pressing nothing); a block without it says so on the page's read (Unread, never a pass)
     for c in checks:   # a layout check names its width: read the page at it too
         if c['kind'] == 'layout' and c['width'] and c['width'] not in ctx['sizes']:
             ctx['sizes'] = ctx['sizes'] + [c['width']]
@@ -425,7 +425,7 @@ def judge_item(item, plan, read_pages, test_results, url=''):
     """Pure: (verdict, evidence) for one item: each check it names, read and passed, read and failed, or not read (and why)."""
     ctx, parts, bad, unread, good = plan['ctx'], [], 0, 0, 0
     page = ctx.get('page') or ''
-    reads = {int(x.get('width') or 0): x for x in read_pages if x.get('page') == page}
+    reads = {int(x.get('width') or 0): x for x in read_pages if x.get('page') == page and x.get('who', ctx.get('who')) == ctx.get('who')}   # #2263: the page as the item's own login
     sizes = ctx.get('sizes') or list(WIDTHS)
     for c in plan['checks']:
         if c['kind'] == 'unread':
