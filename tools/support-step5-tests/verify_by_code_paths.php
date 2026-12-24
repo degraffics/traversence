@@ -21,6 +21,7 @@ SupportQueue::reset(); $S::ensure($pdo);
 $sent = []; $runner = 'active';
 $R::$sender = function (string $ev, array $p) use (&$sent): string { $sent[] = [$ev, $p]; return ''; };
 $R::$runnerState = function (string $file) use (&$runner): ?string { return $runner; };
+$R::$replySender = fn ($p, $t, $title, $body, $thing) => ['pulse' => 'delivered', 'email' => 'held', 'detail' => 'quiet hours (test)'];   // #2393: the Reply step's runner drafts it at the Go; held here, so these cases deliver it by hand as before (the drafted reply's own cases: reply_step.php)
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 $verifies = function (int $id) use (&$sent) { return count(array_filter($sent, fn ($s) => $s[0] === 'support-verify' && (int) ($s[1]['ticket'] ?? 0) === $id)); };
 $lines = fn (int $k, string $like) => (int) $pdo->query('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ' . $k . ' AND body LIKE ' . $pdo->quote($like))->fetchColumn();
