@@ -1,0 +1,14 @@
+{
+  "_why": "#2383 item 2: the local test database the tests and send.py use when the environment names none, so commands run plainly (no env prefix) and match their allow rules. Loopback only, never a live database; the same values as .github/actions/site-test-setup/action.yml (MariaDB 10.11, tv/tv, lv_main). Not a secret. A session's own MariaDB elsewhere goes in tools/test-db.local.json (gitignored), which wins over this file; the environment wins over both.",
+  "MYSQL_TEST_DSN": "mysql:host=127.0.0.1;dbname=lv_main",
+  "MYSQL_TEST_USER": "tv",
+  "MYSQL_TEST_PASS": "tv",
+  "DB_HOST": "127.0.0.1",
+  "DB_DATABASE": "lv_main",
+  "DB_USERNAME": "tv",
+  "DB_PASSWORD": "tv",
+  "BENCH_DB_HOST": "127.0.0.1",
+  "BENCH_DB_NAME": "lv_main",
+  "BENCH_DB_USER": "tv",
+  "BENCH_DB_PASS": "tv"
+}

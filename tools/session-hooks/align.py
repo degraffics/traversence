@@ -208,6 +208,31 @@ def gh_problem(tk, c):
     return ''
 
 
+HANDED = ('releases/inbox/', 'releases/handover/')
+
+
+def branch_adds_release(where):
+    """#2383: the checked-out branch adds a release (releases/inbox/ or releases/handover/) against origin/main: a local read, never
+    the network (the hook has 15 seconds and fails open)."""
+    p = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', 'origin/main...HEAD'], cwd=where, capture_output=True, text=True)
+    return p.returncode == 0 and any(n.startswith(HANDED) for n in p.stdout.split())
+
+
+def release_problem(tk, c, where):
+    """#2383 (moves 21159, 21165), behind release_send_only: a session hands a release over and never sends or merges it itself;
+    release-send.yml does both by code once every gate on its ticket is Go."""
+    if not c.get('release_send_only') or not tk:
+        return ''
+    cmd = os.path.basename(tk[0])
+    if cmd.startswith('python') and any(t.endswith('tools/page-audit/send.py') or t == 'send.py' for t in tk[1:3]):
+        return 'send.py run by a session (the workflow sends a handed-over release)'
+    if cmd == 'gh':
+        merge = ('pr' in tk and 'merge' in tk) or any(re.search(r'pulls/\d+/merge$', x.strip('/')) for x in tk)
+        if merge and branch_adds_release(where):
+            return 'a merge of a release PR by a session (release-send.yml merges it once its gates are Go)'
+    return ''
+
+
 def site_problem(tk, c):
     cmd = os.path.basename(tk[0]) if tk else ''
     hosts = c.get('live_hosts', [])
@@ -234,25 +259,30 @@ def pre(event, env, root=ROOT):
     c = cfg(root)
     rp = role_params(role_of(env), root)
     command = str((event.get('tool_input') or {}).get('command') or '')
+    rel = 'a release is handed over on a claude/ PR (releases/handover/)' if c.get('release_send_only') else 'a release goes through send.py'
     for seg in segments(command):
         tk = words(seg)
         if not tk:
             continue
         cmd = os.path.basename(tk[0])
-        why = ''
+        why = release_problem(tk, c, event.get('cwd') or root)
+        if why:
+            return 2, ('Refused by the session-alignment hook (#2383): %s, in `%s`. Next: commit releases/handover/<stem>.zip and <stem>.json '
+                       '({"ticket", "note": "… built on Sync: <time>", "session"}) on a claude/ branch and open its PR; record each gate with '
+                       'queue.py record <id> decision --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, seg[:120]))
         if rp['tools'] is not None and cmd not in rp['tools']:
             return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s). Next: do it through the role that owns it, or '
                        'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), rp['escalation']))
         if cmd == 'git' and 'push' in tk:
             why = push_problem(tk, event.get('cwd') or root, c)
             if why:
-                nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; a release goes through send.py, a ticket move through queue.py'
+                nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; %s, a ticket move through queue.py' % rel
         elif cmd == 'gh':
             why = gh_problem(tk, c)
-            nxt = 'change files on a claude/<topic> branch and open a PR (R2); a release goes through send.py, a ticket move through queue.py'
+            nxt = 'change files on a claude/<topic> branch and open a PR (R2); %s, a ticket move through queue.py' % rel
         else:
             why = site_problem(tk, c)
-            nxt = 'send a change as a release with send.py, move a ticket with queue.py or support_move.py, read the live site with live-read.yml'
+            nxt = ('hand a change over as a release (releases/handover/ on a claude/ PR)' if c.get('release_send_only') else 'send a change as a release with send.py') + ', move a ticket with queue.py or support_move.py, read the live site with live-read.yml'
         if why:
             return 2, ('Refused by the session-alignment hook (#2276 move 20505): %s, in `%s`. Work reaches main and the live site only through the gated tools '
                        '(send.py, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (why, seg[:120], nxt))
@@ -352,7 +382,7 @@ def start(event, env, root=ROOT):
     except (OSError, ValueError):
         pass
     c = cfg(root)
-    out.append('The gates (enforced by hooks and code, not memory): ' + (c.get('start_text') or 'work reaches main through send.py, queue.py, support_move.py and a claude/ branch PR.'))
+    out.append('The gates (enforced by hooks and code, not memory): ' + ((c.get('start_text_handover') if c.get('release_send_only') else '') or c.get('start_text') or 'work reaches main through send.py, queue.py, support_move.py and a claude/ branch PR.'))
     out.append('Every rule and what enforces it: claude-docs/rules-enforcement.md (generated from releases/rules.json).')
     return 0, '\n'.join(out)
 

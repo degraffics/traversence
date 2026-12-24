@@ -1,0 +1,83 @@
+name: Release send (a handed-over release, sent and merged by code)
+# #2383 (PM's option (c), moves 21159, 21165; R0; decisions/0184 §3 "checked by code, never by the builder"). A builder hands a release
+# over on a claude/ PR (releases/handover/<stem>.zip and <stem>.json: ticket, note, session); this workflow, holding MIRROR_READ_TOKEN,
+# runs send.py's door on it and merges the PR once every gate on its ticket is Go (tools/page-audit/release_send.py: gates from
+# releases/queue-moves.json's git history; build and Tier 4 cite the zip's sha256). The builder's session never sends or merges a release,
+# so no permission prompt stands in the release path.
+# The repository is public: no step prints or records a mirror file's contents (send.py's output is reduced to its headline, the paths it
+# names and counts: release_send.py public()). Only main's code runs here; the PR's zip and json are read as data, and its own
+# tools/<area>-tests/ files and handoffs/<ticket>-map.json are laid over main's for send.py's named tests, which run with no secret
+# (donewhen.py test_env) and with the checkout's git credential taken out while they run (as beforeafter.yml does).
+# One release at a time (R10): one concurrency group, never cancelled; every run scans every open handover PR, so a dropped event is
+# picked up by the next. Events first (R38): a handover PR's push, a new gate move on main; the 15-minute schedule only recovers a missed one.
+# The way back: a merged release is withdrawn on staging, or reverted by a PR; releases/rules.json session_hooks.release_send_only false
+# hands sending back to sessions.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['releases/handover/**']
+  push:
+    branches: [main]
+    paths: ['releases/queue-moves.json']
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+
+concurrency:
+  group: release-send
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # main's code only, whatever the event (pull_request_target's default is main too)
+          fetch-depth: 0     # gates come from releases/queue-moves.json's history (the file is trimmed to 6 hours)
+
+      - name: Which handover is ready (gates and checks; cheap, before any setup)
+        run: |
+          git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/page-audit/release_send.py next --out ho
+          if [ -f ho/handover.env ]; then cat ho/handover.env >> "$GITHUB_ENV"; fi
+
+      - name: The live mirror and the test database (the one setup)
+        if: env.HANDOVER_PR != ''
+        uses: ./.github/actions/site-test-setup
+        timeout-minutes: 14
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          mirror-fetch-depth: '300'   # send.py's stale-base check reads the syncs since the zip's base (package_gate.py)
+
+      - name: send.py's door (no secrets, no git credential)
+        if: env.HANDOVER_PR != ''
+        env:
+          GH_TOKEN: ''
+        run: |
+          k=http.https://github.com/.extraheader; h=$(git config --local --get "$k" || true); git config --local --unset-all "$k" || true
+          rc=0; python3 tools/page-audit/release_send.py send --dir ho --mirror traverse-3way-sync || rc=$?
+          [ -n "$h" ] && git config --local "$k" "$h"
+          echo "send exit $rc"
+
+      - name: main's code back before anything holds a write credential
+        if: env.HANDOVER_PR != ''
+        run: |
+          # the PR's laid-over tests, and anything a named test wrote, leave the tree; no git hook a test may have planted runs on the push
+          git checkout -q -- tools handoffs .github; git clean -fdq -- tools handoffs .github
+          git config --local core.hooksPath /dev/null
+          git status --short | grep -v -E '^( M|\?\?|A ) (deliveries/|releases/inbox/|releases/checkouts.json|ho/|site/|traverse-3way-sync/)' && { echo "::error::files outside send.py's outputs changed"; exit 1; } || true
+
+      - name: Claims, the branch, the merge (main's code only)
+        if: env.HANDOVER_PR != ''
+        run: python3 tools/page-audit/release_send.py land --dir ho --mirror traverse-3way-sync

@@ -310,8 +310,15 @@ def commit_sent(zipname, cwd, remote='origin'):
     return b, ''
 
 
-def land(zipname, gh, cwd='.', remote='origin', note=''):
-    """-> (landed, line)."""
+def pushed_tip(branch, cwd, remote):
+    """The branch's tip on the remote now (after a rebuild this run pushed)."""
+    git('fetch', '-q', remote, '+refs/heads/%s:refs/remotes/%s/%s' % (branch, remote, branch), cwd=cwd, check=False)
+    return git('rev-parse', '-q', '--verify', '%s/%s' % (remote, branch), cwd=cwd, check=False)
+
+
+def land(zipname, gh, cwd='.', remote='origin', note='', expect=''):
+    """-> (landed, line). expect (#2383, release-send.yml; CTO M5): the head sha that was verified; the PR is merged only at that sha
+    (or at the rebuild this run pushed on top of it), and refused if anyone else moved its head."""
     if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip', zipname or ''):
         return False, 'no zip named (%r)' % zipname
     sha = on_main(zipname, cwd, remote)
@@ -357,7 +364,12 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
             why = rebuild(branch, zipname, cwd, remote)
             if why:
                 return False, 'PR #%d does not merge with main: %s' % (n, why)
+            if expect:
+                expect = pushed_tip(branch, cwd, remote)   # this run's own rebuild is the verified content on main's tip
             cur = gh.pr(n)
+        if expect and cur.get('head', {}).get('sha', '') != expect:
+            return False, 'PR #%d\'s head moved after it was verified (%s, verified %s): refused, never merged unverified' % (
+                n, str(cur.get('head', {}).get('sha', ''))[:12], expect[:12])
         ok, res = gh.merge(n, cur.get('head', {}).get('sha', ''))
         if ok and res.get('merged'):
             sha = on_main(zipname, cwd, remote)
@@ -371,6 +383,8 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
         why = rebuild(branch, zipname, cwd, remote)   # main moved between the check and the merge
         if why:
             return False, 'PR #%d does not merge with main: %s' % (n, why)
+        if expect:
+            expect = pushed_tip(branch, cwd, remote)
     return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
 
 

@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""tools/workflow-tests/release_send_test.py — #2383 Done-when 1 (rewritten, move 21159): a builder session sends a release with no person
+approving, because release-send.yml does the send and the merge. What the workflow refuses, what it may show in public, and that it reads
+a ready handover off a real git history with GitHub stood in (the seam).
+  python3 tools/workflow-tests/release_send_test.py   (exit 0: no check failed)
+"""
+import hashlib, io, json, os, subprocess, sys, tempfile, unittest, zipfile
+
+DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'workflow-tests'))
+import release_send as rs  # noqa: E402
+import gates_test as gt  # noqa: E402
+
+B = gt.B
+NOTE = 'The fix, built on Sync: 2026-12-24 17:06 UTC'
+HO = {'ticket': 2379, 'note': NOTE, 'session': B}
+
+
+def pr(ref='claude/x-2379', fork=False):
+    me = {'full_name': 'degraffics/traversence'}
+    return {'number': 7, 'head': {'ref': ref, 'sha': '', 'repo': {'full_name': 'someone/fork'} if fork else me}, 'base': {'ref': 'main', 'repo': me}}
+
+
+def files(*names, status='added'):
+    return [{'filename': n, 'status': status} for n in names]
+
+
+class Handover(unittest.TestCase):
+    def test_a_pair_with_its_tests_and_record_is_accepted(self):
+        stem, probs = rs.handover_pair(files('releases/handover/fix-2379.zip', 'releases/handover/fix-2379.json', 'tools/support-step5-tests/x.php', 'handoffs/2379-map.json'))
+        self.assertEqual((stem, probs), ('fix-2379', []))
+
+    def test_two_handovers_or_none_is_refused(self):
+        self.assertTrue(rs.handover_pair(files('releases/handover/a.zip', 'releases/handover/a.json', 'releases/handover/b.zip', 'releases/handover/b.json'))[1])
+        self.assertTrue(rs.handover_pair(files('releases/handover/a.zip'))[1])
+
+    def test_workflow_tool_site_and_inbox_paths_are_refused(self):
+        for bad in ('.github/workflows/release-send.yml', 'tools/page-audit/release_send.py', 'app/lib/X.php', 'website/x.php', 'releases/inbox/a.zip', 'deliveries/a.json'):
+            _, probs = rs.handover_pair(files('releases/handover/a.zip', 'releases/handover/a.json', bad))
+            self.assertTrue(any(p.startswith(bad + ':') for p in probs), bad)
+
+    def test_fork_other_branch_ticket_mismatch_note_and_session_are_refused(self):
+        self.assertEqual(rs.handover_problems(pr(), HO, {'ticket': 2379}), [])
+        self.assertTrue(rs.handover_problems(pr(fork=True), HO, {'ticket': 2379}))
+        self.assertTrue(rs.handover_problems(pr('feature/x'), HO, {'ticket': 2379}))
+        self.assertTrue(any('names ticket 1' in p for p in rs.handover_problems(pr(), HO, {'ticket': 1})))
+        self.assertTrue(rs.handover_problems(pr(), dict(HO, note='no sync time'), {'ticket': 2379}))
+        self.assertTrue(rs.handover_problems(pr(), dict(HO, session='me'), {'ticket': 2379}))
+        self.assertTrue(rs.handover_problems(pr(), dict(HO, surprise=1), {'ticket': 2379}))
+        self.assertEqual(rs.handover_problems(pr(), dict(HO, drops='a,b', team_ticket=5), {'ticket': 2379}), [])
+
+    def test_checks_red_pending_and_none(self):
+        self.assertEqual(rs.checks_green([]), 'green')
+        self.assertEqual(rs.checks_green([{'name': 'smoke', 'status': 'in_progress'}]), 'pending')
+        self.assertEqual(rs.checks_green([{'name': 'smoke', 'status': 'completed', 'conclusion': 'failure'}]), 'red: smoke')
+        self.assertEqual(rs.checks_green([{'name': 'guard', 'status': 'completed', 'conclusion': 'success'}]), 'green')
+
+
+class Public(unittest.TestCase):
+    SECRET_TEXT = "$apiKey = 'live-mirror-only-ZQ9'; function chargeCard() { return Stripe::charge($x); }"
+
+    def test_no_mirror_text_reaches_a_log_or_a_record(self):
+        out = ('Refused at the door (nothing was claimed, nothing sent), 1 reason:\n - app/lib/Pay.php: ' + self.SECRET_TEXT +
+               '\nFAIL test tools/support-step5-tests/x.php: expected ' + self.SECRET_TEXT + '\n--- a/sync-app/lib/Pay.php\n+' + self.SECRET_TEXT)
+        line = rs.public(out, 1)
+        self.assertNotIn('ZQ9', line); self.assertNotIn('chargeCard', line); self.assertNotIn('Stripe', line)
+        self.assertTrue(line.startswith('Refused at the door (nothing was claimed, nothing sent), 1 reason (exit 1'))
+        self.assertIn('app/lib/Pay.php', line); self.assertIn('tools/support-step5-tests/x.php', line)
+
+    def test_a_refusal_is_keyed_once_per_head_and_reason(self):
+        self.assertEqual(rs.refusal_key('c' * 40, 'why'), rs.refusal_key('c' * 40, 'why'))
+        self.assertNotEqual(rs.refusal_key('c' * 40, 'why'), rs.refusal_key('d' * 40, 'why'))
+
+
+def sh(*a, cwd=None):
+    env = dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+    return subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+def zbytes(ticket=2379):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('release.json', json.dumps({'ticket': ticket, 'title': 't'}))
+        z.writestr('website/x.php', '<?php echo 1;')
+    return b.getvalue()
+
+
+class FakeGH:
+    def __init__(self, prs, fs, runs=()):
+        self.prs, self.fs, self.runs, self.done = prs, fs, list(runs), []
+
+    def open_prs(self):
+        return self.prs
+
+    def files(self, n):
+        return self.fs
+
+    def check_runs(self, sha):
+        return self.runs
+
+    def dispatch(self, wf):
+        self.done.append(wf)
+
+
+class Next(unittest.TestCase):
+    """cmd_next on a real git history: main holds the ticket's gate moves in releases/queue-moves.json (one per commit, then trimmed),
+    the PR's head holds the handover."""
+
+    def setUp(self):
+        self.o = tempfile.mkdtemp(); sh('git', 'init', '-q', '-b', 'main', self.o)
+        os.makedirs(os.path.join(self.o, 'releases'))
+        self.zb = zbytes(); self.zsha = hashlib.sha256(self.zb).hexdigest()
+        moves = [m for m in gt.r2379() if (m.get('record') or {}).get('gate') != 'tier4']
+        for m in moves:
+            if (m.get('record') or {}).get('gate') == 'build':
+                m['record']['sha'] = self.zsha
+        for i, m in enumerate(moves):   # each move appended on its own commit, as queue.py does
+            json.dump({'moves': moves[:i + 1], 'last_n': m['n']}, open(os.path.join(self.o, rs.MOVES), 'w'), indent=1)
+            sh('git', 'add', '-A', cwd=self.o); sh('git', 'commit', '-qm', 'move %d' % m['n'], cwd=self.o)
+        json.dump({'moves': moves[-1:], 'last_n': moves[-1]['n']}, open(os.path.join(self.o, rs.MOVES), 'w'), indent=1)   # trimmed (6 h)
+        sh('git', 'add', '-A', cwd=self.o); sh('git', 'commit', '-qm', 'trim', cwd=self.o)
+        self.c = os.path.join(tempfile.mkdtemp(), 'c'); sh('git', 'clone', '-q', self.o, self.c)
+        sh('git', 'checkout', '-q', '-b', 'claude/x-2379', cwd=self.c)
+        os.makedirs(os.path.join(self.c, 'releases', 'handover'))
+        open(os.path.join(self.c, 'releases', 'handover', 'x.zip'), 'wb').write(self.zb)
+        json.dump(HO, open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w'))
+        sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'handover', cwd=self.c)
+        self.head = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        self.pr = pr(); self.pr['head']['sha'] = self.head
+        self.fs = files('releases/handover/x.zip', 'releases/handover/x.json')
+        self.recorded = []
+        rs.record = lambda t, k, note, cwd=None: self.recorded.append((t, k, note))
+        rs.recorded = lambda key, cwd=None: any(key in n for _, _, n in self.recorded)
+
+    def run_next(self, gh):
+        out = tempfile.mkdtemp()
+        rs.cmd_next(type('A', (), {'out': out})(), gh, self.c)
+        return out
+
+    def test_all_gates_go_writes_the_handover_for_send(self):
+        out = self.run_next(FakeGH([self.pr], self.fs))
+        h = json.load(open(os.path.join(out, 'handover.json')))
+        self.assertEqual((h['pr'], h['stem'], h['zsha'], h['ticket']), (7, 'x', self.zsha, 2379))
+        self.assertEqual(open(os.path.join(out, 'x.zip'), 'rb').read(), self.zb)
+        self.assertIn('HANDOVER_PR=7', open(os.path.join(out, 'handover.env')).read())
+
+    def test_pending_checks_wait_and_red_checks_refuse_once(self):
+        out = self.run_next(FakeGH([self.pr], self.fs, [{'name': 'smoke', 'status': 'queued'}]))
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env'))); self.assertEqual(self.recorded, [])
+        red = [{'name': 'smoke', 'status': 'completed', 'conclusion': 'failure'}]
+        self.run_next(FakeGH([self.pr], self.fs, red)); self.run_next(FakeGH([self.pr], self.fs, red))
+        self.assertEqual(len(self.recorded), 1); self.assertIn('checks on', self.recorded[0][2])
+
+    def test_a_gate_still_open_waits_without_a_record(self):
+        sh('git', 'commit', '--allow-empty', '-qm', 'x', cwd=self.c)
+        bad = dict(HO, ticket=2379, session=gt.PM)   # the PM as builder: its own planning Go no longer counts
+        open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w').write(json.dumps(bad))
+        sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'pm builds', cwd=self.c)
+        self.pr['head']['sha'] = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        out = self.run_next(FakeGH([self.pr], self.fs))
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env'))); self.assertEqual(self.recorded, [])
+
+    def test_a_pr_without_a_handover_is_left_alone(self):
+        out = self.run_next(FakeGH([self.pr], files('handoffs/x.md')))
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env'))); self.assertEqual(self.recorded, [])
+
+
+class Land(unittest.TestCase):
+    def test_land_refuses_a_head_that_moved_after_it_was_verified(self):
+        import land
+        class G:
+            def pr(self, n):
+                return {'state': 'open', 'mergeable': True, 'head': {'sha': 'f' * 40}}
+            def merge(self, n, sha):
+                raise AssertionError('merged unverified')
+            def pr_for(self, z):
+                return {'number': 3, 'head': {'ref': 'claude/x'}}
+        c = tempfile.mkdtemp(); sh('git', 'init', '-q', '-b', 'main', c); sh('git', 'commit', '--allow-empty', '-qm', 'i', cwd=c)
+        o = tempfile.mkdtemp(); sh('git', 'init', '-q', '--bare', o); sh('git', 'remote', 'add', 'origin', o, cwd=c); sh('git', 'push', '-q', 'origin', 'main', cwd=c)
+        ok, line = land.land('x.zip', G(), cwd=c, expect='e' * 40)
+        self.assertFalse(ok); self.assertIn("head moved after it was verified", line)
+
+
+class Workflow(unittest.TestCase):
+    def test_the_workflow_runs_mains_code_with_one_group_and_no_secret_in_the_send_step(self):
+        y = open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')).read()
+        self.assertIn('pull_request_target', y); self.assertIn('ref: main', y); self.assertIn('group: release-send', y)
+        self.assertIn('cancel-in-progress: false', y)
+        send = y.split("- name: send.py's door")[1].split('- name:')[0]
+        self.assertNotIn('secrets.', send); self.assertIn('--unset-all', send); self.assertIn("GH_TOKEN: ''", send)
+        self.assertIn('core.hooksPath /dev/null', y)
+
+
+if __name__ == '__main__':
+    unittest.main()

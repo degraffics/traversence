@@ -5,6 +5,7 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $out = rtrim($argv[2] ?? '', '/') ?: sys_get_temp_dir() . '/tz-' . bin2hex(random_bytes(3));
 if (!is_file($app . '/admin/support-ticket-console.php')) { fwrite(STDERR, "usage: php ticket_tz.php <site root>/app [<out dir>]\n"); exit(2); }
+require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); @mkdir($out, 0777, true);
 require_once $app . '/admin/widgets.php'; require_once $app . '/admin/support-ticket-console.php';

@@ -110,6 +110,7 @@ import checkout  # noqa: E402  (its git helpers and the commit straight to main)
 REL = 'releases/queue-moves.json'
 DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 STAGES = ('planning', 'building', 'implementation', 'confirmation')
+GATES = ('planning', 'adr', 'build', 'tier4')   # #2383: the stage gates release-send.yml reads (design is DesignGate's own records)
 RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome', 'incident')   # QueueDispatch::RECORD_KINDS (incident: #200 r2)
 DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
 BRIEF = ('decision', 'why_you', 'boundary', 'a_text', 'a_pros', 'a_cons', 'b_text', 'b_pros', 'b_cons', 'recommend', 'delay_impact', 'cost')   # GaugeTasks::BRIEF
@@ -263,6 +264,19 @@ def move_of(a):
         # scope, approve, mockup, design-review, or "<role> · <kind>"), else the role in --as; the site reads a session's question and outcome
         # records under a call kind's role as that call's (TaskCall::actsAs, openAsked, sessionOutcome)
         m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': ((a.role or '').strip() or (a.as_ or '').split(' (')[0])[:80]}
+        if a.gate or a.sha:   # #2383: a stage gate's verdict, structured, for release-send.yml's gates.py (the words stay in the body too)
+            if a.arg != 'decision' or a.gate not in GATES or a.verdict not in ('go', 'nogo'):
+                raise SystemExit('A gate is recorded as: record <id> decision --gate %s --verdict go|nogo --note "…" [--sha <the zip\'s sha256>].' % '|'.join(GATES))
+            if a.sha and not re.fullmatch(r'[0-9a-f]{64}', a.sha):
+                raise SystemExit('--sha is the zip\'s sha256: 64 hex characters (sha256sum <zip>).')
+            m['record']['gate'], m['record']['verdict'] = a.gate, a.verdict
+            if a.sha:
+                m['record']['sha'] = a.sha
+            word = 'Go' if a.verdict == 'go' else 'No-go'
+            if not re.match(r'\s*Gate %s: %s\b' % (a.gate, word), m['record']['body']):
+                m['record']['body'] = ('Gate %s: %s. ' % (a.gate, word) + m['record']['body'])[:8000]
+        elif a.verdict and a.arg == 'decision':
+            raise SystemExit('--verdict on a record goes with --gate %s (a design review takes --verdict pass|changes).' % '|'.join(GATES))
         if a.context is not None or a.cost is not None:   # a hand-off's spend, totalled on the ticket (#200 r2; plan O3)
             if a.arg != 'end':
                 raise SystemExit('--context and --cost go on the hand-off move: record <id> end --context <k tokens> --cost <usd>.')
@@ -694,7 +708,7 @@ def main(argv=None):
     p.add_argument('id', nargs='?')
     p.add_argument('arg', nargs='?')
     p.add_argument('arg2', nargs='?', help='brief <id> answer a|b|o: the Founder\'s answer (#2067 r2k)')
-    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link', '--scope'):
+    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link', '--scope', '--gate', '--sha'):
         p.add_argument(f)
     p.add_argument('--priority', choices=LEVELS)
     p.add_argument('--asked-by', dest='asked_by', help='new/priority: a special request\'s tag, who asked (it starts Urgent)')

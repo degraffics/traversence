@@ -22,6 +22,8 @@ A named test runs as `php <test> <root>/app` (python3 / node for .py / .mjs) aga
 laid over it (run_tests): exit 0 is a pass.
 """
 import glob, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import testdb  # noqa: E402  (#2383 item 2: the test database from tools/test-db.json when the environment names none)
 
 DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SHOW = re.compile(r"\b(?:shows?|says|reads?|names?|lists?|displays?|labell?ed|titled|with)\b", re.I)
@@ -491,7 +493,7 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
             ext = os.path.splitext(f)[1]
             cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=test_env(os.environ, os.path.join(root, 'app')))
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=test_env(testdb.fill(os.environ), os.path.join(root, 'app')))
                 text = (r.stdout + '\n' + r.stderr).strip()
                 tail = ' '.join(text.splitlines()[-3:])[-240:]
                 cant = cannot_run(text) if r.returncode else ''

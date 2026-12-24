@@ -18,6 +18,7 @@ import glob, json, argparse, os, re, shutil, subprocess, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
+import testdb  # noqa: E402
 import rules_gen  # noqa: E402
 import package_gate  # noqa: E402
 import map_check  # noqa: E402
@@ -348,7 +349,7 @@ def pipeline_check(zpath, mirror):
                     os.makedirs(os.path.dirname(os.path.join(tmp, n)), exist_ok=True)
                     with open(os.path.join(tmp, n), 'wb') as f:
                         f.write(z.read(n))
-                env = dict(os.environ); env.setdefault('DB_HOST', '127.0.0.1'); env.setdefault('DB_DATABASE', 'lv_main')
+                env = testdb.fill(os.environ)   # #2383 item 2: tools/test-db.json when the environment names none (was DB_HOST/DB_DATABASE defaults)
                 p = subprocess.run(['php', E2E, os.path.join(tmp, 'app')], capture_output=True, text=True, env=env)
                 return p.returncode, failed_checks(p.stdout), p.stdout or p.stderr
             finally:

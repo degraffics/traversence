@@ -199,3 +199,47 @@ class Settings(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def switched_root(on):
+    """A root whose releases/rules.json has session_hooks.release_send_only set (#2383)."""
+    r = tempfile.mkdtemp(); os.makedirs(os.path.join(r, 'releases'))
+    d = json.load(open(os.path.join(ROOT, 'releases', 'rules.json'))); d['session_hooks']['release_send_only'] = on
+    json.dump(d, open(os.path.join(r, 'releases', 'rules.json'), 'w'))
+    return r
+
+
+def release_branch():
+    """A claude/ clone whose branch adds releases/handover/x.zip against origin/main."""
+    c, o = repo('claude/rel-2383')
+    os.makedirs(os.path.join(c, 'releases', 'handover')); open(os.path.join(c, 'releases', 'handover', 'x.zip'), 'w').write('z')
+    sh('git', 'add', '-A', cwd=c); sh('git', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'handover', cwd=c)
+    return c
+
+
+class ReleaseSendOnly(unittest.TestCase):
+    """#2383 (moves 21159, 21165): behind release_send_only, a session hands a release over; release-send.yml sends and merges it."""
+    ON, OFF, REL = switched_root(True), switched_root(False), release_branch()
+
+    def p(self, cmd, root, cwd=None):
+        return align.pre({'tool_name': 'Bash', 'tool_input': {'command': cmd}, 'cwd': cwd or REPO}, CLOUD, root)
+
+    def test_a_sessions_send_py_is_refused_when_switched_on_and_allowed_when_off(self):
+        code, msg = self.p('python3 tools/page-audit/send.py x.zip --mirror m --note n', self.ON)
+        self.assertEqual(code, 2); self.assertIn('send.py run by a session', msg); self.assertIn('releases/handover/', msg)
+        self.assertEqual(self.p('python3 tools/page-audit/send.py x.zip --mirror m --note n', self.OFF)[0], 0)
+
+    def test_merging_a_release_pr_is_refused_and_a_docs_pr_still_merges(self):
+        for cmd in ('gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=merge', 'gh pr merge 5 --merge'):
+            code, msg = self.p(cmd, self.ON, self.REL)
+            self.assertEqual(code, 2, cmd); self.assertIn('merge of a release PR by a session', msg)
+        self.assertEqual(self.p('gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=merge', self.ON, REPO)[0], 0)
+        self.assertEqual(self.p('gh api -X PUT repos/degraffics/traversence/pulls/5/merge -f merge_method=merge', self.OFF, self.REL)[0], 0)
+
+    def test_the_next_steps_point_to_the_handover_when_switched_on(self):
+        code, msg = self.p('git push origin HEAD:main', self.ON)
+        self.assertEqual(code, 2); self.assertIn('handed over on a claude/ PR', msg); self.assertNotIn('a release goes through send.py', msg)
+
+    def test_queue_py_and_checkout_py_still_pass(self):
+        for cmd in ('python3 tools/page-audit/queue.py record 2383 decision --gate build --verdict go --note x', 'python3 tools/page-audit/checkout.py list'):
+            self.assertEqual(self.p(cmd, self.ON)[0], 0, cmd)
