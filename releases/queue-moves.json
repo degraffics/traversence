@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "ask": "Jason asked (2026-12-24): 'cancel order vs more time request? we need to think like the customer here?' Builder's reading: a buyer waiting on a slow step doesn't want 'more time'. They want to know it's still working, and to keep waiting or stop. Suggested for #resolving: one button 'Keep trying', which adds the next 2 minutes (up to 4 times, move 20898), and one link 'Cancel order', which releases the hold at once with nothing charged and the cart kept. Drop 'Ask our team' from this screen; it stays on #timeout and #regfail. Waiting on Jason's go before drawing.",
-   "n": 20903,
-   "at": "2026-12-24T15:33:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason asked which role should propose #resolving from the customer's side; the member advocate (role advocate-member) answered. Its proposal: the buyer doesn't choose 'more time'. The system extends by itself while the registrar keeps answering, within Jason's limit (2 minutes, up to 4 times, move 20898); Jason's 20865 lets 'the buyer or the system' ask. No timer is shown. The screen reads 'Registering samrivera-photos.com\u2026 This can take a few minutes. $32.25 is held on Visa \u00b7\u00b74242, not charged. If it doesn't go through, the hold is released and nothing is charged.' The buyer's choices: 'Cancel order' (releases the hold now, everything back in the cart, 'Nothing was charged'), 'Finish without the domain \u00b7 $16.26' (the domain stays in the cart, not held), and an 'Ask our team' link. If they walk away, we keep trying up to the limit and then email the result; the order page shows the same. Waiting on Jason's go.",
-    "role": ""
-   },
-   "n": 20904,
-   "at": "2026-12-24T15:36:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:records",
@@ -5075,7 +5057,18 @@
    },
    "n": 21343,
    "at": "2026-12-24T21:33:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "CTO round 3 (move 21343) changes built on claude/reply-step-2393 (2efd73223): a failed address is never re-sent on the ticket; a later Reply copy is withdrawn when one already asks; a ticket with no account but a contact email gets its reply by email (SupportQueue::replyEmail, Tier IV 21337 as ruled); REPLY_NEXT and FAQ 0060 say what the 7-day close means when nothing reached them; the standing-Go line names the call and its time. reply_step.php 50/50; no new failures across the support suites vs the live mirror; map_check Go. Next: Planning round 4 (CTO, ADR manager).",
+    "role": "builder"
+   },
+   "n": 21344,
+   "at": "2026-12-24T21:36:40Z"
   }
  ],
- "last_n": 21343
+ "last_n": 21344
 }
