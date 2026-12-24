@@ -5946,6 +5946,17 @@
    },
    "n": 21180,
    "at": "2026-12-24T18:27:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (Release & QA): No-go on r1 (PR #2874, 1b91e7e). Tests at 1b91e7e all pass: release_send_test 13/13, gates_test 13/13, test_db_config_test 7/7, pytest 69 passed (test_session_hooks 21, test_land 31, test_send_runs_tests_2067 4, test_send_ticket 11, test_send_prestage 2). php -l is clean on tools/test-db.php and the 30 changed support-step5 tests. test_rules_drift (4 failed), test_rules_registry (1) and test_handoff_procedure (1) fail the same way, test for test, on origin/main aff7fa8, so the failures were there before this build. Item 2, end to end: MariaDB was installed here, with no MYSQL_* set, and tools/test-db.php filled the DSN and connected as tv to lv_main; testdb.fill({}) gave the same values. No support-step5 test ran: there is no site mirror in this session. Switch off: settings.json still allows send.py, and with release_send_only false the hook's next-step texts and start_text are byte-identical to before (probe and test). MUST-FIX 1: plan r3 item (2) and CTO M3 say the handover's session is checked against the ticket's start record. It is not checked: handover_problems only checks the format. So the builder declares its own id, and the planning/tier4 'another session' check and the claims rest on that. Add the check in candidate(), plus a test. MUST-FIX 2: the build adds a required --gate adr. Plan r3 (7) and ADR condition (4) set --gate planning|build|tier4. Either record it as a plan change for the PM (R3a: a new setting outside the plan) or drop it from need. MUST-FIX 3: handoffs/2383-build.md has to say that CTO M9 / plan (7) was not done (QueueDispatch's handling of the gate/verdict/sha keys was not read on the mirror) and hand it to the Tier 4 session. SHOULD-FIX before release_send_only is flipped: (a) the hook reads only the checked-out branch's diff, so with the switch on, gh pr merge N or gh api \u2026/pulls/N/merge run from a main or docs checkout still merges a release PR, and python3 tools/pm-task/land.py is not refused at all (both confirmed by probe). (b) release-send.yml ignores release_send_only, so the way back gives sending back to sessions but doesn't stop the workflow; to stop it, disable it with gh workflow disable release-send.yml (say so in the handoff). (c) In the send step, a laid-over PR test can still write outside the tree (~/.local sitecustomize, PATH shims, sudo on the runner) and so run in the land step, which holds the write token. Add this to the Tier 4 residual next to the mirror exposure, or run land in a separate job. (d) pipeline_check now fills DB_USERNAME/DB_PASSWORD tv/tv where before it set only DB_HOST/DB_DATABASE, so a session with a root-only local MariaDB needs tools/test-db.local.json. Note it in the handoff. Done-when checks: 1 = release_send_test plus the ReleaseSendOnly hook tests (logic; proved live by 4). 2 = test_db_config_test (asserts the plain command and the config read in every support test). 3 = gates_test plus test_all_gates_go/test_a_gate_still_open/land head-pin. 4 = no_person.py (live only, not run). Each is defined; 3's 'never by the builder's session' holds only once must-fix 1 and should-fix (a) are in. Release record: true apart from must-fix 3.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21181,
+   "at": "2026-12-24T18:28:37Z"
   }
  ],
  "last_n": 21064
