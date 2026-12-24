@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
-   "id": 2374,
-   "record": {
-    "kind": "files",
-    "body": "Built session-door-2374.zip (app/lib/SupportIntake.php, SupportQueue.php, SupportRun.php, GaugeTasks.php, app/data/support-intake-map.json, FAQ 0090) on Sync 815e33c (14:27 UTC, after next-step-2263 went live). Tests: session_door.php 97/97, test_support_move_session.py 25/25, r5a.php 66/66; support step 5, support, create-new-ticket, system-tickets, ticket-guard and queue suites unchanged against the base. Map handoffs/2374-map.json: Go. Repo side on branch claude/session-door (b40f1df). send.py was refused by this session's permission check before it ran; nothing sent yet.",
-    "role": "builder"
-   },
-   "n": 20783,
-   "at": "2026-12-24T14:36:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): approved (round 14, design/2372-cart/ at e421ff8, PR #2847, move 20782; replaces my round 13 approval, 20771). The money is unchanged: charged now $16.26 ($10.90 + $5.36) + held $15.99 = $32.25 = $31.84 + $0.41 tax on the GO Code only. 'Non-refundable once registered' now shows before payment on phones too (20743). 'Brew House's card is held' names the wallet that pays (0166 \u00a76a). #regfail leads with the release ('nothing was charged; may show as pending'; 20755). Receipts come only for what's charged: none for a hold, and an email, not a receipt, for a released hold. This matches books on capture only (20757 point 4, 0098). #partial ('nothing was charged or held') and #unknown stay true (0154 \u00a76). Build conditions 6-9 of 20740 and all of 20757 and 20769 carry to the build.",
-    "role": "cfo"
-   },
-   "n": 20784,
-   "at": "2026-12-24T14:36:49Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -6206,7 +6184,21 @@
    },
    "n": 21322,
    "at": "2026-12-24T20:36:18Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip support-live-rederive-2385.zip (PR #2882), sha256 43afd6b4\u2026418d, verified from claude/live-rederive-2385. I unzipped and compared it with d05aad81 (my Go, move 21313): only release.json differs. It adds a done_when list (tools/support-step5-tests/live_rederive.php for items 1 and 2, no_dead_ends.php for item 3) after release-send's PRE-STAGE refusal (21321). The five site files are byte-identical. The named tests run in the send job and again in the staging look; they add no risk. Go, as in 21313.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d"
+   },
+   "n": 21323,
+   "at": "2026-12-24T20:36:50Z"
   }
  ],
- "last_n": 21322
+ "last_n": 21323
 }
