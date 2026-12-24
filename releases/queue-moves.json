@@ -4930,6 +4930,18 @@
    },
    "n": 21554,
    "at": "2026-12-24T23:49:43Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r8: pass. One command in place of the copied steps is the simplest form these records have had. 11 and 17 are shorter, the reader has one thing to run, and the command marks the new failing checks, so nobody has to compare two runs. My r6 suggestion (a blank line between the runs) is no longer needed.\n\n\"With main merged in\" adds a line at most in the other states and moves nothing in their first lines. The words for a test that stopped before naming a check give each step an owner and a time, and a way on if it stops without the zip too.\n\nThis pass rests on the command doing what the words say: with and without the zip, and each new failing check marked. If the Build changes that, 17's words must change with it.\n\nSuggestions (not conditions):\n- 17 says three times that the command marks the new checks. The lead-in can end sooner: \"It needs the local test database (MariaDB, tools/test-db.json) and runs the test the way the release check does, with and without the zip:\"\n- The test stopped first (not drawn): \"the command marks the new ones\" has nothing to mark if the test stops again. There, end that line at \"They don't stop this release.\"\n\nWhat I passed before stands; r4's suggestions for 03 and 04 stay suggestions.\n\nLooked at: the r8 changes in words.md and the plan's change 5 (in part); 11 and 17 at 390 and 1280; 01, 03, 05 to 10, 13, 16, 18, 19 and 20 at 390 only. Not checked: the command isn't built, so nothing was run; forms that aren't drawn were read as words only; mockup.html was not opened in a browser."
+   },
+   "n": 21555,
+   "at": "2026-12-24T23:49:48Z"
   }
  ],
  "last_n": 21553
