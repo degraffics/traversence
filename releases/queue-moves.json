@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Jason asked (2026-12-24) how a signed-out visitor's cart lasts across visits. Already set: 0096 (lines 38-46) and live QrIssue.php: a guest's cart and codes are tied to a private key in their browser, cookie tv_go (48 hex, HttpOnly, Secure, SameSite=Lax, 400 days; only its SHA-256 stored); the order's private emailed link opens the codes on any device; signing in or creating an account moves the cart, codes and orders in (QrIssue::claim). Found in passing: faq.md's cookie answer ('A few that the site needs\u2026', ~line 2047) doesn't list tv_go. Build item (R16): add it there, and on the guest cart a line saying the cart is kept in this browser and how to keep it everywhere (sign in).",
-    "role": ""
-   },
-   "n": 20738,
-   "at": "2026-12-24T14:20:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
    "new": {
     "gauge": "area:queue",
@@ -6676,7 +6665,23 @@
    },
    "n": 21317,
    "at": "2026-12-24T20:18:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The rules check (rules-registry.yml) passes on main again: its two quote refusals are fixed at their cause",
+    "why": "Machinery: the rules check fails on every PR today with 'REFUSED: HANDOFF-NO-PROCEDURE: the quote is not in releases/queue-moves.json' and 'REFUSED: SESSION-ALIGNMENT: the quote is not in releases/queue-moves.json' (No-go: 2 refusals). Seen on PRs #2874, #2881 and #2883 and on claude/support-follow-2380; the quoted moves were trimmed out of the 6-hour queue file, so every PR is red on a fault none",
+    "source": "rules-registry.yml runs on claude/release-send-only-2383 (2026-12-24 20:15), claude/stops-fix-2383, claude/support-follow-2380; tools/rules-tests/test_rules_registry.py fails on main too; releases/rules.json HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT entr",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "due",
+    "asked_by": "Session manager via #2383",
+    "done_when": "1. The rules check reads a rule's quoted move from releases/queue-moves.json's git history (or the rule cites a source that isn't trimmed), so HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT pass. 2. tools/rules-tests/test_rules_registry.py and test_rules_drift.py pass on main. 3. A PR's rules check is green when the PR adds no rule fault."
+   },
+   "n": 21318,
+   "at": "2026-12-24T20:20:26Z"
   }
  ],
- "last_n": 21316
+ "last_n": 21318
 }
