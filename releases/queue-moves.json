@@ -5028,6 +5028,23 @@
    },
    "n": 21562,
    "at": "2026-12-24T23:51:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "send.py's pipeline_check lets a bad release through: when the chain test stops early after printing only failures that live also has, the zip passes, so a release that breaks the chain test partway can go live",
+    "why": "Found by #2397's Release & QA review (session_01CXLi5kHtrTfNEhexyV75W5), shown with made-up test output, not a real release. A check that passes on an early stop doesn't protect the live site (R7).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "pipeline_check refuses a zip whose chain test stops before it finishes; a test replays an early stop with only live's failures and is refused; a full run with only live's failures still passes",
+    "type": "issue",
+    "words": "Found by #2397's Release & QA review (session_01CXLi5kHtrTfNEhexyV75W5), shown with made-up test output, not a real release. A check that passes on an early stop doesn't protect the live site (R7).",
+    "refs": []
+   },
+   "n": 21563,
+   "at": "2026-12-24T23:51:20Z"
   }
  ],
  "last_n": 21553
