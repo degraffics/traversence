@@ -2,23 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "new": {
-    "gauge": "area:cart",
-    "what": "Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout",
-    "why": "Jason, 2026-12-24: the remove bubble is clipped (.go-acts' 30px round-button CSS catches TvAsk.gate's Remove/Cancel, tv-ask.js place() puts the bubble inside .go-acts); the cart should show items better and drive to checkout (Amazon reference)",
-    "source": "Jason 2026-12-24 screenshots; decisions/0096, 0098, 0154 \u00a76, 0169",
-    "goal": "The revenue goal: the one cart's checkout (0154 \u00a76)",
-    "goal_words": "The revenue goal: the one cart's checkout (0154 \u00a76)",
-    "asked_by": "Jason (Cart/Shop session)",
-    "type": "idea",
-    "words": "Refresher given in the Cart/Shop session. Recommendations: (1) Delete with Undo, Save for later, Share text links, qty -/+ for plans/packs/domains; suggest a change to 0096. (2) Cart and Shop open with the rail narrowed (the existing Hide labels state); suggest a change to 0154 \u00a76. (3) One list for all cart lines, sticky Subtotal panel with promo and one Proceed to checkout, checkout as the next step on the page; bottom bar at 390; suggest a change to 0096/0098. Waiting on Jason's go for mockups at 1280 and 390 for the Design reviewer. Nothing charges (R29).",
-    "refs": []
-   },
-   "n": 20675,
-   "at": "2026-12-24T13:17:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
     "kind": "result",
@@ -6328,7 +6311,18 @@
    },
    "n": 21224,
    "at": "2026-12-24T19:16:59Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "start",
+    "body": "Builder started (move 21221, machinery, move 20950): Planning first. Read SupportRun::applyActions/verifyItems/verifyWhy/verifyNow/doneWhenOf/packetJson, SupportIntake::takeDoneWhen, support-ticket-console.php's Done-when form, support_verify.py ticket_items/merged_dw and pm-task/verifier_read.py dw_input on the live mirror e9109d1 to map every place a Done-when is cut or capped.",
+    "role": "builder"
+   },
+   "n": 21225,
+   "at": "2026-12-24T19:19:37Z"
   }
  ],
- "last_n": 21220
+ "last_n": 21225
 }
