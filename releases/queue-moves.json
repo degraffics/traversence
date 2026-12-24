@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2283,
-   "record": {
-    "kind": "result",
-    "body": "Planning map handoffs/2283-push-map.json, PR https://github.com/degraffics/traversence/pull/2759 (not merged), map_check Go. Device-side first (Jason turns push on at https://traversence.com/user/dashboard.php), plus one code gap: Notify::send writes no push route when he has no device. His push_subs row not read. Needs: ticket reopened (record refused: not open) and the CEO's go.",
-    "role": ""
-   },
-   "n": 20518,
-   "at": "2026-12-18T20:16:38Z"
-  },
-  {
    "session": "Session (session_01CXLi5jFyjTWkF398hP2WKw)",
    "new": {
     "gauge": "area:control-board",
@@ -4646,7 +4635,20 @@
    },
    "n": 20917,
    "at": "2026-12-24T15:42:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "ref": "design/2372-cart/cart-mockup.html@54cae10 (PR #2862)",
+    "note": "UI/UX reviewer: pass (rounds 23-24, 54cae10). 27 states at 1280, 390 and 360: no overflow, no script errors. #resolving from the buyer's side reads well: no timers, a progress list of what's done, one filled action ('Keep trying and email me'), one outlined ('Finish without the domain \u00b7 $16.26'), and 'Cancel order' as a link, with what each does said in words. Build notes, not blocking: (a) 'Cancel order' releases the hold: confirm it through data-confirm / TvAsk.gate with what happens (R24), never a browser dialog. (b) 'Ask our team' is still missing from #resolving (moves 20871, 20894); add it under See this order. (c) At 1280 the summary's 'Sales tax' row wraps its label beside a two-line value ('on GO Codes, from the billing address'); shorten the value to 'at review' or let the value take the full row. One panel role only; it does not clear the mockup for Build or Jason."
+   },
+   "n": 20918,
+   "at": "2026-12-24T15:42:05Z"
   }
  ],
- "last_n": 20917
+ "last_n": 20918
 }
