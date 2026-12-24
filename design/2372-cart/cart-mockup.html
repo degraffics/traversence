@@ -2,7 +2,7 @@
 <title>Mockup: the cart (#2372)</title>
 <!-- Mockup for Work-queue #2372 (Jason, 2026-12-24). Not site code. Tokens: brand.md §4 / design/css-theme-brand.md (page #E4DCC5,
      section #EDE6D5, card #F6F1E4, ink #2A1D14, --tv-btn #92400E for buttons (copper #C85A17 for accents and the focus ring), sage #92BEA5, umber bar #3E2B1F).
-     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart (default), #checkout (a member, address in, tax calculated, card fields open) and #guest (a guest, nothing entered yet). Review: a prep reviewer's rounds 1-3 applied; the standing Design reviewer's round 1 (move 20683, changes) applied in round 4. Round 6: the Design reviewer's move 20689 applied. Round 5: Jason's mobile notes (tighter layout, total inside the button) applied. Not yet approved. -->
+     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart, then the steps #guest (1), #billing (2), #shipping (3), #review (4). Review: a prep reviewer's rounds 1-3 applied; the standing Design reviewer's round 1 (move 20683, changes) applied in round 4. Round 7: Jason's stepped checkout (1 Customer, 2 Billing, 3 Shipping, 4 Review) and his Edit/Delete icons with worded Save for later and Share. Round 6: the Design reviewer's move 20689 applied. Round 5: Jason's mobile notes (tighter layout, total inside the button) applied. Not yet approved. -->
 <style>
 :root{--page:#E4DCC5;--sec:#EDE6D5;--secedge:#DBD2BA;--card:#F6F1E4;--edge:#E3DBC6;--fedge:#8D7E68;--line:color-mix(in srgb,#3E2B1F 20%,#E4DCC5);--ink:#2A1D14;--mut:color-mix(in srgb,#2A1D14 35%,#7A6A52);--copper:#C85A17;--btn:#92400E;--btnhover:#78350F;--btntext:#E4DCC5;--sage:#92BEA5;--sagedk:#2F6B4A;--bar:#3E2B1F;--link:#92400E}
 *{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
@@ -84,7 +84,12 @@ h1{font:700 1.45rem Merriweather,Georgia,serif;margin:0 0 .2rem}
 .mini{display:flex;gap:.6rem;align-items:center;font-size:.84rem;padding:.35rem 0}
 .mini .pic{width:40px;height:40px}.mini .pic.ic svg.i{width:20px;height:20px}.mini span:last-child{margin-left:auto;font-weight:600}
 .bar{display:none}.phsum{display:none!important}
-.lock[data-state]{display:none}body.s-checkout .lock[data-state~=checkout],body.s-guest .lock[data-state~=guest]{display:flex}
+.lock[data-state]{display:none}
+body.s-billing [data-state~=billing],body.s-shipping [data-state~=shipping],body.s-review [data-state~=review]{display:block}
+body.s-guest .grid[data-state~=guest],body.s-billing .grid[data-state~=billing],body.s-shipping .grid[data-state~=shipping],body.s-review .grid[data-state~=review]{display:grid}
+body.s-guest .cohd[data-state],body.s-billing .cohd[data-state],body.s-shipping .cohd[data-state],body.s-review .cohd[data-state]{display:flex}
+body.s-guest ol.stepper[data-state],body.s-billing ol.stepper[data-state],body.s-shipping ol.stepper[data-state],body.s-review ol.stepper[data-state]{display:flex}
+body.s-billing div.done[data-state~=billing],body.s-shipping div.done[data-state~=shipping],body.s-review div.done[data-state~=review]{display:flex}body.s-checkout .lock[data-state~=checkout],body.s-guest .lock[data-state~=guest]{display:flex}
 .cohd{display:flex;align-items:center;justify-content:space-between;max-width:1120px}.cohd h1{margin:0}
 .x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:1px solid var(--edge);background:var(--card)}.x:hover{border-color:var(--btn);color:var(--btn)}
 .sumhd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.4rem;border-bottom:1px solid var(--line);margin-bottom:.3rem}.sumhd a{font-size:.85rem}
@@ -101,7 +106,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   main{padding:.6rem 0 1rem}
   .acts{gap:.35rem .9rem}.acts .sep{display:none}.acts .one,.acts .qty{margin-right:.2rem}
   h1,.sub,.steps,.cohd{margin-left:.6rem;margin-right:.6rem}.cohd h1{margin:0}
-  body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],body.s-guest .grid[data-state~=guest]{display:block}
+  body.s-cart .grid[data-state~=cart],body.s-guest .grid[data-state~=guest],body.s-billing .grid[data-state~=billing],body.s-shipping .grid[data-state~=shipping],body.s-review .grid[data-state~=review]{display:block}
   .card,.sum{margin:0 3px;border-radius:.5rem;padding:.3rem .7rem}
   .it{grid-template-columns:76px minmax(0,1fr);gap:.7rem}.pic{width:76px;height:76px}
   .it .price{grid-column:2;grid-row:1;text-align:left;margin-top:1.55rem;display:none}
@@ -134,16 +139,30 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   .phsum summary{min-height:44px}
   .promo input{height:48px;font-size:16px}.promo button{min-height:48px}.promod summary{min-height:44px}
   body.typing .bar{display:none}
+  .stepper{margin:0 .5rem .5rem;gap:.2rem}.stepper a{flex-direction:column;gap:.15rem;padding:.2rem 0 .3rem;font-size:.72rem;border-radius:0;align-items:center}
+  .done{margin:0 3px .35rem;padding:.25rem .7rem;font-size:.8rem}
+  .ib{width:40px;height:40px}
   .card .hd{flex-direction:row;align-items:center;justify-content:space-between;border-bottom:0;padding:.3rem 0 0}.card .hd span{font-size:.82rem}.card .hd .lockline{color:var(--mut)}
   .acts .brk{display:block;flex-basis:100%;height:0}.card[aria-label='Your cart'] .hd{display:none}.acts{gap:.1rem .8rem;font-size:.84rem}
-  body.s-checkout .phsum,body.s-guest .phsum{display:block!important;margin:0 3px .5rem;background:var(--card);border:1px solid var(--edge);border-radius:.5rem;padding:.6rem .7rem}
+  body.s-guest .phsum,body.s-billing .phsum,body.s-shipping .phsum{display:block!important;margin:0 3px .5rem;background:var(--card);border:1px solid var(--edge);border-radius:.5rem;padding:.6rem .7rem}
   .phsum summary{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--link);cursor:pointer;list-style:none;min-height:30px}.phsum summary::-webkit-details-marker{display:none}
   .phsum summary b{margin-left:auto;color:var(--ink)}.phsum b[data-state]{display:none}body.s-checkout .phsum b[data-state~=checkout],body.s-guest .phsum b[data-state~=guest]{display:inline}
   .phsum .car{transform:rotate(90deg)}.phsum[open] .car{transform:rotate(-90deg)}
-  body.s-checkout .grid[data-state~=checkout] .sumcol,body.s-guest .grid[data-state~=guest] .sumcol{display:none}
+  body:not(.s-cart) .grid .sumcol{display:none}
   .bar{flex-direction:column;align-items:stretch;gap:.3rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom))}.bar .terms{font-size:.75rem;color:var(--mut);text-align:center}.bar .terms:empty{display:none}.bar .go{flex:none;height:50px;font-size:1.02rem}
 }
 .pm{display:none}
+.mnote{border:1.5px dashed var(--fedge);border-radius:.5rem;padding:.4rem .6rem;margin:.5rem 0 .2rem;font-size:.78rem;color:var(--mut);background:var(--sec)}
+.ib{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--fedge);display:inline-grid!important;place-items:center;color:var(--ink)!important;padding:0!important;min-height:0!important}.ib:hover{border-color:var(--btn);color:var(--btn)!important}
+.stepper{list-style:none;margin:0 0 .8rem;padding:0;gap:.4rem;max-width:1120px;counter-reset:s}
+.stepper li{flex:1;min-width:0}.stepper a{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.3rem .6rem;border-radius:.6rem;color:var(--mut);text-decoration:none;font-weight:600;font-size:.88rem;border-bottom:3px solid var(--line)}
+.stepper .n{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:.75rem;border:1.5px solid var(--fedge);flex:0 0 24px}
+.stepper li.on a{color:var(--ink);border-bottom-color:var(--btn)}.stepper li.on .n{background:var(--btn);border-color:var(--btn);color:var(--btntext)}
+.stepper li.ok a{color:var(--sagedk);border-bottom-color:var(--sage)}.stepper li.ok .n{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+.done{align-items:center;justify-content:space-between;gap:.6rem;background:var(--card);border:1px solid var(--edge);border-radius:.6rem;padding:.35rem .8rem;margin:0 0 .45rem;font-size:.86rem}.done span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.done b{margin-right:.4rem}
+.chk{display:flex!important;align-items:center;gap:.5rem;font-weight:400!important;min-height:44px;font-size:.86rem!important}.chk input{width:20px!important;height:20px!important}
+.nothing{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0 .2rem;font-size:.92rem}.nothing svg{color:var(--sagedk);width:24px;height:24px;margin-top:.1rem}
+.rows .r{display:flex!important}
 .promod{margin-top:.6rem}.promod summary{cursor:pointer;color:var(--link);font-weight:600;font-size:.88rem;min-height:30px;display:inline-flex;align-items:center;list-style:none;text-decoration:underline}.promod summary::-webkit-details-marker{display:none}
 .apt{display:inline-flex;align-items:center;min-height:30px;font-size:.84rem;color:var(--link);font-weight:600;margin-top:.15rem}
 .grid[data-state] .card+.card{margin-top:.7rem}
@@ -169,6 +188,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
 </svg>
@@ -212,7 +232,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
               <div class="pm">$4.95</div>
               <div class="ok">Available right after purchase</div>
               <div class="acts">
-                <a href="#">Edit</a><span class="sep">|</span><a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a><span class="sep">|</span><a href="#">Share</a>
+                <a class="ib" href="#" title="Edit" aria-label="Edit"><svg class="i"><use href="#pen"/></svg></a><a class="ib" href="#" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></a><a href="#">Save for later</a><span class="sep">|</span><a href="#">Share</a>
               </div>
             </div>
             <div class="price">$4.95<small>once</small></div>
@@ -228,8 +248,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
               <div class="pm">$3.00 each, once</div>
               <div class="ok">Available right after purchase</div>
               <div class="acts">
-                <span class="qty"><button type="button" title="Decrease quantity" aria-label="Decrease quantity"><svg class="i"><use href="#minus"/></svg></button><span aria-label="Quantity">2</span><button type="button" title="Increase quantity" aria-label="Increase quantity"><svg class="i"><use href="#plus"/></svg></button></span><span class="brk"></span>
-                <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a><span class="sep">|</span><a href="#">Share</a>
+                <span class="qty"><button type="button" title="Decrease quantity" aria-label="Decrease quantity"><svg class="i"><use href="#minus"/></svg></button><span aria-label="Quantity">2</span><button type="button" title="Increase quantity" aria-label="Increase quantity"><svg class="i"><use href="#plus"/></svg></button></span><a class="ib" href="#" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></a><a href="#">Save for later</a><span class="sep">|</span><a href="#">Share</a>
               </div>
             </div>
             <div class="price">$6.00<small>2 × $3.00, once</small></div>
@@ -243,7 +262,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
               <div class="pm">$4.95/month</div>
               <div class="when">Renews Jan 24. Cancel anytime. <a class="tl" href="#">Yearly: 2 months free</a></div>
               <div class="acts">
-                <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a>
+                <a class="ib" href="#" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></a><a href="#">Save for later</a>
               </div>
             </div>
             <div class="price">$4.95<small>/month</small></div>
@@ -257,7 +276,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
               <div class="pm">$15.99/year</div>
               <div class="ok">Available · registered right after purchase</div>
               <div class="acts">
-                <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a>
+                <a class="ib" href="#" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></a><a href="#">Save for later</a>
               </div>
             </div>
             <div class="price">$15.99<small>/year</small></div>
@@ -271,7 +290,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
             <div>
               <a class="nm" href="#">Open-mic night · event</a>
               <div class="kind">GO Code · Event</div>
-              <div class="acts"><a href="#">Move to cart</a><span class="sep">|</span><a href="#">Delete</a></div>
+              <div class="acts"><a class="ib" href="#" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></a><a href="#">Move to cart</a></div>
             </div>
             <div class="price">$4.95</div>
           </article>
@@ -293,59 +312,81 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
       </aside>
     </div>
 
-    <!-- ============ STATE: CHECKOUT (member #checkout, guest #guest) ============ -->
-    <div class="cohd" data-state="checkout guest"><h1>Checkout</h1><a class="x" href="#cart" title="Close checkout (Esc): back to your cart" aria-label="Close checkout, back to your cart"><svg class="i"><use href="#x"/></svg></a></div>
-    <div class="grid" data-state="checkout guest">
+    <!-- ============ CHECKOUT, STEPPED (Jason, 2026-12-24): 1 Customer · 2 Billing · 3 Shipping · 4 Review. States #guest (step 1, a guest), #billing, #shipping, #review ============ -->
+    <div class="cohd" data-state="guest billing shipping review"><h1>Checkout</h1><a class="x" href="#cart" title="Close checkout (Esc): back to your cart" aria-label="Close checkout, back to your cart"><svg class="i"><use href="#x"/></svg></a></div>
+    <ol class="stepper" data-state="guest billing shipping review" aria-label="Checkout steps">
+      <li data-k="guest"><a href="#guest"><span class="n">1</span><span class="l">Customer</span></a></li>
+      <li data-k="billing"><a href="#billing"><span class="n">2</span><span class="l">Billing</span></a></li>
+      <li data-k="shipping"><a href="#shipping"><span class="n">3</span><span class="l">Shipping</span></a></li>
+      <li data-k="review"><a href="#review"><span class="n">4</span><span class="l">Review</span></a></li>
+    </ol>
+    <div class="grid" data-state="guest billing shipping review">
       <div>
-        <details class="phsum" data-state="checkout guest"><summary><span>Show order summary</span><b data-state="checkout">$34.54</b><b data-state="guest">$31.89</b><svg class="i car"><use href="#wide"/></svg></summary>
+        <details class="phsum" data-state="guest billing shipping"><summary><span>Show order summary</span><b data-phtot>$31.89</b><svg class="i car"><use href="#wide"/></svg></summary>
           <div class="mini"><span class="mn">Spring menu — Brew House</span><span>$4.95</span></div>
           <div class="mini"><span class="mn">Storage pack · 50 GB × 2</span><span>$6.00</span></div>
           <div class="mini"><span class="mn">Personal Plus</span><span>$4.95/mo</span></div>
           <div class="mini"><span class="mn">brewhouse-shoplow.com</span><span>$15.99/yr</span></div>
           <p class="small">Renews $4.95/month and $15.99/year until you cancel. <a class="tl" href="#cart">Edit cart</a></p></details>
-        <section class="card">
-          <div class="hd"><h2>Contact</h2>
-            <span data-state="checkout">Signed in · <a class="tl" href="#">Not you?</a></span>
-            <span data-state="guest">Have an account? <a class="tl" href="#" style="white-space:nowrap">Sign in</a></span></div>
+        <!-- what's already done: one line each, Edit goes back to that step -->
+        <div class="done" data-state="billing shipping review"><span><b>Customer</b> you@example.com</span><a class="tl" href="#guest">Edit</a></div>
+        <div class="done" data-state="shipping review"><span><b>Billing</b> Jason Example · 120 W Deuce of Clubs, Show Low AZ · Visa ending 4242</span><a class="tl" href="#billing">Edit</a></div>
+        <div class="done" data-state="review"><span><b>Shipping</b> Not needed: everything is delivered to your account</span><a class="tl" href="#shipping">Edit</a></div>
+
+        <section class="card" data-state="guest">
+          <div class="hd"><h2>1. Customer</h2><span>Have an account? <a class="tl" href="#" style="white-space:nowrap">Sign in</a></span></div>
           <div class="f">
-            <label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-fill="you@example.com">
-            <p class="hint" data-state="checkout">Your receipt goes here.</p>
-            <p class="hint" data-state="guest">For your receipt and your GO Codes' link. No account needed.</p>
+            <label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+            <p class="hint" style="display:block">For your receipt and your GO Codes' link. No account needed.</p>
+            <label class="chk"><input type="checkbox"> Email me about Traversence news (optional)</label>
           </div>
         </section>
-        <section class="card">
-          <div class="hd"><h2>Billing address</h2><span class="hidep">For sales tax</span></div>
+
+        <section class="card" data-state="billing">
+          <div class="hd"><h2>2. Billing</h2><span class="lockline"><svg class="i" style="width:14px;height:14px"><use href="#lock"/></svg>Secure</span></div>
           <div class="f">
-            <label for="f-name">Full name</label><input id="f-name" autocomplete="name" data-fill="Jason Example">
-            <label for="f-street">Street address</label><input id="f-street" autocomplete="address-line1" data-fill="120 W Deuce of Clubs">
-            <a class="apt" href="#" data-apt>+ Add apartment, suite, etc.</a>
-            <div class="addr"><div class="city"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" data-fill="Show Low"></div><div><label for="f-state">State</label><select id="f-state" autocomplete="address-level1"><option value="">State</option><option data-sel>AZ</option></select></div><div><label for="f-zip">ZIP code</label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" data-fill="85901"></div></div>
-          </div>
-        </section>
-        <section class="card">
-          <div class="hd"><h2>Payment</h2><span class="lockline"><svg class="i" style="width:14px;height:14px"><use href="#lock"/></svg>Secure</span></div>
-          <div class="f">
+            <label for="f-name">Name on card</label><input id="f-name" autocomplete="cc-name" value="Jason Example">
             <label for="c-num">Card number</label><input id="c-num" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234">
             <div class="two"><div><label for="c-exp">Expiration</label><input id="c-exp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY"></div><div><label for="c-cvc">Security code</label><input id="c-cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="3 or 4 digits"></div></div>
-            <p class="hint">Goes straight to Intuit (QuickBooks Payments); we never see your card number. Kept in your wallet for the plan's and domain's renewals.</p>
+            <label for="f-street">Billing street address</label><input id="f-street" autocomplete="address-line1" value="120 W Deuce of Clubs">
+            <a class="apt" href="#" data-apt>+ Add apartment, suite, etc.</a>
+            <div class="addr"><div class="city"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" value="Show Low"></div><div><label for="f-state">State</label><select id="f-state" autocomplete="address-level1"><option>AZ</option></select></div><div><label for="f-zip">ZIP code</label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" value="85901"></div></div>
+            <p class="hint" style="display:block">Sales tax comes from this address. The card goes straight to Intuit (QuickBooks Payments); we never see its number. Nothing is charged until you place your order on step 4.</p>
           </div>
+        </section>
+
+        <section class="card" data-state="shipping">
+          <p class="mnote">Mockup note: this step appears only when the cart has something we print or make (signs, cards, banners). This example cart is all digital, so its checkout goes from Billing straight to Review and the stepper shows 3 Shipping as "Not needed".</p>
+          <div class="hd"><h2>3. Shipping</h2><span></span></div>
+          <div class="f">
+            <label class="chk"><input type="checkbox" checked> Ship to my billing address</label>
+            <p class="hint" style="display:block;margin-top:0">Jason Example · 120 W Deuce of Clubs, Show Low AZ 85901</p>
+            <label for="s-phone">Phone (for the delivery, optional)</label><input id="s-phone" type="tel" inputmode="tel" autocomplete="tel">
+            <p class="hint" style="display:block">Shipping cost and the delivery date show on the next step, before you pay.</p>
+          </div>
+        </section>
+
+        <section class="card" data-state="review">
+          <div class="hd"><h2>4. Review and place your order</h2><span></span></div>
+          <div class="mini"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span class="mn">Spring menu — Brew House</span><span>$4.95</span></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#disk"/></svg></span><span class="mn">Storage pack · 50 GB × 2</span><span>$6.00</span></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span class="mn">Personal Plus</span><span>$4.95/mo</span></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn">brewhouse-shoplow.com</span><span>$15.99/yr</span></div>
+          <div class="rows"><div class="r"><span>Subtotal</span><span>$31.89</span></div><div class="r"><span>Sales tax (Show Low, AZ)</span><span>$2.65</span></div><div class="r due"><span>Total today</span><span>$34.54</span></div></div>
+          <p class="small" style="margin:.2rem 0 .6rem">Personal Plus renews at $4.95/month and the domain at $15.99/year on Visa ending 4242, until you cancel. Cancel anytime in Plans. <a class="tl" href="/terms.php#plans">Terms of purchase</a></p>
         </section>
       </div>
       <aside class="sumcol">
         <div class="sum">
           <div class="sumhd"><b>Order summary</b><a class="tl" href="#cart">Edit cart</a></div>
-          <div class="mini"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span class="mn">Spring menu — Brew House</span><span>$4.95</span></div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#disk"/></svg></span><span class="mn">Storage pack · 50 GB × 2</span><span>$6.00</span></div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span class="mn">Personal Plus</span><span>$4.95/mo</span></div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn">brewhouse-shoplow.com</span><span>$15.99/yr</span></div>
-          <div class="rows"><div><span>Subtotal</span><span>$31.89</span></div>
-            <div data-state="checkout"><span>Sales tax</span><span>$2.65</span></div>
-            <div data-state="guest"><span>Sales tax</span><span>after your ZIP code</span></div>
-            <div class="due" data-state="checkout"><span>Total today</span><span>$34.54</span></div>
-            <div class="due" data-state="guest"><span>Total today</span><span>$31.89 + tax</span></div></div>
-          <p class="small" style="margin:0 0 .6rem">Personal Plus renews at $4.95/month and the domain at $15.99/year until you cancel. Cancel anytime in Plans.</p>
-          <a class="go" href="#" data-state="checkout">Place order · $34.54</a>
-          <a class="go" href="#" data-state="guest" data-check>Place order</a>
+          <div class="mini"><span class="mn">Spring menu — Brew House</span><span>$4.95</span></div>
+          <div class="mini"><span class="mn">Storage pack · 50 GB × 2</span><span>$6.00</span></div>
+          <div class="mini"><span class="mn">Personal Plus</span><span>$4.95/mo</span></div>
+          <div class="mini"><span class="mn">brewhouse-shoplow.com</span><span>$15.99/yr</span></div>
+          <div class="rows"><div class="r"><span>Subtotal</span><span>$31.89</span></div>
+            <div class="r"><span>Sales tax</span><span data-tax>after billing</span></div>
+            <div class="r due"><span>Total today</span><span data-tot>$31.89 + tax</span></div></div>
+          <a class="go" href="#" data-next>Continue</a>
           <div class="lock"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>You're charged only when you place your order.</span></div>
         </div>
       </aside>
@@ -357,23 +398,18 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   <a class="go" href="#checkout" data-barbtn>Proceed to checkout · $31.89</a>
 </div>
 <script>
-function st(){var h=location.hash.slice(1),s=h==='checkout'||h==='guest'?h:'cart';document.body.className='s-'+s;
- var b=document.querySelector('[data-barbtn]'),tm=document.querySelector('[data-terms]');
- tm.textContent=s==='cart'?'':'Plus renews $4.95/mo, domain $15.99/yr · Cancel anytime';
- if(s==='cart'){b.textContent='Proceed to checkout · $31.89';b.href='#checkout';b.removeAttribute('data-check');}
- else if(s==='checkout'){b.textContent='Place order · $34.54';b.href='#';b.removeAttribute('data-check');}
- else{b.textContent='Place order';b.href='#';b.setAttribute('data-check','');}
- document.querySelectorAll('[data-fill]').forEach(function(i){i.value=s==='checkout'?i.getAttribute('data-fill'):'';});
- document.querySelectorAll('[data-sel]').forEach(function(o){o.selected=s==='checkout';});}
-// Place order with something missing: never greyed out; it takes you to the first missing field and says what it needs
-document.addEventListener('click',function(e){var o=e.target.closest('[data-check]');if(!o)return;e.preventDefault();
- document.querySelectorAll('.err').forEach(function(x){x.remove();});
- var f=[].find.call(document.querySelectorAll('.f input,.f select'),function(i){return i.offsetParent&&!i.value;});
- if(f){var m=document.createElement('p');m.className='err';m.textContent='Enter your '+(document.querySelector('label[for='+f.id+']').textContent.toLowerCase())+'.';f.setAttribute('aria-invalid','true');f.insertAdjacentElement('afterend',m);f.scrollIntoView({block:'center'});f.focus();}});
-// the keyboard is open: the sticky bar steps aside so it never covers the field being typed in
+var STEPS={guest:['Continue to billing','#billing'],billing:['Continue to shipping','#shipping'],shipping:['Continue to review','#review'],review:['Place order · $34.54','#']};
+var ORDER=['guest','billing','shipping','review'];
+function st(){var h=location.hash.slice(1);if(h==='checkout')h='guest';var s=STEPS[h]?h:'cart';document.body.className='s-'+s;
+ var b=document.querySelector('[data-barbtn]'),tm=document.querySelector('[data-terms]'),nx=document.querySelector('[data-next]');
+ var i=ORDER.indexOf(s);
+ document.querySelectorAll('.stepper li').forEach(function(li){var k=ORDER.indexOf(li.getAttribute('data-k'));li.className=k<i?'ok':k===i?'on':'';if(k===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+ var later=i>=2;document.querySelector('[data-tax]').textContent=later?'$2.65':'after billing';document.querySelector('[data-tot]').textContent=later?'$34.54':'$31.89 + tax';document.querySelector('[data-phtot]').textContent=later?'$34.54':'$31.89 + tax';
+ tm.textContent=s==='cart'?'':s==='review'?'Plus renews $4.95/mo, domain $15.99/yr · Cancel anytime':'Step '+(i+1)+' of 4 · nothing is charged yet';
+ if(s==='cart'){b.textContent='Proceed to checkout · $31.89';b.href='#guest';}else{b.textContent=STEPS[s][0];b.href=STEPS[s][1];nx.textContent=STEPS[s][0];nx.href=STEPS[s][1];}}
 document.addEventListener('focusin',function(e){if(e.target.matches('input,select'))document.body.classList.add('typing');});
 document.addEventListener('focusout',function(){document.body.classList.remove('typing');});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-apt]');if(!a)return;e.preventDefault();var l=document.createElement('label');l.htmlFor='f-apt';l.textContent='Apartment, suite, etc. (optional)';var i=document.createElement('input');i.id='f-apt';i.autocomplete='address-line2';a.replaceWith(l,i);i.focus();});
-addEventListener('hashchange',st);addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.className!=='s-cart')location.hash='cart';});st();
+addEventListener('hashchange',st);addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.className.indexOf('s-cart')<0)location.hash='cart';});st();
 </script>
 </body></html>
