@@ -6316,6 +6316,22 @@
    },
    "n": 21226,
    "at": "2026-12-24T19:21:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Gate records attested by a workflow, not written by sessions, so no session can record a gate as another",
+    "why": "Tier 4 review of #2383 (move 21224 (4)): queue.py now refuses --as naming another session_ id, but one shared GitHub credential still lets a session write any move to main directly; the residual impersonation was accepted at Tier 4 with this follow-up.",
+    "source": "move 21224; tools/page-audit/queue.py who(); tools/page-audit/release_send.py gates()",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Tier 4 (CTO) via #2383",
+    "done_when": "1. A gate's Go counts only when a workflow attests who recorded it (e.g. the reviewer session's own run). 2. A gate written straight to queue-moves.json by another session never counts (tested)."
+   },
+   "n": 21227,
+   "at": "2026-12-24T19:21:53Z"
   }
  ],
  "last_n": 21226
