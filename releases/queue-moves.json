@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "result",
-    "body": "B2: the one send.py run allowed stopped at its first check (stale zip: the test had moved to tools/support-step5-tests/; the map needed ReleaseWatch.php:supportLive). Both fixed on claude/2263-release-b2 (commit 2e41b76, https://github.com/degraffics/traversence/tree/claude/2263-release-b2); map_check with the zip gives Go. Needed: one more allowed send.py run in this session, then the PR (not merged) goes to the session manager.",
-    "role": "builder"
-   },
-   "n": 20659,
-   "at": "2026-12-23T20:14:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hxQH92ZBfYy1f9TMw)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
     "body": "B2 sent: send.py took verify-now-b2-2263.zip (zip check clean against 39bd9ec; delivery log; releases/inbox). PR https://github.com/degraffics/traversence/pull/2822 (not merged by the builder). Needed: the merge (session manager), then the byte check, then a person's Verify now on TRV-20261218-00002 (not this session).",
     "role": "builder"
    },
@@ -4647,7 +4636,18 @@
    },
    "n": 21058,
    "at": "2026-12-24T16:45:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA Build review (as its own agent): Go. It built a fresh root (the live mirror's HEAD plus the zip) and re-ran every suite one at a time on MariaDB. Done-when: dispatch_ref.php 38/0 (all four negative tests pass), ticket_tz.mjs 40/40, next_step 26/0, task_contract 31/0. Others pass: no_dead_ends 22, r5f 40, r5t 59, lost_calls 4, task_states 37, pause_allow 12, ticket 27, ticket_true 15, test_support_move_result OK. No regression against the unchanged mirror: the only failures there are this ticket's own new checks. php -l clean on 6 files; PHP 8.0 clean; the zip holds only app/ and website/ (R13, R11); the workflow parses; two FAQ entries (R16).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21059,
+   "at": "2026-12-24T16:45:47Z"
   }
  ],
- "last_n": 21058
+ "last_n": 21059
 }
