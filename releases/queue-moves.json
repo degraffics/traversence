@@ -5851,6 +5851,17 @@
    },
    "n": 21172,
    "at": "2026-12-24T18:20:53Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), follow-up verify-stop-task-2377 round 2: Go. Branch 983c92aa5: handoffs/2377-release-2/verify-stop-task-2377.diff applied to a fresh copy of the live mirror 3d2420e; patch and php -l clean, R37 fine. (1) The race is closed. SupportQueue::after() calls endStopTasks on a move to Resolved or Closed, before resumeWaiters or derive. On Resolved with a Verify sent after the stop's question, the task ends Done with that call; with none, Withdrawn. Run on my own database (lv_cto): no_session_verify 29/29, including the new (n) (a stop, Verify now, then its Go through fromGit before any look: Resolved, stop task Done with its call), next_step 26/26, verify_by_code_paths 17/17. (2) On the zip of SupportQueue.php and release.json, map_check on handoffs/2377-map.json is Go and rules_check.failure_problems finds none. Leaving out the FAQ is acceptable under R16: the live FAQ 0060 already says the Project Manager's question and the alarm clear once a check starts again. The task is that question's staff-side form, so nothing a visitor reads changes. Ready for send.py.",
+    "role": "CTO"
+   },
+   "n": 21173,
+   "at": "2026-12-24T18:21:20Z"
   }
  ],
  "last_n": 21064
