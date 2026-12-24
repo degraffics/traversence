@@ -4662,6 +4662,18 @@
    },
    "n": 21524,
    "at": "2026-12-24T23:24:27Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "r4: pass. Nothing must change.\n\nMy two must-changes from r3 (21518) are in as I meant:\n1. Flag values are quoted by code with shlex.quote. I ran it on the example question: the result is exactly what words.md shows.\n2. chain-test/fails names each new failing check, says that checks failing on live don't stop the release, and the Next points only at the listed ones. State 17 draws it.\n\nThe safety rule fits the test file and send.py's list. Checked by code, with the test file on main and send.py's own failed_checks():\n- The file has 172 checks. Every step and every name is one plain single-quoted PHP string; none is built while the test runs.\n- Each one, printed as a failure and read back by failed_checks(), splits into \"[step] name\" with nothing cut, and both parts are found in the file. All 172 pass, as words.md says.\n- Undoing the escapes is needed: without it only 97 of the 172 names are found.\n- No two checks print the same name, and a name the rule can't find is held back, so it fails safe.\n\nViewed at both sizes: the changed states 02, 03, 04, 10, 11, 13, 16, 17 and 20. The new Sync line and the resend steps keep the order I replayed in r3, and the withdrawn holder now has a starting point.\n\nNot checked: the refusal code (not built), send.py and the workflow (not run), the chain test itself (run in r3, not again), and the PNGs of 01, 05, 06, 12, 15, 18 and 19, which gained only a blank line.\n\nSuggestions, for the build:\n- Take the names from the list `new` in pipeline_check, not from its message: the message joins them and cuts at 400 characters, and one name alone can be over 200.\n- When the test stops before naming a check, `new` is empty. Test that case, so the one \"not shown\" line appears.\n- A held-back name can't be told from the checks that fail on live, because the command prints both. No check is held back today. If one ever is, this would help: \"not shown (it isn't in the test file on main; the command below shows it among the failing checks)\".\n- Keep a test that runs all the checks' names through the rule, so a later check built while the test runs is noticed."
+   },
+   "n": 21525,
+   "at": "2026-12-24T23:24:33Z"
   }
  ],
  "last_n": 21523
