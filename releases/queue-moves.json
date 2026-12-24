@@ -6246,6 +6246,17 @@
    },
    "n": 21215,
    "at": "2026-12-24T19:01:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r8 (Release & QA): Go. Commit ea81c5f (tests and handoffs/2383-build.md only; no code change since r7). r7 must-fix closed: test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed now wraps land.rebuild and pushes right after the rebuild's own push; mutation check in a temp worktree: land.py line 381 (mergeable-False rebuild) expect = pushed_tip(branch, cwd, remote) makes it FAIL, passes at ea81c5f. r7 should-fixes closed: the 'c'*40 stub comment now says what it guards; build record has r7-r8 notes. Counts: release_send_test 23 OK; gates_test 15 OK; test_db_config_test 7 OK; pytest test_session_hooks + test_land + test_send_runs_tests_2067 + test_send_ticket + test_send_prestage 71 passed. Should-fix (not blocking): the same mutation at line 404 (rebuild after a refused merge) is caught by no test (test_land 32 passed, release_send_test OK with it); a second case where merge is refused, then an intruder pushes after that rebuild, would cover it. Build record's r7-r8 note says the test covers the window generally; it covers only the first rebuild site.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21216,
+   "at": "2026-12-24T19:01:17Z"
   }
  ],
  "last_n": 21211
