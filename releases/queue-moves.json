@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2376,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2376-design-gate/@861b98e (PR 2866)",
-    "note": "UI/UX reviewer: changes, two items (#2376, 861b98e; held-adr, held-adr-waiting, adr-done, adr-changes at 1280 and 390). No sideways scroll; the new first row and the next line read in order. Changes: (1) The ADR manager now has two rows with the same name: the first ('ADR manager: check to come (Planning)') and one among the reviewers ('ADR manager: review to come' / 'asked for changes'). A reader can't tell them apart, and in adr-done the first is green while the second still waits. Name each by its step: 'ADR manager \u00b7 Planning check' and 'ADR manager \u00b7 mockup check' (one name, one step; R23 each state line says what it is). (2) The mockup-check row's description carries the note's internal format ('\"<behaviour>: <source>\" (a decision 0154 \u00a76, a rule R23, faq.md#\u2026, \u2026)'), eight lines at 390. Keep the line to what it checks ('Checks that each behaviour the mockup shows has a decision that sets it'); the note format belongs in the reviewer's instructions or FAQ (R16), not the panel. Outside this change but worth its own ticket: a 'changes' row uses the same orange Note as a review still to come (README's pre-existing list); now that the ADR row can ask for changes it matters more. One panel role only."
-   },
-   "n": 21019,
-   "at": "2026-12-24T16:37:11Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "design": {
@@ -4654,7 +4641,18 @@
    },
    "n": 21418,
    "at": "2026-12-24T22:37:37Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "result",
+    "body": "Every gate Go on zip 809ac0b1 (PR https://github.com/degraffics/traversence/pull/2888): planning 21391 (PM), design approve 21296, build 21417 (Release & QA: zipcheck --session clean on main d8237588c; tests identical before and after; mutations caught), tier4 21415 (CTO session); CTO Build review r2 Go 21416. Next: release-send.yml sends and merges it; then Live, the repo tools PR, and the PM's reset of ticket 2's 9-item Done-when after both.",
+    "role": "builder"
+   },
+   "n": 21419,
+   "at": "2026-12-24T22:37:57Z"
   }
  ],
- "last_n": 21418
+ "last_n": 21419
 }
