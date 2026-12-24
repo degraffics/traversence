@@ -3,6 +3,7 @@
 Ticket #2397 (move 21408; Jason, 2026-12-24: "Knowing why something fails is instrumental."). Builder: session_01CXLi5kHtrTfNEhexyV75W5.
 Reviews of r1: CTO Go with conditions (move 21420: M1-M7, S1-S8); ADR manager Go with conditions (move 21421: A1-A8).
 Reviews of r2: ADR manager No-go, six text fixes (move 21433: F1-F6); CTO Go with conditions (move 21434: N1, N2). r3 takes them all; each is cited where it lands.
+Reviews of r3: CTO Go with one condition (move 21440: N3); ADR manager Go with one point (move 21441: G1). Both are written in below and checked at the Build gate.
 
 This is a **"Suggest a change to #2383's `public()`"**, and it **widens a set rule** (A1). Set today: "logs carry file names and hashes only" (PM, move 21159);
 headline, paths, counts and hashes (CTO's M7, move 21164). Added to the public list: reason code, release stem, session id, claim time,
@@ -45,7 +46,9 @@ The zip needed no fix; the PM had to choose an order (move 21401).
    | done-when, missing-evidence, switch, name-used, too-many-files, release-json, delivery-log, team-ticket | none: the code's words name the release.json field |
 
    **Each door reason gets its code where it is made** (N1): `package_gate.problems`, `map_problems` and `failure_problems` each `add()` their own, so one refusal at the door with several reasons gives
-   several codes. Their returned text is unchanged. `base-not-provable` is separate from `stale-base`: its Next is to give the check more history, never to rebuild a zip that isn't stale.
+   several codes. Their returned text is unchanged. `base-not-provable` is separate from `stale-base`: its Next is a step the builder can do (G1), true before and after the stale-base ticket's fix:
+   "The builder compares the zip's files between its base and the newest Sync on a full copy of the mirror, within the step's own time allowed. None changed: set the handover note to that Sync's time and push; the zip and its
+   gate records stand. One changed: rebuild that file on the newest live copy."
    A `refuse()` with no code and nothing already added, an uncaught exception or any other non-zero exit is `unclassified`.
 5. **`release_send.py`**
    - `TV_REFUSALS` is a temp file outside `ho/`, never uploaded (S3, A2). It is removed from the named tests' environment (`donewhen.test_env`), the chain test's (S3, A6) and
@@ -59,6 +62,8 @@ The zip needed no fix; the PM had to choose an order (move 21401).
      - release, session and time are looked up where zipcheck looks (N2): main's `checkouts.json` and `deliveries/`, and delivery records on recently pushed branches, as they stood when send ran (its start time is
        in the marker, bounded by the run's own). The record says "since released" only when main's history shows that release. If nothing is found, it gives the code and path and says the holder could not be read back;
      - an identifier must be defined in the zip's or mirror's copy of that path; a base sha must be a mirror commit; line and count are bounded numbers.
+   - **A field that can't be checked is left out; its code stays** (N3a). "Not classified" is only for a refusal with no known code. For `missing-tests` and `map`, where the file's absence is the reason, a path named in the zip's
+     release.json or the ticket's Done when also counts (N3b). An item id counts when it is one map_check or rules_check can give, `kinds`, `map` and labels like `map.path` included (N3c).
    - The record stays under 3,000 characters with its Next whole; reasons beyond that read "and N more" (S7). It adds the command that shows the full text privately (M4): `zipcheck.py` for zip-check codes, the test's own
      command for a named test, `map_check.py` or `rules_check.py` for theirs. For the other door codes it says a session with the mirror reads it from `package_gate.problems`.
    - **Unclassified** (A4, S2): the record says "reason not classified", and `land` opens a ticket for the tool's missing code, never for the refused release: `queue.py new --gauge area:release --type issue`.
@@ -100,6 +105,7 @@ sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. E
 - Every exit in send.py, every BLOCK in zipcheck.py and every reason of package_gate, map_problems and failure_problems has a code, and every code has words, a step, an owner and a time (read from the source, so a new one without them fails).
 - Lines planted in a file, a test's output, a rule's msg, an FAQ question, a migration and a colon-less "Refused" line never reach the log, marker, send.txt or record.
 - The headline leak reproduced (PM, move 21425): a line starting "Refused" with no colon, then private lines; it fails on today's `public()`. The PM's scan of the recorded refusals found none that leaked.
+- N3: a named test nobody added, a map file that isn't there, and each unusual item id keep their code and never read "not classified"; an uncheckable field is left out alone.
 - Forged, oversized, nested and non-JSON markers; a forged session, release, path or identifier.
 - One unclassified refusal opens one ticket; the next of its kind opens none, whatever stage that ticket is at.
 - Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land.
@@ -111,8 +117,8 @@ in releases/queue-moves.json on main.
 ## Gates, merge and way back
 
 - The PM's answers (moves 21424-21430): the goal is set; the artifact is left out; the design gate applies to the record and run-log words, reviewed by content-editor, editorial-director, ui-ux-reviewer,
-  release-qa-lead and advocate-staff-views, on a mockup of a refused handover's ticket record at 1280 and 390. The mockup is made by the UI/UX designer, never the builder. The ADR manager notes the playbook also names
-  the Simplicity Guardian: the PM's to confirm. The Planning Go waits for both re-reads.
+  release-qa-lead and advocate-staff-views, on a mockup of a refused handover's ticket record at 1280 and 390. The mockup is made by the UI/UX designer, never the builder. The Simplicity
+  Guardian (cognitive-load) is the sixth reviewer (move 21439). The Done when is confirmed by the PM. The Planning Go is the PM's to record.
 - Tier 4 from the CTO session: `--sha` takes 64 characters only, so its record names the PR's 40-character head sha in the note.
 - An ordinary claude/ PR, merged pinned to that head after every gate, while no release-send run is in progress (S8). If the merge is blocked, the builder stops and tells the session
   manager, who takes it on (F1; R0, R20); it is never routed around.
