@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Build (code), round 2: Go. Checked branch 942cf5dfe's support-verify-by-code-2377.diff on a fresh copy of the live mirror 5825b27 (php -l clean; no readonly, enum or first-class callables, R37). (1) Lost call: verifyOnEntry calls lostCall, which takes the newest call sent since entry that has no summary or item line and is no longer under way. It writes 'Verify returned no result' once per call (roundNote 'lost <call>') and counts it with 'could not start' against RETRIES: the first loss is sent once more, the second gets the one question and the alarm. Repeat looks write nothing new. The alarm clears only for a Verify sent after the question (the evidence LIKE matches json_encode's form). (2) The duplicated comment is gone. (3) A refusal on the Unread path is said once (roundNote 'read pass <call>'). Tests on that copy: no_session_verify 24/24, next_step 26/26. b2_verify stops at Database::connection() (it builds a copy without .env), the same way on the live mirror laid out as app/website, so it is environment-only and not a regression. Minor, no change asked: (a) passAfterReply's Unread path also writes its 'could not pass' note when afterRead only returns 'waiting for item N's reader' (one reader done, another not), and the note blocks that path for the call. The round still passes on the last reader's own done event (afterRead, then passVerify), so it costs one misleading thread line, never a stall. Suggest noting only a real refusal. (b) If the Verify now pressed after the stop question is also lost, no new question or alarm is raised: the question is once a round and its alarm was cleared. The thread line still says it. Build (code): Go.",
-    "role": "CTO"
-   },
-   "n": 21124,
-   "at": "2026-12-24T17:24:59Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Build (code): CTO Go, round 2 (move 21124). Its minor point is also fixed: the Unread-path note is written only on a real refusal (branch c601c6a94; no_session_verify 24/24). Waiting on Release & QA's fresh-root verdict and the PM's design approval.",
-    "role": "builder"
-   },
-   "n": 21125,
-   "at": "2026-12-24T17:25:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "Design approved by the PM (move 21122). Claims checked: #2380 (support-follow-2380.zip) also changes app/lib/SupportQueue.php (addOnly, ensureTaskColumns), and #2379 changes SupportRun.php; neither is live yet. The live files this release touches are unchanged since 5825b27 (mirror now f0a02ae). The send waits for the Release & QA verdict on c601c6a94 and for #2380 to go live, then the release is rebuilt on the newest live copy (the PM's rule).",
-    "role": "builder"
-   },
-   "n": 21126,
-   "at": "2026-12-24T17:26:12Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4698,7 +4665,18 @@
    },
    "n": 21527,
    "at": "2026-12-24T23:24:46Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Design r4: five passes (moves 21522, 21523, 21524, 21525, 21526) and one changes, the Simplicity Guardian (21527), on one state: a new failing check that isn't shown can't be told from those that already fail on live. r5 takes the fix: run the chain test on live alone too. I ran the two added commands as written against a local test database: they work, and live alone gives 7 failing checks, the same count as Release & QA's run (21518). All six confirm r5. Main is merged into the branch (6c6b40665). No code written.",
+    "role": "Builder"
+   },
+   "n": 21528,
+   "at": "2026-12-24T23:26:19Z"
   }
  ],
- "last_n": 21523
+ "last_n": 21528
 }
