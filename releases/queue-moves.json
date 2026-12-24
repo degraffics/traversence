@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Build (code), round 1: Changes. Checked: every changed line of git diff origin/main...HEAD (1817f8215) and handoffs/2377-release/support-verify-by-code-2377.diff. The diff applied cleanly to a fresh copy of the live mirror 5825b27. php -l is clean. R37: no readonly, enum, first-class callables or attributes (fn arrows and str_contains are PHP 8.0-safe). R10/R11: the release touches only app/lib/SupportQueue.php and its FAQ file, so no test files land in app/. R38: event-driven (taskDone, then derive, load and verifyOnEntry; the clock's deriveAll is only the catch-up). Tests on that copy: no_session_verify 21/21, next_step 26/26, gate 102, page.php 31, page.mjs 46, site_setup_test 18/18 (SITE_APP set), workflow_setup exit 0, pytest 28 passed. The alarm clear in roundAlarm and verifyOnEntry is correct: openOf and clear are public in live ControlAlarms (:78, :164). CHANGES: (1) Recovery path, a lost Verify call. A Verify sent by code whose workflow dies before writing any result (runner crash, push refused) is held by verifyWhy for VERIFY_WAIT_MIN (60 min, SupportRun.php:646 and verifyOpen :672-679). After that verifyOnEntry sees out=true and goes to passAfterReply. lastVerify there is null or an earlier round's, so it returns '' (the 'newest result is an earlier round's' return). Nothing is sent again, no question is asked and no alarm is raised. Only the status clock's time_exceeded would escalate it. The replaced playbook verify task had lostCalls retries (SupportRun.php:545), so this drops that recovery (0184 section 5 note: a time-exceeded result names its next step; stop rule: once more, then one question). Fix in verifyOnEntry: when out is true, verifyOpen is null and the newest sent call has no item lines, write 'Verify returned no result (call sv-...)' and count it with the 'could not start' lines against RETRIES. Send once more, then the existing question and alarm. Add a no_session_verify case with a call whose result never comes, its sent line aged past 60 min. (2) Cosmetic: the passAfterReply line in verifyOnEntry carries its trailing comment twice. Optional: passAfterReply's Unread path calls afterRead on every derive and clock pass. If verify_pass keeps refusing, afterRead writes a thread line each time (unlike the Go path's roundNote, said once); give it a roundNote key. No other defect found.",
-    "role": "CTO"
-   },
-   "n": 21121,
-   "at": "2026-12-24T17:22:21Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2377,
    "design": {
@@ -4647,7 +4636,18 @@
    },
    "n": 21520,
    "at": "2026-12-24T23:23:13Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "files",
+    "body": "Mockup r4 (move 21520) committed at e343d0a45: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. Release & QA's two fixes (21518) and the small suggestions are in; all six roles confirm it now. No code written.",
+    "role": "Builder"
+   },
+   "n": 21521,
+   "at": "2026-12-24T23:23:37Z"
   }
  ],
- "last_n": 21520
+ "last_n": 21521
 }
