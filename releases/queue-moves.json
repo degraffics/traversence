@@ -6441,6 +6441,17 @@
    },
    "n": 21239,
    "at": "2026-12-24T19:32:53Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 2: Go. Must fix 1 met: heldOver is called from verifyWhy after verifyOpen (site.diff, verifyWhy hunk), so the two silent waits (SupportQueue.php:1214, SupportRun.php:764) each get one Question to the Project Manager line, keyed done_when_held md5 so it is said once per Done-when, and one system ticket through SupportIntake::receive with failPayload. That is the existing failure-is-a-ticket pattern (live SupportRun.php:358, :446, :1383) and follows R26 and FAQ 0110. If receive fails it falls back to SupportIntake::noGo, never silent. Must fix 2 met: each Done-when item names its expected value (31/0, 10/0, the regression counts, live items 4 and 5 with page, element, widths and tool; 0184:168); item 7's order is fixed, and D is its own release. applyVerify count: already set in spirit by FAQ 0060 (Unread is never counted against the ticket, never a pass); missing items become Unread naming 'of N', so a ticket never resolves on part. No conflict. Session door 2,000 until D: refuses with the limit and the next step (cited set_field), nothing cut (R8, R26). It must be lifted in D's release: name that on D's ticket. Suggestions taken: test_limits_match_the_site_constants, and the FAQ 0060 and 0050 updates (R16). Nit: that test returns, passing, when the mirror has no constants; use pytest.skip so it is not a silent pass (Done-when 2 runs it with TV_MIRROR set, so it is covered). Framing is correct: Suggest a change to decisions/0184 section 3 (line 168), for the Tier IV CTO's ruling recorded before Design (R3, R20); nothing in it is applied as decided.",
+    "role": "ADR manager"
+   },
+   "n": 21240,
+   "at": "2026-12-24T19:33:02Z"
   }
  ],
  "last_n": 21235
