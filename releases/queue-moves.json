@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r21 (PR 2856): <state>-1280.png, <state>-390.png for 27 states (adds timeout); strip-results-390.png",
-    "note": "Round 21: Jason's 2-minute window (move 20865; the CFO's 20872). #done 'Registering your domain\u2026' with a timer (1:52 left): '$32.25 is held\u2026 if it isn't done in 2 minutes, the hold is released and nothing is charged'; See this order. #resolving 'Still working\u2026' (0:48 left), 'More time \u00b7 2 minutes' (a placeholder: amount and how often open), See this order. #regfail inside the window (0:31 left): 'Remove it and pay $16.26', 'Cancel the order: release the hold', 'If you don't choose before the time runs out, the hold is released and nothing is charged.' #timeout (new): 'Nothing was charged.'; the domain's problem with Try again; the rest ready; Back to my cart; Find another name. The panel's r20 wording: held or charged (billing hints, #neterr, #unknown and its title); 'once the order is charged'; result rows wrap at 390; one tax wording; one domain sentence in both carts; 'renews a month after it starts' before capture; 'We charged $16.26 of the $32.25 held\u2026 the remaining $15.99 of the hold'. The 12 h/24 h question (move 20867) is replaced by the window."
-   },
-   "n": 20882,
-   "at": "2026-12-24T15:23:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "ask": "Decision (nothing changes on the site yet). Open in Jason's 2-minute window (move 20865): how much time 'More time' adds, and how often. Suggested: each tap adds 2 minutes, up to 2 taps, so a checkout runs at most 6 minutes. The system extends once by itself (also 2 minutes) only while the registrar is still answering. After that the hold is voided and nothing is charged. This keeps a hold short and plain, and well inside a card hold's life. It also gives a slow registrar a fair chance. This replaces the 12 h/24 h question in move 20867.",
-   "n": 20883,
-   "at": "2026-12-24T15:23:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2372,
    "record": {
@@ -5212,7 +5194,20 @@
    },
    "n": 21335,
    "at": "2026-12-24T21:22:40Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session), Suggest (1) to 0184 \u00a75, Verify's trigger (handoffs/2393-plan.md on claude/reply-step-2393; ADR manager 21333, CTO subagent 21334): APPROVED, with two conditions added. A plan ruling: the release's own Tier 4 on its zip sha is still due. 'Set nowhere' confirmed: 0184 \u00a75 and the Verify playbook name only 'All tasks done, or the Verify button' as its trigger.\nNote text for 0184 \u00a75: \"Note, 2026-12-24 (Tier IV ruling, the CTO, #2393; the text above is kept): back in Verifying after an Escalated or Pending turn, the round's last Verify by code stands, with no new Verify, only when all of these hold: every Done-when item was Go; the Done-when is unchanged since that Verify was sent; no task that changes anything (build, correct, set_field, a release or a direct upload, 0184 \u00a76) was done on the ticket since; no release or direct upload went Live since it was sent (a delivery, not only a release_live line); and it was sent within WAIT_HOURS. Otherwise a fresh Verify runs. The thread says it stands, naming its call and time. A Go that stands still needs a delivered Reply before Resolved.\"\nWhy: Verify reads live state, which other work changes too (a direct upload bypasses staging; a stale Go can be days old after an Escalated turn), so 'no release Live' alone is too narrow; the age bound and the delivery test keep the evidence current (0184 \u00a75's standard: a result is Go only with evidence).",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 21336,
+   "at": "2026-12-24T21:23:37Z"
   }
  ],
- "last_n": 21335
+ "last_n": 21336
 }
