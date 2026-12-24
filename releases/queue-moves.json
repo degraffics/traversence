@@ -5,17 +5,6 @@
    "id": 2376,
    "record": {
     "kind": "result",
-    "body": "Design gate round 1: changes from all six roles (UI/UX reviewer 21019; cognitive-load, editorial-director, content-editor, release-qa-lead, advocate-staff-views 21025-21029). Applied in handoffs/design-gate-adr-2376: the rows are 'ADR manager \u00b7 Planning check' and 'ADR manager \u00b7 mockup review (Design)'; the waiting row names the ADR manager and points to its question in the thread; the review row's description is short (ADR_SHORT); the changes line reads 'once each is ruled'; FAQ 0760 says four things, with the ADR check first. Tests: gate.php 74/74 passed, design-calls.php 34/34 passed, silence.php the same 41/8. The CTO's (Go) and Release & QA's (Go) Build re-reviews covered the adrOpen/sort change. Needed: the designer's redraw (6 states, adding adr-passed and early-mockup), then round 2 of the six reviews.",
-    "role": "builder"
-   },
-   "n": 21033,
-   "at": "2026-12-24T16:38:55Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "result",
     "body": "Round-1 design fixes are in the working copy of branch claude/design-gate-adr-2376 (handoffs/design-gate-adr-2376/app/lib/DesignGate.php, FAQ 0760, tools/design-gate-tests/gate.php, tools/queue-dispatch-tests/silence.php). Not yet committed: they go into release -4 with the redrawn mockup. Needed: the designer's redraw, then round 2 of the reviews.",
     "role": "builder"
    },
@@ -4633,7 +4622,20 @@
    },
    "n": 21432,
    "at": "2026-12-24T22:41:28Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: No-go. r2: No-go on plan r2 (8d2396173), narrowly. The design is right and nothing in it needs rethinking; no ruling forbids it. But the PM's Planning Go waits on every condition being taken (move 21425), and four of my eight (move 21421) are taken only in part. r2 also newly sets one line that R20 rules out. Fixes F1-F6 are text edits to the plan and the Done when; with them in, this is a Go.\nEACH CONDITION\n(1) Sources and wider list: taken (lines 6-9).\n(2) Artifact out, marker cleaned before ho/: taken (46-47, 65-70; accepted by name, move 21425).\n(3) One home for Next, with owner and time: partly. One home is taken (26-28, test 88). The in-flight example's time, 'at the next check of the queue' (62), is not a time allowed.\n(4) Unclassified ticket: taken (56-57, test 92).\n(5) Integration map: partly. The map and the test tool are there (72-84). The search (82) names four files, not the terms run over decisions/, tools/, .github/ and the live mirror with what they returned (0184 \u00a75, NEW-NEEDS-SEARCH). My own grep of the first three found no structured refusal code; the mirror was not searched. No tool is named for the live check (96).\n(6) TV_REFUSALS kept from PR code: partly. Named tests and the chain test are covered (46). zipcheck.py service_defs_check also runs PHP on the zip's own service-defs.php with the inherited environment in the send job (only --door-only skips it).\n(7) Done when (move 21422): partly. 'For it' and the pathless codes are taken (95-96). But it says a refused handover's record states each reason with its code, while line 21 leaves cmd_next's own refusals with no code. As written, such a refusal fails the Done when. cmd_land's own refusals (gates, a moved head, a swapped zip) are not mentioned.\n(8) Goal: taken (move 21424).\nFIXES\nF1 (line 103): 'Jason is asked' if the merge is blocked. Already set otherwise: R0 (nothing below Tier 5 goes to him) and R20 (machinery problems go to the session manager, who sends them to the CEO). r1 only said the builder stops and says so.\nF2 (62): give the in-flight step a real time, such as the step's own time allowed (0184 \u00a72, as releases/support-queue-playbooks.json words it).\nF3 (82, 96): state the search terms and what each returned, the mirror included (names only), and who or what reads the live check.\nF4 (46): cover the service-defs PHP call too, or state it as a limit.\nF5 (21; 21422): limit the Done when to refusals by send.py or the zip check, which is what 21408 names, or give the other refusals codes. Say which for cmd_land's own.\nF6 (109): the two gaps left unfixed each need a queue ticket or a named existing one (R0; 0184 \u00a75, no dead ends). For the send job that dies, run-failures.yml already records failed runs but does not list 'Release send'.\nFOR THE DESIGN GATE, not blocking: the PM's ruling (21425) settles the point I left open and replaces my notpage suggestion. The mockup is the UI/UX designer's, never the builder's (playbook, Design review); r2 does not say who makes it. The playbook also names the Simplicity Guardian on every page change; the PM's five roles leave it out, which is the PM's to confirm if this counts as one.\nCORRECTION to 21421: the builder says 'if the ADR check allows it' came from the PM's brief, which is not in this repo, so I can't check it. r2 now attributes it that way (67) and I drop that finding. The other citations I checked in r2 hold (21159, 21164, 21401, 21408, 21420, 21425, 21150).\nTIER unchanged: Tier 4 by the CTO session, which also confirms the wider public list.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "nogo"
+   },
+   "n": 21433,
+   "at": "2026-12-24T22:42:16Z"
   }
  ],
- "last_n": 21432
+ "last_n": 21433
 }
