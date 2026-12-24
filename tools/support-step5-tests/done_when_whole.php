@@ -104,7 +104,7 @@ $ok('8,005 characters: the ticket\'s Done-when unchanged', (string) $tk($id2)['d
 $r = $set($id2, implode("\n", array_map(fn ($i) => $i . '. check ' . $i, range(1, 21))));
 $ok('21 items: refused, naming 20', ($r[0]['ok'] ?? true) === false && strpos($lastLine($id2), 'has 21 items; Verify reads up to 20') !== false, $lastLine($id2));
 $r = $set($id2, "1. short\n2. " . str_repeat('y', 1001));
-$ok('an item of 1,001 characters: refused, naming item 2 and 1,000', ($r[0]['ok'] ?? true) === false && strpos($lastLine($id2), 'item 2 is 1,001 characters; Verify reads up to 1,000') !== false, $lastLine($id2));
+$ok('an item of 1,001 characters: refused, naming item 2 and 1,000', ($r[0]['ok'] ?? true) === false && strpos($lastLine($id2), 'the Done-when\'s item 2 is 1,001 characters; Verify reads up to 1,000 characters an item') !== false, $lastLine($id2));
 $ok('exactly at the limits (20 items, 1,000 characters an item, under 8,000): applied whole', ($set($id2, implode("\n", array_fill(0, 7, str_repeat('z', 1000))))[0]['ok'] ?? false) === true && mb_strlen((string) $tk($id2)['done_when']) === 7006);
 $r = $set($id2, str_repeat('é', 1000) . "\n" . str_repeat('ü', 1000) . "\n" . str_repeat('ß', 1000), 'code');
 $ok('multibyte: counted in characters, stored whole', ($r[0]['ok'] ?? false) === true && mb_strlen((string) $tk($id2)['done_when']) === 3002, $r);
@@ -112,10 +112,10 @@ $ok('multibyte: counted in characters, stored whole', ($r[0]['ok'] ?? false) ===
 // ---- 3. Over Verify's read from elsewhere: Verify is greyed, never a partial read ------------------------------------------------------------
 $id3 = $mk(); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
 $why = $R::verifyWhy($pdo, $tk($id3));
-$ok('verifyWhy: names it ("has 23 items; Verify reads up to 20")', strpos($why, 'Verify would read only part of it: the Done-when has 23 items; Verify reads up to 20') === 0, $why);
+$ok('verifyWhy: names it ("has 23 items; Verify reads up to 20")', strpos($why, 'Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket') === 0, $why);
 $sent = []; $thrown = '';
 try { $R::verifyNow($pdo, $id3, 'Jason', '', ''); } catch (Throwable $x) { $thrown = $x->getMessage(); }
-$ok('verifyNow: refused with that reason, nothing sent', strpos($thrown, 'Verify would read only part of it') === 0 && !$sent, $thrown);
+$ok('verifyNow: refused with that reason, nothing sent', strpos($thrown, 'Verify is held, because it would read only part of this Done-when') === 0 && !$sent, $thrown);
 $held = fn (int $id) => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id AND body LIKE 'Question to the Project Manager: Verify by code is held, because the Done-when has 23 items; Verify reads up to 20%'")->fetchColumn();
 $ok('held: one question to the Project Manager on the thread, naming the limit (never a silent wait)', $held($id3) === 1, $held($id3));
 $R::verifyWhy($pdo, $tk($id3)); $S::verifyOnEntry($pdo, $id3, '');
@@ -127,15 +127,15 @@ $R::verifyWhy($pdo, $tk($id3));
 $ok('held: a different over-limit Done-when is said again (once)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id3 AND body LIKE 'Question to the Project Manager: Verify by code is held, because the Done-when has 24 items%'")->fetchColumn() === 1);
 $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 23)))) . " WHERE id = $id3");
 $h = tv_support_ticket_page($pdo, $tk($id3));
-$ok('page: "Done-when now" lists all 23 lines (no 20-item cap on the page)', preg_match('/<b>Done-when now<\/b> <span class="ts">\(23 items, from the ticket\)<\/span>/', $h) === 1 && substr_count($h, '<li class="st-wait">check 2') === 3);
+$ok('page: "Done-when now" lists all 23 lines (no 20-item cap on the page)', preg_match('/<b>Done-when now<\/b> <span class="ts">\(23 items, from the ticket\)<\/span>/', $h) === 1 && substr_count($h, ' <b>· not read by Verify</b></li>') === 3 && strpos($h, '<li class="st-dwov">check 21 <b>· not read by Verify</b></li>') !== false);
 $idR = $mk('Resolved'); $pdo->exec('UPDATE support_tickets SET done_when = ' . $pdo->quote(implode("\n", array_map(fn ($i) => 'check ' . $i, range(1, 22)))) . " WHERE id = $idR");
 tv_support_ticket_page($pdo, $tk($idR)); $R::verifyWhy($pdo, $tk($idR));
 $ok('held: a Resolved ticket\'s page view writes no question and opens no ticket (only Resolving and Verifying)', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $idR AND body LIKE 'Question to the Project Manager: Verify by code is held%'")->fetchColumn() === 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE subject LIKE '%Done-when is over what Verify reads%'")->fetchColumn() === 2);
-$ok('page: "Done-when now" says it is held and why', strpos($h, 'data-st-dwover>Verify reads only part of it, so it is held: the Done-when has 23 items') !== false);
+$ok('page: "Done-when now" says it is held and why', strpos($h, 'data-st-dwover>Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket (nothing was cut). <button class="st-ic" type="button" data-st="dwfix"') !== false);
 
 // ---- 4. The page's form takes it whole ------------------------------------------------------------------------------------------------------
 $h = tv_support_ticket_page($pdo, $tk($id));
-$ok('page: the Done-when box takes 8,000 characters (no 2,000 cut in the browser)', strpos($h, '<textarea id="dw-text" rows="5" maxlength="8000"') !== false && strpos($h, 'maxlength="2000" data-spell>') === false);
+$ok('page: the Done-when box has no browser cut (no maxlength: the server refuses past 8,000, naming it)', strpos($h, '<textarea id="dw-text" rows="5" data-spell') !== false && strpos($h, 'maxlength="2000" data-spell>') === false);
 $ok('page: the box says its limits', strpos($h, 'Up to 8,000 characters; Verify reads up to 20 items of up to 1,000 characters each.') !== false);
 $ok('page: "Done-when now" lists all 9 items', preg_match('/<b>Done-when now<\/b> <span class="ts">\(9 items, from the ticket\)<\/span>/', $h) === 1 && strpos($h, 'data-st-dwover') === false);
 

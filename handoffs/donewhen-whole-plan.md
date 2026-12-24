@@ -148,3 +148,28 @@ in `design/2387/`:
 Also taken in the draft from the CTO's round-2 Build items: heldOver only for Resolving and Verifying tickets (a page view of a
 Resolved or early ticket writes nothing), and the system ticket opens before the keyed line; padded Unread items read "item k (not in
 the result)". done_when_whole.php now 33 checks, 0 failed.
+
+## Design round 2 (all six asked for changes: ui-ux-reviewer 21266, cognitive-load 21264, content-editor 21265, editorial-director 21267, advocate-staff-views 21268, release-qa-lead 21269)
+
+Taken, one set of words everywhere:
+- **No browser cut at all:** the box has no `maxlength` (8,000 still cut a longer paste silently); the server refuses past 8,000, naming it.
+- **The size line** (`.st-dwsz`, wraps: `.ts`'s `white-space:nowrap` was what cut it at both widths; en-US numbers; a full stop on every state;
+  Grounded Amber #8f5600 when over, brand.md §8 — the page had no `.st-wait` rule, so the "wait colour" was never shown):
+  empty "Up to 8,000 characters; Verify reads up to 20 items of up to 1,000 characters each." · fine "3,884 of 8,000 characters, 10 items." ·
+  over "8,999 of 8,000 characters: 999 over; shorten it or split the ticket before Save." · items "254 of 8,000 characters, 21 items: Verify
+  reads up to 20; join some items or split the ticket before Save." · an item "…, 2 items: item 2 is 1,001 characters, over the 1,000 Verify
+  reads; split it before Save."
+- **Server reasons:** "the Done-when is N characters; the limit is 8,000: shorten it or split the ticket (nothing was cut)" · "the Done-when
+  has 23 items; Verify reads up to 20: join some items or split the ticket (nothing was cut)" · "the Done-when's item 3 is 1,204 characters;
+  Verify reads up to 1,000 characters an item: split it (nothing was cut)". support_move.py says the same.
+- **Held:** the list marks lines past 20 in words and amber ("check 21 · not read by Verify"); the note reads "Verify is held, because it
+  would read only part of this Done-when: <reason>." with a 30px ✎ button that opens the Done-when form right there (R23). Verify now's
+  greyed reason opens the same way. The thread question: "… Will you shorten or split the Done-when (Details, Done-when ✎, with its
+  citation) so Verify reads it whole?" (no code word); the system ticket's Next likewise.
+- **FAQ (R16):** 0080 (the list is whole; items past 20 marked; a longer one holds Verify with one question) and 0050 (8,000; the counting
+  line; refused, never cut). 0060 stays with #2385's claim.
+- **Mockups retaken** (`design/2387/`, now also `donewhen-long-*`): sections opened, never the ⋯ menu; the phone's fixed bottom bar hidden
+  for the element shot only. `done_when_whole.mjs` 34 checks, 0 failed, adding release-qa-lead's: empty wording, an item over 1,000, Save
+  with 21 items refused in the form's note, computed colours (amber vs plain), the size line not clipped at 390, a 9,000-character paste not
+  cut, Verify now greyed with the reason on the held ticket, the ✎ opening the form. done_when_whole.php 33/0; regression lines unchanged.
+- Not taken: a test of the 65,535-byte Undo refusal (needs 8,000 four-byte characters twice; added in Build).

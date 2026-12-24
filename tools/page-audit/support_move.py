@@ -74,10 +74,10 @@ def done_when_problem(dw):
         return 'the Done-when is {:,} characters; the limit is {:,}: shorten it or split the ticket (nothing was cut)'.format(len(dw), DONE_WHEN_MAX)
     items = [x for x in (re.sub(r'^\s*(?:[-*\u2022]|\d{1,2}[.)])\s+', '', l).strip() for l in re.split(r'\r\n|\r|\n', dw)) if x]
     if len(items) > VERIFY_ITEMS_MAX:
-        return 'the Done-when has %d items; Verify reads up to %d: join or split them (nothing was cut)' % (len(items), VERIFY_ITEMS_MAX)
+        return 'the Done-when has %d items; Verify reads up to %d: join some items or split the ticket (nothing was cut)' % (len(items), VERIFY_ITEMS_MAX)
     for i, x in enumerate(items):
         if len(x) > VERIFY_ITEM_MAX:
-            return 'Done-when item {} is {:,} characters; Verify reads up to {:,} an item: split it (nothing was cut)'.format(i + 1, len(x), VERIFY_ITEM_MAX)
+            return 'the Done-when\'s item {} is {:,} characters; Verify reads up to {:,} characters an item: split it (nothing was cut)'.format(i + 1, len(x), VERIFY_ITEM_MAX)
     return ''
 
 
