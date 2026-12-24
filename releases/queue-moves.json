@@ -6874,6 +6874,20 @@
    },
    "n": 21289,
    "at": "2026-12-24T19:50:41Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on the handover zip support-follow-2380.zip (PR #2881), sha256 6e2c4ce9\u2026996d, which I verified from claude/handover-2380. It is high-risk because it touches app/lib/GaugeTasks.php (PIPELINE). I diffed every file against the mirror at Sync 2026-12-24 18:34 UTC.\nGaugeTasks: $lastInserted is reset at the top of add() and set only on INSERT, and a TicketGuard or duplicate return leaves it 0, so fromGit links a ticket only when this move made it. The TicketIntake path keys on 'made task #'; if that wording changes, it simply doesn't link (it fails safe).\nsupportClosed: it runs from pmEvent on every stage move, but costs one indexed SELECT and returns at once unless the ticket is cleared or undone. On close it calls SupportRun::onWork('closed') and wakeFollowers, capped at 30 a run, with a guarded UPDATE so each task wakes only once. It catches everything and opens a system ticket on failure. None of withdraw, stage, done, clearFix or undo (or their callers) is inside a transaction, so SupportQueue::ensure's DDL commits nothing early.\nSupportIntake: GET_LOCK is released in finally before the tasks are added, and the lock-alarm flag stops it recursing. The follow marker is written only by code: receive's $follow comes only from linkWork, and followed() checks the agent, the evidence and the body together. SupportQueue::addOnly tolerates only 1060/1061 and its ALTERs stay add-only. The session map now caps tier at 1-4 and priority at 2-4, in line with R20 and 0183 \u00a71. The dateless system ids are fine.\nNo money, nations or privacy paths. TestAccounts changes only an id string. No migration, no data_reason, no drops.\nNit, not blocking: add() calls linkWork, and on a failure linkWork can open a system ticket through add(), which resets $lastInserted. fromGit's second linkWork is then skipped, so the session's Done when is not copied onto that support ticket. Go.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "6e2c4ce9cfc3ee2c0a05db935c7040209066e81d446f9b7dd44042b15f73996d"
+   },
+   "n": 21290,
+   "at": "2026-12-24T19:50:46Z"
   }
  ],
  "last_n": 21273
