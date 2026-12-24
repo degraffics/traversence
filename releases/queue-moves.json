@@ -5,17 +5,6 @@
    "id": 2276,
    "record": {
     "kind": "result",
-    "body": "PR #2754 merged: test_gauges_mirror skips with its reason when no mirror is present (SkipTest at import under discover, one test reporting its checks); with the mirror 128 tests OK, without it OK (skipped=1). The recorded FAILURE-IS-A-TICKET test failures are closed: #2746 (checkout hooks), #2748 (verifier shared state), this one. Session alignment hooks: #2753.",
-    "role": ""
-   },
-   "n": 20509,
-   "at": "2026-12-18T20:01:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jUdV7xpMSeYTGRr2M)",
-   "id": 2276,
-   "record": {
-    "kind": "result",
     "body": "h1 and the h2 mapping merged. PR #2755 (h1): the hooks read a role's parameters from role_params(role, root) in tools/session-hooks/align.py, generic when no role or no releases/roles.json; rules-tests 94 pass. PR #2756: handoffs/roles-h2-mapping-2276.md maps the four sources (playbook roster, TaskCall::RULES/KINDS, TeamRunner::ruleData/CHARTERS, DesignGate::ROLES) to the role entry, lists six mismatches (role keys, no per-role tools, budget per kind, QUEUE_ROLE unset, tier 5, live PHP not in the repo) and a four-step h2 plan (roles_gen.py, scripts field, tests, r5h reads the file). Not yet: h2 itself.",
     "role": ""
    },
@@ -4638,7 +4627,19 @@
    },
    "n": 20908,
    "at": "2026-12-24T15:40:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "privacy-guards",
+    "verdict": "pass",
+    "note": "r24: pass; nothing new exposed; 'Keep trying and email me' is a service email, never a news signup. Build: on void or cancel, cancel any pending Name.com registration or delete it in the grace period (likelier with retries up to 10 minutes); resend the same WHOIS privacy on every retry; Access::can() and the FAQ line as before. 0066 n/a."
+   },
+   "n": 20909,
+   "at": "2026-12-24T15:41:27Z"
   }
  ],
- "last_n": 20908
+ "last_n": 20909
 }
