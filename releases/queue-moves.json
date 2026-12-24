@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2328,
-   "record": {
-    "kind": "result",
-    "body": "Opened for Jason (2026-12-19 ~12:30 UTC). Taken into the Support queue: release intake-2328 adds #2328 to app/data/support-intake-map.json's approved list; the clock's support_tick makes it a Support ticket at Incoming, processed from there. 2026-12-19T05:33:16-07:00 Delivery intake-2328: live (release #825, byte-checked)",
-    "role": "Senior CEO"
-   },
-   "n": 20617,
-   "at": "2026-12-19T12:33:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "new": {
     "gauge": "area:support",
     "what": "Support queue list and ticket: title opens the ticket, short titles, clean summary with more on demand",
@@ -4632,7 +4621,20 @@
    },
    "n": 21016,
    "at": "2026-12-24T16:36:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2379,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "ref": "design/mockups/2379/@a4ea199 (claude/dispatch-ref-2379)",
+    "note": "UI/UX reviewer: changes, one item (#2379 round 5, a4ea199). Phoenix reads right: '12/25/26, end of day UTC (4:59 PM MST your time)'. Berlin is untrue: end of day UTC on 12/25 is 12:59 AM GMT+1 on 12/26, but '(12:59 AM GMT+1 your time)' carries no date, so it reads as the early hours of the 25th, a day early. When the viewer's date differs, say it: '(12/26/26 12:59 AM GMT+1 your time)'; simplest is always the full form, as the other 'your time' lines already do (R27; words kept true). The test's dueWant in ticket_tz.mjs line 27 asserts the wrong text, so fix it there too. One panel role only."
+   },
+   "n": 21017,
+   "at": "2026-12-24T16:36:38Z"
   }
  ],
- "last_n": 21016
+ "last_n": 21017
 }
