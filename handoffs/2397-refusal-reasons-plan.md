@@ -77,6 +77,10 @@ The zip needed no fix; the PM had to choose an order (move 21401).
      - **R4.** It accepts only files under `tools/<area>-tests/` with a known ending, refuses to run in GitHub Actions (public logs), and prints once that the output must not go into a record.
      - **R5.** It gives the check's own answer: the layover choice comes from release.json's `map`; it says when `donewhen.py`, `layover.py` or `testdb.py` differ from main, and prints the mirror's Sync; "could not run
        here" is never shown as a pass; it says when the zip touches no pipeline file, and when a timed-out test gave no output.
+     - **The chain test named as a release's own test** (move 21559): the command gives the named-test answer as well as the chain check's, each labelled, because the check runs that file both ways.
+     - It marks each new check with the record's own words, "New failing check:", and prints the marked ones again as its last lines (moves 21557, 21559).
+     - Words for the test that stopped before naming a check (moves 21555 to 21558): the line about live is left out, the last step opens "If the test stops without the zip too:", and the lead sentence
+       ends "the way the release check does, with and without the zip:".
 6. **`release-send.yml`**: the marker's `head -c 600` becomes 20,000. No new permission, step, secret or artifact.
 7. Docs kept true: headers of release_send.py and the workflow, builder-playbook.md, tools/page-audit/README.md, handoffs/2383-build.md.
 
@@ -121,6 +125,12 @@ sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. E
 - The rerun command (move 21548): it and `send.py`'s guard agree on a named test that passes, fails, times out, can't run or reads `TV_APP`, and on migrations with and without `map`; it and `pipeline_check` agree on no new
   failure, a new failure, a crash with no named check, an `app/data` file and no pipeline file. `send` and `checkout` are never loaded, and the repo, mirror and claims are unchanged. Planted tokens never reach a test;
   a host that isn't loopback, an outside path and GitHub Actions are each refused before anything runs. `beforeafter.yml`'s use gets the same file and exit code.
+- Release & QA's five (move 21559), each run at the Build gate, not read:
+  1. The suite takes the command from a rendered record and runs that exact line, for a named test, two named tests and the chain test.
+  2. The chain test named as a release's own test: the command gives the named-test answer as well as the chain check's, each labelled.
+  3. Every new failing check is printed and marked, and the marked list is the record's list, also when a failure is printed far above the end of the output.
+  4. The test stops with the zip only, and with and without it: the command says which. It also says each thing R5 promises: a tool that differs from main, the mirror's Sync, could not run here, no pipeline file, no output after a timeout.
+  5. Before the Build gate, one real run of the command and of `pipeline_check` on the same zips, with the test database: no real change, a real break, and lib that needs a new `app/data` file. Both results go on the ticket.
 - Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land. Before this build, `test_db_config` already fails on main: `tools/support-step5-tests/done_when_whole.php` (#2387) reads `MYSQL_TEST_DSN` without
   loading `test-db.php`. That file isn't this ticket's to change; it is reported to the session manager.
 
