@@ -5209,6 +5209,19 @@
    },
    "n": 21333,
    "at": "2026-12-24T21:21:28Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: No-go. CTO, Planning (Prior Ruling Check and integration map), round 1: Changes. 1) Prior rulings kept: r5t:49 and r5f:55 (the reply is No-go outside Verifying) pass on the release when app/data/support-paused.json is set aside (with it both stop earlier, on live too): run them unpaused at Build. #2377 passAfterReply and #2385 rederive are kept inside standingGo. recordReply's delivered=1 rests on the playbook's Reply input, not 0184: record 'Suggest a change to 0184 \u00a75: a ticket with no requester account has its reply recorded on the thread, and that counts as delivered.' 2) A held email is sent again and again: draftReply checks only hasDeliveredReply; a probe of (c) showed 5 emails at set-up and 7 after two ticks. A held reply this round must be the state held and send nothing; test (c) counts sends and leaves by the clock's retry. 3) A failed send via passVerify/passAfterReply has no stop rule: reply() escalates but the Reply task stays Queued 'waiting for this round's Verify' (untrue); each PM answer drafts, fails and escalates again; at Tier V escalateWhy refuses so it resends every tick. A reachable-less account has no way out. 4) A reply that fails before sending (privacy refuses an address in the subject) is silent on the event path: every draftReply failure goes to the task's block. 5) Ticket 2 does resolve: the engine re-derive on Live, then the Reply loads, standingGo uses sv-2-261224204515 (or a new Verify first if #2387 re-saves the Done-when), recordReply, Resolved. finish('reply') also closes CEO task #262: the thread should say so. 6) Tests to add: held not re-sent (counted); held -> delivered by the retry -> Resolved; a failed event-path send blocks once; Tier V not resent; privacy failure before sending; GET_LOCK re-entry from a direct verifyOnEntry. The diff is stale: regenerate. map_check: all Go.",
+    "role": "CTO",
+    "gate": "planning",
+    "verdict": "nogo"
+   },
+   "n": 21334,
+   "at": "2026-12-24T21:21:42Z"
   }
  ],
  "last_n": 21332
