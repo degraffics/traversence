@@ -6257,6 +6257,17 @@
    },
    "n": 21216,
    "at": "2026-12-24T19:01:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r8 (CTO): Go. Commit ea81c5f (claude/stops-fix-2383, PR #2874). Diff 3b39d2d..ea81c5f touches only tools/pm-task/test_land.py, a comment in tools/workflow-tests/release_send_test.py and handoffs/2383-build.md: no code changed since my r7 Go (move 21209). r7 should-fix closed: the rebuild-race test now wraps land.rebuild (land() looks it up as a module global, so the patch takes effect) and pushes an intruder commit right after the rebuild's own push, inside the window before the head check. Mutation check in a scratch copy: with land.py's post-rebuild head check (line 385) disabled, test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed fails; restored, it passes. Runs: pytest test_land.py + test_session_hooks.py 54 passed; release_send_test.py 23 OK. No open findings.",
+    "role": "cto"
+   },
+   "n": 21217,
+   "at": "2026-12-24T19:01:25Z"
   }
  ],
  "last_n": 21211
