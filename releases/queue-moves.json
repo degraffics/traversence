@@ -5,52 +5,6 @@
    "id": 2379,
    "design": {
     "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "Round 1: a time in another zone than the viewer's looks the same as the others, and on a phone there's no hover. Build: a small marker on such a time, and a tap shows 'Your time: \u2026' (TvAsk.say), within R27 as written. (as its own agent)"
-   },
-   "n": 20982,
-   "at": "2026-12-24T16:28:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "Round 1: no sideways scroll, but the checks are thin. Build: ticket_tz.mjs opens the 390 task detail and the thread's Show all, asserts one-line time cells, checks Due's text, matches the zone label exactly, waits for folds before shots, drops the duplicate 1280 open shots. (as its own agent)"
-   },
-   "n": 20983,
-   "at": "2026-12-24T16:28:29Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (Planning), round 1: changes. Already set: a, c, d: 0184:83 (Planning row: nothing enters Design with a ruling pending), 0180:491; b: AdrCheck.php:15, 77, 95, 124-125, TicketIntake.php:258; e: builder-playbook.md:215 and move 20814 (Jason); g: R20, 0180:492; h: 0184:83. Open, f: the citation rule must count R20's other sources (faq.md#, the Terms and Privacy pages, OutsideServices.php, a queue ruling). Tier 1-3 machinery, no high-risk area. Fixed in build -2 (DesignGate::SET_BY); re-check asked.",
-    "role": "ADR manager"
-   },
-   "n": 20984,
-   "at": "2026-12-24T16:28:32Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "decision",
-    "body": "CTO Tier 4 review, Planning round 1: changes. The Prior Ruling Check passes: nothing removed or contradicted; it builds on 0184:83-84, R3/R3a/R20, 0180:517 and builder-playbook.md:293. Map: callers missing (admin/design-review.php, admin/control-console.php, TaskCall designAsk and outcome, QueueDispatch::record, ApprovalMatrix::DESIGN_ROLES); the ADR role text doesn't say the note format; an ADR decision record asks no one until the next report pass (R38); in-flight tickets aren't counted; the display changes (a Design review row, Held text), so the design gate applies to #2376. All fixed in build -2 except the display question, which goes to the PM; re-review asked.",
-    "role": "CTO"
-   },
-   "n": 20985,
-   "at": "2026-12-24T16:28:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
     "role": "editorial-director",
     "verdict": "changes",
     "note": "Round 2 (78e8e0b): the page's time words are true and in the house voice. The FAQ sentence is false: a line stored with a zone shows in that zone, not yours. Build: its own FAQ entry, reworded. Asked for ' UTC' on the no-script text. (as its own agent)"
@@ -4946,7 +4900,24 @@
    },
    "n": 21407,
    "at": "2026-12-24T22:28:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "A refused release says why: release_send.py's public() hides the zip check's reasons ('35 lines of output kept private'), so the ticket showed only file names and the builder had to rerun zipcheck.py by hand to learn the cause (another release in flight on SupportRun.php)",
+    "why": "Jason, 2026-12-24: 'Knowing why something fails is instrumental.' #2393's refusal at 22:11 UTC (run 51675412936, move 21400) cost a diagnosis round, and the cause stayed out of the system's record. Suggest a change to release_send.py public() (#2383): zipcheck.py and send.py give each refusal a safe structured reason (a code such as in-flight, drop, new-failure, stale-copy, plus the path and the c",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "A refused handover's ticket record states each reason (code, path, and the other claim or failing test) without a file line; a test replays the 2393 in-flight case and the record names #2387's claim; a refusal with an unknown reason says 'reason not classified' and opens a ticket for it",
+    "type": "issue",
+    "words": "Jason, 2026-12-24: 'Knowing why something fails is instrumental.' #2393's refusal at 22:11 UTC (run 51675412936, move 21400) cost a diagnosis round, and the cause stayed out of the system's record. Suggest a change to release_send.py public() (#2383): zipcheck.py and send.py give each refusal a safe structured reason (a code such as in-flight, drop, new-failure, stale-copy, plus the path and the claim or test name, never a file line or a diff). public() carries those reasons onto the ticket and the run log, the full output goes into a one-day run artifact, and the ticket's next step names the fix for that reason.",
+    "refs": []
+   },
+   "n": 21408,
+   "at": "2026-12-24T22:29:07Z"
   }
  ],
- "last_n": 21407
+ "last_n": 21408
 }
