@@ -6158,6 +6158,17 @@
    },
    "n": 21205,
    "at": "2026-12-24T18:53:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r6 (CTO): No-go. Commit b2cc8a3. Tests: release_send_test 23 OK, gates_test 15 OK, test_session_hooks+test_land 53 passed. r5 must-fixes closed in release_send.py: the key is mine[-1], the head this run pushed (put_outputs' sha, else land()'s on_push), never pushed_tip; CmdLand drives cmd_land with seams (key on b, cmd_next skips it with no new record, non-'now' marker records unreadable and never claims or lands, swapped zip refused before land, landed record). if True: wrapper gone; the note says what happens next. MUST-FIX 1 (same fetched-tip class, now in land.py): tools/pm-task/land.py:378 and :401 set expect = pushed_tip(branch) after rebuild(), a fresh fetch of the remote tip. A push to the branch between rebuild's leased push (land.py:137) and that fetch becomes expect, passes the head check at :383, is merged unverified (gh.merge at that sha), and is handed to on_push, so the r5 key race survives through the rebuild path. Fix: rebuild() returns the sha it pushed itself (git rev-parse HEAD in its worktree, before the worktree is removed; kept apart from its why-not) and land() sets expect and calls on_push with that sha, never a fetched tip; test in test_land.py with a fake remote where another push lands right after the rebuild: land refuses (head moved) and on_push gets the rebuild's sha. Should-fix: release_send_test.py:298 assertNotIn of c*12 is vacuous (no c-head is ever offered); make the stub's fetched tip a third sha so it proves something. Should-fix: release_send.py:491 says a new push to the branch is tried at once; that holds only for a push touching releases/handover/** (pull_request_target paths), others wait for the next 15-minute run: say so.",
+    "role": "cto"
+   },
+   "n": 21206,
+   "at": "2026-12-24T18:53:44Z"
   }
  ],
  "last_n": 21203
