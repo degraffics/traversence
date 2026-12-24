@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mockup: the cart (#2372)</title>
 <!-- Mockup for Work-queue #2372. Not site code. Tokens: brand.md §4 / design/css-theme-brand.md. Prices, names and addresses are examples.
-     Round 17: Brew House's checkout drawn (#bizbilling, #bizreview, #bizdone: its wallet, its address, its receipt), its domain moved into its cart, one switch per screen, the holder in the cart title; the panel's r16 wording. Round 16: Jason's ruling (move 20812, 0154 note): a cart has one holder and its items never mix. Sam's cart holds only Sam's items, paid from his wallet on one card; Brew House's cart is its own (#bizcart, acting as Brew House, 0115). Round 15: Ask our team on the phone in #unknown (UI/UX, R26); the panel's r14 wording. Round 14: the panel's r13 notes (non-refundable wraps at 390; #regfail its own heading, alert, time, notice first, Find another name the button; Brew House's card on the cart line; Personal Plus + storage; one money line by the button; #unknown 'checking' and Ask our team; receipt lines per result). Round 13: Jason's domain ruling (moves 20743, 20755): the domain's card is held while it registers, charged once registered, the hold released if it fails; non-refundable once registered, said before payment; Charged now $16.26 and Held $15.99 shown apart (the CFO's move 20758); #regdone and #regfail drawn; the panel's r12 wording; the cart count after placing. Round 12: the panel's r11 fixes (the result badge drew both icons: SVG has no .hidden, so the attribute is set; one tax label; card names on Billing; Check now; #partial's notice first, the name not held, another Brew House card; renewal on Done). Round 11: the CFO's Tier 4 review (move 20740): storage is a $5.95/month add-on renewing with the plan (Billing::ADDONS); tax only on GO Codes (QuickBooks Automated Sales Tax; plans, packs and domains NON); one line per charge with its own order; the partial decline drawn; no-answer told apart from a network error. Prices are examples from the live code. Round 10: Jason, 2026-12-24: no "Signed in as … · Not you?": a signed-in member is themself, so step 1 shows just their name and receipt email. The UI/UX reviewer's two r9 items (Review keeps a right column with the total, each card's charge and the button; links greyed while placing) and the panel's r9 notes. Round 9: the design gate's specialist reviews of round 8 applied (moves 20707-20715): the cart grouped by the account that pays
+     Round 18: the switch link on its own line under the cart title; #bizcart's tax line shorter; #bizdone's fallback a dashed mockup note, the domain's receipt line, the email named. Round 17: Brew House's checkout drawn (#bizbilling, #bizreview, #bizdone: its wallet, its address, its receipt), its domain moved into its cart, one switch per screen, the holder in the cart title; the panel's r16 wording. Round 16: Jason's ruling (move 20812, 0154 note): a cart has one holder and its items never mix. Sam's cart holds only Sam's items, paid from his wallet on one card; Brew House's cart is its own (#bizcart, acting as Brew House, 0115). Round 15: Ask our team on the phone in #unknown (UI/UX, R26); the panel's r14 wording. Round 14: the panel's r13 notes (non-refundable wraps at 390; #regfail its own heading, alert, time, notice first, Find another name the button; Brew House's card on the cart line; Personal Plus + storage; one money line by the button; #unknown 'checking' and Ask our team; receipt lines per result). Round 13: Jason's domain ruling (moves 20743, 20755): the domain's card is held while it registers, charged once registered, the hold released if it fails; non-refundable once registered, said before payment; Charged now $16.26 and Held $15.99 shown apart (the CFO's move 20758); #regdone and #regfail drawn; the panel's r12 wording; the cart count after placing. Round 12: the panel's r11 fixes (the result badge drew both icons: SVG has no .hidden, so the attribute is set; one tax label; card names on Billing; Check now; #partial's notice first, the name not held, another Brew House card; renewal on Done). Round 11: the CFO's Tier 4 review (move 20740): storage is a $5.95/month add-on renewing with the plan (Billing::ADDONS); tax only on GO Codes (QuickBooks Automated Sales Tax; plans, packs and domains NON); one line per charge with its own order; the partial decline drawn; no-answer told apart from a network error. Prices are examples from the live code. Round 10: Jason, 2026-12-24: no "Signed in as … · Not you?": a signed-in member is themself, so step 1 shows just their name and receipt email. The UI/UX reviewer's two r9 items (Review keeps a right column with the total, each card's charge and the button; links greyed while placing) and the panel's r9 notes. Round 9: the design gate's specialist reviews of round 8 applied (moves 20707-20715): the cart grouped by the account that pays
      (CartPlans groups by account; 0166 §6a: each account's own wallet), a member skips step 1, a guest path of GO Codes only (0154 §6,
      0096), every failure, empty and recovery state drawn (the index strip at the top), one "nothing is charged" sentence, /month and /year,
      autocomplete tokens, Share shares the product only. Round 8: Jason's notes (icon header; interface step buttons; Sign in or guest;
@@ -178,7 +178,8 @@ h1{font:700 1.45rem Merriweather,Georgia,serif;margin:0 0 .2rem}
 .grid.one{grid-template-columns:minmax(0,640px)}
 .acct{display:flex;align-items:center;gap:.45rem;padding:.65rem 0 .3rem;border-bottom:1px solid var(--line);font-size:.9rem}.acct svg{color:var(--copper)}.acct span{color:var(--mut);font-size:.82rem}
 .acct~.acct{margin-top:.4rem}.acct .tl{margin-left:auto;font-size:.84rem}
-.carthd .who{font-family:var(--sans,inherit);font-size:.95rem;color:var(--mut);font-weight:500}.carthd .sw{font-size:.86rem;white-space:nowrap}
+.carthd .who{font-family:var(--sans,inherit);font-size:.95rem;color:var(--mut);font-weight:500}.carthd .who{white-space:nowrap}.swline{margin:-.45rem 0 .6rem;font-size:.86rem;max-width:1120px}
+@media(max-width:767px){.swline{margin:-.3rem .6rem .5rem}}
 .actband{display:flex;align-items:center;gap:.5rem;background:#F3DDB4;border:1px solid #E0B872;color:#5a2e08;border-radius:.5rem;padding:.45rem .7rem;margin:0 0 .6rem;font-size:.88rem}.actband .tl{margin-left:auto}
 .warn{display:flex;gap:.4rem;align-items:flex-start;font-size:.82rem;color:#7a3d0c;background:#F6E6D3;border:1px solid #E2C29C;border-radius:.45rem;padding:.35rem .5rem;margin:.3rem 0}.warn svg{width:16px;height:16px;margin-top:.1rem}
 .notice{display:flex;gap:.5rem;align-items:flex-start;font-size:.86rem;border-radius:.5rem;padding:.55rem .7rem;margin:.5rem 0}
@@ -278,12 +279,13 @@ body .rows .r.phoneonly{display:none!important}
   <main>
 
 <!-- ================= THE CART (member: #cart, #issues, #empty; guest: #gcart) ================= -->
-    <div class="carthd" data-state="cart issues empty"><h1>Cart <span class="cnt" aria-label="4 items" data-state="cart issues">4</span><span class="who">· Sam Rivera</span></h1><a class="tl sw" href="#bizcart">Switch to Brew House</a>
+    <div class="carthd" data-state="cart issues empty"><h1>Cart <span class="cnt" aria-label="4 items" data-state="cart issues">4</span><span class="who">· Sam Rivera</span></h1>
       <a class="hb" href="#saved" title="Saved for later (1)" aria-label="Saved for later, 1 item"><svg class="i"><use href="#bookmark"/></svg><b>1</b></a>
       <a class="hb" href="#" title="Continue shopping in the Shop" aria-label="Continue shopping in the Shop"><svg class="i"><use href="#store"/></svg></a></div>
     <div class="carthd" data-state="gcart"><h1>Cart <span class="cnt" aria-label="2 items">2</span></h1>
       <a class="hb" href="#" title="Continue shopping in the Shop" aria-label="Continue shopping in the Shop"><svg class="i"><use href="#store"/></svg></a></div>
 
+    <p class="swline" data-state="cart issues empty"><a class="tl" href="#bizcart">Switch to Brew House's cart</a></p>
     <div class="grid" data-state="empty">
       <div>
         <section class="card emptyc">
@@ -330,7 +332,7 @@ body .rows .r.phoneonly{display:none!important}
         </section>
       </div>
       <aside class="sumcol"><div class="sum">
-          <div class="rows" style="border:0;margin-top:0;padding-top:0"><div class="r"><span>Subtotal (2 items)</span><span>$20.94</span></div><div class="r"><span>Sales tax</span><span>on GO Codes, from Brew House's billing address</span></div></div>
+          <div class="rows" style="border:0;margin-top:0;padding-top:0"><div class="r"><span>Subtotal (2 items)</span><span>$20.94</span></div><div class="r"><span>Sales tax</span><span>on GO Codes, at checkout</span></div></div>
           <a class="go" href="#bizbilling">Check out</a></div></aside>
     </div>
     <div class="grid" data-state="cart issues gcart">
@@ -675,8 +677,9 @@ body .rows .r.phoneonly{display:none!important}
           <div class="grp">Order TRV-10485 · $5.36 charged to Mastercard ··1881</div>
           <div class="mini"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span class="mn">Spring menu is live</span><a class="tl" href="#">Open</a></div>
           <div class="grp">Order TRV-10486 · $15.99 held on Mastercard ··1881</div>
-          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap">brewhouse-shoplow.com is registering, usually within minutes. $15.99 is held and charged once it's registered; we'll email you.</span><a class="tl" href="#">Domains</a></div>
-          <p class="small">Brew House's receipt goes to billing@brewhouse.example and its Orders. With no billing email set, it would go to the owner, sam@example.com, and say so here.</p>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn wrap">brewhouse-shoplow.com is registering, usually within minutes. $15.99 is held and charged once it's registered; we'll email billing@brewhouse.example.</span><a class="tl" href="#">Domains</a></div>
+          <p class="small">Brew House's receipt goes to billing@brewhouse.example and its Orders; the domain's comes once it's charged.</p>
+          <p class="mnote">Mockup: with no billing email set, the line reads "Brew House's receipt went to sam@example.com. Add a billing email" with a link to its billing settings.</p>
           <a class="go" href="#">Go to Brew House's GO Codes</a>
         </div>
         <div data-state="gdone">
