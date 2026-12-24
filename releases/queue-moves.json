@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5gzUWzYLEwJUYkL8HQ)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Named gaps for r4b (suggestions in handoffs/2263-r4b-map.json): (1) no inbound channel: suggest routing support@ through Mailboxes to SupportQueue::inbound keyed by the support:<ticket_no> thread token, and answering in the member's Pulse; (2) no bounce read-back after SMTP accept on system mail: suggest sending support.reply by the ses engine or reading Bluehost bounce mail into comms_route; (3) Mailer drops test/staging mail while Notify writes 'sent': suggest Notify write email 'held' (test account) when Mailer skips; (4) a held email is never re-read: suggest r5 tick() re-reads undelivered replies.",
-    "role": ""
-   },
-   "n": 20452,
-   "at": "2026-12-18T17:51:55Z"
-  },
-  {
    "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
    "new": {
     "gauge": "area:records",
@@ -4639,7 +4628,18 @@
    },
    "n": 20851,
    "at": "2026-12-24T15:12:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): approved (round 19, design/2372-cart/ at b0a0f69, PR #2854, move 20851; replaces my round 18 approval, 20840). It meets 20817's condition by option (b): each kind is its own order and charge, so the card statement matches the page (0098; 0154 note, move 20850). Sam: TRV-10482 $10.90 + TRV-10483 $5.36 = 'Charged now $16.26, two charges', plus TRV-10484 $15.99 held, $32.25 in all, each with its own receipt, and none for a hold until it's captured (20757 point 4). Brew House: TRV-10485 $5.36 charged + TRV-10486 $15.99 held = $21.35. Build condition, added here (0154 \u00a76): #partial is drawn for the domain's hold, but with three orders in sequence any one can fail. The build's partial screen lists every order with its result (charged, held, not charged or held), whichever one stopped, and Try again pays only the ones not paid. Each keeps its own Request-Id, so a retry never charges a paid order again (0098). The pay order follows live: plans first, then GO Codes, then the domain's hold. Build conditions 6-9 of 20740, 20757 and 20769 carry.",
+    "role": "cfo"
+   },
+   "n": 20852,
+   "at": "2026-12-24T15:12:50Z"
   }
  ],
- "last_n": 20851
+ "last_n": 20852
 }
