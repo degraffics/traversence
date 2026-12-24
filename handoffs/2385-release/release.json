@@ -49,5 +49,19 @@
  ],
  "map": "handoffs/2385-map.json",
  "evidence": "Live mirror after #2380 (release #847, Sync 2026-12-24 20:03 UTC; rebased, the earlier build was on e9109d1) with this release laid over it, MariaDB local, each test before and after on copies with and without the live pause file: live_rederive 52/0 (fails on the live code); r5t, task_states and r5 fixtures updated to the 0184 §2 note (move 21247), each passing on both; every other support-step5 test, support-tests/test_support_pause and guard-tests/test_guard_sweep_r8 give identical lines before and after. Reviewed by reading, not by a test: LIVE_BUDGET (checked between tickets, so one ticket's work can run past it), verifyOnEntry's GET_LOCK, and support_tick's printed held line (tick's held array is tested). Reviews: ADR manager Go 21213/21246, CTO Go 21248/21258 (Tier IV ruling 21247), Editor pass 21256, Release & QA No-go 21271 fixed: the pause holds only a ticket with a task it holds; an Undo of a code withdrawal stands; a re-run checks its update's row count. Rebased run: no_dead_ends 39/0 and session_door 114/115 (their #2380 checks now on live code), the same before and after; r5a 65/66 both. Tier 4 No-go (CTO move 21310) fixed: onLive asks for the sync and records its state (liveSync, unchanged code moved) before the support re-read (supportOnLive); live_rederive (m) 55/0; release-watch watch.php 51/54, returns-checks 18/21, lost-call 36/38, chain 12/18, the same before and after.",
- "live_note": "app/scripts/support_tick.php is in scope, so this release's Live event also runs Scheduler::sync (ReleaseWatch::touchesScheduler, #2263): expected and harmless, as no job, cron line or schedule changes (CTO move 21255)."
+ "live_note": "app/scripts/support_tick.php is in scope, so this release's Live event also runs Scheduler::sync (ReleaseWatch::touchesScheduler, #2263): expected and harmless, as no job, cron line or schedule changes (CTO move 21255).",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/live_rederive.php",
+   "what": "1. A release's Live event re-derives the open support tickets it can unblock, at once (checks (a), (b), (c), (j), (m))"
+  },
+  {
+   "test": "tools/support-step5-tests/live_rederive.php",
+   "what": "2. A waiting ticket's Verify dispatch follows a test release's Live within one ping (check (a)); ticket 2's own is read on live after this release"
+  },
+  {
+   "test": "tools/support-step5-tests/no_dead_ends.php",
+   "what": "3. Tests: the clock's holds and the engine's exits (live_rederive (g)-(i); no_dead_ends, 0184 §5)"
+  }
+ ]
 }
