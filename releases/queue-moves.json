@@ -5484,6 +5484,17 @@
    "note": "PM (session manager): back to Building for r2. Release #843 caused a regression on the queue list (incident 21137: /admin/dashboard/support?sq_st=all scrolls sideways at 1280, the Date and Due cells painted in the long form with a clock). Fix in place on this ticket (R3): a date-only cell stays a plain date, a moment keeps its zone. Same gates: Planning delta (CTO), design pass at 1280 and 390 (ui",
    "n": 21139,
    "at": "2026-12-24T17:59:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Planning ADR check: Go (with the conditions below). Already set: R19 standing OK to merge your own approved PR (CLAUDE.md:47, playbook:493), whose sections define approved as ready on its checks, no review by Jason unless he asked (playbook:159-160, Jason 2026-11-28, 0179 note). Stages checked by code, never by the builder (CLAUDE.md:28 R3a, 0184:76-98 \u00a73, 0183:46-47). R0 code does the routine work, sessions mirror agents, nothing approved is re-approved, only Tier 5 reaches Jason (CLAUDE.md:24). R1 plain git push, add_repo both repos without asking, mirror shallow and sparse (CLAUDE.md:25, playbook:183-194). Releases live on their checks (0179:6-7, playbook:236, 316). Tool OKs live in .claude/settings.json allow list (playbook:481-485), its rules incl. send.py with MYSQL_TEST_DSN prefix and gh api pulls merge (.claude/settings.json:4-17, PR 2842). A merge by code already exists: tools/pm-task/land.py (#628, R0/R2), run from pm-task.yml:56-60 and 226-231, but pm-task was disabled 2026-12-18 (0184:195) - reuse land.py, do not write a new merger (R3). MIRROR_READ_TOKEN is the read-only Contents token on the mirror already used by workflows (site-audit.yml:3, site-test-setup action.yml:24). High-risk territories need Tier 4 recorded, by agents not Jason (0180:70-90, 0179:265), real money needs a person (0179:7). Open: (a) a builder reading the mirror without add_repo has no rule - Suggest a change to R1 (playbook:192-194): builders read the mirror by a read-only fetch path, add_repo kept only when that path fails. (b) a repo config file for the test DSN is new - Suggest a change to playbook R8/R10: send.py and tests read the test database from a committed non-secret config, the env prefix rule removed from settings.json. (c) the workflow that merges on all-Go gate moves is new machinery, Release and QA Lead (CTO) lane, Tier 2-3, not a high-risk territory unless it touches routing. Conditions for Planning Go (0184:97, 166): an integration map (land.py, queue-moves gate records, settings.json, send.py), and Done-when 1 rewritten as a defined check (not /status by hand), Done-when 4 named as a release outside the high-risk territories and real money. Conflicts: playbook:526 (R20 text) says sessions merge their own PR once Jason approves it (2026-11-18), against playbook:160, R0 and R20 (only Tier 5 to Jason) - Suggest a change to R20 (playbook:526): merge once every gate is Go on its ticket, by code (land.py). And R19 lists merging as a session act - Suggest a change to R19 (playbook:493): the merge of a gated release PR is done by code, sessions merge only non-release repo PRs. No ruling found that a merge must be by a person.",
+    "role": "adr-manager"
+   },
+   "n": 21140,
+   "at": "2026-12-24T17:59:59Z"
   }
  ],
  "last_n": 21064
