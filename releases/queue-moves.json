@@ -5,17 +5,6 @@
    "id": 2276,
    "record": {
     "kind": "decision",
-    "body": "Senior CEO, 18:55 UTC (Jason's question 'any failure is written control log vs incident report?', relayed): add rule FAILURE-IS-A-TICKET to releases/rules.json, enforced by rules_check.py in send.py: in changed files, a failure path that writes only ControlLog::add or error_log with no ticket event (SupportQueue escalate, a thread line, or SupportIntake::receive('system', \u2026)) is refused; with a test. And inventory today's log-only failure paths as conversions ranked by harm. Cites 0184 \u00a73 (alert escalates the ticket it affects), R0, 0184 \u00a75 note. Tier IV; owner senior CEO, builder session to be started from this ticket after r5e.",
-    "role": "ceo"
-   },
-   "n": 20473,
-   "at": "2026-12-18T18:53:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2276,
-   "record": {
-    "kind": "decision",
     "body": "Addition (senior CEO, 19:00 UTC): FAILURE-IS-A-TICKET accepts only SupportIntake::receive('system', \u2026) or an escalation of the affected ticket; SupportQueue::open called directly does not satisfy it. The 'system' source map is built in r5e (#2263).",
     "role": "ceo"
    },
@@ -4639,7 +4628,19 @@
    },
    "n": 20872,
    "at": "2026-12-24T15:18:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "advocate-member",
+    "verdict": "changes",
+    "note": "r20: changes. (1) #regfail needs a way to walk away whole ('Cancel the order: release the $32.25 hold') and 'Find another name' (R26); (2) renewal dates can't be fixed while nothing starts until capture ('Renews a month after it starts' on Review, the real date on #regdone/#partial); (3) say how long we keep trying before asking."
+   },
+   "n": 20873,
+   "at": "2026-12-24T15:18:43Z"
   }
  ],
- "last_n": 20872
+ "last_n": 20873
 }
