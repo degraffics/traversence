@@ -113,6 +113,28 @@ class Land(unittest.TestCase):
         self.assertIn('v21.zip', readme); self.assertIn('other.zip', readme); self.assertIn('old.zip', readme)
         self.assertNotIn('<<<<<<<', readme)
 
+    def test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed(self):
+        # #2383 (CTO r6): land() pinned to the verified head uses the sha its own rebuild pushed, never a tip fetched afterwards
+        self.branch(); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        verified = sh(self.job, 'git', 'rev-parse', 'HEAD')
+        self.main_moves({'deliveries/other.json': REC % ('other.zip', '2026-12-10 16:40 UTC')})
+        tmp, origin = self.tmp, self.origin
+
+        real = land.rebuild
+
+        def rebuild_then_intrude(*a, **k):   # someone pushes in the window right after the rebuild's own push
+            why = real(*a, **k)
+            w = os.path.join(tmp, 'intruder'); sh(tmp, 'git', 'clone', '-q', '-b', 'claude/task-21', origin, w)
+            write(w, 'notes2.md', 'later\n'); commit(w, 'a later push'); sh(w, 'git', 'push', '-q', 'origin', 'claude/task-21')
+            return why
+        land.rebuild = rebuild_then_intrude
+        self.addCleanup(setattr, land, 'rebuild', real)
+        gh = FakeGH(self.origin, 'claude/task-21'); seen = []
+        ok, line = land.land('v21.zip', gh, self.job, expect=verified, pr_number=0, on_push=seen.append)
+        self.assertFalse(ok, line); self.assertIn('head moved', line); self.assertFalse(gh.merged)
+        intruder = sh(self.tmp, 'git', '--git-dir=' + self.origin, 'rev-parse', 'refs/heads/claude/task-21')
+        self.assertEqual(len(seen), 1); self.assertNotEqual(seen[0], intruder)   # only the rebuild's own sha is reported
+
     def test_conflict_on_another_delivery_record_keeps_mains(self):
         # the session's deliveries.py verify rewrote old.json; main's verify did too: main's copy is kept
         self.branch(extra={'deliveries/old.json': REC.replace('pending', 'live') % ('old.zip', '2026-12-10 10:00 UTC')})

@@ -5,6 +5,7 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $mig = $argv[2] ?? ''; $out = rtrim($argv[3] ?? '', '/');   // $out: where to write the section's HTML for route.mjs's screenshots
 if (!is_file($app . '/admin/sections.php')) { fwrite(STDERR, "usage: php route.php <site root>/app [path of the migration file to compare]\n"); exit(2); }
+require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1');
 require_once $app . '/admin/sections.php';
