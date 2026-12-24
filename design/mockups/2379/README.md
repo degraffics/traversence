@@ -22,3 +22,8 @@ Round 4 (from round 3's content-editor, release-qa-lead, editorial-director and 
 Round 5 (round 4's release-qa-lead and the UI/UX reviewer's note):
 - Due adds the deadline's moment in the viewer's zone: "12/25/26, end of day UTC (4:59 PM MST your time)", or "(12:59 AM GMT+1 your time)" in Berlin.
 - The test checks each "your time" line's height against its line-height, and that it fits its cell (rects can't show a block's wrap). The README's timeline matches the fixture.
+
+Round 6 (round 5's UI/UX reviewer, release-qa-lead, content-editor and editorial-director):
+- Due's own time carries its date, in the one form, on its own small line: "12/25/26, end of day UTC" then "(12/26/26 12:59 AM GMT+1 your time)" in Berlin, "(12/25/26 4:59 PM MST your time)" in Phoenix. It never breaks mid-time (nowrap).
+- The test asserts Due's exact words with the date, and that its time sits on one line inside its cell (40 checks).
+- The FAQ quotes the page's Phoenix words exactly.
