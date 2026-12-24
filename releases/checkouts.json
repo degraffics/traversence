@@ -2,134 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "MACHINERY_OWNER",
-    "addedLine",
-    "afterAnswered",
-    "answerOf",
-    "answeredBy",
-    "answeredWords",
-    "authority",
-    "handOff",
-    "noRunner",
-    "noRunnerLine",
-    "onTask",
-    "packetFor",
-    "packetJson",
-    "readNamed",
-    "refusedForGood",
-    "runnerActive",
-    "toSession",
-    "watchdog"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379 build: CTO/CIO fixes",
-   "since": "2026-12-24T16:04:28Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {
-    "onTask": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/AuditClock.php",
-   "functions": [
-    "askGitHub",
-    "payloadWhy"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: an answered question moves the ticket on",
-   "since": "2026-12-24T16:04:28Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {
-    "askGitHub": [
-     "app/lib/BeforeAfter.php",
-     "app/lib/DecidingPm.php",
-     "app/lib/SupportRun.php",
-     "app/lib/TaskCall.php"
-    ],
-    "payloadWhy": [
-     "app/lib/SupportRun.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: dispatch by reference, no runner raised, answered questions close, ticket times in the viewer's zone",
-   "since": "2026-12-24T16:04:28Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/support-console.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379 r2: the queue list's Date and Due stay dates (incident 21137)",
-   "since": "2026-12-24T16:04:28Z",
-   "expires": "2026-12-24T22:18:08Z",
-   "release": "dispatch-ref-2379-r2.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support-packet.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: the packet fetched by reference",
-   "since": "2026-12-24T16:04:36Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0100-support-ticket-times-and-zones.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: FAQ for ticket times (editorial-director)",
-   "since": "2026-12-24T16:29:54Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/OutsideServices.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379 build: CTO/CIO fixes",
-   "since": "2026-12-24T16:40:41Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0110-support-task-never-waits-silently.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: FAQ renumbered (0090 clash)",
-   "since": "2026-12-24T16:49:38Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/GaugeTasks.php",
    "functions": [],
    "kind": "change",
@@ -185,28 +57,6 @@
    "callers": {}
   },
   {
-   "path": "app/admin/support-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "release dispatch-ref-2379.zip",
-   "since": "2026-12-24T16:59:29Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/service-defs.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: GitHub's purpose (CIO 4), at its source",
-   "since": "2026-12-24T17:00:20Z",
-   "expires": "2026-12-24T21:45:31Z",
-   "release": "dispatch-ref-2379.zip",
-   "callers": {}
-  },
-  {
    "path": "app/ui/faq/180-work-queue/0040-support-task-states.md",
    "functions": [],
    "kind": "change",
@@ -237,28 +87,6 @@
    "since": "2026-12-24T17:09:08Z",
    "expires": "2026-12-24T22:20:30Z",
    "release": "verify-stop-task-2377.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0060-support-verify-now.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hTr4T5kJNuywjZQ3B",
-   "why": "#2377 \u00b7 #2377 item 3: in Verifying, Verify by code is the verify when it reads the Done-when; its Reply still loads; a stop asks the PM once",
-   "since": "2026-12-24T17:09:08Z",
-   "expires": "2026-12-24T22:02:06Z",
-   "release": "support-verify-by-code-2377.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hTr4T5kJNuywjZQ3B",
-   "why": "release support-verify-by-code-2377.zip",
-   "since": "2026-12-24T18:02:06Z",
-   "expires": "2026-12-24T22:02:06Z",
-   "release": "support-verify-by-code-2377.zip",
    "callers": {}
   },
   {
