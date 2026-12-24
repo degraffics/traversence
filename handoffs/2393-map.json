@@ -363,6 +363,49 @@
     ]
    },
    "note": "replyWhy (:744) reads sender_uid only; Tier IV move 21337: no account and no contact email, read from the ticket"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:replyEmail",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Mailer::send",
+     "email only",
+     "sent_by",
+     "contact"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:776",
+     "app/lib/Mailer.php:91"
+    ]
+   },
+   "note": "reply (:776) writes to accounts only (Notify); Mailer::send (:91) is the site's own mail for an address: Tier IV 21337, a ticket with an address but no account still gets the reply"
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:contactEmail",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sent_by",
+     "email"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:744"
+    ]
+   },
+   "note": "replyWhy (:744) reads sender_uid only; nothing reads an address from sent_by"
   }
  ],
  "done_when": [
