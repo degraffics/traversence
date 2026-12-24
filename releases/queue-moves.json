@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2300,
-   "stage": "building",
-   "note": "Back to Building: #784 did not clear by itself after #811 (move 20576); the cause is drafted by Batch request 7.",
-   "n": 20588,
-   "at": "2026-12-18T23:40:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
     "kind": "start",
@@ -4632,7 +4624,18 @@
    },
    "n": 20987,
    "at": "2026-12-24T16:29:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Planning technical review of plan-2380: No-go as first written; five edits, all taken into the plan. (2) TeamRunner::route is pure, so: a 'follow' marker line written by receive before its addTask loop; SupportRun::onTask makes every non-code task on such a ticket 'waiting for Work #N' while that Work ticket is open; the watchdog wakes it into its normal route when the Work ticket is cleared, undone, missing or idle past WAIT_HOURS; GaugeTasks' close and undo paths send onWork('closed') (R38). (1) a $made flag (fromSession's 'made task #', or add()'s real insert via GaugeTasks::$lastInserted) gates linkWork. (3/5) GET_LOCK 'si:'.md5(key) held through open and the key UPDATE, released in finally; 1060/1061 read from errorInfo[1]. (4) drop 'critical' from the session priority table; a flagged field stores the provisional value. Files: + SupportRun onTask/watchdog/onWork, GaugeTasks close/undo, r5a.php. No caller breaks.",
+    "role": "CTO"
+   },
+   "n": 20988,
+   "at": "2026-12-24T16:30:22Z"
   }
  ],
- "last_n": 20987
+ "last_n": 20988
 }
