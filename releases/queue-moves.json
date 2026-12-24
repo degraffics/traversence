@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-19 ~04:20 UTC: support-task runs use the API credit if the session plan becomes unavailable. Done (PR #2803): support-task.yml runs on the plan first; if that run fails on the usage limit and the ANTHROPIC_API_KEY Actions secret is set, it reruns the same brief on the API key (Sonnet). Needs: that secret (none exists in the workflows today); until it is set, a run that hits the limit says so and waits for the plan.",
-    "role": "Senior CEO"
-   },
-   "n": 20613,
-   "at": "2026-12-19T04:17:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
     "kind": "result",
     "body": "Jason 2026-12-19 ('Yes' to the Batch fallback, no GitHub key): release #823 (support-batch-2263, PR #2804) live and byte-checked 04:33 UTC; read myself: SupportRun.php and BatchRun.php on the mirror are byte-identical. While the plan pool is out (releases/plan-pool.json; support-task.yml now writes it with triage.py plan-out when a call hits the limit), a support task is one Batch job on the API credit; its DONE answer marks the task done with its evidence, CANNOT blocks it until the plan is back. The API-key fallback in support-task.yml is replaced; no ANTHROPIC_API_KEY secret is needed. Test: tools/support-tests/test_support_batch_lane.php 6 pass. Note: send.py's e2e chain test gave 'new' flow-2032 failures once, then passed unchanged (flaky).",
     "role": "Senior CEO"
@@ -4637,7 +4626,18 @@
    },
    "n": 21012,
    "at": "2026-12-24T16:35:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/mockups/2379/tz-Phoenix-1280.png design/mockups/2379/tz-Phoenix-390.png design/mockups/2379/tz-Berlin-1280.png design/mockups/2379/tz-Berlin-390.png (branch claude/dispatch-ref-2379 at a4ea1994b, round 5)",
+    "note": "Round 5: Due '12/25/26, end of day UTC (4:59 PM MST your time)' (the UI/UX note); the 'your time' line's wrap checked by height and width; the README's timeline matches the fixture. ticket_tz.mjs 36 checks."
+   },
+   "n": 21013,
+   "at": "2026-12-24T16:36:06Z"
   }
  ],
- "last_n": 21012
+ "last_n": 21013
 }
