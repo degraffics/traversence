@@ -1,0 +1,283 @@
+{
+ "ticket": 2376,
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "Unified technical administration panels covering branding"
+ },
+ "release": "design-gate-adr-2376-4",
+ "checked_against": "degraffics/traverse-3way-sync main 5825b27 (Sync: 2026-12-24 16:09 UTC); traversence main 50679ecb6",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/control"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:gate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:missing"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:state"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:due"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:record"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:adrCheck"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:adrReview"
+  },
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions"
+  },
+  {
+   "kind": "table",
+   "name": "control_design_reviews"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/design-review.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/control-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QueueDispatch.php:record"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:onAdr"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:designAsk"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:gateKindOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:autoCheck"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:forget"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:lines"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DesignGate.php:proposed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:roundsLeft"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DecidingPm.php:sketchSteps"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:report"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_design_reviews",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/AdrCheck.php:record",
+  "app/lib/AdrCheck.php:waiting",
+  "app/lib/QueueDispatch.php:record",
+  "app/lib/DesignGate.php:autoApprove",
+  "app/lib/TaskCall.php:gateKindOf",
+  "app/lib/AdrCheck.php:run",
+  "app/lib/QueueDispatch.php:insertRecord",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/DesignGate.php:adrCheck",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ADR check",
+     "AdrCheck::BY",
+     "ADR manager",
+     "adrs("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AdrCheck.php:record",
+     "app/lib/AdrCheck.php:waiting",
+     "app/lib/GaugeTasks.php:adrs"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DesignGate.php:adrReview",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Suggest a change to",
+     "behaviour",
+     "adr-manager"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AdrCheck.php:run (the open answer's words)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DesignGate.php:onAdr",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "askOnce",
+     "autoApprove($pdo, $id)",
+     "answer or a tests result"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QueueDispatch.php:record (answer/result → autoApprove, answer → dispatch)",
+     "app/lib/DesignGate.php:askOnce"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DesignGate.php:autoCheck",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "AdrCheck::run",
+     "memo",
+     "askOnce"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TicketIntake.php:plan (AdrCheck::run)",
+     "app/lib/SupportQueue.php:665 (AdrCheck::run)",
+     "app/lib/DesignGate.php:records ($memo)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DesignGate.php:forget",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "AdrCheck::run",
+     "memo",
+     "askOnce"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TicketIntake.php:plan (AdrCheck::run)",
+     "app/lib/SupportQueue.php:665 (AdrCheck::run)",
+     "app/lib/DesignGate.php:records ($memo)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 1280,
+   "element": "work queue",
+   "expected": "the ADR manager's check (Planning)",
+   "stage": "Verify",
+   "tool": "live-read:queue"
+  },
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 390,
+   "element": "work queue",
+   "expected": "the ADR manager's check (Planning)",
+   "stage": "Verify",
+   "tool": "live-read:queue"
+  },
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 1280,
+   "element": "design gate",
+   "expected": "the ADR manager's check (Planning)",
+   "stage": "Verify",
+   "tool": "tools/design-gate-tests/gate.php"
+  },
+  {
+   "page": "/admin/config/control",
+   "account": "executive",
+   "width": 1280,
+   "element": "design calls",
+   "expected": "the ADR manager's review in the design-review call",
+   "stage": "Verify",
+   "tool": "tools/queue-tests/design-calls.php"
+  }
+ ],
+ "notes": {
+  "approval_matrix": "ApprovalMatrix::DESIGN_ROLES lists the roles the matrix rows name (it already leaves out the advocates); the ADR manager reviews but approves nothing, so it stays out; matrix.php checks the matrix's slugs are DesignGate's, which still holds.",
+  "in_flight": "build-requests.json on main 50679ecb6: 131 Work tickets at Planning, 84 with design due; 5 have a mockup recorded (#106, #694, #721, #1579, #2372). Mockups recorded before this release (DesignGate::$since) keep counting: each such ticket is held only until its ADR check (the site runs its own, autoCheck, where none is recorded) and then adds the ADR manager's review; nothing is redrawn and no design round is spent (TaskCall::roundsLeft unchanged). Read on live at Verify (live-read:queue).",
+  "display": "The ticket page's Design review (admin/design-review.php, DesignGate::lines) gains a first row, 'ADR manager: check …', in the same row component; the Work queue's Held text and '· design' tag show 'the ADR manager's check (Planning)'. Asked of the Project Manager: the design gate's mockup or a recorded no-page reason (R7).",
+  "rounds": "TaskCall::roundsLeft counts mockup records; none are voided for tickets in flight, so #2372's path is its existing one: held for the check, then the ADR manager's review of round 16.",
+  "backdating": "fiveW accepts a record's 'at'; GaugeTasks::fromGit passes no 'at' from a session's move, so a check can't be backdated from git (CTO note 6, not blocking)."
+ }
+}

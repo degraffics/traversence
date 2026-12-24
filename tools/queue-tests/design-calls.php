@@ -29,6 +29,8 @@ $add = function (int $id, array $x = []) use ($pdo) {
         VALUES (?, 'area:records', ?, ?, 'its words', 'test', 'fix', 'work', 'planning', ?, ?, '', 'system · Project Manager', '', UTC_TIMESTAMP(), NULL, '')")
         ->execute([$id, 'w' . $id, $r['what'], $r['goal'], $r['done_when']]);
     $pdo->prepare("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (?, '0057', UTC_TIMESTAMP(), 't')")->execute([$id]);
+    // Planning's ADR check, as AdrCheck::record writes it (#2376: no mockup before it)
+    QueueDispatch::insertRecord($pdo, $id, 'system · ADR check', 'decision', 'ADR check (the site\'s code index): already set: 0057 (the FAQ), decisions/0057.md.', 'ADR manager', ['at' => gmdate('Y-m-d H:i:s', time() - 60)]);
 };
 $rec = fn (int $id, string $like) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $id AND body LIKE " . $pdo->quote($like))->fetchColumn();
 $openQ = fn (int $id, string $like) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $id AND kind = 'question' AND answered_at IS NULL AND body LIKE " . $pdo->quote($like))->fetchColumn();
@@ -81,7 +83,8 @@ $t('the call is recorded as those roles', $rec(801, 'Called a task session (desi
 $as2 = (string) $row(801)['session'];
 $l = $git(['id' => 801, 'session' => $as2, 'design' => ['kind' => 'mockup', 'ref' => 'x-1280 x-390']]);
 $t('the review call\'s mockup move: refused', str_contains($l, 'refused'), $l);
-foreach ($named as $k) $git(['id' => 801, 'session' => $as2, 'design' => $k === 'content-editor' ? ['kind' => 'review', 'role' => $k, 'verdict' => 'changes', 'note' => 'The answer reads at grade 12: shorten it'] : ['kind' => 'review', 'role' => $k, 'verdict' => 'pass', 'note' => 'checked']]);
+$adrNote = "The cancellation answer: 0057\nIts place in the FAQ: faq.md#can-i-cancel";   // #2376: the ADR manager names what sets each behaviour
+foreach ($named as $k) $git(['id' => 801, 'session' => $as2, 'design' => $k === 'adr-manager' ? ['kind' => 'review', 'role' => $k, 'verdict' => 'pass', 'note' => $adrNote] : ($k === 'content-editor' ? ['kind' => 'review', 'role' => $k, 'verdict' => 'changes', 'note' => 'The answer reads at grade 12: shorten it'] : ['kind' => 'review', 'role' => $k, 'verdict' => 'pass', 'note' => 'checked'])]);
 $s = DesignGate::state($pdo, $row(801));
 $t('every role reviewed; the Editor\'s changes are what is missing now', count($s['reviews']) === count($named) && str_starts_with($s['missing'][0] ?? '', 'a new mockup with the changes the Editor (26)'), $s['missing']);
 $sent = []; $outcome(801, 'done');
@@ -92,7 +95,7 @@ $as3 = (string) $row(801)['session']; $c3 = substr($as3, 14, -1);
 $git(['id' => 801, 'session' => $as3, 'design' => ['kind' => 'mockup', 'ref' => "design/mockups/801/$c3-1280.png design/mockups/801/$c3-390.png"]]);
 $sent = []; $outcome(801, 'done'); $as4 = (string) $row(801)['session'];
 $t('the second mockup asks every role again', ($sent[0]['kind'] ?? '') === 'design-review' && count(DesignGate::state($pdo, $row(801))['reviews']) === 0);
-foreach ($named as $k) $git(['id' => 801, 'session' => $as4, 'design' => ['kind' => 'review', 'role' => $k, 'verdict' => 'pass', 'note' => 'checked at 1280 and 390']]);
+foreach ($named as $k) $git(['id' => 801, 'session' => $as4, 'design' => ['kind' => 'review', 'role' => $k, 'verdict' => 'pass', 'note' => $k === 'adr-manager' ? $adrNote : 'checked at 1280 and 390']]);
 $s = DesignGate::state($pdo, $row(801));
 $t('every role passed: approved by the PM (system)', $s['approved'] && $s['approved']['who'] === 'system · Project Manager' && $s['missing'] === [], $s['missing']);
 $outcome(801, 'done');
