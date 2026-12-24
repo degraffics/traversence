@@ -2331,6 +2331,31 @@
    "run": "51607569269",
    "evidence": "Actions run 51607569269 started (call st-181-261224144501)",
    "session": "st-181-261224144501"
+  },
+  {
+   "n": 247,
+   "task": 181,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet thread. The open question was task #165 (Verify) stopped: run again, change or withdraw. Its cause (Done-when had no defined checks, and cited a stale design) is already fixed: the Done-when was corrected (22:44, 22:48, 00:25, 13:29) with each item naming its test, and the release (#837) is live and byte-checked. Code-run Verify sv-2-261224130351 then ran: item 5 Go; items 1-4 'Unread' only for the Founder-only #du-pre/#du-claims selectors (live read signs in as the Test Executive), while tests page.php, page.mjs and gate.php all passed. Verify is re-queued by code when the ticket is back in Verifying. Not checked: the live pages as Founder (that is Jason's own login).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 165,
+     "reason": "Superseded: the Done-when now names a test per item and Verify runs by code (sv-2-261224130351: 1 Go, 4 Unread on Founder-only selectors, named tests passed); a manual re-run of the old task would repeat it."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #165 is withdrawn, not re-run. Verify is done by code against the corrected Done-when; the named tests (page.php, page.mjs, gate.php) passed. The Unread parts are Founder-only #du-pre/#du-claims reads the Test Executive cannot make. Tier I, decided here, not sent to Jason.",
+     "cite": "decisions/0184 \u00a72, \u00a76; Jason ruling #2328 (time never changes tier)"
+    },
+    {
+     "type": "reply",
+     "body": "Answer to the escalation: task #165 is withdrawn (superseded by the code-run Verify on the corrected Done-when). Items 1-4 read Unread only where they need the Founder login; their named tests passed. When the ticket returns to Verifying, the queued Verify runs; a Founder read of #du-pre and #du-claims at 1280 and 390 is the remaining human check."
+    }
+   ],
+   "session": "st-181-261224144501"
   }
  ]
 }
