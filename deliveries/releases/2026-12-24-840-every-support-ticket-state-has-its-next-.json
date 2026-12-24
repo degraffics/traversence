@@ -1,0 +1,49 @@
+{
+    "id": 840,
+    "title": "Every support ticket state has its next step queued by code: a Done-when change past Building queues its Verify, an Unread item is one task to its reader, the s",
+    "why": "The finding of Jason's one-ticket run (2026-12-24, #2263 move 20668: \"unpause only one ticket to see it the system fixes it\"; only ticket 2 on the pause's allow list, release #838). Ticket 2 (TRV-20261218-00002) stalled three ways, all in the machine: (1) move 240's Verify by code gave items 1-4, 7 and 9 Unread and SupportRun::applyVerify left the status with words only: no task, no owner; (2) move 243 set the Done-when through the one applier and nothing queued a fresh Verify (set_field only wrote the field); (3) the watchdog's \"Answer the escalation\" call st-181 went to support-task.yml at 13:15:01 UTC, 33 seconds before the workflow was enabled (13:15:34): GitHub answered 204 and no run ever started (live read run 51596704797: task Queued, no support-task run since 2026-12-23 15:29). Fixed at the cause in SupportRun: set_field done_when (and its Undo) calls nextVerify: sent at once on a ticket past Building in Resolving or Verifying; queued, said once, while it is Escalated or Pending, a call is reading the old Done-when, or support-live-read.yml is off; sent on the event that ends the wait (SupportQueue::after on a move into Resolving or Verifying; applyVerify when the reading call's results come, which are then kept as evidence only). Each Unread item of a round with no No-go is ONE task (action verify) to the role that reads it as a person (#2162, TeamRunner::auditReader: the playbook's verify owner, the Operations & Reconciliation Manager), sent to its session at once; a reader's Go for every Unread item finishes the round through the engine (passVerify, the code path B2 used); the next code round ends the reader tasks it settles. The stop rule throughout: a reader's No-go runs once more, then ONE question to the Project Manager (block, unchanged); a Verify that can't start runs once more, then ONE question and an alert. toSession and verifyNow read the workflow's state first (AuditClock::workflowState) and never send a call no run takes; the task stays Queued with the reason and the sweep sends it once active. The watchdog's catch-up (nextSteps) finds a state whose event was missed, for allowed tickets only: it is what moves ticket 2, whose events came before this release, with no hand push. A second Verify in the same second gets its own call id; a call's item lines count as its answer (verifyOpen). FAQ 0060 updated.",
+    "proposals": "",
+    "zip": "next-step-2263.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0060-support-verify-now.md": {
+            "sha": "e48e0bab82425534cfe7d444e4d1a05ab2f1c3b1d47347e39a58ecda5b58b85a",
+            "size": 1724,
+            "live_was": "11760fb0ea176d13a6fd2a0f8a106686dfc067b3e5b68dd4ad4692f07bfb08f7"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "a75d739610574c52cb4dcb2f1b8a61215ae0d822f6b528dc070bd34f055d3d5e",
+            "size": 135845,
+            "live_was": "95527a2e1a3a9c8a763cf2ccbf3ac9a2a0df92b27ff926c2c60f805867e6f6f8"
+        },
+        "app/lib/AuditClock.php": {
+            "sha": "cdcc16643ea8b728a533eb329e52517bc68b996a0eb91843eda206e2c0b80b70",
+            "size": 17972,
+            "live_was": "4151bac9dc99600365811d1e0992b1fe6729fb1294400b7a13cdff660e4011c5"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "c457d345799c40522528e058d7f98cb6686127f7d328bcd7323044639513c951",
+            "size": 109803,
+            "live_was": "e55659dd87f0d32c7fb24a44a1ed00a11cc026ee388668a5c70d41c242fc2774"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T14:25:13+00:00",
+            "by": 0,
+            "msg": "Uploaded next-step-2263.zip: 4 files."
+        }
+    ]
+}
