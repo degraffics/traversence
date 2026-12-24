@@ -6092,6 +6092,17 @@
    },
    "n": 21198,
    "at": "2026-12-24T18:46:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r4 (CTO): No-go. Commit ad550b9 (PR #2874). Tests: release_send_test 16 OK, gates_test 15 OK, test_session_hooks + test_land 53 passed. CLOSED: D (sent_handover reads only origin/main..head, release_send.py:342; land.rebuild carries the Handover line, land.py:128, and a rebuild is one commit on main, so the line is found). S5 and S6 (no status mark at all; statuses permissions gone from release-send.yml). The resend works on paper: send.py from main's tree has no deliveries/<stem>.json (send.py:193) and no inbox zip (send.py:444), since both are on the branch only; claims re-taken by the same session don't clash; put_outputs with --ignore-unmatch commits because the delivery record's recorded minute differs; land(pr_number) then merges or rebuilds. MUST-FIX 1 (new, runaway loop, R6/R38): a sent PR whose merge fails for a lasting reason (merge refused, rebuild conflict) is re-sent on every 15-minute run: put_outputs pushes a new head each time (release_send.py:474), so the refused-head skip (release_send.py:352) never matches, and each run runs send.py and its tests, pushes the branch and writes two records to main (release_send.py:476, 487), about 200 commits a day. Bound it: e.g. after the same not-merged reason for the same PR twice, record once for the session manager and wait for a new push not made by release-send. MUST-FIX 2 (bypass, now dead code): cmd_land lands with no claims, no zip sha check, no gate re-read and no put_outputs whenever the sent marker is anything but now (release_send.py:459 else path to 481). r4 never writes earlier, and the marker comes from the send job, where the PR's own tests run (release-send.yml send job; land copies from-send/sent). Refuse any value but now. MUST-FIX 3 (S7 regression): r4 deleted test_a_head_that_moved_after_verification_is_not_pushed_over (986a7fa release_send_test.py:243), the only test of put_outputs' lease (CTO M5). Restore it, and add put_outputs on an already-sent head (pair gone) returning a new sha with a fresh deliveries record. SHOULD-FIX: the stub statuses() seams in release_send_test.py:106 and :194 are dead; test_a_forged_sent_commit_gains_nothing_but_a_fresh_send only greps the source. STATE FOR TIER 4 (in Known limits): the send job's verdict (sent/refused and the three outputs) is written in a job where PR test code runs; a background process left by a test could rewrite them before upload. Land re-checks zip sha, gates and claims but not send.py's door itself. Isolate the named tests (another user or container) or treat this as a stated limit. Untested end to end (cmd_send, claims_on_main, a successful cmd_land, the rebuild carrying the line): acceptable for Build Go with the Done-when 4 live run as the proof, once 1 to 3 are fixed and tested.",
+    "role": "cto"
+   },
+   "n": 21199,
+   "at": "2026-12-24T18:47:05Z"
   }
  ],
  "last_n": 21193
