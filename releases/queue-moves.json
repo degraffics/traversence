@@ -5,17 +5,6 @@
    "id": 2290,
    "record": {
     "kind": "result",
-    "body": "Side finding (own item): FounderMail::messages (app/lib/FounderMail.php ~line 143) does array_slice(messages, 0, 20) before skipping the ones already sent, so a message past position 20 of releases/batch.json is never sent; the sent ones still take the 20 slots. Fix: filter to unsent first, then cap. The 2290 test message sat 26th and was ignored until moved to the front.",
-    "role": ""
-   },
-   "n": 20537,
-   "at": "2026-12-18T20:54:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2290,
-   "record": {
-    "kind": "result",
     "body": "Release 2 built, not sent: push-fix-2290.zip (hasDevice 1-day retry, HTTP code in the push route, four Sent-log outcomes, Sent log lists push, FounderMail filter-then-cap). map_check Go; nodevice.php 3/3, sent-push.php 1/1 (SQLite); MariaDB-only parts untested here. Branch claude/2290-sent-push pushed, not merged. Blocked: #2290 is at confirmation and send.py refuses; auto mode blocked me moving the stage and recording the CEO's decision as theirs (R0: the Project Manager moves stages).",
     "role": ""
    },
@@ -4656,7 +4645,19 @@
    },
    "n": 20936,
    "at": "2026-12-24T15:53:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "advocate-member",
+    "verdict": "pass",
+    "note": "r26: pass; #emailok opens with the charge and card, each item links where it's used. Build: 'Manage or cancel in Plans' after Personal Plus's renewal."
+   },
+   "n": 20937,
+   "at": "2026-12-24T15:53:40Z"
   }
  ],
- "last_n": 20936
+ "last_n": 20937
 }
