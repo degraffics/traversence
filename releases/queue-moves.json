@@ -5,170 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r11 (PR 2844): <state>-1280.png and <state>-390.png for 19 states (adds unknown, partial); strip-member/guest/problems/results-390.png",
-    "note": "Round 11, the UI/UX designer's, applying the CFO's Tier 4 changes (move 20740): (1) storage is +50 GB at $5.95/month renewing with the plan (Billing::ADDONS storage_50), not a one-off; (2) tax only on GO Codes (QuickBooksPay: Automated Sales Tax on the invoice; plans, packs and domains taxable 0): $0.41 on Spring menu, tax line per charge; (3) one line per charge with its own order: your plan $10.90 (TRV-10482), Spring menu $5.36 (TRV-10483), domain $15.99 (TRV-10484), total $32.25; Done puts each order on its group; (4) #partial: two orders placed, the domain's card declined, nothing charged for it, Try again $15.99 for it only, Use another card; (5) #neterr only when the cards weren't sent ('nothing was charged'); #unknown when a charge got no answer: 'can't tell yet, don't pay again', Check again, links greyed. Also from the panel's r10 notes: no 'Two wallets' line, 'Yours \u00b7\u00b74242 \u00b7 Brew House \u00b7\u00b71881', renewal line under Place order, receipts on Done only, guest total 'incl. $0.82 tax', the taken domain keeps Save for later. The CFO's build conditions 6-10 stay on the ticket."
-   },
-   "n": 20742,
-   "at": "2026-12-24T14:25:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (his direction, the ruling, R20): no authorize-then-capture for domains (the CFO's suggestion in move 20740 is set aside). A domain registration is non-refundable once registered; say so before payment (Terms of purchase, the cart line and the checkout). The one case it can't cover is a registration that fails after the charge (Name.com refuses: taken in the meantime, a registry error). Solution recorded with it: Name.com's availability and price are checked again immediately before the charge, and registration runs at once after it; if it still fails, the order is not left paid-for-nothing: the CFO handles it under 0178 (a refund or account credit by the CFO, never automatic), and the buyer is told on the page what happened and what comes next. Recorded by the session manager.",
-    "role": ""
-   },
-   "n": 20743,
-   "at": "2026-12-24T14:26:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): approved (round 11, design/2372-cart/ at 2a134ea, PR #2844, designer's move 20742). I checked all five changes from move 20740 against the live code. (1) Price shown = price charged: +50 GB is $5.95/month, renewing with Personal Plus (0108; Billing::ADDONS storage_50). The renewal line is $10.90/month. (2) Tax per card and order: $0.41 on the GO Code only (QuickBooks Automated Sales Tax, 0098). Plans, packs and domains carry none, as the live code records them (NON). The sums check: subtotal $31.84, total $32.25. (3) One charge per order (0098): three charge lines, each with its own order (TRV-10482/83/84), each on its own group on Done. (4) Partial decline (0154 \u00a76, CartPlans::pay): #partial says what was charged and what wasn't, and Try again charges $15.99 for that order only. (5) #neterr says 'nothing was charged' only when the cards weren't sent. #unknown says can't tell yet, don't pay again, Check again (QuickBooksPay::chargeCard). Carried to the build and checked there: conditions 6-10 of move 20740 (SAQ A-EP and CSP; a business GO Code as the business's order through guardReal; the R29 test banner; prices read again at Place order; 'Cancel anytime' worded as 'stops at the end of the paid period' (0178, Billing::cancelAtEnd); no automatic domain refund, with the Suggest a change to 0169 \u00a71a).",
-    "role": "cfo"
-   },
-   "n": 20744,
-   "at": "2026-12-24T14:26:28Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r11: pass. Fix: #done at 390 shows the alert glyph over the check (mockup bug; check only on full success). #partial: put the Not paid notice right under the heading. #unknown: 'Check now' so it doesn't read as required."
-   },
-   "n": 20745,
-   "at": "2026-12-24T14:26:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "pass",
-    "note": "r11: pass; three charges add to $32.25, orders on their groups. Build: #partial 'Use another Brew House card' (its wallet only, 0166 \u00a76a); its receipt covers TRV-10483 only, the domain gets its own once paid; receipt falls back to the owner's email, said on the page."
-   },
-   "n": 20746,
-   "at": "2026-12-24T14:26:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "r11: pass; nothing new exposed (card label only, no bank reason code). Build: Access::can() on Brew House's billing for every Brew House line incl. #partial; another card from its wallet only; WHOIS line in the domain FAQ (R16). 0066 n/a."
-   },
-   "n": 20747,
-   "at": "2026-12-24T14:26:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r11: pass; guest figures unchanged ($10.72, one charge). Build: guest declined, network-error and no-answer states keeping email and address, never charging twice on retry; Sign in carries the cart (QrIssue::claim) and returns to checkout; no guest #partial needed."
-   },
-   "n": 20748,
-   "at": "2026-12-24T14:26:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@2a134ea (PR #2844)",
-    "note": "UI/UX reviewer: pass (round 11, 2a134ea). All 19 states at 1280, 390 and 360: no overflow, no script errors, phone fields 48px/16px; Place order / Try again / Check again at 1280 end at y=437-485 of 900; the three charges add up (10.90 + 5.36 + 15.99 = 32.25 = 31.84 + 0.41); #unknown says don't pay again and greys Edit; #partial names what was and wasn't charged with Try again and Use another card. Build notes, not blocking: (a) #partial's header icon stacks a check over a warning triangle in one circle; use one icon (the warning) as the other alerts do. (b) #partial and the done states keep the cart badge at 4 though only the domain is left in the cart; the badge counts what's in the cart now (words kept true). One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20749,
-   "at": "2026-12-24T14:26:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-member",
-    "verdict": "pass",
-    "note": "r11: pass; money adds up. Fix: #done shows the alert over the check; restate the renewal under Personal Plus on Done; #partial says whether the domain name is held."
-   },
-   "n": 20750,
-   "at": "2026-12-24T14:27:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "r11: changes. (1) #done's badge draws the check and the alert together (both svgs render); (2) #unknown's link titles say 'being placed', should say 'checking whether you were charged'."
-   },
-   "n": 20751,
-   "at": "2026-12-24T14:27:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "r11: changes. (1) badge check+alert stacked on #done; (2) 'incl.' out of voice, use 'with $0.41 tax'; (3) one tax label everywhere: 'Sales tax on GO Codes (Show Low, AZ)'."
-   },
-   "n": 20752,
-   "at": "2026-12-24T14:27:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "r11: changes. (1) badge icons ignore hidden; (2) #unknown greyed links at opacity .6 ~2.8:1, drop opacity, add a why title; (3) Billing row 'Your Visa \u00b7\u00b74242 \u00b7 Brew House's Mastercard \u00b7\u00b71881'."
-   },
-   "n": 20753,
-   "at": "2026-12-24T14:27:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): re-checked against Jason's ruling, move 20743. Points 1-9 of move 20740 and the round 11 approval (move 20744) stand. Point 10 changes as follows. (a) Authorize-then-capture is withdrawn, per 20743. (b) A domain registration can't be refunded once it is registered (20743). Before payment, the cart's domain line, the Review step and the Terms of purchase all say so. Round 11 doesn't say it yet (the word refund doesn't appear in the mockup). The build adds it, and the build's design check confirms it. Without it, the Terms don't match what the buyer was shown (0178: the published Terms and FAQ set the expectations; R16 FAQ entry). (c) Name.com's availability and price are read again just before the charge. If either changed, stop before charging, as condition 9 says. (d) A registration that fails after the charge: the live AccountDomains::refundCharge path (automatic refund, and 'so it was refunded to your card') is removed. It becomes Needs attention on the order and a refund-or-credit request to the CFO. The page and the email say what happened and what comes next, with no automatic money moved (0178 note 1; 20743). (e) Who authorizes: 0178 note 2 (Jason, 2026-12-03) has Jason authorize every refund and credit, and the CFO only requests. 20743 says 'by the CFO'. Solution, acted on unless he redirects (R20): the CFO investigates and prepares the refund or credit at once and sends it for Jason's recorded OK (within 24 h, 0178), so 0178 note 2 stays whole. If 20743 means the CFO authorizes this one case, record that as a change to 0178 note 2. Money is never Undo (R23); R29 and guardReal stand.",
-    "role": "cfo"
-   },
-   "n": 20754,
-   "at": "2026-12-24T14:27:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-24 (his direction, the ruling, R20; refines move 20743): a domain's card payment is held while the domain registers: the card is authorized (a temporary hold, QuickBooks Payments capture false), the domain is registered with Name.com, and once registration is confirmed the hold is captured and the transaction is processed in full. If registration fails, the hold is released (voided): nothing is charged, so no refund is needed. Once registered, the domain is non-refundable (move 20743 stands for that), shown before payment. Build notes: one hold per domain line, the rest of the cart charged as today (0154's partial rule: the page says exactly what was charged, held and released); a hold not captured is released by code, never left to expire; R29: tests through guardReal/testHere only. Recorded by the session manager.",
-    "role": ""
-   },
-   "n": 20755,
-   "at": "2026-12-24T14:28:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
     "ref": "design/2372-cart/cart-mockup.html r12 (PR 2845): <state>-1280.png, <state>-390.png for 19 states; strip-results-390.png",
     "note": "Round 12, the panel's r11 fixes: the result badge showed the check and the alert together (SVG elements have no .hidden property; the state script now sets the attribute), so #done shows the check only and #partial the alert; one tax label 'Sales tax on GO Codes (Show Low, AZ)'; 'with $0.41 tax'; Billing row 'Your Visa \u00b7\u00b74242 \u00b7 Brew House's Mastercard \u00b7\u00b71881', wrapping at 390; #unknown 'Check now', its greyed links titled 'Wait: we're checking whether you were charged', no opacity (contrast); #partial: Not paid notice first, 'the name isn't held: someone else could register it until it's paid', 'Use another Brew House card', what's paid and the receipts; Done restates the renewal under Personal Plus. CFO's money figures unchanged from r11."
    },
@@ -6665,7 +6501,18 @@
    },
    "n": 21320,
    "at": "2026-12-24T20:25:13Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "release-send a03986b1de48 70ca77bcd9: PR #2882 (support-live-rederive-2385.zip) not sent: send.py refused it: Refused at PRE-STAGE (nothing was claimed, nothing sent) (exit 1, 4 lines of output kept private). Next: the builder fixes the zip and pushes it to the branch.",
+    "role": "release-send"
+   },
+   "n": 21321,
+   "at": "2026-12-24T20:28:53Z"
   }
  ],
- "last_n": 21320
+ "last_n": 21321
 }
