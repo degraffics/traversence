@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
-   "id": 2261,
-   "record": {
-    "kind": "result",
-    "body": "Release #786 (direct-upload-fallback-2261.zip) was withdrawn on staging at 16:14:53 UTC by the access check: app/admin/direct-upload-console.php Access::can 1 \u2192 0 (live's only Access::can sat in the header comment; my rewrite dropped it). Fixed in place: a real Access::can(DirectUpload::ACTION\u2026) call beside DirectUpload::may(); gate.php now runs the access check's own counts (103 pass; against the live mirror when LIVE_MIRROR is set). Resent as direct-upload-fallback-2261-r2.zip (replaces the first), built on Sync 16:18 UTC; PR #2688 squash-merged (b781f88). The zip holds release.json plus 5 files.",
-    "role": "Builder"
-   },
-   "n": 20416,
-   "at": "2026-12-18T16:19:55Z"
-  },
-  {
    "session": "Session (session_01CXLi5kA6JpMyJQpuzZMb8K)",
    "id": 2261,
    "record": {
@@ -4617,7 +4606,18 @@
    },
    "n": 20815,
    "at": "2026-12-24T15:00:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2372-cart/cart-mockup.html r16 (PR 2851): <state>-1280.png, <state>-390.png for 22 states (adds bizcart); strip-member/results/business-390.png",
+    "note": "Round 16, Jason's ruling (0154 note, move 20812): a cart has one holder and its items never mix; one account per checkout. Sam's cart: +50 GB storage, Personal Plus, the Garage sale GO Code and samrivera-photos.com, all his; one wallet ('Your wallet \u00b7 pays for this order'), one card Visa \u00b7\u00b74242. Review: 'Charged now to Visa \u00b7\u00b74242 \u00b7 $16.26' (Personal Plus + storage $10.90, Garage sale $5.36 with $0.41 tax) and 'Held on Visa \u00b7\u00b74242 while it registers \u00b7 $15.99'; total $32.25. Orders: TRV-10482 charged, TRV-10483 the domain held (its own order, the CFO's move 20757). One receipt, to sam@example.com. #partial is the domain hold declined on the same card. New #bizcart: acting as Brew House (0115 band), Brew House's own cart, 'Paid from Brew House's wallet. Only people who handle its billing see this cart.', Switch both ways. Also: no sum on the cart's phone Check out (Jason's earlier 'no subtotal beside the button'). Money unchanged."
+   },
+   "n": 20816,
+   "at": "2026-12-24T15:01:41Z"
   }
  ],
- "last_n": 20815
+ "last_n": 20816
 }
