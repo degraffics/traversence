@@ -135,8 +135,14 @@ def is_verifier(a):
 
 def who(a):
     w = (a.as_ or os.environ.get('QUEUE_AS') or '').strip()
+    mine = (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
+    # #2383 (Tier 4, move 21224 (4)): a session may act as another role, never as another session: the gates read who made a move
+    named = re.findall(r'session_[A-Za-z0-9]{8,64}', w.replace('cse_', 'session_'))
+    if mine and any(n != mine for n in named):
+        raise SystemExit('Refused: --as/QUEUE_AS names %s, but this session is %s. Act as a role with your own id: --as "<role> (%s)".'
+                         % (', '.join(sorted(set(n for n in named if n != mine))), mine, mine))
     if not w:
-        sid = (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
+        sid = mine
         w = 'Session (%s)' % sid if sid else ''
     if not w:
         raise SystemExit('Say who you are: --as "<role> (<session id>)" (it shows on the ticket as who has it).')

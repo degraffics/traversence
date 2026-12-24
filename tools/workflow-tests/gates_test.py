@@ -6,7 +6,7 @@ Fixtures are #2379's gate moves re-recorded with the structured --gate/--verdict
 Release & QA Lead's Build No-go then Go (21075, 21101).
   python3 tools/workflow-tests/gates_test.py   (exit 0: no check failed)
 """
-import os, sys, unittest
+import os, sys, tempfile, unittest
 
 DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
@@ -95,6 +95,28 @@ class Gates(unittest.TestCase):
         self.assertTrue(rs.high_risk(['website/a.php'], {'data_reason': 'fix'}, {}))
         self.assertEqual(rs.high_risk(['website/a.php'], {}, {}), '')
 
+    def test_territories_and_service_defs_from_code(self):
+        m = tempfile.mkdtemp(); os.makedirs(os.path.join(m, 'sync-app', 'lib'))
+        open(os.path.join(m, 'sync-app', 'lib', 'TeamRunner.php'), 'w').write(
+            "<?php class TeamRunner { const TERRITORIES = ['money' => ['libs' => ['QuickBooksPay', 'Refunds'], 'paths' => ['website/pay/', 'app/admin/billing.php']], "
+            "'nations' => ['libs' => ['Landmarks']]]; const OTHER = ['Nope']; }")
+        terr = rs.territories(m)
+        self.assertEqual(terr, ['QuickBooksPay', 'Refunds', 'website/pay/', 'app/admin/billing.php', 'Landmarks'])
+        self.assertTrue(rs.high_risk(['app/lib/QuickBooksPay.php'], {}, {}, terr))
+        self.assertTrue(rs.high_risk(['website/pay/index.php'], {}, {}, terr))
+        self.assertTrue(rs.high_risk(['app/admin/billing.php'], {}, {}, terr))
+        self.assertEqual(rs.high_risk(['app/lib/Nope.php', 'website/about.php'], {}, {}, terr), '')
+        self.assertTrue(rs.high_risk(['app/lib/OutsideServices.php'], {}, {}))
+        self.assertEqual(rs.territories(tempfile.mkdtemp()), [])
+
+    def test_a_gate_from_free_text_names_no_maker_and_never_counts(self):
+        moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'planning'] + [
+            {'n': 21000, 'session': 'Project Manager (x)', 'id': 2379, 'record': {'kind': 'decision', 'body': 'Gate planning: Go.', 'role': '', 'gate': 'planning', 'verdict': 'go'}}]
+        ok, missing = rs.gates(moves, 2379, B, Z, risky=False)
+        self.assertFalse(ok); self.assertTrue(any('names no session_ or pm-run id' in x for x in missing))
+        pm = [dict(moves[-1], session='Project Manager (pm-run 49945618118)')]
+        self.assertTrue(rs.gates(moves[:-1] + pm, 2379, B, Z, risky=False)[0])
+
     def test_the_pipeline_list_is_send_pys(self):
         src = open(os.path.join(DOCS, 'tools', 'page-audit', 'send.py')).read()
         for f in rs.PIPELINE:
@@ -113,6 +135,17 @@ class QueueGateFlags(unittest.TestCase):
                      ('result', '--gate', 'build', '--verdict', 'go', '--note', 'x'), ('decision', '--verdict', 'go', '--note', 'x')):
             p = self.run_q(*args)
             self.assertNotEqual(p.returncode, 0, args); self.assertIn('--gate', p.stderr + p.stdout, args)
+
+    def test_as_may_change_the_role_never_the_session(self):
+        import subprocess
+        env = dict(os.environ, CLAUDE_CODE_REMOTE_SESSION_ID='cse_01MINEaaaaaaaaaaaa')
+        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
+                            '--verdict', 'go', '--note', 'x', '--local', '--as', 'cto (session_01OTHERbbbbbbbbbbb)'], capture_output=True, text=True, cwd=DOCS, env=env)
+        self.assertNotEqual(p.returncode, 0); self.assertIn('never as another session', open(os.path.join(DOCS, 'tools', 'page-audit', 'queue.py')).read())
+        self.assertIn('names session_01OTHERbbbbbbbbbbb', p.stderr + p.stdout)
+        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
+                            '--verdict', 'go', '--note', 'x', '--local', '--as', 'cto (session_01MINEaaaaaaaaaaaa)'], capture_output=True, text=True, cwd=DOCS, env=env)
+        self.assertNotIn('names session_', p.stderr + p.stdout)   # its own id passes (then the bogus gate is refused)
 
     def test_a_sha_is_the_zips_sha256(self):
         p = self.run_q('decision', '--gate', 'build', '--verdict', 'go', '--sha', 'abc', '--note', 'x')

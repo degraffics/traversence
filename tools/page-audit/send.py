@@ -234,6 +234,8 @@ def guard(a, name, plan, z):
     _p, named, _l = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
     if named and not os.path.isdir(os.path.join(a.mirror, 'sync-app', 'lib')):
         print('Named tests not run here: the mirror has no sync-app/lib (the staging look runs them).')
+    elif named and getattr(a, 'door_only', False):
+        print('Named tests not run in the door-only check (#2383: release-send.yml ran them in its send job; the staging look runs them).')
     elif named:
         ran = donewhen.run_tests(named, a.mirror, z.filename, docs=DOCS, strict_lay=bool(plan.get('map')))
         for r in ran:
@@ -392,6 +394,8 @@ def main():
     ap.add_argument('--callers-checked', default='')
     ap.add_argument('--allow-pending', default='', help="pending zips (by name) this one is built on, e.g. a release of yours whose files the sync put back")
     ap.add_argument('--team-ticket', type=int, default=0, help='P3-6, A7: the Work queue ticket whose agent brief this build is; the site reviews its effect on staging (refused only when the Team holds the ticket for the Founder)')
+    ap.add_argument('--door-only', action='store_true', help='#2383: the data-only door (no named tests, no chain test, no service-defs php): '
+                    'release-send.yml\'s land job, with main\'s code, after its send job ran the tests')
     a = ap.parse_args()
     name = os.path.basename(a.zip)
     if not name.endswith('.zip') or not all(c.isalnum() or c in '._-' for c in name):
@@ -427,7 +431,7 @@ def main():
     back = mirror_in_place(a.mirror, a.zip)
     if back:
         print('The mirror had been edited in place: put back from its own commit (the zip carries the change): ' + ', '.join(back))
-    why = pipeline_check(a.zip, a.mirror)
+    why = '' if a.door_only else pipeline_check(a.zip, a.mirror)   # door-only (#2383): no zip code runs; PIPELINE files need Tier 4
     if why:
         refuse('Refused (nothing was claimed, nothing sent): ' + why + '.')
     take_claims(a, name)
@@ -435,7 +439,7 @@ def main():
         fence_check(a.zip, a.mirror, a.team_ticket)
     check = [sys.executable, os.path.join(HERE, 'zipcheck.py'), a.zip, '--mirror', a.mirror, '--docs', DOCS] + (['--drops', a.drops] if a.drops else []) \
         + (['--session', a.session] if a.session else []) + (['--callers-checked', a.callers_checked] if a.callers_checked else []) \
-        + (['--allow-pending', a.allow_pending] if a.allow_pending else [])
+        + (['--allow-pending', a.allow_pending] if a.allow_pending else []) + (['--no-service-defs'] if a.door_only else [])
     if subprocess.call(check) != 0:
         refuse('The zip check didn\'t pass: nothing was sent.')
     if subprocess.call([sys.executable, os.path.join(HERE, 'deliveries.py'), 'record', a.zip, '--mirror', a.mirror, '--note', a.note + ' Sent through git (releases/inbox).']) != 0:

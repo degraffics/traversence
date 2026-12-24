@@ -85,9 +85,6 @@ jobs:
         run: |
           rc=0; python3 tools/page-audit/release_send.py send --dir ho --mirror traverse-3way-sync || rc=$?
           echo "send exit $rc"
-          stem=$(python3 -c "import json;print(json.load(open('ho/handover.json'))['stem'])")
-          mkdir -p ho/out; for f in "releases/inbox/$stem.zip" "deliveries/$stem.json" deliveries/README.md; do
-            [ -f "$f" ] && { mkdir -p "ho/out/$(dirname "$f")"; cp "$f" "ho/out/$f"; }; done; true
       - uses: actions/upload-artifact@v4
         with: { name: sent, path: ho/, retention-days: 1 }
 
@@ -113,10 +110,11 @@ jobs:
         with: { name: handover, path: ho }
       - uses: actions/download-artifact@v4
         with: { name: sent, path: from-send }
-      - name: The live mirror (for the claims; no tests run in this job)
+      - name: The live mirror (send.py's data-only door, the claims, the territories; no tests run in this job)
         uses: ./.github/actions/site-test-setup
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          mirror-fetch-depth: '300'
           db: 'false'
           chromium: 'false'
           pytest: 'false'
@@ -124,8 +122,6 @@ jobs:
         run: |
           git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local core.hooksPath /dev/null
-          # from the send job only its verdict markers and send.py's three outputs, as files (never code that runs here)
+          # from the send job only its verdict marker (Tier 4, move 21224 (1): send.py's door runs again below, with main's code, on pick's zip)
           for m in sent refused; do [ -f "from-send/$m" ] && head -c 600 "from-send/$m" > "ho/$m"; done
-          if [ -d from-send/out ]; then (cd from-send/out && find . -type f) | while read -r f; do
-            case "$f" in ./releases/inbox/*.zip|./deliveries/*.json|./deliveries/README.md) mkdir -p "$(dirname "$f")"; cp "from-send/out/$f" "$f";; esac; done; fi
           python3 tools/page-audit/release_send.py land --dir ho --mirror traverse-3way-sync

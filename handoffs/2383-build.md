@@ -49,6 +49,14 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 - **`land()` merges and keys only the sha its own rebuild pushed** (`rebuild(pushed=)`), never a tip fetched afterwards (CTO r6). `test_land`'s `test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed` pushes inside that window. It fails when `expect` comes from `pushed_tip()` again, so it is mutation-checked (Release & QA r7).
 - **An unmerged PR's next step:** a new push that touches `releases/handover/` is tried at once; any other is tried at the next 15-minute run.
 
+## r9 (Tier 4 No-go, move 21224: three must-fixes)
+
+1. **The land job runs send.py's data-only door itself** (`send.py --door-only`), with main's code, on pick's sha-checked copy of the zip. That covers the package gate, the map and failure checks, guard's static checks and the zip check (`--no-service-defs`). It also takes the claims (main's checkout.py) and writes the delivery record and the inbox copy (main's deliveries.py). From the send job it takes only the verdict marker. The PR's tests and map are laid over as files, never run in land. `claims_on_main` is removed.
+2. **`high_risk()` reads `TeamRunner::TERRITORIES` from the mirror** (`territories()`), matching its paths and libs against the zip's paths. It also counts a zip touching the SERVICE_DEFS files (their php check isn't run on a handover). Land recomputes it and refuses when the Tier 4 gate is missing. Only mission and deadlock stay self-declared.
+3. **Gates come only from identified makers.** Planning, build and Tier 4 count only from a move whose session names a `session_` id or a pm-run run id. queue.py refuses an `--as`/`QUEUE_AS` that names a `session_` id other than `CLAUDE_CODE_REMOTE_SESSION_ID`: a session may act as another role, never as another session.
+
+Follow-ups ticketed (see the ticket's records): the site keeps gate/verdict/sha (QueueDispatch drops them); gate records attested by a workflow; the hook reads the PR's files for `gh pr merge`. Jason's recommended branch ruleset (no force push or deletion on main) is in move 21224.
+
 ## Known limits (for the Tier 4 session, move 21166)
 
 - **Not done (CTO M9):** nobody has read QueueDispatch on the mirror, so it is unknown how the site keeps the new record keys `gate`, `verdict` and `sha`. The Go/No-go words are also in each body. For the Tier 4 session.

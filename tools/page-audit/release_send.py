@@ -98,7 +98,46 @@ def handover_problems(pr, ho, plan):
     return out
 
 
-def high_risk(names, plan, ho):
+SERVICE_DEFS = ('service-defs.php', 'OutsideServices.php', 'Operations.php', 'StagingGate.php', 'ServiceStages.php')   # zipcheck.py's
+
+
+def territories(mirror):
+    """The paths and libs of TeamRunner::TERRITORIES on the live mirror (Tier 4, move 21224 (2)): every quoted string in the constant
+    that names a path (has a '/' or ends .php) or a lib (a CapitalisedName, matched as app/lib/<Name>.php). [] when it can't be read
+    (then the release-declared and code-detected risks still apply)."""
+    p = os.path.join(mirror, 'sync-app', 'lib', 'TeamRunner.php')
+    try:
+        src = open(p, encoding='utf-8', errors='replace').read()
+    except OSError:
+        return []
+    m = re.search(r'const\s+TERRITORIES\s*=\s*\[', src)
+    if not m:
+        return []
+    depth, i = 1, m.end()
+    while i < len(src) and depth:
+        depth += {'[': 1, ']': -1}.get(src[i], 0)
+        i += 1
+    out = []
+    for q in re.findall(r"'([^'\\]{2,200})'", src[m.end():i]):
+        if '/' in q or q.endswith('.php') or re.fullmatch(r'[A-Z][A-Za-z0-9]+', q):
+            out.append(q)
+    return list(dict.fromkeys(out))
+
+
+def in_territory(name, terr):
+    """Pure: the TERRITORIES entry this zip path falls under, or ''."""
+    for t in terr:
+        if '/' in t or t.endswith('.php'):
+            t2 = t.lstrip('/')
+            if name == t2 or name.startswith(t2.rstrip('/') + '/') or (t2.endswith('.php') and '/' not in t2 and os.path.basename(name) == t2) \
+                    or name.endswith('/' + t2):
+                return t
+        elif name.startswith('app/lib/') and os.path.basename(name) == t + '.php':
+            return t
+    return ''
+
+
+def high_risk(names, plan, ho, terr=()):
     """Pure: why the release needs its Tier 4 record ('' when it doesn't)."""
     if plan.get('data_reason'):
         return 'it changes live data (data_reason: territory 2, 0180)'
@@ -111,13 +150,27 @@ def high_risk(names, plan, ho):
             return 'it carries a migration (%s)' % n
         if n in PIPELINE:
             return 'it changes the release pipeline (%s)' % n
+        if n.startswith('app/lib/') and n.count('/') == 2 and os.path.basename(n) in SERVICE_DEFS:
+            return 'it changes the outside services\' lists (%s): their php check is not run on a handover' % n
+        t = in_territory(n, terr)
+        if t:
+            return 'it touches a high-risk territory (%s: TeamRunner::TERRITORIES %s)' % (n, t)
     return ''
 
 
 # ------------------------------------------------------------------ pure: the gates
 
+PMRUN = re.compile(r'\bpm-run \d{6,}\b|\bpm-\d{6,}(?:-\d{3})?\b')   # pm-run.yml's QUEUE_AS: "Project Manager (pm-run <run id>)"
+
+
 def sess_of(move):
     m = SESSION.search(str(move.get('session') or ''))
+    return m.group(0) if m else ''
+
+
+def ident(move):
+    """The move's maker as an identity: its session_ id, or a pm-run run id; '' for free text (Tier 4, move 21224 (4))."""
+    m = SESSION.search(str(move.get('session') or '')) or PMRUN.search(str(move.get('session') or ''))
     return m.group(0) if m else ''
 
 
@@ -147,7 +200,9 @@ def gates(moves, ticket, builder, zsha, risky, drops=False):
         r = m['record']
         if r['verdict'] != 'go':
             missing.append('%s: its latest record is No-go (move %s)' % (g, m.get('n')))
-        elif g in ('planning', 'tier4') and builder and sess_of(m) == builder:
+        elif g in ('planning', 'build', 'tier4') and not ident(m):
+            missing.append('%s: its Go (move %s) names no session_ or pm-run id (%r); a gate comes from an identified maker' % (g, m.get('n'), str(m.get('session'))[:60]))
+        elif g in ('planning', 'tier4') and builder and ident(m) == builder:
             missing.append('%s: recorded by the builder\'s own session (move %s); it comes from another session' % (g, m.get('n')))
         elif g == 'build' and not re.search(r'release\s*&?\s*(and\s*)?qa', str(r.get('role') or ''), re.I):
             missing.append('build: its Go (move %s) is recorded as %r, not the Release & QA Engineering Lead' % (m.get('n'), r.get('role') or 'no role'))
@@ -426,20 +481,6 @@ def cmd_send(a, cwd=DOCS):
     return 0
 
 
-def claims_on_main(h, mirror, zp, cwd=DOCS):
-    """The builder's claims for the zip, taken on main by main's own code (checkout.py), as send.py's take_claims would."""
-    import checkout
-    items = [(p, names, kind) for p, kind, names in checkout.zip_changes(zp, mirror)]
-    if not items:
-        return ''
-    res = checkout.commit_to_main(lambda d: checkout.take(d, h['ho']['session'], items, '', h['stem'] + '.zip', mirror,
-                                                          replaces=checkout.replaced_names(zp)),
-                                  'Check-out: %s claims the files of %s (release-send)' % (h['ho']['session'], h['stem'] + '.zip'), cwd)
-    if isinstance(res, dict) and res.get('refused'):
-        return 'its files are claimed by another session: %d clash(es)' % len(res['refused'])
-    return ''
-
-
 def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     if landing is None:
         import land as landing
@@ -459,19 +500,30 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     if open(os.path.join(a.dir, 'sent')).read().strip() != 'now':   # CTO r4 must-fix 2: no marker skips the checks below
         record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the send step\'s verdict is unreadable.' % (h['pr'], zipname), cwd)
         return 1
-    why = claims_on_main(h, a.mirror, os.path.join(a.dir, zipname), cwd)
-    if why:
-        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s. Next: the session manager frees or waits for the claim.' % (h['pr'], zipname, why), cwd)
-        return 1
-    got = hashlib.sha256(open(os.path.join(cwd, INBOX + zipname), 'rb').read()).hexdigest() if os.path.isfile(os.path.join(cwd, INBOX + zipname)) else ''
-    if got != h['zsha']:   # Release & QA r2 should-fix (a): the zip the gates passed, never one a test swapped in
-        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the inbox zip from the send step (sha256 %s) is not the gated zip (%s).' % (
+    zp = os.path.join(a.dir, zipname)   # the zip as pick read it from the PR (its artifact), never the send job's copy
+    got = hashlib.sha256(open(zp, 'rb').read()).hexdigest() if os.path.isfile(zp) else ''
+    if got != h['zsha']:
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: the handover zip (sha256 %s) is not the gated zip (%s).' % (
             h['pr'], zipname, got[:12] or 'none', h['zsha'][:12]), cwd)
         return 1
+    with zipfile.ZipFile(zp) as z:
+        plan = json.loads(z.read('release.json'))
+        names = [x for x in z.namelist() if not x.endswith('/')]
+    risky = high_risk(names, plan, h['ho'], territories(a.mirror))   # Tier 4 (2): recomputed here, with the mirror's territories
     moves = moves_history(h['ticket'], cwd)   # CTO r2 S2: a No-go recorded while send.py ran stops it here
-    ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(h.get('risky')), bool((h['ho'].get('drops') or '').strip()))
+    ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(risky), bool((h['ho'].get('drops') or '').strip()))
     if not ok:
-        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: a gate changed while it was sent: %s.' % (h['pr'], zipname, '; '.join(missing)[:600]), cwd)
+        record(h['ticket'], 'result', 'release-send: PR #%d (%s) not merged: %s%s.' % (
+            h['pr'], zipname, ('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600]), cwd)
+        return 1
+    # Tier 4 (1): send.py's data-only door again, here, with main's code and no PR code: the package gate, map and failure checks,
+    # guard's static checks, the zip check (no service-defs php), the claims (main's checkout.py) and main's own delivery record
+    overlay_tests(h['head'], h['ticket'], cwd)   # the PR's tests and map as files the door checks for (never run in this job)
+    why = door(h, zp, a.mirror, cwd)
+    if why:
+        key = refusal_key(h['head'], why)
+        if not recorded(key, cwd):
+            record(h['ticket'], 'result', '%s: PR #%d (%s) not sent: %s. Next: the builder fixes the zip and pushes it to the branch.' % (key, h['pr'], zipname, why), cwd)
         return 1
     expect = put_outputs(h, cwd)   # send.py's outputs on the PR's branch, pushed onto the verified head with a lease
     if not expect:
@@ -491,6 +543,22 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
         line, (', run ' + run) if run else '', '.' if landed else '. Next: a new push to the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run; this head is tried again after 6 hours.'), cwd)
     print(line)
     return 0 if landed else 1
+
+
+def door(h, zp, mirror, cwd=DOCS):
+    """send.py --door-only on the gated zip, from main's tree: '' when it passed (the inbox zip and its delivery record written by
+    main's code), else its public line."""
+    ho = h['ho']
+    cmd = [sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror, '--note', ho['note'], '--session', ho['session'], '--door-only']
+    for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
+        if (ho.get(k) or '').strip():
+            cmd += [flag, ho[k]]
+    if ho.get('team_ticket'):
+        cmd += ['--team-ticket', str(ho['team_ticket'])]
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    line = public((p.stdout or '') + (p.stderr or ''), p.returncode)
+    print('send.py --door-only: ' + line)
+    return '' if p.returncode == 0 else 'send.py\'s door refused it: ' + line
 
 
 def put_outputs(h, cwd=DOCS):
