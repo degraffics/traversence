@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hwyVQYtNrfYa6msKA)",
-   "new": {
-    "gauge": "area:records",
-    "what": "ReleaseWatch::markDelivery never marks a delivery live when it carries a migration",
-    "why": "markDelivery returns early on any file whose mirrorPath is '' (app/migrations/*), so every release that carries a migration stays pending in deliveries/ until the next site audit (hours); seen on #787 (support-step5-r1.json), while #788 (no migration) was marked at once. Evidence: ReleaseWatch.php markDelivery 'if (self::mirrorPath($p) === \"\") return;'; deliveries.py verify treats a migration as l",
-    "source": "support queue step 5 r1, #787",
-    "goal": "Release path",
-    "goal_words": "Release path",
-    "level": "urgent",
-    "asked_by": "Senior CEO",
-    "done_when": "tools/release-gate-tests/markdelivery-migration.php passes: a delivery of two mirrored files and one app/migrations file, byte-matching the sync, is written live:true on all three with status live; a delivery with a mirrored file that does not match stays pending; a delivery of migrations only is not marked; the Release test with no migration still marks as before (stage: Build test)"
-   },
-   "n": 20418,
-   "at": "2026-12-18T16:27:20Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
    "id": 2261,
    "record": {
@@ -4617,7 +4601,19 @@
    },
    "n": 20817,
    "at": "2026-12-24T15:02:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "advocate-guest",
+    "verdict": "pass",
+    "note": "r16: pass; the guest cart already fits one holder (GO Codes on one card). Build: signing in moves the guest's codes into the person's own cart (QrIssue::claim), never a business cart they last acted as; guest declined/network-error/no-answer states."
+   },
+   "n": 20818,
+   "at": "2026-12-24T15:02:48Z"
   }
  ],
- "last_n": 20817
+ "last_n": 20818
 }
