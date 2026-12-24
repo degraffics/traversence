@@ -4685,6 +4685,18 @@
    },
    "n": 21495,
    "at": "2026-12-24T23:06:24Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "r2: Changes, three wording fixes; the rest passes. My r1 points 1, 2, 3 and 5 are in and read well: lines 1 and 2 now say what blocks it and who acts in every state, and the reasons that don't fit have words and an owner. Point 4, not taken: accepted. Merging main is a real step a builder can take, and \"note\" holds the Sync time the check reads, so it should change only when that time does. Leaving the 6-hour retry out is fine too, since every state now ends in a named person's step.\nMUST CHANGE\n1. The Sync line (r2 added it). It comes after the push and, in 01, 02, 04, 05, 06 and 14 (and claimed), under two or three choices as if it applied to all of them. Someone whose zip is unchanged would put a rebuild time in \"note\", and in 14 it seems to repeat the \"If none has changed\" step. Someone who follows the order pushes first and can be refused again for the old Sync time.\n - Where there are choices, now: \"End \"note\" in ... the time of the Sync it was rebuilt on.\" Want: \"If a file is rebuilt: before pushing, end \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\"\n - Where a rebuild is certain (in-flight/sent, stale-copy, stale-base; 03, 13, 16), put it above \"Then push the new zip\" and start it: \"Before pushing, end \"note\" in ...\".\n - Several reasons (07, 08, 10): put \"If a file was rebuilt: end \"note\" in ...\" above \"When all are done: ... pushes\".\n2. In-flight/sent (03), the time line. Now: \"Time allowed: 15 minutes (Critical), ...\" under \"wait for its Sync\". The wait is not the builder's, so staff would read them as late while they do what the record says. Want: \"Time allowed, once that Sync is done: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\" With several owners or reasons, add under that reason: \"The builder's time for this one starts once that Sync is done.\" The figures stay; move 21474 already reads the wait as \"the holder's own times\". The ADR manager confirms the start point.\n3. Unclassified (18, 19). There is a way on for \"a BLOCK and the zip changes\" and for \"no BLOCK\", but none for a BLOCK put right without changing the zip, such as a missing claim. Add: \"If it prints a BLOCK and the zip doesn't change: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.\"\nSTATE 02 (the builder's proposal): fine to keep. It is true and gives a time for each priority.\nSuggestions: 02 could say why it lists four: \"The ticket's priority couldn't be read. Time allowed, counted from this record: ...\". words.md says a refused head \"is not tried again until there is a new one\"; the plan's known limits add the 6-hour trim, so correct that sentence for the builder. In 07, 08 and 10 the Project Manager's line says Urgent while the builder's lists four priorities; once the priority field can be trusted (move 21474), show one. Page, out of scope: the badge still says \"Working, with\" the builder's session while the ticket waits on someone else."
+   },
+   "n": 21496,
+   "at": "2026-12-24T23:06:30Z"
   }
  ],
  "last_n": 21493
