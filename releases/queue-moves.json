@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "what": "Batch: an errored answer keeps the API's error, and cache TTLs stay in order",
-   "record": {
-    "kind": "decision",
-    "body": "The cause stays probable: ai_batches.error isn't readable from sessions (the artifact blob host is blocked; rows returns only labels). Test added to the fix: build three jobs that share files, with a short system prompt, and assert no 5-minute mark comes before a 1-hour one. Live confirmation: the answers to requests 12-14 (one job each).",
-    "role": "Senior CEO"
-   },
-   "n": 20597,
-   "at": "2026-12-19T00:38:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
     "kind": "incident",
@@ -4629,7 +4618,18 @@
    },
    "n": 20996,
    "at": "2026-12-24T16:31:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2376,
+   "record": {
+    "kind": "decision",
+    "body": "Planning gate (PM, session manager): Go. ADR manager Go (20989, after 20984), CTO Prior Ruling Check and map Go (20990, after 20985; handoffs/2376-map.json). Build reviews already Go (CTO 20992, Release & QA 20993, tests 20994) but the release changes what people see (a new first row in the ticket's Design review section; the queue's Held text names the ADR check), so the design gate runs before merge: designer's mockup at 1280 and 390, the named specialists (ui-ux-reviewer, cognitive-load, editorial-director, content-editor, release-qa-lead, advocate-staff-views), the PM's system approval. PR #2866 is merged only after that.",
+    "role": ""
+   },
+   "n": 20997,
+   "at": "2026-12-24T16:31:47Z"
   }
  ],
- "last_n": 20996
+ "last_n": 20997
 }
