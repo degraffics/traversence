@@ -152,7 +152,8 @@ $ok('Verifying + all Go but no reply delivered: the engine\'s guard holds it, sa
 $id6 = $withDw("A page\nSomething vague", 'Verifying');
 $R::verifyNow($pdo, $id6, 'Jason'); $c6 = $lastCall();
 $back($id6, $c6, [['n' => 1, 'item' => 'A page', 'verdict' => 'Go', 'evidence' => 'read'], ['n' => 2, 'item' => 'Something vague', 'verdict' => 'Unread', 'evidence' => 'it names no page, ticket number or test the code can read']]);
-$ok('Unread (no No-go): the status stays, no task is made; the line names the item and the Next', (string) $tk($id6)['status'] === 'Verifying' && $line($id6, '%1 Go, 0 No-go, 1 Unread; the status stays Verifying; couldn\'t check item 2. Next: name the page or the test the item reads%') === 1 && !array_filter($tasksOf($id6), fn ($k) => strpos($k['task'], 'Done-when item') === 0), $lastLine($id6)['body']);
+// #2263 (ticket 2's stall, 2026-12-24): an Unread item is no longer a silent wait: it is one task to the role that reads it as a person (next_step.php has the rest)
+$ok('Unread (no No-go): the status stays; the Unread item is one task to its reader and the line names it as the Next', (string) $tk($id6)['status'] === 'Verifying' && $line($id6, '%1 Go, 0 No-go, 1 Unread; the status stays Verifying; code couldn\'t read item 2: task #% to the % (one per Unread item%Next: the %') === 1 && count(array_filter($tasksOf($id6), fn ($k) => strpos($k['task'], 'Read Done-when item 2 (Verify Unread, call ' . $c6 . '): Something vague') === 0 && $k['action'] === 'verify')) === 1 && !array_filter($tasksOf($id6), fn ($k) => strpos($k['task'], 'Done-when item') === 0), $lastLine($id6)['body']);
 $res = $back($id6, $c6 . 'x', [['n' => 1, 'item' => 'A page', 'verdict' => 'Maybe', 'evidence' => 'read']]);
 $ok('a verdict other than Go, No-go or Unread, or one without evidence, is refused', strpos($res[0] ?? '', 'refused') !== false);
 

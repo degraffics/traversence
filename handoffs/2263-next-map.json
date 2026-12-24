@@ -1,0 +1,202 @@
+{
+ "ticket": 2263,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "next-step-2263",
+ "checked_against": "degraffics/traverse-3way-sync main 406360e (Sync: 2026-12-24 13:44 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/queue-pull.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:nextVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:unreadTasks"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:afterRead"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:passVerify"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:verifyNow"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AuditClock.php:workflowState"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:verifyNow",
+  "app/lib/SupportRun.php:block",
+  "app/lib/SupportRun.php:alertMove",
+  "app/lib/SupportRun.php:verifyOpen",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportIntake.php:stepsFor",
+  "app/lib/TeamRunner.php:auditReader",
+  "app/lib/AuditClock.php:active"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:nextVerify",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Done-when change",
+     "set_field done_when",
+     "verifyNow",
+     "re-verify",
+     "reverify"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:verifyNow",
+     "app/lib/SupportRun.php:onWork",
+     "app/lib/Corrections.php:reverify"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:unreadTasks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Unread",
+     "audit team member",
+     "reads it as a person",
+     "auditReader"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TaskCall.php:onVerifyUnread",
+     "app/lib/TaskCall.php:auditRouteLine",
+     "app/lib/TeamRunner.php:auditReader",
+     "handoffs/2160-plan-ticket12.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/AuditClock.php:workflowState",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "workflow state",
+     "disabled_manually",
+     "actions/workflows"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AuditClock.php:active"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "thread",
+   "expected": "Verify sent by code",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "thread",
+   "expected": "Verify sent by code",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
