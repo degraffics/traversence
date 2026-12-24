@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `dispatch-ref-2379-r2.zip` | 3d2420e Sync: 2026-12-24 18:05 UTC | pending |  | `app/admin/support-console.php` | #2379 r2: the queue list's Date and Due stay dates labelled UTC; built on Sync: 2026-12-24 18:05 UTC Sent through git (releases/inbox). |
 | `support-verify-by-code-2377.zip` | cff141b Sync: 2026-12-24 17:54 UTC | pending |  | `app/lib/SupportQueue.php`, `app/ui/faq/180-work-queue/0060-support-verify-now.md` | #2377 Verify by code is a ticket's verify; built on Sync: 2026-12-24 17:54 UTC (cff141b, after #2379 live) Sent through git (releases/inbox). |
 | `dispatch-ref-2379.zip` | f0a02ae Sync: 2026-12-24 17:06 UTC | live | Release #843 (byte-checked by the site, sync cff141b) |  | #2379 dispatch by reference, no runner raised, answered questions close, ticket times in the viewer's zone; built on Sync: 2026-12-24 17:06 UTC Sent through git (releases/inbox). |
 | `design-gate-adr-2376-4.zip` | 5825b27 Sync: 2026-12-24 16:09 UTC | live | Release #842 (byte-checked by the site, sync f0a02ae) |  | #2376 design gate: after the design gate's three rounds (row names, waiting row, review row, FAQ 0760); built on Sync: 2026-12-24 16:09 UTC Sent through git (releases/inbox). |
