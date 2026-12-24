@@ -45,3 +45,20 @@ To be verified by code, those items need selectors, quoted words or tests, and c
 - A section-label match on prose ("lists 5 items" matched the admin label "Items") read `/admin/market/items` for item 1. Ticket items now read only the paths they write and the site's pages.
 - "Every <sel>" over zero elements, or over only empty ones, is vacuous. It is not read, never a pass (item 8's status lines are empty until an action).
 - A done-when written as prose can't be verified by code. Suggest a change to decisions/0184 §3: a Done-when item names a selector with quoted words, or a test, and a condition the test Executive can read.
+
+## B4 (2026-12-24): a check read through the test the item names
+Asked for by the session manager acting as Project Manager. Rule agreed: a check counts as read through a test only when the item names that
+test, and the evidence is that test's own PASS line for the check. The PM recorded the per-item test paths on ticket 2 (support move 238,
+PR #2824). The item wording is unchanged.
+- `support_verify.py`:
+  - `_proofs` turns each `(tools/…-tests/<file>: <PASS line words>[; <file>: <words>])` into a `bytest` check on the words before it. Such a check is
+    Go on a PASS line holding the words, No-go on a FAIL line holding them, and Unread when the test didn't run or no line says them. The test's other lines don't count.
+  - A shared tail ("A (t), B (t) … is refused") goes on each proved piece.
+  - `item_plan`'s `runs` holds the tests to run. A test that proves a check runs for its lines only; it is a whole-test check only when the item names it as a test.
+- `donewhen.run_tests` keeps each test's output (`output`).
+- `support-live-read.yml` ticket job: setup-node and `pw-install.sh`, so a named `.mjs` test runs.
+- Tests: `test_support_verify_ticket.py` 16/16.
+- Dry run on the live mirror (77116c0), with no live read from here:
+  - Go: items 5, 6 and 8.
+  - Unread: items 1, 2, 3, 4, 7 and 9, on the bare checks the PM left uncovered (#du-pre's 5 items, both buttons disabled for a held file, the linked ticket, item 7's title/margins, item 9), and on item 7's layout read, which comes from the live read.
+- Learned: page.mjs takes `<root>/app` and runs page.php itself, so `run_tests`' copy of the mirror is enough. A test that matches by PASS-line words must not also count as a whole test, or one unrelated FAIL in it turns every item that names it No-go.
