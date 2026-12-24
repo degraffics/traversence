@@ -3,28 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Cart/Shop session: refresher of what's set (0096, 0098, 0154 \u00a76, 0169 \u00a71a, 0135 4a, 0101; section-rails.php:137) given to Jason. Found the remove bubble's cause: tv-ask.js place() inserts TvAsk.gate's bubble inside .go-acts, whose 30px round-button rule (app/ui/go-codes.php:53) squeezes Remove/Cancel. Three recommendations made, each with a suggested change to 0096/0098/0154 \u00a76. Nothing changed on the site. Needed: Jason's go for mockups at 1280 and 390 (Design reviewer).",
-    "role": ""
-   },
-   "n": 20676,
-   "at": "2026-12-24T13:19:46Z"
-  },
-  {
-   "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
-   "id": 2263,
-   "record": {
-    "kind": "start",
-    "body": "Builder for the test Founder login (#2263 move 20671, Jason 2026-12-24: 'If no founder test account exists then we must have one'): TestAccounts' test Founder (owner, is_test, two-step key), the Founder only on a read (GET/HEAD) and refused every ruling, Tier V answer, approval, Founder-only setting and money action with the reason; out of counts and mail; the site writes CHECK_ACCOUNTS to GitHub itself (sealed, GITHUB_DOCS_TOKEN), the one-time block only as the fallback; live-read and support_verify read Founder pages as the test Founder.",
-    "role": "builder"
-   },
-   "n": 20677,
-   "at": "2026-12-24T13:19:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "design": {
     "kind": "mockup",
     "ref": "design/2372-cart/cart-1280.png design/2372-cart/cart-390.png design/2372-cart/checkout-1280.png design/2372-cart/checkout-390.png design/2372-cart/cart-mockup.html",
@@ -6322,7 +6300,23 @@
    },
    "n": 21225,
    "at": "2026-12-24T19:19:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The site keeps a gate move's gate, verdict and sha (QueueDispatch::record drops them) and release-send checks the move was applied",
+    "why": "Tier 4 review of #2383 (move 21224 (1)): GaugeTasks::fromGit passes QueueDispatch::record only kind, body, role, context_k, cost_usd, etype, eby, link, why; a decision the site refuses (Corrections::unverifiedCause) stays Go in git, so release-send can read a gate the site never applied.",
+    "source": "move 21224; tools/page-audit/release_send.py gates(); mirror QueueDispatch::record, GaugeTasks::fromGit",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Tier 4 (CTO) via #2383",
+    "done_when": "1. A gate move's gate, verdict and sha are kept on the site's ticket record. 2. release-send counts a gate only once the site applied it (a refused move never counts)."
+   },
+   "n": 21226,
+   "at": "2026-12-24T19:21:25Z"
   }
  ],
- "last_n": 21225
+ "last_n": 21226
 }
