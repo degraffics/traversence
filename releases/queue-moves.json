@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
-    "kind": "decision",
-    "body": "Jason 2026-12-19 ('minimize session usage\u2026 kill waste'): Batch writes whole releases, the site ships them, sessions read only failures. Done (PR #2796, on main): tools/batch/release_job.py (a Batch job whose answer is release-ready: whole files, release.json with scope/tests/evidence, a test); rules_check names SupportIntake::receive('system', \u2026) until SupportIntake::failure (r5e) is live \u2014 #2308's build hit three refusals from it. Batch request 15 (max $0.60): ReleaseJob.php + the hook in BatchRun::finish so a 'rel-' answer is zipped and taken in through Releases intake as the system. Caching: already in BatchRun (1h on repeated files); the zero hit rate on #2301 p1-p3 came from one job per batch, so a ticket's jobs go in one jobs file.",
-    "role": "Senior CEO"
-   },
-   "n": 20603,
-   "at": "2026-12-19T02:34:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
     "kind": "result",
     "body": "Live: release #818 (release-job-2263, PR #2797) Live 02:48:19 UTC, byte-checked 02:50:24; read myself: ReleaseJob.php, DocsRepo.php and BatchRun.php on the mirror are byte-identical to the zip. A Batch answer with id rel-\u2026 is now checked (paths, whole files, scope, tests, evidence, its ticket) and sent through releases/inbox by the site; a refusal is a ticket event. Test: tools/release-tests/test_release_job.php 13 pass; the e2e chain test passed at send (MariaDB in the session). Next: the first real rel- job end to end.",
     "role": "Senior CEO"
@@ -4631,7 +4620,19 @@
    },
    "n": 21002,
    "at": "2026-12-24T16:32:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "Round 3: the viewer's own time is on screen under a time stored in another zone, at 1280 and 390, with no hover needed. (as its own agent)"
+   },
+   "n": 21003,
+   "at": "2026-12-24T16:32:39Z"
   }
  ],
- "last_n": 21002
+ "last_n": 21003
 }
