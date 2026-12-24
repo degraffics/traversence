@@ -3,39 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r22 (PR 2857): <state>-1280.png, <state>-390.png for 27 states; strip-results-390.png",
-    "note": "Round 22, Jason's 20878 and 20880 (the CFO's 20879, 20881; the ADR manager's 20884). #done 'Placing your order\u2026': a busy wheel and a step line per item, true to the money: Holding $32.25 on Visa \u00b7\u00b74242 \u2713, Setting up your 50 GB storage \u2713, Registering samrivera-photos.com\u2026, Getting Personal Plus ready, Getting your Garage sale GO Code ready, Charging $32.25, Turning everything on; 'Usually a few seconds. If it isn't done in 2 minutes, the hold is released and nothing is charged.' #resolving 'Still placing your order\u2026': no error shown for a fault we're retrying, just 'taking longer than usual'; 'Give it 2 more minutes' and Ask our team (the length still Jason's). #regfail: what happened, what we'll do, by when ('If you don't choose by 7:16 AM, we release the hold and charge nothing'), 'Cancel the order'. #timeout: the name isn't reserved, 'We've cancelled the registration request, so nothing is left in your name' (privacy check); one button and one link. Review's held line states the 2-minute release; renewal dates back to Jan 24 (the hold is minutes). Brew House's done names its email. The r21 build notes recorded on each pass carry."
-   },
-   "n": 20897,
-   "at": "2026-12-24T15:27:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason (2026-12-24, Cart/Shop session), answering move 20883: 'More time' adds 2 minutes, up to 4 times, so a checkout's hold runs at most 10 minutes (2 + 4\u00d72). This settles the open length in move 20865. The build's deadline job voids at the window's end, every extension included, and the More time button hides after the fourth. Round 23 draws the count ('2 more minutes \u00b7 3 left').",
-    "role": ""
-   },
-   "n": 20898,
-   "at": "2026-12-24T15:27:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r22 (PRs 2857, 2858): <state>-1280.png, <state>-390.png for 27 states",
-    "note": "Round 22 as recorded in move 20897, with Jason's More time (move 20898): #resolving's button 'Give it 2 more minutes \u00b7 4 left'; the hold runs at most 10 minutes; the button hides after the fourth."
-   },
-   "n": 20899,
-   "at": "2026-12-24T15:29:07Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "record": {
     "kind": "decision",
     "body": "Jason (2026-12-24, Cart/Shop session): 'I want the current action always at the top, so put completed states below it as it completes them.' The progress list shows the step being done on top, highlighted, and each finished step moves below it as it completes, newest first. Steps not yet started aren't listed.",
@@ -5093,7 +5060,18 @@
    },
    "n": 21339,
    "at": "2026-12-24T21:25:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "Planning rounds 1-2 and Tier IV (moves 21336, 21337) built on claude/reply-step-2393 (786e69f40): https://github.com/degraffics/traversence/tree/claude/reply-step-2393/handoffs (2393-plan.md, 2393-map.json map_check Go, 2393-release diff). Never re-sent to a failed address; a bounce's Reply task is withdrawn into its escalation (one question); the clock's give-up stops its task; standingGo's Tier IV guards (changing task, delivery Live, WAIT_HOURS); noRequester read from the ticket; Issue Reply input; REPLY_NEXT names Pending \u00b7 Requester reply (ADR manager 21339). Tests: reply_step.php 46/46; no new failures across support-step5/step3/support-tests vs the live mirror; reply_shots.mjs 16/16 (design/2393). Claims added: SupportQueue::tick,finish; app/data/support-queue-playbooks.json. Needed: Planning round 3 (CTO, ADR manager), then the PM's Planning Go.",
+    "role": "builder"
+   },
+   "n": 21340,
+   "at": "2026-12-24T21:30:07Z"
   }
  ],
- "last_n": 21339
+ "last_n": 21340
 }
