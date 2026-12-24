@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "id": 2263,
    "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-18 ~19:14 UTC, a screenshot of /admin/dashboard/support/2 at 390 with 'Redundancy': the ticket number shows 3 times (page title, breadcrumb, the back row), and the breadcrumb breaks R17 (no breadcrumbs). His direction is the ruling (R20). In r5f: keep only the '\u2190 number \u00b7 badge \u00b7 status' row; drop the page title and the breadcrumb (list page checked too). Done when: /admin/dashboard/support/2, Test Executive, 390 and 1280: the ticket number appears exactly once above Change status, with no breadcrumb.",
-    "role": "ceo"
-   },
-   "n": 20486,
-   "at": "2026-12-18T19:14:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2263,
-   "record": {
     "kind": "incident",
     "body": "R6: builders sized to finish under 200k. Who: the senior CEO's r5f builder (session_01CXLi5iVqeY8NhVL7z6m1QY), briefed by the senior CEO. Evidence: get_session shows 206,883 tokens in 4 min, $1.53, no code built: its start-up reading (CLAUDE.md, playbook, 0184, mirror) filled the budget, and the 120k practice made it stop. Also slowing things: the one scheduler call runs every 15 min instead of every minute (move 20480 ticket), and live-read runs queue in one concurrency group. Action: builders now read only the hand-off, the map and the files they change, and hand off at 200k (r5f: session_01CXLi5mK2r1JHdFVYRCDLUX). Next: the slim builder start goes into handoffs/builder-playbook.md, owner senior CEO, today. Jason asked 'Things are slowing down. Why?' at 19:16 UTC.",
     "role": "ceo",
@@ -4629,7 +4618,18 @@
    },
    "n": 20885,
    "at": "2026-12-24T15:24:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): approved (round 21, design/2372-cart/ at 8f95c8c, PR #2856, move 20882; replaces 20866, now against Jason's 20854, 20865, 20878 and 20880, and my 20862, 20872, 20879 and 20881). Passes: one order with one $32.25 hold, captured once, in full or for $16.26 ($15.99 released), and the new total shown before capture (0098). A 2-minute timer on #done, #resolving and #regfail. #regfail's choices are Remove it and pay $16.26, or Cancel the order and release the hold, and with no choice at the deadline the hold is released and nothing charged (20865). #timeout: nothing charged, the hold released, may show as pending, everything still in the cart with each problem's next step (R26, 0154 \u00a76). The progress lines never say charged before capture (20879 point 4). Nothing starts or is added before capture, line by line, for the plan, the 50 GB, the GO Code and the domain (20880). 'Held or charged' wording, the renewal measured from the start, and one receipt with the charge. Brew House: $21.35 held on its own wallet. 'More time' is drawn as a placeholder; the +2 minutes, up to twice, is the suggestion in 20883, open for Jason, not assumed. Build conditions: (a) #declined for a held order reads 'nothing was held or charged'. (b) Try again after #timeout or a cancel goes back through Review with the total, and Place order makes a new hold on a new attempt key; the old hold must be confirmed released first (20879 point 1). (c) The sandbox gate before Build: partial capture, single capture, and a void seconds after authorizing, recorded in 0098 (R29). (d) Each held item's confirm check reads the real result before capture (20881). (e) 6-9 of 20740, 20757, 20769, 20872 and 20879 all carry.",
+    "role": "cfo"
+   },
+   "n": 20886,
+   "at": "2026-12-24T15:24:14Z"
   }
  ],
- "last_n": 20885
+ "last_n": 20886
 }
