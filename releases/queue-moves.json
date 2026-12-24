@@ -6213,6 +6213,17 @@
    },
    "n": 21212,
    "at": "2026-12-24T18:59:21Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 2: Go (C4 enters Design only with its Tier IV ruling recorded). Checked handoffs/2385-plan.md Round 2, 2385-map.json, 2385-release/release.json and support-live-rederive-2385.diff against the live mirror e9109d1. Change 1 (no log-only failure path): met. The onLive call's catch goes to SupportIntake::noGo with owner and next step; per-ticket and whole-run failures in onReleaseLive and supersededVerifyTasks go through stopped() (derive's own door). SupportIntake::failure is not live, so noGo is the door that exists. No new error_log, ControlLog::add or ControlAlarms::raise line, so rules_check.failure_problems has nothing to refuse (ControlAlarms::clear is not a log_only call). The method_exists guard and the byte check's second call (ReleaseWatch::supportLive) are idempotent: re-runs are said once per task and release, and the release line is written only when something moved. Change 2: met. The open set is deriveAll's (not Resolved, Closed or Pending); the pause is kept by SupportRun::pauseSql, and paused() lets allow [2] through (Jason 2026-12-24, #2263 move 20668). The naming rule drops the bare #n. C3: met, no conflict now. No new exit and no higher_tier_acted without an answer, so Jason's 2026-12-19 timeOnly ruling holds (the status still waits for the higher tier: afterAnswered, SupportRun.php :616). Withdrawals go through applyActions task_withdraw with code origin and an Undo line, and clear their alarms, already set by endStopTasks (#2377, moves 21167 and 21173). A No-go verify task on a Done-when that code reads duplicates Verify by code, already set by #844 codeVerifies and Jason 2026-12-24 (no session task for checks code can read, the 15:00 UTC gauge). verify_fail makes no verify-action tasks, so no rework task is caught. The re-run of a task GitHub refused for good mirrors #2379's RUNNER_WAIT re-run (watchdog :499-506): once per task and release, tries kept. Tier V, the pause, and Queued or Running tasks are excluded, and tests (b), (d) and (f) cover them. C4: open, correctly framed. 'Suggest a change to 0184 \u00a72 (note)': the scope (verifyRunning matches only verifyWhy's 'A verify is under way', or a verify task Running or Queued with a call) and its bounds (VERIFY_WAIT_MIN, then the lost-call rule; the reader's own WAIT_HOURS) are stated, and the page's late state is unchanged. Per 0184 \u00a73 (Planning: nothing enters Design with a ruling pending), the Tier IV executive's ruling (CTO, support engine) and the PM's Go must be recorded on this ticket before Design. If the ruling is no, the tick line and FAQ 0020's new sentence come out. R16: met. FAQ 0060 covers the Live re-read and the withdrawn verify tasks with Undo; FAQ 0020 covers the clock waiting while checked, up to an hour. Both files are in release.json's scope, and the Editor reviews the words in Build. No further changes.",
+    "role": "ADR manager"
+   },
+   "n": 21213,
+   "at": "2026-12-24T19:00:11Z"
   }
  ],
  "last_n": 21211
