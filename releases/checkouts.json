@@ -170,19 +170,25 @@
   {
    "path": "app/lib/SupportRun.php",
    "functions": [
+    "afterAnswered",
+    "answerOf",
+    "answeredBy",
+    "answeredWords",
     "handOff",
     "noRunner",
     "noRunnerLine",
     "onTask",
+    "packetFor",
     "packetJson",
+    "refusedForGood",
     "toSession",
     "watchdog"
    ],
    "kind": "change",
    "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: dispatch by reference, no runner raised, answered questions close, ticket times in the viewer's zone",
+   "why": "#2379 \u00b7 #2379: an answered question moves the ticket on",
    "since": "2026-12-24T16:04:28Z",
-   "expires": "2026-12-24T20:04:28Z",
+   "expires": "2026-12-24T20:08:27Z",
    "release": "dispatch-ref-2379.zip",
    "callers": {
     "onTask": [
@@ -193,13 +199,14 @@
   {
    "path": "app/lib/AuditClock.php",
    "functions": [
-    "askGitHub"
+    "askGitHub",
+    "payloadWhy"
    ],
    "kind": "change",
    "session": "session_01CXLi5jF6eyrjVA5CQAGP1a",
-   "why": "#2379 \u00b7 #2379: dispatch by reference, no runner raised, answered questions close, ticket times in the viewer's zone",
+   "why": "#2379 \u00b7 #2379: an answered question moves the ticket on",
    "since": "2026-12-24T16:04:28Z",
-   "expires": "2026-12-24T20:04:28Z",
+   "expires": "2026-12-24T20:08:27Z",
    "release": "dispatch-ref-2379.zip",
    "callers": {
     "askGitHub": [
@@ -207,6 +214,9 @@
      "app/lib/DecidingPm.php",
      "app/lib/SupportRun.php",
      "app/lib/TaskCall.php"
+    ],
+    "payloadWhy": [
+     "app/lib/SupportRun.php"
     ]
    }
   },
