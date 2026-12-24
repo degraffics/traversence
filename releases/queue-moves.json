@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "One incident register: the single source the system learns from",
-    "why": "Jason, 2026-12-18 ~21:20: 'shouldnt the incident report be all encompassing \u2026 one true source to learn from?' R3 check: nothing sets a single register yet (git grep). Three records exist: ticket incidents (QueueDispatch.php:471), Corrections (Corrections.php, #612) and IR-#### (ControlIncidents.php; 0175's note of 2026-11-21). Suggest a change to 0175: the IR register becomes the one source. All t",
-    "source": "Jason 2026-12-18; decisions/0175 note 2026-11-21; #612; QueueDispatch.php:471",
-    "goal": "",
-    "level": "due",
-    "done_when": "Every rule break, agent correction and system trip appears once in the IR register with its evidence and repeat count; a repeat opens its 'make this a check' task; the resulting rule shows in rules-brief.json.",
-    "type": "idea",
-    "words": "Jason, 2026-12-18 ~21:20: 'shouldnt the incident report be all encompassing \u2026 one true source to learn from?' R3 check: nothing sets a single register yet (git grep). Three records exist: ticket incidents (QueueDispatch.php:471), Corrections (Corrections.php, #612) and IR-#### (ControlIncidents.php; 0175's note of 2026-11-21). Suggest a change to 0175: the IR register becomes the one source. All three writers feed it with nothing parallel added. Each entry records kind, rule or cause, who or what, evidence, and repeat counts per rule, role and cause. A repeat opens 'Make this a check or rule' (Corrections' REPEAT), and the resulting rule lands in rules-brief.json. Under 0184, an alert or failure escalates its ticket. Order: after #2263 r5h.",
-    "refs": []
-   },
-   "n": 20559,
-   "at": "2026-12-18T21:16:36Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
    "id": 2300,
    "record": {
@@ -4661,7 +4644,18 @@
    },
    "n": 20958,
    "at": "2026-12-24T16:18:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kzMCLnwJ34QqnHrwU)",
+   "id": 2374,
+   "record": {
+    "kind": "decision",
+    "body": "Planning ADR check (after the fact; the release went live before this review): Go with one condition. (a) already set: the system source carries out decisions/0184 FAILURE-IS-A-TICKET (line 125: a failure enters only by SupportIntake::receive('system', ...)); the session source makes no new channel (Founder/Agent, 0184 \u00a71, SupportQueue::CHANNELS). (c) already set and conforming: categories per 0184 \u00a71 and its 2026-12-18 note; areas config/workflows, config/alarms, dashboard/support are manifest sections, provisional until Diagnosing confirms. (b) open: GaugeTasks::fromGit's new branch also links an OLD Work ticket found by the duplicate check (GaugeTasks.php:1635, 1645), a side door ahead of #2334's 10-at-a-time migration (move 20622; Jason 2026-12-23, handoffs/senior-ceo-2026-12-23.md:11-13). Condition: limit linkWork to tickets made in that call, or a Tier 4 ruling allowing it.",
+    "role": "ADR manager"
+   },
+   "n": 20959,
+   "at": "2026-12-24T16:19:05Z"
   }
  ],
- "last_n": 20958
+ "last_n": 20959
 }
