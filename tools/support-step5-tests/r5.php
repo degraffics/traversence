@@ -129,6 +129,7 @@ $vf = $mk('Verifying Urgent', ['priority' => 2]); $to($vf, 'Diagnosing'); $S::ap
 $due = $mk('Resolving Due', ['priority' => 3]); $to($due, 'Diagnosing'); $S::apply($pdo, $due, 'cause_found', ['reason' => 'x'], 'W'); $S::addTask($pdo, $due, 'Do it', '', 'A', 'W'); $S::apply($pdo, $due, 'tasks_set', ['reason' => 'x'], 'W');
 $back($due, 100000); $S::tick($pdo);
 $ok('Resolving for a Due ticket has no time allowed by status (by due date): untouched even after 70 days', $status($due) === 'Resolving');
+$pdo->exec("UPDATE support_tasks SET next_step = 'waiting for the requester (test)' WHERE ticket_id = $vf AND status = 'Queued' AND call_id = ''");   // #2385 (0184 §2 note, move 21247): a waiting task, not one the queue's pause holds (that is the system's wait, and holds the clock)
 $back($vf, 130); $S::tick($pdo);
 $ok('an Urgent ticket past 120 minutes in Resolving escalates', $status($vf) === 'Escalated');
 $rs = $mk('Resolved', ['priority' => 4]); $to($rs, 'Diagnosing');

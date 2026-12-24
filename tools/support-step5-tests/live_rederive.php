@@ -13,7 +13,8 @@
 //  (g) the clock doesn't escalate a Verifying ticket while its Verify by code is under way; it does without one, or past VERIFY_WAIT_MIN;
 //  (h) a status's time allowed measures waiting, never working: a Running task, a sent one, the pause hold the clock (Jason, 2026-12-24);
 //  (i) the loop: the window is the priority a person or intake set, never shrunk by the clock's own raises (which still show it late);
-//  (j) the byte check's path (a later process) reads the tickets again too; (k) a double withdrawal writes no "Refused" line.
+//  (j) the byte check's path (a later process) reads the tickets again too; (k) a double withdrawal writes no "Refused" line;
+//  (l) a person's Undo of a code withdrawal stands.
 //   MYSQL_TEST_DSN=… php tools/support-step5-tests/live_rederive.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -171,9 +172,14 @@ try {
     $pdo->prepare('UPDATE support_tasks SET call_id = ? WHERE id = ?')->execute(['st-' . $ht . '-' . gmdate('ymdHis', time() - 95 * 60), $ht]);
     $ok('(h) but not past its lost-call window (SupportRun::LOST_CALL_MIN; lostCalls takes it)', $S::working($pdo, $S::ticket($pdo, $h1)) === '');
     $pdo->prepare("UPDATE support_tasks SET status = 'Done', call_id = '', done_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE) WHERE id = ?")->execute([$ht]);
-    file_put_contents($pf, json_encode(['why' => 'test pause', 'allow' => []])); $S::tick($pdo);
-    $ok('(h) the pause holding its tasks holds the clock (a wait the system made)', $status($h1) === 'Verifying');
-    @unlink($pf); $S::tick($pdo);
+    $h2 = $mk('Paused, nothing held', null); $missed($h2); $pdo->exec("UPDATE support_tasks SET status = 'Done' WHERE ticket_id = $h2 AND status <> 'Done'"); $back($h2, 30);
+    file_put_contents($pf, json_encode(['why' => 'test pause', 'allow' => []]));
+    $ok('(h) the pause holds a ticket only while it holds one of its tasks (Release & QA 21271)', $S::working($pdo, $S::ticket($pdo, $h1)) === '');
+    $hq = $addTask($h1, 'Waits for the pause', 'task', 'Project Manager', 'Queued'); $back($h1, 30); $S::tick($pdo);
+    $ok('(h) the pause holding its task holds the clock (a wait the system made)', $status($h1) === 'Verifying');
+    $S::tick($pdo);
+    $ok('(h) a paused ticket with no task the pause holds is escalated as before', $status($h2) === 'Escalated', $status($h2));
+    @unlink($pf); $pdo->prepare("UPDATE support_tasks SET status = 'Done', done_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE) WHERE id = ?")->execute([$hq]); $S::tick($pdo);
     $ok('(h) once nothing works and nothing holds it, the time allowed passes as before', $status($h1) === 'Escalated', $status($h1));
 
     // ---- (i) the loop: the clock's own raises never shrink the window ------------------------------------------------------------------
@@ -207,6 +213,17 @@ try {
     $k1 = $mk('Twice', $DW); $missed($k1); $kv = $addTask($k1, 'Verify: each Done-when as a defined check', 'verify', 'Operations & Reconciliation Manager', 'No-go');
     $S::supersededVerifyTasks($pdo, $S::ticket($pdo, $k1)); $S::supersededVerifyTasks($pdo, $S::ticket($pdo, $k1));
     $ok('(k) withdrawn once, no "Refused" line', (string) $task($kv)['status'] === 'Withdrawn' && $lines($k1, 'Refused%') === 0 && $lines($k1, '%task_withdraw: task #' . $kv . ' %') === 1);
+
+    // ---- (l) a person's Undo of a code withdrawal stands (R23; Release & QA 21271) -------------------------------------------------------
+    $l = $mk('Undo stands', $DW); $missed($l); $lv = $addTask($l, 'Verify: each Done-when as a defined check', 'verify', 'Operations & Reconciliation Manager', 'No-go');
+    $S::derive($pdo, $l);
+    $ok('(l) set-up: withdrawn by code', (string) $task($lv)['status'] === 'Withdrawn');
+    $lid = (int) $pdo->query("SELECT id FROM support_thread WHERE ticket_id = $l AND undo_data LIKE '%task_withdraw%' ORDER BY id DESC LIMIT 1")->fetchColumn();
+    $ua = $R::applyActions($pdo, $l, [['type' => 'undo', 'line_id' => $lid, 'reason' => 'the session should read it']], 'Project Manager', 'page');
+    $ok('(l) the Undo applies', !empty($ua[0]['ok']), $ua);
+    $S::derive($pdo, $l); $S::deriveAll($pdo);
+    $ok('(l) and stands: the task is back to No-go after the derive the Undo runs and the clock\'s catch-up', (string) $task($lv)['status'] === 'No-go', $task($lv));
+    $ok('(l) one withdrawal line only', $lines($l, '%task_withdraw: task #' . $lv . ' %') === 1);
 } finally {
     if ($kept !== null) file_put_contents($pf, $kept); else @unlink($pf);
 }

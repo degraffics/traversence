@@ -44,9 +44,10 @@
   "tools/support-step5-tests/next_step.php",
   "tools/support-step5-tests/no_dead_ends.php",
   "tools/support-step5-tests/pause_allow.php",
-  "tools/support-step5-tests/lost_calls.php"
+  "tools/support-step5-tests/lost_calls.php",
+  "tools/support-step5-tests/r5.php"
  ],
  "map": "handoffs/2385-map.json",
- "evidence": "Live mirror e9109d1 (Sync 2026-12-24 18:34 UTC) with this release laid over it, MariaDB local, each on copies with and without the live pause file: live_rederive 45/0 (fails on the live code); r5t and task_states updated to the rule (pass on both); every other support test's lines identical before and after (handoffs/2385-plan.md, Rounds 2 and 3). Build reviews: Editor pass (21256, after 21254); CTO Changes (21255) fixed: the hold check moved after the last-activity and Critical-Escalated checks, comments cite the ruling 21247; live_rederive 46/0, r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0.",
+ "evidence": "Live mirror e9109d1 (Sync 2026-12-24 18:34 UTC) with this release laid over it, MariaDB local, each test before and after on copies with and without the live pause file: live_rederive 52/0 (fails on the live code); r5t, task_states and r5 fixtures updated to the 0184 §2 note (move 21247), each passing on both; every other support-step5 test, support-tests/test_support_pause and guard-tests/test_guard_sweep_r8 give identical lines before and after. Reviewed by reading, not by a test: LIVE_BUDGET (checked between tickets, so one ticket's work can run past it), verifyOnEntry's GET_LOCK, and support_tick's printed held line (tick's held array is tested). Reviews: ADR manager Go 21213/21246, CTO Go 21248/21258 (Tier IV ruling 21247), Editor pass 21256, Release & QA No-go 21271 fixed: the pause holds only a ticket with a task it holds; an Undo of a code withdrawal stands; a re-run checks its update's row count.",
  "live_note": "app/scripts/support_tick.php is in scope, so this release's Live event also runs Scheduler::sync (ReleaseWatch::touchesScheduler, #2263): expected and harmless, as no job, cron line or schedule changes (CTO move 21255)."
 }
