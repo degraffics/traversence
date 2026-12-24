@@ -1,0 +1,189 @@
+--- base3/app/lib/SupportRun.php	2026-12-24 22:32:11.637062970 +0000
++++ new3/app/lib/SupportRun.php	2026-12-24 22:32:11.794652595 +0000
+@@ -862,15 +862,77 @@
+     public const VERIFY_WAIT_MIN = 60;
+     public const VERIFY_VERDICTS = ['Go', 'No-go', 'Unread'];
+ 
+-    /** The Done-when's items, as B1's form keeps them: one a line (a leading "-", "*", "1." or "1)" is the list's, not the item's). At most 20. */
++    /** The Done-when's items, as B1's form keeps them: one a line (a leading "-", "*", "1." or "1)" is the list's, not the item's). At most
++     * VERIFY_ITEMS_MAX of at most VERIFY_ITEM_MAX characters: Verify's read size. A Done-when over it is refused at set_field and greys Verify
++     * (doneWhenProblem), so this cap never drops an item silently (#21221). */
+     public static function verifyItems(string $dw): array
+     {
++        return array_slice(array_map(fn ($l) => mb_substr($l, 0, self::VERIFY_ITEM_MAX), self::doneWhenLines($dw)), 0, self::VERIFY_ITEMS_MAX);
++    }
++
++    /** The Done-when's lines as items, whole and uncapped (verifyItems' list before its read size). */
++    public static function doneWhenLines(string $dw): array
++    {
+         $out = [];
+         foreach (preg_split('/\R/', $dw) ?: [] as $l) {
+             $l = trim((string) preg_replace('/^\s*(?:[-*•]|\d{1,2}[.)])\s+/u', '', (string) $l));
+-            if ($l !== '') $out[] = mb_substr($l, 0, 1000);
++            if ($l !== '') $out[] = $l;
+         }
+-        return array_slice($out, 0, 20);
++        return $out;
++    }
++
++    /** #21221: the Done-when's limit (characters): support_tickets.done_when and support_thread.undo_data are TEXT (65,535 bytes), so old and
++     * new together fit at 4 bytes a character. Verify reads up to VERIFY_ITEMS_MAX items of up to VERIFY_ITEM_MAX characters each. */
++    public const DONE_WHEN_MAX = 8000;
++    public const VERIFY_ITEMS_MAX = 20;
++    public const VERIFY_ITEM_MAX = 1000;
++
++    /** #21221: '' when Verify can read the Done-when whole; else what is over, with its limit (never cut: the caller refuses or greys). */
++    public static function doneWhenProblem(string $dw): string
++    {
++        $dw = trim($dw); $n = mb_strlen($dw);
++        if ($n > self::DONE_WHEN_MAX) return 'the Done-when is ' . number_format($n) . ' characters; the limit is ' . number_format(self::DONE_WHEN_MAX) . ': shorten it or split the ticket (nothing was cut)';
++        $items = self::doneWhenLines($dw); $c = count($items);
++        if ($c > self::VERIFY_ITEMS_MAX) return 'the Done-when has ' . $c . ' items; Verify reads up to ' . self::VERIFY_ITEMS_MAX . ': join some items or split the ticket (nothing was cut)';
++        foreach ($items as $i => $l) if (($m = mb_strlen($l)) > self::VERIFY_ITEM_MAX) return 'the Done-when\'s item ' . ($i + 1) . ' is ' . number_format($m) . ' characters; Verify reads up to ' . number_format(self::VERIFY_ITEM_MAX) . ' characters an item: split it (nothing was cut)';
++        return '';
++    }
++
++    /** #21221 (ADR manager, Planning): a Done-when over Verify's read that came from elsewhere (its Work ticket's, the request's words) holds
++     * Verify, so whichever path meets it (the page, the Verifying tick, a release's Live) says so: one thread line asking the Project Manager to
++     * shorten or split it (a cited set_field), and one alarm, once for each such Done-when (R26: never a silent wait). Never throws. */
++    private static function heldOver(PDO $pdo, array $t, string $dw, string $problem): void
++    {
++        try {
++            $id = (int) ($t['id'] ?? 0); if ($id <= 0) return;
++            if (!in_array((string) ($t['status'] ?? ''), ['Resolving', 'Verifying'], true)) return;   // CTO, Planning r2 (a): only where Verify is next, never from a page view of an early or Resolved ticket
++            $key = '{"done_when_held":"' . md5(trim($dw)) . '"}';
++            $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $q->execute([$id, $key]);
++            if ((int) $q->fetchColumn() > 0) return;
++            // CTO, Planning r2 (b): the system ticket first, then the keyed line, so a failed open is tried again at the next look (inside a caller's open transaction receive() cannot open its own: then only noGo's line is written, and the next look outside one opens it)
++            require_once __DIR__ . '/SupportIntake.php';
++            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-donewhen-held-' . $id . '-' . substr(md5(trim($dw)), 0, 8), 'A support ticket\'s Done-when is over what Verify reads', 'Support ticket ' . (string) ($t['ticket_no'] ?? ('#' . $id)) . ': ' . $problem . '. Next: the Project Manager shortens or splits it (Details, Done-when ✎, with its citation), now; Verify then reads it whole.'), $pdo);
++            SupportQueue::line($pdo, $id, 'action', 'the system', mb_substr('Question to the Project Manager: ' . self::doneWhenHeld($dw) . ' Will you shorten or split the Done-when (Details, Done-when ✎, with its citation) so Verify reads it whole?', 0, 1000), '', '', '', null, '', $key);
++        } catch (Throwable $x) { try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, 'A held Done-when could not be said on support ticket #' . (int) ($t['id'] ?? 0) . ': ' . mb_substr($x->getMessage(), 0, 200), 'shorten or split its Done-when with a cited set_field; the next look says it again'); } catch (Throwable $y) {} }
++    }
++
++    /** #21221 (design round 2, cognitive-load move 21276): the held note's own sentences for a Done-when over Verify's read: '' when none. */
++    public static function doneWhenHeld(string $dw): string
++    {
++        $dw = trim($dw); $n = mb_strlen($dw);
++        if ($n > self::DONE_WHEN_MAX) return 'Verify is held: this Done-when is ' . number_format($n) . ' characters; the limit is ' . number_format(self::DONE_WHEN_MAX) . '. Shorten it or split the ticket (nothing was cut).';
++        $items = self::doneWhenLines($dw); $c = count($items);
++        if ($c > self::VERIFY_ITEMS_MAX) return 'Verify is held: this Done-when has ' . $c . ' items and Verify reads up to ' . self::VERIFY_ITEMS_MAX . '. Join some items or split the ticket (nothing was cut).';
++        foreach ($items as $i => $l) if (($m = mb_strlen($l)) > self::VERIFY_ITEM_MAX) return 'Verify is held: item ' . ($i + 1) . ' is ' . number_format($m) . ' characters and Verify reads up to ' . number_format(self::VERIFY_ITEM_MAX) . '. Split it (nothing was cut).';
++        return '';
++    }
++
++    /** #21221: a thread line's preview of a Done-when: whole up to $max, else its start and what the whole holds (never a silent cut). */
++    public static function doneWhenPreview(string $dw, int $max = 600): string
++    {
++        $dw = trim($dw); $n = mb_strlen($dw); if ($n <= $max) return $dw;
++        $c = count(self::doneWhenLines($dw));
++        return mb_substr($dw, 0, $max) . '… (' . number_format($n) . ' characters, ' . $c . ' item' . ($c === 1 ? '' : 's') . ' in all: the whole Done-when is in Details, and this line\'s Undo keeps it)';
+     }
+ 
+     /** The pages an item means that only the site can name: each support ticket number it writes (TRV-YYYYMMDD-NNNNN) is that ticket's page. */
+@@ -903,6 +965,7 @@
+         if (!self::verifyItems($dw)) return 'It has no Done-when to verify: set it first (Details, Done-when ✎)';
+         $o = self::verifyOpen($pdo, (int) $t['id']);
+         if ($o !== null) return 'A verify is under way (call ' . $o['call'] . '): its Go or No-go per item comes to the thread';
++        if (($dp = self::doneWhenProblem($dw)) !== '') { self::heldOver($pdo, $t, $dw, $dp); return self::doneWhenHeld($dw) . ' Details, Done-when ✎ fixes it.'; }   // #21221: never a partial read, never a silent wait
+         return '';
+     }
+ 
+@@ -970,6 +1033,12 @@
+             if ($hand === '') throw new RuntimeException('no verify ' . $call . ' was sent for this ticket, and it is not a hand-run one (a support-live-read run of ' . self::VERIFY_REPO . ' naming its run and who dispatched it)');
+             SupportQueue::line($pdo, $id, 'action', $who, mb_substr('Verify sent by hand (call ' . $call . '): ' . $hand . '; read by code like Verify now (support-live-read), so its results are recorded below and the status follows.', 0, 1000), '', '', $tz);
+         }
++        // #21221 (CTO, Planning): every item sent is counted. A result with fewer items than its call sent (or, hand-run, than the ticket's
++        // Done-when holds) has the missing ones as Unread, so a part of the Done-when never resolves the ticket.
++        $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND body LIKE ? ORDER BY id DESC LIMIT 1"); $q->execute([$id, 'Verify sent by code (call ' . $call . '): %']);
++        [$dwNow] = self::doneWhenOf($pdo, (array) SupportQueue::ticket($pdo, $id)); $want = self::doneWhenLines((string) $dwNow);   // CTO Build: every line, not verifyItems' 20, so a hand-run result on a held Done-when never resolves on part
++        $sentN = preg_match('/^Verify sent by code \(call [\w-]+\): (\d+) Done-when item/', (string) $q->fetchColumn(), $sm) ? (int) $sm[1] : count($want);
++        for ($k = count($items); $k < $sentN; $k++) $items[] = ['verdict' => 'Unread', 'item' => 'item ' . ($k + 1) . ' (not in the result)', 'evidence' => 'not in this result: the read returned ' . count(array_filter((array) ($a['items'] ?? []), 'is_array')) . ' of the ' . $sentN . ' items it was sent (never resolved on part of the Done-when)'];
+         $run = mb_substr(self::one((string) ($a['run'] ?? '')), 0, 200); $N = count($items); $go = []; $nogo = []; $unread = [];
+         foreach ($items as $k => $i) {
+             $v = (string) $i['verdict']; $w = mb_substr(self::one((string) $i['item']), 0, 600); $ev = mb_substr(trim((string) $i['evidence']), 0, 1400);
+@@ -1633,10 +1702,13 @@
+                         // B1: a Done-when carries its cite (the ruling or approval it carries out); a person's tier change rests on its reason when it names no cite
+                         if ($cite === '' && !($f === 'tier' && $source === 'page' && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
+                         if ($f === 'done_when') {
+-                            $v = mb_substr(trim((string) $v), 0, 2000); if ($v === '') throw new RuntimeException('say the Done-when');
++                            $v = trim((string) $v); if ($v === '') throw new RuntimeException('say the Done-when');
++                            if (($dp = self::doneWhenProblem($v)) !== '') throw new RuntimeException($dp);   // #21221: refused with its limit, never cut
+                             $old = $tk['done_when'] ?? null; if ($old !== null && trim((string) $old) === $v) throw new RuntimeException('the Done-when is already that');
++                            $u = ['type' => 'set_field', 'field' => 'done_when', 'old' => $old, 'new' => $v];
++                            if (($uj = json_encode($u, JSON_UNESCAPED_UNICODE)) === false || strlen($uj) > 65535 - 512) throw new RuntimeException('the old and new Done-when together are over the 65,535 bytes its Undo keeps, or not valid text: shorten or retype it (nothing was cut)');
+                             $pdo->prepare('UPDATE support_tickets SET done_when = ? WHERE id = ?')->execute([$v, $ticketId]);
+-                            $w = 'set done_when: ' . mb_substr($v, 0, 600) . ' (was: ' . (trim((string) $old) !== '' ? mb_substr((string) $old, 0, 600) : 'none set on the ticket') . ')'; $u = ['type' => 'set_field', 'field' => 'done_when', 'old' => $old, 'new' => $v];
++                            $w = 'set done_when: ' . self::doneWhenPreview($v, 500) . ' (was: ' . (trim((string) $old) !== '' ? self::doneWhenPreview((string) $old, 500) : 'none set on the ticket') . ')';
+                         } else {
+                             $v = (int) $v; if (!isset(SupportQueue::TIERS[$v])) throw new RuntimeException('a tier is 1 to 5');
+                             $old = (int) $tk['tier']; if ($old === $v) throw new RuntimeException('the tier is already ' . SupportQueue::TIERS[$v]);
+@@ -1730,7 +1802,7 @@
+         if ($u['type'] === 'set_field' && ($u['field'] ?? '') === 'done_when') {
+             if (trim((string) ($tk['done_when'] ?? '')) !== trim((string) ($u['new'] ?? ''))) throw new RuntimeException('the Done-when has changed since: undo the later change first');
+             $pdo->prepare('UPDATE support_tickets SET done_when = ? WHERE id = ?')->execute([$u['old'], $ticketId]);
+-            $w = 'Done-when back to ' . (trim((string) $u['old']) !== '' ? mb_substr((string) $u['old'], 0, 600) : 'none set on the ticket');
++            $w = 'Done-when back to ' . (trim((string) $u['old']) !== '' ? self::doneWhenPreview((string) $u['old']) : 'none set on the ticket');   // #21221: a preview says it is one
+         } elseif ($u['type'] === 'set_field' && ($u['field'] ?? '') === 'tier') {
+             if ((int) $tk['tier'] !== (int) $u['new']) throw new RuntimeException('the tier has changed since: undo the later change first');
+             $pdo->prepare('UPDATE support_tickets SET tier = ? WHERE id = ?')->execute([(int) $u['old'], $ticketId]);
+--- base3/app/admin/support-ticket-console.php	2026-12-24 22:32:11.707273823 +0000
++++ new3/app/admin/support-ticket-console.php	2026-12-24 22:32:11.794947342 +0000
+@@ -84,7 +84,7 @@
+         . '.st table.sum td.dw,.st table.sum td.tr{display:flex;align-items:center;gap:.3rem;min-width:0}.st table.sum td.dw .dwl,.st table.sum td.tr .tv{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.st table.sum tr.dwf td{background:var(--st-sec);font-size:.86rem;overflow-wrap:anywhere}.st table.sum tr.dwf p{margin:.15rem 0}.st table.sum tr[hidden]{display:none}.st .st-ic[disabled]{opacity:.45;cursor:not-allowed}'
+         . '.st-rf textarea{width:100%;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.3rem .5rem;background:var(--st-card);color:var(--st-ink);box-sizing:border-box}.st-rl{margin:0 0 .7rem;border:1px solid var(--st-edge)}'
+         . '.st .st-b.sm{padding:.1rem .6rem;min-height:26px;font-size:.72rem;margin-left:.4rem}.st .tdet .row{display:flex;gap:.5rem;margin-top:.4rem}'
+-        . '.st-waitl{margin:0 0 .7rem;padding:.45rem .7rem;border:1px solid var(--st-edge);border-left:3px solid var(--st-copper);background:var(--st-card);font-size:.86rem;overflow-wrap:anywhere}.st-dwnow{margin:.5rem 0 0;padding:.5rem .6rem;background:var(--st-sec);font-size:.88rem}.st-dwnow ol{margin:.3rem 0 0;padding-left:1.3rem}.st-dwnow li{margin:.15rem 0;overflow-wrap:anywhere}.st-dwnow .ts{font-size:.78rem}'
++        . '.st-dwsz{margin:.25rem 0 0;font-size:.8rem;color:var(--st-meta);white-space:normal;overflow-wrap:anywhere}.st-dwsz.over,.st-dwov{color:#8f5600}.st-dwov b{font-weight:600}.st-dwov .st-ic{vertical-align:middle;margin-left:.25rem}.st-waitl{margin:0 0 .7rem;padding:.45rem .7rem;border:1px solid var(--st-edge);border-left:3px solid var(--st-copper);background:var(--st-card);font-size:.86rem;overflow-wrap:anywhere}.st-dwnow{margin:.5rem 0 0;padding:.5rem .6rem;background:var(--st-sec);font-size:.88rem}.st-dwnow ol{margin:.3rem 0 0;padding-left:1.3rem}.st-dwnow li{margin:.15rem 0;overflow-wrap:anywhere}.st-dwnow .ts{font-size:.78rem}'
+         . '.st-mh,.st-mtop,.st-sbar{display:none}'
+         . '@media (max-width:767px){.st-waitl{order:1;margin:0 3px}}'
+         . '@media (max-width:767px){.st-ttl{display:none}.st-t{display:flex;flex-direction:column;gap:3px;clear:both;width:100%}.st-t>.r{display:contents}.st-t>.l{order:6;width:100%}'
+@@ -140,7 +140,8 @@
+         . ($dw !== '' ? '<tr class="dwf" id="st-dwf" hidden><td colspan="2"><p>' . nl2br($e($dw)) . '</p><p class="ts">From ' . $e($dwFrom) . '</p></td></tr>' : '')
+         . '</tbody></table>'
+         // B1: the two Details forms, in place under the table: each says why, and the Done-when names what it carries out
+-        . '<div class="st-rf" id="st-dwform" hidden><label for="dw-text">Done-when (one item a line)</label><textarea id="dw-text" rows="5" maxlength="2000" data-spell>' . $e($dw) . '</textarea>'
++        . '<div class="st-rf" id="st-dwform" hidden><label for="dw-text">Done-when (one item a line)</label><textarea id="dw-text" rows="5" data-spell aria-describedby="dw-size">' . $e($dw) . '</textarea>'
++            . '<p class="st-dwsz" id="dw-size" aria-live="polite" data-st-dwsize data-max="' . SupportRun::DONE_WHEN_MAX . '" data-items="' . SupportRun::VERIFY_ITEMS_MAX . '" data-item="' . SupportRun::VERIFY_ITEM_MAX . '">Up to ' . number_format(SupportRun::DONE_WHEN_MAX) . ' characters; Verify reads up to ' . SupportRun::VERIFY_ITEMS_MAX . ' items of up to ' . number_format(SupportRun::VERIFY_ITEM_MAX) . ' characters each.</p>'
+         . '<label for="dw-cite">Citation: the ruling or approval it carries out (a move, a decision, a message)</label><input id="dw-cite" autocomplete="off" placeholder="#2263 move 20636">'
+         . '<label for="dw-why">Why (kept on the thread)</label><input id="dw-why" autocomplete="off" data-spell><p class="ak-note" data-st-dw hidden></p><div class="row"><button class="st-b fill" type="button" data-st="dwapply">Save Done-when</button><button class="st-b" type="button" data-st="dwcancel">Cancel</button></div></div>'
+         . ($tierWhy === '' ? '<div class="st-rf" id="st-tierform" hidden><label for="tier-v">Tier</label><select id="tier-v">' . implode('', array_map(fn ($k, $v) => '<option value="' . $k . '"' . ((int) $k === (int) $t['tier'] ? ' selected' : '') . '>Tier ' . $v . '</option>', array_keys(SupportQueue::TIERS), SupportQueue::TIERS)) . '</select>'
+@@ -167,9 +168,10 @@
+ 
+     // Jason, 2026-12-24 (#2263 move 20666): the ticket shows its current Done-when, not the words it came in with; the request's own "Done when:" words
+     // are shown only while nothing has replaced them (the ticket's cited set_field or its Work ticket's own), and the current items are listed under it
+-    $reqText = (string) $t['request']; $dwItems = SupportRun::verifyItems($dw);
++    $reqText = (string) $t['request']; $dwItems = SupportRun::doneWhenLines($dw);   // #21221: every line, never Verify's 20-item cap (a held one says so below)
+     if ($dw !== '' && $dwFrom !== 'the request') $reqText = rtrim((string) preg_replace('/\s*Done when:\s*.+$/si', '', $reqText));
+-    $dwNow = $dwItems ? '<div class="st-dwnow" id="st-dwnow"><b>Done-when now</b> <span class="ts">(' . count($dwItems) . ' item' . (count($dwItems) === 1 ? '' : 's') . ', from ' . $e($dwFrom) . ')</span><ol>' . implode('', array_map(fn ($x) => '<li>' . $e($x) . '</li>', $dwItems)) . '</ol></div>' : '';
++    $dwNow = $dwItems ? '<div class="st-dwnow" id="st-dwnow"><b>Done-when now</b> <span class="ts">(' . count($dwItems) . ' item' . (count($dwItems) === 1 ? '' : 's') . ', from ' . $e($dwFrom) . ')</span><ol>' . implode('', array_map(fn ($x, $k) => $k >= SupportRun::VERIFY_ITEMS_MAX ? '<li class="st-dwov">' . $e($x) . ' <b>· not read by Verify</b></li>' : '<li>' . $e($x) . '</li>', $dwItems, array_keys($dwItems))) . '</ol>'
++        . (($dwP = SupportRun::doneWhenHeld($dw)) !== '' ? '<p class="st-dwov" data-st-dwover>' . $e($dwP) . ' <button class="st-ic" type="button" data-st="dwfix" title="Edit the Done-when" aria-label="Edit the Done-when">' . $pen . '</button></p>' : '') . '</div>' : '';   // #21221: never a silent cap
+     $h .= '<details class="blk rq-b" id="st-req" open><summary><span class="st-sj"><span class="t" id="st-sjt">Subject: ' . $e((string) $t['subject']) . '</span><input id="st-subj" data-f="subject" value="' . $e((string) $t['subject']) . '" aria-label="Subject" data-spell hidden></span>'
+         . '<button class="st-ic" type="button" data-st="sjedit" title="Edit the subject" aria-label="Edit the subject"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>' . $chev . '</summary><div class="st-req"><p>' . $e((string) $t['sent_by'] !== '' ? (string) $t['sent_by'] : 'Unknown') . ' · ' . $e((string) $t['channel']) . ' · ' . $time((string) $t['at'], 'n/j/y', (string) ($t['tz'] ?? '')) . '</p>'
+         . '<p>' . nl2br($e($reqText)) . '</p>' . $dwNow . '</div></details>';
+@@ -295,11 +297,11 @@
+         . '$("[data-st=rpsend]").addEventListener("click",function(){var b=$("[data-st=rpsend]"),v=$("#rp-body").value.trim(),n=$("[data-st-rp]");if(!v){n.textContent=rpm==="reply"?"Write the reply first.":"Write what they said first.";n.hidden=false;return;}n.hidden=true;if(window.TvAsk)TvAsk.busy(b,true);'
+         . 'post(rpm==="reply"?{act:"reply",body:v}:{act:"inbound",body:v}).then(function(j){if(window.TvAsk)TvAsk.busy(b,false);var d=(j&&j.ok&&j.data)||{},m=(d.message)||(j&&j.error&&j.error.message)||"It could not be sent. Try again.";var bad=!(j&&j.ok)||(rpm==="reply"&&!d.delivered);say(m,b,bad);if(j&&j.ok){setTimeout(function(){location.reload()},bad?2500:1000);}}).catch(function(){if(window.TvAsk)TvAsk.busy(b,false);say("The connection dropped. Try again.",b,true);});});}'
+         // #2263 B1: the page's own actions, each one typed action through the one applier ({act: actions, one: 1}); each asks its reason, and its thread line offers Undo
+-        . 'function one(b,a,def,note){var n=note?$(note):null;if(n)n.hidden=true;if(window.TvAsk)TvAsk.busy(b,true);return post({act:"actions",one:1,actions:[a]}).then(function(j){if(window.TvAsk)TvAsk.busy(b,false);if(j&&j.ok){say((j.data&&j.data.message)||def,b);setTimeout(function(){location.reload()},900);}else{var m=(j&&j.error&&j.error.message)||"It couldn\'t be done. Try again.";if(n){n.textContent=m;n.hidden=false;}say(m,b,true);}}).catch(function(){if(window.TvAsk)TvAsk.busy(b,false);say("The connection dropped. Try again.",b,true);});}'
++        . 'function one(b,a,def,note){var n=note?$(note):null;if(n)n.hidden=true;if(window.TvAsk)TvAsk.busy(b,true);return post({act:"actions",one:1,actions:[a]}).then(function(j){if(window.TvAsk)TvAsk.busy(b,false);if(j&&j.ok){say((j.data&&j.data.message)||def,b);setTimeout(function(){location.reload()},900);}else{var m=(j&&j.error&&j.error.message)||"It couldn\'t be done. Try again.";if(n){m=m.charAt(0).toUpperCase()+m.slice(1);if(!/[.?!]$/.test(m))m+=".";n.textContent=m;n.hidden=false;}else say(m,b,true);}}).catch(function(){if(window.TvAsk)TvAsk.busy(b,false);say("The connection dropped. Try again.",b,true);});}'
+         . 'function need(sel,msg,note){var f=$(sel);if(f&&f.value.trim())return f.value.trim();var n=$(note);if(n){n.textContent=msg;n.hidden=false;}if(f)f.focus();return null;}'
+         . 'function pane(id,o){var p=$(id);if(!p)return;p.hidden=!o;if(o){var d=p.closest("details");if(d)d.open=true;var f=p.querySelector("textarea,select,input");if(f)f.focus();if(p.scrollIntoView)p.scrollIntoView({block:"nearest"});}}'
+         . 'var dwt=$("[data-st=dwtg]");if(dwt)dwt.addEventListener("click",function(){var o=dwt.getAttribute("aria-expanded")!=="true";dwt.setAttribute("aria-expanded",o);$("#st-dwf").hidden=!o;});'
+-        . '$("[data-st=dwedit]").addEventListener("click",function(){pane("#st-dwform",true);});$("[data-st=dwcancel]").addEventListener("click",function(){pane("#st-dwform",false);});'
++        . '$("[data-st=dwedit]").addEventListener("click",function(){pane("#st-dwform",true);});var dz=$("[data-st-dwsize]"),dx=$("#dw-text");if(dz&&dx){var dz0=dz.textContent,nf=function(x){return x.toLocaleString("en-US");},dzf=function(){var cp=function(x){return Array.from(x).length;},v=dx.value.trim(),n=cp(v),it=v===""?[]:v.split(/\\r\\n|\\r|\\n|\\u2028|\\u2029|\\u0085|\\u000b|\\f/).map(function(l){return l.replace(/^\\s*(?:[-*\\u2022]|\\d{1,2}[.)])\\s+/,"").trim();}).filter(function(l){return l!=="";}),mx=+dz.dataset.max,mi=+dz.dataset.items,ml=+dz.dataset.item,lg=it.findIndex(function(l){return cp(l)>ml;}),t,o=true;if(!n){t=dz0;o=false;}else if(n>mx)t=nf(n)+" of "+nf(mx)+" characters: "+nf(n-mx)+" over; shorten it or split the ticket before Save.";else{t=nf(n)+" of "+nf(mx)+" characters, "+it.length+" item"+(it.length===1?"":"s");if(it.length>mi)t+=": Verify reads up to "+mi+"; join some items or split the ticket before Save.";else if(lg>=0)t+=": item "+(lg+1)+" is "+nf(cp(it[lg]))+" characters, over the "+nf(ml)+" Verify reads; split it before Save.";else{t+=".";o=false;}}dz.textContent=t;dz.classList.toggle("over",o);};dx.addEventListener("input",function(){var dn=$("[data-st-dw]");if(dn)dn.hidden=true;dzf();});dzf();}var dfx=$("[data-st=dwfix]");if(dfx)dfx.addEventListener("click",function(){var d=$("#st-dwform");if(d){var x=d.closest("details");if(x)x.open=true;}pane("#st-dwform",true);});$("[data-st=dwcancel]").addEventListener("click",function(){pane("#st-dwform",false);});'
+         . '$("[data-st=dwapply]").addEventListener("click",function(){var b=this,v=need("#dw-text","Write the Done-when first.","[data-st-dw]");if(v===null)return;var c=need("#dw-cite","Name the ruling or approval it carries out.","[data-st-dw]");if(c===null)return;var w=need("#dw-why","Say why: it is kept on the thread.","[data-st-dw]");if(w===null)return;one(b,{type:"set_field",field:"done_when",value:v,cite:c,reason:w},"Done-when saved.","[data-st-dw]");});'
+         . 'var te=$("[data-st=tieredit]");if(te&&!te.disabled&&$("#st-tierform")){te.addEventListener("click",function(){pane("#st-tierform",true);});$("[data-st=tiercancel]").addEventListener("click",function(){pane("#st-tierform",false);});'
+         . '$("[data-st=tierapply]").addEventListener("click",function(){var b=this,w=need("#tier-why","Say why: it is kept on the thread.","[data-st-tier]");if(w===null)return;one(b,{type:"set_field",field:"tier",value:parseInt($("#tier-v").value,10),cite:$("#tier-cite").value.trim(),reason:w},"Tier set.","[data-st-tier]");});}'
+--- base3/app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md	2026-12-24 22:32:11.698970185 +0000
++++ new3/app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md	2026-12-24 22:32:11.795086465 +0000
+@@ -1,2 +1,2 @@
+ ### How do I change a support ticket's Done-when or tier, withdraw a task or record a ruling?
+-If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. In Details, the Done-when is one line (how many items, and where it comes from): ▾ shows the whole text, and ✎ changes it; you name the ruling or approval it carries out and say why. The tier has its own ✎, which only the Project Manager and the Founder can use; for anyone else it is greyed with that reason. To withdraw a task that is no longer needed, open the task's ▾ and choose Withdraw task; it asks why. Record ruling (with the buttons under the tasks, or ⋯ on the phone) keeps someone's decision on the ticket in their exact words, with who said it and when. Each change writes a line on the ticket's thread that holds what it was before, and that line has an Undo button: Undo asks why, puts the old value back and writes its own line. A change that something later changed again is undone from the newest first. Staff only: this is the team's page.
++If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. In Details, the Done-when is one line (how many items, and where it comes from): ▾ shows the whole text, and ✎ changes it; you name the ruling or approval it carries out and say why. A Done-when holds up to 8,000 characters, and Verify reads up to 20 items of up to 1,000 characters each: the line under the box counts as you type, and Save refuses one over any of these, naming the limit; nothing is cut. The tier has its own ✎, which only the Project Manager and the Founder can use; for anyone else it is greyed with that reason. To withdraw a task that is no longer needed, open the task's ▾ and choose Withdraw task; it asks why. Record ruling (with the buttons under the tasks, or ⋯ on the phone) keeps someone's decision on the ticket in their exact words, with who said it and when. Each change writes a line on the ticket's thread that holds what it was before, and that line has an Undo button: Undo asks why, puts the old value back and writes its own line. A change that something later changed again is undone from the newest first. Staff only: this is the team's page.
+--- base3/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-24 22:32:11.699089019 +0000
++++ new3/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-24 22:32:11.795210412 +0000
+@@ -1,2 +1,2 @@
+ ### On a support ticket, who is it waiting on, and where is its Done-when?
+-If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so with the reason, and names the tickets still allowed to run. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.
++If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so with the reason, and names the tickets still allowed to run. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.

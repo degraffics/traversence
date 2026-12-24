@@ -1,0 +1,63 @@
+{
+ "ticket": 2387,
+ "title": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+ "why": "Queue move 21221 (machinery, Jason's rule move 20950): SupportRun::applyActions set_field done_when kept mb_substr(..., 0, 2000) and said nothing; TRV-20261218-00002's 9-item Done-when (support move 243) was stored as its first 5 items and its Verify (move 283) read 5. Words kept true (R8), no dead ends (R26).",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/admin/support-ticket-console.php",
+  "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md",
+  "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md"
+ ],
+ "changes": [
+  {
+   "what": "set_field done_when keeps the Done-when whole up to 8,000 characters (DONE_WHEN_MAX) and refuses past it, or past what Verify reads (20 items of up to 1,000 characters), naming the limit, nothing cut; the Undo pair is checked against TEXT's 65,535 bytes",
+   "where": "SupportRun::applyActions, doneWhenProblem, DONE_WHEN_MAX, VERIFY_ITEMS_MAX, VERIFY_ITEM_MAX"
+  },
+  {
+   "what": "The set and Undo thread lines say when they show a preview (\"N characters, M items in all\")",
+   "where": "SupportRun::doneWhenPreview, applyActions, undo"
+  },
+  {
+   "what": "Verify counts every item it sent: a result with fewer items has the missing ones Unread, never resolved on part",
+   "where": "SupportRun::applyVerify"
+  },
+  {
+   "what": "A Done-when over Verify's read from elsewhere holds Verify (greyed with its reason) and, on a Resolving or Verifying ticket, asks the Project Manager once and opens one system ticket (never a silent wait)",
+   "where": "SupportRun::verifyWhy, doneWhenHeld, heldOver"
+  },
+  {
+   "what": "The ticket page: no browser cut (no maxlength); a live size line under the box that wraps and says the fix; Done-when now lists every line, items past 20 marked 'not read by Verify' in amber; the held note with its ✎; a refusal shown once, cleared on typing",
+   "where": "app/admin/support-ticket-console.php tv_support_ticket_page"
+  },
+  {
+   "what": "FAQ: the limits and the held state (R16)",
+   "where": "app/ui/faq/180-work-queue/0050, 0080"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/done_when_whole.php",
+  "tools/support-step5-tests/b1_actions.php",
+  "tools/support-step5-tests/b2_verify.php",
+  "tools/support-step5-tests/verify_by_code_paths.php",
+  "tools/support-step5-tests/no_dead_ends.php",
+  "tools/support-step5-tests/live_rederive.php",
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/reply_step.php"
+ ],
+ "map": "handoffs/2387-map.json",
+ "evidence": "Live mirror a90cecf (Sync 2026-12-24 22:30 UTC: #2380, #2385 and #2393 live) with this release laid over it, MariaDB local, each test before and after: done_when_whole.php 35/0 (fails on the live code: 2,000 characters and 5 items stored, then a fatal on the missing doneWhenProblem); done_when_whole.mjs (browser, 1280 and 390) 38/0; b1_actions 35/0, b2_verify 29/2, verify_by_code_paths 17/0, no_dead_ends 39/0, next_step 26/0, session_door 114/1, ticket 26/1, page 36/0, r5t 6/2, lost_calls 1/3, live_rederive 55/0, no_session_verify 30/0, pause_allow 13/0, ticket_true 15/0, route 7/1, r5i 10/6, reply_step 57/0: identical lines before and after; b1_actions.mjs 70/0 both. Reviews: ADR manager Go 21240, CTO Go 21242 (Tier IV ruling on 0184 §3's note), PM Planning Go 21253; design: six roles pass (21274-21292), PM approve 21296. Build r2: CTO No-go 21398 fixed (a hand-run result counts every Done-when line; the Undo check refuses json_encode false; the page counts code points and \\R lines): done_when_whole.php 35/0.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/done_when_whole.php",
+   "what": "1. set_field done_when over the limit is refused with the limit named, never cut; the limit is raised to 8,000 (TEXT) (checks: 8,005 / 21 items / a 1,001-character item refused; 9 items ~3,500 characters stored byte-equal)"
+  },
+  {
+   "test": "tools/support-step5-tests/done_when_whole.php",
+   "what": "2. Every place that cut a Done-when says so instead: the thread lines' previews, Verify's 20-item read (held with one PM question), the page's list and box, a short result (Unread)"
+  },
+  {
+   "test": "tools/support-step5-tests/done_when_whole.php",
+   "what": "3. Tests; ticket 2's full 9-item Done-when is set and read whole by Verify (scenario: 9 items, 3,000-4,000 characters, verifyNow sends 9); the PM's reset on live after this release"
+  }
+ ]
+}
