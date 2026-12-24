@@ -2,7 +2,7 @@
 <title>Mockup: the cart (#2372)</title>
 <!-- Mockup for Work-queue #2372 (Jason, 2026-12-24). Not site code. Tokens: brand.md §4 / design/css-theme-brand.md (page #E4DCC5,
      section #EDE6D5, card #F6F1E4, ink #2A1D14, --tv-btn #92400E for buttons (copper #C85A17 for accents and the focus ring), sage #92BEA5, umber bar #3E2B1F).
-     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart (default), #checkout (a member, address in, tax calculated, card fields open) and #guest (a guest, nothing entered yet). Review: a prep reviewer's rounds 1-3 applied; the standing Design reviewer's round 1 (move 20683, changes) applied in round 4. Round 5: Jason's mobile notes (tighter layout, total inside the button) applied. Not yet approved. -->
+     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart (default), #checkout (a member, address in, tax calculated, card fields open) and #guest (a guest, nothing entered yet). Review: a prep reviewer's rounds 1-3 applied; the standing Design reviewer's round 1 (move 20683, changes) applied in round 4. Round 6: the Design reviewer's move 20689 applied. Round 5: Jason's mobile notes (tighter layout, total inside the button) applied. Not yet approved. -->
 <style>
 :root{--page:#E4DCC5;--sec:#EDE6D5;--secedge:#DBD2BA;--card:#F6F1E4;--edge:#E3DBC6;--fedge:#8D7E68;--line:color-mix(in srgb,#3E2B1F 20%,#E4DCC5);--ink:#2A1D14;--mut:color-mix(in srgb,#2A1D14 35%,#7A6A52);--copper:#C85A17;--btn:#92400E;--btnhover:#78350F;--btntext:#E4DCC5;--sage:#92BEA5;--sagedk:#2F6B4A;--bar:#3E2B1F;--link:#92400E}
 *{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
@@ -120,18 +120,20 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   main .grid[data-state] .card+.card{margin-top:.45rem}
   .it{padding:.7rem 0;gap:.65rem;grid-template-columns:64px minmax(0,1fr)}.pic{width:64px;height:64px}.pic.ic svg.i{width:28px;height:28px}
   .pic svg[width="84"]{width:62px;height:62px}
-  .nm{font-size:.95rem;min-height:0}.kind{margin:0;font-size:.8rem}.ok,.when{font-size:.8rem}.it .pm{margin:.05rem 0}
+  .nm{font-size:.95rem;min-height:30px}.kind{margin:0;font-size:.8rem}.ok,.when{font-size:.8rem}.it .pm{margin:.05rem 0}
   .it>div:nth-child(2){display:contents}
   .it .nm,.it .kind,.it .pm,.it .ok,.it .when{grid-column:2}
   .it .acts{grid-column:1/-1;margin-top:.4rem;flex-wrap:nowrap;gap:.45rem;align-items:center}
   .acts a{min-height:40px;padding:0 .7rem;border:1px solid var(--fedge);border-radius:999px;font-size:.82rem;white-space:nowrap;color:var(--ink);font-weight:600}
-  .acts .qty{height:40px;margin:0}.qty button{width:40px;height:38px}.acts .brk{display:none!important}
+  .acts .qty{height:40px;margin:0}.qty button{width:40px;height:38px}.it .acts{flex-wrap:wrap}.it .acts .brk{display:block!important;flex-basis:100%;height:0}
   .it{row-gap:0;align-items:start}.it .pic{grid-row:1/span 5}.it .acts{margin-top:.5rem}
   .gone{margin:.3rem 0;padding:.2rem .7rem;font-size:.84rem}.gone a{min-height:40px}
   h1{font-size:1.25rem}.sub{margin-bottom:.45rem;font-size:.84rem}
   .x{width:44px;height:44px}
   .sum{padding:.6rem .7rem}.sum .tot{font-size:1rem}
   .phsum summary{min-height:44px}
+  .promo input{height:48px;font-size:16px}.promo button{min-height:48px}.promod summary{min-height:44px}
+  body.typing .bar{display:none}
   .card .hd{flex-direction:row;align-items:center;justify-content:space-between;border-bottom:0;padding:.3rem 0 0}.card .hd span{font-size:.82rem}.card .hd .lockline{color:var(--mut)}
   .acts .brk{display:block;flex-basis:100%;height:0}.card[aria-label='Your cart'] .hd{display:none}.acts{gap:.1rem .8rem;font-size:.84rem}
   body.s-checkout .phsum,body.s-guest .phsum{display:block!important;margin:0 3px .5rem;background:var(--card);border:1px solid var(--edge);border-radius:.5rem;padding:.6rem .7rem}
@@ -142,6 +144,8 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   .bar{flex-direction:column;align-items:stretch;gap:.3rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom))}.bar .terms{font-size:.75rem;color:var(--mut);text-align:center}.bar .terms:empty{display:none}.bar .go{flex:none;height:50px;font-size:1.02rem}
 }
 .pm{display:none}
+.promod{margin-top:.6rem}.promod summary{cursor:pointer;color:var(--link);font-weight:600;font-size:.88rem;min-height:30px;display:inline-flex;align-items:center;list-style:none;text-decoration:underline}.promod summary::-webkit-details-marker{display:none}
+.apt{display:inline-flex;align-items:center;min-height:30px;font-size:.84rem;color:var(--link);font-weight:600;margin-top:.15rem}
 .grid[data-state] .card+.card{margin-top:.7rem}
 .hint{font-size:.8rem;color:var(--mut);margin:.3rem 0 .7rem}.hint[data-state]{display:none}body.s-checkout .hint[data-state~=checkout],body.s-guest .hint[data-state~=guest]{display:block}
 .err{font-size:.82rem;color:#a62b2b;margin:.25rem 0 0;font-weight:600}input[aria-invalid=true]{border-color:#a62b2b!important}
@@ -237,7 +241,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
               <a class="nm" href="#">Personal Plus</a>
               <div class="kind">Plan · billed monthly</div>
               <div class="pm">$4.95/month</div>
-              <div class="when">Renews Jan 24 · Cancel anytime · <a class="tl" href="#">Yearly: 2 months free</a></div>
+              <div class="when">Renews Jan 24. Cancel anytime. <a class="tl" href="#">Yearly: 2 months free</a></div>
               <div class="acts">
                 <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a>
               </div>
@@ -282,7 +286,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
           </div>
           <a class="go" href="#checkout">Proceed to checkout</a>
           <p class="small">Personal Plus renews at $4.95/month and the domain at $15.99/year until you cancel.</p>
-          <div class="promo"><input placeholder="Promo code" aria-label="Promo code" spellcheck="false" autocapitalize="characters" autocomplete="off"><button type="button">Apply</button></div>
+          <details class="promod"><summary>Have a promo code?</summary><div class="promo"><input placeholder="Promo code" aria-label="Promo code" spellcheck="false" autocapitalize="characters" autocomplete="off"><button type="button">Apply</button></div></details>
           <div class="lock"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>Secure checkout. Card details go straight to Intuit; we never see your card number.</span></div>
         </div>
         <a class="cont tl" href="#">Continue shopping</a>
@@ -313,7 +317,8 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
           <div class="hd"><h2>Billing address</h2><span class="hidep">For sales tax</span></div>
           <div class="f">
             <label for="f-name">Full name</label><input id="f-name" autocomplete="name" data-fill="Jason Example">
-            <label for="f-street">Street address</label><input id="f-street" autocomplete="street-address" data-fill="120 W Deuce of Clubs">
+            <label for="f-street">Street address</label><input id="f-street" autocomplete="address-line1" data-fill="120 W Deuce of Clubs">
+            <a class="apt" href="#" data-apt>+ Add apartment, suite, etc.</a>
             <div class="addr"><div class="city"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" data-fill="Show Low"></div><div><label for="f-state">State</label><select id="f-state" autocomplete="address-level1"><option value="">State</option><option data-sel>AZ</option></select></div><div><label for="f-zip">ZIP code</label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" data-fill="85901"></div></div>
           </div>
         </section>
@@ -321,7 +326,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
           <div class="hd"><h2>Payment</h2><span class="lockline"><svg class="i" style="width:14px;height:14px"><use href="#lock"/></svg>Secure</span></div>
           <div class="f">
             <label for="c-num">Card number</label><input id="c-num" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234">
-            <div class="two"><div><label for="c-exp">Expiration</label><input id="c-exp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY"></div><div><label for="c-cvc">Security code</label><input id="c-cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="3 digits"></div></div>
+            <div class="two"><div><label for="c-exp">Expiration</label><input id="c-exp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY"></div><div><label for="c-cvc">Security code</label><input id="c-cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="3 or 4 digits"></div></div>
             <p class="hint">Goes straight to Intuit (QuickBooks Payments); we never see your card number. Kept in your wallet for the plan's and domain's renewals.</p>
           </div>
         </section>
@@ -365,6 +370,10 @@ document.addEventListener('click',function(e){var o=e.target.closest('[data-chec
  document.querySelectorAll('.err').forEach(function(x){x.remove();});
  var f=[].find.call(document.querySelectorAll('.f input,.f select'),function(i){return i.offsetParent&&!i.value;});
  if(f){var m=document.createElement('p');m.className='err';m.textContent='Enter your '+(document.querySelector('label[for='+f.id+']').textContent.toLowerCase())+'.';f.setAttribute('aria-invalid','true');f.insertAdjacentElement('afterend',m);f.scrollIntoView({block:'center'});f.focus();}});
+// the keyboard is open: the sticky bar steps aside so it never covers the field being typed in
+document.addEventListener('focusin',function(e){if(e.target.matches('input,select'))document.body.classList.add('typing');});
+document.addEventListener('focusout',function(){document.body.classList.remove('typing');});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-apt]');if(!a)return;e.preventDefault();var l=document.createElement('label');l.htmlFor='f-apt';l.textContent='Apartment, suite, etc. (optional)';var i=document.createElement('input');i.id='f-apt';i.autocomplete='address-line2';a.replaceWith(l,i);i.focus();});
 addEventListener('hashchange',st);addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.className!=='s-cart')location.hash='cart';});st();
 </script>
 </body></html>
