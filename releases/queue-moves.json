@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hwyVQYtNrfYa6msKA)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "r1 sent: releases/inbox/support-step5-r1.zip (PR #2687); 59 checks on MariaDB pass; handoffs/support-step5-r1.md",
-    "role": "Builder"
-   },
-   "n": 20414,
-   "at": "2026-12-18T16:14:48Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hoZDbebhsoUoTdbkK)",
    "id": 2261,
    "release": "direct-upload-fallback-2261-r2.zip",
@@ -4603,7 +4592,23 @@
    "note": "PM (session manager), Jason 2026-12-24 ('Yes we must follow our process always'): back to Planning. #2372 entered Design with no Planning ADR check recorded; the mockups invented a two-wallet split checkout (move 20810). The ADR manager's check is recorded before the next design round: Jason's ruling 20811 (one account per checkout), the open question whose cart it is when acting as a business (01",
    "n": 20813,
    "at": "2026-12-24T14:59:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Design gate: no mockup before Planning's ADR check is recorded; a behaviour a mockup adds that no decision sets is a Suggest a change for its tier",
+    "why": "Jason, 2026-12-24: 'Yes we must follow our process always'. #2372 reached Design with no Planning ADR check; its mockups invented a two-wallet checkout (move 20810) and nine specialists plus the CFO passed it, each reviewing only its lens.",
+    "source": "app/lib/DesignGate.php; decisions/0184 \u00a73 (Planning, Design rows); CLAUDE.md R3, R3a; #2372 moves 20678, 20810",
+    "goal": "Design before build, signed off by the specialists (DesignGate)",
+    "goal_words": "Design before build, signed off by the specialists (DesignGate)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "1. DesignGate::missing() names 'the ADR manager's check (Planning)' until an adr record exists on the ticket; a mockup record before it is refused with that reason.\n2. The design gate's review asks one role (the ADR manager) whether each behaviour the mockup shows is set by a decision; one that isn't makes the review 'changes' with 'Suggest a change to <decision>'.\n3. Tests for both; #2372's history shows the gate holding it until its ADR check."
+   },
+   "n": 20814,
+   "at": "2026-12-24T14:59:58Z"
   }
  ],
- "last_n": 20813
+ "last_n": 20814
 }
