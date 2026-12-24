@@ -2,22 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone",
-    "why": "Jason, 2026-12-24 ('yes do both, follow the process'): ticket TRV-20261218-00002 sat Escalated with 'Answer the escalation \u2014 CEO \u2014 Queued' (added 13:15 UTC) and 'Scope, Done-when, integration map \u2014 Project Manager \u2014 Queued' (12/23) that no runner picks up; the CEO task's question (task #165 stopped) was already answered by task #181 (support move 247). The page showed 1:15 PM for 13:15 UTC, so tim",
-    "source": "Jason's screenshot 2026-12-24; support moves 233-249; app/lib/SupportRun.php (runner routing, onCannot, stop rule); CLAUDE.md R0, R27, R38",
-    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "level": "routine",
-    "asked_by": "Jason",
-    "done_when": "1. A task whose role has no runner is routed at once to that role's session (TaskCall) or raised as 'no runner for <role>' on the ticket with its owner; none stays Queued with no runner past its first dispatch.\n2. A task whose open question is already answered on the thread closes itself as Done, citing the answer.\n3. The support ticket page shows every time in the viewer's own zone, labelled (R27, data-tv-time), checked at 1280 and 390.\n4. Tests for each; ticket 2 shows no stale Queued task."
-   },
-   "n": 20905,
-   "at": "2026-12-24T15:36:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2263,
    "record": {
     "kind": "incident",
@@ -5068,7 +5052,20 @@
    },
    "n": 21344,
    "at": "2026-12-24T21:36:40Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: No-go. ADR manager review, Planning, round 4: Changes. Kept: 21341 words done (no 'Closed: no reply' left in SupportRun.php, 2393-plan.md, FAQ 0060); REPLY_NEXT's route is reachable (live TRANSITIONS: Verifying verify_fail->Resolving, pend requester->Pending, closed_no_reply at CLOSE_AFTER). Email-only reply (SupportQueue::replyEmail) fits Tier IV 21337 ('a requester with an account or an address is always sent the reply'): with no account there is no inbox, so the site's own email (R19, R36) is the only channel. Changes: 1) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 say the 7-day close 'notes the reply could not be delivered': untrue, tick's closed_no_reply reason is fixed 'No reply from the requester in 7 days' (SupportQueue.php:960; live :892). Make the close name an undelivered reply, or reword; test (j) only checks the constant. 2) remind (SupportQueue.php:1041-1054) at 2 days emails the address that bounced (sendReal), against FAQ 0060 'that address is never sent to again' and CTO 21343 item 1: skip its email when the ticket's last reply is undelivered. 3) replyWhy (:815) still says 'no account to write to: add a task to reach the person, or escalate it' for an address-only ticket: name the email reply. 4) Stale plan :85-86 'a Founder ticket with an address ... stops with its one question: Notify writes to accounts only': superseded by round 3. 5) 0184 \u00a75 names both channels and 21337's note is not yet in decisions/0184: Suggest a change to that note: 'with no account, the site's email alone is its delivery (marked email_only)'; the support-queue-actions.md Suggest to match.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "nogo"
+   },
+   "n": 21345,
+   "at": "2026-12-24T21:38:10Z"
   }
  ],
- "last_n": 21344
+ "last_n": 21345
 }
