@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Founder ruling, Jason 2026-12-24, quoted: 'If no founder test account exists then we must have one.' and 'Why are you asking me to create this, you created all the other test accounts.' Build: (1) TestAccounts adds a test Founder login (an owner, is_test, two-step key) for the audit team, the same as the 13 staff test logins; it moves no money (QuickBooksPay::guardReal, R29), is left out of counts and mail, and live reads press nothing with it. (2) The site writes the CHECK_ACCOUNTS secret to GitHub itself (the Actions secrets API, sealed with the repo's public key) whenever test accounts are made or reset, so no person copies the sign-in block again; the one-time block stays only as the fallback when GitHub refuses, saying why. Then live-read and Verify read Founder-only pages as the test Founder.",
-    "role": "Senior CEO"
-   },
-   "n": 20672,
-   "at": "2026-12-24T12:58:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
    "id": 2261,
    "record": {
@@ -6202,7 +6191,18 @@
    },
    "n": 21210,
    "at": "2026-12-24T18:57:57Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Planning round 2 on claude/live-rederive-2385 (handoffs/2385-plan.md 'Round 2'; map handoffs/2385-map.json, map_check Go on the zip; rules_check failure_problems none). ADR manager 21203 and CTO 21207 Changes taken: C1 method_exists guard, failure via SupportIntake::noGo, a second read at the byte check (later process); C2 Pending excluded, no bare #n, 30 s budget; C3 replaced by the ADR resolution (no new exit): No-go session verify tasks and over-round reader tasks withdrawn via applyActions task_withdraw with Undo, alarms cleared; an engine release re-runs each refused-for-good No-go once (ticket 2's #202); the PM's answer moves it (afterAnswered). C4 as 'Suggest a change to 0184 \u00a72 (note)' for the Tier IV ruling. GET_LOCK on verifyOnEntry. FAQ 0060/0020 updated (R16). Design: no page change; the FAQ words go to the Editor in Build. Draft built ahead (handoffs/2385-release/): live_rederive 31/0; regression lines identical before and after. Round 2 reviews running.",
+    "role": "builder"
+   },
+   "n": 21211,
+   "at": "2026-12-24T18:59:01Z"
   }
  ],
- "last_n": 21209
+ "last_n": 21211
 }
