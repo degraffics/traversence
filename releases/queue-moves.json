@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "record": {
-    "kind": "result",
-    "body": "Round-1 design fixes are in the working copy of branch claude/design-gate-adr-2376 (handoffs/design-gate-adr-2376/app/lib/DesignGate.php, FAQ 0760, tools/design-gate-tests/gate.php, tools/queue-dispatch-tests/silence.php). Not yet committed: they go into release -4 with the redrawn mockup. Needed: the designer's redraw, then round 2 of the reviews.",
-    "role": "builder"
-   },
-   "n": 21034,
-   "at": "2026-12-24T16:39:11Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "design": {
@@ -4635,7 +4624,18 @@
    },
    "n": 21433,
    "at": "2026-12-24T22:42:16Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO), r2 (handoffs/2397-refusal-reasons-plan.md at 8d2396173): GO WITH CONDITIONS. Twelve of the fifteen r1 conditions are taken, three partly (M3, M4, S4). Move 21431 shows a real gap: r2 as written would not reliably name that reason. N1 and N2 go into the plan's text before the PM's Planning Go. A review, not a structured gate.\n\nR1 CONDITIONS (plan line)\nM1 taken (35). M2 taken (52). M3 partly (53): see N2. M4 partly (26-28, 55): Next by code is taken; codes that aren't zip-check codes still have no command that shows their full text (should fix). M5 taken (48-49, 89-90). M6 taken (30-31, 58, 91). M7 taken (51-54, 57).\nS1 taken (76). S2 taken (57, 92). S3 taken (46). S4 partly (37-42): see N1. S5 taken (109). S6 taken (86-87). S7 taken (55). S8 taken (103).\n\nTHE REAL CASE: MOVE 21431 (#2387, PR #2888)\nThe one reason was package_gate's stale base, in its \"history is too shallow\" form. Reproduced with package_gate.stale_base() on the PR's zip and note and a 300-deep copy of the mirror: same headline, same 1 reason, same 2 lines, no names. The zip was built on Sync 22:30; Sync 22:37 landed before the send and changed none of the zip's files. The rest of the door passed here (package gate, map, rules, failure checks).\nWould r2 name it? Not reliably. That reason has no path, while r2 gives stale-base a path field (40) and leaves it out of its list of codes with no path (95). clean() then drops it as the wrong shape: \"not classified\" and a false ticket. If it did get through as plain stale-base, its Next would say rebuild, which is wrong: the zip isn't stale.\n\nMUST FIX\nN1. The door's reasons get their codes where they are made. send.py joins every door reason into one refuse() call, and r2's refuse(msg, code) carries one code; r1's sentence on how door reasons get theirs is gone from r2. Say that package_gate, map_problems and failure_problems each give a code per reason. Give the forms without a path their own shape: base not provable (history too shallow), no sync time in the note, no scope named, no tests named, no map named. Base not provable is its own code with its own Next. The test at line 88 reads only send.py and zipcheck.py: it must also cover every reason those three functions can return. Add move 21431 as a replayed case.\nN2. Line 53: land looks only at main, but zipcheck also finds in-flight releases by a delivery record on a recent branch (zipcheck.py _records). Land would then say \"the claim has since been released\", which is false. Look at the same branches. Say \"since released\" only when history shows it, else say the holder could not be read. Read history as of the send, so an older or later holder is never named.\n\nSEPARATE DEFECT, NOT THIS TICKET\npackage_gate.sync_log lists commits with --since the base, then accepts a shallow copy only if that list holds a commit at or before the base. It can't, so in release-send.yml (depth 300) any later sync refuses the handover, even one that touched none of its files. A deeper fetch doesn't help. It needs its own ticket; I found none by title. For #2387: the refusal is false, the zip needs no rebuild for it.\n\nRUN: package_gate.problems, map_check, rules_check, failure_problems and stale_base on PR #2888's zip; release_send.public() on the result. NOT RUN: send.py (the session hook refuses it). The send job's own output is private, so the match rests on the headline, reason count, line count and absence of names.",
+    "role": "CTO"
+   },
+   "n": 21434,
+   "at": "2026-12-24T22:42:34Z"
   }
  ],
- "last_n": 21433
+ "last_n": 21434
 }
