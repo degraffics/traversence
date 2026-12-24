@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
-    "kind": "decision",
-    "body": "Paused on Jason's word (2026-12-23 ~15:35 UTC: 'Pause. Let me think on it.'): support-task.yml disabled, so no session task runs on the plan. Why: since #830 ~100 runs and 184 results, no ticket resolved: session briefs lack the ticket's request and thread (32 'cannot', the same tasks re-handed 3-4 times), and build jobs weren't given the files they need or can't change .github/tools. Undo: gh api -X PUT repos/degraffics/traversence/actions/workflows/support-task.yml/enable. Proposed fix, waiting on Jason: the ticket in every brief, a builder-session lane, and a test that a hand-off's owner is given what it needs.",
-    "role": "Senior CEO"
-   },
-   "n": 20633,
-   "at": "2026-12-23T15:33:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
     "kind": "result",
     "body": "All support task activity paused (Jason 2026-12-23 ~15:40 UTC): release #831 (support-pause-2263, PR #2814) live 15:42 UTC, byte-checked; the mirror holds SupportRun.php byte-identical and app/data/support-paused.json. While it is there no task is run, the sweep, retries and watchdog start nothing, no hand-off is made; support-task.yml is also disabled. Resume: a release removing app/data/support-paused.json, and enabling support-task.yml.",
     "role": "Senior CEO"
@@ -4631,7 +4620,18 @@
    },
    "n": 21032,
    "at": "2026-12-24T16:38:51Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "record": {
+    "kind": "result",
+    "body": "Design gate round 1: changes from all six roles (UI/UX reviewer 21019; cognitive-load, editorial-director, content-editor, release-qa-lead, advocate-staff-views 21025-21029). Applied in handoffs/design-gate-adr-2376: the rows are 'ADR manager \u00b7 Planning check' and 'ADR manager \u00b7 mockup review (Design)'; the waiting row names the ADR manager and points to its question in the thread; the review row's description is short (ADR_SHORT); the changes line reads 'once each is ruled'; FAQ 0760 says four things, with the ADR check first. Tests: gate.php 74/74 passed, design-calls.php 34/34 passed, silence.php the same 41/8. The CTO's (Go) and Release & QA's (Go) Build re-reviews covered the adrOpen/sort change. Needed: the designer's redraw (6 states, adding adr-passed and early-mockup), then round 2 of the six reviews.",
+    "role": "builder"
+   },
+   "n": 21033,
+   "at": "2026-12-24T16:38:55Z"
   }
  ],
- "last_n": 21032
+ "last_n": 21033
 }
