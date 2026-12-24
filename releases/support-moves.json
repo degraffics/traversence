@@ -2539,6 +2539,16 @@
    "evidence": "Could not verify Done-when item 2. The check is tools/support-step3-tests/page.php, assertion 'blocked: #du-pre names the missing item with its way forward; both send buttons disabled with that title' (line 71). It expects the stage item to read 'The ticket is still at planning', the done_when item to read 'The ticket has no Done-when', and both send buttons to be disabled with the title 'The ticket is still at planning: clear it first'. The assertion is in the test file, but the test needs the site's app/ code ('usage: php page.php <site root>/app'). This repo has no app/ or website/ folder, and degraffics/traverse-3way-sync returned 'Repository not found' from this session. So the test did not run and the item stays Unread. Way forward: a session with the live mirror (sync-app/) should run 'php tools/support-step3-tests/page.php <root>/app' and report the result.",
    "actions": [],
    "session": "st-196-261224145347"
+  },
+  {
+   "n": 263,
+   "task": 192,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Item 1 is asserted by tools/support-step3-tests/page.php line 35 ('ready: the ticket number is text with a link to the ticket, never an input'): #2305 renders as a link to /admin/config/control?tab=development#wq-2305 with no <input id=du-t>; line 36-38 asserts #du-pre lists the 5 PREREQS, each ok or a named missing (4 ok, 'reason' bad/missing). handoffs/2261-direct-upload-r4.md records page.php 31/31 passing and the PM ruling (2026-12-24 14:48) records the named tests passed in sv-2-261224130351. Limit: I could not re-run page.php or page.mjs here (app/ lives only in traverse-3way-sync, which this session cannot clone: no credential), so the verdict rests on the test's assertion and its recorded pass, not a fresh run; the 390/1280 layout part rests on page.mjs's recorded pass.",
+   "actions": [],
+   "session": "st-192-261224145343"
   }
  ]
 }
