@@ -5465,6 +5465,17 @@
    },
    "n": 21137,
    "at": "2026-12-24T17:58:48Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 3: Changes (one, small). Checked on the live mirror cff141b (#2379 live): every SupportRun function and constant the diff uses keeps its signature in #2379's code: doneWhenOf :1217, verifyItems :802, verifyWhy :834, runnerOff :36, verifyNow :849, lastVerify :1038, afterRead :1111, doneWhenNewer :968, RETRIES, VERIFY_RUNNER, VERIFY_WAIT_MIN, READ_TASK. The thread-line formats it matches are unchanged: 'Verify sent by code (call', 'Verify could not start (call', 'Verify item N of M (call', '(Verify Unread, call'. #2379 changed no verify path, and SupportQueue, SupportIntake and ControlAlarms are unchanged between 5825b27 and cff141b. A fresh copy of the mirror with support-verify-by-code-2377.diff applied is byte-identical to scratchpad/rb/app/lib/SupportQueue.php; php -l clean. no_session_verify 25/25, next_step 26/26. map_check on handoffs/2377-map.json, against the mirror and a zip of the two files with release.json: Go. CHANGE: roundAlarm's new SupportIntake::receive('system', ['id' => 'support-verify-<id>', \u2026]) opens a NEW System ticket for a failure on an EXISTING ticket. That is against 0184 section 5's FAILURE-IS-A-TICKET note: 'on an existing ticket a failure is a task or an escalation on that ticket, never a new ticket' (Jason, move 20478: 'Intake is the only way in vs tasks/escalation per ticket'). The live alertMove (SupportRun.php) does the same thing but predates this and is no licence. The door also accepts SupportQueue::addTask and SupportQueue::escalate as ticket events (releases/rules.json failure_ticket.ticket_events). Fix: in roundAlarm, replace the receive with SupportQueue::addTask($pdo, (int) $t['id'], 'Verify by code stopped: fix the cause and press Verify now, or change the Done-when', 'task', 'Project Manager', 'the system'). Write it as SupportQueue::, not self::, so the door's pattern matches. That makes the one question an owned task on the ticket. Keep it once a round: it is called only when roundNote('question') is new. Then change no_session_verify (d) to assert one Project Manager task on the stopped ticket and no System ticket. Re-run send.py's door. Everything else: Go.",
+    "role": "CTO"
+   },
+   "n": 21138,
+   "at": "2026-12-24T17:59:05Z"
   }
  ],
  "last_n": 21064
