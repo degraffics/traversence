@@ -6472,6 +6472,17 @@
    },
    "n": 21244,
    "at": "2026-12-24T19:34:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, release authority) re-check on PR #2874 at b5bc6f8bf8b970efde6a44dc9fa45c4e1c38450f: Go. I checked each must-fix from move 21224 by name against the diff from ea81c5f:\n(1) Closed. The land job no longer takes deliveries/README.md or a zip from the send job, only its marker. It re-checks pick's zip sha256, recomputes the risk and the gates, then runs send.py --door-only with main's code. That covers package_gate, the map and failure checks, guard()'s static checks, zipcheck with --no-service-defs, main's take_claims and deliveries record. Named tests, the chain test and the service-defs php are skipped there. --door-only is refused outside GITHUB_ACTIONS. The PR's tests are laid over only as files; I read map_check, deliveries, reach and donewhen on this path and none of them runs them. SERVICE_DEFS files count as high-risk.\n(2) Closed. parse_territories/in_territory read TeamRunner::TERRITORIES libs and paths from the mirror, in pick (sparse, no credential kept) and again in land. An unreadable list fails closed.\n(4) Closed as scoped. gates() needs a session_ or pm-run id for planning, build and tier4. queue.py refuses --as/QUEUE_AS that names another session_ id, or a pm-run id from a session. The residual risk of deliberate impersonation is accepted, with its follow-up, as in 21224.\n(5) Closed: the session manager reports Jason's main ruleset (blocks deletion and force push) is active.\nRan at b5bc6f8: release_send_test, gates_test, test_db_config_test all OK. Nit, not blocking: in high_risk() the new terr docstring sits above the old one, so the old one is now a stray string. Follow-ups from 21224 stand: QueueDispatch keeps gate/verdict/sha and release-send checks the move was applied; the hook reads the PR's files; gate records attested by a workflow. This PR changes .github/, so it is merged once the old way.",
+    "role": "cto"
+   },
+   "n": 21245,
+   "at": "2026-12-24T19:34:07Z"
   }
  ],
  "last_n": 21242
