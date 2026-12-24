@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "Round 6: a viewer in Berlin reads the thread's order and the deadline correctly at 390 and 1280, with nothing to hover or tap. (as its own agent)"
-   },
-   "n": 21036,
-   "at": "2026-12-24T16:39:27Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -4640,7 +4628,24 @@
    },
    "n": 21435,
    "at": "2026-12-24T22:43:38Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "new": {
+    "gauge": "area:release",
+    "what": "release-send leaves a record on the ticket when its send job dies or its ticket has left the queue's list",
+    "why": "Two refusals leave nothing on the ticket today: a send job that fails or times out skips land, and a record on a ticket that left the list is refused, so the same head is sent again each run.",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "release_send_test passes: a send job that dies leaves one record naming its run; release_send_test passes: a handover whose ticket left the list is recorded once where the Project Manager sees it, and its head is not sent again until a push",
+    "type": "issue",
+    "words": "Found by the CTO and ADR manager reviews of #2397 (moves 21420 S5, 21433 F6); #2397 does not fix them. (1) release-send.yml: when the send job fails or times out, land is skipped and nothing is recorded; run-failures.yml records failed runs but does not list 'Release send'. (2) queue.py refuses a record on a ticket that has left build-requests.json, so a refusal for a closed ticket is never recorded and its head is tried on every run.",
+    "refs": []
+   },
+   "n": 21436,
+   "at": "2026-12-24T22:43:41Z"
   }
  ],
- "last_n": 21435
+ "last_n": 21436
 }
