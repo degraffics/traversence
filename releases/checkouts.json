@@ -163,15 +163,32 @@
   {
    "path": "app/lib/Workspaces.php",
    "functions": [
+    "(top)",
     "levelOf"
    ],
    "kind": "change",
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
-   "callers": {}
+   "callers": {
+    "levelOf": [
+     "app/admin/Access.php",
+     "app/bootstrap.php",
+     "app/lib/CommsSetup.php",
+     "app/lib/CompanyIdentity.php",
+     "app/lib/Leads.php",
+     "app/lib/Mailboxes.php",
+     "app/lib/Promotions.php",
+     "app/lib/Pulse.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/UploadThreads.php",
+     "app/ui/pulse-ui.php",
+     "website/admin/staff-levels.php",
+     "website/admin/staff-profile.php"
+    ]
+   }
   },
   {
    "path": "app/lib/StaffLogin.php",
@@ -180,7 +197,10 @@
     "end",
     "enforced",
     "inSession",
+    "mailCode",
+    "mailSetup",
     "makeTest",
+    "requestMemberLink",
     "setEmail",
     "setRole"
    ],
@@ -188,80 +208,25 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {
     "end": [
-     "app/admin/cleanup-console.php",
-     "app/admin/control-console.php",
-     "app/admin/module-cards.php",
-     "app/admin/operations-console.php",
-     "app/admin/sections.php",
-     "app/admin/tools.php",
-     "app/lib/ApiBalance.php",
-     "app/lib/ApprovalMatrix.php",
-     "app/lib/BatchFeeder.php",
-     "app/lib/BatchRun.php",
-     "app/lib/Bookkeeper.php",
-     "app/lib/CategoryClassifier.php",
-     "app/lib/ClientOrders.php",
-     "app/lib/ControlBoard.php",
-     "app/lib/ControlMaintenance.php",
-     "app/lib/DailyReport.php",
-     "app/lib/DataCleanup.php",
-     "app/lib/DbCopies.php",
-     "app/lib/DecidingPm.php",
-     "app/lib/Dossier.php",
-     "app/lib/EnvSettings.php",
-     "app/lib/FlowMeasures.php",
-     "app/lib/GaugeTasks.php",
-     "app/lib/Helper.php",
-     "app/lib/ItemKinds.php",
-     "app/lib/JourneyPlan.php",
-     "app/lib/Landmarks.php",
-     "app/lib/ListingConfidence.php",
-     "app/lib/Market.php",
-     "app/lib/Notify.php",
-     "app/lib/Preflight.php",
-     "app/lib/QbPull.php",
-     "app/lib/ReleaseEnv.php",
-     "app/lib/Releases.php",
-     "app/lib/Report.php",
-     "app/lib/Roads511.php",
-     "app/lib/Scheduler.php",
-     "app/lib/SearchIndex.php",
-     "app/lib/SearchText.php",
-     "app/lib/Situations.php",
-     "app/lib/StaffMailHelp.php",
-     "app/lib/StagingPublish.php",
-     "app/lib/StagingSite.php",
-     "app/lib/StagingSync.php",
-     "app/lib/SuggestionActions.php",
-     "app/lib/SupportRun.php",
-     "app/lib/SystemStart.php",
-     "app/lib/TaskCall.php",
-     "app/lib/TeamRunner.php",
-     "app/lib/UniversalSearch.php",
-     "app/lib/UploadThreads.php",
-     "app/lib/Uploads.php",
-     "app/lib/UsageMeter.php",
-     "app/lib/Vendors.php",
-     "app/lib/Wallet.php",
-     "app/lib/WebIdentity.php",
-     "app/lib/WordFamilies.php",
-     "app/lib/WorkOrders.php",
-     "app/lib/crawler/LiveDupes.php",
-     "app/lib/stock/StockLoc.php",
-     "app/scripts/notify_release.php",
-     "app/ui/maps-send.php",
-     "app/ui/page-shell.php",
-     "website/admin/geocode.php",
-     "website/admin/insights.php",
-     "website/admin/login.php",
-     "website/api/admin/intake/candidates.php",
-     "website/js/tv-upload.js",
-     "website/vendor.php",
-     "website/verify-email.php"
+     "website/admin/staff.php"
+    ],
+    "enforced": [
+     "app/admin/Access.php",
+     "app/bootstrap.php",
+     "website/admin/staff.php"
+    ],
+    "requestMemberLink": [
+     "website/admin/staff.php"
+    ],
+    "setRole": [
+     "website/admin/staff.php"
+    ],
+    "makeTest": [
+     "app/lib/TestAccounts.php"
     ]
    }
   },
@@ -275,7 +240,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {
     "makeAll": [
@@ -369,7 +334,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {
     "can": [
@@ -432,10 +397,11 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {
     "owners": [
+     "app/lib/Pulse.php",
      "app/lib/StatusReport.php",
      "app/ui/pulse-ui.php"
     ]
@@ -450,20 +416,21 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
   {
    "path": "app/admin/sections.php",
    "functions": [
+    "(top)",
     "tv_admin_mod_testaccounts"
    ],
    "kind": "change",
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
@@ -474,7 +441,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
@@ -485,7 +452,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:09Z",
-   "expires": "2026-12-24T17:20:09Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
@@ -496,7 +463,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:33Z",
-   "expires": "2026-12-24T17:20:33Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
@@ -507,7 +474,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:33Z",
-   "expires": "2026-12-24T17:20:33Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
@@ -533,7 +500,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:33Z",
-   "expires": "2026-12-24T17:20:33Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
@@ -561,7 +528,7 @@
    "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
    "why": "#2263 \u00b7 #2263 move 20671: the test Founder login (reads only), CHECK_ACCOUNTS written to GitHub by the site",
    "since": "2026-12-24T13:20:33Z",
-   "expires": "2026-12-24T17:20:33Z",
+   "expires": "2026-12-24T17:36:23Z",
    "release": "test-founder-2263.zip",
    "callers": {}
   },
